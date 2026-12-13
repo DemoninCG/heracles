@@ -69,6 +69,8 @@ EXPORTPROC CM_fold_static(void);
 extern int (*CM_jit_hook)(void);
 EXPORTPROC CM_jit_get_state(ui5r *d, ui5r *a, ui5r *pc, ui5r *ccr);
 EXPORTPROC CM_jit_set_state(const ui5r *d, const ui5r *a, ui5r pc, ui5r ccr);
+EXPORTFUNC ui5r CM_jit_get_sr_hi(void);
+EXPORTPROC CM_jit_set_sr_hi(ui5r sr_hi);
 EXPORTFUNC si5r CM_jit_get_budget(void);
 EXPORTPROC CM_jit_set_budget(si5r n);
 EXPORTFUNC int CM_jit_must_look(void);

@@ -9414,6 +9414,17 @@ GLOBALPROC CM_jit_set_state(const ui5r *d, const ui5r *a, ui5r pc, ui5r ccr)
 	m68k_setCR(ccr & 0x1f);
 }
 
+GLOBALFUNC ui5r CM_jit_get_sr_hi(void)
+{
+	return ((ui5r)V_regs.t1 << 15) | ((ui5r)V_regs.s << 13) | ((ui5r)V_regs.intmask << 8);
+}
+
+GLOBALPROC CM_jit_set_sr_hi(ui5r sr_hi)
+{
+	/* JIT fast-sys invariant: only intmask changes inside translated code (S=1, T1=0 unchanged) */
+	V_regs.intmask = (sr_hi >> 8) & 7;
+}
+
 GLOBALPROC CM_snap_save(ui5r *out22)
 {
 	int i;

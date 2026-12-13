@@ -57,7 +57,9 @@ struct macplus {
     int32_t          jst_stolen;
     uint16_t         cyc_base[65536];
     uint16_t         cyc_alt[65536];
+    uint16_t         cyc_decode[65536];
     int              max_decode;
+    bool             in_sony;
     uint8_t          page_dirty[4096];
     int              jit_stats_level;
     uint64_t         jit_hooks, jit_ran, jit_fallbacks, jit_cold;
@@ -156,9 +158,9 @@ ui5b MMDV_Access(ATTep p, ui5b Data, blnr WriteMem, blnr ByteSize, CPTR addr)
     /* 0xF40000 - 0xF4FFFF: .Sony extension trap block (16-bit writes) */
     if (addr >= MACPLUS_EXTN_BASE && addr < MACPLUS_EXTN_BASE + 0x10000u) {
         if (!ByteSize && WriteMem && ((addr & 1u) == 0)) {
+            m->in_sony = true;
             sony_extn_write16(&m->sony, m, (addr >> 1) & 0x0Fu, (uint16_t)(Data & 0xFFFFu));
-            /* Disk reads may have written code into RAM: flush JIT if active */
-            if (m->jit) m68k_jit_flush(m->jit, &m->jst);
+            m->in_sony = false;
         }
         return 0;
     }
@@ -221,6 +223,9 @@ void macplus_vm_wr8(macplus_t *m, uint32_t addr, uint8_t v)
     addr &= 0x00FFFFFFu;
     if (!m->overlay && addr < MACPLUS_RAM_SIZE) {
         m->ram[addr] = v;
+        if (m->in_sony && m->page_dirty[addr >> 12]) {
+            m->jst.jit_flush_req = 1;
+        }
     } else if (m->overlay && addr >= 0x600000u && addr < 0x800000u) {
         m->ram[addr - 0x600000u] = v;
     }
@@ -255,6 +260,7 @@ static unsigned st_to_ccr(const m68k_jit_state_t *st)
 
 static void jb_enter(macplus_t *m)
 {
+    CM_jit_set_sr_hi(m->jst.sr_hi);
     CM_jit_set_budget((si5r)(((int64_t)m->jst.icount + m->jst_stolen) * kCycleScale));
 }
 
@@ -262,9 +268,12 @@ static void jb_leave(macplus_t *m)
 {
     int32_t real = (int32_t)(CM_jit_get_budget() / kCycleScale);
     m->jst.icount = real - m->jst_stolen;
-    if (CM_jit_must_look() || m->resync_req) {
+    if (CM_jit_must_look()) {
         m->jst_stolen += m->jst.icount;
         m->jst.icount = 0;
+    } else if (m->jst.jit_flush_req && !m->jst.poisoned) {
+        m->jst.poisoned = 1;
+        m->jst.icount -= 0x40000000;
     }
 }
 
@@ -289,13 +298,14 @@ static int cb_fallback(void *c, m68k_jit_state_t *st)
     int rc = CM_jit_step();
     CM_jit_get_state(st->d, st->a, &pc, &ccr);
     st->pc = pc & 0x00FFFFFFu;
+    st->sr_hi = CM_jit_get_sr_hi();
     ccr_to_st(ccr, st);
     if (rc < 0) {
         jb_leave(m);
         return 1;
     }
     jb_leave(m);
-    return rc != 0 || CM_jit_must_look() || m->resync_req;
+    return rc != 0 || CM_jit_must_look();
 }
 
 static int jit_hook_fn(void)
@@ -304,11 +314,12 @@ static int jit_hook_fn(void)
     if (!m || !m->jit || m->overlay) return 0; /* run boot overlay in interpreter */
     si5r v = CM_jit_get_budget();
     m->jit_hooks++;
-    if (v <= 0 || (v % kCycleScale) != 0) return 0;
+    if (v <= 32 * kCycleScale || (v % kCycleScale) != 0) return 0;
 
     ui5r pc, ccr;
     CM_jit_get_state(m->jst.d, m->jst.a, &pc, &ccr);
     m->jst.pc = pc & 0x00FFFFFFu;
+    m->jst.sr_hi = CM_jit_get_sr_hi();
     ccr_to_st(ccr, &m->jst);
     m->jst.icount = v / kCycleScale;
     m->jst_stolen = 0;
@@ -319,6 +330,7 @@ static int jit_hook_fn(void)
 
     if (m->jst.pc == pc0 && m->jst.icount == ic0 && m->jst_stolen == 0) return 0;
     m->jit_ran++;
+    CM_jit_set_sr_hi(m->jst.sr_hi);
     CM_jit_set_state(m->jst.d, m->jst.a, m->jst.pc, st_to_ccr(&m->jst));
     CM_jit_set_budget((si5r)(((int64_t)m->jst.icount + m->jst_stolen) * kCycleScale));
     return 1;
@@ -343,6 +355,7 @@ static void init_jit_cycle_table(macplus_t *m)
         }
         m->cyc_base[op] = (uint16_t)base;
         m->cyc_alt[op] = (uint16_t)alt;
+        m->cyc_decode[op] = (uint16_t)dec;
     }
 }
 
@@ -519,7 +532,10 @@ macplus_t *macplus_create(macplus_core_t core)
             m->jst.cyc_mul_data    = 1;
             m->jst.cyc_bitdn_hi    = 2;
             m->jst.entry_slack     = m->max_decode;
+            m->jst.cyc_decode      = m->cyc_decode;
             m->jst.stamp_precharge = 1;
+            m->jst.fast_sys        = 1;
+            m->jst.ipl_ptr         = &m->ipl_byte;
             m->jst.page_dirty      = m->page_dirty;
             CM_jit_hook            = jit_hook_fn;
             const char *js = getenv("JIT_STATS");
@@ -544,9 +560,10 @@ void macplus_destroy(macplus_t *m)
                 (unsigned)pc, m->overlay, m->ipl_byte, m->via.ifr, m->via.ier,
                 (unsigned long long)m->mmio_count, m->last_mmio_addr,
                 m->last_mmio_wr ? "W" : "R", m->last_mmio_val);
-        fprintf(stderr, "heracles jit: hooks=%llu ran=%llu fallbacks=%llu cold=%llu\n",
+        fprintf(stderr, "heracles jit: hooks=%llu ran=%llu fallbacks=%llu cold=%llu interp_insns=%lld\n",
                 (unsigned long long)m->jit_hooks, (unsigned long long)m->jit_ran,
-                (unsigned long long)m->jit_fallbacks, (unsigned long long)m->jit_cold);
+                (unsigned long long)m->jit_fallbacks, (unsigned long long)m->jit_cold,
+                CM_insn_count());
         m68k_jit_print_stats(m->jit, &m->jst, stderr);
         if (m->jit_stats_level >= 2) {
             uint64_t aline = 0, fline = 0, rte = 0, sr_ops = 0, other = 0;

@@ -29,8 +29,6 @@ extern "C" {
 #define M68K_JIT_MAXINSN   32         /* instructions per block */
 #define M68K_JIT_NWIN      3          /* flat memory windows (pinned host pointers in r14, r13, r12) */
 #define M68K_JIT_DIRTY_PG  1024       /* 4 KB pages tracked per window (a window may be up to 4 MB; larger windows are shrunk by the host) */
-#define M68K_JIT_SMC_SH    4          /* 16-byte inline SMC granularity (256 KB for 4 MB win[0]) */
-#define M68K_JIT_SMC_LINES (M68K_JIT_DIRTY_PG << (12 - M68K_JIT_SMC_SH))
 
 /* CCR in the state, canonical form (what `seto al; lahf; mov [flags], ax` stores, so the JIT needs no conversion on the hot path):
  *   bit 0  V   (host OF)      bit 8  C  (host CF)      bit 14  Z  (host ZF)      bit 15  N  (host SF)
@@ -88,7 +86,14 @@ typedef struct m68k_jit_state {
     int32_t cyc_bitdn_hi;          /* BCHG/BCLR/BSET Dn,Dn cost this many more cycles when the bit number (mod 32) is >= 16 (68000: 2) */
     int32_t entry_slack;           /* added to the worst-case cycles a block needs before it may be entered (a host whose interpreter charges an instruction before
                                     * testing its budget needs this: MINEM68K pre-charges the next instruction's decode cost) */
+    const uint16_t *cyc_decode;    /* optional 65536-entry per-opcode decode cost table; replaces global entry_slack with exact per-block slack */
     int32_t stamp_precharge;       /* nonzero: the icount a bus callback sees already includes the current instruction's base cost (the interpreter pre-charges it) */
+    uint32_t sr_hi;                /* upper byte of SR: (T1<<15)|(S<<13)|(intmask<<8), synced by host when fast_sys != 0 */
+    uint32_t fast_sys;             /* nonzero: inline 68000 Supervisor A-line traps, SR/CCR ops, and RTE */
+    const uint8_t *ipl_ptr;        /* host pointer to current external IPL byte (0..7), required when fast_sys != 0 */
+    const uint8_t *code_bmp;       /* JIT-owned pointer to exact 2-byte-word SMC bitmap (1 MB + pad) for inline cold-path filtering */
+    uint16_t ccr_to_jf[16];        /* LUT mapping 4-bit NZVC (bits 3..0) -> canonical 16-bit flags */
+    uint8_t  ah_to_nzc[256];       /* LUT mapping LAHF high byte -> CCR N|Z|C bits (bits 3,2,0) */
 
     uint8_t *page_dirty;           /* optional (host-owned, 1M bytes, indexed by (guest address & addr_mask) >> 12): the JIT sets a page's byte when it translates code
                                     * from it and clears it on flush, so the host's INTERPRETER (slice tails, fallbacks) can test its stores against it and request a flush
@@ -96,7 +101,6 @@ typedef struct m68k_jit_state {
     uint8_t dirty[M68K_JIT_NWIN][M68K_JIT_DIRTY_PG];   /* 1 per 4 KB page of a window that translated code was read from (JIT-owned) */
     uint64_t stat[16];             /* counters (JIT-owned): blocks, insns translated, fallbacks, flushes, tail exits, cold reads/writes ... */
     uint8_t  scratch[128];         /* JIT-owned: cold-path register save area */
-    uint8_t  dirty16[M68K_JIT_NWIN][M68K_JIT_SMC_LINES]; /* 1 per 16-byte line holding translated code */
 } m68k_jit_state_t;
 
 /* ---- return values of m68k_jit_run ---- */
@@ -140,6 +144,11 @@ typedef enum {
     IR_SCC,
     IR_BCC, IR_BRA, IR_BSR, IR_DBCC, IR_JMP, IR_JSR, IR_RTS,
     IR_TAS,          /* byte; dst = Dn or alterable memory (one read, one write); N Z from the old byte, V = C = 0, X unchanged */
+    IR_LINEA,        /* 0xAxxx A-line trap (68000 Supervisor fast path when fast_sys != 0) */
+    IR_RTE,          /* 0x4E73 RTE (68000 Supervisor fast path when fast_sys != 0) */
+    IR_MOVE_FROM_SR, /* MOVE.W SR, <ea> */
+    IR_SR_OP,        /* subop: 0 MOVE <ea>,SR; 1 ORI #imm,SR; 2 ANDI #imm,SR; 3 EORI #imm,SR */
+    IR_CCR_OP,       /* subop: 0 MOVE <ea>,CCR; 1 ORI #imm,CCR; 2 ANDI #imm,CCR; 3 EORI #imm,CCR */
     IR_FALLBACK      /* terminates the block: the host's interpreter runs this instruction */
 } m68k_ir_op_t;
 

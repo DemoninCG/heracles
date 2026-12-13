@@ -67,9 +67,9 @@ build/jit_fuzz68: $(FZ68_OBJS)
 # the same harness against a CORRECTED COPY of MINEM68K.c (build/minem_patched/, made by fz68_patch_minem.py; the repo file is not changed):
 # the four MINEM behaviours the JIT does not share are fixed there (lazy X after shifts, UNLK A7, LINK A7, PC width). What still differs
 # with this build is the JIT / bridge, not the oracle.
-build/minem_patched/MINEM68K.c: ../../chess68000/minem/src/MINEM68K.c fz68_patch_minem.py | build
+build/minem_patched/MINEM68K.c: $(MZ_MINEM)/MINEM68K.c fz68_patch_minem.py | build
 	mkdir -p build/minem_patched
-	python3 fz68_patch_minem.py ../../chess68000/minem/src/MINEM68K.c build/minem_patched/MINEM68K.c
+	python3 fz68_patch_minem.py $(MZ_MINEM)/MINEM68K.c build/minem_patched/MINEM68K.c
 build/fz68p_MINEM68K.o: build/minem_patched/MINEM68K.c $(wildcard $(MZ_MINEM)/*.h) | build
 	$(CC) $(MZ_CFLAGS) -Dm68k_reset=minem_m68k_reset -c $< -o $@
 build/jit_fuzz68_patched: build/fz68p_MINEM68K.o build/fz68_M68KITAB.o build/fz68_glue.o build/fz68_jit_bridge.o build/fz68_decode.o build/fz68_emit.o build/jit_fuzz68.o

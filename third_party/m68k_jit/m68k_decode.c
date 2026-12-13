@@ -139,7 +139,16 @@ static int decode_one(cur_t *c, uint32_t op, m68k_ir_insn_t *in)
         }
         const unsigned sub = (op >> 9) & 7, szb = (op >> 6) & 3;
         if (szb == 3 || sub == 4 || sub == 7) return 0;                    /* 68020 CMP2/CHK2/CAS, MOVES, static bit ops handled above */
-        if (mode == 7 && reg == 4) return 0;                               /* ORI/ANDI/EORI to CCR / SR */
+        if (mode == 7 && reg == 4) {                                       /* ORI/ANDI/EORI to CCR / SR */
+            if (!c->st->fast_sys || !m68000) return 0;
+            if ((sub != 0 && sub != 1 && sub != 5) || (szb != 0 && szb != 1)) return 0;
+            in->op = szb == 0 ? IR_CCR_OP : IR_SR_OP;
+            in->sz = 2;
+            in->subop = (uint8_t)(sub == 0 ? 1 : sub == 1 ? 2 : 3);
+            uint32_t imm = next16(c);
+            set_ea_imm(&in->src, szb == 0 ? (imm & 0xffu) : imm);
+            return c->ok;
+        }
         if (sub == 6 ? !(mode == 0 || ea_class_ok(mode, reg, CL_ALTER, 1)) : !ea_class_ok(mode, reg, CL_ALTER, 1)) return 0;
         static const uint8_t opmap[8] = { IR_OR, IR_AND, IR_SUB, IR_ADD, 0, IR_EOR, IR_CMP, 0 };
         in->op = opmap[sub]; in->sz = (uint8_t)size_of(szb);
@@ -177,8 +186,22 @@ static int decode_one(cur_t *c, uint32_t op, m68k_ir_insn_t *in)
         if ((op & 0xf1c0) == 0x4180 || (op & 0xf1c0) == 0x4100) return 0;  /* CHK */
         const unsigned szb = (op >> 6) & 3;
         switch ((op >> 8) & 0xf) {
-        case 0x2: case 0x4: case 0x6: {                                    /* CLR NEG NOT (sizes 0-2); the sr/ccr moves fall back */
-            if (szb == 3) return 0;
+        case 0x0:                                                          /* NEGX (fall back); MOVE from SR (szb == 3) */
+            if (szb == 3 && c->st->fast_sys && m68000 && ea_class_ok(mode, reg, CL_ALTER, 2)) {
+                in->op = IR_MOVE_FROM_SR; in->sz = 2;
+                return decode_ea(c, mode, reg, 2, &in->dst);
+            }
+            return 0;
+        case 0x2: case 0x4: case 0x6: {                                    /* CLR NEG NOT (sizes 0-2); MOVE to CCR/SR (szb == 3) */
+            if (szb == 3) {
+                unsigned grp = (op >> 8) & 0xf;
+                if (c->st->fast_sys && m68000 && (grp == 4 || grp == 6) && ea_class_ok(mode, reg, CL_DATA, 2)) {
+                    in->op = grp == 4 ? IR_CCR_OP : IR_SR_OP;
+                    in->sz = 2; in->subop = 0;
+                    return decode_ea(c, mode, reg, 2, &in->src);
+                }
+                return 0;
+            }
             if (!ea_class_ok(mode, reg, CL_ALTER, 1)) return 0;
             in->op = ((op >> 8) & 0xf) == 2 ? IR_CLR : ((op >> 8) & 0xf) == 4 ? IR_NEG : IR_NOT;
             in->sz = (uint8_t)size_of(szb);
@@ -222,6 +245,7 @@ static int decode_one(cur_t *c, uint32_t op, m68k_ir_insn_t *in)
             return 0;                                                       /* MULS.L / DIVS.L (68020) */
         case 0xe:
             if (op == 0x4e71) { in->op = IR_NOP; return 1; }
+            if (op == 0x4e73 && c->st->fast_sys && m68000) { in->op = IR_RTE; return 1; }
             if (op == 0x4e75) { in->op = IR_RTS; return 1; }
             if ((op & 0xfff8) == 0x4e50) {                                  /* LINK.W */
                 in->op = IR_LINK; in->sz = 4; in->src.mode = EA_AN; in->src.reg = (uint8_t)reg;
@@ -367,14 +391,40 @@ static int decode_one(cur_t *c, uint32_t op, m68k_ir_insn_t *in)
         set_ea_dn(&in->dst, reg);
         return 1;
     }
-    default:                                                               /* line A / line F */
+    case 0xa:
+        if (c->st->fast_sys && m68000) { in->op = IR_LINEA; return 1; }
+        return 0;
+    default:                                                               /* line F */
         return 0;
     }
 }
 
+static int insn_writes_mem(const m68k_ir_insn_t *in)
+{
+    if (in->op == IR_PEA) return 1;
+    if (in->op == IR_CMP || in->op == IR_CMPA || in->op == IR_TST || in->op == IR_LEA ||
+        in->op == IR_BCC || in->op == IR_BRA || in->op == IR_RTS || in->op == IR_NOP) return 0;
+    if (in->op == IR_BIT && in->subop == 0) return 0;
+    return in->dst.mode != EA_DN && in->dst.mode != EA_AN && in->dst.mode != EA_IMM;
+}
+
+static int ea_uses_a7(const m68k_ea_t *ea)
+{
+    if ((ea->mode == EA_AN || ea->mode == EA_IND || ea->mode == EA_PI || ea->mode == EA_PD || ea->mode == EA_D16 || ea->mode == EA_D8IX) && ea->reg == 7) return 1;
+    if ((ea->mode == EA_D8IX || ea->mode == EA_PCIX) && ea->idx == 15) return 1;
+    return 0;
+}
+
+static int ea_modifies_a7(const m68k_ea_t *ea, int is_dst_wr)
+{
+    if ((ea->mode == EA_PI || ea->mode == EA_PD) && ea->reg == 7) return 1;
+    if (is_dst_wr && ea->mode == EA_AN && ea->reg == 7) return 1;
+    return 0;
+}
+
 int m68k_decode_block(const m68k_jit_state_t *st, uint32_t pc, m68k_ir_insn_t *blk, int max_insn)
 {
-    int n = 0;
+    int n = 0, follows = 0;
     pc &= st->addr_mask;
     while (n < max_insn) {
         m68k_ir_insn_t *in = &blk[n];
@@ -405,8 +455,113 @@ int m68k_decode_block(const m68k_jit_state_t *st, uint32_t pc, m68k_ir_insn_t *b
         in->next_pc = c.pc & st->addr_mask;
         n++;
         pc = in->next_pc;
+        if ((in->op == IR_BRA || (in->op == IR_JMP && in->src.mode == EA_ABS)) && n < max_insn && follows < 3 && !(in->target & 1)) {
+            int seen = 0;
+            for (int k = 0; k < n; k++) if (blk[k].pc == in->target) { seen = 1; break; }
+            uint32_t probe = 0;
+            if (!seen && code16(st, in->target, &probe)) {
+                in->subop = 1;                                             /* inlined unconditional jump: continue decoding at target */
+                pc = in->target;
+                follows++;
+                continue;
+            }
+        }
+        /* Leaf-only BSR / constant JSR inlining: peek callee and inline ONLY if it reaches RTS cleanly within 14 insns without MOVEM/LINK/calls */
+        if ((in->op == IR_BSR || (in->op == IR_JSR && in->src.mode == EA_ABS)) && n + 1 < max_insn && follows < 3 && !(in->target & 1)) {
+            m68k_ir_insn_t sub[16];
+            int sn = 0, sfollows = 0, found_rts = 0;
+            int stack_pure = 1, sp_off = 0, min_sp_off = 0;
+            int max_sub = max_insn - n;
+            if (max_sub > 14) max_sub = 14;
+            uint32_t spc = in->target;
+            while (sn < max_sub) {
+                int seen = 0;
+                for (int k = 0; k < n; k++) if (blk[k].pc == spc) { seen = 1; break; }
+                for (int k = 0; k < sn && !seen; k++) if (sub[k].pc == spc) { seen = 1; break; }
+                if (seen || (spc & 1)) break;
+                m68k_ir_insn_t *si = &sub[sn];
+                memset(si, 0, sizeof *si);
+                si->pc = spc;
+                cur_t sc = { st, spc, 1 };
+                uint32_t sop = next16(&sc);
+                int sok = sc.ok;
+                if (sok) {
+                    si->opcode = (uint16_t)sop;
+                    si->base_cycles = st->cyc_base[sop];
+                    sok = decode_one(&sc, sop, si) && sc.ok;
+                    if (sok) {
+                        int32_t salt = si->base_cycles;
+                        if (st->cyc_alt) salt = st->cyc_alt[sop];
+                        else if (si->op == IR_BCC) salt += si->sz == 2 ? st->cyc_bcc_notake_w : st->cyc_bcc_notake_b;
+                        else if (si->op == IR_SCC && si->dst.mode == EA_DN) salt += st->cyc_scc_true;
+                        si->alt_cycles = (uint16_t)salt;
+                    }
+                }
+                if (!sok) break;
+                si->next_pc = sc.pc & st->addr_mask;
+                if (si->op == IR_MOVEM || si->op == IR_LINK || si->op == IR_UNLK || si->op == IR_LINEA ||
+                    si->op == IR_RTE || si->op == IR_SR_OP || si->op == IR_TAS || si->op == IR_BSR ||
+                    si->op == IR_JSR || si->op == IR_DBCC || si->op == IR_FALLBACK ||
+                    (si->op == IR_JMP && si->src.mode != EA_ABS)) break;
+                if (si->op == IR_RTS) {
+                    sn++;
+                    found_rts = 1;
+                    break;
+                }
+                /* Track whether the callee strictly preserves [A7_at_bsr] (only balanced pushes/pops below A7_at_bsr, zero other writes) */
+                if (stack_pure) {
+                    if ((si->op == IR_MOVE || si->op == IR_PEA) &&
+                        ((si->op == IR_PEA && !ea_uses_a7(&si->src)) ||
+                         (si->op == IR_MOVE && si->dst.mode == EA_PD && si->dst.reg == 7 && !ea_uses_a7(&si->src)))) {
+                        int inc = (si->op == IR_PEA) ? 4 : (si->sz == 1 ? 2 : (int)si->sz);
+                        sp_off -= inc;
+                        if (sp_off < min_sp_off) min_sp_off = sp_off;
+                    } else if ((si->op == IR_MOVE || si->op == IR_MOVEA) &&
+                               si->src.mode == EA_PI && si->src.reg == 7 &&
+                               (si->dst.mode == EA_DN || (si->dst.mode == EA_AN && si->dst.reg != 7))) {
+                        int inc = (si->sz == 1 ? 2 : (int)si->sz);
+                        sp_off += inc;
+                        if (sp_off > 0) stack_pure = 0;
+                    } else if (insn_writes_mem(si) || ea_modifies_a7(&si->src, 0) ||
+                               ea_modifies_a7(&si->dst, si->op != IR_CMP && si->op != IR_CMPA && si->op != IR_TST) ||
+                               (si->op == IR_EXG && (ea_uses_a7(&si->src) || ea_uses_a7(&si->dst)))) {
+                        stack_pure = 0;
+                    }
+                }
+                sn++;
+                if (si->op == IR_BRA || (si->op == IR_JMP && si->src.mode == EA_ABS)) {
+                    if (sfollows >= 2) break;
+                    si->subop = 1;
+                    spc = si->target;
+                    sfollows++;
+                } else {
+                    spc = si->next_pc;
+                }
+            }
+            if (found_rts) {
+                uint32_t ret_pc = in->next_pc;
+                int pure_ok = (stack_pure && sp_off == 0 && min_sp_off >= -64 && st->mode68000 &&
+                               st->win[0].base == 0 && st->win[0].wr && st->win[0].size >= (uint32_t)(-min_sp_off) + 4);
+                in->subop = pure_ok ? 2 : 1;
+                in->imm = pure_ok ? (uint32_t)(-min_sp_off) : 0;
+                memcpy(&blk[n], sub, (size_t)sn * sizeof(m68k_ir_insn_t));
+                n += sn;
+                blk[n - 1].subop = pure_ok ? 2 : 1;
+                blk[n - 1].target = ret_pc;
+                follows++;
+                /* Continue decoding caller at ret_pc if not already visited in this block */
+                int seen_ret = 0;
+                for (int k = 0; k < n; k++) if (blk[k].pc == ret_pc) { seen_ret = 1; break; }
+                uint32_t probe = 0;
+                if (!seen_ret && !(ret_pc & 1) && n < max_insn && code16(st, ret_pc, &probe)) {
+                    pc = ret_pc;
+                    continue;
+                }
+                return n;
+            }
+        }
         switch (in->op) {
-        case IR_BRA: case IR_BSR: case IR_DBCC: case IR_JMP: case IR_JSR: case IR_RTS: return n;   /* IR_BCC continues (extended block) */
+        case IR_BRA: case IR_BSR: case IR_DBCC: case IR_JMP: case IR_JSR: case IR_RTS: case IR_LINEA: case IR_RTE: return n;   /* IR_BCC continues (extended block) */
         default: break;
         }
     }
@@ -417,7 +572,7 @@ const char *m68k_ir_opname(int op)
 {
     static const char *const nm[] = { "nop", "move", "movea", "moveq", "add", "sub", "cmp", "and", "or", "eor", "adda", "suba", "cmpa", "tst", "clr",
         "neg", "not", "ext", "swap", "lea", "pea", "exg", "shift", "bit", "mul", "movem", "link", "unlk", "scc", "bcc", "bra", "bsr", "dbcc", "jmp",
-        "jsr", "rts", "tas", "fallback" };
+        "jsr", "rts", "tas", "linea", "rte", "move_from_sr", "sr_op", "ccr_op", "fallback" };
     return (unsigned)op < sizeof nm / sizeof nm[0] ? nm[op] : "?";
 }
 
@@ -456,6 +611,18 @@ static void insn_flags(const m68k_ir_insn_t *in, unsigned *rd, unsigned *wr, uns
     case IR_BIT: *wr = NZVC_Z; break;
     case IR_BCC: case IR_SCC: *rd = cc_reads(in->cc); break;
     case IR_DBCC: *rd = cc_reads(in->cc); break;
+    case IR_LINEA: case IR_MOVE_FROM_SR: *rd = NZVC_ALL; *rdx = 1; break;
+    case IR_SR_OP:
+        *rd = NZVC_ALL; *rdx = 1;
+        if (in->subop == 0 || ((in->subop == 1 || in->subop == 3) && (in->src.disp & 0x1f)) || (in->subop == 2 && (in->src.disp & 0x1f) != 0x1f)) {
+            *wr = NZVC_ALL; *wrx = 1;
+        }
+        break;
+    case IR_CCR_OP:
+        if (in->subop != 0) { *rd = NZVC_ALL; *rdx = 1; }
+        *wr = NZVC_ALL; *wrx = 1;
+        break;
+    case IR_RTE: *rd = NZVC_ALL; *rdx = 1; *wr = NZVC_ALL; *wrx = 1; break;
     case IR_FALLBACK: *rd = NZVC_ALL; *rdx = 1; *wr = NZVC_ALL; break;   /* the host interpreter reads the CCR from the state and writes it back */
     default: break;
     }
@@ -477,6 +644,6 @@ void m68k_ir_liveness(m68k_ir_insn_t *blk, int n, unsigned flags_live_out, unsig
         live = (live & ~wr) | rd;
         if (wrx) xlive = 0;
         xlive |= rdx;
-        if (in->op == IR_BCC) { live = NZVC_ALL; xlive = 1; }       /* a conditional branch in an extended block is an exit: the taken path may read anything */
+        if (in->op == IR_BCC || (in->op == IR_RTS && in->subop == 1)) { live = NZVC_ALL; xlive = 1; }       /* a conditional branch or guarded RTS exit: taken path may read anything */
     }
 }

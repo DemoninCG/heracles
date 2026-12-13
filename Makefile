@@ -22,6 +22,7 @@ SRC_JIT := \
 
 BUILD   := build
 OBJS    := $(patsubst %.c,$(BUILD)/%.o,$(SRC_CORE) $(SRC_MINEM) $(SRC_JIT))
+DEPS    := $(OBJS:.o=.d)
 
 .PHONY: all clean
 
@@ -32,7 +33,9 @@ heracles: $(OBJS)
 
 $(BUILD)/%.o: %.c
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) $(INCS) -c $< -o $@
+	$(CC) $(CFLAGS) -MMD -MP $(INCS) -c $< -o $@
+
+-include $(DEPS)
 
 clean:
 	rm -rf $(BUILD) heracles
