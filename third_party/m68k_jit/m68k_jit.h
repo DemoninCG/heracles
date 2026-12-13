@@ -29,6 +29,8 @@ extern "C" {
 #define M68K_JIT_MAXINSN   32         /* instructions per block */
 #define M68K_JIT_NWIN      3          /* flat memory windows (pinned host pointers in r14, r13, r12) */
 #define M68K_JIT_DIRTY_PG  1024       /* 4 KB pages tracked per window (a window may be up to 4 MB; larger windows are shrunk by the host) */
+#define M68K_JIT_SMC_SH    4          /* 16-byte inline SMC granularity (256 KB for 4 MB win[0]) */
+#define M68K_JIT_SMC_LINES (M68K_JIT_DIRTY_PG << (12 - M68K_JIT_SMC_SH))
 
 /* CCR in the state, canonical form (what `seto al; lahf; mov [flags], ax` stores, so the JIT needs no conversion on the hot path):
  *   bit 0  V   (host OF)      bit 8  C  (host CF)      bit 14  Z  (host ZF)      bit 15  N  (host SF)
@@ -94,6 +96,7 @@ typedef struct m68k_jit_state {
     uint8_t dirty[M68K_JIT_NWIN][M68K_JIT_DIRTY_PG];   /* 1 per 4 KB page of a window that translated code was read from (JIT-owned) */
     uint64_t stat[16];             /* counters (JIT-owned): blocks, insns translated, fallbacks, flushes, tail exits, cold reads/writes ... */
     uint8_t  scratch[128];         /* JIT-owned: cold-path register save area */
+    uint8_t  dirty16[M68K_JIT_NWIN][M68K_JIT_SMC_LINES]; /* 1 per 16-byte line holding translated code */
 } m68k_jit_state_t;
 
 /* ---- return values of m68k_jit_run ---- */

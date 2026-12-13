@@ -25,15 +25,24 @@ Rather than optimizing an existing GUI/interpreter emulator like Mini vMac (whic
 * **ROM:** **128 KB** Mac Plus ROM (`0x400000–0x41FFFF`, overlaid at `0x000000` at reset)
 * **Peripherals:** 6522 VIA (VBL, 1 Hz clock, T1/T2 timers, RTC/PRAM, keyboard), 8530 SCC (mouse quadrature, serial), 512×342 1-bit monochrome framebuffer, disk storage (`.Sony` high-level driver initially; IWM/SCSI if required), audio stubbed headlessly.
 
-## Performance Targets (Host: AMD Ryzen 5 4600H, Zen 2 @ 4.0 GHz)
+## Performance Targets & Current Status (Host: AMD Ryzen 5 4600H, Zen 2 @ 4.0 GHz)
 
-| Milestone / Reference | Compute-Bound Speed (1 core) | Notes |
-|---|---:|---|
-| Stock MAME `macplus` | ~9× (idle) | Reference oracle |
-| Optimized MAME (`mame-macplus`) | ~20× (idle) | Reference oracle |
-| Headless Mini vMac 37.03 | ~50× (~170× idle) | Interpreter ceiling (`MINEM68K`) |
-| **Heracles Practical Target** | **1,000×–1,500×** | Optimizing x86-64 JIT + event-driven thin Mac Plus |
-| **Heracles Ultimate Goal** | **2,500×** | Theoretical single-core ceiling (~1.5–2.0 host cycles / 68k insn) |
+| Milestone / Reference | Compute-Bound Speed (1 core) | Idle / Desktop Speed | Notes |
+|---|---:|---:|---|
+| Stock MAME `macplus` | — | ~9× | Reference oracle |
+| Optimized MAME (`mame-macplus`) | — | ~20× | Reference oracle |
+| Headless Mini vMac 37.03 | ~50× | ~170× | Interpreter ceiling (`MINEM68K`) |
+| **Heracles Phase 0 (`--core interp`)** | **~107×** | **~123×** | Exact 68000 oracle, verified |
+| **Heracles Phase 1 (`--core jit`, current)** | **~318×** | **~293×–648×** | Bit-identical to `interp`; pre-Phase-2 JIT |
+| **Heracles Practical Target (Phase 2)** | **1,000×–1,500×** | **1,000×+** | A-line/SR fast paths, pinned `A7`, reg cache, per-site `RTS` |
+| **Heracles Ultimate Goal** | **2,500×** | — | Theoretical single-core ceiling (~2.45 host cycles / 68k insn) |
+
+## Quick Start
+
+```bash
+make -j4
+python3 tests/bench_macplus.py --cores interp,jit --ticks 3600
+```
 
 ## Documentation Index
 

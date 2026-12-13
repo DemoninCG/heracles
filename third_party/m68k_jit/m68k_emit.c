@@ -34,7 +34,8 @@
 #define OFF_FLUSHREQ ((int32_t)offsetof(m68k_jit_state_t, jit_flush_req))
 #define OFF_POISON   ((int32_t)offsetof(m68k_jit_state_t, poisoned))
 #define OFF_WINPTR(w) ((int32_t)(offsetof(m68k_jit_state_t, win) + (w) * sizeof(m68k_jit_win_t) + offsetof(m68k_jit_win_t, ptr)))
-#define OFF_DIRTY(w) ((int32_t)(offsetof(m68k_jit_state_t, dirty) + (w) * M68K_JIT_DIRTY_PG))
+#define OFF_DIRTY(w)   ((int32_t)(offsetof(m68k_jit_state_t, dirty) + (w) * M68K_JIT_DIRTY_PG))
+#define OFF_DIRTY16(w) ((int32_t)(offsetof(m68k_jit_state_t, dirty16) + (w) * M68K_JIT_SMC_LINES))
 #define OFF_SCR(i)   ((int32_t)(offsetof(m68k_jit_state_t, scratch) + 8 * (i)))
 #define POISON_VALUE 0x40000000
 
@@ -69,8 +70,19 @@ struct m68k_jit {
     patch_t *ppool; int pn, pcap;
     uint64_t stat[16];
     uint8_t win_has_code[M68K_JIT_NWIN]; /* 1 if any block has been translated from writable window w (0 => omit inline SMC dirty-page check) */
+    uint8_t *code_bmp;                   /* 1 bit per 2-byte guest word in 24-bit space (1 MB): exact SMC overlap check */
     struct { uint8_t *entry; uint32_t pc; uint16_t n; } *blk; int nblk, blkcap;   /* the profiler's view of the translated blocks */
 };
+
+static int jit_smc_overlap(const m68k_jit_t *j, uint32_t addr, uint32_t sz)
+{
+    uint32_t a0 = (addr & 0x00FFFFFFu) >> 1;
+    uint32_t a1 = ((addr + sz - 1) & 0x00FFFFFFu) >> 1;
+    for (uint32_t w = a0; w <= a1; w++) {
+        if (j->code_bmp[w >> 3] & (uint8_t)(1u << (w & 7))) return 1;
+    }
+    return 0;
+}
 
 /* ---- JIT_PROF=1: a SIGPROF sampler over the host rip: where does the time go (translated blocks / cold code / stubs / the host) ---- */
 static m68k_jit_t *g_prof_j;
@@ -367,8 +379,8 @@ static void emit_write(E_t *E, int sz, int ar, int vreg, int hint)
         x_jcc_l(a, CC_AE, nw > 1 ? &Lc[1] : &Lgen, 0);
         if (E->j->win_has_code[ws[0]]) {
             x_mov_rr(a, 4, RDX, RCX);
-            x_shift_ri(a, X_SHR, 4, RDX, 12);
-            x_alu_mi(a, X_CMP, 1, XMX(RBX, RDX, 0, OFF_DIRTY(ws[0])), 0);
+            x_shift_ri(a, X_SHR, 4, RDX, M68K_JIT_SMC_SH);
+            x_alu_mi(a, X_CMP, 1, XMX(RBX, RDX, 0, OFF_DIRTY16(ws[0])), 0);
             x_jcc_l(a, CC_NE, &Lsmc, 0);
         }
         mem_store(E, sz, win_mem(E, ws[0], RCX, 0), vreg);
@@ -382,8 +394,8 @@ static void emit_write(E_t *E, int sz, int ar, int vreg, int hint)
         x_jcc_l(c, CC_AE, k + 1 < nw ? &Lc[k + 1] : &Lgen, 0);
         if (E->j->win_has_code[ws[k]]) {
             x_mov_rr(c, 4, RDX, RCX);
-            x_shift_ri(c, X_SHR, 4, RDX, 12);
-            x_alu_mi(c, X_CMP, 1, XMX(RBX, RDX, 0, OFF_DIRTY(ws[k])), 0);
+            x_shift_ri(c, X_SHR, 4, RDX, M68K_JIT_SMC_SH);
+            x_alu_mi(c, X_CMP, 1, XMX(RBX, RDX, 0, OFF_DIRTY16(ws[k])), 0);
             x_jcc_l(c, CC_NE, &Lsmc, 0);
         }
         mem_store(E, sz, win_mem(E, ws[k], RCX, 0), vreg);
@@ -424,7 +436,7 @@ static void emit_write_c(E_t *E, int sz, uint32_t addr, int vreg)
             return;
         }
         x64_label Ldone, Lsmc; x_label_init(&Ldone); x_label_init(&Lsmc);
-        x_alu_mi(a, X_CMP, 1, XM(RBX, OFF_DIRTY(w) + (int32_t)((addr - E->st->win[w].base) >> 12)), 0);
+        x_alu_mi(a, X_CMP, 1, XM(RBX, OFF_DIRTY16(w) + (int32_t)((addr - E->st->win[w].base) >> M68K_JIT_SMC_SH)), 0);
         x_jcc_l(a, CC_NE, &Lsmc, 0);
         mem_store(E, sz, win_mem(E, w, -1, (int32_t)(addr - E->st->win[w].base)), vreg);
         x_label_bind(a, &Ldone);
@@ -1138,7 +1150,8 @@ static void emit_fallback(E_t *E, const m68k_ir_insn_t *in)
 static int mark_dirty(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t from, uint32_t to) /* bytes [from, to) hold translated code; returns 1 if a writable window gained code for the first time */
 {
     int promoted = 0;
-    for (uint32_t p = from & ~0xfffu; p < to; p += 0x1000) {
+    uint32_t lo = (from >= 3) ? (from - 3) : 0;
+    for (uint32_t p = lo & ~0xfffu; p < to; p += 0x1000) {
         for (int w = 0; w < M68K_JIT_NWIN; w++) {
             const m68k_jit_win_t *m = &st->win[w];
             uint32_t off = (p & st->addr_mask) - m->base;
@@ -1150,6 +1163,22 @@ static int mark_dirty(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t from, uint32
             }
         }
         if (p + 0x1000 < p) break;
+    }
+    uint32_t ln_step = 1u << M68K_JIT_SMC_SH;
+    for (uint32_t p = lo & ~(ln_step - 1); p < to; p += ln_step) {
+        for (int w = 0; w < M68K_JIT_NWIN; w++) {
+            const m68k_jit_win_t *m = &st->win[w];
+            uint32_t off = (p & st->addr_mask) - m->base;
+            if (m->size && off < m->size) {
+                st->dirty16[w][off >> M68K_JIT_SMC_SH] = 1;
+                break;
+            }
+        }
+        if (p + ln_step < p) break;
+    }
+    for (uint32_t a = from & ~1u; a < to; a += 2) {
+        uint32_t word = (a & 0x00FFFFFFu) >> 1;
+        j->code_bmp[word >> 3] |= (uint8_t)(1u << (word & 7));
     }
     return promoted;
 }
@@ -1360,6 +1389,7 @@ static void emit_stubs(m68k_jit_t *j, m68k_jit_state_t *unused)
             x_mov_rm(a, 8, RDI, XM(RBX, OFF_CTX));
             x_mov_rr(a, 4, RSI, RCX);
             if (wr) {
+                if (smc) x_mov_mr(a, 8, XM(RBX, OFF_SCR(7)), RCX);
                 if (k == 0) x_movzx_rr(a, 4, 1, RDX, RDX); else if (k == 1) x_movzx_rr(a, 4, 2, RDX, RDX);
                 x_call_m(a, XM(RBX, OFF_WR(k)));
             } else x_call_m(a, XM(RBX, OFF_RD(k)));
@@ -1376,8 +1406,17 @@ static void emit_stubs(m68k_jit_t *j, m68k_jit_state_t *unused)
                 x_label_bind(a, &Lq);
             }
             x_mov_rr(a, 4, R15, RCX);
-            if (smc) {                                          /* poison icount once: the next block entry fails its check and leaves for C, which flushes */
+            if (smc) {                                          /* exact 2-byte word SMC check */
                 x64_label Lp; x_label_init(&Lp);
+                x_alu_ri(a, X_SUB, 8, RSP, 8);
+                x_mov_ri(a, 8, RDI, (uint64_t)(uintptr_t)j);
+                x_mov_rm(a, 4, RSI, XM(RBX, OFF_SCR(7)));
+                x_mov_ri(a, 4, RDX, (uint32_t)(1u << k));
+                x_mov_ri(a, 8, RAX, (uint64_t)(uintptr_t)jit_smc_overlap);
+                x_call_r(a, RAX);
+                x_alu_ri(a, X_ADD, 8, RSP, 8);
+                x_test_rr(a, 4, RAX, RAX);
+                x_jcc_l(a, CC_E, &Lp, 0);
                 x_mov_mi(a, 4, XM(RBX, OFF_FLUSHREQ), 1);
                 x_alu_mi(a, X_CMP, 4, XM(RBX, OFF_POISON), 0);
                 x_jcc_l(a, CC_NE, &Lp, 0);
@@ -1410,6 +1449,8 @@ m68k_jit_t *m68k_jit_create(void)
     if (j->buf == MAP_FAILED) { free(j); return NULL; }
     j->jtab = mmap(NULL, (size_t)JT_PAGES * sizeof(uint64_t *), PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
     if (j->jtab == MAP_FAILED) { munmap(j->buf, BUF_BYTES); free(j); return NULL; }
+    j->code_bmp = calloc(1u << 20, 1);
+    if (!j->code_bmp) { munmap(j->jtab, (size_t)JT_PAGES * sizeof(uint64_t *)); munmap(j->buf, BUF_BYTES); free(j); return NULL; }
     j->hot.p = j->buf; j->hot.end = j->buf + BUF_BYTES - COLD_BYTES;
     j->cold.p = j->buf + BUF_BYTES - COLD_BYTES; j->cold.end = j->buf + BUF_BYTES;
     j->cold_start = j->cold.p;
@@ -1428,7 +1469,7 @@ void m68k_jit_destroy(m68k_jit_t *j)
 {
     if (!j) return;
     for (int i = 0; i < j->npt; i++) free(j->pt_list[i]);
-    free(j->pt_list); free(j->pt_page); free(j->ppool);
+    free(j->pt_list); free(j->pt_page); free(j->ppool); free(j->code_bmp);
     munmap(j->jtab, (size_t)JT_PAGES * sizeof(uint64_t *));
     munmap(j->buf, BUF_BYTES);
     free(j);
@@ -1442,10 +1483,16 @@ static void jit_flush_internal(m68k_jit_t *j, m68k_jit_state_t *st, int reset_wh
     memset(j->phash, 0xff, sizeof j->phash);
     j->pn = 0;
     j->hot.p = j->hot_start; j->cold.p = j->cold_start;
-    if (st->page_dirty)
-        for (int w = 0; w < M68K_JIT_NWIN; w++)
-            for (uint32_t i = 0; i < M68K_JIT_DIRTY_PG; i++)
-                if (st->dirty[w][i]) st->page_dirty[((st->win[w].base >> 12) + i) & 0xfffff] = 0;
+    for (int w = 0; w < M68K_JIT_NWIN; w++) {
+        for (uint32_t i = 0; i < M68K_JIT_DIRTY_PG; i++) {
+            if (st->dirty[w][i]) {
+                uint32_t pg = ((st->win[w].base >> 12) + i) & 0xfffff;
+                if (st->page_dirty) st->page_dirty[pg] = 0;
+                memset(&st->dirty16[w][i << (12 - M68K_JIT_SMC_SH)], 0, 1u << (12 - M68K_JIT_SMC_SH));
+                memset(&j->code_bmp[(pg & 0xfff) << 8], 0, 256);
+            }
+        }
+    }
     memset(st->dirty, 0, sizeof st->dirty);
     if (reset_whc) memset(j->win_has_code, 0, sizeof j->win_has_code);
     st->jit_flush_req = 0;

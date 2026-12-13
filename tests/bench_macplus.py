@@ -85,12 +85,15 @@ def run_suite(core, compute_ticks=3600, idle_ticks=3600, jit_stats=None):
     idle_crc = s.cmd(f"SNAP /tmp/opencode/h_idle_{core}.pbm")
     idle_x = (idle_ticks / TICK_HZ) / dt_idle
 
-    # 4. Compute-bound benchmark: set Level 12 (infinite/deep) and play h2h4 + Return
+    # 4. Compute-bound benchmark: Cmd+L -> Level 12 (1 move in 6000 min), play 1. h2h4 (book) + 2. a2a4 (out of book!)
     s.cmd("LOAD 0")
-    s.menu_item(124)                      # Playing -> Play Level...
-    s.click(157, 77 + 20 * 11)            # Level 12 (Infinite)
+    s.cmd("KEY 55 1"); s.run(6); s.cmd("KEY 37 1"); s.run(6)
+    s.cmd("KEY 37 0"); s.run(6); s.cmd("KEY 55 0"); s.run(30)
+    s.click(157, 77 + 20 * 11)            # Level 12 (1 move in 6000 min)
     s.click(295, 325)                     # OK
-    s.type_keys([4, 19, 4, 21, 36])       # h2h4 + Return
+    s.type_keys([4, 19, 4, 21, 36])       # 1. h2h4 + Return
+    s.run(240)                            # let book reply (1... e7-e5) finish
+    s.type_keys([0, 19, 0, 21, 36])       # 2. a2a4 + Return -> forces deep 68000 search!
     s.run(60)                             # settle into deep search
 
     t0 = time.monotonic()
