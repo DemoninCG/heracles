@@ -1,0 +1,7 @@
+build/
+heracles
+*.o
+*.pbm
+*.png
+__pycache__/
+*.pyc

@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Heracles Mac Plus 4 MB Benchmark & Parity Suite (Idle + Compute-Bound + Save-States)."""
+import argparse
+import os
+import subprocess
+import sys
+import time
+
+ROM = "/home/corban/minivmac-work/bin/vMac.ROM"
+DISK = "/home/corban/chessmaster/eval/runs/anchor_rr_chess/cm2000macii_gate_01dec/sys6/game.dc42"
+TICK_HZ = 60.14742
+
+
+class Session:
+    def __init__(self, core="jit", env_extra=None):
+        env = os.environ.copy()
+        if env_extra:
+            env.update(env_extra)
+        self.p = subprocess.Popen(
+            ["./heracles", "--rom", ROM, "--disk", DISK, "--core", core, "--ctl"],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            text=True, env=env,
+        )
+
+    def cmd(self, s):
+        self.p.stdin.write(s + "\n")
+        self.p.stdin.flush()
+        return self.p.stdout.readline().strip()
+
+    def run(self, ticks):
+        return self.cmd(f"RUN {ticks}")
+
+    def click(self, x, y, hold=6, settle=20):
+        self.cmd(f"MOUSE {x} {y}")
+        self.run(4)
+        self.cmd("BUTTON 1")
+        self.run(hold)
+        self.cmd("BUTTON 0")
+        self.run(settle)
+
+    def menu_item(self, y):
+        self.cmd("MOUSE 66 9")
+        self.run(6)
+        self.cmd("BUTTON 1")
+        self.run(12)
+        self.cmd(f"MOUSE 66 {y}")
+        self.run(12)
+        self.cmd("BUTTON 0")
+        self.run(45)
+
+    def type_keys(self, keycodes):
+        for kc in keycodes:
+            self.cmd(f"KEY {kc} 1")
+            self.run(6)
+            self.cmd(f"KEY {kc} 0")
+            self.run(6)
+
+    def close(self):
+        self.cmd("QUIT")
+        self.p.wait()
+        return self.p.stderr.read()
+
+
+def run_suite(core, compute_ticks=3600, idle_ticks=3600, jit_stats=None):
+    env = {"JIT_STATS": str(jit_stats)} if jit_stats else None
+    s = Session(core=core, env_extra=env)
+
+    # 1. Boot to Chessmaster 2000 board
+    s.run(1800)
+
+    # 2. Save-state determinism test
+    r_save = s.cmd("SAVE 0")
+    s.run(300)
+    c1 = s.cmd("SNAP /tmp/opencode/h_snap1.pbm")
+    r_load = s.cmd("LOAD 0")
+    s.run(300)
+    c2 = s.cmd("SNAP /tmp/opencode/h_snap2.pbm")
+    assert c1 == c2, f"[{core}] Save-state mismatch: {c1} != {c2}"
+
+    # 3. Idle / Toolbox-heavy benchmark (from clean post-boot snapshot)
+    s.cmd("LOAD 0")
+    t0 = time.monotonic()
+    s.run(idle_ticks)
+    dt_idle = time.monotonic() - t0
+    idle_crc = s.cmd(f"SNAP /tmp/opencode/h_idle_{core}.pbm")
+    idle_x = (idle_ticks / TICK_HZ) / dt_idle
+
+    # 4. Compute-bound benchmark: set Level 12 (infinite/deep) and play h2h4 + Return
+    s.cmd("LOAD 0")
+    s.menu_item(124)                      # Playing -> Play Level...
+    s.click(157, 77 + 20 * 11)            # Level 12 (Infinite)
+    s.click(295, 325)                     # OK
+    s.type_keys([4, 19, 4, 21, 36])       # h2h4 + Return
+    s.run(60)                             # settle into deep search
+
+    t0 = time.monotonic()
+    s.run(compute_ticks)
+    dt_comp = time.monotonic() - t0
+    comp_crc = s.cmd(f"SNAP /tmp/opencode/h_comp_{core}.pbm")
+    comp_x = (compute_ticks / TICK_HZ) / dt_comp
+
+    stderr = s.close()
+    print(f"[{core:6s}] save={r_save} load={r_load} | "
+          f"IDLE({idle_ticks}t): {dt_idle:.4f}s ({idle_x:6.1f}x) {idle_crc} | "
+          f"COMPUTE({compute_ticks}t): {dt_comp:.4f}s ({comp_x:6.1f}x) {comp_crc}")
+    if stderr.strip():
+        print(stderr.strip())
+    return idle_crc, comp_crc, idle_x, comp_x
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cores", default="interp,jit")
+    ap.add_argument("--ticks", type=int, default=3600)
+    ap.add_argument("--jit-stats", type=int, default=0)
+    args = ap.parse_args()
+
+    results = {}
+    for c in args.cores.split(","):
+        c = c.strip()
+        if c:
+            results[c] = run_suite(c, compute_ticks=args.ticks, idle_ticks=args.ticks,
+                                   jit_stats=(args.jit_stats if c == "jit" else 0))
+
+    if "interp" in results and "jit" in results:
+        assert results["interp"][0] == results["jit"][0], "IDLE CRC MISMATCH!"
+        assert results["interp"][1] == results["jit"][1], "COMPUTE CRC MISMATCH!"
+        print("PARITY CHECK: PASS (bit-identical idle & compute framebuffers)")
+
+
+if __name__ == "__main__":
+    main()

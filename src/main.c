@@ -1,0 +1,232 @@
+#include "heracles.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+static double wall_now(void)
+{
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9;
+}
+
+static uint32_t fb_crc32(const uint8_t *p, size_t n)
+{
+    uint32_t c = 0xFFFFFFFFu;
+    for (size_t i = 0; i < n; i++) {
+        c ^= p[i];
+        for (int b = 0; b < 8; b++) c = (c >> 1) ^ (0xEDB88320u & (0u - (c & 1u)));
+    }
+    return ~c;
+}
+
+static void usage(const char *prog)
+{
+    fprintf(stderr,
+        "Usage: %s --rom <vMac.ROM> [--disk <img.dc42|dsk>] [--core jit|interp]\n"
+        "          [--ticks <N>] [--bench <T1> <T2>] [--snap <out.pbm>] [--ctl]\n", prog);
+}
+
+static void run_ctl(macplus_t *m)
+{
+    macplus_snap_t *snaps[16] = { 0 };
+    char line[512];
+    while (fgets(line, sizeof(line), stdin)) {
+        char cmd[32];
+        if (sscanf(line, "%31s", cmd) != 1) continue;
+        if (strcmp(cmd, "QUIT") == 0) {
+            printf("@@ OK\n"); fflush(stdout);
+            break;
+        } else if (strcmp(cmd, "SAVE") == 0) {
+            unsigned slot = 0;
+            if (sscanf(line, "%*s %u", &slot) == 1 && slot < 16) {
+                double t0 = wall_now();
+                macplus_snap_destroy(snaps[slot]);
+                snaps[slot] = macplus_snap_create(m);
+                double ms = (wall_now() - t0) * 1000.0;
+                printf("@@ OK %.3fms\n", ms);
+            } else {
+                printf("@@ ERR\n");
+            }
+            fflush(stdout);
+        } else if (strcmp(cmd, "LOAD") == 0) {
+            unsigned slot = 0;
+            if (sscanf(line, "%*s %u", &slot) == 1 && slot < 16 && snaps[slot]) {
+                double t0 = wall_now();
+                macplus_snap_restore(m, snaps[slot]);
+                double ms = (wall_now() - t0) * 1000.0;
+                printf("@@ OK %.3fms\n", ms);
+            } else {
+                printf("@@ ERR\n");
+            }
+            fflush(stdout);
+        } else if (strcmp(cmd, "RUN") == 0) {
+            unsigned n = 0;
+            if (sscanf(line, "%*s %u", &n) == 1) {
+                macplus_run_ticks(m, n);
+            }
+            printf("@@ OK %.6f %llu\n", macplus_time_sec(m), (unsigned long long)macplus_ticks(m));
+            fflush(stdout);
+        } else if (strcmp(cmd, "TIME") == 0) {
+            printf("@@ %.6f %llu %llu\n", macplus_time_sec(m),
+                   (unsigned long long)macplus_ticks(m),
+                   (unsigned long long)macplus_cycles(m));
+            fflush(stdout);
+        } else if (strcmp(cmd, "PEEK") == 0) {
+            unsigned addr = 0, len = 0;
+            if (sscanf(line, "%*s %x %u", &addr, &len) == 2 && len <= 4096) {
+                fputs("@@ ", stdout);
+                for (unsigned i = 0; i < len; i++) printf("%02X", macplus_peek8(m, addr + i));
+                fputc('\n', stdout); fflush(stdout);
+            } else {
+                printf("@@ ERR\n"); fflush(stdout);
+            }
+        } else if (strcmp(cmd, "POKE") == 0) {
+            unsigned addr = 0, val = 0;
+            if (sscanf(line, "%*s %x %x", &addr, &val) == 2) {
+                macplus_poke8(m, addr, (uint8_t)val);
+                printf("@@ OK\n");
+            } else {
+                printf("@@ ERR\n");
+            }
+            fflush(stdout);
+        } else if (strcmp(cmd, "SNAP") == 0) {
+            char path[384];
+            if (sscanf(line, "%*s %383s", path) == 1 && macplus_save_pbm(m, path) == 0) {
+                printf("@@ OK %08X\n", fb_crc32(macplus_framebuffer(m), MACPLUS_SCREEN_BYTES));
+            } else {
+                printf("@@ ERR\n");
+            }
+            fflush(stdout);
+        } else if (strcmp(cmd, "KEY") == 0) {
+            int code = 0, down = 0;
+            if (sscanf(line, "%*s %d %d", &code, &down) == 2) {
+                macplus_key_event(m, code, down != 0);
+                printf("@@ OK\n");
+            } else {
+                printf("@@ ERR\n");
+            }
+            fflush(stdout);
+        } else if (strcmp(cmd, "MOUSE") == 0) {
+            int x = 0, y = 0;
+            if (sscanf(line, "%*s %d %d", &x, &y) == 2) {
+                macplus_mouse_pos(m, x, y);
+                printf("@@ OK\n");
+            } else {
+                printf("@@ ERR\n");
+            }
+            fflush(stdout);
+        } else if (strcmp(cmd, "BUTTON") == 0) {
+            int down = 0;
+            if (sscanf(line, "%*s %d", &down) == 1) {
+                macplus_mouse_button(m, down != 0);
+                printf("@@ OK\n");
+            } else {
+                printf("@@ ERR\n");
+            }
+            fflush(stdout);
+        } else {
+            printf("@@ ERR unknown\n"); fflush(stdout);
+        }
+    }
+    for (int i = 0; i < 16; i++) macplus_snap_destroy(snaps[i]);
+}
+
+int main(int argc, char **argv)
+{
+    const char *rom_path = NULL;
+    const char *disk_paths[MACPLUS_MAX_DRIVES];
+    int ndisks = 0;
+    const char *snap_path = NULL;
+    macplus_core_t core = CORE_JIT;
+    uint32_t run_ticks = 0;
+    uint32_t bench_t1 = 0, bench_t2 = 0;
+    bool ctl_mode = false;
+
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "--rom") == 0 && i + 1 < argc) {
+            rom_path = argv[++i];
+        } else if (strcmp(argv[i], "--disk") == 0 && i + 1 < argc) {
+            if (ndisks < MACPLUS_MAX_DRIVES) disk_paths[ndisks++] = argv[++i];
+        } else if (strcmp(argv[i], "--core") == 0 && i + 1 < argc) {
+            const char *c = argv[++i];
+            if (strcmp(c, "interp") == 0) core = CORE_INTERP;
+            else if (strcmp(c, "jit") == 0) core = CORE_JIT;
+            else { usage(argv[0]); return 1; }
+        } else if (strcmp(argv[i], "--ticks") == 0 && i + 1 < argc) {
+            run_ticks = (uint32_t)strtoul(argv[++i], NULL, 0);
+        } else if (strcmp(argv[i], "--bench") == 0 && i + 2 < argc) {
+            bench_t1 = (uint32_t)strtoul(argv[++i], NULL, 0);
+            bench_t2 = (uint32_t)strtoul(argv[++i], NULL, 0);
+        } else if (strcmp(argv[i], "--snap") == 0 && i + 1 < argc) {
+            snap_path = argv[++i];
+        } else if (strcmp(argv[i], "--ctl") == 0) {
+            ctl_mode = true;
+        } else {
+            usage(argv[0]);
+            return 1;
+        }
+    }
+
+    if (!rom_path) {
+        usage(argv[0]);
+        return 1;
+    }
+
+    macplus_t *m = macplus_create(core);
+    if (!m) {
+        fprintf(stderr, "heracles: macplus_create failed\n");
+        return 1;
+    }
+    if (macplus_load_rom(m, rom_path) != 0) {
+        fprintf(stderr, "heracles: failed to load ROM '%s' (expected 128 KB)\n", rom_path);
+        macplus_destroy(m);
+        return 1;
+    }
+    for (int i = 0; i < ndisks; i++) {
+        if (macplus_insert_disk(m, disk_paths[i], false) < 0) {
+            fprintf(stderr, "heracles: failed to load disk '%s'\n", disk_paths[i]);
+            macplus_destroy(m);
+            return 1;
+        }
+    }
+    macplus_reset(m);
+
+    if (ctl_mode) {
+        run_ctl(m);
+    } else if (bench_t2 > 0) {
+        double t0 = wall_now();
+        macplus_run_ticks(m, bench_t1);
+        double t1 = wall_now();
+        macplus_run_ticks(m, bench_t2);
+        double t2 = wall_now();
+        double emu1 = (double)bench_t1 / MACPLUS_TICK_HZ;
+        double emu2 = (double)bench_t2 / MACPLUS_TICK_HZ;
+        double dt1 = t1 - t0, dt2 = t2 - t1;
+        uint32_t crc = fb_crc32(macplus_framebuffer(m), MACPLUS_SCREEN_BYTES);
+        printf("core=%s warmup=%.2fs_emu(%.4fs_wall, %.1fx) bench=%.2fs_emu(%.4fs_wall, %.1fx) fb_crc=%08X\n",
+               core == CORE_JIT ? "jit" : "interp",
+               emu1, dt1, dt1 > 0 ? emu1 / dt1 : 0.0,
+               emu2, dt2, dt2 > 0 ? emu2 / dt2 : 0.0,
+               crc);
+    } else if (run_ticks > 0) {
+        double t0 = wall_now();
+        macplus_run_ticks(m, run_ticks);
+        double dt = wall_now() - t0;
+        double emu = (double)run_ticks / MACPLUS_TICK_HZ;
+        uint32_t crc = fb_crc32(macplus_framebuffer(m), MACPLUS_SCREEN_BYTES);
+        printf("core=%s ticks=%u emu=%.2fs wall=%.4fs speed=%.1fx fb_crc=%08X\n",
+               core == CORE_JIT ? "jit" : "interp",
+               run_ticks, emu, dt, dt > 0 ? emu / dt : 0.0, crc);
+    }
+
+    if (snap_path) {
+        if (macplus_save_pbm(m, snap_path) != 0) {
+            fprintf(stderr, "heracles: failed to write snap '%s'\n", snap_path);
+        }
+    }
+
+    macplus_destroy(m);
+    return 0;
+}
