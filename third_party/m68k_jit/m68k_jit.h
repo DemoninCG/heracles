@@ -26,9 +26,17 @@
 extern "C" {
 #endif
 
-#define M68K_JIT_MAXINSN   32         /* instructions per block */
+#define M68K_JIT_MAXINSN   64         /* instructions per block */
 #define M68K_JIT_NWIN      3          /* flat memory windows (pinned host pointers in r14, r13, r12) */
 #define M68K_JIT_DIRTY_PG  1024       /* 4 KB pages tracked per window (a window may be up to 4 MB; larger windows are shrunk by the host) */
+
+/* Optional Tier 2 relaxation bitmask in m68k_jit_state_t.tier2_flags (0 = strict Tier 1 bit-exact mode) */
+#define M68K_JIT_T2_RELAX_SLICE  (1u << 0)  /* test r15d,r15d instead of cmp r15d,S; eliminates interpreter tail exits */
+#define M68K_JIT_T2_NO_ALIGN     (1u << 1)  /* omit 68000 odd-address checks on flat RAM/ROM + hoist word/long D8IX */
+#define M68K_JIT_T2_STATIC_CYC   (1u << 2)  /* drop dynamic MUL/SHIFT/BIT/SCC cycle deltas (use calibrated static averages) */
+#define M68K_JIT_T2_FAST_SMC     (1u << 3)  /* omit inline RAM-store dirty[] probes (host invalidates on disk/trap writes) */
+#define M68K_JIT_T2_HLE_BLOCKMV  (1u << 4)  /* exit A-line _BlockMove (0xA02E/0xA22E) to native host HLE handler */
+#define M68K_JIT_T2_IDLE_HOOK    (1u << 5)  /* exit event-poll traps (0xA970/0xA971/0xA860) to host idle-skip detector */
 
 /* CCR in the state, canonical form (what `seto al; lahf; mov [flags], ax` stores, so the JIT needs no conversion on the hot path):
  *   bit 0  V   (host OF)      bit 8  C  (host CF)      bit 14  Z  (host ZF)      bit 15  N  (host SF)
@@ -90,8 +98,10 @@ typedef struct m68k_jit_state {
     int32_t stamp_precharge;       /* nonzero: the icount a bus callback sees already includes the current instruction's base cost (the interpreter pre-charges it) */
     uint32_t sr_hi;                /* upper byte of SR: (T1<<15)|(S<<13)|(intmask<<8), synced by host when fast_sys != 0 */
     uint32_t fast_sys;             /* nonzero: inline 68000 Supervisor A-line traps, SR/CCR ops, and RTE */
+    uint32_t tier2_flags;          /* optional Tier 2 relaxation bitmask (0 = strict Tier 1 exact mode) */
     const uint8_t *ipl_ptr;        /* host pointer to current external IPL byte (0..7), required when fast_sys != 0 */
     const uint8_t *code_bmp;       /* JIT-owned pointer to exact 2-byte-word SMC bitmap (1 MB + pad) for inline cold-path filtering */
+    uint8_t       *jbuf;           /* JIT-owned pointer to j->buf (for restoring R12 after 6th/7th RC slot in self-loops) */
     uint16_t ccr_to_jf[16];        /* LUT mapping 4-bit NZVC (bits 3..0) -> canonical 16-bit flags */
     uint8_t  ah_to_nzc[256];       /* LUT mapping LAHF high byte -> CCR N|Z|C bits (bits 3,2,0) */
 

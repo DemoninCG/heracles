@@ -392,7 +392,14 @@ static int decode_one(cur_t *c, uint32_t op, m68k_ir_insn_t *in)
         return 1;
     }
     case 0xa:
-        if (c->st->fast_sys && m68000) { in->op = IR_LINEA; return 1; }
+        if (c->st->fast_sys && m68000) {
+            const uint32_t t2 = c->st->tier2_flags;
+            if ((t2 & (M68K_JIT_T2_HLE_BLOCKMV | M68K_JIT_T2_FAST_SMC)) && (op == 0xA02Eu || op == 0xA22Eu)) return 0;
+            if ((t2 & M68K_JIT_T2_FAST_SMC) && (op == 0xA9F0u || op == 0xA9F1u || op == 0xA047u || op == 0xA247u || op == 0xA647u)) return 0;
+            if ((t2 & M68K_JIT_T2_IDLE_HOOK) && (op == 0xA970u || op == 0xA971u || op == 0xA860u)) return 0;
+            in->op = IR_LINEA;
+            return 1;
+        }
         return 0;
     default:                                                               /* line F */
         return 0;

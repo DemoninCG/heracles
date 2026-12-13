@@ -13,14 +13,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
 
 /* Required by third_party/minem/cfg/CNFUDPIC.h */
 double HdlMultD = 1.0;
 
 struct macplus {
     macplus_core_t core;
-    uint8_t       *ram;           /* 4 MB */
-    uint8_t       *rom;           /* 128 KB */
+    macplus_opts_t opts;
+    uint8_t       *mem;           /* contiguous 4 MB RAM + 128 KB ROM */
+    uint8_t       *ram;           /* 4 MB (mem + 0) */
+    uint8_t       *rom;           /* 128 KB (mem + 4 MB) */
     bool           rom_loaded;
     bool           overlay;
 
@@ -38,6 +41,8 @@ struct macplus {
     int            mouse_dx, mouse_dy;
 
     /* Scheduler / clock state */
+    uint64_t       cycles_per_tick;
+    uint64_t       cycles_per_sec;
     uint64_t       total_cycles;  /* exact cycle count at start of current slice */
     uint64_t       slice_start_cyc;
     int64_t        slice_budget;  /* cycles given to current CPU slice */
@@ -46,6 +51,16 @@ struct macplus {
     uint64_t       next_vbl_cyc;
     uint64_t       next_rtc_cyc;
     bool           resync_req;
+
+    /* Tier 2 idle-skip & HLE state */
+    uint64_t       idle_poll_tick;
+    uint64_t       idle_poll_cyc;
+    uint32_t       idle_poll_cnt;
+    uint32_t       idle_streak;
+    bool           idle_skipped_this_tick;
+    uint64_t       idle_wake_until;
+    uint64_t       stat_idle_skips;
+    uint64_t       stat_hle_blockmv;
 
     /* MINEM68K interface */
     ui3b           ipl_byte;
@@ -277,22 +292,145 @@ static void jb_leave(macplus_t *m)
     }
 }
 
-static uint32_t cb_rd8(void *c, uint32_t a)  { macplus_t *m = (macplus_t *)c; m->jit_cold++; jb_enter(m); uint32_t v = get_vm_byte(a); jb_leave(m); return v; }
+static uint32_t cb_rd8(void *c, uint32_t a)
+{
+    macplus_t *m = (macplus_t *)c;
+    m->jit_cold++;
+    if (!m->overlay && a >= 0xE80000u && a < 0xF00000u && (a & 1u) == 0) {
+        m->mmio_count++;
+        jb_enter(m);
+        uint32_t v = via_read(&m->via, m, &m->rtc, &m->kbd, (a >> 9) & 0x0Fu);
+        jb_leave(m);
+        return v;
+    }
+    jb_enter(m);
+    uint32_t v = get_vm_byte(a);
+    jb_leave(m);
+    return v;
+}
 static uint32_t cb_rd16(void *c, uint32_t a) { macplus_t *m = (macplus_t *)c; m->jit_cold++; jb_enter(m); uint32_t v = get_vm_word(a); jb_leave(m); return v; }
 static uint32_t cb_rd32(void *c, uint32_t a) { macplus_t *m = (macplus_t *)c; m->jit_cold++; jb_enter(m); uint32_t v = get_vm_long(a); jb_leave(m); return v; }
-static void cb_wr8(void *c, uint32_t a, uint32_t v)  { macplus_t *m = (macplus_t *)c; m->jit_cold++; jb_enter(m); put_vm_byte(a, (ui3r)v); jb_leave(m); }
+static void cb_wr8(void *c, uint32_t a, uint32_t v)
+{
+    macplus_t *m = (macplus_t *)c;
+    m->jit_cold++;
+    if (!m->overlay && a >= 0xE80000u && a < 0xF00000u && (a & 1u) == 0) {
+        m->mmio_count++;
+        jb_enter(m);
+        via_write(&m->via, m, &m->rtc, &m->kbd, (a >> 9) & 0x0Fu, (uint8_t)(v & 0xFFu));
+        jb_leave(m);
+        return;
+    }
+    jb_enter(m);
+    put_vm_byte(a, (ui3r)v);
+    jb_leave(m);
+}
 static void cb_wr16(void *c, uint32_t a, uint32_t v) { macplus_t *m = (macplus_t *)c; m->jit_cold++; jb_enter(m); put_vm_word(a, (ui4r)v); jb_leave(m); }
 static void cb_wr32(void *c, uint32_t a, uint32_t v) { macplus_t *m = (macplus_t *)c; m->jit_cold++; jb_enter(m); put_vm_long(a, (ui5r)v); jb_leave(m); }
+
+static void invalidate_ram_range(macplus_t *m, uint32_t addr, uint32_t len)
+{
+    if (!m->jit || len == 0) return;
+    uint32_t start = addr & 0x00FFFFFFu;
+    if (start >= MACPLUS_RAM_SIZE) return;
+    uint32_t end = start + len;
+    if (end > MACPLUS_RAM_SIZE) end = MACPLUS_RAM_SIZE;
+    uint32_t p0 = start >> 12;
+    uint32_t p1 = (end - 1) >> 12;
+    for (uint32_t pg = p0; pg <= p1; pg++) {
+        if (m->page_dirty[pg]) {
+            m->jst.jit_flush_req = 1;
+            return;
+        }
+    }
+}
 
 static int cb_fallback(void *c, m68k_jit_state_t *st)
 {
     macplus_t *m = (macplus_t *)c;
     ui5r pc, ccr;
     m->jit_fallbacks++;
-    if (m->jit_stats_level >= 2) {
-        uint16_t op = macplus_vm_rd16(m, st->pc);
-        m->fb_op[op]++;
+    uint16_t op = (m->jit_stats_level >= 2 || m->opts.fast_smc || m->opts.hle || m->opts.idle_skip)
+                  ? macplus_vm_rd16(m, st->pc) : 0;
+    if (m->jit_stats_level >= 2) m->fb_op[op]++;
+
+    /* Tier 2 HLE: native _BlockMove (0xA02E / 0xA22E) when trap vector points to ROM */
+    if (m->opts.hle && (op == 0xA02Eu || op == 0xA22Eu) && (st->sr_hi & 0x2000u) && !(st->sr_hi & 0x8000u)) {
+        uint32_t vec = macplus_vm_rd32(m, 0x0400u + 0x2Eu * 4u) & 0x00FFFFFFu;
+        if (vec >= 0x400000u && vec < 0x420000u) {
+            int32_t cnt = (int32_t)st->d[0];
+            uint32_t src = st->a[0] & 0x00FFFFFFu;
+            uint32_t dst = st->a[1] & 0x00FFFFFFu;
+            if (cnt <= 0) {
+                st->d[0] = 0;
+                st->flags = M68K_JF_Z;
+                st->pc = (st->pc + 2u) & 0x00FFFFFFu;
+                st->icount -= 40;
+                m->stat_hle_blockmv++;
+                return st->icount <= 0 || CM_jit_must_look();
+            }
+            uint32_t ucnt = (uint32_t)cnt;
+            bool src_ok = (src + ucnt <= MACPLUS_RAM_SIZE + MACPLUS_ROM_SIZE);
+            bool dst_ok = (dst + ucnt <= MACPLUS_RAM_SIZE);
+            if (src_ok && dst_ok && ucnt <= MACPLUS_RAM_SIZE) {
+                memmove(m->ram + dst, m->mem + src, ucnt);
+                invalidate_ram_range(m, dst, ucnt);
+                st->d[0] = 0;
+                st->flags = M68K_JF_Z;
+                st->pc = (st->pc + 2u) & 0x00FFFFFFu;
+                /* Approximate 68000 _BlockMove timing (~7 cycles/byte + 48 overhead) */
+                int32_t cost = 48 + (int32_t)(ucnt * 7u);
+                st->icount -= cost;
+                m->stat_hle_blockmv++;
+                return st->icount <= 0 || CM_jit_must_look();
+            }
+        }
     }
+
+    /* Tier 2 fast-smc safety: flush JIT when OS moves/loads/patches code via traps */
+    if (m->opts.fast_smc) {
+        if (op == 0xA02Eu || op == 0xA22Eu) {
+            int32_t cnt = (int32_t)st->d[0];
+            if (cnt > 0) invalidate_ram_range(m, st->a[1], (uint32_t)cnt);
+        } else if (op == 0xA9F0u || op == 0xA9F1u || op == 0xA047u || op == 0xA247u || op == 0xA647u) {
+            st->jit_flush_req = 1;
+        }
+    }
+
+    /* Tier 2 idle-skip: detect tight OS GetNextEvent/EventAvail/WaitNextEvent spin within one VBL tick */
+    if (m->opts.idle_skip && (op == 0xA970u || op == 0xA971u || op == 0xA860u)) {
+        uint64_t now = m->slice_start_cyc + (uint64_t)(m->slice_budget - ((int64_t)st->icount + m->jst_stolen));
+        if (m->idle_poll_tick == m->total_ticks && now >= m->idle_poll_cyc && (now - m->idle_poll_cyc) < 16000ULL) {
+            m->idle_poll_cnt++;
+        } else {
+            m->idle_poll_tick = m->total_ticks;
+            m->idle_poll_cnt = 1;
+        }
+        m->idle_poll_cyc = now;
+        bool input_idle = (m->total_ticks >= m->idle_wake_until)
+                       && (m->kbd.q_head == m->kbd.q_tail)
+                       && !m->kbd.have_result
+                       && !m->kbd.timer_expire
+                       && !m->mouse_pos_pending
+                       && !m->mouse_delta_pending
+                       && (m->via.mouse_btn_up == 1);
+        /* Once in a proven idle streak (>=2 consecutive idle ticks) with empty OS EventQueue (0x014C),
+         * allow 1 full GetNextEvent + app idle tick to execute, then skip immediately on the 2nd poll! */
+        uint32_t need_polls = 3;
+        if (m->idle_streak >= 2 && (op == 0xA970u || op == 0xA860u) &&
+            macplus_vm_rd32(m, 0x014Cu) == 0) {
+            need_polls = 2;
+        }
+        if (m->idle_poll_cnt >= need_polls && input_idle && !CM_jit_must_look() && st->icount > 2000 && m->jst_stolen == 0) {
+            /* Fast-forward straight to end of slice (next VBL / timer event)! */
+            st->icount = 0;
+            CM_jit_set_budget(0);
+            m->idle_skipped_this_tick = true;
+            m->stat_idle_skips++;
+            return 1;
+        }
+    }
+
     CM_jit_set_state(st->d, st->a, st->pc, st_to_ccr(st));
     jb_enter(m);
     int rc = CM_jit_step();
@@ -314,7 +452,11 @@ static int jit_hook_fn(void)
     if (!m || !m->jit || m->overlay) return 0; /* run boot overlay in interpreter */
     si5r v = CM_jit_get_budget();
     m->jit_hooks++;
-    if (v <= 32 * kCycleScale || (v % kCycleScale) != 0) return 0;
+    if (m->opts.relax_slice) {
+        if (v <= 0 || (v % kCycleScale) != 0) return 0;
+    } else {
+        if (v <= 32 * kCycleScale || (v % kCycleScale) != 0) return 0;
+    }
 
     ui5r pc, ccr;
     CM_jit_get_state(m->jst.d, m->jst.a, &pc, &ccr);
@@ -447,6 +589,12 @@ static void    kbd_cb_set_cb2(void *ctx, uint8_t v)   { macplus_t *m = (macplus_
 /* ---- VBL tick processing (60.15 Hz) ---- */
 static void handle_vbl_tick(macplus_t *m)
 {
+    if (m->idle_skipped_this_tick) {
+        if (m->idle_streak < 1000) m->idle_streak++;
+        m->idle_skipped_this_tick = false;
+    } else {
+        m->idle_streak = 0;
+    }
     m->total_ticks++;
     via_set_irq_flag(&m->via, m, VIA_INT_CA1);
 
@@ -486,15 +634,33 @@ static void handle_vbl_tick(macplus_t *m)
 /* ---- Machine Lifecycle ---- */
 macplus_t *macplus_create(macplus_core_t core)
 {
+    return macplus_create_opts(core, NULL);
+}
+
+macplus_t *macplus_create_opts(macplus_core_t core, const macplus_opts_t *opts)
+{
     macplus_t *m = (macplus_t *)calloc(1, sizeof(*m));
     if (!m) return NULL;
     m->core = core;
-    m->ram = (uint8_t *)calloc(1, MACPLUS_RAM_SIZE);
-    m->rom = (uint8_t *)calloc(1, MACPLUS_ROM_SIZE);
-    if (!m->ram || !m->rom) {
+    if (opts) {
+        m->opts = *opts;
+    } else {
+        m->opts.clock_scale = 1.0;
+    }
+    if (m->opts.clock_scale <= 0.0) m->opts.clock_scale = 1.0;
+    m->cycles_per_tick = (uint64_t)llround((double)MACPLUS_CYCLES_PER_TICK * m->opts.clock_scale);
+    if (m->cycles_per_tick < 1000ULL) m->cycles_per_tick = 1000ULL;
+    m->cycles_per_sec  = (uint64_t)llround((double)MACPLUS_CLOCK_HZ * m->opts.clock_scale);
+    if (m->cycles_per_sec < 60000ULL) m->cycles_per_sec = 60000ULL;
+
+    /* Allocate RAM + ROM contiguously so r14+addr serves both RAM (0..4MB) and ROM (4MB..4MB+128KB)! */
+    m->mem = (uint8_t *)calloc(1, MACPLUS_RAM_SIZE + MACPLUS_ROM_SIZE);
+    if (!m->mem) {
         macplus_destroy(m);
         return NULL;
     }
+    m->ram = m->mem;
+    m->rom = m->mem + MACPLUS_RAM_SIZE;
 
     G = m;
     CM_init_add();
@@ -535,6 +701,12 @@ macplus_t *macplus_create(macplus_core_t core)
             m->jst.cyc_decode      = m->cyc_decode;
             m->jst.stamp_precharge = 1;
             m->jst.fast_sys        = 1;
+            m->jst.tier2_flags     = (m->opts.relax_slice   ? M68K_JIT_T2_RELAX_SLICE : 0u)
+                                   | (m->opts.no_align      ? M68K_JIT_T2_NO_ALIGN    : 0u)
+                                   | (m->opts.static_cycles ? M68K_JIT_T2_STATIC_CYC  : 0u)
+                                   | (m->opts.fast_smc      ? M68K_JIT_T2_FAST_SMC    : 0u)
+                                   | (m->opts.hle           ? M68K_JIT_T2_HLE_BLOCKMV : 0u)
+                                   | (m->opts.idle_skip     ? M68K_JIT_T2_IDLE_HOOK   : 0u);
             m->jst.ipl_ptr         = &m->ipl_byte;
             m->jst.page_dirty      = m->page_dirty;
             CM_jit_hook            = jit_hook_fn;
@@ -560,10 +732,12 @@ void macplus_destroy(macplus_t *m)
                 (unsigned)pc, m->overlay, m->ipl_byte, m->via.ifr, m->via.ier,
                 (unsigned long long)m->mmio_count, m->last_mmio_addr,
                 m->last_mmio_wr ? "W" : "R", m->last_mmio_val);
-        fprintf(stderr, "heracles jit: hooks=%llu ran=%llu fallbacks=%llu cold=%llu interp_insns=%lld\n",
+        fprintf(stderr, "heracles jit: hooks=%llu ran=%llu fallbacks=%llu cold=%llu interp_insns=%lld idle_skips=%llu hle_bm=%llu\n",
                 (unsigned long long)m->jit_hooks, (unsigned long long)m->jit_ran,
                 (unsigned long long)m->jit_fallbacks, (unsigned long long)m->jit_cold,
-                CM_insn_count());
+                CM_insn_count(),
+                (unsigned long long)m->stat_idle_skips,
+                (unsigned long long)m->stat_hle_blockmv);
         m68k_jit_print_stats(m->jit, &m->jst, stderr);
         if (m->jit_stats_level >= 2) {
             uint64_t aline = 0, fline = 0, rte = 0, sr_ops = 0, other = 0;
@@ -592,8 +766,7 @@ void macplus_destroy(macplus_t *m)
     CM_jit_hook = NULL;
     if (m->jit) m68k_jit_destroy(m->jit);
     sony_destroy(&m->sony);
-    free(m->ram);
-    free(m->rom);
+    free(m->mem);
     if (G == m) G = NULL;
     free(m);
 }
@@ -628,10 +801,16 @@ void macplus_reset(macplus_t *m)
     m->ipl_byte = 0;
     m->total_cycles = 0;
     m->total_ticks = 0;
-    m->next_vbl_cyc = MACPLUS_CYCLES_PER_TICK;
-    m->next_rtc_cyc = MACPLUS_CLOCK_HZ;
+    m->next_vbl_cyc = m->cycles_per_tick;
+    m->next_rtc_cyc = m->cycles_per_sec;
     m->resync_req = false;
     m->in_slice = false;
+    m->idle_poll_tick = 0;
+    m->idle_poll_cyc = 0;
+    m->idle_poll_cnt = 0;
+    m->idle_streak = 0;
+    m->idle_skipped_this_tick = false;
+    m->idle_wake_until = 0;
 
     rebuild_att_and_jit(m);
     m68k_reset();
@@ -677,12 +856,12 @@ void macplus_run_cycles(macplus_t *m, uint64_t cycles)
         }
 
         while (m->total_cycles >= m->next_vbl_cyc) {
-            m->next_vbl_cyc += MACPLUS_CYCLES_PER_TICK;
+            m->next_vbl_cyc += m->cycles_per_tick;
             handle_vbl_tick(m);
         }
 
         while (m->total_cycles >= m->next_rtc_cyc) {
-            m->next_rtc_cyc += MACPLUS_CLOCK_HZ;
+            m->next_rtc_cyc += m->cycles_per_sec;
             rtc_tick_second(&m->rtc);
             via_set_irq_flag(&m->via, m, VIA_INT_CA2);
         }
@@ -691,7 +870,7 @@ void macplus_run_cycles(macplus_t *m, uint64_t cycles)
 
 void macplus_run_ticks(macplus_t *m, uint32_t ticks)
 {
-    macplus_run_cycles(m, (uint64_t)ticks * MACPLUS_CYCLES_PER_TICK);
+    macplus_run_cycles(m, (uint64_t)ticks * m->cycles_per_tick);
 }
 
 /* ---- Inspection & Input ---- */
@@ -722,15 +901,19 @@ const uint8_t *macplus_framebuffer(const macplus_t *m)
 
 uint64_t macplus_cycles(const macplus_t *m) { return m->total_cycles; }
 uint64_t macplus_ticks(const macplus_t *m)  { return m->total_ticks; }
-double   macplus_time_sec(const macplus_t *m) { return (double)m->total_cycles / (double)MACPLUS_CLOCK_HZ; }
+double   macplus_time_sec(const macplus_t *m) { return (double)m->total_cycles / (double)m->cycles_per_sec; }
 
 void macplus_key_event(macplus_t *m, int mac_keycode, bool down)
 {
+    m->idle_wake_until = m->total_ticks + 4;
+    m->idle_streak = 0;
     kbd_push_event(&m->kbd, mac_keycode, down);
 }
 
 void macplus_mouse_pos(macplus_t *m, int x, int y)
 {
+    m->idle_wake_until = m->total_ticks + 4;
+    m->idle_streak = 0;
     m->mouse_x = x;
     m->mouse_y = y;
     m->mouse_pos_pending = true;
@@ -738,6 +921,8 @@ void macplus_mouse_pos(macplus_t *m, int x, int y)
 
 void macplus_mouse_delta(macplus_t *m, int dx, int dy)
 {
+    m->idle_wake_until = m->total_ticks + 4;
+    m->idle_streak = 0;
     m->mouse_dx += dx;
     m->mouse_dy += dy;
     m->mouse_delta_pending = true;
@@ -745,6 +930,8 @@ void macplus_mouse_delta(macplus_t *m, int dx, int dy)
 
 void macplus_mouse_button(macplus_t *m, bool down)
 {
+    m->idle_wake_until = m->total_ticks + 4;
+    m->idle_streak = 0;
     m->via.mouse_btn_up = down ? 0 : 1;
 }
 
@@ -845,6 +1032,12 @@ int macplus_snap_restore(macplus_t *m, const macplus_snap_t *s)
     m->ipl_byte            = s->ipl_byte;
     m->resync_req          = false;
     m->in_slice            = false;
+    m->idle_poll_tick      = 0;
+    m->idle_poll_cyc       = 0;
+    m->idle_poll_cnt       = 0;
+    m->idle_streak         = 0;
+    m->idle_skipped_this_tick = false;
+    m->idle_wake_until     = 0;
     rebuild_att_and_jit(m);
     CM_snap_load(s->cpu_regs);
     return 0;

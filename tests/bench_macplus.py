@@ -12,12 +12,15 @@ TICK_HZ = 60.14742
 
 
 class Session:
-    def __init__(self, core="jit", env_extra=None):
+    def __init__(self, core="jit", env_extra=None, extra_args=None):
         env = os.environ.copy()
         if env_extra:
             env.update(env_extra)
+        cmd = ["./heracles", "--rom", ROM, "--disk", DISK, "--core", core, "--ctl"]
+        if extra_args:
+            cmd += list(extra_args)
         self.p = subprocess.Popen(
-            ["./heracles", "--rom", ROM, "--disk", DISK, "--core", core, "--ctl"],
+            cmd,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             text=True, env=env,
         )
@@ -61,9 +64,9 @@ class Session:
         return self.p.stderr.read()
 
 
-def run_suite(core, compute_ticks=3600, idle_ticks=3600, jit_stats=None):
+def run_suite(core, compute_ticks=3600, idle_ticks=3600, jit_stats=None, extra_args=None):
     env = {"JIT_STATS": str(jit_stats)} if jit_stats else None
-    s = Session(core=core, env_extra=env)
+    s = Session(core=core, env_extra=env, extra_args=extra_args)
 
     # 1. Boot to Chessmaster 2000 board
     s.run(1800)
@@ -116,14 +119,17 @@ def main():
     ap.add_argument("--cores", default="interp,jit")
     ap.add_argument("--ticks", type=int, default=3600)
     ap.add_argument("--jit-stats", type=int, default=0)
+    ap.add_argument("--extra-args", default="")
     args = ap.parse_args()
+    eargs = args.extra_args.split() if args.extra_args.strip() else []
 
     results = {}
     for c in args.cores.split(","):
         c = c.strip()
         if c:
             results[c] = run_suite(c, compute_ticks=args.ticks, idle_ticks=args.ticks,
-                                   jit_stats=(args.jit_stats if c == "jit" else 0))
+                                   jit_stats=(args.jit_stats if c == "jit" else 0),
+                                   extra_args=(eargs if c == "jit" else None))
 
     if "interp" in results and "jit" in results:
         assert results["interp"][0] == results["jit"][0], "IDLE CRC MISMATCH!"

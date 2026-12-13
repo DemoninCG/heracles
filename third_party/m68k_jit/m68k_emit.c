@@ -39,6 +39,7 @@
 #define OFF_SRHI     ((int32_t)offsetof(m68k_jit_state_t, sr_hi))
 #define OFF_IPLPTR   ((int32_t)offsetof(m68k_jit_state_t, ipl_ptr))
 #define OFF_CODEBMP  ((int32_t)offsetof(m68k_jit_state_t, code_bmp))
+#define OFF_JBUF     ((int32_t)offsetof(m68k_jit_state_t, jbuf))
 #define OFF_CCRLUT   ((int32_t)offsetof(m68k_jit_state_t, ccr_to_jf))
 #define OFF_AHLUT    ((int32_t)offsetof(m68k_jit_state_t, ah_to_nzc))
 #define POISON_VALUE 0x40000000
@@ -175,11 +176,12 @@ void m68k_jit_print_stats(const m68k_jit_t *j, const m68k_jit_state_t *st, void 
 }
 
 /* ============================================================================================================ emission context */
-#define RC_SLOTS 5
-static const int rc_host[RC_SLOTS] = { R8, R9, R10, R11, R13 };
+#define RC_SLOTS 7
+static const int rc_host[RC_SLOTS] = { R8, R9, R10, R11, R13, R12, RBP };
 
 typedef struct {
     x64_label Lhot;
+    uint32_t  cyc;               /* deferred cycle charge when relax_slice && !entry_live (0 = already charged) */
     uint8_t   need_save;
     uint8_t   entry_live;
     uint8_t   dirty_mask;
@@ -208,12 +210,19 @@ typedef struct {
     uint32_t pend;               /* cycles of the instructions retired before the current one, not yet subtracted from r15d */
     uint32_t amask;
     int m68000;
+    int chk_align;               /* 1: enforce 68000 odd-address checks on flat RAM/ROM */
+    int relax_slice;             /* 1: Tier 2 relaxed slice boundaries (test r15d,r15d instead of cmp S) */
+    int static_cyc;              /* 1: Tier 2 static average cycles (skip runtime MUL/SHIFT/BIT/SCC deltas) */
+    int fast_smc;                /* 1: Tier 2 omit inline dirty[] store probes */
+    int contig_01;               /* 1: win[0] at base 0 and win[1] immediately contiguous in guest+host RAM */
     uint32_t stamp_extra;        /* the current instruction's base cost when the host's bus stamps include it (st->stamp_precharge) */
     uint32_t block_pc;
     uint32_t block_S;
     uint8_t *loop_body;          /* entry after register-cache preload, for zero-reload self-loop backedges */
     uint8_t  entry_live_nzvc;    /* NZVC bits live at block entry */
     int      rc_n;               /* number of cached guest regs (0..RC_SLOTS) */
+    uint8_t  rc_uses_r12;        /* 1: slot 5 borrows R12 (j->buf); restore from OFF_JBUF on block exit */
+    uint8_t  rc_uses_rbp;        /* 1: slot 6 borrows RBP (A7); saved in AREG(7), restore on block exit */
     uint8_t  rc_greg[RC_SLOTS];  /* guest reg index 0..14 (15 = A7 is permanently pinned in RBP) */
     uint8_t  rc_loaded[RC_SLOTS];
     uint8_t  rc_dirty[RC_SLOTS];
@@ -228,6 +237,7 @@ typedef struct {
     int      cur_idx;
     uint8_t  hoist_fixed_mask;   /* bit r (0..6): EA_IND/EA_D16 on Ar proven in win[0], aligned & non-dirty */
     uint8_t  hoist_d8ix_mask;    /* bit r (0..6): byte EA_D8IX (!idx_long, scale==0) on Ar proven in win[0] */
+    uint64_t hoist_d8ix_src;     /* bit i (0..63): instruction i's EA_D8IX src (via Ar or LEA d16(Ar) alias) proven in win[0] */
     uint8_t  hoist_a7;           /* 1: all A7 stack accesses in block proven aligned non-dirty RAM in win[0] */
     int      a7_proven;          /* 1 inside stack-pure subop==2 leaf call: [RBP+a7_lo, RBP+a7_hi) proven aligned non-dirty RAM */
     int      a7_lo, a7_hi;
@@ -246,7 +256,7 @@ static int rc_slot(const E_t *E, int g)
 }
 static int rc_hreg(const E_t *E, int g)
 {
-    if (g == 15) return RBP;
+    if (g == 15) return E->rc_uses_rbp ? -1 : RBP;
     int s = rc_slot(E, g);
     return s >= 0 ? rc_host[s] : -1;
 }
@@ -275,6 +285,11 @@ static void rc_flush_keep(E_t *E)
         }
     }
 }
+static void rc_restore_pinned_buf(const E_t *E, x64_t *b)
+{
+    if (E->rc_uses_r12) x_mov_rm(b, 8, R12, XM(RBX, OFF_JBUF));
+    if (E->rc_uses_rbp) x_mov_rm(b, 4, RBP, AREG(7));
+}
 /* Flush dirty cached regs and release all slots (before instructions that clobber R8-R10 or read st->d/a directly) */
 static void rc_drop_all(E_t *E)
 {
@@ -285,6 +300,9 @@ static void rc_drop_all(E_t *E)
         E->rc_loaded[s] = 0;
         E->rc_dirty[s] = 0;
     }
+    rc_restore_pinned_buf(E, E->a);
+    E->rc_uses_r12 = 0;
+    E->rc_uses_rbp = 0;
 }
 
 static void reg_load(E_t *E, int sz, int dst, int g)
@@ -416,17 +434,30 @@ static void emit_exit_const(E_t *E, uint32_t pc, uint32_t cyc)
 {
     if (pc == E->block_pc && E->loop_body && rc_all_loaded(E)) {
         x64_t *a = E->a;
-        emit_charge(E, cyc);
         int need_save = (E->fl_reg && !E->fl_mem);
-        if (need_save) {
-            x_setcc(a, CC_O, RAX);
-            x_lahf(a);
-            if (E->entry_live_nzvc) x_mov_mr(a, 2, XM(RBX, OFF_FLAGS), RAX);
+        if (E->relax_slice) {
+            if (need_save) {
+                x_setcc(a, CC_O, RAX);
+                x_lahf(a);
+                if (E->entry_live_nzvc) x_mov_mr(a, 2, XM(RBX, OFF_FLAGS), RAX);
+            }
+            if ((int32_t)cyc > 0) x_alu_ri(a, X_SUB, 4, R15, (int32_t)cyc);
+            else if ((int32_t)cyc < 0) x_alu_ri(a, X_ADD, 4, R15, -(int32_t)cyc);
+            else x_test_rr(a, 4, R15, R15);
+            x_jcc_abs(a, CC_G, E->loop_body);
+        } else {
+            emit_charge(E, cyc);
+            if (need_save) {
+                x_setcc(a, CC_O, RAX);
+                x_lahf(a);
+                if (E->entry_live_nzvc) x_mov_mr(a, 2, XM(RBX, OFF_FLAGS), RAX);
+            }
+            x_alu_ri(a, X_CMP, 4, R15, (int32_t)E->block_S);
+            x_jcc_abs(a, CC_G, E->loop_body);
         }
-        x_alu_ri(a, X_CMP, 4, R15, (int32_t)E->block_S);
-        x_jcc_abs(a, CC_G, E->loop_body);
         if (need_save && !E->entry_live_nzvc) x_mov_mr(a, 2, XM(RBX, OFF_FLAGS), RAX);
         rc_flush_keep(E);
+        rc_restore_pinned_buf(E, a);
         x_mov_mi(a, 4, XM(RBX, OFF_PC), (int32_t)E->block_pc);
         x_mov_ri(a, 4, RAX, 1);
         x_jmp_abs(a, E->j->exit_common);
@@ -434,6 +465,7 @@ static void emit_exit_const(E_t *E, uint32_t pc, uint32_t cyc)
     }
     fl_spill(E);
     rc_flush_keep(E);
+    rc_restore_pinned_buf(E, E->a);
     emit_charge(E, cyc);
     emit_goto_pc(E, pc);
 }
@@ -453,6 +485,7 @@ static void emit_exit_dynamic(E_t *E, uint32_t cyc)      /* target pc in eax (ma
 {
     fl_spill(E);
     rc_flush_keep(E);
+    rc_restore_pinned_buf(E, E->a);
     emit_charge(E, cyc);
     emit_dispatch_inline(E);
 }
@@ -519,8 +552,16 @@ static void emit_read_ex(E_t *E, int sz, int ar, int dst, int hint, int sext8)
     for (int i = 0; i <= M68K_JIT_NWIN; i++) x_label_init(&Lc[i]);
     if (nw) {
         const m68k_jit_win_t *m0 = &st->win[ws[0]];
-        int fused2 = (E->m68000 && sz == 2 && m0->base == 0 && (m0->size & (m0->size - 1)) == 0 && E->amask == 0x00FFFFFFu);
-        if (fused2) {
+        int use_contig = E->contig_01 && (ws[0] == 0 || ws[0] == 1) && (!E->chk_align || sz == 1 || ws[0] == 1);
+        int fused2 = (!use_contig && E->chk_align && sz == 2 && m0->base == 0 && (m0->size & (m0->size - 1)) == 0 && E->amask == 0x00FFFFFFu);
+        if (use_contig) {
+            uint32_t csize = st->win[0].size + st->win[1].size;
+            x_alu_ri(a, X_CMP, 4, ar, (int32_t)(csize - (uint32_t)sz + 1));
+            x_jcc_l(a, CC_AE, &Lslow, 0);
+            if (E->chk_align && sz > 1) { x_test_ri(a, 1, ar, 1); x_jcc_l(a, CC_NE, &Lslow, 0); }
+            if (sz == 1 && sext8) x_movsx_rm(a, 4, 1, dst, XMX(R14, ar, 0, 0));
+            else mem_load(E, sz, dst, XMX(R14, ar, 0, 0));
+        } else if (fused2) {
             uint32_t bad = (~(m0->size - 1)) | 1u; /* tests bits 31..22 AND odd bit 0 in one uop! */
             x_test_ri(a, 4, ar, (int32_t)bad);
             x_jcc_l(a, CC_NE, &Lslow, 0);
@@ -528,14 +569,14 @@ static void emit_read_ex(E_t *E, int sz, int ar, int dst, int hint, int sext8)
         } else if (m0->base == 0) {
             x_alu_ri(a, X_CMP, 4, ar, (int32_t)(m0->size - (uint32_t)sz + 1));
             x_jcc_l(a, CC_AE, &Lslow, 0);
-            if (E->m68000 && sz > 1) { x_test_ri(a, 1, ar, 1); x_jcc_l(a, CC_NE, &Lslow, 0); }
+            if (E->chk_align && sz > 1) { x_test_ri(a, 1, ar, 1); x_jcc_l(a, CC_NE, &Lslow, 0); }
             if (sz == 1 && sext8) x_movsx_rm(a, 4, 1, dst, win_mem(E, ws[0], ar, 0));
             else mem_load(E, sz, dst, win_mem(E, ws[0], ar, 0));
         } else {
             x_lea(a, 4, RCX, XM(ar, -(int32_t)m0->base));
             x_alu_ri(a, X_CMP, 4, RCX, (int32_t)(m0->size - (uint32_t)sz + 1));
             x_jcc_l(a, CC_AE, &Lslow, 0);
-            if (E->m68000 && sz > 1) { x_test_ri(a, 1, RCX, 1); x_jcc_l(a, CC_NE, &Lslow, 0); }
+            if (E->chk_align && sz > 1) { x_test_ri(a, 1, RCX, 1); x_jcc_l(a, CC_NE, &Lslow, 0); }
             if (sz == 1 && sext8) x_movsx_rm(a, 4, 1, dst, win_mem(E, ws[0], RCX, 0));
             else mem_load(E, sz, dst, win_mem(E, ws[0], RCX, 0));
         }
@@ -548,7 +589,7 @@ static void emit_read_ex(E_t *E, int sz, int ar, int dst, int hint, int sext8)
     x_label_bind(c, &Lslow);
     x_mov_rr(c, 4, RCX, ar);
     if (E->m68000) x_alu_ri(c, X_AND, 4, RCX, (int32_t)E->amask);
-    if (E->m68000 && sz > 1) { x_test_ri(c, 1, RCX, 1); x_jcc_l(c, CC_NE, &Lgen, 0); }
+    if (E->chk_align && sz > 1) { x_test_ri(c, 1, RCX, 1); x_jcc_l(c, CC_NE, &Lgen, 0); }
     for (int k = 0; k < nw; k++) {
         x_label_bind(c, &Lc[k]);
         const m68k_jit_win_t *mw = &st->win[ws[k]];
@@ -583,7 +624,7 @@ static void emit_write(E_t *E, int sz, int ar, int vreg, int hint)
     for (int i = 0; i <= M68K_JIT_NWIN; i++) x_label_init(&Lc[i]);
     if (nw) {
         const m68k_jit_win_t *m0 = &st->win[ws[0]];
-        int fused2 = (E->m68000 && sz == 2 && m0->base == 0 && (m0->size & (m0->size - 1)) == 0 && E->amask == 0x00FFFFFFu);
+        int fused2 = (E->chk_align && sz == 2 && m0->base == 0 && (m0->size & (m0->size - 1)) == 0 && E->amask == 0x00FFFFFFu);
         int idx0 = m0->base ? RCX : ar;
         if (fused2) {
             uint32_t bad = (~(m0->size - 1)) | 1u;
@@ -592,14 +633,14 @@ static void emit_write(E_t *E, int sz, int ar, int vreg, int hint)
         } else if (m0->base == 0) {
             x_alu_ri(a, X_CMP, 4, ar, (int32_t)(m0->size - (uint32_t)sz + 1));
             x_jcc_l(a, CC_AE, &Lslow, 0);
-            if (E->m68000 && sz > 1) { x_test_ri(a, 1, ar, 1); x_jcc_l(a, CC_NE, &Lslow, 0); }
+            if (E->chk_align && sz > 1) { x_test_ri(a, 1, ar, 1); x_jcc_l(a, CC_NE, &Lslow, 0); }
         } else {
             x_lea(a, 4, RCX, XM(ar, -(int32_t)m0->base));
             x_alu_ri(a, X_CMP, 4, RCX, (int32_t)(m0->size - (uint32_t)sz + 1));
             x_jcc_l(a, CC_AE, &Lslow, 0);
-            if (E->m68000 && sz > 1) { x_test_ri(a, 1, RCX, 1); x_jcc_l(a, CC_NE, &Lslow, 0); }
+            if (E->chk_align && sz > 1) { x_test_ri(a, 1, RCX, 1); x_jcc_l(a, CC_NE, &Lslow, 0); }
         }
-        if (E->j->win_has_code[ws[0]]) {
+        if (E->j->win_has_code[ws[0]] && !E->fast_smc) {
             x_mov_rr(a, 4, RDX, idx0);
             x_shift_ri(a, X_SHR, 4, RDX, 12);
             x_alu_mi(a, X_CMP, 1, XMX(RBX, RDX, 0, OFF_DIRTY(ws[0])), 0);
@@ -615,7 +656,7 @@ static void emit_write(E_t *E, int sz, int ar, int vreg, int hint)
     x_label_bind(c, &Lslow);
     x_mov_rr(c, 4, RCX, ar);
     if (E->m68000) x_alu_ri(c, X_AND, 4, RCX, (int32_t)E->amask);
-    if (E->m68000 && sz > 1) { x_test_ri(c, 1, RCX, 1); x_jcc_l(c, CC_NE, &Lgen, 0); }
+    if (E->chk_align && sz > 1) { x_test_ri(c, 1, RCX, 1); x_jcc_l(c, CC_NE, &Lgen, 0); }
     int any_smc = 0;
     for (int k = 0; k < nw; k++) {
         x_label_bind(c, &Lc[k]);
@@ -623,7 +664,7 @@ static void emit_write(E_t *E, int sz, int ar, int vreg, int hint)
         if (mw->base) x_lea(c, 4, RDX, XM(RCX, -(int32_t)mw->base)); else x_mov_rr(c, 4, RDX, RCX);
         x_alu_ri(c, X_CMP, 4, RDX, (int32_t)(mw->size - (uint32_t)sz + 1));
         x_jcc_l(c, CC_AE, k + 1 < nw ? &Lc[k + 1] : &Lgen, 0);
-        if (E->j->win_has_code[ws[k]]) {
+        if (E->j->win_has_code[ws[k]] && !E->fast_smc) {
             any_smc = 1;
             x_mov_rr(c, 4, RDX, RDX);
             x_shift_ri(c, X_SHR, 4, RDX, 12);
@@ -640,7 +681,7 @@ static void emit_write(E_t *E, int sz, int ar, int vreg, int hint)
     x_mov_rr(c, 4, RDX, vreg);
     emit_cold_call(E, E->j->wr_rt[szidx(sz)]);
     x_jmp_l(c, &Ldone, 0);
-    if (nw && E->j->win_has_code[ws[0]]) {
+    if (nw && E->j->win_has_code[ws[0]] && !E->fast_smc) {
         any_smc = 1;
         x_label_bind(c, &Lsmc0);
         /* 2-level inline exact code_bmp check on hot-path RAM store (ar already bounds-checked! Read ar before clobbering R11!) */
@@ -677,7 +718,12 @@ static void emit_write(E_t *E, int sz, int ar, int vreg, int hint)
 static void emit_read_c_ex(E_t *E, int sz, uint32_t addr, int dst, int sext8)
 {
     int w = win_find(E->st, addr, sz);
-    if (w >= 0 && !(E->m68000 && sz > 1 && (addr & 1))) {
+    if (w >= 0 && !(E->chk_align && sz > 1 && (addr & 1))) {
+        if (E->contig_01 && w == 1) {
+            if (sz == 1 && sext8) x_movsx_rm(E->a, 4, 1, dst, XM(R14, (int32_t)addr));
+            else mem_load(E, sz, dst, XM(R14, (int32_t)addr));
+            return;
+        }
         if (sz == 1 && sext8) x_movsx_rm(E->a, 4, 1, dst, win_mem(E, w, -1, (int32_t)(addr - E->st->win[w].base)));
         else mem_load(E, sz, dst, win_mem(E, w, -1, (int32_t)(addr - E->st->win[w].base)));
         return;
@@ -693,8 +739,8 @@ static void emit_write_c(E_t *E, int sz, uint32_t addr, int vreg)
 {
     x64_t *a = E->a;
     int w = win_find(E->st, addr, sz);
-    if (w >= 0 && E->st->win[w].wr && !(E->m68000 && sz > 1 && (addr & 1))) {
-        if (!E->j->win_has_code[w]) {
+    if (w >= 0 && E->st->win[w].wr && !(E->chk_align && sz > 1 && (addr & 1))) {
+        if (!E->j->win_has_code[w] || E->fast_smc) {
             mem_store(E, sz, win_mem(E, w, -1, (int32_t)(addr - E->st->win[w].base)), vreg);
             return;
         }
@@ -821,7 +867,9 @@ static void resolve(E_t *E, const m68k_ea_t *ea, int sz, int ar, int for_access,
                 x_lea(a, 4, ar, XMX(ar, RDX, ea->scale, ea->disp));
             }
         }
-        if (for_access == 1 && sz == 1 && !ea->idx_long && ea->scale == 0 && ea->reg < 7 && (E->hoist_d8ix_mask & (1u << ea->reg))) {
+        if (for_access == 1 && (sz == 1 || !E->chk_align) &&
+            ((!ea->idx_long && ea->scale == 0 && ea->reg < 7 && (E->hoist_d8ix_mask & (1u << ea->reg))) ||
+             (ar == RSI && (E->hoist_d8ix_src & (1ULL << E->cur_idx))))) {
             o->kind = OP_FAST_RAM; o->reg = ar; o->imm = 0;
             return;
         }
@@ -935,9 +983,11 @@ static void emit_push32_bsr_pure(E_t *E, const m68k_ir_insn_t *in)
         x_alu_ri(a, X_CMP, 4, RCX, (int32_t)(w0->size - 3 - pad));
         x_jcc_l(a, CC_AE, &Lslow, 0);
     }
-    x_test_ri(a, 1, RBP, 1);
-    x_jcc_l(a, CC_NE, &Lslow, 0);
-    if (E->j->win_has_code[0]) {
+    if (E->chk_align) {
+        x_test_ri(a, 1, RBP, 1);
+        x_jcc_l(a, CC_NE, &Lslow, 0);
+    }
+    if (E->j->win_has_code[0] && !E->fast_smc) {
         x_mov_rr(a, 4, RDX, RBP);
         x_shift_ri(a, X_SHR, 4, RDX, 12);
         x_alu_mi(a, X_CMP, 1, XMX(RBX, RDX, 0, OFF_DIRTY(0)), 0);
@@ -961,6 +1011,7 @@ static void emit_push32_bsr_pure(E_t *E, const m68k_ir_insn_t *in)
     x_mov_rr(c, 4, RDX, RAX);
     emit_cold_call(E, E->j->wrsmc_rt[2]);
     rc_flush_keep(E);
+    rc_restore_pinned_buf(E, c);
     emit_charge(E, E->pend + in->base_cycles);
     emit_goto_pc(E, in->target);
     cold_end(E, sv);
@@ -1126,6 +1177,12 @@ static void emit_move_ext(E_t *E, const m68k_ir_insn_t *mv, const m68k_ir_insn_t
         return;
     }
     if (mv->sz == 1 && (s.kind == OP_MEM || s.kind == OP_CMEM || s.kind == OP_FAST_RAM)) {
+        if (s.kind == OP_FAST_RAM && (ex->sz == 2 || ex->sz == 4) && hrd >= 0) {
+            x_movsx_rm(a, ex->sz, 1, hrd, XMX(R14, s.reg, 0, s.imm));
+            rc_mark_dirty(E, dreg);
+            emit_logic_flags(E, ex->sz, hrd, ex);
+            return;
+        }
         if (s.kind == OP_FAST_RAM) x_movsx_rm(a, 4, 1, RAX, XMX(R14, s.reg, 0, s.imm));
         else if (s.kind == OP_MEM) emit_read_ex(E, 1, s.reg, RAX, s.hint, 1);
         else emit_read_c_ex(E, 1, s.addr, RAX, 1);
@@ -1184,6 +1241,12 @@ static void emit_move(E_t *E, const m68k_ir_insn_t *in, int defer_flags)
             rc_mark_dirty(E, in->dst.reg);
             emit_move_flags(E, 4, hrd, in, defer_flags);
             return;
+        } else if (s.kind == OP_FAST_RAM && hrd >= 0) {
+            if (sz == 1) x_mov_rm(E->a, 1, hrd, XMX(R14, s.reg, 0, s.imm));
+            else mem_load(E, sz, hrd, XMX(R14, s.reg, 0, s.imm));
+            rc_mark_dirty(E, in->dst.reg);
+            emit_move_flags(E, sz, hrd, in, defer_flags);
+            return;
         }
     }
     if ((s.kind == OP_DN || s.kind == OP_AN) && in->dst.mode != EA_DN && in->dst.mode != EA_AN) {
@@ -1213,7 +1276,7 @@ static void emit_movea(E_t *E, const m68k_ir_insn_t *in)
     int keeps_fl = (in->src.mode == EA_DN || in->src.mode == EA_AN || in->src.mode == EA_IMM);
     if (in->src.mode == EA_ABS) {
         uint32_t addr = (uint32_t)in->src.disp & E->amask;
-        if (win_find(E->st, addr, in->sz) >= 0 && !(E->m68000 && (addr & 1))) keeps_fl = 1;
+        if (win_find(E->st, addr, in->sz) >= 0 && !(E->chk_align && (addr & 1))) keeps_fl = 1;
     } else if ((in->src.mode == EA_IND || in->src.mode == EA_D16) && ((in->src.reg < 7 && (E->hoist_fixed_mask & (1u << in->src.reg))) || (in->src.reg == 7 && E->hoist_a7))) {
         keeps_fl = 1;
     } else if (in->src.mode == EA_PI && in->src.reg == 7 && (E->hoist_a7 || (E->a7_proven && 0 >= E->a7_lo && in->sz <= E->a7_hi))) {
@@ -1428,8 +1491,10 @@ static void emit_shift(E_t *E, const m68k_ir_insn_t *in, uint32_t *extra_cyc)
     if (regcount) {
         x_mov_rm(a, 4, RCX, GREG(in->src.reg));
         x_alu_ri(a, X_AND, 4, RCX, 63);
-        x_imul_rri(a, 4, R9, RCX, E->st->cyc_shift);    /* the dynamic cycles: count * cyc_shift (a translation-time count is part of pend) */
-        x_alu_rr(a, X_SUB, 4, R15, R9);
+        if (!E->static_cyc) {
+            x_imul_rri(a, 4, R9, RCX, E->st->cyc_shift);    /* the dynamic cycles: count * cyc_shift (a translation-time count is part of pend) */
+            x_alu_rr(a, X_SUB, 4, R15, R9);
+        }
     } else x_mov_ri(a, 4, RCX, (uint32_t)in->src.disp);
     x_mov_rr(a, 8, RDI, RBX);
     x_mov_ri(a, 4, RSI, desc);
@@ -1439,7 +1504,9 @@ static void emit_shift(E_t *E, const m68k_ir_insn_t *in, uint32_t *extra_cyc)
     if (d.kind == OP_MEM || d.kind == OP_FAST_RAM) x_mov_rm(a, 8, RDI, XM(RBX, OFF_SCR(8)));
     write_opnd(E, &d, in->sz, RAX);
     E->fl_reg = 0; E->fl_mem = 1;                       /* the helper wrote the CCR into the state */
-    *extra_cyc = (regcount || in->dst.mode != EA_DN) ? 0 : (uint32_t)in->src.disp * (uint32_t)E->st->cyc_shift;   /* the memory form (count 1) has no per-bit cycles */
+    *extra_cyc = (regcount && E->static_cyc) ? (uint32_t)(3 * E->st->cyc_shift)
+               : (regcount || in->dst.mode != EA_DN) ? 0
+               : (uint32_t)in->src.disp * (uint32_t)E->st->cyc_shift;   /* the memory form (count 1) has no per-bit cycles */
 }
 
 /* Immediate-count LSL/LSR/ASR/ROL/ROR on a data register, inline (ASL needs the V computation and register counts need the 6-bit mask: the helper).
@@ -1509,7 +1576,7 @@ static void emit_bit(E_t *E, const m68k_ir_insn_t *in)
     if (in->live_nzvc) fl_clobbered(E); else fl_dead(E); /* only Z changes: keep the old N V C in the state if live */
     resolve(E, &in->src, 4, RSI, 1, &s);
     resolve(E, &in->dst, mem ? 1 : 4, RDI, 1, &d);
-    if (op != 0 && !mem && s.kind == OP_DN && E->st->cyc_bitdn_hi) {      /* BCHG/BCLR/BSET Dn,Dn: more cycles for a bit number >= 16 */
+    if (op != 0 && !mem && s.kind == OP_DN && E->st->cyc_bitdn_hi && !E->static_cyc) {      /* BCHG/BCLR/BSET Dn,Dn: more cycles for a bit number >= 16 */
         reg_load(E, 4, RAX, s.reg);
         x_shift_ri(a, X_SHR, 4, RAX, 4);
         x_alu_ri(a, X_AND, 4, RAX, 1);
@@ -1576,7 +1643,6 @@ static void emit_bit_bcc(E_t *E, const m68k_ir_insn_t *bt, const m68k_ir_insn_t 
         read_opnd(E, &d, 1, RAX);
         x_test_ri(a, 1, RAX, (int32_t)(1u << (bt->src.disp & 7)));
     }
-    emit_charge(E, E->pend + bt->base_cycles + bcc->base_cycles);
     uint8_t zfix = (bcc->cc == 6) ? 1 : 2; /* 6=BNE (taken=>Z=0), 7=BEQ (taken=>Z=1) */
     if (bcc->target == E->block_pc && E->loop_body && rc_all_loaded(E) && E->n_self < 16) {
         self_back_t *sb = &E->self_backs[E->n_self++];
@@ -1585,14 +1651,27 @@ static void emit_bit_bcc(E_t *E, const m68k_ir_insn_t *bt, const m68k_ir_insn_t 
         sb->entry_live = E->entry_live_nzvc;
         sb->dirty_mask = 0;
         for (int s = 0; s < E->rc_n; s++) if (E->rc_loaded[s] && E->rc_dirty[s]) sb->dirty_mask |= (uint8_t)(1u << s);
+        if (E->relax_slice && !E->entry_live_nzvc) {
+            sb->cyc = E->pend + bt->base_cycles + bcc->base_cycles;
+            sb->z_fix = 0;
+            sb->defer_sz = 0;
+            x_jcc_l(a, cc_x86[bcc->cc], &sb->Lhot, 0);
+            E->fl_reg = 0; E->fl_mem = 0;
+            E->pend += bt->base_cycles + bcc->alt_cycles;
+            return;
+        }
+        emit_charge(E, E->pend + bt->base_cycles + bcc->base_cycles);
+        sb->cyc = 0;
         sb->z_fix = zfix;
         sb->defer_sz = dsz;
         sb->defer_greg = dgreg;
         sb->defer_hreg = dhreg;
         x_jcc_l(a, cc_x86[bcc->cc], &sb->Lhot, 0);
     } else if (!dsz && E->bcc_merge_idx[E->cur_idx + 1] >= 0 && !E->merge_spill[E->bcc_merge_idx[E->cur_idx + 1]]) {
+        emit_charge(E, E->pend + bt->base_cycles + bcc->base_cycles);
         x_jcc_l(a, cc_x86[bcc->cc], &E->merge_lbl[E->bcc_merge_idx[E->cur_idx + 1]], 0);
     } else if (E->n_tramp < 32) {
+        emit_charge(E, E->pend + bt->base_cycles + bcc->base_cycles);
         hot_tramp_t *ht = &E->tramps[E->n_tramp++];
         x_label_init(&ht->Lhot);
         ht->target = bcc->target;
@@ -1605,6 +1684,7 @@ static void emit_bit_bcc(E_t *E, const m68k_ir_insn_t *bt, const m68k_ir_insn_t 
         ht->defer_hreg = dhreg;
         x_jcc_l(a, cc_x86[bcc->cc], &ht->Lhot, 0);
     } else {
+        emit_charge(E, E->pend + bt->base_cycles + bcc->base_cycles);
         x64_t *sv = cold_begin(E);
         uint8_t *taken = E->a->p;
         if (dsz) {
@@ -1615,6 +1695,7 @@ static void emit_bit_bcc(E_t *E, const m68k_ir_insn_t *bt, const m68k_ir_insn_t 
         if (zfix == 1) x_alu_mi(E->a, X_AND, 1, XM(RBX, OFF_FLAGS + 1), (int32_t)(int8_t)0xBF);
         else x_alu_mi(E->a, X_OR, 1, XM(RBX, OFF_FLAGS + 1), 0x40);
         rc_flush_keep(E);
+        rc_restore_pinned_buf(E, E->a);
         emit_goto_pc(E, bcc->target);
         cold_end(E, sv);
         x_jcc_abs(a, cc_x86[bcc->cc], taken);
@@ -1631,17 +1712,21 @@ static void emit_mul(E_t *E, const m68k_ir_insn_t *in)
     resolve(E, &in->src, 2, RSI, 1, &s);
     read_opnd(E, &s, 2, RAX);
     if (E->st->cyc_mul_data) {                           /* 68000: MULU +2 per one bit of the source word, MULS +2 per bit transition of (source << 1) */
-        x_movzx_rr(a, 4, 2, RDX, RAX);
-        if (sg) {
+        if (E->static_cyc) {
+            E->pend += 6; /* calibrated average for 68000 small-integer multiplies */
+        } else {
+            x_movzx_rr(a, 4, 2, RDX, RAX);
+            if (sg) {
+                x_alu_rr(a, X_ADD, 4, RDX, RDX);
+                x_mov_rr(a, 4, RCX, RDX);
+                x_shift_ri(a, X_SHR, 4, RCX, 1);
+                x_alu_rr(a, X_XOR, 4, RDX, RCX);
+                x_alu_ri(a, X_AND, 4, RDX, 0xffff);
+            }
+            x_popcnt_rr(a, 4, RDX, RDX);
             x_alu_rr(a, X_ADD, 4, RDX, RDX);
-            x_mov_rr(a, 4, RCX, RDX);
-            x_shift_ri(a, X_SHR, 4, RCX, 1);
-            x_alu_rr(a, X_XOR, 4, RDX, RCX);
-            x_alu_ri(a, X_AND, 4, RDX, 0xffff);
+            x_alu_rr(a, X_SUB, 4, R15, RDX);
         }
-        x_popcnt_rr(a, 4, RDX, RDX);
-        x_alu_rr(a, X_ADD, 4, RDX, RDX);
-        x_alu_rr(a, X_SUB, 4, R15, RDX);
     }
     int hrd = rc_hreg(E, in->dst.reg);
     if (sg) {
@@ -1714,11 +1799,13 @@ static void emit_movem(E_t *E, const m68k_ir_insn_t *in)
             x_alu_ri(a, X_SUB, 4, RDI, (int32_t)bytes);
             x_jcc_l(a, CC_B, &Lslow, 0);
         }
-        x_test_ri(a, 1, RDI, 1);
-        x_jcc_l(a, CC_NE, &Lslow, 0);
+        if (E->chk_align) {
+            x_test_ri(a, 1, RDI, 1);
+            x_jcc_l(a, CC_NE, &Lslow, 0);
+        }
         x_alu_ri(a, X_CMP, 4, RDI, (int32_t)(w0->size - bytes + 1));
         x_jcc_l(a, CC_AE, &Lslow, 0);
-        if (tomem && E->j->win_has_code[0]) {
+        if (tomem && E->j->win_has_code[0] && !E->fast_smc) {
             x_mov_rr(a, 4, RDX, RDI);
             x_shift_ri(a, X_SHR, 4, RDX, 12);
             x_alu_mi(a, X_CMP, 1, XMX(RBX, RDX, 0, OFF_DIRTY(0)), 0);
@@ -1854,10 +1941,14 @@ static void emit_scc(E_t *E, const m68k_ir_insn_t *in)
         reg_store(E, 1, in->dst.reg, RAX);
         const int32_t dx = (int32_t)in->alt_cycles - (int32_t)in->base_cycles;     /* the interpreter charges alt instead of base when a register Scc is true */
         if (cond && dx) {
-            x_movzx_rr(a, 4, 1, RAX, RAX);                                          /* 0 or 0xff */
-            x_alu_ri(a, X_AND, 4, RAX, 1);
-            x_imul_rri(a, 4, RAX, RAX, dx);
-            x_alu_rr(a, X_SUB, 4, R15, RAX);
+            if (E->static_cyc) {
+                E->pend += (uint32_t)(dx / 2);
+            } else {
+                x_movzx_rr(a, 4, 1, RAX, RAX);                                          /* 0 or 0xff */
+                x_alu_ri(a, X_AND, 4, RAX, 1);
+                x_imul_rri(a, 4, RAX, RAX, dx);
+                x_alu_rr(a, X_SUB, 4, R15, RAX);
+            }
         } else if (cc == 0 && dx) emit_charge(E, (uint32_t)dx);
         if (cond) { E->fl_reg = 0; E->fl_mem = 1; }
         return;
@@ -1905,22 +1996,32 @@ static void emit_bcc(E_t *E, const m68k_ir_insn_t *in)
     }
     if (in->target == E->block_pc && E->loop_body && rc_all_loaded(E) && E->n_self < 16) {
         /* Self-loop backedge emitted in hot area at end of block (same L1i/iTLB page!) */
-        emit_charge(E, E->pend + in->base_cycles);
         self_back_t *sb = &E->self_backs[E->n_self++];
         x_label_init(&sb->Lhot);
-        sb->need_save = (uint8_t)(!E->fl_mem);
         sb->entry_live = E->entry_live_nzvc;
         sb->dirty_mask = 0;
         for (int s = 0; s < E->rc_n; s++) if (E->rc_loaded[s] && E->rc_dirty[s]) sb->dirty_mask |= (uint8_t)(1u << s);
         sb->z_fix = 0;
         sb->defer_sz = 0;
+        if (E->relax_slice && !E->entry_live_nzvc) {
+            /* Zero lea on fallthrough, zero seto/lahf on backedge, macro-fused sub+jg in Lhot! */
+            sb->cyc = E->pend + in->base_cycles;
+            sb->need_save = 0;
+            x_jcc_l(E->a, cc_x86[in->cc], &sb->Lhot, 0);
+            if (!in->live_nzvc && !E->fl_mem) { E->fl_reg = 0; E->fl_mem = 0; }
+            E->pend += in->alt_cycles;
+            return;
+        }
+        emit_charge(E, E->pend + in->base_cycles);
+        sb->cyc = 0;
+        sb->need_save = (uint8_t)(!E->fl_mem);
         x_jcc_l(E->a, cc_x86[in->cc], &sb->Lhot, 0);
         if (!in->live_nzvc && !E->fl_mem) { E->fl_reg = 0; E->fl_mem = 0; }
         E->pend = (uint32_t)((int32_t)in->alt_cycles - (int32_t)in->base_cycles);
         return;
     }
     int has_dirty = rc_any_dirty(E);
-    if (has_dirty || (!in->live_nzvc && !E->fl_mem)) {
+    if (has_dirty || E->rc_uses_r12 || E->rc_uses_rbp || (!in->live_nzvc && !E->fl_mem)) {
         /* Keep cached regs live & skip fallthrough flag spill; flush on hot end-of-block trampoline! */
         emit_charge(E, E->pend + in->base_cycles);
         if (E->n_tramp < 32) {
@@ -1937,6 +2038,7 @@ static void emit_bcc(E_t *E, const m68k_ir_insn_t *in)
             x64_t *sv = cold_begin(E);
             uint8_t *taken = E->a->p;
             rc_flush_keep(E);
+            rc_restore_pinned_buf(E, E->a);
             if (!E->fl_mem) emit_spill_raw(E->a);
             emit_goto_pc(E, in->target);
             cold_end(E, sv);
@@ -1966,20 +2068,31 @@ static void emit_dbcc(E_t *E, const m68k_ir_insn_t *in)
     } else fl_spill(E);
     reg_alu_i(E, X_SUB, 2, in->dst.reg, 1);              /* CF set when the counter was 0 (it wraps to 0xffff: expired) */
     x_jcc_l(a, CC_B, &Lexp, 0);                          /* expired (rare): jump forward; fall through into hot loop backedge! */
-    emit_charge(E, E->pend + in->base_cycles + (uint32_t)st->cyc_dbcc_noexp);
     if (in->target == E->block_pc && E->loop_body && rc_all_loaded(E)) {
-        x_alu_ri(a, X_CMP, 4, R15, (int32_t)E->block_S);
-        x_jcc_abs(a, CC_G, E->loop_body);
+        uint32_t dcyc = E->pend + in->base_cycles + (uint32_t)st->cyc_dbcc_noexp;
+        if (E->relax_slice) {
+            if ((int32_t)dcyc > 0) x_alu_ri(a, X_SUB, 4, R15, (int32_t)dcyc);
+            else if ((int32_t)dcyc < 0) x_alu_ri(a, X_ADD, 4, R15, -(int32_t)dcyc);
+            else x_test_rr(a, 4, R15, R15);
+            x_jcc_abs(a, CC_G, E->loop_body);
+        } else {
+            emit_charge(E, dcyc);
+            x_alu_ri(a, X_CMP, 4, R15, (int32_t)E->block_S);
+            x_jcc_abs(a, CC_G, E->loop_body);
+        }
         x64_t *sv = cold_begin(E);
         uint8_t *Ltail = E->a->p;
         rc_flush_keep(E);
+        rc_restore_pinned_buf(E, E->a);
         x_mov_mi(E->a, 4, XM(RBX, OFF_PC), (int32_t)E->block_pc);
         x_mov_ri(E->a, 4, RAX, 1);
         x_jmp_abs(E->a, E->j->exit_common);
         cold_end(E, sv);
         x_jmp_abs(a, Ltail);
     } else {
+        emit_charge(E, E->pend + in->base_cycles + (uint32_t)st->cyc_dbcc_noexp);
         rc_flush_keep(E);
+        rc_restore_pinned_buf(E, a);
         emit_goto_pc(E, in->target);
     }
     x_label_bind(a, &Lexp);
@@ -1988,6 +2101,7 @@ static void emit_dbcc(E_t *E, const m68k_ir_insn_t *in)
     if (cc != 1) {
         x_label_bind(a, &Lcond);
         rc_flush_keep(E);
+        rc_restore_pinned_buf(E, a);
         emit_charge(E, E->pend + in->alt_cycles);
         emit_goto_pc(E, in->next_pc);
     }
@@ -2141,9 +2255,11 @@ static void emit_linea(E_t *E, const m68k_ir_insn_t *in)
         x_lea(a, 4, RBP, XM(RBP, -6));
         x_alu_ri(a, X_CMP, 4, RBP, (int32_t)(w0->size - 5));
         x_jcc_l(a, CC_AE, &Lslow, 0);
-        x_test_ri(a, 1, RBP, 1);
-        x_jcc_l(a, CC_NE, &Lslow, 0);
-        if (E->j->win_has_code[0]) {
+        if (E->chk_align) {
+            x_test_ri(a, 1, RBP, 1);
+            x_jcc_l(a, CC_NE, &Lslow, 0);
+        }
+        if (E->j->win_has_code[0] && !E->fast_smc) {
             x_mov_rr(a, 4, RDX, RBP);
             x_shift_ri(a, X_SHR, 4, RDX, 12);
             x_alu_mi(a, X_CMP, 1, XMX(RBX, RDX, 0, OFF_DIRTY(0)), 0);
@@ -2317,8 +2433,10 @@ static void emit_rte(E_t *E, const m68k_ir_insn_t *in)
         x64_label Ldone, Lslow; x_label_init(&Ldone); x_label_init(&Lslow);
         x_alu_ri(a, X_CMP, 4, RBP, (int32_t)(w0->size - 5));
         x_jcc_l(a, CC_AE, &Lslow, 0);
-        x_test_ri(a, 1, RBP, 1);
-        x_jcc_l(a, CC_NE, &Lslow, 0);
+        if (E->chk_align) {
+            x_test_ri(a, 1, RBP, 1);
+            x_jcc_l(a, CC_NE, &Lslow, 0);
+        }
         mem_load(E, 2, R9, XMX(R14, RBP, 0, 0));
         x_movzx_rr(a, 4, 2, R9, R9);
         x_mov_rr(a, 4, RAX, R9);
@@ -2377,7 +2495,10 @@ static int mark_dirty(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t from, uint32
             if (m->size && off < m->size) {
                 st->dirty[w][off >> 12] = 1;
                 if (st->page_dirty) st->page_dirty[(p & st->addr_mask) >> 12] = 1;
-                if (m->wr && !j->win_has_code[w]) { j->win_has_code[w] = 1; promoted = 1; }
+                if (m->wr && !j->win_has_code[w]) {
+                    j->win_has_code[w] = 1;
+                    if (!(st->tier2_flags & M68K_JIT_T2_FAST_SMC)) promoted = 1;
+                }
                 break;
             }
         }
@@ -2418,16 +2539,24 @@ static void score_ea(const m68k_ea_t *ea, int *sc, uint8_t *wr, int is_dst_wr)
 
 static void emit_block_body(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc,
                             const m68k_ir_insn_t *ir, int n, uint32_t S, x64_t *dst_buf,
-                            uint8_t hoist_fixed_mask, uint8_t hoist_d8ix_mask, uint8_t hoist_a7, int count_stats)
+                            uint8_t hoist_fixed_mask, uint8_t hoist_d8ix_mask, uint64_t hoist_d8ix_src,
+                            uint8_t hoist_a7, int count_stats)
 {
     E_t E;
     memset(&E, 0, sizeof E);
     E.j = j; E.st = st; E.a = dst_buf; E.fl_mem = 1; E.fl_reg = 0;
     E.amask = st->addr_mask; E.m68000 = st->mode68000 != 0;
+    E.chk_align = E.m68000 && !(st->tier2_flags & M68K_JIT_T2_NO_ALIGN);
+    E.relax_slice = (st->tier2_flags & M68K_JIT_T2_RELAX_SLICE) != 0;
+    E.static_cyc = (st->tier2_flags & M68K_JIT_T2_STATIC_CYC) != 0;
+    E.fast_smc = (st->tier2_flags & M68K_JIT_T2_FAST_SMC) != 0;
+    E.contig_01 = (st->win[0].base == 0 && st->win[0].size > 0 && st->win[1].size > 0 &&
+                   st->win[1].base == st->win[0].size && st->win[1].ptr == st->win[0].ptr + st->win[0].size);
     E.block_pc = pc;
     E.block_S = S;
     E.hoist_fixed_mask = hoist_fixed_mask;
     E.hoist_d8ix_mask = hoist_d8ix_mask;
+    E.hoist_d8ix_src = hoist_d8ix_src;
     E.hoist_a7 = hoist_a7;
     E.entry_live_nzvc = (uint8_t)((ir[0].live_nzvc & ~ir[0].wr_flags) | ir[0].rd_flags);
     x64_t *a = E.a;
@@ -2467,10 +2596,20 @@ static void emit_block_body(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc,
     {
         int sc[16] = { 0 };
         uint8_t wr[16] = { 0 }, seen_use[16] = { 0 }, dead_init[16] = { 0 };
-        int has_self = 0, pre_branch = 1;
+        int has_self = 0, has_drop = 0, uses_a7 = 0, pre_branch = 1;
         for (int i = 0; i < n; i++) {
             const m68k_ir_insn_t *in = &ir[i];
-            if (is_rc_drop_insn(in)) break;
+            if (is_rc_drop_insn(in)) { has_drop = 1; break; }
+            if (in->op == IR_BSR || in->op == IR_JSR || in->op == IR_RTS || in->op == IR_PEA ||
+                in->op == IR_LINK || in->op == IR_UNLK || in->op == IR_LINEA || in->op == IR_RTE) uses_a7 = 1;
+            if ((in->src.mode >= EA_AN && in->src.mode <= EA_D8IX && in->src.reg == 7) ||
+                ((in->src.mode == EA_D8IX || in->src.mode == EA_PCIX) && in->src.idx == 15)) uses_a7 = 1;
+            if ((in->dst.mode >= EA_AN && in->dst.mode <= EA_D8IX && in->dst.reg == 7) ||
+                ((in->dst.mode == EA_D8IX || in->dst.mode == EA_PCIX) && in->dst.idx == 15)) uses_a7 = 1;
+            if (in->op == IR_MOVEM) {
+                int bit = (in->subop == 0 && in->dst.mode == EA_PD) ? 0 : 15;
+                if (in->imm & (1u << bit)) uses_a7 = 1;
+            }
             if (E.merge_target[i]) pre_branch = 0;
             if (pre_branch) {
                 int full_dst = -1;
@@ -2508,7 +2647,12 @@ static void emit_block_body(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc,
                 ((in->sz == 1 && ir[i + 1].sz == 2) || (in->sz == 2 && ir[i + 1].sz == 4))) {
                 score_ea(&in->src, sc, wr, 0);
                 score_ea(&in->dst, sc, wr, 1);
-                i++;
+                if (in->sz == 1 && i + 2 < n && !E.merge_target[i + 2] && !ir[i + 1].need_nzvc &&
+                    ir[i + 2].op == IR_EXT && ir[i + 2].sz == 4 && ir[i + 2].dst.mode == EA_DN && ir[i + 2].dst.reg == in->dst.reg) {
+                    i += 2;
+                } else {
+                    i++;
+                }
                 continue;
             }
             int dst_wr = (in->op != IR_CMP && in->op != IR_CMPA && in->op != IR_TST);
@@ -2537,12 +2681,19 @@ static void emit_block_body(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc,
             }
         }
         int min_sc = has_self ? 2 : 3;
-        for (int s = 0; s < RC_SLOTS; s++) {
+        int max_rc = !has_drop ? (has_self ? (uses_a7 ? 6 : 7) : 6) : 5;
+        for (int s = 0; s < max_rc; s++) {
+            int need = (!has_self && s >= 5) ? 4 : min_sc;
             int best = -1;
             for (int g = 0; g < 15; g++) {
-                if (sc[g] >= min_sc && (best < 0 || sc[g] > sc[best])) best = g;
+                if (sc[g] >= need && (best < 0 || sc[g] > sc[best])) best = g;
             }
             if (best < 0) break;
+            if (s == 5) E.rc_uses_r12 = 1;
+            if (s == 6) {
+                E.rc_uses_rbp = 1;
+                x_mov_mr(a, 4, AREG(7), RBP);
+            }
             E.rc_greg[s] = (uint8_t)best;
             E.rc_loaded[s] = 1;
             E.rc_dirty[s] = (has_self && wr[best]) ? 1 : 0;
@@ -2573,6 +2724,14 @@ static void emit_block_body(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc,
             if (i + 1 < n && !E.merge_target[i + 1] && in->dst.mode == EA_DN && !in->need_nzvc &&
                 ir[i + 1].op == IR_EXT && ir[i + 1].dst.mode == EA_DN && ir[i + 1].dst.reg == in->dst.reg &&
                 ((in->sz == 1 && ir[i + 1].sz == 2) || (in->sz == 2 && ir[i + 1].sz == 4))) {
+                if (in->sz == 1 && i + 2 < n && !E.merge_target[i + 2] && !ir[i + 1].need_nzvc &&
+                    ir[i + 2].op == IR_EXT && ir[i + 2].sz == 4 && ir[i + 2].dst.mode == EA_DN && ir[i + 2].dst.reg == in->dst.reg) {
+                    emit_move_ext(&E, in, &ir[i + 2]);
+                    E.pend += in->base_cycles + ir[i + 1].base_cycles + ir[i + 2].base_cycles;
+                    if (count_stats) j->stat[ST_INSNS] += 2;
+                    i += 2;
+                    continue;
+                }
                 emit_move_ext(&E, in, &ir[i + 1]);
                 E.pend += in->base_cycles + ir[i + 1].base_cycles;
                 if (count_stats) j->stat[ST_INSNS]++;
@@ -2695,6 +2854,7 @@ static void emit_block_body(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc,
                 x64_t *sv = cold_begin(&E);
                 uint8_t *Lmiss = E.a->p;
                 rc_flush_keep(&E);
+                rc_restore_pinned_buf(&E, E.a);
                 emit_charge(&E, E.pend + in->base_cycles);
                 emit_dispatch_inline(&E);
                 cold_end(&E, sv);
@@ -2722,21 +2882,30 @@ static void emit_block_body(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc,
     for (int k = 0; k < E.n_self; k++) {
         self_back_t *sb = &E.self_backs[k];
         x_label_bind(dst_buf, &sb->Lhot);
-        if (sb->need_save) {
-            x_setcc(dst_buf, CC_O, RAX);
-            x_lahf(dst_buf);
-            if (sb->entry_live) x_mov_mr(dst_buf, 2, XM(RBX, OFF_FLAGS), RAX);
-        } else if (sb->z_fix && sb->entry_live) {
-            if (sb->defer_sz) {
-                if (sb->defer_hreg >= 0) x_test_rr(dst_buf, sb->defer_sz, sb->defer_hreg, sb->defer_hreg);
-                else x_alu_mi(dst_buf, X_CMP, sb->defer_sz, DREG(sb->defer_greg), 0);
-                emit_spill_raw(dst_buf);
+        if (E.relax_slice && !sb->entry_live && !sb->z_fix && sb->cyc) {
+            /* Ultra-tight Tier 2 self-loop backedge: macro-fused sub+jg, zero seto/lahf! */
+            if ((int32_t)sb->cyc > 0) x_alu_ri(dst_buf, X_SUB, 4, R15, (int32_t)sb->cyc);
+            else if ((int32_t)sb->cyc < 0) x_alu_ri(dst_buf, X_ADD, 4, R15, -(int32_t)sb->cyc);
+            else x_test_rr(dst_buf, 4, R15, R15);
+            x_jcc_abs(dst_buf, CC_G, E.loop_body);
+        } else {
+            if (sb->need_save) {
+                x_setcc(dst_buf, CC_O, RAX);
+                x_lahf(dst_buf);
+                if (sb->entry_live) x_mov_mr(dst_buf, 2, XM(RBX, OFF_FLAGS), RAX);
+            } else if (sb->z_fix && sb->entry_live) {
+                if (sb->defer_sz) {
+                    if (sb->defer_hreg >= 0) x_test_rr(dst_buf, sb->defer_sz, sb->defer_hreg, sb->defer_hreg);
+                    else x_alu_mi(dst_buf, X_CMP, sb->defer_sz, DREG(sb->defer_greg), 0);
+                    emit_spill_raw(dst_buf);
+                }
+                if (sb->z_fix == 1) x_alu_mi(dst_buf, X_AND, 1, XM(RBX, OFF_FLAGS + 1), (int32_t)(int8_t)0xBF);
+                else x_alu_mi(dst_buf, X_OR, 1, XM(RBX, OFF_FLAGS + 1), 0x40);
             }
-            if (sb->z_fix == 1) x_alu_mi(dst_buf, X_AND, 1, XM(RBX, OFF_FLAGS + 1), (int32_t)(int8_t)0xBF);
-            else x_alu_mi(dst_buf, X_OR, 1, XM(RBX, OFF_FLAGS + 1), 0x40);
+            if (E.relax_slice) x_test_rr(dst_buf, 4, R15, R15);
+            else x_alu_ri(dst_buf, X_CMP, 4, R15, (int32_t)E.block_S);
+            x_jcc_abs(dst_buf, CC_G, E.loop_body);
         }
-        x_alu_ri(dst_buf, X_CMP, 4, R15, (int32_t)E.block_S);
-        x_jcc_abs(dst_buf, CC_G, E.loop_body);
         x64_t *sv = cold_begin(&E);
         uint8_t *Ltail = E.a->p;
         if (sb->need_save && !sb->entry_live) x_mov_mr(E.a, 2, XM(RBX, OFF_FLAGS), RAX);
@@ -2752,6 +2921,7 @@ static void emit_block_body(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc,
         for (int s = 0; s < E.rc_n; s++) {
             if (sb->dirty_mask & (1u << s)) x_mov_mr(E.a, 4, GREG(E.rc_greg[s]), rc_host[s]);
         }
+        rc_restore_pinned_buf(&E, E.a);
         x_mov_mi(E.a, 4, XM(RBX, OFF_PC), (int32_t)E.block_pc);
         x_mov_ri(E.a, 4, RAX, 1);
         x_jmp_abs(E.a, j->exit_common);
@@ -2773,6 +2943,7 @@ static void emit_block_body(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc,
         for (int s = 0; s < E.rc_n; s++) {
             if (ht->dirty_mask & (1u << s)) x_mov_mr(dst_buf, 4, GREG(E.rc_greg[s]), rc_host[s]);
         }
+        rc_restore_pinned_buf(&E, dst_buf);
         emit_goto_pc(&E, ht->target);
     }
 }
@@ -2805,7 +2976,11 @@ static uint8_t *compile_block(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc)
         run += maxcyc(st, &ir[i]);
     }
     x64_t *a = &j->hot;
-    x_alu_ri(a, X_CMP, 4, R15, (int32_t)S);
+    const int relax_slice = (st->tier2_flags & M68K_JIT_T2_RELAX_SLICE) != 0;
+    const int chk_align = (st->mode68000 != 0) && !(st->tier2_flags & M68K_JIT_T2_NO_ALIGN);
+    const int fast_smc = (st->tier2_flags & M68K_JIT_T2_FAST_SMC) != 0;
+    if (relax_slice) x_test_rr(a, 4, R15, R15);
+    else x_alu_ri(a, X_CMP, 4, R15, (int32_t)S);
     {
         uint8_t *tail = j->cold.p;
         x_mov_mi(&j->cold, 4, XM(RBX, OFF_PC), (int32_t)pc);
@@ -2814,8 +2989,9 @@ static uint8_t *compile_block(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc)
         x_jcc_abs(a, CC_LE, tail);
     }
 
-    /* Loop-invariant An RAM/SMC guard hoisting (self-loops) & general A7 stack-frame guard hoisting */
-    uint8_t hoist_fixed = 0, hoist_d8ix = 0, hoist_a7 = 0;
+    /* An RAM/SMC guard hoisting (self-loops AND multi-access non-loops, incl. LEA d16(An) aliases!) & A7 stack hoisting */
+    uint8_t hoist_fixed = 0, hoist_d8ix = 0, hoist_guard = 0, hoist_a7 = 0;
+    uint64_t hoist_d8ix_src = 0;
     uint32_t h_lo_req[7] = { 0 }, h_hi_lim[7] = { 0 };
     uint8_t h_even[7] = { 0 }, h_wr[7] = { 0 };
     int32_t h_wr_lo[7] = { 0 }, h_wr_hi[7] = { 0 };
@@ -2829,15 +3005,31 @@ static uint8_t *compile_block(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc)
             if ((ir[i].op == IR_BCC || ir[i].op == IR_BRA || ir[i].op == IR_DBCC) && ir[i].target == pc) has_self = 1;
         }
         const m68k_jit_win_t *w0 = &st->win[0];
-        if (has_self && !has_drop && st->mode68000 && w0->base == 0 && w0->wr && w0->size >= 0x20000) {
+        const int contig_01 = (w0->base == 0 && w0->size > 0 && st->win[1].size > 0 &&
+                               st->win[1].base == w0->size && st->win[1].ptr == w0->ptr + w0->size);
+        const uint32_t rd_size = contig_01 ? (w0->size + st->win[1].size) : w0->size;
+        if (!has_drop && st->mode68000 && w0->base == 0 && w0->wr && w0->size >= 0x40000) {
             uint8_t an_mod[7] = { 0 };
             int32_t fix_lo[7], fix_hi[7], ix_lo[7], ix_hi[7], wr_lo[7], wr_hi[7];
             uint8_t fix_cnt[7] = { 0 }, fix_bad[7] = { 0 }, fix_even[7] = { 0 }, fix_wr[7] = { 0 };
-            uint8_t ix_cnt[7] = { 0 }, ix_bad[7] = { 0 };
+            uint8_t ix_cnt[7] = { 0 }, ix_bad[7] = { 0 }, ix_alias_cnt[7] = { 0 };
+            int8_t  alias_base[7];
+            int32_t alias_off[7] = { 0 };
+            int8_t  d8ix_src_base[M68K_JIT_MAXINSN];
+            uint8_t dn_s16 = 0;
+            uint8_t is_merge[M68K_JIT_MAXINSN] = { 0 };
             for (int r = 0; r < 7; r++) {
                 fix_lo[r] = ix_lo[r] = wr_lo[r] = 0x7fffffff;
                 fix_hi[r] = ix_hi[r] = wr_hi[r] = -0x7fffffff;
+                alias_base[r] = -1;
             }
+            for (int i = 0; i < n; i++) {
+                d8ix_src_base[i] = -1;
+                if (ir[i].op == IR_BCC) {
+                    for (int k = i + 1; k < n; k++) if (ir[k].pc == ir[i].target) { is_merge[k] = 1; break; }
+                }
+            }
+            /* Pass 1: find which An (0..6) are modified anywhere in the block */
             for (int i = 0; i < n; i++) {
                 const m68k_ir_insn_t *in = &ir[i];
                 if (in->op == IR_MOVEM) {
@@ -2861,9 +3053,56 @@ static uint8_t *compile_block(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc)
                 if ((in->src.mode == EA_PI || in->src.mode == EA_PD) && in->src.reg < 7) an_mod[in->src.reg] = 1;
                 if ((in->dst.mode == EA_PI || in->dst.mode == EA_PD) && in->dst.reg < 7) an_mod[in->dst.reg] = 1;
                 if (in->dst.mode == EA_AN && in->dst.reg < 7 && in->op != IR_CMPA) an_mod[in->dst.reg] = 1;
-                if (in->op == IR_LEA || in->op == IR_PEA || in->op == IR_JMP || in->op == IR_JSR ||
+            }
+            /* Pass 2: collect accesses on unmodified An + LEA d16(An) aliases + signed-16 Dn indices */
+            for (int i = 0; i < n; i++) {
+                const m68k_ir_insn_t *in = &ir[i];
+                if (is_merge[i]) {
+                    for (int r = 0; r < 7; r++) alias_base[r] = -1;
+                    dn_s16 = 0;
+                }
+                if (in->op == IR_LEA) {
+                    if (in->dst.mode == EA_AN && in->dst.reg < 7) {
+                        int m = in->dst.reg;
+                        if (in->src.mode == EA_D16 && in->src.reg < 7 && !an_mod[in->src.reg]) {
+                            alias_base[m] = (int8_t)in->src.reg;
+                            alias_off[m] = in->src.disp;
+                        } else if (in->src.mode == EA_IND && in->src.reg < 7 && !an_mod[in->src.reg]) {
+                            alias_base[m] = (int8_t)in->src.reg;
+                            alias_off[m] = 0;
+                        } else {
+                            alias_base[m] = -1;
+                        }
+                    }
+                    continue;
+                }
+                if (in->op == IR_MOVEM) {
+                    const int tomem = in->subop == 0;
+                    const m68k_ea_t *ea = tomem ? &in->dst : &in->src;
+                    if ((ea->mode == EA_PI || ea->mode == EA_PD) && ea->reg < 7) alias_base[ea->reg] = -1;
+                    if (!tomem) {
+                        for (int r = 0; r < 7; r++) if (in->imm & (1u << (8 + r))) alias_base[r] = -1;
+                        dn_s16 &= (uint8_t)~(in->imm & 0xffu);
+                    }
+                    continue;
+                }
+                if (in->op == IR_EXG) {
+                    if (in->src.mode == EA_AN && in->src.reg < 7) alias_base[in->src.reg] = -1;
+                    if (in->dst.mode == EA_AN && in->dst.reg < 7) alias_base[in->dst.reg] = -1;
+                    if (in->src.mode == EA_DN) dn_s16 &= (uint8_t)~(1u << in->src.reg);
+                    if (in->dst.mode == EA_DN) dn_s16 &= (uint8_t)~(1u << in->dst.reg);
+                    continue;
+                }
+                if (in->op == IR_LINK || in->op == IR_UNLK) {
+                    if (in->src.reg < 7) alias_base[in->src.reg] = -1;
+                    continue;
+                }
+                if (in->op == IR_PEA || in->op == IR_JMP || in->op == IR_JSR ||
                     in->op == IR_BRA || in->op == IR_BSR || in->op == IR_BCC || in->op == IR_DBCC ||
-                    in->op == IR_RTS || in->op == IR_NOP) continue;
+                    in->op == IR_RTS || in->op == IR_NOP) {
+                    if (in->op == IR_DBCC && in->dst.mode == EA_DN) dn_s16 &= (uint8_t)~(1u << in->dst.reg);
+                    continue;
+                }
                 int src_sz = (in->op == IR_BIT ? 4 : in->op == IR_MUL ? 2 : in->op == IR_CCR_OP ? 2 : (int)in->sz);
                 int dst_sz = (in->op == IR_BIT ? 1 : in->op == IR_SCC ? 1 : in->op == IR_MOVE_FROM_SR ? 2 : (int)in->sz);
                 int dst_wr = (in->op != IR_CMP && in->op != IR_CMPA && in->op != IR_TST && !(in->op == IR_BIT && in->subop == 0));
@@ -2873,42 +3112,91 @@ static uint8_t *compile_block(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc)
                     int is_wr = side == 0 ? 0 : dst_wr;
                     if (ea->reg >= 7) continue;
                     int r = ea->reg;
-                    if (ea->mode == EA_IND || ea->mode == EA_D16) {
+                    if ((ea->mode == EA_IND || ea->mode == EA_D16) && !an_mod[r]) {
                         int32_t d = (ea->mode == EA_D16) ? ea->disp : 0;
                         if (d < fix_lo[r]) fix_lo[r] = d;
                         if (d + esz > fix_hi[r]) fix_hi[r] = d + esz;
-                        if (esz > 1) { if (d & 1) fix_bad[r] = 1; else fix_even[r] = 1; }
+                        if (esz > 1 && chk_align) { if (d & 1) fix_bad[r] = 1; else fix_even[r] = 1; }
                         if (is_wr) {
                             fix_wr[r] = 1;
                             if (d < wr_lo[r]) wr_lo[r] = d;
                             if (d + esz > wr_hi[r]) wr_hi[r] = d + esz;
                         }
                         fix_cnt[r]++;
-                    } else if (ea->mode == EA_D8IX && esz == 1 && !ea->idx_long && ea->scale == 0) {
-                        if (is_wr) { ix_bad[r] = 1; }
-                        else {
-                            int32_t lo = ea->disp - 32768, hi = ea->disp + 32768;
-                            if (lo < ix_lo[r]) ix_lo[r] = lo;
-                            if (hi > ix_hi[r]) ix_hi[r] = hi;
-                            ix_cnt[r]++;
+                    } else if (ea->mode == EA_D8IX && (esz == 1 || !chk_align) && ea->scale == 0) {
+                        int idx_s16 = !ea->idx_long || (ea->idx < 8 && (dn_s16 & (1u << ea->idx)));
+                        if (!an_mod[r] && !ea->idx_long) {
+                            if (is_wr) { ix_bad[r] = 1; }
+                            else {
+                                int32_t lo = ea->disp - 32768, hi = ea->disp + 32767 + esz;
+                                if (lo < ix_lo[r]) ix_lo[r] = lo;
+                                if (hi > ix_hi[r]) ix_hi[r] = hi;
+                                ix_cnt[r]++;
+                            }
+                        } else if (side == 0 && !is_wr && idx_s16) {
+                            int base_r = !an_mod[r] ? r : (int)alias_base[r];
+                            int32_t boff = !an_mod[r] ? 0 : alias_off[r];
+                            if (base_r >= 0 && !an_mod[base_r]) {
+                                int32_t lo = boff + ea->disp - 32768;
+                                int32_t hi = boff + ea->disp + 32767 + esz;
+                                if (lo < ix_lo[base_r]) ix_lo[base_r] = lo;
+                                if (hi > ix_hi[base_r]) ix_hi[base_r] = hi;
+                                ix_alias_cnt[base_r]++;
+                                d8ix_src_base[i] = (int8_t)base_r;
+                            }
                         }
                     }
+                }
+                /* Update post-instruction register tracking */
+                if ((in->src.mode == EA_PI || in->src.mode == EA_PD) && in->src.reg < 7) alias_base[in->src.reg] = -1;
+                if ((in->dst.mode == EA_PI || in->dst.mode == EA_PD) && in->dst.reg < 7) alias_base[in->dst.reg] = -1;
+                if (in->dst.mode == EA_AN && in->dst.reg < 7 && in->op != IR_CMPA) alias_base[in->dst.reg] = -1;
+                if (in->dst.mode == EA_DN && dst_wr) {
+                    if (in->op == IR_MOVEQ || (in->op == IR_EXT && in->sz == 4)) dn_s16 |= (uint8_t)(1u << in->dst.reg);
+                    else dn_s16 &= (uint8_t)~(1u << in->dst.reg);
                 }
             }
             for (int r = 0; r < 7; r++) {
                 if (an_mod[r]) continue;
-                int fok = (!fix_bad[r] && fix_cnt[r] > 0 && (!fix_wr[r] || (wr_hi[r] - wr_lo[r]) <= 4096));
+                int fok = (!fix_bad[r] && fix_cnt[r] > 0 && (!fix_wr[r] || fast_smc || (wr_hi[r] - wr_lo[r]) <= 4096));
                 int iok = (!ix_bad[r] && ix_cnt[r] > 0);
-                if (!fok && !iok) continue;
-                int32_t lo = 0x7fffffff, hi = -0x7fffffff;
-                if (fok) { if (fix_lo[r] < lo) lo = fix_lo[r]; if (fix_hi[r] > hi) hi = fix_hi[r]; }
-                if (iok) { if (ix_lo[r] < lo) lo = ix_lo[r]; if (ix_hi[r] > hi) hi = ix_hi[r]; }
-                if (lo < -0x100000 || hi > 0x100000) continue;
-                uint32_t lo_req = lo < 0 ? (uint32_t)(-lo) : 0u;
-                uint32_t hi_lim = w0->size - (hi > 0 ? (uint32_t)hi : 0u);
-                if (lo_req >= hi_lim) continue;
-                if (fok) hoist_fixed |= (uint8_t)(1u << r);
-                if (iok) hoist_d8ix |= (uint8_t)(1u << r);
+                int aok = (ix_alias_cnt[r] > 0);
+                if (!fok && !iok && !aok) continue;
+                uint32_t cur_a = st->a[r] & st->addr_mask;
+                uint32_t lo_req = 0, hi_lim = 0;
+                /* Try with ix/alias first; if live st->a[r] doesn't fit, retry with fok alone */
+                int ok = 0;
+                for (int attempt = 0; attempt < 2 && !ok; attempt++) {
+                    if (attempt == 1) { iok = 0; aok = 0; }
+                    int tot = (fok ? fix_cnt[r] : 0) + (iok ? ix_cnt[r] : 0) + (aok ? ix_alias_cnt[r] : 0);
+                    if ((!has_self && tot < 2) || (!fok && !iok && !aok)) break;
+                    int32_t lo = 0x7fffffff;
+                    uint32_t lim = 0xffffffffu;
+                    if (fok) {
+                        if (fix_lo[r] < lo) lo = fix_lo[r];
+                        uint32_t base_lim = fix_wr[r] ? w0->size : rd_size;
+                        uint32_t flim = (fix_hi[r] > 0 && (uint32_t)fix_hi[r] < base_lim) ? (base_lim - (uint32_t)fix_hi[r]) : (fix_hi[r] <= 0 ? base_lim : 0u);
+                        if (flim < lim) lim = flim;
+                    }
+                    if (iok || aok) {
+                        if (ix_lo[r] < lo) lo = ix_lo[r];
+                        uint32_t ilim = (ix_hi[r] > 0 && (uint32_t)ix_hi[r] < rd_size) ? (rd_size - (uint32_t)ix_hi[r]) : (ix_hi[r] <= 0 ? rd_size : 0u);
+                        if (ilim < lim) lim = ilim;
+                    }
+                    if (lo < -0x100000) continue;
+                    uint32_t lreq = lo < 0 ? (uint32_t)(-lo) : 0u;
+                    if (lreq >= lim) continue;
+                    /* Only hoist if live An at compile time actually satisfies the guard (prevents cold j->slow storms!) */
+                    if (cur_a < lreq || cur_a >= lim) continue;
+                    lo_req = lreq; hi_lim = lim; ok = 1;
+                }
+                if (!ok) continue;
+                if (fok) { hoist_fixed |= (uint8_t)(1u << r); hoist_guard |= (uint8_t)(1u << r); }
+                if (iok) { hoist_d8ix |= (uint8_t)(1u << r); hoist_guard |= (uint8_t)(1u << r); }
+                if (aok) {
+                    for (int i = 0; i < n; i++) if (d8ix_src_base[i] == r) hoist_d8ix_src |= (1ULL << i);
+                    hoist_guard |= (uint8_t)(1u << r);
+                }
                 h_lo_req[r] = lo_req; h_hi_lim[r] = hi_lim;
                 h_even[r] = fok ? fix_even[r] : 0;
                 h_wr[r] = fok ? fix_wr[r] : 0;
@@ -2928,14 +3216,22 @@ static uint8_t *compile_block(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc)
                 int32_t _l = (lo_v), _h = (hi_v); \
                 if (_l < sp_min) sp_min = _l; \
                 if (_h > sp_max) sp_max = _h; \
-                if (need_ev) { if (_l & 1) sp_bad = 1; else sp_ev = 1; } \
+                if ((need_ev) && chk_align) { if (_l & 1) sp_bad = 1; else sp_ev = 1; } \
                 if (is_w) { sp_wr = 1; if (_l < sw_min) sw_min = _l; if (_h > sw_max) sw_max = _h; } \
                 sp_acc++; \
                 if (i <= last_self) sp_acc_loop++; \
             } while (0)
             for (int i = 0; i < n && !sp_bad; i++) {
                 const m68k_ir_insn_t *in = &ir[i];
-                if (in->op == IR_FALLBACK || in->op == IR_TAS || in->op == IR_LINK || in->op == IR_UNLK) { sp_bad = 1; break; }
+                if (in->op == IR_FALLBACK || in->op == IR_TAS || in->op == IR_UNLK) { sp_bad = 1; break; }
+                if (in->op == IR_LINK) {
+                    if (in->src.reg == 7) { sp_bad = 1; break; }
+                    sp_d -= 4;
+                    SP_ACC(sp_d, sp_d + 4, 1, 1);
+                    sp_d += in->dst.disp;
+                    if (chk_align && (sp_d & 1)) { sp_bad = 1; break; }
+                    continue;
+                }
                 if (in->op == IR_SHIFT && !shift_inline_ok(in)) { sp_bad = 1; break; }
                 if ((in->op == IR_BCC || in->op == IR_BRA || in->op == IR_DBCC) && in->target == pc && sp_d != 0) { sp_bad = 1; break; }
                 if (in->op == IR_ADDA || in->op == IR_SUBA) {
@@ -3037,7 +3333,7 @@ static uint8_t *compile_block(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc)
 #undef SP_ACC
             if (!sp_bad && (sp_acc >= 3 || (sp_acc >= 2 && !sp_wr) || sp_acc_loop > 0) &&
                 sp_min >= -1024 && sp_max <= 1024 && sp_max > sp_min &&
-                (!sp_wr || (sw_max - sw_min) <= 4096)) {
+                (!sp_wr || fast_smc || (sw_max - sw_min) <= 4096)) {
                 uint32_t lo_req = sp_min < 0 ? (uint32_t)(-sp_min) : 0u;
                 uint32_t hi_lim = w0->size - (sp_max > 0 ? (uint32_t)sp_max : 0u);
                 if (lo_req < hi_lim) {
@@ -3050,12 +3346,12 @@ static uint8_t *compile_block(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc)
         }
     }
 
-    if (hoist_fixed || hoist_d8ix || hoist_a7) {
+    if (hoist_guard || hoist_a7) {
         /* Emit unhoisted fallback body in dedicated j->slow region (keeps j->hot 100% dense for L1i/iTLB!) */
         uint8_t *Lgeneric = j->slow.p;
-        emit_block_body(j, st, pc, ir, n, S, &j->slow, 0, 0, 0, 0);
+        emit_block_body(j, st, pc, ir, n, S, &j->slow, 0, 0, 0, 0, 0);
         for (int r = 0; r < 7; r++) {
-            if (!((hoist_fixed | hoist_d8ix) & (1u << r))) continue;
+            if (!(hoist_guard & (1u << r))) continue;
             x_mov_rm(a, 4, RAX, AREG(r));
             if (h_lo_req[r] == 0) {
                 x_alu_ri(a, X_CMP, 4, RAX, (int32_t)h_hi_lim[r]);
@@ -3065,11 +3361,11 @@ static uint8_t *compile_block(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc)
                 x_alu_ri(a, X_CMP, 4, RCX, (int32_t)(h_hi_lim[r] - h_lo_req[r]));
                 x_jcc_abs(a, CC_AE, Lgeneric);
             }
-            if (h_even[r]) {
+            if (h_even[r] && chk_align) {
                 x_test_ri(a, 1, RAX, 1);
                 x_jcc_abs(a, CC_NE, Lgeneric);
             }
-            if (h_wr[r] && j->win_has_code[0]) {
+            if (h_wr[r] && j->win_has_code[0] && !fast_smc) {
                 if (h_wr_lo[r]) x_lea(a, 4, RDX, XM(RAX, h_wr_lo[r])); else x_mov_rr(a, 4, RDX, RAX);
                 x_shift_ri(a, X_SHR, 4, RDX, 12);
                 x_alu_mi(a, X_CMP, 1, XMX(RBX, RDX, 0, OFF_DIRTY(0)), 0);
@@ -3091,11 +3387,11 @@ static uint8_t *compile_block(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc)
                 x_alu_ri(a, X_CMP, 4, RCX, (int32_t)(a7_hi_lim - a7_lo_req));
                 x_jcc_abs(a, CC_AE, Lgeneric);
             }
-            if (a7_even) {
+            if (a7_even && chk_align) {
                 x_test_ri(a, 1, RBP, 1);
                 x_jcc_abs(a, CC_NE, Lgeneric);
             }
-            if (a7_wr && j->win_has_code[0]) {
+            if (a7_wr && j->win_has_code[0] && !fast_smc) {
                 if (a7_wr_lo) x_lea(a, 4, RDX, XM(RBP, a7_wr_lo)); else x_mov_rr(a, 4, RDX, RBP);
                 x_shift_ri(a, X_SHR, 4, RDX, 12);
                 x_alu_mi(a, X_CMP, 1, XMX(RBX, RDX, 0, OFF_DIRTY(0)), 0);
@@ -3108,9 +3404,9 @@ static uint8_t *compile_block(m68k_jit_t *j, m68k_jit_state_t *st, uint32_t pc)
                 }
             }
         }
-        emit_block_body(j, st, pc, ir, n, S, &j->hot, hoist_fixed, hoist_d8ix, hoist_a7, 1);
+        emit_block_body(j, st, pc, ir, n, S, &j->hot, hoist_fixed, hoist_d8ix, hoist_d8ix_src, hoist_a7, 1);
     } else {
-        emit_block_body(j, st, pc, ir, n, S, &j->hot, 0, 0, 0, 1);
+        emit_block_body(j, st, pc, ir, n, S, &j->hot, 0, 0, 0, 0, 1);
     }
     /* Mark all translated code spans dirty (handles non-contiguous spans from inlined BRA/JMP) */
     {
@@ -3369,6 +3665,7 @@ typedef int (*enter_fn)(m68k_jit_state_t *, void *);
 int m68k_jit_run(m68k_jit_t *j, m68k_jit_state_t *st)
 {
     st->code_bmp = j->code_bmp;
+    st->jbuf = j->buf;
     if (st->ccr_to_jf[1] == 0) {
         for (unsigned c = 0; c < 16; c++) {
             st->ccr_to_jf[c] = (uint16_t)(((c & 1) ? M68K_JF_C : 0) | ((c & 2) ? M68K_JF_V : 0)
@@ -3415,8 +3712,8 @@ int m68k_jit_run(m68k_jit_t *j, m68k_jit_state_t *st)
         if (reason == 2) { j->stat[ST_STOPS]++; ret = M68K_JIT_STOP; break; }
         if (reason == 1) {
             if (st->jit_flush_req) continue;
-            j->stat[ST_TAILS]++;
-            ret = st->icount <= 0 ? M68K_JIT_DONE : M68K_JIT_TAIL;
+            if (st->icount > 0) { j->stat[ST_TAILS]++; ret = M68K_JIT_TAIL; }
+            else ret = M68K_JIT_DONE;
             break;
         }
     }

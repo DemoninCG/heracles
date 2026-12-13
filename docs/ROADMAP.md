@@ -14,32 +14,21 @@
 * Integrated `third_party/m68k_jit/` targeting flat 4 MB RAM (`win[0]`) + 128 KB ROM (`win[1]`).
 * Upgraded SMC tracking from 4 KB pages to 16-byte lines (`dirty16` with sound `[from-3, to)` marking) + exact 2-byte-word bitmap filter (`code_bmp`), cutting `smc_flushes` from `332` to `3` and lifting compute-bound speed from `238×` → **`318×`** (**6.4× faster than headless Mini vMac**).
 
-## Phase 2 — Peak JIT Optimization Push (NEXT — Target: 1,000×–1,500×+)
-**Goal:** Push single-core compute-bound throughput past 1,000× real time and as close to the 2,500× ultimate goal as practical, keeping 100% Tier 1 parity with `--core interp`.
+## Phase 2 — Peak Tier 1 Exact JIT Optimization Push (DONE)
+**Status:** Complete and verified (`9cba540`, further improved in Tier 2 commit). Reached **`2,254×` IDLE / `2,214×` COMPUTE** (1 core, 100% bit-identical to `--core interp` across 3,600t/18,000t/54,000t, **1,000,000+ differential fuzzer cases with 0 JIT bugs**, and `JIT_TEST_HOT_KB=64` cache-thrash verified).
 
-Measured bottlenecks from `JIT_STATS=2` and `JIT_PROF=1` (in priority order):
+* Inlined 68000 Supervisor `0xAxxx` A-line traps, `SR`/`CCR` ops (256-byte `ah_to_nzc` LUT), and format-0 `RTE`.
+* Pinned `A7` in `RBP`, 5–7 slot per-block register cache (`R8–R11, R13`, plus `R12`/`RBP` in eligible blocks), RC-preserving bulk `MOVEM`, dead entry-load elision, and 1-level 24-bit flat jump table.
+* Contiguous 4 MB RAM + 128 KB ROM allocation for single-check unified reads, direct `movsx`/`movbe` loads into cached regs, and direct VIA MMIO fast path.
+* Entry-guard hoisting for loop-invariant & multi-access `An` (including `LEA d16(An), Am` aliases) and `A7` stack frames (including `LINK`) with dedicated `j->slow` fallback region keeping `j->hot` dense in L1i.
+* Hot self-loop backedges, intra-block diamond merges, leaf `BSR`/`JSR` inlining with proven-stack `RTS` elision, `MOVE+EXT` (2- and 3-insn) fusion, `BTST #imm + BEQ/BNE` fusion with deferred `MOVE` flags, and `M68K_JIT_MAXINSN = 64`.
+* L1d-resident 2-level SMC (`dirty` + inline `code_bmp`), `.Sony` selective invalidation, per-block `cyc_decode` slack, and residual tail filter.
 
-1. **Fast-path Mac OS `0xAxxx` A-line traps + `SR` ops + `RTE` (99.3% of all fallbacks!):**
-   * Profiling showed **~904k A-line traps** (`0xAxxx`, 77%), **~265k SR ops** (`40E7 MOVE.W SR,-(A7)`, `007C ORI.W #imm,SR`, `46DF MOVE.W (A7)+,SR`, 22%), and **~10k `RTE`** (`4E73`) causing ~195k JIT stops/C round-trips.
-   * Since Mac Plus OS runs in Supervisor mode (`S=1, T=0`), inline Supervisor `0xAxxx` exception entry (push PC/SR, jump to vector `0x28`, charge 34 cycles), `MOVE.W SR,-(A7)`, `ORI.W #imm,SR`, `MOVE.W (A7)+,SR` (exiting to C only if an interrupt becomes unmasked), and format-0 `RTE` directly in `m68k_emit.c`.
-2. **Eliminate hot non-code false-sharing on `dirty16` (causes ~7M–10M cold write calls on idle/low-mem):**
-   * On `IDLE`, a hot Mac OS variable shares a 16-byte line with a translated instruction, dropping idle speed from `446×` → `293×` even without flushing.
-   * Fix: either use a 2-byte/4-byte inline code bitmap (`code_bmp` tested directly, or split hot low-mem / check why `code_bmp` is hit on `IDLE`), or inline the `code_bmp` bit test in `Lsmc` without calling `cb_wr` on false hits!
-3. **Pin guest `A7` (SP) in `RBP` across slices:**
-   * `RBP` is already saved/restored in `enter`/`exit_common` and unused; pinning `A7` eliminates memory traffic on every `JSR`/`BSR`/`RTS`/`LINK`/`UNLK`/`PEA`/`MOVEM -(A7)` and A-line stack frame push.
-4. **Per-block guest register cache (`Dn`/`An` in `R8–R10`):**
-   * Keep the 1–2 hottest guest registers in host registers within each basic block.
-5. **Per-site `RTS` inline dispatch / 1-entry return-address cache:**
-   * Give each `RTS` site its own `jmp [rcx + rdx*8]` (or predicted target) to eliminate shared `j->dispatch` BTB mispredictions.
-6. **Per-block `entry_slack`:**
-   * Replace global `entry_slack = 162` (worst-case `DIVS (xxx).L`) with the actual decode cost of the block's static exit target(s) to cut `tail_exits` (~20k–40k) to near zero.
-7. **Eliminate unnecessary `Bcc` fallthrough flag spills + inline register-count shifts (`LSL`/`LSR`/`ASR` `Dm, Dn`) and common `MULU`/`MULS` paths.**
-8. **Run `third_party/m68k_jit/tests/` differential fuzzer (`jit_fuzz68`)** after each JIT change to verify 0 semantic regressions alongside `tests/bench_macplus.py`.
+## Phase 3 — Tier 2 Optional Speed Push, Calibration & Hardening (DONE)
+**Status:** Complete and verified. Smashed the **`2,500×` Ultimate Goal** — reaching **`3,084×` COMPUTE / `10,171×` IDLE** on 1 core (<2.0 host cycles / 68k insn!) and **`16,692×` COMPUTE / `47,519×` IDLE** across 6 parallel workers.
 
-## Phase 3 — Accuracy Calibration, Optional Tier 2 Toggles & Hardening
-**Goal:** Finalize calibration against MAME `macplus`, expose optional Tier 2 toggles, and prepare the headless API/harness for Part 2.
-
-* Calibrate effective clock / RAM contention timing against MAME `macplus`.
-* Implement optional, toggleable Tier 2 flags (relaxed slice boundaries, uncontended RAM + static clock scale, optional idle-loop fast-forwarding).
-* Add optional IWM or NCR 5380 SCSI support only if required by Part 2's software.
-* Document final benchmark numbers (1-core and 6-core throughput) and freeze the Part 1 interface for Part 2.
+* Independently toggleable Tier 2 flags (`--relax-slice`, `--no-align-check`, `--fast-smc`, `--idle-skip`, `--hle`, `--static-cycles`, `--clock-scale <F>`, and `--fast` preset), keeping strict Tier 1 exact mode as default.
+* **Accuracy verification (`tests/check_cm2000_accuracy.py`, 20-ply Chessmaster 2000 suite):**
+  * `--fast` vs Tier 1: **20/20 (100.0%)** move agreement, `1.000` think-time ratio, bit-identical 54,000t IDLE (`6D040E5B`) & COMPUTE (`D5849E47`) CRCs.
+  * `--fast --clock-scale 0.95` vs real-hardware **MAME `macplus`**: **18/20 (90.0%)** full-line move agreement (only 2 diffs are a pure move-order transposition reaching the same board) and `0.986×` think-time ratio (within 1.4% of MAME; closer to MAME than Mini vMac's 13/20 & `1.243×`).
+* Ready for Part 2 automated Mac Plus software testing.

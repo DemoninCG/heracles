@@ -142,7 +142,7 @@ static inline void x_movsx_rr(x64_t *a, int dsz, int ssz, int dst, int src)
 static inline void x_movsx_rm(x64_t *a, int dsz, int ssz, int dst, x64_mem m)
 {
     if (ssz == 4) { x_op_rm(a, 8, 0, 0x63, dst, m, 0); return; }
-    x_op_rm(a, dsz == 8 ? 8 : 4, 1, ssz == 1 ? 0xBE : 0xBF, dst, m, 0);
+    x_op_rm(a, dsz, 1, ssz == 1 ? 0xBE : 0xBF, dst, m, 0);
 }
 
 /* ---- movbe (big-endian load/store) and bswap. sz 2 or 4 (or 8) ---- */

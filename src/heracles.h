@@ -24,10 +24,21 @@ typedef enum {
     CORE_JIT    = 1
 } macplus_core_t;
 
+typedef struct macplus_opts {
+    bool   relax_slice;   /* --relax-slice: skip exact slice-end interpreter tails */
+    bool   no_align;      /* --no-align-check: omit 68000 odd-address checks on RAM/ROM */
+    bool   static_cycles; /* --static-cycles: static average cycles for MUL/SHIFT/BIT/SCC */
+    bool   fast_smc;      /* --fast-smc: omit inline dirty[] store probes; invalidate via .Sony + traps */
+    bool   idle_skip;     /* --idle-skip: fast-forward OS GetNextEvent/EventAvail idle spins */
+    bool   hle;           /* --hle: native A-line Toolbox HLE (_BlockMove, etc.) */
+    double clock_scale;   /* --clock-scale F: effective CPU clock multiplier (default 1.0) */
+} macplus_opts_t;
+
 typedef struct macplus macplus_t;
 
 /* ---- Machine lifecycle ---- */
 macplus_t *macplus_create(macplus_core_t core);
+macplus_t *macplus_create_opts(macplus_core_t core, const macplus_opts_t *opts);
 void       macplus_destroy(macplus_t *m);
 int        macplus_load_rom(macplus_t *m, const char *path);
 int        macplus_insert_disk(macplus_t *m, const char *path, bool read_only);

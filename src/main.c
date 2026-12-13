@@ -25,7 +25,9 @@ static void usage(const char *prog)
 {
     fprintf(stderr,
         "Usage: %s --rom <vMac.ROM> [--disk <img.dc42|dsk>] [--core jit|interp]\n"
-        "          [--ticks <N>] [--bench <T1> <T2>] [--snap <out.pbm>] [--ctl]\n", prog);
+        "          [--ticks <N>] [--bench <T1> <T2>] [--snap <out.pbm>] [--ctl]\n"
+        "          [--fast] [--relax-slice] [--no-align-check] [--static-cycles]\n"
+        "          [--fast-smc] [--idle-skip] [--hle] [--clock-scale <F>]\n", prog);
 }
 
 static void run_ctl(macplus_t *m)
@@ -140,6 +142,8 @@ int main(int argc, char **argv)
     int ndisks = 0;
     const char *snap_path = NULL;
     macplus_core_t core = CORE_JIT;
+    macplus_opts_t opts = { 0 };
+    opts.clock_scale = 1.0;
     uint32_t run_ticks = 0;
     uint32_t bench_t1 = 0, bench_t2 = 0;
     bool ctl_mode = false;
@@ -163,6 +167,30 @@ int main(int argc, char **argv)
             snap_path = argv[++i];
         } else if (strcmp(argv[i], "--ctl") == 0) {
             ctl_mode = true;
+        } else if (strcmp(argv[i], "--relax-slice") == 0) {
+            opts.relax_slice = true;
+        } else if (strcmp(argv[i], "--no-align-check") == 0) {
+            opts.no_align = true;
+        } else if (strcmp(argv[i], "--static-cycles") == 0) {
+            opts.static_cycles = true;
+        } else if (strcmp(argv[i], "--fast-smc") == 0) {
+            opts.fast_smc = true;
+        } else if (strcmp(argv[i], "--idle-skip") == 0) {
+            opts.idle_skip = true;
+        } else if (strcmp(argv[i], "--hle") == 0) {
+            opts.hle = true;
+        } else if (strcmp(argv[i], "--fast") == 0) {
+            opts.relax_slice = true;
+            opts.no_align = true;
+            opts.fast_smc = true;
+            opts.idle_skip = true;
+            opts.hle = true;
+        } else if (strcmp(argv[i], "--clock-scale") == 0 && i + 1 < argc) {
+            opts.clock_scale = strtod(argv[++i], NULL);
+            if (opts.clock_scale < 0.1 || opts.clock_scale > 10.0) {
+                fprintf(stderr, "heracles: invalid --clock-scale '%s'\n", argv[i]);
+                return 1;
+            }
         } else {
             usage(argv[0]);
             return 1;
@@ -174,7 +202,7 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    macplus_t *m = macplus_create(core);
+    macplus_t *m = macplus_create_opts(core, &opts);
     if (!m) {
         fprintf(stderr, "heracles: macplus_create failed\n");
         return 1;
