@@ -1,4 +1,4 @@
-# Heracles Development Roadmap (Part 1)
+# Max Plus Development Roadmap (Part 1 of Heracles)
 
 ## Phase 0 — Bootable Exact Oracle (DONE)
 **Status:** Complete and verified (`0e2961f`). Boots real Mac Plus 128 KB ROM (`vMac.ROM`) into System 6 + Chessmaster 2000 deterministically.

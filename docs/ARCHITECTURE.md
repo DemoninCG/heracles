@@ -1,4 +1,4 @@
-# Heracles Architecture — Thin Headless Macintosh Plus (4 MB)
+# Max Plus Architecture — Thin Headless Macintosh Plus (4 MB)
 
 ## 1. Design Principles
 

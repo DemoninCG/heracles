@@ -1,4 +1,4 @@
-#include "heracles.h"
+#include "maxplus.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -188,7 +188,7 @@ int main(int argc, char **argv)
         } else if (strcmp(argv[i], "--clock-scale") == 0 && i + 1 < argc) {
             opts.clock_scale = strtod(argv[++i], NULL);
             if (opts.clock_scale < 0.1 || opts.clock_scale > 10.0) {
-                fprintf(stderr, "heracles: invalid --clock-scale '%s'\n", argv[i]);
+                fprintf(stderr, "maxplus: invalid --clock-scale '%s'\n", argv[i]);
                 return 1;
             }
         } else {
@@ -204,17 +204,17 @@ int main(int argc, char **argv)
 
     macplus_t *m = macplus_create_opts(core, &opts);
     if (!m) {
-        fprintf(stderr, "heracles: macplus_create failed\n");
+        fprintf(stderr, "maxplus: macplus_create failed\n");
         return 1;
     }
     if (macplus_load_rom(m, rom_path) != 0) {
-        fprintf(stderr, "heracles: failed to load ROM '%s' (expected 128 KB)\n", rom_path);
+        fprintf(stderr, "maxplus: failed to load ROM '%s' (expected 128 KB)\n", rom_path);
         macplus_destroy(m);
         return 1;
     }
     for (int i = 0; i < ndisks; i++) {
         if (macplus_insert_disk(m, disk_paths[i], false) < 0) {
-            fprintf(stderr, "heracles: failed to load disk '%s'\n", disk_paths[i]);
+            fprintf(stderr, "maxplus: failed to load disk '%s'\n", disk_paths[i]);
             macplus_destroy(m);
             return 1;
         }
@@ -251,7 +251,7 @@ int main(int argc, char **argv)
 
     if (snap_path) {
         if (macplus_save_pbm(m, snap_path) != 0) {
-            fprintf(stderr, "heracles: failed to write snap '%s'\n", snap_path);
+            fprintf(stderr, "maxplus: failed to write snap '%s'\n", snap_path);
         }
     }
 

@@ -1,5 +1,5 @@
-#ifndef HERACLES_VIA_H
-#define HERACLES_VIA_H
+#ifndef MAXPLUS_VIA_H
+#define MAXPLUS_VIA_H
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -56,4 +56,4 @@ void    via_check_timers(macplus_via_t *v, macplus_t *m, uint64_t now_cyc);
 uint8_t via_kbd_shift_in(macplus_via_t *v, macplus_t *m);
 void    via_kbd_shift_out(macplus_via_t *v, macplus_t *m, uint8_t val);
 
-#endif /* HERACLES_VIA_H */
+#endif /* MAXPLUS_VIA_H */

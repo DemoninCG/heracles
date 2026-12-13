@@ -1,5 +1,5 @@
-#ifndef HERACLES_KBD_H
-#define HERACLES_KBD_H
+#ifndef MAXPLUS_KBD_H
+#define MAXPLUS_KBD_H
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -43,4 +43,4 @@ void kbd_tick_vbl(macplus_kbd_t *k,
                   void (*shift_out)(void *ctx, uint8_t v),
                   void (*set_cb2)(void *ctx, uint8_t v), void *ctx);
 
-#endif /* HERACLES_KBD_H */
+#endif /* MAXPLUS_KBD_H */

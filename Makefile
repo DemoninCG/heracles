@@ -26,9 +26,9 @@ DEPS    := $(OBJS:.o=.d)
 
 .PHONY: all clean
 
-all: heracles
+all: maxplus
 
-heracles: $(OBJS)
+maxplus: $(OBJS)
 	$(CC) $(CFLAGS) -o $@ $(OBJS) $(LDFLAGS)
 
 $(BUILD)/%.o: %.c
@@ -38,4 +38,4 @@ $(BUILD)/%.o: %.c
 -include $(DEPS)
 
 clean:
-	rm -rf $(BUILD) heracles
+	rm -rf $(BUILD) maxplus

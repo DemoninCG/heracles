@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Heracles Mac Plus 4 MB Benchmark & Parity Suite (Idle + Compute-Bound + Save-States)."""
+"""Max Plus 4 MB Benchmark & Parity Suite (Idle + Compute-Bound + Save-States)."""
 import argparse
 import os
 import subprocess
@@ -16,7 +16,7 @@ class Session:
         env = os.environ.copy()
         if env_extra:
             env.update(env_extra)
-        cmd = ["./heracles", "--rom", ROM, "--disk", DISK, "--core", core, "--ctl"]
+        cmd = ["./maxplus", "--rom", ROM, "--disk", DISK, "--core", core, "--ctl"]
         if extra_args:
             cmd += list(extra_args)
         self.p = subprocess.Popen(

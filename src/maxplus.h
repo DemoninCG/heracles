@@ -1,5 +1,5 @@
-#ifndef HERACLES_H
-#define HERACLES_H
+#ifndef MAXPLUS_H
+#define MAXPLUS_H
 
 #include <stdint.h>
 #include <stddef.h>
@@ -84,4 +84,4 @@ void       macplus_vm_wr8(macplus_t *m, uint32_t addr, uint8_t v);
 void       macplus_vm_wr16(macplus_t *m, uint32_t addr, uint16_t v);
 void       macplus_vm_wr32(macplus_t *m, uint32_t addr, uint32_t v);
 
-#endif /* HERACLES_H */
+#endif /* MAXPLUS_H */

@@ -1,5 +1,5 @@
 #include "via.h"
-#include "heracles.h"
+#include "maxplus.h"
 #include <string.h>
 
 #define VIA_CYCLES_PER_TICK 10ULL

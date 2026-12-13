@@ -4,7 +4,7 @@
 Plays diverse non-book positions at Chessmaster 2000 Level 1 (~4-5s/move) and/or
 Level 2 (~15-20s/move), reading the exact 64-square board table directly from
 Mac Plus RAM (0x3F34E1), and compares:
-  - Move agreement rate vs. a reference (Heracles Tier 1, Mini vMac, or MAME macplus)
+  - Move agreement rate vs. a reference (Max Plus Tier 1, Mini vMac, or MAME macplus)
   - Emulated think-time ratio (to measure timing calibration / drift)
   - Wall-clock speedup
 """
@@ -62,9 +62,9 @@ def board_to_move(b_before, b_after):
     return f"diff(r={removed},a={added})"
 
 
-class HeraclesRunner:
+class MaxPlusRunner:
     def __init__(self, extra_args=None, core="jit"):
-        cmd = ["./heracles", "--rom", ROM, "--disk", DISK, "--core", core, "--ctl"]
+        cmd = ["./maxplus", "--rom", ROM, "--disk", DISK, "--core", core, "--ctl"]
         if extra_args:
             cmd += list(extra_args)
         self.p = subprocess.Popen(
@@ -131,9 +131,9 @@ def count_pieces(b, color_prefix):
     return sum(1 for i in range(64) if b[2 * i:2 * i + 2].startswith(color_prefix))
 
 
-def run_heracles_suite(label, extra_args=None, core="jit", level_idx=0):
+def run_maxplus_suite(label, extra_args=None, core="jit", level_idx=0):
     t_wall0 = time.monotonic()
-    r = HeraclesRunner(extra_args=extra_args, core=core)
+    r = MaxPlusRunner(extra_args=extra_args, core=core)
     r.run(1800)
     r.cmd("SAVE 0")
 
@@ -267,7 +267,7 @@ def run_external_ref(label, mame_bin=None, boot_frames=1800, level_idx=0):
     tot_f = 0
     t_search = 0.0
     for line_name, moves in LINES:
-        m = MacMachine(f"heracles_{label}_{line_name}", image=DISK, mame_bin=mame_bin)
+        m = MacMachine(f"maxplus_{label}_{line_name}", image=DISK, mame_bin=mame_bin)
         try:
             m.run(boot_frames)
             for _ in range(40):
@@ -345,7 +345,7 @@ def main():
             with open(args.save_ref, "w") as f:
                 json.dump(ref, f, indent=2)
     else:
-        ref = run_heracles_suite("tier1_ref", extra_args=[], core="jit", level_idx=args.level)
+        ref = run_maxplus_suite("tier1_ref", extra_args=[], core="jit", level_idx=args.level)
         if args.save_ref:
             with open(args.save_ref, "w") as f:
                 json.dump(ref, f, indent=2)
@@ -363,7 +363,7 @@ def main():
             eargs = argstr.split() if argstr.strip() else []
         else:
             lbl, eargs = spec, spec.split()
-        cand = run_heracles_suite(lbl, extra_args=eargs, core="jit", level_idx=args.level)
+        cand = run_maxplus_suite(lbl, extra_args=eargs, core="jit", level_idx=args.level)
         compare(ref, cand)
 
 

@@ -1,5 +1,5 @@
-#ifndef HERACLES_SCC_H
-#define HERACLES_SCC_H
+#ifndef MAXPLUS_SCC_H
+#define MAXPLUS_SCC_H
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -22,4 +22,4 @@ void    scc_init(macplus_scc_t *s);
 uint8_t scc_read(macplus_scc_t *s, unsigned reg);
 void    scc_write(macplus_scc_t *s, unsigned reg, uint8_t val);
 
-#endif /* HERACLES_SCC_H */
+#endif /* MAXPLUS_SCC_H */

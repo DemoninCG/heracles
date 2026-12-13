@@ -1,9 +1,9 @@
-#ifndef HERACLES_SONY_H
-#define HERACLES_SONY_H
+#ifndef MAXPLUS_SONY_H
+#define MAXPLUS_SONY_H
 
 #include <stdint.h>
 #include <stdbool.h>
-#include "heracles.h"
+#include "maxplus.h"
 
 typedef struct {
     uint8_t *buf;        /* full disk image in host RAM */
@@ -33,4 +33,4 @@ int  sony_insert_disk(macplus_sony_t *s, const char *path, bool read_only);
 void sony_extn_write16(macplus_sony_t *s, macplus_t *m, unsigned reg, uint16_t data);
 bool sony_poll_mount(macplus_sony_t *s, uint32_t *out_pc, uint32_t *out_data);
 
-#endif /* HERACLES_SONY_H */
+#endif /* MAXPLUS_SONY_H */

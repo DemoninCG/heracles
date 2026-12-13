@@ -1,4 +1,4 @@
-#include "heracles.h"
+#include "maxplus.h"
 #include "via.h"
 #include "rtc.h"
 #include "kbd.h"
@@ -728,11 +728,11 @@ void macplus_destroy(macplus_t *m)
     if (m->jit && m->jit_stats_level > 0) {
         ui5r pc, ccr;
         CM_jit_get_state(m->jst.d, m->jst.a, &pc, &ccr);
-        fprintf(stderr, "heracles dbg: pc=%06X overlay=%d ipl=%d via_ifr=%02X via_ier=%02X mmio_cnt=%llu last_mmio=%06X(%s %04X)\n",
+        fprintf(stderr, "maxplus dbg: pc=%06X overlay=%d ipl=%d via_ifr=%02X via_ier=%02X mmio_cnt=%llu last_mmio=%06X(%s %04X)\n",
                 (unsigned)pc, m->overlay, m->ipl_byte, m->via.ifr, m->via.ier,
                 (unsigned long long)m->mmio_count, m->last_mmio_addr,
                 m->last_mmio_wr ? "W" : "R", m->last_mmio_val);
-        fprintf(stderr, "heracles jit: hooks=%llu ran=%llu fallbacks=%llu cold=%llu interp_insns=%lld idle_skips=%llu hle_bm=%llu\n",
+        fprintf(stderr, "maxplus jit: hooks=%llu ran=%llu fallbacks=%llu cold=%llu interp_insns=%lld idle_skips=%llu hle_bm=%llu\n",
                 (unsigned long long)m->jit_hooks, (unsigned long long)m->jit_ran,
                 (unsigned long long)m->jit_fallbacks, (unsigned long long)m->jit_cold,
                 CM_insn_count(),

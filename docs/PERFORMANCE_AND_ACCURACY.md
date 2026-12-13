@@ -15,8 +15,8 @@ A real Macintosh Plus runs an MC68000 at **7.8336 MHz** (7,833,600 cycles/s). Ty
 | ~33 MIPS | ~120 | ~50× | Headless Mini vMac (`MINEM68K`, compute-bound) |
 | ~540 MIPS | ~7.4 | ~825× | Pre-Phase-2 `tools/m68k_jit` baseline (scaled from `amsterd`) |
 | ~850 MIPS | ~4.7 | ~1,300× | Pre-Phase-2 `tools/m68k_jit` peak (`dallas32` rate) |
-| **~1,000 MIPS** | **~4.0** | **~1,530×** | **Heracles Practical Target (Phase 2 JIT)** |
-| **~1,630 MIPS** | **~2.45** | **~2,500×** | **Heracles Ultimate Goal (Realistic Peak Ceiling)** |
+| **~1,000 MIPS** | **~4.0** | **~1,530×** | **Max Plus Practical Target (Phase 2 JIT)** |
+| **~1,630 MIPS** | **~2.45** | **~2,500×** | **Max Plus Ultimate Goal (Realistic Peak Ceiling)** |
 | ~2,000–2,600 MIPS | ~1.5–2.0 | ~3,000×–4,000× | Pure-ALU theoretical ceiling (zero I/O or trap overhead) |
 
 * **Ultimate Goal (1 core, compute-bound):** **2,500× real time** (~1.63 G guest insn/s).
@@ -27,7 +27,7 @@ A real Macintosh Plus runs an MC68000 at **7.8336 MHz** (7,833,600 cycles/s). Ty
 
 ## 3. Accuracy Tiers: Tier 1 (Strict) vs. Tier 2 (Relaxed / Calibrated)
 
-Drawing from the lessons of the Chessmaster thin-wrapper project, Heracles separates **exact verification accuracy (Tier 1)** from **optional relaxed-timing / HLE optimizations (Tier 2)** via explicit switches.
+Drawing from the lessons of the Chessmaster thin-wrapper project, Max Plus separates **exact verification accuracy (Tier 1)** from **optional relaxed-timing / HLE optimizations (Tier 2)** via explicit switches.
 
 ### Tier 1 — Exact / Reference Mode (Default for Bring-Up & Verification)
 * Exact MC68000 instruction semantics and cycle tables.

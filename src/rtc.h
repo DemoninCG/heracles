@@ -1,5 +1,5 @@
-#ifndef HERACLES_RTC_H
-#define HERACLES_RTC_H
+#ifndef MAXPLUS_RTC_H
+#define MAXPLUS_RTC_H
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -29,4 +29,4 @@ void rtc_set_clock(macplus_rtc_t *rtc, uint8_t v);
 void rtc_set_data(macplus_rtc_t *rtc, uint8_t v);
 uint8_t rtc_get_data(const macplus_rtc_t *rtc);
 
-#endif /* HERACLES_RTC_H */
+#endif /* MAXPLUS_RTC_H */

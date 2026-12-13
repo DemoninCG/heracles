@@ -1,16 +1,16 @@
-# Heracles — High-Speed Headless Macintosh Plus Emulator
+# Heracles — Part 1: Max Plus (High-Speed Headless Macintosh Plus Emulator)
 
 ## Overview
 
-**Heracles** is a two-part project. **Part 1** (the current focus) has a single objective:
+**Heracles** is a two-part project. **Part 1** (**Max Plus**) has a single objective:
 
-> Build the **fastest possible accurate headless emulator for the Macintosh Plus (4 MB RAM)** on x86-64 Linux, designed for automated testing of Mac Plus software in Part 2.
+> Build **Max Plus**, the **fastest possible accurate headless emulator for the Macintosh Plus (4 MB RAM)** on x86-64 Linux, designed to power automated Mac Plus software workflows in Part 2 (**Heracles**).
 
 ## Chosen Approach
 
 **Custom thin headless wrapper around an x86-64 JIT 68000 core** (with a selectable exact 68000 interpreter for verification and fallback).
 
-Rather than optimizing an existing GUI/interpreter emulator like Mini vMac (which is bottlenecked by its C switch-based `MINEM68K` interpreter at ~50× real time on compute-bound workloads and lacks save-state support), Heracles targets a minimal, zero-GUI Mac Plus implementation with:
+Rather than optimizing an existing GUI/interpreter emulator like Mini vMac (which is bottlenecked by its C switch-based `MINEM68K` interpreter at ~50× real time on compute-bound workloads and lacks save-state support), Max Plus targets a minimal, zero-GUI Mac Plus implementation with:
 
 * Flat memory windows mapped directly to the Mac Plus 24-bit address space (4 MB RAM + 128 KB ROM) using native x86-64 `movbe`.
 * An event-driven hardware scheduler (waking only on actual VBL/RTC/VIA timer events rather than fixed sub-ticks).
@@ -31,12 +31,12 @@ Rather than optimizing an existing GUI/interpreter emulator like Mini vMac (whic
 |---|---:|---:|---|
 | Stock MAME `macplus` | ~6–7× | ~9× | Hardware reference oracle |
 | Headless Mini vMac 37.03 | ~50–84× | ~170× | Interpreter ceiling (`MINEM68K`) |
-| **Heracles Phase 0 (`--core interp`)** | **~110×** | **~130×** | Exact 68000 oracle (`MINEM68K`) |
-| **Heracles Tier 1 (`--core jit`, default)** | **~2,214×** (1 core) | **~2,254×** (1 core) | **100% bit-identical** to `interp`; 1M+ fuzzer cases, 0 bugs |
-| **Heracles Tier 2 (`--core jit --fast`)** | **~3,084×** (1 core) | **~10,171×** (1 core) | **100% (20/20)** CM2000 move agreement vs Tier 1; bit-identical 54k-tick CRCs |
-| **Heracles Tier 2 (6 cores parallel, `--fast`)** | **~16,692×** aggregate | **~47,519×** aggregate | All 6 workers identical CRCs (3 hrs emulated in 0.68s wall) |
+| **Max Plus Phase 0 (`--core interp`)** | **~110×** | **~130×** | Exact 68000 oracle (`MINEM68K`) |
+| **Max Plus Tier 1 (`--core jit`, default)** | **~2,214×** (1 core) | **~2,254×** (1 core) | **100% bit-identical** to `interp`; 1M+ fuzzer cases, 0 bugs |
+| **Max Plus Tier 2 (`--core jit --fast`)** | **~3,084×** (1 core) | **~10,171×** (1 core) | **100% (20/20)** CM2000 move agreement vs Tier 1; bit-identical 54k-tick CRCs |
+| **Max Plus Tier 2 (6 cores parallel, `--fast`)** | **~16,692×** aggregate | **~47,519×** aggregate | All 6 workers identical CRCs (3 hrs emulated in 0.68s wall) |
 
-*(With `--fast --clock-scale 0.95`, Heracles calibrates within **1.4%** of real-hardware MAME `macplus` think times (`0.986×` ratio) and achieves **18/20 (90%)** full-line Chessmaster 2000 move agreement vs MAME — higher than Mini vMac's 13/20 — while running ~450× faster than MAME.)*
+*(With `--fast --clock-scale 0.95`, Max Plus calibrates within **1.4%** of real-hardware MAME `macplus` think times (`0.986×` ratio) and achieves **18/20 (90%)** full-line Chessmaster 2000 move agreement vs MAME — higher than Mini vMac's 13/20 — while running ~450× faster than MAME.)*
 
 ## Quick Start
 
@@ -68,3 +68,4 @@ python3 tests/check_cm2000_accuracy.py --extra "fast:--fast"
 * [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Hardware model, CPU/JIT design, event scheduler, and headless control interface.
 * [`docs/PERFORMANCE_AND_ACCURACY.md`](docs/PERFORMANCE_AND_ACCURACY.md) — Ultimate goal derivation, Tier 1 (exact) vs. Tier 2 (relaxed/calibrated) accuracy modes, and verification gates.
 * [`docs/ROADMAP.md`](docs/ROADMAP.md) — Phased implementation plan from bootable exact oracle to peak JIT performance.
+* [`docs/FUTURE_EXPERIMENTS.md`](docs/FUTURE_EXPERIMENTS.md) — Ideas for potential future Max Plus performance and architecture experiments.
