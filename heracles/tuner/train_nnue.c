@@ -47,6 +47,7 @@ typedef struct {
     uint8_t  bucket;         /* 0..7 phase bucket */
     int16_t  mat_w;          /* linear material balance (White - Black) in cp */
     float    target;         /* blended WDL + Patricia sigmoid (from White POV!) */
+    float    weight;         /* sample loss weight (1.0 for base, extra_weight for extra) */
 } Position;
 
 static Position *g_pos = NULL;
@@ -72,7 +73,7 @@ static inline int king_bucket(int sq_m, int n_kb)
     return 0;
 }
 
-static int parse_epd_line(const char *line, Position *out, int mirror, int n_kb)
+static int parse_epd_line(const char *line, Position *out, int mirror, int n_kb, float sample_weight)
 {
     uint8_t sqs[MAX_PIECES];
     uint8_t pcs[MAX_PIECES];
@@ -116,8 +117,12 @@ static int parse_epd_line(const char *line, Position *out, int mirror, int n_kb)
         int w_cp = 0, wdl = 1;
         if (sscanf(bar + 1, "%d | %d", &w_cp, &wdl) != 2) return 0;
         double sig_nn = 1.0 / (1.0 + exp(-K_SIG * (double)w_cp));
-        double wdl_f  = 0.5 * (double)wdl;
-        target = (float)(0.88 * sig_nn + 0.12 * wdl_f);
+        if (wdl < 0) {
+            target = (float)sig_nn; /* pure search-eval label (no game WDL) */
+        } else {
+            double wdl_f = 0.5 * (double)wdl;
+            target = (float)(0.88 * sig_nn + 0.12 * wdl_f);
+        }
     } else if (strstr(p, "1-0")) {
         target = 1.0f;
     } else if (strstr(p, "0-1")) {
@@ -151,6 +156,7 @@ static int parse_epd_line(const char *line, Position *out, int mirror, int n_kb)
     out->bucket = PHASE_TO_BKT[phase];
     out->mat_w  = (int16_t)mat_w;
     out->target = target;
+    out->weight = sample_weight;
     return 1;
 }
 
@@ -471,7 +477,9 @@ static void save_model_bin(const Net *net, const char *path)
 int main(int argc, char **argv)
 {
     const char *data_path = "heracles/tuner/data/patricia_1400k_d4.epd";
+    const char *extra_path = NULL;
     const char *save_path = NULL;
+    float extra_weight = 1.0f;
     int H = 64;
     int n_kb = 1;
     int mirror = 1;
@@ -485,6 +493,8 @@ int main(int argc, char **argv)
 
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--data") && i + 1 < argc) data_path = argv[++i];
+        else if (!strcmp(argv[i], "--extra") && i + 1 < argc) extra_path = argv[++i];
+        else if (!strcmp(argv[i], "--extra-weight") && i + 1 < argc) extra_weight = (float)atof(argv[++i]);
         else if (!strcmp(argv[i], "--save") && i + 1 < argc) save_path = argv[++i];
         else if (!strcmp(argv[i], "--H") && i + 1 < argc) H = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--kb") && i + 1 < argc) n_kb = atoi(argv[++i]);
@@ -497,12 +507,12 @@ int main(int argc, char **argv)
         else if (!strcmp(argv[i], "--wd") && i + 1 < argc) wd = (float)atof(argv[++i]);
     }
 
-    printf("68K-NNUE Trainer: K=%d H=%d mirror=%d psqt=%d matskip=%d epochs=%d batch=%d lr=%.4f\n",
-           n_kb, H, mirror, use_psqt, mat_skip, epochs, batch_size, lr_init);
+    printf("68K-NNUE Trainer: K=%d H=%d mirror=%d psqt=%d matskip=%d epochs=%d batch=%d lr=%.4f extra_w=%.2f\n",
+           n_kb, H, mirror, use_psqt, mat_skip, epochs, batch_size, lr_init, extra_weight);
 
     FILE *fp = fopen(data_path, "r");
     if (!fp) { perror("open data"); return 1; }
-    size_t cap = 1500000;
+    size_t cap = 2200000;
     g_pos = malloc(cap * sizeof(Position));
     char line[512];
     while (fgets(line, sizeof(line), fp)) {
@@ -510,11 +520,29 @@ int main(int argc, char **argv)
             cap *= 2;
             g_pos = realloc(g_pos, cap * sizeof(Position));
         }
-        if (parse_epd_line(line, &g_pos[g_npos], mirror, n_kb)) {
+        if (parse_epd_line(line, &g_pos[g_npos], mirror, n_kb, 1.0f)) {
             g_npos++;
         }
     }
     fclose(fp);
+    size_t n_base = g_npos;
+
+    if (extra_path) {
+        FILE *efp = fopen(extra_path, "r");
+        if (!efp) { perror("open extra"); return 1; }
+        while (fgets(line, sizeof(line), efp)) {
+            if (g_npos >= cap) {
+                cap *= 2;
+                g_pos = realloc(g_pos, cap * sizeof(Position));
+            }
+            if (parse_epd_line(line, &g_pos[g_npos], mirror, n_kb, extra_weight)) {
+                g_npos++;
+            }
+        }
+        fclose(efp);
+        printf("Loaded %zu base + %zu extra (weight=%.2f) = %zu total positions\n",
+               n_base, g_npos - n_base, extra_weight, g_npos);
+    }
 
     /* Shuffle positions deterministically (same 95%/5% train/val split) */
     g_rng = 0x123456789ABCDEF0ULL;
@@ -636,8 +664,8 @@ int main(int argc, char **argv)
                     float diff = sig - pos->target;
                     ep_loss += (double)(diff * diff);
 
-                    /* d(loss)/d(out) = 2 * diff * sig * (1 - sig) * k_scale * sgn */
-                    float d_out = 2.0f * diff * sig * (1.0f - sig) * k_scale;
+                    /* d(loss)/d(out) = 2 * weight * diff * sig * (1 - sig) * k_scale * sgn */
+                    float d_out = 2.0f * pos->weight * diff * sig * (1.0f - sig) * k_scale;
                     if (pos->stm == 1) d_out = -d_out;
 
                     gb1[bkt] += d_out;
