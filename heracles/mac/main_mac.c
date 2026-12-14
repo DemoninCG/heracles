@@ -27,7 +27,19 @@ static Board g_board;
 static WindowPtr g_win = NULL;
 static int g_flipped = 0;
 static int g_sel_sq = -1;       /* selected 0x88 square, or -1 */
-static int g_think_secs = 3;    /* default search time in seconds */
+/* Time control presets */
+#define TC_FIXED_1   0
+#define TC_FIXED_3   1
+#define TC_FIXED_5   2
+#define TC_FIXED_15  3
+#define TC_FIXED_30  4
+#define TC_GAME_15M  5
+#define TC_40_IN_2H  6
+#define TC_COUNT     7
+
+static int g_tc_mode = TC_FIXED_3;
+static uint32_t g_clk_rem_ticks[2] = { 900u * 60u, 900u * 60u };
+static int g_clk_moves_done[2] = { 0, 0 };
 static int g_thinking = 0;
 static int g_abort_req = 0;
 static int g_human_side = WHITE;
@@ -194,18 +206,26 @@ static void draw_panel(void)
 
     TextFont(systemFont);
     TextSize(12);
-    draw_cstr(PANEL_X, y, "HERACLES 1.0");
+    draw_cstr(PANEL_X, y, "HERACLES 2.0");
     y += 18;
 
     TextFont(4); /* Monaco */
     TextSize(9);
 
-    p = append_str(buf, "TT: ");
-    p = append_uint(p, tt_size_bytes() / 1024u);
-    p = append_str(p, "KB | Bk:");
-    append_uint(p, book_entry_count());
-    draw_cstr(PANEL_X, y, buf);
-    y += 16;
+    {
+        int bm = book_get_mode();
+        const char *bms = (bm == BOOK_MODE_OFF) ? "Off" :
+                          ((bm == BOOK_MODE_VARIED) ? "Var" : "Best");
+        p = append_str(buf, "TT:");
+        p = append_uint(p, tt_size_bytes() / 1024u);
+        p = append_str(p, "K Bk:");
+        p = append_uint(p, book_entry_count());
+        p = append_str(p, "(");
+        p = append_str(p, bms);
+        append_str(p, ")");
+        draw_cstr(PANEL_X, y, buf);
+        y += 16;
+    }
 
     draw_cstr(PANEL_X, y, g_status_str);
     y += 20;
@@ -239,11 +259,29 @@ static void draw_panel(void)
         y += 14;
     }
 
-    p = append_str(buf, "Time:  ");
-    p = append_int(p, g_think_secs, 0);
-    append_str(p, " sec/mv");
-    draw_cstr(PANEL_X, y, buf);
-    y += 22;
+    {
+        static const int fixed_s[5] = { 1, 3, 5, 15, 30 };
+        p = append_str(buf, "Time:  ");
+        if (g_tc_mode <= TC_FIXED_30) {
+            p = append_int(p, fixed_s[g_tc_mode], 0);
+            append_str(p, " sec/mv");
+        } else if (g_tc_mode == TC_GAME_15M) {
+            uint32_t mins = (g_clk_rem_ticks[g_board.side] + 1800u) / 3600u;
+            p = append_str(p, "G/15m (");
+            p = append_uint(p, mins);
+            append_str(p, "m left)");
+        } else {
+            uint32_t mins = (g_clk_rem_ticks[g_board.side] + 1800u) / 3600u;
+            int rem_m = 40 - (g_clk_moves_done[g_board.side] % 40);
+            p = append_str(p, "40/2 (");
+            p = append_int(p, rem_m, 0);
+            p = append_str(p, "m/");
+            p = append_uint(p, mins);
+            append_str(p, "')");
+        }
+        draw_cstr(PANEL_X, y, buf);
+        y += 22;
+    }
 
     /* Simple clickable buttons in panel */
     SetRect(&r, PANEL_X, (short)y, PANEL_X + 86, (short)(y + 20));
@@ -373,11 +411,32 @@ static void mac_info_cb(int depth, Score score, uint32_t nodes,
     }
 }
 
+static void reset_clocks(void)
+{
+    uint32_t init_t = (g_tc_mode == TC_40_IN_2H) ? (7200u * 60u) : (900u * 60u);
+    g_clk_rem_ticks[WHITE]  = init_t;
+    g_clk_rem_ticks[BLACK]  = init_t;
+    g_clk_moves_done[WHITE] = 0;
+    g_clk_moves_done[BLACK] = 0;
+}
+
+static void sync_tc_menu_checks(void)
+{
+    MenuHandle mh = GetMenuHandle(M_ENGINE);
+    short k;
+    if (!mh) return;
+    for (k = 0; k < TC_COUNT; k++) {
+        CheckItem(mh, (short)(5 + k), (Boolean)(k == g_tc_mode));
+    }
+}
+
 static void engine_think_and_play(void)
 {
+    static const uint32_t fixed_s[5] = { 1u, 3u, 5u, 15u, 30u };
     SearchLimits lim;
     SearchResult res;
     Undo u;
+    int side = g_board.side;
 
     g_thinking = 1;
     g_abort_req = 0;
@@ -385,14 +444,36 @@ static void engine_think_and_play(void)
     draw_panel();
 
     memset(&lim, 0, sizeof(lim));
-    lim.soft_ticks = (uint32_t)g_think_secs * 60u;
-    lim.hard_ticks = (uint32_t)g_think_secs * 60u;
-    lim.use_book   = 1;
+    if (g_tc_mode <= TC_FIXED_30) {
+        search_alloc_time(0u, 0u, 0, fixed_s[g_tc_mode] * 60u,
+                          &lim.soft_ticks, &lim.hard_ticks);
+    } else if (g_tc_mode == TC_GAME_15M) {
+        search_alloc_time(g_clk_rem_ticks[side], 0u, 0, 0u,
+                          &lim.soft_ticks, &lim.hard_ticks);
+    } else {
+        int mtg = 40 - (g_clk_moves_done[side] % 40);
+        search_alloc_time(g_clk_rem_ticks[side], 0u, mtg, 0u,
+                          &lim.soft_ticks, &lim.hard_ticks);
+    }
+    lim.use_book   = (book_get_mode() != BOOK_MODE_OFF);
     lim.ticks_fn   = mac_ticks;
     lim.poll_fn    = mac_poll_abort;
     lim.info_fn    = mac_info_cb;
 
     search_go(&g_board, &lim, &res);
+
+    /* Update live tournament clock */
+    if (g_tc_mode >= TC_GAME_15M) {
+        if (g_clk_rem_ticks[side] > res.elapsed_ticks) {
+            g_clk_rem_ticks[side] -= res.elapsed_ticks;
+        } else {
+            g_clk_rem_ticks[side] = 60u;
+        }
+        g_clk_moves_done[side]++;
+        if (g_tc_mode == TC_40_IN_2H && (g_clk_moves_done[side] % 40) == 0) {
+            g_clk_rem_ticks[side] += 7200u * 60u;
+        }
+    }
 
     g_last_depth = res.depth;
     g_last_score = res.score;
@@ -417,6 +498,7 @@ static void reset_game(void)
     board_set_startpos(&g_board);
     tt_clear();
     search_clear_state();
+    reset_clocks();
     g_sel_sq = -1;
     g_last_depth = 0;
     g_last_score = 0;
@@ -429,13 +511,18 @@ static void reset_game(void)
 
 static void cycle_think_time(void)
 {
-    if (g_think_secs == 1) g_think_secs = 3;
-    else if (g_think_secs == 3) g_think_secs = 5;
-    else if (g_think_secs == 5) g_think_secs = 15;
-    else if (g_think_secs == 15) g_think_secs = 30;
-    else if (g_think_secs == 30) g_think_secs = 60;
-    else if (g_think_secs == 60) g_think_secs = 180;
-    else g_think_secs = 1;
+    g_tc_mode = (g_tc_mode + 1) % TC_COUNT;
+    reset_clocks();
+    sync_tc_menu_checks();
+    draw_panel();
+}
+
+static void cycle_book_mode(void)
+{
+    int m = book_get_mode();
+    if (m == BOOK_MODE_BEST) book_set_mode(BOOK_MODE_VARIED);
+    else if (m == BOOK_MODE_VARIED) book_set_mode(BOOK_MODE_OFF);
+    else book_set_mode(BOOK_MODE_BEST);
     draw_panel();
 }
 
@@ -606,14 +693,11 @@ static int handle_menu(long choice)
     } else if (menuID == M_ENGINE) {
         if (item == 1) engine_think_and_play();
         else if (item == 2) { g_flipped = !g_flipped; draw_board(); }
-        else if (item >= 4 && item <= 8) {
-            static const int secs[5] = { 1, 3, 5, 15, 30 };
-            MenuHandle mh = GetMenuHandle(M_ENGINE);
-            short k;
-            g_think_secs = secs[item - 4];
-            if (mh) {
-                for (k = 4; k <= 8; k++) CheckItem(mh, k, (Boolean)(k == item));
-            }
+        else if (item == 3) cycle_book_mode();
+        else if (item >= 5 && item < 5 + TC_COUNT) {
+            g_tc_mode = item - 5;
+            reset_clocks();
+            sync_tc_menu_checks();
             draw_panel();
         }
     }
@@ -680,9 +764,11 @@ int main(void)
 
     /* Initialize chess engine tables & 2 MB Transposition Table */
     board_init_tables();
+    book_seed(mac_ticks() ^ 0x5A3C9E17u);
     init_tt_mac();
     board_set_startpos(&g_board);
     search_clear_state();
+    reset_clocks();
     update_status_text();
 
     SetRect(&wrect, WIN_LEFT, WIN_TOP, WIN_LEFT + WIN_W, WIN_TOP + WIN_H);

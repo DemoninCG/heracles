@@ -86,6 +86,45 @@ void search_clear_state(void)
     memset(g_ctx.cap_hist, 0, sizeof(g_ctx.cap_hist));
 }
 
+void search_alloc_time(uint32_t rem_ticks, uint32_t inc_ticks, int moves_to_go,
+                       uint32_t fixed_ticks, uint32_t *out_soft, uint32_t *out_hard)
+{
+    uint32_t soft, hard;
+
+    if (fixed_ticks > 0u) {
+        /* Fixed time per move: soft = 125% so 72% predictive cutoff spends ~90% of budget */
+        soft = fixed_ticks + (fixed_ticks >> 2);
+        hard = fixed_ticks;
+        if (soft < 12u) soft = 12u;
+        if (hard < 12u) hard = 12u;
+    } else if (moves_to_go > 0) {
+        /* Cyclic tournament clock (e.g., 40/2): reserve safety margin and divide evenly */
+        uint32_t buf = rem_ticks >> 4;
+        uint32_t usable;
+        if (buf > 120u) buf = 120u;
+        usable = (rem_ticks > buf) ? (rem_ticks - buf) : rem_ticks;
+        soft = usable / (uint32_t)(moves_to_go + 2) + (inc_ticks * 3u) / 4u;
+        hard = soft * 2u;
+        if (hard > (usable * 3u) / 5u) hard = (usable * 3u) / 5u;
+        if (soft < 12u) soft = 12u;
+        if (hard < soft) hard = soft;
+    } else {
+        /* Sudden death / Fischer clock (e.g., Game/15m) */
+        uint32_t max_soft = (rem_ticks * 35u) / 100u;
+        uint32_t max_hard = (rem_ticks * 65u) / 100u;
+        soft = rem_ticks / 26u + (inc_ticks * 3u) / 4u;
+        if (soft > max_soft) soft = max_soft;
+        if (soft < 12u) soft = 12u;
+        hard = soft * 2u;
+        if (hard > max_hard) hard = max_hard;
+        if (hard < 18u) hard = 18u;
+        if (hard < soft) hard = soft;
+    }
+
+    if (out_soft) *out_soft = soft;
+    if (out_hard) *out_hard = hard;
+}
+
 static S_NOINLINE void check_time_slow(void)
 {
     if (g_ctx.lim.max_nodes && g_ctx.nodes >= g_ctx.lim.max_nodes) {

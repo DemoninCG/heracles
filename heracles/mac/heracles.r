@@ -49,11 +49,14 @@ resource 'MENU' (130) {
     {
         "Move Now", noIcon, "M", noMark, plain;
         "Flip Board", noIcon, "F", noMark, plain;
+        "Cycle Book Mode", noIcon, "B", noMark, plain;
         "-", noIcon, noKey, noMark, plain;
         "1 sec / move", noIcon, "1", noMark, plain;
         "3 sec / move", noIcon, "2", check, plain;
         "5 sec / move", noIcon, "3", noMark, plain;
         "15 sec / move", noIcon, "4", noMark, plain;
         "30 sec / move", noIcon, "5", noMark, plain;
+        "Game / 15 min", noIcon, "6", noMark, plain;
+        "40 / 2 hr (Tourn.)", noIcon, "7", noMark, plain;
     }
 };

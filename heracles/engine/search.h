@@ -34,6 +34,8 @@ typedef struct {
 } SearchResult;
 
 void search_clear_state(void);
+void search_alloc_time(uint32_t rem_ticks, uint32_t inc_ticks, int moves_to_go,
+                       uint32_t fixed_ticks, uint32_t *out_soft, uint32_t *out_hard);
 void search_go(Board *b, const SearchLimits *lim, SearchResult *res);
 
 #endif /* HERACLES_SEARCH_H */
