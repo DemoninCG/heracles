@@ -1,6 +1,6 @@
-/* 12-thread Adam Texel Tuner for Heracles 68000 Tapered HCE.
- * Trains 844 integer-quantized (mg, eg) weights directly on Zurichess quiet-labeled.v7.epd
- * (1.428M positions), matching Heracles's exact 68000 eval features 1:1.
+/* 12-thread Adam Texel Tuner for Heracles 1.5+ 68000 Tapered HCE.
+ * Trains full 68000-native evaluation weights on 1.428M Patricia-5.1 depth-4
+ * distilled positions, matching eval.c 1:1 (including OCB endgame scaling!).
  *
  * Outputs heracles/engine/eval_weights.h.
  */
@@ -13,9 +13,8 @@
 #include <pthread.h>
 #include <time.h>
 
-/* Feature indices (each index has a pair: MG and EG -> 2 * N_FEATS total weights) */
 enum {
-    /* 0..383: PSQT_OFF[pt-1][sq64] (L2-regularized toward prior!) */
+    /* 0..383: PSQT_OFF[pt-1][sq64] */
     F_PSQT_BASE       = 0,
     /* 384..388: Separate MATERIAL[P,N,B,R,Q] (unregularized!) */
     F_MAT_BASE        = 384,
@@ -34,25 +33,28 @@ enum {
     F_QUEEN_OPEN      = 416,
     F_KNIGHT_OUTPOST  = 417,
     F_BISHOP_OUTPOST  = 418,
-    F_KING_TROPISM    = 419, /* 4 entries: N, B, R, Q (centered at dist 4 -> 4 - dist) */
+    F_KING_TROPISM    = 419, /* 4 entries: N, B, R, Q (4 - dist) */
     F_KING_SHIELD_1   = 423,
     F_KING_SHIELD_2   = 424,
     F_KING_OPEN_FILE  = 425,
-    F_TEMPO           = 426,
-    N_FEATS           = 427
+    F_KING_STORM      = 426, /* enemy pawn on rel_rank >= 4 on king shelter file */
+    F_THREAT_PAWN     = 427, /* 4 entries: N, B, R, Q attacked by enemy pawn */
+    F_KING_DANGER     = 431, /* 16 entries: att_units 0..15 (MG-only non-linear king attack!) */
+    F_TEMPO           = 447,
+    N_FEATS           = 448
 };
 
 typedef struct {
     uint16_t idx;
-    int8_t   coeff; /* White count - Black count */
+    int8_t   coeff;
 } FeatPair;
 
 typedef struct {
     uint32_t offset;
     uint16_t count;
     uint8_t  phase32; /* 0..32 matching eval.c PHASE32[phase] */
-    uint8_t  pad;
-    float    target;  /* continuous target in [0, 1] (WDL or Patricia NNUE distilled!) */
+    uint8_t  scale8;  /* endgame scale factor in eighths (8 = 1.0, 5 = pure OCB, 6 = OCB+R) */
+    float    target;
 } Sample;
 
 static const uint8_t PHASE32[25] = {
@@ -62,6 +64,7 @@ static const uint8_t PHASE32[25] = {
     32
 };
 static const uint8_t PHASE_WT[7] = { 0, 0, 1, 1, 2, 4, 0 };
+static const uint8_t ATT_WT[6]   = { 0, 0, 2, 2, 3, 5 }; /* N, B, R, Q king-zone attack weights */
 
 static Sample   *g_samples = NULL;
 static FeatPair *g_pairs   = NULL;
@@ -77,27 +80,29 @@ static inline int cheb_dist(int s1, int s2)
     return df > dr ? df : dr;
 }
 
-static int g_mode = 0; /* 0=full, 1=o1, 2=psqt_bp */
+static int g_mode = 0; /* 0=full (King Safety + Rook/Outpost/Threats/Tropism), 1=o1 (PSQT+Pawn+BP), 2=o1ks (O1+PawnHash King Safety) */
 
-/* Parse FEN and extract exact sparse feature vector (White - Black) */
-static int extract_fen(const char *line, int16_t *dense_out, uint8_t *out_p32, float *out_target, double K)
+static int extract_fen(const char *line, int16_t *dense_out, uint8_t *out_p32,
+                       uint8_t *out_scale8, float *out_target, double K)
 {
-    uint8_t bd[64]; /* 0=empty, 1..6=W P..K, 9..14=B P..K */
+    uint8_t bd[64];
     int rank = 7, file = 0;
     const char *p = line;
     int side = 0;
     float target = -1.0f;
     int phase = 0;
     int wk = -1, bk = -1;
-    int fcnt[2][8];
     uint8_t fmask[2] = { 0, 0 };
+    uint8_t low_r[2][8]; /* W: lowest rank 1..6 (0=none); B: highest rank 1..6 (7=none) */
     int bcnt[2] = { 0, 0 };
+    int bsq[2]  = { -1, -1 };
+    int npcnt[2] = { 0, 0 };
     int best_pass[2] = { -1, -1 };
     int best_pass_r[2] = { 0, 0 };
     int s;
 
     memset(bd, 0, sizeof(bd));
-    memset(fcnt, 0, sizeof(fcnt));
+    for (int f = 0; f < 8; f++) { low_r[0][f] = 0; low_r[1][f] = 7; }
 
     while (*p && *p != ' ') {
         char ch = *p++;
@@ -124,7 +129,6 @@ static int extract_fen(const char *line, int16_t *dense_out, uint8_t *out_p32, f
     if (*p == ' ') p++;
     side = (*p == 'b') ? 1 : 0;
 
-    /* Parse label: either Patricia-distilled " | <w_cp> | <wdl>" or Zurichess c9 "1-0" */
     {
         const char *bar = strchr(p, '|');
         if (bar) {
@@ -132,7 +136,7 @@ static int extract_fen(const char *line, int16_t *dense_out, uint8_t *out_p32, f
             if (sscanf(bar + 1, "%d | %d", &w_cp, &wdl) == 2) {
                 double sig_nn = 1.0 / (1.0 + exp(-K * (double)w_cp));
                 double wdl_f  = 0.5 * (double)wdl;
-                target = (float)(0.85 * sig_nn + 0.15 * wdl_f);
+                target = (float)(0.88 * sig_nn + 0.12 * wdl_f);
             } else {
                 return 0;
             }
@@ -149,7 +153,7 @@ static int extract_fen(const char *line, int16_t *dense_out, uint8_t *out_p32, f
 
     memset(dense_out, 0, sizeof(int16_t) * N_FEATS);
 
-    /* Pass 1: PSQT, phase, pawn file counts */
+    /* Pass 1: PSQT, phase, pawn masks & low_r */
     for (s = 0; s < 64; s++) {
         uint8_t pc = bd[s];
         if (!pc) continue;
@@ -163,15 +167,21 @@ static int extract_fen(const char *line, int16_t *dense_out, uint8_t *out_p32, f
         phase += PHASE_WT[pt];
         if (pt == 1) {
             int f = s & 7;
-            fcnt[c][f]++;
+            int r = s >> 3;
             fmask[c] |= (uint8_t)(1u << f);
-        } else if (pt == 3) {
-            bcnt[c]++;
+            if (c == 0) {
+                if (low_r[0][f] == 0 || r < low_r[0][f]) low_r[0][f] = (uint8_t)r;
+            } else {
+                if (low_r[1][f] == 7 || r > low_r[1][f]) low_r[1][f] = (uint8_t)r;
+            }
+        } else {
+            npcnt[c]++;
+            if (pt == 3) { bcnt[c]++; bsq[c] = s; }
         }
     }
 
-    /* Pass 2: Pawn structure (exact match to Pawn Hash eval!) */
-    if (g_mode < 2) for (s = 0; s < 64; s++) {
+    /* Pass 2: Pawn structure (1:1 match to Pawn Hash eval!) */
+    for (s = 0; s < 64; s++) {
         uint8_t pc = bd[s];
         if ((pc & 7) != 1) continue;
         int c = pc >> 3;
@@ -184,7 +194,7 @@ static int extract_fen(const char *line, int16_t *dense_out, uint8_t *out_p32, f
 
         if (rel_r < 1 || rel_r > 6) continue;
 
-        /* Doubled: count extra pawns beyond 1 -> check if another friendly pawn ahead on same file */
+        /* Doubled */
         {
             int rr, has_ahead = 0;
             if (c == 0) { for (rr = r + 1; rr < 7; rr++) if (bd[(rr << 3) | f] == 1) { has_ahead = 1; break; } }
@@ -197,26 +207,23 @@ static int extract_fen(const char *line, int16_t *dense_out, uint8_t *out_p32, f
             dense_out[F_PAWN_ISOLATED] += sgn;
         }
 
-        /* Phalanx (friendly pawn on adjacent file, same rank) */
-        {
-            int ph = 0;
-            if (f > 0 && bd[s - 1] == pc) ph = 1;
-            if (f < 7 && bd[s + 1] == pc) ph = 1;
-            if (ph) dense_out[F_PAWN_PHALANX + (rel_r - 1)] += sgn;
+        /* Phalanx */
+        if ((f > 0 && bd[s - 1] == pc) || (f < 7 && bd[s + 1] == pc)) {
+            dense_out[F_PAWN_PHALANX + (rel_r - 1)] += sgn;
         }
 
-        /* Supported (defended by friendly pawn diagonally behind) */
+        /* Supported */
         {
-            int sup = 0;
             int br = (c == 0) ? (r - 1) : (r + 1);
             if (br >= 0 && br <= 7) {
-                if (f > 0 && bd[(br << 3) | (f - 1)] == pc) sup = 1;
-                if (f < 7 && bd[(br << 3) | (f + 1)] == pc) sup = 1;
+                if ((f > 0 && bd[(br << 3) | (f - 1)] == pc) ||
+                    (f < 7 && bd[(br << 3) | (f + 1)] == pc)) {
+                    dense_out[F_PAWN_SUPPORTED + (rel_r - 1)] += sgn;
+                }
             }
-            if (sup) dense_out[F_PAWN_SUPPORTED + (rel_r - 1)] += sgn;
         }
 
-        /* Passed pawn (no enemy pawn on same or adjacent files ahead) */
+        /* Passed pawn */
         {
             int passed = 1;
             int rr, ff;
@@ -243,7 +250,7 @@ static int extract_fen(const char *line, int16_t *dense_out, uint8_t *out_p32, f
     }
 
     /* Best passed pawn king proximity & block */
-    if (g_mode < 2) for (int c = 0; c < 2; c++) {
+    for (int c = 0; c < 2; c++) {
         if (best_pass[c] >= 0) {
             int ps = best_pass[c];
             int sgn = (c == 0) ? 1 : -1;
@@ -258,73 +265,106 @@ static int extract_fen(const char *line, int16_t *dense_out, uint8_t *out_p32, f
         }
     }
 
-    /* Pass 3: Bishop pair (and optional non-pawn loop features when g_mode == 0) */
+    /* Bishop pair */
     if (bcnt[0] >= 2) dense_out[F_BISHOP_PAIR] += 1;
     if (bcnt[1] >= 2) dense_out[F_BISHOP_PAIR] -= 1;
 
-    if (g_mode == 0) for (s = 0; s < 64; s++) {
-        uint8_t pc = bd[s];
-        int pt = pc & 7;
-        if (pt < 2 || pt > 5) continue;
-        int c = pc >> 3;
-        int them = c ^ 1;
-        int sgn = (c == 0) ? 1 : -1;
-        int f = s & 7;
-        int r = s >> 3;
-        int rel_r = (c == 0) ? r : (7 - r);
-        int opp_k = (c == 0) ? bk : wk;
-        uint8_t fbit = (uint8_t)(1u << f);
+    /* Pass 3: Fast non-pawn terms (Rook files/7th, Outposts, Pawn Threats, Tropism) */
+    if (g_mode == 0) {
+        for (s = 0; s < 64; s++) {
+            uint8_t pc = bd[s];
+            int pt = pc & 7;
+            if (pt < 2 || pt > 5) continue;
+            int c = pc >> 3;
+            int them = c ^ 1;
+            int sgn = (c == 0) ? 1 : -1;
+            int f = s & 7;
+            int r = s >> 3;
+            int rel_r = (c == 0) ? r : (7 - r);
+            int opp_k = (c == 0) ? bk : wk;
+            uint8_t fbit = (uint8_t)(1u << f);
+            int dist = cheb_dist(s, opp_k);
 
-        /* King tropism centered at dist=4 so piece material stays unshifted! */
-        dense_out[F_KING_TROPISM + (pt - 2)] += sgn * (4 - cheb_dist(s, opp_k));
+            /* King tropism */
+            dense_out[F_KING_TROPISM + (pt - 2)] += sgn * (4 - dist);
 
-        if (pt == 4) { /* Rook */
-            if (!(fmask[c] & fbit)) {
-                if (!(fmask[them] & fbit)) dense_out[F_ROOK_OPEN] += sgn;
-                else                       dense_out[F_ROOK_SEMIOPEN] += sgn;
+            /* Threatened by enemy pawn */
+            {
+                int er = (c == 0) ? (r + 1) : (r - 1);
+                uint8_t ep = (uint8_t)((them << 3) | 1);
+                if (er >= 1 && er <= 6) {
+                    if ((f > 0 && bd[(er << 3) | (f - 1)] == ep) ||
+                        (f < 7 && bd[(er << 3) | (f + 1)] == ep)) {
+                        dense_out[F_THREAT_PAWN + (pt - 2)] += sgn;
+                    }
+                }
             }
-            if (rel_r == 6) dense_out[F_ROOK_7TH] += sgn;
-        } else if (pt == 5) { /* Queen */
-            if (!((fmask[0] | fmask[1]) & fbit)) dense_out[F_QUEEN_OPEN] += sgn;
-        } else if ((pt == 2 || pt == 3) && rel_r >= 3 && rel_r <= 5) {
-            /* Outpost: defended by own pawn */
-            int br = (c == 0) ? (r - 1) : (r + 1);
-            uint8_t own_p = (uint8_t)((c << 3) | 1);
-            int sup = 0;
-            if (f > 0 && bd[(br << 3) | (f - 1)] == own_p) sup = 1;
-            if (f < 7 && bd[(br << 3) | (f + 1)] == own_p) sup = 1;
-            if (sup) {
-                dense_out[(pt == 2) ? F_KNIGHT_OUTPOST : F_BISHOP_OUTPOST] += sgn;
-            }
-        }
-    }
 
-    /* Pass 4: King pawn shield & open files near king (full mode only) */
-    if (g_mode == 0) for (int c = 0; c < 2; c++) {
-        int ksq = (c == 0) ? wk : bk;
-        int kf = ksq & 7;
-        int kr = ksq >> 3;
-        int rel_kr = (c == 0) ? kr : (7 - kr);
-        int sgn = (c == 0) ? 1 : -1;
-        uint8_t own_p = (uint8_t)((c << 3) | 1);
-        int f_lo = (kf > 0) ? (kf - 1) : 0;
-        int f_hi = (kf < 7) ? (kf + 1) : 7;
-        int ff;
-
-        /* Fixed rank 2/3 (or 7/6 for Black) shelter when king is on back 2 ranks -> caches in PawnEntry[8]! */
-        if (rel_kr <= 1) {
-            int r1 = (c == 0) ? 1 : 6;
-            int r2 = (c == 0) ? 2 : 5;
-            for (ff = f_lo; ff <= f_hi; ff++) {
-                if (bd[(r1 << 3) | ff] == own_p) dense_out[F_KING_SHIELD_1] += sgn;
-                else if (bd[(r2 << 3) | ff] == own_p) dense_out[F_KING_SHIELD_2] += sgn;
-                if (!(fmask[c] & (uint8_t)(1u << ff))) dense_out[F_KING_OPEN_FILE] += sgn;
+            if (pt == 4) { /* Rook */
+                if (!(fmask[c] & fbit)) {
+                    if (!(fmask[them] & fbit)) dense_out[F_ROOK_OPEN] += sgn;
+                    else                       dense_out[F_ROOK_SEMIOPEN] += sgn;
+                }
+                if (rel_r == 6) dense_out[F_ROOK_7TH] += sgn;
+            } else if (pt == 2 || pt == 3) {
+                if (rel_r >= 3 && rel_r <= 5) {
+                    /* Knight/Bishop Outpost: supported by own pawn */
+                    int br = (c == 0) ? (r - 1) : (r + 1);
+                    uint8_t own_p = (uint8_t)((c << 3) | 1);
+                    if ((f > 0 && bd[(br << 3) | (f - 1)] == own_p) ||
+                        (f < 7 && bd[(br << 3) | (f + 1)] == own_p)) {
+                        dense_out[(pt == 2) ? F_KNIGHT_OUTPOST : F_BISHOP_OUTPOST] += sgn;
+                    }
+                }
             }
         }
     }
 
-    /* Tempo */
+    /* Pass 4: O(1) Pawn-Hash-backed 3-file King Shield + Open File + Enemy Pawn Storm */
+    if (g_mode == 0 || g_mode == 2) {
+        if (phase >= 6) {
+            int wk_f = wk & 7, wk_r = wk >> 3;
+            int bk_f = bk & 7, bk_r = bk >> 3;
+            if (wk_r <= 1) {
+                int cf = (wk_f == 0) ? 1 : (wk_f == 7 ? 6 : wk_f);
+                for (int ff = cf - 1; ff <= cf + 1; ff++) {
+                    uint8_t lr = low_r[0][ff];
+                    uint8_t er = low_r[1][ff];
+                    if (lr == 1)      dense_out[F_KING_SHIELD_1]  += 1;
+                    else if (lr == 2) dense_out[F_KING_SHIELD_2]  += 1;
+                    else if (lr == 0) dense_out[F_KING_OPEN_FILE] += 1;
+                    if (er <= 3)      dense_out[F_KING_STORM]     += 1;
+                }
+            }
+            if (bk_r >= 6) {
+                int cf = (bk_f == 0) ? 1 : (bk_f == 7 ? 6 : bk_f);
+                for (int ff = cf - 1; ff <= cf + 1; ff++) {
+                    uint8_t lr = low_r[1][ff];
+                    uint8_t er = low_r[0][ff];
+                    if (lr == 6)      dense_out[F_KING_SHIELD_1]  -= 1;
+                    else if (lr == 5) dense_out[F_KING_SHIELD_2]  -= 1;
+                    else if (lr == 7) dense_out[F_KING_OPEN_FILE] -= 1;
+                    if (er >= 4)      dense_out[F_KING_STORM]     -= 1;
+                }
+            }
+        }
+    }
+
     dense_out[F_TEMPO] = (side == 0) ? 1 : -1;
+
+    /* Opposite-Colored Bishop endgame scaling (1:1 match to eval.c!) */
+    {
+        uint8_t s8 = 8;
+        if (bcnt[0] == 1 && bcnt[1] == 1 && phase <= 6) {
+            int c0 = ((bsq[0] >> 3) + (bsq[0] & 7)) & 1;
+            int c1 = ((bsq[1] >> 3) + (bsq[1] & 7)) & 1;
+            if (c0 != c1) {
+                if (npcnt[0] == 2 && npcnt[1] == 2) s8 = 5;      /* pure OCB */
+                else                                 s8 = 6;      /* OCB + rook/minor */
+            }
+        }
+        *out_scale8 = s8;
+    }
 
     if (phase > 24) phase = 24;
     *out_p32 = PHASE32[phase];
@@ -332,12 +372,11 @@ static int extract_fen(const char *line, int16_t *dense_out, uint8_t *out_p32, f
     return 1;
 }
 
-/* ---- Multi-threaded gradient & loss evaluation ---- */
 #define N_THREADS 12
 
 static double g_w_mg[N_FEATS];
 static double g_w_eg[N_FEATS];
-static double g_K = 0.0062; /* tuned automatically before Adam! */
+static double g_K = 0.005756462732;
 
 typedef struct {
     int    tid;
@@ -364,6 +403,7 @@ static void *grad_worker(void *arg)
         double mg = 0.0, eg = 0.0;
         double w_mg_scale = sp->phase32 * (1.0 / 32.0);
         double w_eg_scale = 1.0 - w_mg_scale;
+        double sc8 = sp->scale8 * (1.0 / 8.0);
         double eval, sig, target, diff, dloss;
         uint16_t j;
 
@@ -374,13 +414,13 @@ static void *grad_worker(void *arg)
             eg += c * g_w_eg[idx];
         }
 
-        eval = mg * w_mg_scale + eg * w_eg_scale;
+        eval = (mg * w_mg_scale + eg * w_eg_scale) * sc8;
         sig = 1.0 / (1.0 + exp(-g_K * eval));
         target = (double)sp->target;
         diff = sig - target;
         loss += diff * diff;
 
-        dloss = 2.0 * diff * sig * (1.0 - sig) * g_K;
+        dloss = 2.0 * diff * sig * (1.0 - sig) * g_K * sc8;
         {
             double d_mg = dloss * w_mg_scale;
             double d_eg = dloss * w_eg_scale;
@@ -404,11 +444,12 @@ static double eval_loss_range(size_t start, size_t end, double K)
         const FeatPair *fp = &g_pairs[sp->offset];
         double mg = 0.0, eg = 0.0;
         double wm = sp->phase32 * (1.0 / 32.0);
+        double sc8 = sp->scale8 * (1.0 / 8.0);
         for (uint16_t j = 0; j < sp->count; j++) {
             mg += fp[j].coeff * g_w_mg[fp[j].idx];
             eg += fp[j].coeff * g_w_eg[fp[j].idx];
         }
-        double eval = mg * wm + eg * (1.0 - wm);
+        double eval = (mg * wm + eg * (1.0 - wm)) * sc8;
         double sig = 1.0 / (1.0 + exp(-K * eval));
         double d = sig - (double)sp->target;
         loss += d * d;
@@ -419,17 +460,16 @@ static double eval_loss_range(size_t start, size_t end, double K)
 static void export_header(const char *path)
 {
     FILE *f = fopen(path, "w");
-    double p_sum = 0.0, scale;
+    double scale;
     if (!f) { perror("fopen"); exit(1); }
 
-    /* Fold separate MATERIAL[pt] + PSQT_OFF[pt][s64] back into TUNED_PSQT_* for O(1) runtime! */
     {
         double q_avg = 0.5 * (g_w_mg[F_MAT_BASE + 4] + g_w_eg[F_MAT_BASE + 4]);
         scale = (q_avg > 100.0) ? (980.0 / q_avg) : 1.0;
     }
-    (void)p_sum;
     g_w_mg[F_TEMPO] = 12.0 / scale;
     g_w_eg[F_TEMPO] = 10.0 / scale;
+
     printf("Scaling exported weights by %.4f (P=%.0f/%.0f N=%.0f/%.0f B=%.0f/%.0f R=%.0f/%.0f Q=%.0f/%.0f)\n",
            scale,
            g_w_mg[F_MAT_BASE+0]*scale, g_w_eg[F_MAT_BASE+0]*scale,
@@ -505,6 +545,7 @@ static void export_header(const char *path)
     EMIT_S("KING_SHIELD_1",  F_KING_SHIELD_1);
     EMIT_S("KING_SHIELD_2",  F_KING_SHIELD_2);
     EMIT_S("KING_OPEN_FILE", F_KING_OPEN_FILE);
+    EMIT_S("KING_STORM",     F_KING_STORM);
     EMIT_S("TEMPO",          F_TEMPO);
     fprintf(f, "\n");
 
@@ -529,6 +570,19 @@ static void export_header(const char *path)
                 (i < 3) ? ", " : "");
     fprintf(f, " };\n");
 
+    fprintf(f, "static const SScore W_THREAT_PAWN[6] = { 0, 0, ");
+    for (int i = 0; i < 4; i++)
+        fprintf(f, "S(%d,%d)%s", (int)llround(g_w_mg[F_THREAT_PAWN + i] * scale), (int)llround(g_w_eg[F_THREAT_PAWN + i] * scale),
+                (i < 3) ? ", " : "");
+    fprintf(f, " };\n");
+
+    fprintf(f, "static const SScore W_KING_DANGER[16] = { ");
+    for (int i = 0; i < 16; i++) {
+        int vm = (i == 0) ? 0 : (int)llround(g_w_mg[F_KING_DANGER + i] * scale);
+        fprintf(f, "S(%d,0)%s", vm, (i < 15) ? ", " : "");
+    }
+    fprintf(f, " };\n");
+
     fprintf(f, "\n#endif /* HERACLES_EVAL_WEIGHTS_H */\n");
     fclose(f);
     printf("Exported tuned weights to %s\n", path);
@@ -536,19 +590,20 @@ static void export_header(const char *path)
 
 int main(int argc, char **argv)
 {
-    const char *epd_path = (argc > 1) ? argv[1] : "heracles/tuner/data/quiet-labeled.v7.epd";
+    const char *epd_path = (argc > 1) ? argv[1] : "heracles/tuner/data/patricia_1400k_d4.epd";
     const char *out_path = (argc > 2) ? argv[2] : "heracles/engine/eval_weights.h";
-    int epochs = (argc > 3) ? atoi(argv[3]) : 250;
+    int epochs = (argc > 3) ? atoi(argv[3]) : 300;
     if (argc > 4 && strcmp(argv[4], "--o1") == 0) {
         g_mode = 1;
-        printf("O(1) 68000-native mode enabled (PSQT + PawnHash + BishopPair + KingShield + Tempo)\n");
-    } else if (argc > 4 && strcmp(argv[4], "--psqt") == 0) {
+        printf("O(1) mode enabled (PSQT + PawnHash + BishopPair)\n");
+    } else if (argc > 4 && strcmp(argv[4], "--o1ks") == 0) {
         g_mode = 2;
-        printf("PSQT+BP zero-overhead mode enabled (PSQT + BishopPair + Tempo)\n");
+        printf("O(1)+KS mode enabled (PSQT + PawnHash + BishopPair + O(1) Pawn-Hash King Safety)\n");
     }
+
     FILE *fp;
     char line[512];
-    size_t cap_s = 1500000, cap_p = 75000000;
+    size_t cap_s = 1600000, cap_p = 95000000;
     int16_t dense[N_FEATS];
 
     g_samples = (Sample *)malloc(cap_s * sizeof(Sample));
@@ -561,9 +616,9 @@ int main(int argc, char **argv)
     g_K = log(10.0) / 400.0;
     printf("Loading and extracting features from %s...\n", epd_path);
     while (fgets(line, sizeof(line), fp)) {
-        uint8_t p32;
+        uint8_t p32, sc8;
         float target;
-        if (!extract_fen(line, dense, &p32, &target, g_K)) continue;
+        if (!extract_fen(line, dense, &p32, &sc8, &target, g_K)) continue;
         if (g_nsamp >= cap_s) break;
 
         uint32_t off = (uint32_t)g_npairs;
@@ -580,17 +635,16 @@ int main(int argc, char **argv)
         g_samples[g_nsamp].offset  = off;
         g_samples[g_nsamp].count   = cnt;
         g_samples[g_nsamp].phase32 = p32;
+        g_samples[g_nsamp].scale8  = sc8;
         g_samples[g_nsamp].target  = target;
         g_nsamp++;
     }
     fclose(fp);
 
-    /* 95% train, 5% validation split */
     g_ntrain = (g_nsamp * 95) / 100;
     printf("Loaded %zu samples (%zu train, %zu val), %zu non-zero pairs (avg %.1f/pos)\n",
            g_nsamp, g_ntrain, g_nsamp - g_ntrain, g_npairs, (double)g_npairs / (double)g_nsamp);
 
-    /* Initialize separate MATERIAL[P..Q] + gentle sane King MG prior for unseen ranks 5..8 */
     static double prior_mg[N_FEATS] = { 0 };
     static double prior_eg[N_FEATS] = { 0 };
     {
@@ -602,10 +656,8 @@ int main(int argc, char **argv)
             g_w_mg[F_MAT_BASE + i] = init_mg[i];
             g_w_eg[F_MAT_BASE + i] = init_eg[i];
         }
-        /* Sane middlegame king safety prior (ranks 3..8 penalized if rarely seen!) */
         for (int s = 0; s < 64; s++) {
-            int r = s >> 3;
-            if (r >= 2) {
+            if ((s >> 3) >= 2) {
                 prior_mg[5 * 64 + s] = -40.0;
                 g_w_mg[5 * 64 + s]   = -40.0;
             }
@@ -617,12 +669,12 @@ int main(int argc, char **argv)
     printf("Initial MSE (K=%.6f): train=%.6f val=%.6f\n",
            g_K, eval_loss_range(0, g_ntrain, g_K), eval_loss_range(g_ntrain, g_nsamp, g_K));
 
-    /* Adam optimizer with gentle L2 ONLY on PSQT offsets (shrinks unseen squares cleanly!) */
     double m_mg[N_FEATS] = { 0 }, v_mg[N_FEATS] = { 0 };
     double m_eg[N_FEATS] = { 0 }, v_eg[N_FEATS] = { 0 };
     double beta1 = 0.9, beta2 = 0.999, eps = 1e-8;
     double lr0 = 2.0;
-    double psqt_l2 = 1.5e-8; /* tiny L2 ONLY on PSQT offsets (0 on Material & positional terms!) */
+    double psqt_l2 = 1.5e-9; /* very gentle L2 on PSQT offsets (shrinks unseen squares without flattening!) */
+    double pos_l2  = 5.0e-10; /* tiny L2 on positional terms (prevents rare-rank blowup without shrinking!) */
     pthread_t th[N_THREADS];
     ThreadArg ta[N_THREADS];
 
@@ -649,13 +701,14 @@ int main(int argc, char **argv)
             }
         }
 
-        double lr = lr0 * (0.1 + 0.9 * 0.5 * (1.0 + cos(3.14159265 * (double)ep / (double)epochs)));
+        double lr = lr0 * (0.08 + 0.92 * 0.5 * (1.0 + cos(3.14159265 * (double)ep / (double)epochs)));
         double b1c = 1.0 - pow(beta1, (double)ep);
         double b2c = 1.0 - pow(beta2, (double)ep);
         double inv_n = 1.0 / (double)g_ntrain;
 
         for (int i = 0; i < N_FEATS; i++) {
-            double reg = (i < 384) ? psqt_l2 : 0.0;
+            int is_mat = (i >= F_MAT_BASE && i < F_MAT_BASE + 5);
+            double reg = is_mat ? 0.0 : ((i < 384) ? psqt_l2 : pos_l2);
             double g1 = grad_mg[i] * inv_n + reg * (g_w_mg[i] - prior_mg[i]);
             double g2 = grad_eg[i] * inv_n + reg * (g_w_eg[i] - prior_eg[i]);
 
@@ -668,7 +721,7 @@ int main(int argc, char **argv)
             g_w_eg[i] -= lr * (m_eg[i] / b1c) / (sqrt(v_eg[i] / b2c) + eps);
         }
 
-        /* Keep pawn rank 0 and 7 pinned to 0, and King Shield MG-only (cached in int8_t PawnEntry!) */
+        /* Pin unused / MG-only features cleanly */
         for (int f = 0; f < 8; f++) {
             g_w_mg[f] = g_w_eg[f] = 0.0;
             g_w_mg[56 + f] = g_w_eg[56 + f] = 0.0;
@@ -676,14 +729,16 @@ int main(int argc, char **argv)
         g_w_eg[F_KING_SHIELD_1]  = 0.0;
         g_w_eg[F_KING_SHIELD_2]  = 0.0;
         g_w_eg[F_KING_OPEN_FILE] = 0.0;
+        g_w_eg[F_KING_STORM]     = 0.0;
+        g_w_mg[F_KING_DANGER]    = 0.0;
+        for (int k = 0; k < 16; k++) g_w_eg[F_KING_DANGER + k] = 0.0;
 
         if (ep % 25 == 0 || ep == 1 || ep == epochs) {
             double val_mse = eval_loss_range(g_ntrain, g_nsamp, g_K);
-            printf("Epoch %3d/%d | lr=%.2f | train_mse=%.6f | val_mse=%.6f | BP=(%.0f,%.0f) R7=(%.0f,%.0f) Nout=(%.0f,%.0f)\n",
+            printf("Epoch %3d/%d | lr=%.2f | train=%.6f | val=%.6f | BP=(%.0f,%.0f) KSh1=%.0f ThrN=%.0f KD10=%.0f\n",
                    ep, epochs, lr, tot_loss * inv_n, val_mse,
                    g_w_mg[F_BISHOP_PAIR], g_w_eg[F_BISHOP_PAIR],
-                   g_w_mg[F_ROOK_7TH], g_w_eg[F_ROOK_7TH],
-                   g_w_mg[F_KNIGHT_OUTPOST], g_w_eg[F_KNIGHT_OUTPOST]);
+                   g_w_mg[F_KING_SHIELD_1], g_w_mg[F_THREAT_PAWN], g_w_mg[F_KING_DANGER + 10]);
             fflush(stdout);
         }
     }

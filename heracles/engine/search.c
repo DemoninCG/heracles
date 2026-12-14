@@ -246,7 +246,7 @@ static Score qsearch(Board *b, Score alpha, Score beta, int ply, int q_in_chk)
             }
         }
     } else {
-        stand_pat = eval_position(b);
+        stand_pat = eval_position_lazy(b, alpha, beta);
         if (stand_pat >= beta) return stand_pat;
         if (stand_pat > alpha) alpha = stand_pat;
         best = stand_pat;
@@ -402,7 +402,12 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
         g_ctx.eval_stack[ply] = SCORE_NONE;
         improving = 0;
     } else {
-        static_eval = eval_position(b);
+        if (!pv_node && depth <= 4) {
+            int16_t pad = (int16_t)(depth * 60);
+            static_eval = eval_position_lazy(b, (Score)(alpha - pad), (Score)(beta + pad));
+        } else {
+            static_eval = eval_position(b);
+        }
         g_ctx.eval_stack[ply] = static_eval;
         improving = (ply >= 2 && g_ctx.eval_stack[ply - 2] != SCORE_NONE &&
                      static_eval > g_ctx.eval_stack[ply - 2]);

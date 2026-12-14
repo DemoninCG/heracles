@@ -824,3 +824,248 @@ movegen_tactical_q:
 	movem.l	(%sp)+, %d2-%d7/%a2-%a6
 	rts
 	.size	movegen_tactical_q, .-movegen_tactical_q
+
+
+| ============================================================================
+| SScore eval_nonpawns_m68k(const Board *b, int wf, int bf)
+|   4(%sp)  = const Board *b
+|   10(%sp) = int16 wf (white pawn file bitmask)
+|   14(%sp) = int16 bf (black pawn file bitmask)
+| Returns 32-bit SWAR SScore (White - Black) in %d0.
+| Matches C eval_nonpawns() bit-for-bit!
+| ============================================================================
+	.globl	eval_nonpawns_m68k
+	.type	eval_nonpawns_m68k, @function
+eval_nonpawns_m68k:
+	move.l	4(%sp), %a1		| a1 = b
+	move.w	10(%sp), %d0		| d0.w = wf
+	move.w	14(%sp), %d1		| d1.w = bf
+	movem.l	%d2-%d7/%a2-%a4, -(%sp)
+
+	move.l	%a1, %a3		| a3 = b
+	lea	64(%a3), %a0		| a0 = b->sq
+	lea	g_np_weights, %a4	| a4 = &g_np_weights
+	move.l	%d0, %d6		| d6 = wf
+	move.l	%d1, %d5		| d5 = bf
+	moveq	#0, %d7			| d7 = SWAR sc
+	moveq	#0, %d0			| upper bits of d0 stay 0
+	moveq	#0, %d1			| upper bits of d1 stay 0
+
+	| ---- 1. White non-pawns ----
+	moveq	#0, %d4
+	move.b	288(%a3), %d4		| d4 = npcount[WHITE]
+	subq.w	#2, %d4
+	bmi.w	.enp_black
+
+	moveq	#0, %d2
+	move.b	272(%a3), %d2		| d2 = bk88 = nplist[BLACK][0]
+	lea	DIST88_4+128, %a2
+	sub.w	%d2, %a2		| a2 = DIST88_4 + 128 - bk88
+	lea	257(%a3), %a1		| a1 = &nplist[WHITE][1]
+
+.enp_w_loop:
+	move.b	(%a1)+, %d0		| d0.w = s (0..119)
+	move.b	(%a2, %d0.w), %d1	| d1.w = dist * 4 (0..28)
+	move.b	(%a0, %d0.w), %d2	| d2.b = pc (2=WN, 3=WB, 4=WR, 5=WQ)
+	subq.b	#3, %d2
+	blo.s	.enp_wn
+	beq.s	.enp_wb
+	subq.b	#1, %d2
+	beq.w	.enp_wr
+
+	| WQ (pc == 5)
+	add.l	96(%a4, %d1.w), %d7	| trop_q[dist]
+	cmp.b	#9, 15(%a0, %d0.w)	| sq[s + 15] == BP?
+	beq.s	.enp_wq_thr
+	cmp.b	#9, 17(%a0, %d0.w)	| sq[s + 17] == BP?
+	bne.s	.enp_w_next1
+.enp_wq_thr:
+	add.l	140(%a4), %d7		| threat_q
+.enp_w_next1:
+	dbra	%d4, .enp_w_loop
+	bra.w	.enp_black
+
+.enp_wn:
+	add.l	0(%a4, %d1.w), %d7	| trop_n[dist]
+	cmp.b	#9, 15(%a0, %d0.w)
+	beq.s	.enp_wn_thr
+	cmp.b	#9, 17(%a0, %d0.w)
+	bne.s	.enp_wn_out
+.enp_wn_thr:
+	add.l	128(%a4), %d7		| threat_n
+.enp_wn_out:
+	cmp.w	#0x30, %d0
+	blo.s	.enp_w_next1
+	cmp.w	#0x57, %d0
+	bhi.s	.enp_w_next1
+	cmp.b	#1, -17(%a0, %d0.w)	| sq[s - 17] == WP?
+	beq.s	.enp_wn_op
+	cmp.b	#1, -15(%a0, %d0.w)	| sq[s - 15] == WP?
+	bne.s	.enp_w_next1
+.enp_wn_op:
+	add.l	156(%a4), %d7		| knight_outpost
+	dbra	%d4, .enp_w_loop
+	bra.w	.enp_black
+
+.enp_wb:
+	add.l	32(%a4, %d1.w), %d7	| trop_b[dist]
+	cmp.b	#9, 15(%a0, %d0.w)
+	beq.s	.enp_wb_thr
+	cmp.b	#9, 17(%a0, %d0.w)
+	bne.s	.enp_wb_out
+.enp_wb_thr:
+	add.l	132(%a4), %d7		| threat_b
+.enp_wb_out:
+	cmp.w	#0x30, %d0
+	blo.s	.enp_w_next
+	cmp.w	#0x57, %d0
+	bhi.s	.enp_w_next
+	cmp.b	#1, -17(%a0, %d0.w)
+	beq.s	.enp_wb_op
+	cmp.b	#1, -15(%a0, %d0.w)
+	bne.s	.enp_w_next
+.enp_wb_op:
+	add.l	160(%a4), %d7		| bishop_outpost
+	dbra	%d4, .enp_w_loop
+	bra.s	.enp_black
+
+.enp_wr:
+	add.l	64(%a4, %d1.w), %d7	| trop_r[dist]
+	cmp.b	#9, 15(%a0, %d0.w)
+	beq.s	.enp_wr_thr
+	cmp.b	#9, 17(%a0, %d0.w)
+	bne.s	.enp_wr_file
+.enp_wr_thr:
+	add.l	136(%a4), %d7		| threat_r
+.enp_wr_file:
+	move.w	%d0, %d2
+	and.w	#7, %d2
+	btst	%d2, %d6		| wf & fbit?
+	bne.s	.enp_wr_7th
+	btst	%d2, %d5		| bf & fbit?
+	bne.s	.enp_wr_semi
+	add.l	144(%a4), %d7		| rook_open
+	bra.s	.enp_wr_7th
+.enp_wr_semi:
+	add.l	148(%a4), %d7		| rook_semiopen
+.enp_wr_7th:
+	move.w	%d0, %d2
+	and.w	#0x70, %d2
+	cmp.w	#0x60, %d2
+	bne.s	.enp_w_next
+	add.l	152(%a4), %d7		| rook_7th
+.enp_w_next:
+	dbra	%d4, .enp_w_loop
+
+	| ---- 2. Black non-pawns ----
+.enp_black:
+	moveq	#0, %d4
+	move.b	289(%a3), %d4		| d4 = npcount[BLACK]
+	subq.w	#2, %d4
+	bmi.w	.enp_done
+
+	moveq	#0, %d2
+	move.b	256(%a3), %d2		| d2 = wk88 = nplist[WHITE][0]
+	lea	DIST88_4+128, %a2
+	sub.w	%d2, %a2		| a2 = DIST88_4 + 128 - wk88
+	lea	273(%a3), %a1		| a1 = &nplist[BLACK][1]
+
+.enp_b_loop:
+	move.b	(%a1)+, %d0		| d0.w = s (0..119)
+	move.b	(%a2, %d0.w), %d1	| d1.w = dist * 4 (0..28)
+	move.b	(%a0, %d0.w), %d2	| d2.b = pc (10=BN, 11=BB, 12=BR, 13=BQ)
+	cmp.b	#11, %d2
+	blo.s	.enp_bn
+	beq.s	.enp_bb
+	cmp.b	#12, %d2
+	beq.w	.enp_br
+
+	| BQ (pc == 13)
+	sub.l	96(%a4, %d1.w), %d7	| trop_q[dist]
+	cmp.b	#1, -17(%a0, %d0.w)	| sq[s - 17] == WP?
+	beq.s	.enp_bq_thr
+	cmp.b	#1, -15(%a0, %d0.w)	| sq[s - 15] == WP?
+	bne.s	.enp_b_next1
+.enp_bq_thr:
+	sub.l	140(%a4), %d7		| threat_q
+.enp_b_next1:
+	dbra	%d4, .enp_b_loop
+	bra.w	.enp_done
+
+.enp_bn:
+	sub.l	0(%a4, %d1.w), %d7	| trop_n[dist]
+	cmp.b	#1, -17(%a0, %d0.w)
+	beq.s	.enp_bn_thr
+	cmp.b	#1, -15(%a0, %d0.w)
+	bne.s	.enp_bn_out
+.enp_bn_thr:
+	sub.l	128(%a4), %d7		| threat_n
+.enp_bn_out:
+	cmp.w	#0x20, %d0
+	blo.s	.enp_b_next1
+	cmp.w	#0x47, %d0
+	bhi.s	.enp_b_next1
+	cmp.b	#9, 15(%a0, %d0.w)	| sq[s + 15] == BP?
+	beq.s	.enp_bn_op
+	cmp.b	#9, 17(%a0, %d0.w)	| sq[s + 17] == BP?
+	bne.s	.enp_b_next1
+.enp_bn_op:
+	sub.l	156(%a4), %d7		| knight_outpost
+	dbra	%d4, .enp_b_loop
+	bra.w	.enp_done
+
+.enp_bb:
+	sub.l	32(%a4, %d1.w), %d7	| trop_b[dist]
+	cmp.b	#1, -17(%a0, %d0.w)
+	beq.s	.enp_bb_thr
+	cmp.b	#1, -15(%a0, %d0.w)
+	bne.s	.enp_bb_out
+.enp_bb_thr:
+	sub.l	132(%a4), %d7		| threat_b
+.enp_bb_out:
+	cmp.w	#0x20, %d0
+	blo.s	.enp_b_next
+	cmp.w	#0x47, %d0
+	bhi.s	.enp_b_next
+	cmp.b	#9, 15(%a0, %d0.w)
+	beq.s	.enp_bb_op
+	cmp.b	#9, 17(%a0, %d0.w)
+	bne.s	.enp_b_next
+.enp_bb_op:
+	sub.l	160(%a4), %d7		| bishop_outpost
+	dbra	%d4, .enp_b_loop
+	bra.s	.enp_done
+
+.enp_br:
+	sub.l	64(%a4, %d1.w), %d7	| trop_r[dist]
+	cmp.b	#1, -17(%a0, %d0.w)
+	beq.s	.enp_br_thr
+	cmp.b	#1, -15(%a0, %d0.w)
+	bne.s	.enp_br_file
+.enp_br_thr:
+	sub.l	136(%a4), %d7		| threat_r
+.enp_br_file:
+	move.w	%d0, %d2
+	and.w	#7, %d2
+	btst	%d2, %d5		| bf & fbit?
+	bne.s	.enp_br_7th
+	btst	%d2, %d6		| wf & fbit?
+	bne.s	.enp_br_semi
+	sub.l	144(%a4), %d7		| rook_open
+	bra.s	.enp_br_7th
+.enp_br_semi:
+	sub.l	148(%a4), %d7		| rook_semiopen
+.enp_br_7th:
+	move.w	%d0, %d2
+	and.w	#0x70, %d2
+	cmp.w	#0x10, %d2
+	bne.s	.enp_b_next
+	sub.l	152(%a4), %d7		| rook_7th
+.enp_b_next:
+	dbra	%d4, .enp_b_loop
+
+.enp_done:
+	move.l	%d7, %d0
+	movem.l	(%sp)+, %d2-%d7/%a2-%a4
+	rts
+	.size	eval_nonpawns_m68k, .-eval_nonpawns_m68k
