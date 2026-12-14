@@ -68,6 +68,8 @@ extern uint32_t ZOB_CASTLE[16];
 extern uint16_t ZOB_CASTLE_HI[16];
 extern uint32_t ZOB_EP[8];
 extern uint16_t ZOB_EP_HI[8];
+extern uint16_t SQ64_HI_OFF[128];
+extern uint8_t  SQ64_LO_OFF[128];
 
 void board_init_tables(void);
 void board_clear(Board *b);

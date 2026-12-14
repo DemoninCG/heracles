@@ -210,6 +210,11 @@ static inline int16_t score_tactical(const Board *b, HMove m)
     return sc;
 }
 
+#ifdef __m68k__
+extern HMove pick_best_move_m68k(HMove *moves, int16_t *scores, int n, int start);
+extern void  score_quiets_m68k(const HMove *moves, int16_t *scores, int cnt, const int16_t *hist_us);
+#define pick_best_move pick_best_move_m68k
+#else
 static inline HMove pick_best_move(HMove *moves, int16_t *scores, int n, int start)
 {
     int best_i = start;
@@ -230,6 +235,7 @@ static inline HMove pick_best_move(HMove *moves, int16_t *scores, int n, int sta
     }
     return moves[start];
 }
+#endif
 
 /* O(1) check filter after make_move_fast: skips is_square_attacked on ~88% of moves! */
 static inline int move_gives_check(const Board *b, HMove m)
@@ -617,16 +623,29 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
                     m = cm;
                 }
             } else if (stage == STG_GEN_QUIET) {
+                if (!skip_quiets && !pv_node && !in_chk && !mate_threat && legal > 0 &&
+                    depth <= 4 && best_score > -SCORE_MATE_IN_MAX) {
+                    int lmp_lim = improving ? (int)LMP_IMP[depth] : (int)LMP_NOIMP[depth];
+                    if (n_quiets >= lmp_lim || static_eval + FUT_MARGIN[depth] <= alpha) {
+                        skip_quiets = 1;
+                    }
+                }
                 if (skip_quiets) {
                     stage = STG_BAD_TACT;
                 } else {
-                    int j;
                     uint8_t us = b->side;
                     cnt = movegen_quiet(b, moves);
-                    for (j = 0; j < cnt; j++) {
-                        HMove qm = moves[j];
-                        scores[j] = g_ctx.history[us][MV_FROM64(qm)][MV_TO64(qm)];
+#ifdef __m68k__
+                    if (cnt > 0) score_quiets_m68k(moves, scores, cnt, &g_ctx.history[us][0][0]);
+#else
+                    {
+                        int j;
+                        for (j = 0; j < cnt; j++) {
+                            HMove qm = moves[j];
+                            scores[j] = g_ctx.history[us][MV_FROM64(qm)][MV_TO64(qm)];
+                        }
                     }
+#endif
                     idx = 0;
                     stage = STG_QUIET;
                 }

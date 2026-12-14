@@ -48,6 +48,8 @@ extern void nnue_upd_cap_m68k(int32_t *dst, const int32_t *src,
                               const int32_t *w_sub1, const int32_t *w_add,
                               const int32_t *w_sub2);
 extern void nnue_apply_both_m68k(const NnueAcc *prev, NnueAcc *cur);
+extern void nnue_refresh_m68k(int32_t *dst, const int32_t *b0,
+                              const int32_t **ptrs, int nf);
 extern int32_t nnue_eval_m68k(const int32_t *acc_us, const int32_t *acc_th,
                               const int16_t *lut_bkt, int32_t bias);
 #endif
@@ -154,8 +156,29 @@ void nnue_init(void)
 static void nnue_refresh_white(const Board *b, NnueAcc *acc)
 {
     uint8_t w_xor = (b->nplist[WHITE][0] & 4u) ? 0x07u : 0x00u;
-    int c, i, j;
-
+    int c, i;
+#ifdef __m68k__
+    const int32_t *ptrs[32];
+    int nf = 0;
+    for (c = 0; c < 2; c++) {
+        const uint8_t *np = b->nplist[c];
+        int cnt = (int)b->npcount[c];
+        for (i = 0; i < cnt; i++) {
+            uint8_t sq = np[i];
+            ptrs[nf++] = W0_PTR(b->sq[sq], sq ^ w_xor);
+        }
+        {
+            const uint8_t *pw = b->pwlist[c];
+            int pcnt = (int)b->pwcount[c];
+            uint8_t ppc = MAKE_PC(c, PT_PAWN);
+            for (i = 0; i < pcnt; i++) {
+                ptrs[nf++] = W0_PTR(ppc, pw[i] ^ w_xor);
+            }
+        }
+    }
+    nnue_refresh_m68k(acc->w, g_nnue_b0, ptrs, nf);
+#else
+    int j;
     memcpy(acc->w, g_nnue_b0, sizeof(acc->w));
     for (c = 0; c < 2; c++) {
         const uint8_t *np = b->nplist[c];
@@ -175,6 +198,7 @@ static void nnue_refresh_white(const Board *b, NnueAcc *acc)
             }
         }
     }
+#endif
     acc->w_xor   = w_xor;
     acc->dirty_w = 0;
 }
@@ -182,8 +206,29 @@ static void nnue_refresh_white(const Board *b, NnueAcc *acc)
 static void nnue_refresh_black(const Board *b, NnueAcc *acc)
 {
     uint8_t b_xor = (b->nplist[BLACK][0] & 4u) ? 0x77u : 0x70u;
-    int c, i, j;
-
+    int c, i;
+#ifdef __m68k__
+    const int32_t *ptrs[32];
+    int nf = 0;
+    for (c = 0; c < 2; c++) {
+        const uint8_t *np = b->nplist[c];
+        int cnt = (int)b->npcount[c];
+        for (i = 0; i < cnt; i++) {
+            uint8_t sq = np[i];
+            ptrs[nf++] = W0_PTR(b->sq[sq] ^ 8u, sq ^ b_xor);
+        }
+        {
+            const uint8_t *pw = b->pwlist[c];
+            int pcnt = (int)b->pwcount[c];
+            uint8_t bpc = (uint8_t)(MAKE_PC(c, PT_PAWN) ^ 8u);
+            for (i = 0; i < pcnt; i++) {
+                ptrs[nf++] = W0_PTR(bpc, pw[i] ^ b_xor);
+            }
+        }
+    }
+    nnue_refresh_m68k(acc->b, g_nnue_b0, ptrs, nf);
+#else
+    int j;
     memcpy(acc->b, g_nnue_b0, sizeof(acc->b));
     for (c = 0; c < 2; c++) {
         const uint8_t *np = b->nplist[c];
@@ -203,6 +248,7 @@ static void nnue_refresh_black(const Board *b, NnueAcc *acc)
             }
         }
     }
+#endif
     acc->b_xor   = b_xor;
     acc->dirty_b = 0;
 }

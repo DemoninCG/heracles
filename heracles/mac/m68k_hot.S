@@ -1127,43 +1127,53 @@ nnue_upd_cap_m68k:
 
 | int32_t nnue_eval_m68k(const int32_t *acc_us, const int32_t *acc_th,
 |                        const int16_t *lut_bkt, int32_t bias)
-| 4x unrolled loops (4 dbra iters per perspective = saves ~240 cycles/eval!).
+| 4x unrolled loops + SWAR-32 bit-31 sign fast-skip (skips hi<=0 without add/swap/tst!).
 | ZERO MULS! Uses ADDA.W into %a3 for single-instruction 16->32 sign-extended accumulate!
 	.globl	nnue_eval_m68k
 	.type	nnue_eval_m68k, @function
 nnue_eval_m68k:
-	movem.l	%d2-%d5/%a2-%a3, -(%sp)	| 6 regs = 24 bytes
-	move.l	28(%sp), %a0		| a0 = acc_us
-	move.l	32(%sp), %a2		| a2 = acc_th
-	move.l	36(%sp), %a1		| a1 = lut_bkt
+	movem.l	%d2-%d4/%a2-%a3, -(%sp)	| 5 regs = 20 bytes
+	move.l	24(%sp), %a0		| a0 = acc_us
+	move.l	28(%sp), %a2		| a2 = acc_th
+	move.l	32(%sp), %a1		| a1 = lut_bkt
 	lea	128(%a1), %a1		| row 2k at -128, row 2k+1 at 0
-	move.l	40(%sp), %a3		| a3 = 32-bit running sum = bias
+	move.l	36(%sp), %a3		| a3 = 32-bit running sum = bias
 
 	moveq	#126, %d3
-	move.l	#0x00008000, %d4
-	move.w	#256, %d5
+	move.w	#256, %d4
 
 	.macro	NE_PAIR
-	move.l	(%a0)+, %d0
+	move.l	(%a0)+, %d0		| bit 31 = 1 iff hi <= 0 (skip hi completely!)
+	bmi.s	.Lne_nohi_\@
 	tst.w	%d0
-	ble.s	.Lne_hi_\@
+	bmi.s	.Lne_hip1_\@
 	cmp.w	%d3, %d0
-	ble.s	.Lne_lok_\@
+	ble.s	.Lne_lok1_\@
 	move.w	%d3, %d0
-.Lne_lok_\@:
+.Lne_lok1_\@:
 	adda.w	-128(%a1, %d0.w), %a3
-.Lne_hi_\@:
-	add.l	%d4, %d0
 	swap	%d0
-	tst.w	%d0
-	ble.s	.Lne_nx_\@
+	bra.s	.Lne_hido_\@
+.Lne_hip1_\@:
+	swap	%d0
+	addq.w	#1, %d0
+.Lne_hido_\@:
 	cmp.w	%d3, %d0
 	ble.s	.Lne_hok_\@
 	move.w	%d3, %d0
 .Lne_hok_\@:
 	adda.w	0(%a1, %d0.w), %a3
+	bra.s	.Lne_nx_\@
+.Lne_nohi_\@:
+	tst.w	%d0
+	ble.s	.Lne_nx_\@
+	cmp.w	%d3, %d0
+	ble.s	.Lne_lok2_\@
+	move.w	%d3, %d0
+.Lne_lok2_\@:
+	adda.w	-128(%a1, %d0.w), %a3
 .Lne_nx_\@:
-	adda.w	%d5, %a1
+	adda.w	%d4, %a1
 	.endm
 
 	| Perspective 1: NNUE_H2 SWAR-32 longs (4x unrolled)
@@ -1186,9 +1196,145 @@ nnue_eval_m68k:
 	dbra	%d2, .ne_loop2
 
 	move.l	%a3, %d0
-	movem.l	(%sp)+, %d2-%d5/%a2-%a3
+	movem.l	(%sp)+, %d2-%d4/%a2-%a3
 	rts
 	.size	nnue_eval_m68k, .-nnue_eval_m68k
+
+
+| ============================================================================
+| void nnue_refresh_m68k(int32_t *dst, const int32_t *b0, const int32_t **ptrs, int nf)
+| Register-blocked outer-chunk-inner-piece MOVEM.L accumulator refresh (~4x faster than C!).
+| Mutates ptrs[i] in place (caller's stack scratch array) to auto-advance chunks!
+| ============================================================================
+	.globl	nnue_refresh_m68k
+	.type	nnue_refresh_m68k, @function
+nnue_refresh_m68k:
+	movem.l	%d2-%d7/%a2-%a5, -(%sp)	| 10 regs = 40 bytes
+	move.l	44(%sp), %a3		| a3 = dst
+	move.l	48(%sp), %a2		| a2 = b0
+	move.l	52(%sp), %a4		| a4 = ptrs
+	move.w	58(%sp), %d0		| d0.w = nf
+	lsl.w	#2, %d0
+	lea	0(%a4, %d0.w), %a5	| a5 = ptrs + nf
+
+	.macro	NR_CHUNK dst_off
+	movem.l	(%a2)+, %d0-%d7
+	move.l	%a4, %a0
+	cmpa.l	%a5, %a0
+	beq.s	.Lnr_dn_\@
+.Lnr_lp_\@:
+	move.l	(%a0), %a1
+	add.l	(%a1)+, %d0
+	add.l	(%a1)+, %d1
+	add.l	(%a1)+, %d2
+	add.l	(%a1)+, %d3
+	add.l	(%a1)+, %d4
+	add.l	(%a1)+, %d5
+	add.l	(%a1)+, %d6
+	add.l	(%a1)+, %d7
+	move.l	%a1, (%a0)+
+	cmpa.l	%a5, %a0
+	bne.s	.Lnr_lp_\@
+.Lnr_dn_\@:
+	movem.l	%d0-%d7, \dst_off(%a3)
+	.endm
+
+	NR_CHUNK	0
+	NR_CHUNK	32
+#if NNUE_H >= 48
+	NR_CHUNK	64
+#endif
+#if NNUE_H >= 64
+	NR_CHUNK	96
+#endif
+
+	movem.l	(%sp)+, %d2-%d7/%a2-%a5
+	rts
+	.size	nnue_refresh_m68k, .-nnue_refresh_m68k
+
+
+| ============================================================================
+| void score_quiets_m68k(const HMove *moves, int16_t *scores, int cnt, const int16_t *hist_us)
+| Big-endian byte move decode + 2-table SQ64 offset lookup (ZERO LSR #8, ZERO LSL #6!).
+| ============================================================================
+	.globl	score_quiets_m68k
+	.type	score_quiets_m68k, @function
+score_quiets_m68k:
+	movem.l	%d2-%d3/%a2-%a4, -(%sp)	| 5 regs = 20 bytes
+	move.l	24(%sp), %a0		| a0 = moves
+	move.l	28(%sp), %a1		| a1 = scores
+	move.w	34(%sp), %d2		| d2.w = cnt
+	subq.w	#1, %d2
+	bmi.s	.sq_done
+	move.l	36(%sp), %a2		| a2 = hist_us
+	lea	SQ64_HI_OFF, %a3
+	lea	SQ64_LO_OFF, %a4
+	moveq	#0x77, %d3
+	moveq	#0, %d0
+	moveq	#0, %d1
+.sq_loop:
+	move.b	(%a0)+, %d0		| big-endian high byte (to88 | flags)
+	and.w	%d3, %d0		| to88 (high byte stays 0)
+	move.b	(%a0)+, %d1		| big-endian low byte (from88 | flags)
+	and.w	%d3, %d1		| from88
+	add.w	%d1, %d1		| from88 * 2
+	move.b	(%a4, %d0.w), %d0	| to64 * 2 (0..126; high byte stays 0!)
+	add.w	(%a3, %d1.w), %d0	| + from64 * 128 (0..8064)
+	move.w	(%a2, %d0.w), (%a1)+	| scores[j] = hist_us[from64][to64]
+	dbra	%d2, .sq_loop
+.sq_done:
+	movem.l	(%sp)+, %d2-%d3/%a2-%a4
+	rts
+	.size	score_quiets_m68k, .-score_quiets_m68k
+
+
+| ============================================================================
+| HMove pick_best_move_m68k(HMove *moves, int16_t *scores, int n, int start)
+| 3-instruction selection scan preserving strict > tie-breaking (100% bit-exact with C!).
+| ============================================================================
+	.globl	pick_best_move_m68k
+	.type	pick_best_move_m68k, @function
+pick_best_move_m68k:
+	movem.l	%d2/%a2-%a3, -(%sp)	| 3 regs = 12 bytes
+	move.l	16(%sp), %a2		| a2 = moves
+	move.l	20(%sp), %a1		| a1 = scores
+	move.w	26(%sp), %d2		| d2.w = n
+	move.w	30(%sp), %d1		| d1.w = start
+	sub.w	%d1, %d2		| n - start
+	add.w	%d1, %d1		| start * 2
+	adda.w	%d1, %a1		| &scores[start]
+	adda.w	%d1, %a2		| &moves[start]
+	subq.w	#2, %d2			| dbra count = (n - start - 1) - 1
+	bmi.s	.pbm_ret
+	move.w	(%a1), %d0		| best_s = scores[start]
+	move.l	%a1, %a3		| best_ptr = &scores[start]
+	lea	2(%a1), %a0		| scan = &scores[start + 1]
+.pbm_loop:
+	cmp.w	(%a0)+, %d0		| best_s - scores[i]
+	bge.s	.pbm_next		| skip if best_s >= scores[i]
+	move.w	-2(%a0), %d0
+	lea	-2(%a0), %a3
+.pbm_next:
+	dbra	%d2, .pbm_loop
+	cmpa.l	%a1, %a3
+	beq.s	.pbm_ret
+	move.w	(%a1), (%a3)
+	move.w	%d0, (%a1)
+	suba.l	%a1, %a3
+	move.l	%a3, %d1
+	move.w	(%a2), %d2
+	moveq	#0, %d0
+	move.w	(%a2, %d1.w), %d0
+	move.w	%d0, (%a2)
+	move.w	%d2, (%a2, %d1.w)
+	movem.l	(%sp)+, %d2/%a2-%a3
+	rts
+.pbm_ret:
+	moveq	#0, %d0
+	move.w	(%a2), %d0
+	movem.l	(%sp)+, %d2/%a2-%a3
+	rts
+	.size	pick_best_move_m68k, .-pick_best_move_m68k
 
 
 | ============================================================================

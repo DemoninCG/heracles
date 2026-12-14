@@ -54,6 +54,9 @@ uint16_t ZOB_CASTLE_HI[16];
 uint32_t ZOB_EP[8];
 uint16_t ZOB_EP_HI[8];
 
+uint16_t SQ64_HI_OFF[128];
+uint8_t  SQ64_LO_OFF[128];
+
 static uint32_t rng_s = 0x5EED1987u;
 static uint32_t rng32(void)
 {
@@ -73,7 +76,12 @@ void board_init_tables(void)
     if (tables_ready) return;
     tables_ready = 1;
 
-    for (i = 0; i < 128; i++) CASTLE_MASK[i] = 15;
+    for (i = 0; i < 128; i++) {
+        uint8_t s64 = (i & 0x88) ? 0u : SQ64_TBL[i];
+        CASTLE_MASK[i] = 15;
+        SQ64_HI_OFF[i] = (uint16_t)((uint16_t)s64 << 7);
+        SQ64_LO_OFF[i] = (uint8_t)(s64 << 1);
+    }
     CASTLE_MASK[SQ_A1] &= (uint8_t)~CASTLE_WQ;
     CASTLE_MASK[SQ_E1] &= (uint8_t)~(CASTLE_WK | CASTLE_WQ);
     CASTLE_MASK[SQ_H1] &= (uint8_t)~CASTLE_WK;
