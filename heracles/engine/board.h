@@ -3,12 +3,13 @@
 
 #include "types.h"
 
-/* Merged 16-byte Piece-Square entry: 1 lookup updates hash, hash_hi, and SWAR psqt! */
+/* Merged 16-byte Piece-Square entry (exact power-of-2 stride = 16 bytes for shift-only indexing!) */
 typedef struct {
     uint32_t zob;
     SScore   psqt;
     uint16_t zob_hi;
-    uint16_t pad;
+    uint16_t pad1;
+    uint32_t pad2;
 } PcSqEntry;
 
 typedef struct {
@@ -28,7 +29,9 @@ typedef struct {
 } Undo;
 
 typedef struct {
-    uint8_t  sq[128];       /* 0x88 board: PC_EMPTY or piece code */
+    uint8_t  sq_pad_lo[64]; /* 0x80 offboard sentinel guard (-64..-1) */
+    uint8_t  sq[128];       /* 0x88 board: PC_EMPTY (0), piece (1..14), offboard (0x80) */
+    uint8_t  sq_pad_hi[64]; /* 0x80 offboard sentinel guard (+128..+191) */
     uint8_t  nplist[2][16]; /* non-pawn piece list per color; nplist[c][0] is ALWAYS the King */
     uint8_t  npcount[2];    /* number of live non-pawns per color (1..16) */
     uint8_t  pwlist[2][8];  /* pawn list per color (0..8) */
@@ -52,8 +55,8 @@ typedef struct {
     uint16_t hist_hash_hi[MAX_GAME_HIST];
 } Board;
 
-/* Merged Zobrist + SWAR PSQT table [piece 0..15][sq64 0..63] */
-extern PcSqEntry PCSQ_TBL[16][64];
+/* Merged Zobrist + SWAR PSQT table [piece 0..15][sq88 0..127] (32KB BSS, zero SQ64_TBL!) */
+extern PcSqEntry PCSQ_TBL[16][128];
 
 extern uint32_t ZOB_SIDE;
 extern uint16_t ZOB_SIDE_HI;
@@ -68,7 +71,7 @@ int  board_set_fen(Board *b, const char *fen);
 void board_set_startpos(Board *b);
 void board_to_fen(const Board *b, char *buf, size_t buflen);
 
-int  is_square_attacked(const Board *b, uint8_t sq, uint8_t by_side);
+int  is_square_attacked(const Board *b, int sq, int by_side);
 int  in_check(const Board *b, uint8_t side);
 
 /* Fast pseudo-legal validator for TT moves before calling movegen_all() */

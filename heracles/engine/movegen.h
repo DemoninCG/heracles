@@ -10,7 +10,7 @@ int movegen_all(const Board *b, HMove *moves);
 int movegen_tactical(const Board *b, HMove *moves);
 
 /* Fast delta-filtered tactical generator for QSearch: only captures with victim >= min_vic_pt (plus Q promos). */
-int movegen_tactical_q(const Board *b, HMove *moves, uint8_t min_vic_pt);
+int movegen_tactical_q(const Board *b, HMove *moves, int min_vic_pt);
 
 /* Generate pseudo-legal quiet moves only (plus underpromotions) for staged movegen. */
 int movegen_quiet(const Board *b, HMove *moves);

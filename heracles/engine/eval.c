@@ -47,16 +47,17 @@ void eval_init_tables(void)
     int pt, s64, a, b;
 
     for (pt = 0; pt < 16; pt++) {
-        for (s64 = 0; s64 < 64; s64++) {
+        for (s64 = 0; s64 < 128; s64++) {
             PCSQ_TBL[pt][s64].psqt = 0;
         }
     }
     for (pt = PT_PAWN; pt <= PT_KING; pt++) {
         for (s64 = 0; s64 < 64; s64++) {
             int b_s64 = s64 ^ 56;
-            PCSQ_TBL[MAKE_PC(WHITE, pt)][s64].psqt =
+            uint8_t sq88 = SQ88_TBL[s64];
+            PCSQ_TBL[MAKE_PC(WHITE, pt)][sq88].psqt =
                 S(TUNED_PSQT_MG[pt][s64], TUNED_PSQT_EG[pt][s64]);
-            PCSQ_TBL[MAKE_PC(BLACK, pt)][s64].psqt =
+            PCSQ_TBL[MAKE_PC(BLACK, pt)][sq88].psqt =
                 -S(TUNED_PSQT_MG[pt][b_s64], TUNED_PSQT_EG[pt][b_s64]);
         }
     }

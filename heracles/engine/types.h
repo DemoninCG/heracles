@@ -18,11 +18,12 @@ enum {
     PT_KING   = 6
 };
 
-/* ---- Encoded pieces (bit 3 = color: 0 White, 8 Black; bits 0..2 = piece type) ---- */
+/* ---- Encoded pieces (bit 3 = color: 0 White, 8 Black; bits 0..2 = piece type; 0x80 = offboard sentinel) ---- */
 enum {
-    PC_EMPTY = 0,
+    PC_EMPTY    = 0,
     WP = 1, WN = 2, WB = 3, WR = 4, WQ = 5, WK = 6,
-    BP = 9, BN = 10, BB = 11, BR = 12, BQ = 13, BK = 14
+    BP = 9, BN = 10, BB = 11, BR = 12, BQ = 13, BK = 14,
+    PC_OFFBOARD = 0x80
 };
 
 #define PC_COLOR(p)      ((uint8_t)((p) >> 3))
@@ -56,43 +57,45 @@ enum {
     CASTLE_BQ = 8
 };
 
-/* ---- Compact 16-bit move encoding ----
- * bits 0..5:   from64 (0..63)
- * bits 6..11:  to64   (0..63)
- * bits 12..15: flags
- *   0 = quiet, 1 = double pawn push, 2 = castle K, 3 = castle Q
- *   4 = capture, 5 = en passant capture
- *   8..11  = quiet promotion (N, B, R, Q)
- *   12..15 = capture promotion (N, B, R, Q)
+/* ---- Compact 16-bit 0x88-native move encoding ----
+ * A 0x88 square has bits 3 and 7 always 0 (mask 0x77).
+ * We pack from88 in bits 0..2,4..6 and to88 in bits 8..10,12..14,
+ * using the 4 always-zero bits (3, 7, 11, 15) for flags:
+ *   bit 15 (0x8000): CAPTURE  -> (int16_t)(m) < 0 (4-cycle TST.W/BMI on 68000!)
+ *   bit  7 (0x0080): PROMO    -> (int8_t)(m) < 0  (4-cycle TST.B/BMI on 68000!)
+ *   bits 11 & 3 (0x0808): 2-bit subtype (castle K/Q, dbl pawn, EP, promo N/B/R/Q)
  */
 typedef uint16_t HMove;
 
 enum {
-    MV_NONE       = 0,
-    MF_QUIET      = 0,
-    MF_DBL_PAWN   = 1,
-    MF_CASTLE_K   = 2,
-    MF_CASTLE_Q   = 3,
-    MF_CAPTURE    = 4,
-    MF_EP         = 5,
-    MF_PROMO_N    = 8,
-    MF_PROMO_B    = 9,
-    MF_PROMO_R    = 10,
-    MF_PROMO_Q    = 11,
-    MF_PCAP_N     = 12,
-    MF_PCAP_B     = 13,
-    MF_PCAP_R     = 14,
-    MF_PCAP_Q     = 15
+    MV_NONE       = 0x0000u,
+    MF_QUIET      = 0x0000u,
+    MF_DBL_PAWN   = 0x0008u,
+    MF_CASTLE_K   = 0x0800u,
+    MF_CASTLE_Q   = 0x0808u,
+    MF_CAPTURE    = 0x8000u,
+    MF_EP         = 0x8008u,
+    MF_PROMO_N    = 0x0080u,
+    MF_PROMO_B    = 0x0088u,
+    MF_PROMO_R    = 0x0880u,
+    MF_PROMO_Q    = 0x0888u,
+    MF_PCAP_N     = 0x8080u,
+    MF_PCAP_B     = 0x8088u,
+    MF_PCAP_R     = 0x8880u,
+    MF_PCAP_Q     = 0x8888u
 };
 
-#define MAKE_MOVE(f64, t64, fl) ((HMove)(((uint16_t)(fl) << 12) | ((uint16_t)(t64) << 6) | (uint16_t)(f64)))
-#define MV_FROM64(m)            ((uint8_t)((m) & 0x3Fu))
-#define MV_TO64(m)              ((uint8_t)(((m) >> 6) & 0x3Fu))
-#define MV_FLAGS(m)             ((uint8_t)((m) >> 12))
-#define MV_IS_CAP(m)            (((m) & 0x4000u) != 0)
-#define MV_IS_PROMO(m)          (((m) & 0x8000u) != 0)
-#define MV_IS_TACTICAL(m)       (((m) & 0xC000u) != 0)
-#define MV_PROMO_PT(m)          ((uint8_t)(PT_KNIGHT + (((m) >> 12) & 3u)))
+#define MAKE_MOVE(f88, t88, fl) ((HMove)(((uint16_t)(t88) << 8) | (uint16_t)(f88) | (uint16_t)(fl)))
+#define MV_FROM88(m)            ((uint8_t)((m) & 0x77u))
+#define MV_TO88(m)              ((uint8_t)(((m) >> 8) & 0x77u))
+#define MV_FLAGS(m)             ((uint16_t)((m) & 0x8888u))
+#define MV_IS_CAP(m)            (((int16_t)(m)) < 0)
+#define MV_IS_PROMO(m)          (((m) & 0x0080u) != 0)
+#define MV_IS_TACTICAL(m)       (((m) & 0x8080u) != 0)
+#define MV_PROMO_PT(m)          ((uint8_t)(PT_KNIGHT + ((((m) >> 10) & 2u) | (((m) >> 3) & 1u))))
+
+#define MV_FROM64(m)            (SQ64_TBL[MV_FROM88(m)])
+#define MV_TO64(m)              (SQ64_TBL[MV_TO88(m)])
 
 /* ---- Scores & SWAR packed (mg, eg) score ---- */
 typedef int16_t Score;
@@ -118,9 +121,6 @@ static inline int16_t eg_val(SScore s) { return (int16_t)((uint32_t)(s + 0x8000)
 /* ---- Global lookup tables (defined in board.c) ---- */
 extern const uint8_t SQ88_TBL[64];
 extern const uint8_t SQ64_TBL[128];
-
-#define MV_FROM88(m)    (SQ88_TBL[MV_FROM64(m)])
-#define MV_TO88(m)      (SQ88_TBL[MV_TO64(m)])
 
 /* Phase weights (N=1, B=1, R=2, Q=4 -> max 24) */
 extern const uint8_t PHASE_WT[8];
