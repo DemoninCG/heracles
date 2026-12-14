@@ -6,7 +6,7 @@
 #define NNUE_PACK(lo, hi) \
     ((int32_t)(((uint32_t)(int32_t)(hi) << 16) + (uint32_t)(int32_t)(lo)))
 
-/* Expanded 0x88-native SWAR-32 L0 weights in RAM (128 KB for H=32, 192 KB for H=48).
+/* Expanded 0x88-native SWAR-32 L0 weights in RAM (128 KB for H=32).
  * Pre-doubled (2*w) so accumulator values are even byte offsets 0,2,...,126 into OUT_LUT! */
 static int32_t  g_nnue_w0[16][128][NNUE_H2];
 static uint8_t *g_nnue_wrow[16];
@@ -16,10 +16,11 @@ static int32_t  g_nnue_b0[NNUE_H2];
 #define W0_PTR(pc, sq) ((const int32_t *)(g_nnue_wrow[(pc)] + g_nnue_sqoff[(sq)]))
 
 /* Zero-multiply SCReLU output LUT in RAM: [bucket 0..7][neuron 0..2H-1][q 0..63]
- * 64 KB for H=32, 96 KB for H=48. Stored in 1/16th centipawn units; >> 4 = exact cp. */
-static int16_t  g_nnue_lut[NNUE_N_BUCKETS][2 * NNUE_H][64];
+ * 64 KB for H=32. Stored in 1/16th centipawn units; >> 4 = exact cp. */
+static int16_t        g_nnue_lut[NNUE_N_BUCKETS][2 * NNUE_H][64];
+static const int16_t *g_nnue_lut_bkt[NNUE_N_BUCKETS];
 
-/* Lazy accumulator stack indexed by b->nnue_ply */
+/* Lazy accumulator stack pointed to directly by b->acc (ZERO MULU #144 indexing!) */
 NnueAcc g_nnue_acc[MAX_PLY + 4];
 
 /* Map game phase (0..24) to NNUE output bucket (0..7) — exact match to train_nnue.c! */
@@ -90,7 +91,6 @@ void nnue_init(void)
     if (g_nnue_ready) return;
     g_nnue_ready = 1;
 
-    /* 1. Decode Canonical Huffman L0 weights and expand into 0x88-indexed pre-doubled SWAR-32 RAM table */
     nnue_huff_decode(raw_l0, NNUE_L0_RAW_LEN);
     memset(g_nnue_w0, 0, sizeof(g_nnue_w0));
     for (j = 0; j < 16; j++) g_nnue_wrow[j] = (uint8_t *)g_nnue_w0[j];
@@ -115,15 +115,14 @@ void nnue_init(void)
         }
     }
 
-    /* 2. Pre-double L0 biases into SWAR-32 */
     for (j = 0; j < NNUE_H2; j++) {
         int16_t lo = (int16_t)(NNUE_B0[j * 2] << 1);
         int16_t hi = (int16_t)(NNUE_B0[j * 2 + 1] << 1);
         g_nnue_b0[j] = NNUE_PACK(lo, hi);
     }
 
-    /* 3. Build zero-multiply SCReLU RAM-LUT for all 8 phase buckets */
     for (b = 0; b < NNUE_N_BUCKETS; b++) {
+        g_nnue_lut_bkt[b] = &g_nnue_lut[b][0][0];
         for (n = 0; n < 2 * NNUE_H; n++) {
             int32_t w1 = (int32_t)NNUE_W1[b * (2 * NNUE_H) + n];
             int16_t *row = g_nnue_lut[b][n];
@@ -136,132 +135,216 @@ void nnue_init(void)
     }
 }
 
-void nnue_refresh_slot(const Board *b, int ply)
+static void nnue_refresh_white(const Board *b, NnueAcc *acc)
 {
-    NnueAcc *acc = &g_nnue_acc[ply];
     uint8_t w_xor = (b->nplist[WHITE][0] & 4u) ? 0x07u : 0x00u;
-    uint8_t b_xor = (b->nplist[BLACK][0] & 4u) ? 0x77u : 0x70u;
     int c, i, j;
 
     memcpy(acc->w, g_nnue_b0, sizeof(acc->w));
-    memcpy(acc->b, g_nnue_b0, sizeof(acc->b));
-
     for (c = 0; c < 2; c++) {
-        /* Non-pawns */
         const uint8_t *np = b->nplist[c];
         int cnt = (int)b->npcount[c];
         for (i = 0; i < cnt; i++) {
             uint8_t sq = np[i];
-            uint8_t pc = b->sq[sq];
-            const int32_t *ww = W0_PTR(pc, sq ^ w_xor);
-            const int32_t *wb = W0_PTR(pc ^ 8u, sq ^ b_xor);
-            for (j = 0; j < NNUE_H2; j++) {
-                acc->w[j] += ww[j];
-                acc->b[j] += wb[j];
-            }
+            const int32_t *ww = W0_PTR(b->sq[sq], sq ^ w_xor);
+            for (j = 0; j < NNUE_H2; j++) acc->w[j] += ww[j];
         }
-        /* Pawns */
         {
             const uint8_t *pw = b->pwlist[c];
             int pcnt = (int)b->pwcount[c];
             uint8_t ppc = MAKE_PC(c, PT_PAWN);
-            uint8_t bpc = (uint8_t)(ppc ^ 8u);
             for (i = 0; i < pcnt; i++) {
-                uint8_t sq = pw[i];
-                const int32_t *ww = W0_PTR(ppc, sq ^ w_xor);
-                const int32_t *wb = W0_PTR(bpc, sq ^ b_xor);
-                for (j = 0; j < NNUE_H2; j++) {
-                    acc->w[j] += ww[j];
-                    acc->b[j] += wb[j];
-                }
+                const int32_t *ww = W0_PTR(ppc, pw[i] ^ w_xor);
+                for (j = 0; j < NNUE_H2; j++) acc->w[j] += ww[j];
             }
         }
     }
-
-    acc->w_xor = w_xor;
-    acc->b_xor = b_xor;
-    acc->dirty = 0;
+    acc->w_xor   = w_xor;
+    acc->dirty_w = 0;
 }
 
-static inline void nnue_apply_step(const NnueAcc *prev, NnueAcc *cur)
+static void nnue_refresh_black(const Board *b, NnueAcc *acc)
+{
+    uint8_t b_xor = (b->nplist[BLACK][0] & 4u) ? 0x77u : 0x70u;
+    int c, i, j;
+
+    memcpy(acc->b, g_nnue_b0, sizeof(acc->b));
+    for (c = 0; c < 2; c++) {
+        const uint8_t *np = b->nplist[c];
+        int cnt = (int)b->npcount[c];
+        for (i = 0; i < cnt; i++) {
+            uint8_t sq = np[i];
+            const int32_t *wb = W0_PTR(b->sq[sq] ^ 8u, sq ^ b_xor);
+            for (j = 0; j < NNUE_H2; j++) acc->b[j] += wb[j];
+        }
+        {
+            const uint8_t *pw = b->pwlist[c];
+            int pcnt = (int)b->pwcount[c];
+            uint8_t bpc = (uint8_t)(MAKE_PC(c, PT_PAWN) ^ 8u);
+            for (i = 0; i < pcnt; i++) {
+                const int32_t *wb = W0_PTR(bpc, pw[i] ^ b_xor);
+                for (j = 0; j < NNUE_H2; j++) acc->b[j] += wb[j];
+            }
+        }
+    }
+    acc->b_xor   = b_xor;
+    acc->dirty_b = 0;
+}
+
+void nnue_refresh_slot(const Board *b, NnueAcc *acc)
+{
+    nnue_refresh_white(b, acc);
+    nnue_refresh_black(b, acc);
+}
+
+static inline void apply_step_w(const NnueAcc *prev, NnueAcc *cur)
 {
     uint8_t w_xor = prev->w_xor;
-    uint8_t b_xor = prev->b_xor;
     const int32_t *wf = W0_PTR(cur->mv_pc, cur->mv_from ^ w_xor);
     const int32_t *wt = W0_PTR(cur->mv_to_pc, cur->mv_to ^ w_xor);
+    int j;
+
+    if (cur->cap_pc == PC_EMPTY) {
+#ifdef __m68k__
+        nnue_upd_quiet_m68k(cur->w, prev->w, wf, wt);
+#else
+        for (j = 0; j < NNUE_H2; j++) cur->w[j] = prev->w[j] - wf[j] + wt[j];
+#endif
+        if (cur->rk_pc != PC_EMPTY) {
+            const int32_t *wrf = W0_PTR(cur->rk_pc, cur->rk_from ^ w_xor);
+            const int32_t *wrt = W0_PTR(cur->rk_pc, cur->rk_to ^ w_xor);
+            for (j = 0; j < NNUE_H2; j++) cur->w[j] = cur->w[j] - wrf[j] + wrt[j];
+        }
+    } else {
+        const int32_t *wc = W0_PTR(cur->cap_pc, cur->cap_sq ^ w_xor);
+#ifdef __m68k__
+        nnue_upd_cap_m68k(cur->w, prev->w, wf, wt, wc);
+#else
+        for (j = 0; j < NNUE_H2; j++) cur->w[j] = prev->w[j] - wf[j] + wt[j] - wc[j];
+#endif
+    }
+    cur->w_xor   = w_xor;
+    cur->dirty_w = 0;
+}
+
+static inline void apply_step_b(const NnueAcc *prev, NnueAcc *cur)
+{
+    uint8_t b_xor = prev->b_xor;
     const int32_t *bf = W0_PTR(cur->mv_pc ^ 8u, cur->mv_from ^ b_xor);
     const int32_t *bt = W0_PTR(cur->mv_to_pc ^ 8u, cur->mv_to ^ b_xor);
     int j;
 
     if (cur->cap_pc == PC_EMPTY) {
 #ifdef __m68k__
-        nnue_upd_quiet_m68k(cur->w, prev->w, wf, wt);
         nnue_upd_quiet_m68k(cur->b, prev->b, bf, bt);
 #else
-        for (j = 0; j < NNUE_H2; j++) {
-            cur->w[j] = prev->w[j] - wf[j] + wt[j];
-            cur->b[j] = prev->b[j] - bf[j] + bt[j];
-        }
+        for (j = 0; j < NNUE_H2; j++) cur->b[j] = prev->b[j] - bf[j] + bt[j];
 #endif
         if (cur->rk_pc != PC_EMPTY) {
-            const int32_t *wrf = W0_PTR(cur->rk_pc, cur->rk_from ^ w_xor);
-            const int32_t *wrt = W0_PTR(cur->rk_pc, cur->rk_to ^ w_xor);
             const int32_t *brf = W0_PTR(cur->rk_pc ^ 8u, cur->rk_from ^ b_xor);
             const int32_t *brt = W0_PTR(cur->rk_pc ^ 8u, cur->rk_to ^ b_xor);
-            for (j = 0; j < NNUE_H2; j++) {
-                cur->w[j] = cur->w[j] - wrf[j] + wrt[j];
-                cur->b[j] = cur->b[j] - brf[j] + brt[j];
-            }
+            for (j = 0; j < NNUE_H2; j++) cur->b[j] = cur->b[j] - brf[j] + brt[j];
         }
     } else {
-        const int32_t *wc = W0_PTR(cur->cap_pc, cur->cap_sq ^ w_xor);
         const int32_t *bc = W0_PTR(cur->cap_pc ^ 8u, cur->cap_sq ^ b_xor);
 #ifdef __m68k__
-        nnue_upd_cap_m68k(cur->w, prev->w, wf, wt, wc);
         nnue_upd_cap_m68k(cur->b, prev->b, bf, bt, bc);
 #else
-        for (j = 0; j < NNUE_H2; j++) {
-            cur->w[j] = prev->w[j] - wf[j] + wt[j] - wc[j];
-            cur->b[j] = prev->b[j] - bf[j] + bt[j] - bc[j];
-        }
+        for (j = 0; j < NNUE_H2; j++) cur->b[j] = prev->b[j] - bf[j] + bt[j] - bc[j];
 #endif
     }
-
-    cur->w_xor = w_xor;
-    cur->b_xor = b_xor;
-    cur->dirty = 0;
+    cur->b_xor   = b_xor;
+    cur->dirty_b = 0;
 }
 
-static const NnueAcc *nnue_sync(const Board *b)
+/* Cold path (~0.2%): inverse backfill White perspective from cur back down to crossing slot p */
+static void backfill_white(const Board *b, NnueAcc *p, NnueAcc *cur)
 {
-    int ply = (int)b->nnue_ply;
-    int p, k;
+    NnueAcc *k;
+    uint8_t w_xor;
+    nnue_refresh_white(b, cur);
+    w_xor = cur->w_xor;
+    for (k = cur; k > p; k--) {
+        NnueAcc *prev = k - 1;
+        const int32_t *wf = W0_PTR(k->mv_pc, k->mv_from ^ w_xor);
+        const int32_t *wt = W0_PTR(k->mv_to_pc, k->mv_to ^ w_xor);
+        int j;
+        if (k->cap_pc == PC_EMPTY) {
+            for (j = 0; j < NNUE_H2; j++) prev->w[j] = k->w[j] - wt[j] + wf[j];
+            if (k->rk_pc != PC_EMPTY) {
+                const int32_t *wrf = W0_PTR(k->rk_pc, k->rk_from ^ w_xor);
+                const int32_t *wrt = W0_PTR(k->rk_pc, k->rk_to ^ w_xor);
+                for (j = 0; j < NNUE_H2; j++) prev->w[j] = prev->w[j] - wrt[j] + wrf[j];
+            }
+        } else {
+            const int32_t *wc = W0_PTR(k->cap_pc, k->cap_sq ^ w_xor);
+            for (j = 0; j < NNUE_H2; j++) prev->w[j] = k->w[j] - wt[j] + wf[j] + wc[j];
+        }
+        prev->w_xor   = w_xor;
+        prev->dirty_w = 0;
+    }
+}
 
-    if (ply < 0) {
-        /* Standalone eval outside search (e.g. UCI eval command) */
-        nnue_refresh_slot(b, 0);
+/* Cold path (~0.2%): inverse backfill Black perspective from cur back down to crossing slot p */
+static void backfill_black(const Board *b, NnueAcc *p, NnueAcc *cur)
+{
+    NnueAcc *k;
+    uint8_t b_xor;
+    nnue_refresh_black(b, cur);
+    b_xor = cur->b_xor;
+    for (k = cur; k > p; k--) {
+        NnueAcc *prev = k - 1;
+        const int32_t *bf = W0_PTR(k->mv_pc ^ 8u, k->mv_from ^ b_xor);
+        const int32_t *bt = W0_PTR(k->mv_to_pc ^ 8u, k->mv_to ^ b_xor);
+        int j;
+        if (k->cap_pc == PC_EMPTY) {
+            for (j = 0; j < NNUE_H2; j++) prev->b[j] = k->b[j] - bt[j] + bf[j];
+            if (k->rk_pc != PC_EMPTY) {
+                const int32_t *brf = W0_PTR(k->rk_pc ^ 8u, k->rk_from ^ b_xor);
+                const int32_t *brt = W0_PTR(k->rk_pc ^ 8u, k->rk_to ^ b_xor);
+                for (j = 0; j < NNUE_H2; j++) prev->b[j] = prev->b[j] - brt[j] + brf[j];
+            }
+        } else {
+            const int32_t *bc = W0_PTR(k->cap_pc ^ 8u, k->cap_sq ^ b_xor);
+            for (j = 0; j < NNUE_H2; j++) prev->b[j] = k->b[j] - bt[j] + bf[j] + bc[j];
+        }
+        prev->b_xor   = b_xor;
+        prev->dirty_b = 0;
+    }
+}
+
+static inline const NnueAcc *nnue_sync(const Board *b)
+{
+    NnueAcc *cur = b->acc;
+
+    if (!cur) {
+        nnue_refresh_slot(b, &g_nnue_acc[0]);
         return &g_nnue_acc[0];
     }
 
-    if (g_nnue_acc[ply].dirty == 0) {
-        return &g_nnue_acc[ply];
+    if (cur->dirty_w) {
+        NnueAcc *p = cur;
+        while (p > g_nnue_acc && p->dirty_w == 1) p--;
+        if (p->dirty_w == 0) {
+            NnueAcc *k;
+            for (k = p + 1; k <= cur; k++) apply_step_w(k - 1, k);
+        } else {
+            backfill_white(b, p, cur);
+        }
     }
 
-    /* Walk back at most 10 plies to find a clean ancestor without mirror crossing */
-    p = ply;
-    while (p > 0 && g_nnue_acc[p].dirty == 1 && (ply - p) < 10) {
-        p--;
+    if (cur->dirty_b) {
+        NnueAcc *p = cur;
+        while (p > g_nnue_acc && p->dirty_b == 1) p--;
+        if (p->dirty_b == 0) {
+            NnueAcc *k;
+            for (k = p + 1; k <= cur; k++) apply_step_b(k - 1, k);
+        } else {
+            backfill_black(b, p, cur);
+        }
     }
 
-    if (g_nnue_acc[p].dirty != 0) {
-        nnue_refresh_slot(b, ply);
-        return &g_nnue_acc[ply];
-    }
-
-    for (k = p + 1; k <= ply; k++) {
-        nnue_apply_step(&g_nnue_acc[k - 1], &g_nnue_acc[k]);
-    }
-    return &g_nnue_acc[ply];
+    return cur;
 }
 
 Score nnue_eval_board(const Board *b)
@@ -278,7 +361,7 @@ Score nnue_eval_board(const Board *b)
     bkt = (int)NNUE_PHASE_BKT[p];
 
 #ifdef __m68k__
-    sum = nnue_eval_m68k(acc_us, acc_th, &g_nnue_lut[bkt][0][0], (int32_t)NNUE_B1[bkt]);
+    sum = nnue_eval_m68k(acc_us, acc_th, g_nnue_lut_bkt[bkt], (int32_t)NNUE_B1[bkt]);
 #else
     {
         const int16_t (*lut_u)[64] = &g_nnue_lut[bkt][0];

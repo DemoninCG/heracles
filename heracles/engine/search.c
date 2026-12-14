@@ -798,8 +798,8 @@ void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
     max_d = (lim->max_depth > 0 && lim->max_depth < MAX_PLY) ? lim->max_depth : (MAX_PLY - 1);
 
     /* Activate lazy 68K-NNUE accumulator stack at root ply 0 */
-    b->nnue_ply = 0;
-    nnue_refresh_slot(b, 0);
+    b->acc = &g_nnue_acc[0];
+    nnue_refresh_slot(b, b->acc);
 
     for (d = 1; d <= max_d; d++) {
         Score alpha = -SCORE_INF;
@@ -890,7 +890,7 @@ void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
         }
     }
 
-    b->nnue_ply = -1;
+    b->acc = NULL;
 
     res->nodes = g_ctx.nodes;
     res->elapsed_ticks = lim->ticks_fn ? (lim->ticks_fn() - g_ctx.start_ticks) : 0;

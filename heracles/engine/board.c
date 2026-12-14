@@ -162,7 +162,7 @@ void board_clear(Board *b)
         b->sq[SQ88_TBL[i]] = PC_EMPTY;
     }
     b->ep_sq = SQ_NONE;
-    b->nnue_ply = -1;
+    b->acc = NULL;
 }
 
 static void add_piece(Board *b, uint8_t pc, uint8_t sq88)
@@ -715,8 +715,8 @@ static B_NOINLINE void make_move_castle(Board *b, uint8_t us, uint8_t from, uint
     list_move(b->nplist[us], b->pidx, rf, rt);
     b->hash    ^= erf->zob ^ ert->zob;
     b->hash_hi ^= erf->zob_hi ^ ert->zob_hi;
-    if (b->nnue_ply >= 0) {
-        NnueAcc *acc = &g_nnue_acc[b->nnue_ply];
+    if (b->acc) {
+        NnueAcc *acc = b->acc;
         acc->rk_pc   = rook;
         acc->rk_from = rf;
         acc->rk_to   = rt;
@@ -751,10 +751,16 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
     u->hash_hi    = b->hash_hi;
     u->pawn_hash  = b->pawn_hash;
 
-    /* Lazy NNUE delta push (zero arithmetic until eval is actually called!) */
-    if (b->nnue_ply >= 0) {
-        NnueAcc *acc = &g_nnue_acc[++b->nnue_ply];
-        acc->dirty    = (pt == PT_KING && ((from ^ to) & 4)) ? 2u : 1u;
+    /* Lazy NNUE delta push (pointer increment: 8 cycles, ZERO MULU!) */
+    if (b->acc) {
+        NnueAcc *acc = ++b->acc;
+        if (pt == PT_KING && ((from ^ to) & 4)) {
+            acc->dirty_w = (us == WHITE) ? 2u : 1u;
+            acc->dirty_b = (us == BLACK) ? 2u : 1u;
+        } else {
+            acc->dirty_w = 1u;
+            acc->dirty_b = 1u;
+        }
         acc->mv_pc    = pc;
         acc->mv_from  = (uint8_t)from;
         acc->mv_to_pc = pc;
@@ -787,8 +793,8 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
         ec  = &PCSQ_ROW[cap][csq];
 
         u->captured = cap;
-        if (b->nnue_ply >= 0) {
-            NnueAcc *acc = &g_nnue_acc[b->nnue_ply];
+        if (b->acc) {
+            NnueAcc *acc = b->acc;
             acc->cap_pc = cap;
             acc->cap_sq = (uint8_t)csq;
         }
@@ -820,8 +826,8 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
     /* Place piece at destination (or promoted piece) */
     if (MV_IS_PROMO(m)) {
         make_move_promo(b, u, m, us, (uint8_t)from, (uint8_t)to);
-        if (b->nnue_ply >= 0) {
-            g_nnue_acc[b->nnue_ply].mv_to_pc = b->sq[to];
+        if (b->acc) {
+            b->acc->mv_to_pc = b->sq[to];
         }
     } else {
         et = &prow[to];
@@ -900,7 +906,7 @@ void unmake_move(Board *b, const Undo *u)
     uint16_t fl   = MV_FLAGS(m);
 
     b->ply--;
-    if (b->nnue_ply > 0) b->nnue_ply--;
+    if (b->acc) b->acc--;
     b->side      = us;
     b->castle    = u->castle;
     b->ep_sq     = u->ep_sq;
@@ -1020,7 +1026,7 @@ HMove move_from_str(const Board *b, const char *str)
     int n, i;
     char tmp[8];
     Board copy = *b;
-    copy.nnue_ply = -1;
+    copy.acc = NULL;
     n = movegen_all(&copy, list);
     for (i = 0; i < n; i++) {
         Undo u;
