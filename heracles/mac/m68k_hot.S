@@ -1254,38 +1254,78 @@ nnue_refresh_m68k:
 
 
 | ============================================================================
-| void score_quiets_m68k(const HMove *moves, int16_t *scores, int cnt, const int16_t *hist_us)
-| Big-endian byte move decode + 2-table SQ64 offset lookup (ZERO LSR #8, ZERO LSL #6!).
+| uint32_t score_quiets_part_m68k(HMove *moves, int16_t *scores, int cnt, const int16_t *hist_us)
+| In-place 3-way Dutch National Flag partition (>0 | ==0 | <0) with big-endian byte decode!
+| Skips ALL swaps & score writes for ~80% zero-history quiets -> eliminates O(N^2) pick_best_move!
+| Returns (neg_start << 16) | pos_end.
 | ============================================================================
-	.globl	score_quiets_m68k
-	.type	score_quiets_m68k, @function
-score_quiets_m68k:
-	movem.l	%d2-%d3/%a2-%a4, -(%sp)	| 5 regs = 20 bytes
-	move.l	24(%sp), %a0		| a0 = moves
-	move.l	28(%sp), %a1		| a1 = scores
-	move.w	34(%sp), %d2		| d2.w = cnt
-	subq.w	#1, %d2
-	bmi.s	.sq_done
-	move.l	36(%sp), %a2		| a2 = hist_us
-	lea	SQ64_HI_OFF, %a3
-	lea	SQ64_LO_OFF, %a4
+	.globl	score_quiets_part_m68k
+	.type	score_quiets_part_m68k, @function
+score_quiets_part_m68k:
+	movem.l	%d2-%d6/%a2-%a6, -(%sp)	| 10 regs = 40 bytes
+	move.l	44(%sp), %a0		| a0 = &moves[i] = moves
+	move.l	%a0, %a1		| a1 = &moves[pos_end]
+	move.l	%a0, %d4		| d4 = moves base
+	move.l	48(%sp), %a6		| a6 = &scores[pos_end] = scores
+	move.l	%a6, %d6
+	sub.l	%d4, %d6		| d6 = scores - moves (byte delta)
+	moveq	#0, %d0
+	move.w	54(%sp), %d0		| cnt (low word of int at 52(%sp))
+	add.w	%d0, %d0		| cnt * 2
+	lea	0(%a0, %d0.w), %a2	| a2 = &moves[neg_start] = moves + cnt*2
+	move.l	56(%sp), %a3		| a3 = hist_us
+	lea	SQ64_HI_OFF, %a4
+	lea	SQ64_LO_OFF, %a5
 	moveq	#0x77, %d3
 	moveq	#0, %d0
 	moveq	#0, %d1
-.sq_loop:
-	move.b	(%a0)+, %d0		| big-endian high byte (to88 | flags)
-	and.w	%d3, %d0		| to88 (high byte stays 0)
-	move.b	(%a0)+, %d1		| big-endian low byte (from88 | flags)
-	and.w	%d3, %d1		| from88
+
+.sqp_loop:
+	cmpa.l	%a2, %a0
+	bhs.s	.sqp_done
+	move.b	(%a0), %d0		| to_byte (big-endian high byte)
+	and.w	%d3, %d0
+	move.b	1(%a0), %d1		| from_byte (big-endian low byte)
+	and.w	%d3, %d1
 	add.w	%d1, %d1		| from88 * 2
-	move.b	(%a4, %d0.w), %d0	| to64 * 2 (0..126; high byte stays 0!)
-	add.w	(%a3, %d1.w), %d0	| + from64 * 128 (0..8064)
-	move.w	(%a2, %d0.w), (%a1)+	| scores[j] = hist_us[from64][to64]
-	dbra	%d2, .sq_loop
-.sq_done:
-	movem.l	(%sp)+, %d2-%d3/%a2-%a4
+	move.b	(%a5, %d0.w), %d0	| to64 * 2 (0..126; high byte stays 0)
+	add.w	(%a4, %d1.w), %d0	| + from64 * 128
+	move.w	(%a3, %d0.w), %d2	| sc = hist_us[from64][to64] (sets N & Z!)
+	bne.s	.sqp_nz
+	addq.l	#2, %a0			| sc == 0 (~80%): zero swaps, zero writes!
+	bra.s	.sqp_loop
+.sqp_nz:
+	bmi.s	.sqp_neg
+	| sc > 0:
+	move.w	(%a0), %d5
+	cmpa.l	%a1, %a0
+	beq.s	.sqp_pos_ns
+	move.w	(%a1), (%a0)
+	move.w	%d5, (%a1)
+.sqp_pos_ns:
+	move.w	%d2, (%a6)+		| scores[pos_end++] = sc
+	addq.l	#2, %a1
+	addq.l	#2, %a0
+	bra.s	.sqp_loop
+.sqp_neg:
+	move.w	(%a0), %d5
+	move.w	-(%a2), (%a0)
+	move.w	%d5, (%a2)
+	move.w	%d2, 0(%a2, %d6.l)	| scores[neg_start] = sc
+	bra.s	.sqp_loop
+
+.sqp_done:
+	move.l	%a2, %d0
+	sub.l	%d4, %d0
+	lsr.l	#1, %d0			| neg_start
+	swap	%d0
+	move.l	%a1, %d1
+	sub.l	%d4, %d1
+	lsr.l	#1, %d1			| pos_end
+	or.w	%d1, %d0
+	movem.l	(%sp)+, %d2-%d6/%a2-%a6
 	rts
-	.size	score_quiets_m68k, .-score_quiets_m68k
+	.size	score_quiets_part_m68k, .-score_quiets_part_m68k
 
 
 | ============================================================================

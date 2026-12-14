@@ -211,9 +211,10 @@ static inline int16_t score_tactical(const Board *b, HMove m)
 }
 
 #ifdef __m68k__
-extern HMove pick_best_move_m68k(HMove *moves, int16_t *scores, int n, int start);
-extern void  score_quiets_m68k(const HMove *moves, int16_t *scores, int cnt, const int16_t *hist_us);
+extern HMove    pick_best_move_m68k(HMove *moves, int16_t *scores, int n, int start);
+extern uint32_t score_quiets_part_m68k(HMove *moves, int16_t *scores, int cnt, const int16_t *hist_us);
 #define pick_best_move pick_best_move_m68k
+#define score_quiets_part score_quiets_part_m68k
 #else
 static inline HMove pick_best_move(HMove *moves, int16_t *scores, int n, int start)
 {
@@ -234,6 +235,33 @@ static inline HMove pick_best_move(HMove *moves, int16_t *scores, int n, int sta
         tmp_s = scores[start]; scores[start] = scores[best_i]; scores[best_i] = tmp_s;
     }
     return moves[start];
+}
+
+static uint32_t score_quiets_part(HMove *moves, int16_t *scores, int cnt, const int16_t *hist_us)
+{
+    int pos_end = 0;
+    int neg_start = cnt;
+    int i = 0;
+    while (i < neg_start) {
+        HMove qm = moves[i];
+        int16_t sc = hist_us[(MV_FROM64(qm) << 6) | MV_TO64(qm)];
+        if (sc > 0) {
+            if (i != pos_end) {
+                moves[i] = moves[pos_end];
+                moves[pos_end] = qm;
+            }
+            scores[pos_end++] = sc;
+            i++;
+        } else if (sc < 0) {
+            neg_start--;
+            moves[i] = moves[neg_start];
+            moves[neg_start] = qm;
+            scores[neg_start] = sc;
+        } else {
+            i++;
+        }
+    }
+    return ((uint32_t)neg_start << 16) | (uint32_t)pos_end;
 }
 #endif
 
@@ -436,6 +464,7 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
     int n_tacts = 0;
     int stage = STG_TT;
     int idx = 0, cnt = 0;
+    int q_pos_end = 0, q_neg_start = 0;
     int legal = 0;
     int skip_quiets = 0;
     Undo u;
@@ -571,6 +600,8 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
     for (;;) {
         HMove m = MV_NONE;
         int is_bad_cap = 0;
+        int16_t m_hist = 0;
+        int have_hist = 0;
 
         /* Pick next move from current stage */
         while (m == MV_NONE) {
@@ -635,17 +666,14 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
                 } else {
                     uint8_t us = b->side;
                     cnt = movegen_quiet(b, moves);
-#ifdef __m68k__
-                    if (cnt > 0) score_quiets_m68k(moves, scores, cnt, &g_ctx.history[us][0][0]);
-#else
-                    {
-                        int j;
-                        for (j = 0; j < cnt; j++) {
-                            HMove qm = moves[j];
-                            scores[j] = g_ctx.history[us][MV_FROM64(qm)][MV_TO64(qm)];
-                        }
+                    if (cnt > 0) {
+                        uint32_t part = score_quiets_part(moves, scores, cnt, &g_ctx.history[us][0][0]);
+                        q_pos_end   = (int)(part & 0xFFFFu);
+                        q_neg_start = (int)(part >> 16);
+                    } else {
+                        q_pos_end = 0;
+                        q_neg_start = 0;
                     }
-#endif
                     idx = 0;
                     stage = STG_QUIET;
                 }
@@ -653,7 +681,18 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
                 if (idx >= cnt || skip_quiets) {
                     stage = STG_BAD_TACT;
                 } else {
-                    HMove cand = pick_best_move(moves, scores, cnt, idx++);
+                    HMove cand;
+                    if (idx < q_pos_end) {
+                        cand = pick_best_move(moves, scores, q_pos_end, idx);
+                        m_hist = scores[idx++];
+                    } else if (idx < q_neg_start) {
+                        cand = moves[idx++];
+                        m_hist = 0;
+                    } else {
+                        cand = pick_best_move(moves, scores, cnt, idx);
+                        m_hist = scores[idx++];
+                    }
+                    have_hist = 1;
                     if (cand == tt_move || cand == k0 || cand == k1 || cand == cm) continue;
                     m = cand;
                 }
@@ -688,9 +727,9 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
                             skip_quiets = 1;
                             continue;
                         }
-                        if (depth <= 3 && legal >= 4 &&
-                            g_ctx.history[b->side][MV_FROM64(m)][MV_TO64(m)] < HIST_PRUNE_LIM[depth]) {
-                            continue;
+                        if (depth <= 3 && legal >= 4) {
+                            int16_t hval = have_hist ? m_hist : g_ctx.history[b->side][MV_FROM64(m)][MV_TO64(m)];
+                            if (hval < HIST_PRUNE_LIM[depth]) continue;
                         }
                         if (!see_ge(b, m, SEE_Q_MARGIN[depth])) {
                             continue;
@@ -724,7 +763,10 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
                             if (mate_threat) R--;
                             if (m == k0 || m == k1 || m == cm) R--;
                             /* History-modulated LMR (shift by 11 = /2048, zero division!) */
-                            R -= (int)(g_ctx.history[b->side ^ 1u][MV_FROM64(m)][MV_TO64(m)] >> 11);
+                            {
+                                int16_t hval = have_hist ? m_hist : g_ctx.history[b->side ^ 1u][MV_FROM64(m)][MV_TO64(m)];
+                                R -= (int)(hval >> 11);
+                            }
                             if (child_chk) R--;
                             if (R < 0) R = 0;
                             if (R > depth - 2) R = depth - 2;
