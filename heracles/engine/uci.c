@@ -188,7 +188,7 @@ int main(int argc, char **argv)
         if (len == 0) continue;
 
         if (strcmp(line, "uci") == 0) {
-            printf("id name Heracles 2.0\n");
+            printf("id name Heracles 3.0\n");
             printf("id author Corban + Antigravity\n");
             printf("uciok\n");
             fflush(stdout);
