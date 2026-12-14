@@ -194,11 +194,12 @@ typedef struct {
     int use_psqt;
     int mirror;
     int mat_skip;
+    int bipolar;   /* 1 = Bipolar SCReLU: w1_pos*clamp(x,0,1)^2 + w1_neg*clamp(-x,0,1)^2 */
 
     float *w0;     /* [n_feat * H] (or delta if factorized) */
     float *w0_sh;  /* [768 * H] shared base if factorized */
     float *b0;     /* [H] */
-    float *w1;     /* [n_buckets * 2 * H] */
+    float *w1;     /* [n_buckets * (bipolar ? 4 : 2) * H] */
     float *b1;     /* [n_buckets] */
     float *psqt;   /* [n_feat * n_buckets] if use_psqt */
 
@@ -211,7 +212,7 @@ typedef struct {
     float *m_psqt, *v_psqt;
 } Net;
 
-static void net_init(Net *net, int n_kb, int kb_mode, int n_buckets, int factorized, int H, int use_psqt, int mirror, int mat_skip)
+static void net_init(Net *net, int n_kb, int kb_mode, int n_buckets, int factorized, int H, int use_psqt, int mirror, int mat_skip, int bipolar)
 {
     net->n_kb = n_kb;
     net->kb_mode = kb_mode;
@@ -222,10 +223,11 @@ static void net_init(Net *net, int n_kb, int kb_mode, int n_buckets, int factori
     net->use_psqt = use_psqt;
     net->mirror = mirror;
     net->mat_skip = mat_skip;
+    net->bipolar = bipolar;
 
     size_t sz_w0 = (size_t)net->n_feat * H;
     size_t sz_sh = (size_t)768 * H;
-    size_t sz_w1 = (size_t)n_buckets * 2 * H;
+    size_t sz_w1 = (size_t)n_buckets * (bipolar ? 4 : 2) * H;
     size_t sz_pq = (size_t)net->n_feat * n_buckets;
 
     net->w0 = calloc(sz_w0, sizeof(float));
@@ -340,19 +342,30 @@ static double eval_mse_float(const Net *net, size_t start, size_t end)
             }
         }
 
-        const float *w1_u = &net->w1[(size_t)bkt * 2 * H];
+        int w1_stride = net->bipolar ? (4 * H) : (2 * H);
+        const float *w1_u = &net->w1[(size_t)bkt * w1_stride];
         const float *w1_t = w1_u + H;
+        const float *w1_un = w1_u + 2 * H;
+        const float *w1_tn = w1_u + 3 * H;
         float out = net->b1[bkt] + 0.5f * pq_out;
         for (int j = 0; j < H; j++) {
             float au = acc_us[j];
             if (au > 0.0f) {
                 if (au > 1.0f) au = 1.0f;
                 out += w1_u[j] * (au * au);
+            } else if (net->bipolar && au < 0.0f) {
+                float an = -au;
+                if (an > 1.0f) an = 1.0f;
+                out += w1_un[j] * (an * an);
             }
             float at = acc_th[j];
             if (at > 0.0f) {
                 if (at > 1.0f) at = 1.0f;
                 out += w1_t[j] * (at * at);
+            } else if (net->bipolar && at < 0.0f) {
+                float an = -at;
+                if (an > 1.0f) an = 1.0f;
+                out += w1_tn[j] * (an * an);
             }
         }
 
@@ -379,10 +392,12 @@ static double eval_mse_quant(const Net *net, size_t start, size_t end, int w0_bi
     int H = net->H;
     int n_feat = net->n_feat;
     int nb = net->n_buckets;
+    int bip = net->bipolar;
+    int lut_row = bip ? 128 : 64;
     int max_q = (1 << (w0_bits - 1)) - 1;
     int8_t *qw0 = malloc((size_t)n_feat * H);
     int16_t *qb0 = malloc((size_t)H * sizeof(int16_t));
-    int16_t *lut = malloc((size_t)nb * 2 * H * 64 * sizeof(int16_t));
+    int16_t *lut = malloc((size_t)nb * 2 * H * lut_row * sizeof(int16_t));
     int16_t *qb1 = malloc((size_t)nb * sizeof(int16_t));
     int16_t *qpsqt = net->use_psqt ? malloc((size_t)n_feat * nb * sizeof(int16_t)) : NULL;
 
@@ -401,20 +416,33 @@ static double eval_mse_quant(const Net *net, size_t start, size_t end, int w0_bi
         if (q < -30000) q = -30000;
         qb0[j] = (int16_t)q;
     }
-    /* Quantize output weights into 68000 RAM-LUT directly in 1/16th centipawn units!
-     * Each entry is round(w1 * (q / QA)^2 * EVAL_SCALE * 16), summed then >> 4 = exact cp! */
+    /* Quantize output weights into 68000 RAM-LUT directly in 1/16th centipawn units! */
+    int w1_stride = bip ? (4 * H) : (2 * H);
     for (int b = 0; b < nb; b++) {
         qb1[b] = (int16_t)lrintf(net->b1[b] * EVAL_SCALE * 16.0f);
         for (int n = 0; n < 2 * H; n++) {
-            float w = net->w1[(size_t)b * 2 * H + n];
-            int16_t *row = &lut[((size_t)b * 2 * H + n) * 64];
-            for (int q = 0; q < 64; q++) {
-                float a = (float)q / (float)QA;
-                float val = w * (a * a) * EVAL_SCALE * 16.0f;
-                int iv = (int)lrintf(val);
-                if (iv > 30000) iv = 30000;
-                if (iv < -30000) iv = -30000;
-                row[q] = (int16_t)iv;
+            float wp = net->w1[(size_t)b * w1_stride + n];
+            float wn = bip ? net->w1[(size_t)b * w1_stride + 2 * H + n] : 0.0f;
+            int16_t *row = &lut[((size_t)b * 2 * H + n) * lut_row];
+            if (!bip) {
+                for (int q = 0; q < 64; q++) {
+                    float a = (float)q / (float)QA;
+                    int iv = (int)lrintf(wp * (a * a) * EVAL_SCALE * 16.0f);
+                    if (iv > 30000) iv = 30000;
+                    if (iv < -30000) iv = -30000;
+                    row[q] = (int16_t)iv;
+                }
+            } else {
+                /* Centered 128-entry LUT: index q + 64 for q in [-64..+63] */
+                for (int q = -64; q < 64; q++) {
+                    int qc = (q < -63) ? -63 : q;
+                    float a = (float)abs(qc) / (float)QA;
+                    float w = (qc >= 0) ? wp : wn;
+                    int iv = (int)lrintf(w * (a * a) * EVAL_SCALE * 16.0f);
+                    if (iv > 30000) iv = 30000;
+                    if (iv < -30000) iv = -30000;
+                    row[q + 64] = (int16_t)iv;
+                }
             }
         }
     }
@@ -454,18 +482,32 @@ static double eval_mse_quant(const Net *net, size_t start, size_t end, int w0_bi
                      - qpsqt[(size_t)f_th[i] * nb + bkt];
             }
         }
-        const int16_t *lut_u = &lut[(size_t)bkt * 2 * H * 64];
-        const int16_t *lut_t = lut_u + (size_t)H * 64;
-        for (int j = 0; j < H; j++) {
-            int16_t au = acc_us[j];
-            if (au > 0) {
-                if (au > QA_MAX) au = QA_MAX;
-                sum += lut_u[j * 64 + au];
+        const int16_t *lut_u = &lut[(size_t)bkt * 2 * H * lut_row];
+        const int16_t *lut_t = lut_u + (size_t)H * lut_row;
+        if (!bip) {
+            for (int j = 0; j < H; j++) {
+                int16_t au = acc_us[j];
+                if (au > 0) {
+                    if (au > QA_MAX) au = QA_MAX;
+                    sum += lut_u[j * 64 + au];
+                }
+                int16_t at = acc_th[j];
+                if (at > 0) {
+                    if (at > QA_MAX) at = QA_MAX;
+                    sum += lut_t[j * 64 + at];
+                }
             }
-            int16_t at = acc_th[j];
-            if (at > 0) {
+        } else {
+            for (int j = 0; j < H; j++) {
+                int16_t au = acc_us[j];
+                if (au > QA_MAX) au = QA_MAX;
+                else if (au < -QA_MAX) au = -QA_MAX;
+                sum += lut_u[j * 128 + 64 + au];
+
+                int16_t at = acc_th[j];
                 if (at > QA_MAX) at = QA_MAX;
-                sum += lut_t[j * 64 + at];
+                else if (at < -QA_MAX) at = -QA_MAX;
+                sum += lut_t[j * 128 + 64 + at];
             }
         }
         int32_t cp = sum >> 4;
@@ -520,7 +562,11 @@ static void save_model_bin(const Net *net, const char *path)
     /* Header: magic, n_kb, H, use_psqt (or flags), mirror;
      * Keep magic 0x484E4E33 for standard 8-bucket models, use 0x484E4E34 for extended (kb_mode/n_buckets) */
     int nb = net->n_buckets;
-    if (net->kb_mode == 0 && nb == 8) {
+    int w1_stride = net->bipolar ? (4 * net->H) : (2 * net->H);
+    if (net->bipolar) {
+        int32_t hdr[7] = { 0x484E4E35, net->n_kb, net->H, net->use_psqt, net->mirror, net->kb_mode, nb };
+        fwrite(hdr, sizeof(int32_t), 7, fp);
+    } else if (net->kb_mode == 0 && nb == 8) {
         int32_t hdr[5] = { 0x484E4E33, net->n_kb, net->H, net->use_psqt, net->mirror };
         fwrite(hdr, sizeof(int32_t), 5, fp);
     } else {
@@ -545,7 +591,7 @@ static void save_model_bin(const Net *net, const char *path)
         fwrite(net->w0, sizeof(float), (size_t)net->n_feat * net->H, fp);
     }
     fwrite(net->b0, sizeof(float), net->H, fp);
-    fwrite(net->w1, sizeof(float), (size_t)nb * 2 * net->H, fp);
+    fwrite(net->w1, sizeof(float), (size_t)nb * w1_stride, fp);
     fwrite(net->b1, sizeof(float), nb, fp);
     if (net->use_psqt) {
         fwrite(net->psqt, sizeof(float), (size_t)net->n_feat * nb, fp);
@@ -557,7 +603,9 @@ static void save_model_bin(const Net *net, const char *path)
 int main(int argc, char **argv)
 {
     const char *data_path = "heracles/tuner/data/patricia_1400k_d4.epd";
-    const char *extra_path = NULL;
+    const char *extra_paths[8];
+    float extra_weights[8];
+    int n_extra = 0;
     const char *save_path = NULL;
     float extra_weight = 1.0f;
     int H = 64;
@@ -568,7 +616,9 @@ int main(int argc, char **argv)
     int mirror = 1;
     int use_psqt = 0;
     int mat_skip = 0;
+    int bipolar = 0;
     int epochs = 30;
+    int qat_epochs = 0;
     int batch_size = 8192;
     float lr_init = 0.004f;
     float lr_min  = 0.0002f;
@@ -576,8 +626,20 @@ int main(int argc, char **argv)
 
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--data") && i + 1 < argc) data_path = argv[++i];
-        else if (!strcmp(argv[i], "--extra") && i + 1 < argc) extra_path = argv[++i];
-        else if (!strcmp(argv[i], "--extra-weight") && i + 1 < argc) extra_weight = (float)atof(argv[++i]);
+        else if (!strcmp(argv[i], "--extra") && i + 1 < argc && n_extra < 8) {
+            extra_paths[n_extra] = argv[++i];
+            extra_weights[n_extra] = extra_weight;
+            n_extra++;
+        }
+        else if (!strcmp(argv[i], "--extra-w") && i + 2 < argc && n_extra < 8) {
+            extra_paths[n_extra] = argv[++i];
+            extra_weights[n_extra] = (float)atof(argv[++i]);
+            n_extra++;
+        }
+        else if (!strcmp(argv[i], "--extra-weight") && i + 1 < argc) {
+            extra_weight = (float)atof(argv[++i]);
+            if (n_extra > 0) extra_weights[n_extra - 1] = extra_weight;
+        }
         else if (!strcmp(argv[i], "--save") && i + 1 < argc) save_path = argv[++i];
         else if (!strcmp(argv[i], "--H") && i + 1 < argc) H = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--kb") && i + 1 < argc) n_kb = atoi(argv[++i]);
@@ -588,19 +650,21 @@ int main(int argc, char **argv)
         else if (!strcmp(argv[i], "--nomirror")) mirror = 0;
         else if (!strcmp(argv[i], "--psqt")) use_psqt = 1;
         else if (!strcmp(argv[i], "--matskip")) mat_skip = 1;
+        else if (!strcmp(argv[i], "--bipolar")) bipolar = 1;
         else if (!strcmp(argv[i], "--epochs") && i + 1 < argc) epochs = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--qat") && i + 1 < argc) qat_epochs = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--batch") && i + 1 < argc) batch_size = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--lr") && i + 1 < argc) lr_init = (float)atof(argv[++i]);
         else if (!strcmp(argv[i], "--wd") && i + 1 < argc) wd = (float)atof(argv[++i]);
     }
     int n_buckets = (out_oppwing == 1) ? 16 : (out_oppwing == 2 ? 12 : 8);
 
-    printf("68K-NNUE Trainer: K=%d(m=%d,fact=%d) H=%d B=%d mirror=%d psqt=%d matskip=%d epochs=%d batch=%d lr=%.4f extra_w=%.2f\n",
-           n_kb, kb_mode, factorized, H, n_buckets, mirror, use_psqt, mat_skip, epochs, batch_size, lr_init, extra_weight);
+    printf("68K-NNUE Trainer: K=%d(m=%d,fact=%d) H=%d B=%d bip=%d mirror=%d psqt=%d matskip=%d epochs=%d(qat=%d) batch=%d lr=%.4f\n",
+           n_kb, kb_mode, factorized, H, n_buckets, bipolar, mirror, use_psqt, mat_skip, epochs, qat_epochs, batch_size, lr_init);
 
     FILE *fp = fopen(data_path, "r");
     if (!fp) { perror("open data"); return 1; }
-    size_t cap = 2200000;
+    size_t cap = 6000000;
     g_pos = malloc(cap * sizeof(Position));
     char line[512];
     while (fgets(line, sizeof(line), fp)) {
@@ -613,23 +677,24 @@ int main(int argc, char **argv)
         }
     }
     fclose(fp);
-    size_t n_base = g_npos;
+    printf("Loaded base %s: %zu positions\n", data_path, g_npos);
 
-    if (extra_path) {
-        FILE *efp = fopen(extra_path, "r");
+    for (int ei = 0; ei < n_extra; ei++) {
+        size_t before = g_npos;
+        FILE *efp = fopen(extra_paths[ei], "r");
         if (!efp) { perror("open extra"); return 1; }
         while (fgets(line, sizeof(line), efp)) {
             if (g_npos >= cap) {
                 cap *= 2;
                 g_pos = realloc(g_pos, cap * sizeof(Position));
             }
-            if (parse_epd_line(line, &g_pos[g_npos], mirror, n_kb, kb_mode, out_oppwing, extra_weight)) {
+            if (parse_epd_line(line, &g_pos[g_npos], mirror, n_kb, kb_mode, out_oppwing, extra_weights[ei])) {
                 g_npos++;
             }
         }
         fclose(efp);
-        printf("Loaded %zu base + %zu extra (weight=%.2f) = %zu total positions\n",
-               n_base, g_npos - n_base, extra_weight, g_npos);
+        printf("Loaded extra %s (w=%.2f): +%zu -> %zu total\n",
+               extra_paths[ei], extra_weights[ei], g_npos - before, g_npos);
     }
 
     /* Shuffle positions deterministically (same 95%/5% train/val split) */
@@ -642,12 +707,12 @@ int main(int argc, char **argv)
     printf("Loaded %zu positions (train=%zu, val=%zu)\n", g_npos, g_ntrain, g_npos - g_ntrain);
 
     Net net;
-    net_init(&net, n_kb, kb_mode, n_buckets, factorized, H, use_psqt, mirror, mat_skip);
+    net_init(&net, n_kb, kb_mode, n_buckets, factorized, H, use_psqt, mirror, mat_skip, bipolar);
 
     int n_threads = omp_get_max_threads();
     size_t sz_w0 = (size_t)net.n_feat * H;
     size_t sz_sh = (size_t)768 * H;
-    size_t sz_w1 = (size_t)n_buckets * 2 * H;
+    size_t sz_w1 = (size_t)n_buckets * (bipolar ? 4 : 2) * H;
     size_t sz_pq = (size_t)net.n_feat * n_buckets;
 
     float **tg_w0 = malloc((size_t)n_threads * sizeof(float *));
@@ -673,7 +738,11 @@ int main(int argc, char **argv)
     const float w0_clamp = 127.0f / (float)QA; /* 1.984375 -> exact int8_t! */
     const float k_scale = (float)(K_SIG * EVAL_SCALE);
 
+    float *q_w0_buf = malloc(sz_w0 * sizeof(float));
+    float *q_b0_buf = malloc((size_t)H * sizeof(float));
+
     for (int ep = 1; ep <= epochs; ep++) {
+        int use_qat = (qat_epochs > 0 && ep > epochs - qat_epochs && !net.factorized);
         /* Shuffle training order */
         for (size_t i = g_ntrain - 1; i > 0; i--) {
             size_t j = (size_t)(xorshift64() % (i + 1));
@@ -689,6 +758,16 @@ int main(int argc, char **argv)
             size_t bend = bstart + (size_t)batch_size;
             if (bend > g_ntrain) bend = g_ntrain;
             float inv_bs = 1.0f / (float)(bend - bstart);
+
+            const float *fw_w0 = net.w0;
+            const float *fw_b0 = net.b0;
+            if (use_qat) {
+                const float inv_qa = 1.0f / (float)QA;
+                for (size_t i = 0; i < sz_w0; i++) q_w0_buf[i] = roundf(net.w0[i] * (float)QA) * inv_qa;
+                for (int j = 0; j < H; j++) q_b0_buf[j] = roundf(net.b0[j] * (float)QA) * inv_qa;
+                fw_w0 = q_w0_buf;
+                fw_b0 = q_b0_buf;
+            }
 
             #pragma omp parallel reduction(+:ep_loss)
             {
@@ -716,13 +795,13 @@ int main(int argc, char **argv)
                     int bkt = pos->bucket;
 
                     for (int j = 0; j < H; j++) {
-                        acc_us[j] = net.b0[j];
-                        acc_th[j] = net.b0[j];
+                        acc_us[j] = fw_b0[j];
+                        acc_th[j] = fw_b0[j];
                     }
                     float pq_out = 0.0f;
                     for (int i = 0; i < nf; i++) {
-                        const float *wu = &net.w0[(size_t)f_us[i] * H];
-                        const float *wt = &net.w0[(size_t)f_th[i] * H];
+                        const float *wu = &fw_w0[(size_t)f_us[i] * H];
+                        const float *wt = &fw_w0[(size_t)f_th[i] * H];
                         if (net.factorized) {
                             const float *su = &net.w0_sh[(size_t)(f_us[i] % 768) * H];
                             const float *st = &net.w0_sh[(size_t)(f_th[i] % 768) * H];
@@ -742,22 +821,41 @@ int main(int argc, char **argv)
                         }
                     }
 
-                    const float *w1_u = &net.w1[(size_t)bkt * 2 * H];
-                    const float *w1_t = w1_u + H;
+                    int w1_stride = bipolar ? (4 * H) : (2 * H);
+                    const float *w1_u  = &net.w1[(size_t)bkt * w1_stride];
+                    const float *w1_t  = w1_u + H;
+                    const float *w1_un = w1_u + 2 * H;
+                    const float *w1_tn = w1_u + 3 * H;
                     float out = net.b1[bkt] + 0.5f * pq_out;
                     float au_c[128], at_c[128];
-                    for (int j = 0; j < H; j++) {
-                        float au = acc_us[j];
-                        if (au <= 0.0f) au = 0.0f;
-                        else if (au >= 1.0f) au = 1.0f;
-                        au_c[j] = au;
-                        out += w1_u[j] * (au * au);
+                    if (!bipolar) {
+                        for (int j = 0; j < H; j++) {
+                            float au = acc_us[j];
+                            if (au <= 0.0f) au = 0.0f;
+                            else if (au >= 1.0f) au = 1.0f;
+                            au_c[j] = au;
+                            out += w1_u[j] * (au * au);
 
-                        float at = acc_th[j];
-                        if (at <= 0.0f) at = 0.0f;
-                        else if (at >= 1.0f) at = 1.0f;
-                        at_c[j] = at;
-                        out += w1_t[j] * (at * at);
+                            float at = acc_th[j];
+                            if (at <= 0.0f) at = 0.0f;
+                            else if (at >= 1.0f) at = 1.0f;
+                            at_c[j] = at;
+                            out += w1_t[j] * (at * at);
+                        }
+                    } else {
+                        for (int j = 0; j < H; j++) {
+                            float au = acc_us[j];
+                            if (au > 1.0f) au = 1.0f;
+                            else if (au < -1.0f) au = -1.0f;
+                            au_c[j] = au;
+                            out += ((au >= 0.0f) ? w1_u[j] : w1_un[j]) * (au * au);
+
+                            float at = acc_th[j];
+                            if (at > 1.0f) at = 1.0f;
+                            else if (at < -1.0f) at = -1.0f;
+                            at_c[j] = at;
+                            out += ((at >= 0.0f) ? w1_t[j] : w1_tn[j]) * (at * at);
+                        }
                     }
 
                     float out_w = (pos->stm == 0) ? out : -out;
@@ -771,19 +869,45 @@ int main(int argc, char **argv)
                     if (pos->stm == 1) d_out = -d_out;
 
                     gb1[bkt] += d_out;
-                    float *gw1_u = &gw1[(size_t)bkt * 2 * H];
-                    float *gw1_t = gw1_u + H;
+                    float *gw1_u  = &gw1[(size_t)bkt * w1_stride];
+                    float *gw1_t  = gw1_u + H;
+                    float *gw1_un = gw1_u + 2 * H;
+                    float *gw1_tn = gw1_u + 3 * H;
                     float d_au[128], d_at[128];
-                    for (int j = 0; j < H; j++) {
-                        float au = au_c[j];
-                        gw1_u[j] += d_out * (au * au);
-                        d_au[j] = (au > 0.0f && au < 1.0f) ? (d_out * w1_u[j] * 2.0f * au) : 0.0f;
+                    if (!bipolar) {
+                        for (int j = 0; j < H; j++) {
+                            float au = au_c[j];
+                            gw1_u[j] += d_out * (au * au);
+                            d_au[j] = (au > 0.0f && au < 1.0f) ? (d_out * w1_u[j] * 2.0f * au) : 0.0f;
 
-                        float at = at_c[j];
-                        gw1_t[j] += d_out * (at * at);
-                        d_at[j] = (at > 0.0f && at < 1.0f) ? (d_out * w1_t[j] * 2.0f * at) : 0.0f;
+                            float at = at_c[j];
+                            gw1_t[j] += d_out * (at * at);
+                            d_at[j] = (at > 0.0f && at < 1.0f) ? (d_out * w1_t[j] * 2.0f * at) : 0.0f;
 
-                        gb0[j] += d_au[j] + d_at[j];
+                            gb0[j] += d_au[j] + d_at[j];
+                        }
+                    } else {
+                        for (int j = 0; j < H; j++) {
+                            float au = au_c[j];
+                            if (au >= 0.0f) {
+                                gw1_u[j] += d_out * (au * au);
+                                d_au[j] = (au > 0.0f && au < 1.0f) ? (d_out * w1_u[j] * 2.0f * au) : 0.0f;
+                            } else {
+                                gw1_un[j] += d_out * (au * au);
+                                d_au[j] = (au > -1.0f) ? (d_out * w1_un[j] * 2.0f * au) : 0.0f;
+                            }
+
+                            float at = at_c[j];
+                            if (at >= 0.0f) {
+                                gw1_t[j] += d_out * (at * at);
+                                d_at[j] = (at > 0.0f && at < 1.0f) ? (d_out * w1_t[j] * 2.0f * at) : 0.0f;
+                            } else {
+                                gw1_tn[j] += d_out * (at * at);
+                                d_at[j] = (at > -1.0f) ? (d_out * w1_tn[j] * 2.0f * at) : 0.0f;
+                            }
+
+                            gb0[j] += d_au[j] + d_at[j];
+                        }
                     }
                     float d_pq = 0.5f * d_out;
                     for (int i = 0; i < nf; i++) {
@@ -890,6 +1014,7 @@ int main(int argc, char **argv)
         free(tg_w0[t]); free(tg_sh[t]); free(tg_b0[t]); free(tg_w1[t]); free(tg_b1[t]); free(tg_pq[t]);
     }
     free(tg_w0); free(tg_sh); free(tg_b0); free(tg_w1); free(tg_b1); free(tg_pq);
+    free(q_w0_buf); free(q_b0_buf);
     free(order);
     net_free(&net);
     free(g_pos);
