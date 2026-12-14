@@ -1,3 +1,40 @@
+#include "../engine/nnue_config.h"
+
+#if NNUE_H == 32
+#define ACC_B0        64
+#define ACC_B1        96
+#define ACC_WXOR_OFF  128
+#define ACC_BXOR_OFF  129
+#define ACC_DW_OFF    130
+#define ACC_MVPC_OFF  132
+#define ACC_MVFR_OFF  133
+#define ACC_MVPR_OFF  134
+#define ACC_MVTO_OFF  135
+#define ACC_CAPPC_OFF 136
+#define ACC_CAPSQ_OFF 137
+#define ACC_RKPC_OFF  138
+#define ACC_SIZE      144
+#define NE_LOOPS      3
+#elif NNUE_H == 48
+#define ACC_B0        96
+#define ACC_B1        128
+#define ACC_B2        160
+#define ACC_WXOR_OFF  192
+#define ACC_BXOR_OFF  193
+#define ACC_DW_OFF    194
+#define ACC_MVPC_OFF  196
+#define ACC_MVFR_OFF  197
+#define ACC_MVPR_OFF  198
+#define ACC_MVTO_OFF  199
+#define ACC_CAPPC_OFF 200
+#define ACC_CAPSQ_OFF 201
+#define ACC_RKPC_OFF  202
+#define ACC_SIZE      208
+#define NE_LOOPS      5
+#else
+#error "m68k_hot.S supports NNUE_H == 32 or NNUE_H == 48"
+#endif
+
 | Hand-written Motorola MC68000 assembly hot kernels for Heracles.
 | Matches struct Board offsets verified by _Static_assert in board.c:
 |   sq = 64, nplist = 256, npcount = 288, pwlist = 290, pwcount = 306,
@@ -885,6 +922,28 @@ nnue_upd_quiet_m68k:
 	add.l	(%a2)+, %d7
 	movem.l	%d0-%d7, 32(%a3)
 
+#if NNUE_H == 48
+	| Chunk 2: 8 SWAR-32 longs (16 more neurons -> 48 total!)
+	movem.l	(%a0)+, %d0-%d7
+	sub.l	(%a1)+, %d0
+	sub.l	(%a1)+, %d1
+	sub.l	(%a1)+, %d2
+	sub.l	(%a1)+, %d3
+	sub.l	(%a1)+, %d4
+	sub.l	(%a1)+, %d5
+	sub.l	(%a1)+, %d6
+	sub.l	(%a1)+, %d7
+	add.l	(%a2)+, %d0
+	add.l	(%a2)+, %d1
+	add.l	(%a2)+, %d2
+	add.l	(%a2)+, %d3
+	add.l	(%a2)+, %d4
+	add.l	(%a2)+, %d5
+	add.l	(%a2)+, %d6
+	add.l	(%a2)+, %d7
+	movem.l	%d0-%d7, 64(%a3)
+#endif
+
 	movem.l	(%sp)+, %d2-%d7/%a2-%a3
 	rts
 	.size	nnue_upd_quiet_m68k, .-nnue_upd_quiet_m68k
@@ -964,6 +1023,36 @@ nnue_upd_cap_m68k:
 	sub.l	(%a4)+, %d7
 	movem.l	%d0-%d7, 32(%a3)
 
+#if NNUE_H == 48
+	| Chunk 2: 8 SWAR-32 longs (16 more neurons -> 48 total!)
+	movem.l	(%a0)+, %d0-%d7
+	sub.l	(%a1)+, %d0
+	sub.l	(%a1)+, %d1
+	sub.l	(%a1)+, %d2
+	sub.l	(%a1)+, %d3
+	sub.l	(%a1)+, %d4
+	sub.l	(%a1)+, %d5
+	sub.l	(%a1)+, %d6
+	sub.l	(%a1)+, %d7
+	add.l	(%a2)+, %d0
+	add.l	(%a2)+, %d1
+	add.l	(%a2)+, %d2
+	add.l	(%a2)+, %d3
+	add.l	(%a2)+, %d4
+	add.l	(%a2)+, %d5
+	add.l	(%a2)+, %d6
+	add.l	(%a2)+, %d7
+	sub.l	(%a4)+, %d0
+	sub.l	(%a4)+, %d1
+	sub.l	(%a4)+, %d2
+	sub.l	(%a4)+, %d3
+	sub.l	(%a4)+, %d4
+	sub.l	(%a4)+, %d5
+	sub.l	(%a4)+, %d6
+	sub.l	(%a4)+, %d7
+	movem.l	%d0-%d7, 64(%a3)
+#endif
+
 	movem.l	(%sp)+, %d2-%d7/%a2-%a4
 	rts
 	.size	nnue_upd_cap_m68k, .-nnue_upd_cap_m68k
@@ -1010,8 +1099,8 @@ nnue_eval_m68k:
 	adda.w	%d5, %a1
 	.endm
 
-	| Perspective 1: 16 SWAR-32 longs (4x4 unrolled)
-	moveq	#3, %d2
+	| Perspective 1: NNUE_H2 SWAR-32 longs (4x unrolled)
+	moveq	#NE_LOOPS, %d2
 .ne_loop1:
 	NE_PAIR
 	NE_PAIR
@@ -1019,9 +1108,9 @@ nnue_eval_m68k:
 	NE_PAIR
 	dbra	%d2, .ne_loop1
 
-	| Perspective 2: 16 SWAR-32 longs (4x4 unrolled)
+	| Perspective 2: NNUE_H2 SWAR-32 longs (4x unrolled)
 	move.l	%a2, %a0
-	moveq	#3, %d2
+	moveq	#NE_LOOPS, %d2
 .ne_loop2:
 	NE_PAIR
 	NE_PAIR
@@ -1049,8 +1138,8 @@ nnue_apply_both_m68k:
 	lea	g_nnue_wrow, %a5
 	lea	g_nnue_sqoff, %a6
 
-	move.w	128(%a0), 128(%a3)	| copy w_xor + b_xor
-	clr.w	130(%a3)		| clear dirty_w + dirty_b
+	move.w	ACC_WXOR_OFF(%a0), ACC_WXOR_OFF(%a3)	| copy w_xor + b_xor
+	clr.w	ACC_DW_OFF(%a3)				| clear dirty_w + dirty_b
 
 	.macro	LOAD_W0 reg_ptr, pc_off, sq_off, xor_off, flip_pc
 	moveq	#0, %d0
@@ -1119,34 +1208,46 @@ nnue_apply_both_m68k:
 	movem.l	%d0-%d7, \dst_off(%a3)
 	.endm
 
-	tst.b	136(%a3)
+	tst.b	ACC_CAPPC_OFF(%a3)
 	bne.w	.nab_cap
 
-	LOAD_W0	%a1, 132, 133, 128, 0
-	LOAD_W0	%a2, 134, 135, 128, 0
+	LOAD_W0	%a1, ACC_MVPC_OFF, ACC_MVFR_OFF, ACC_WXOR_OFF, 0
+	LOAD_W0	%a2, ACC_MVPR_OFF, ACC_MVTO_OFF, ACC_WXOR_OFF, 0
 	SWAR_QUIET_8	0
 	SWAR_QUIET_8	32
-
-	LOAD_W0	%a1, 132, 133, 129, 1
-	LOAD_W0	%a2, 134, 135, 129, 1
+#if NNUE_H == 48
 	SWAR_QUIET_8	64
-	SWAR_QUIET_8	96
+#endif
+
+	LOAD_W0	%a1, ACC_MVPC_OFF, ACC_MVFR_OFF, ACC_BXOR_OFF, 1
+	LOAD_W0	%a2, ACC_MVPR_OFF, ACC_MVTO_OFF, ACC_BXOR_OFF, 1
+	SWAR_QUIET_8	ACC_B0
+	SWAR_QUIET_8	ACC_B1
+#if NNUE_H == 48
+	SWAR_QUIET_8	ACC_B2
+#endif
 
 	movem.l	(%sp)+, %d2-%d7/%a2-%a6
 	rts
 
 .nab_cap:
-	LOAD_W0	%a1, 132, 133, 128, 0
-	LOAD_W0	%a2, 134, 135, 128, 0
-	LOAD_W0	%a4, 136, 137, 128, 0
+	LOAD_W0	%a1, ACC_MVPC_OFF, ACC_MVFR_OFF, ACC_WXOR_OFF, 0
+	LOAD_W0	%a2, ACC_MVPR_OFF, ACC_MVTO_OFF, ACC_WXOR_OFF, 0
+	LOAD_W0	%a4, ACC_CAPPC_OFF, ACC_CAPSQ_OFF, ACC_WXOR_OFF, 0
 	SWAR_CAP_8	0
 	SWAR_CAP_8	32
-
-	LOAD_W0	%a1, 132, 133, 129, 1
-	LOAD_W0	%a2, 134, 135, 129, 1
-	LOAD_W0	%a4, 136, 137, 129, 1
+#if NNUE_H == 48
 	SWAR_CAP_8	64
-	SWAR_CAP_8	96
+#endif
+
+	LOAD_W0	%a1, ACC_MVPC_OFF, ACC_MVFR_OFF, ACC_BXOR_OFF, 1
+	LOAD_W0	%a2, ACC_MVPR_OFF, ACC_MVTO_OFF, ACC_BXOR_OFF, 1
+	LOAD_W0	%a4, ACC_CAPPC_OFF, ACC_CAPSQ_OFF, ACC_BXOR_OFF, 1
+	SWAR_CAP_8	ACC_B0
+	SWAR_CAP_8	ACC_B1
+#if NNUE_H == 48
+	SWAR_CAP_8	ACC_B2
+#endif
 
 	movem.l	(%sp)+, %d2-%d7/%a2-%a6
 	rts
@@ -1169,7 +1270,7 @@ unmake_move:
 	subq.w	#1, 460(%a0)		| b->ply--
 	move.l	456(%a0), %d0
 	beq.s	.um_noacc
-	sub.l	#144, %d0
+	sub.l	#ACC_SIZE, %d0
 	move.l	%d0, 456(%a0)
 .um_noacc:
 	movem.l	6(%a1), %d0-%d3
@@ -1380,28 +1481,28 @@ make_move_fast:
 	moveq	#0, %d7
 	move.b	438(%a5), %d7		| d7.w = us (0 or 1)
 
-	| Lazy NNUE delta push (pointer += 144, ZERO MULU!)
+	| Lazy NNUE delta push (pointer += ACC_SIZE, ZERO MULU!)
 	move.l	456(%a5), %d0
 	beq.s	.mm_noacc
-	add.l	#144, %d0
+	add.l	#ACC_SIZE, %d0
 	move.l	%d0, 456(%a5)
 	move.l	%d0, %a0
-	move.w	#0x0101, 130(%a0)
+	move.w	#0x0101, ACC_DW_OFF(%a0)
 	cmp.b	#6, %d6
 	bne.s	.mm_acc_fill
 	move.w	%d2, %d1
 	eor.w	%d3, %d1
 	btst	#2, %d1
 	beq.s	.mm_acc_fill
-	lea	130(%a0), %a1
+	lea	ACC_DW_OFF(%a0), %a1
 	move.b	#2, (%a1, %d7.w)
 .mm_acc_fill:
-	move.b	%d5, 132(%a0)
-	move.b	%d2, 133(%a0)
-	move.b	%d5, 134(%a0)
-	move.b	%d3, 135(%a0)
-	clr.b	136(%a0)
-	clr.b	138(%a0)
+	move.b	%d5, ACC_MVPC_OFF(%a0)
+	move.b	%d2, ACC_MVFR_OFF(%a0)
+	move.b	%d5, ACC_MVPR_OFF(%a0)
+	move.b	%d3, ACC_MVTO_OFF(%a0)
+	clr.b	ACC_CAPPC_OFF(%a0)
+	clr.b	ACC_RKPC_OFF(%a0)
 .mm_noacc:
 
 	| Clear old EP if present
@@ -1450,8 +1551,8 @@ make_move_fast:
 	move.l	456(%a5), %d1
 	beq.s	.mm_cap_noacc
 	move.l	%d1, %a0
-	move.b	%d5, 136(%a0)
-	move.b	%d0, 137(%a0)
+	move.b	%d5, ACC_CAPPC_OFF(%a0)
+	move.b	%d0, ACC_CAPSQ_OFF(%a0)
 .mm_cap_noacc:
 
 	| b->mat -= MAT_SKIP_PC[cap]
@@ -1732,7 +1833,7 @@ make_move_fast:
 	move.l	456(%a5), %d0
 	beq.w	.mm_post_place
 	move.l	%d0, %a0
-	move.b	(%a3, %d3.w), 134(%a0)
+	move.b	(%a3, %d3.w), ACC_MVPR_OFF(%a0)
 	bra.w	.mm_post_place
 
 .mm_castle:

@@ -6,9 +6,10 @@
 #define NNUE_PACK(lo, hi) \
     ((int32_t)(((uint32_t)(int32_t)(hi) << 16) + (uint32_t)(int32_t)(lo)))
 
-/* Expanded 0x88-native SWAR-32 L0 weights in RAM (128 KB for H=32).
+/* Compact SWAR-32 L0 weights in RAM: [12 piece types][64 squares][NNUE_H2]
+ * (48 KB for H=32, 72 KB for H=48 — saves 80-120 KB vs [16][128] with ZERO extra cycles!).
  * Pre-doubled (2*w) so accumulator values are even byte offsets 0,2,...,126 into OUT_LUT! */
-static int32_t  g_nnue_w0[16][128][NNUE_H2];
+static int32_t  g_nnue_w0[12][64][NNUE_H2];
 uint8_t        *g_nnue_wrow[16];
 uint16_t        g_nnue_sqoff[128];
 static int32_t  g_nnue_b0[NNUE_H2];
@@ -34,13 +35,13 @@ static int g_nnue_ready = 0;
 
 #ifdef __m68k__
 #include <stddef.h>
-typedef char _chk_acc_sz[(sizeof(NnueAcc) == 144) ? 1 : -1];
-typedef char _chk_acc_b[(offsetof(NnueAcc, b) == 64) ? 1 : -1];
-typedef char _chk_acc_wx[(offsetof(NnueAcc, w_xor) == 128) ? 1 : -1];
-typedef char _chk_acc_dw[(offsetof(NnueAcc, dirty_w) == 130) ? 1 : -1];
-typedef char _chk_acc_pc[(offsetof(NnueAcc, mv_pc) == 132) ? 1 : -1];
-typedef char _chk_acc_cap[(offsetof(NnueAcc, cap_pc) == 136) ? 1 : -1];
-typedef char _chk_acc_rk[(offsetof(NnueAcc, rk_pc) == 138) ? 1 : -1];
+typedef char _chk_acc_sz[(sizeof(NnueAcc) == (NNUE_H * 4 + 16)) ? 1 : -1];
+typedef char _chk_acc_b[(offsetof(NnueAcc, b) == (NNUE_H * 2)) ? 1 : -1];
+typedef char _chk_acc_wx[(offsetof(NnueAcc, w_xor) == (NNUE_H * 4)) ? 1 : -1];
+typedef char _chk_acc_dw[(offsetof(NnueAcc, dirty_w) == (NNUE_H * 4 + 2)) ? 1 : -1];
+typedef char _chk_acc_pc[(offsetof(NnueAcc, mv_pc) == (NNUE_H * 4 + 4)) ? 1 : -1];
+typedef char _chk_acc_cap[(offsetof(NnueAcc, cap_pc) == (NNUE_H * 4 + 8)) ? 1 : -1];
+typedef char _chk_acc_rk[(offsetof(NnueAcc, rk_pc) == (NNUE_H * 4 + 10)) ? 1 : -1];
 extern void nnue_upd_quiet_m68k(int32_t *dst, const int32_t *src,
                                 const int32_t *w_sub, const int32_t *w_add);
 extern void nnue_upd_cap_m68k(int32_t *dst, const int32_t *src,
@@ -51,76 +52,82 @@ extern int32_t nnue_eval_m68k(const int32_t *acc_us, const int32_t *acc_th,
                               const int16_t *lut_bkt, int32_t bias);
 #endif
 
-static void nnue_huff_decode(int8_t *out, uint32_t raw_len)
-{
+typedef struct {
     uint16_t first_code[16];
     uint16_t first_sym[16];
+    uint32_t byte_i;
+    uint32_t bitbuf;
+    int      nbits;
+} NnueHuffDec;
+
+static void nnue_huff_init(NnueHuffDec *d)
+{
     uint16_t code = 0;
     uint16_t idx = 0;
-    uint32_t out_i = 0;
-    uint32_t byte_i = 0;
-    uint32_t bitbuf = 0;
-    int      nbits = 0;
-    int      bits;
-
-    first_code[0] = 0;
-    first_sym[0]  = 0;
+    int bits;
+    d->first_code[0] = 0;
+    d->first_sym[0]  = 0;
     for (bits = 1; bits <= 15; bits++) {
         code = (uint16_t)((code + NNUE_HUFF_BLCNT[bits - 1]) << 1);
-        first_code[bits] = code;
-        first_sym[bits]  = idx;
+        d->first_code[bits] = code;
+        d->first_sym[bits]  = idx;
         idx = (uint16_t)(idx + NNUE_HUFF_BLCNT[bits]);
     }
+    d->byte_i = 0;
+    d->bitbuf = 0;
+    d->nbits  = 0;
+}
 
-    while (out_i < raw_len) {
-        uint16_t c = 0;
-        for (bits = 1; bits <= 15; bits++) {
-            uint8_t cnt;
-            if (nbits == 0) {
-                bitbuf = (byte_i < NNUE_L0_COMP_LEN) ? (uint32_t)NNUE_L0_COMP[byte_i++] : 0u;
-                nbits = 8;
-            }
-            nbits--;
-            c = (uint16_t)((c << 1) | ((bitbuf >> nbits) & 1u));
-            cnt = NNUE_HUFF_BLCNT[bits];
-            if (cnt != 0 && c >= first_code[bits] && (uint16_t)(c - first_code[bits]) < (uint16_t)cnt) {
-                out[out_i++] = (int8_t)NNUE_HUFF_SYMS[first_sym[bits] + (c - first_code[bits])];
-                break;
-            }
+static int8_t nnue_huff_next(NnueHuffDec *d)
+{
+    uint16_t c = 0;
+    int bits;
+    for (bits = 1; bits <= 15; bits++) {
+        uint8_t cnt;
+        if (d->nbits == 0) {
+            d->bitbuf = (d->byte_i < NNUE_L0_COMP_LEN) ? (uint32_t)NNUE_L0_COMP[d->byte_i++] : 0u;
+            d->nbits = 8;
+        }
+        d->nbits--;
+        c = (uint16_t)((c << 1) | ((d->bitbuf >> d->nbits) & 1u));
+        cnt = NNUE_HUFF_BLCNT[bits];
+        if (cnt != 0 && c >= d->first_code[bits] && (uint16_t)(c - d->first_code[bits]) < (uint16_t)cnt) {
+            return (int8_t)NNUE_HUFF_SYMS[d->first_sym[bits] + (c - d->first_code[bits])];
         }
     }
+    return 0;
 }
 
 void nnue_init(void)
 {
-    static int8_t raw_l0[NNUE_L0_RAW_LEN];
+    NnueHuffDec hd;
     int pc12, s64, j, b, n, q;
-    uint32_t pos = 0;
 
     if (g_nnue_ready) return;
     g_nnue_ready = 1;
 
-    nnue_huff_decode(raw_l0, NNUE_L0_RAW_LEN);
+    nnue_huff_init(&hd);
     memset(g_nnue_w0, 0, sizeof(g_nnue_w0));
-    for (j = 0; j < 16; j++) g_nnue_wrow[j] = (uint8_t *)g_nnue_w0[j];
-    for (j = 0; j < 128; j++) g_nnue_sqoff[j] = (uint16_t)(j * (NNUE_H2 * 4));
+    for (j = 0; j < 16; j++) g_nnue_wrow[j] = (uint8_t *)g_nnue_w0[0];
+    for (j = 0; j < 128; j++) {
+        uint8_t sq64 = (j & 0x88) ? 0u : SQ64_TBL[j];
+        g_nnue_sqoff[j] = (uint16_t)((uint32_t)sq64 * (uint32_t)(NNUE_H2 * 4));
+    }
 
     for (pc12 = 0; pc12 < 12; pc12++) {
         int col = pc12 / 6;
         int pt  = (pc12 % 6) + 1;
         int pc  = (col << 3) | pt;
+        g_nnue_wrow[pc] = (uint8_t *)g_nnue_w0[pc12];
         for (s64 = 0; s64 < 64; s64++) {
-            uint8_t sq88;
             int32_t *dst;
             if (pt == PT_PAWN && (s64 < 8 || s64 >= 56)) continue;
-            sq88 = SQ88_TBL[s64];
-            dst = g_nnue_w0[pc][sq88];
+            dst = g_nnue_w0[pc12][s64];
             for (j = 0; j < NNUE_H2; j++) {
-                int16_t lo = (int16_t)((int16_t)raw_l0[pos + (uint32_t)(j * 2)] << 1);
-                int16_t hi = (int16_t)((int16_t)raw_l0[pos + (uint32_t)(j * 2 + 1)] << 1);
+                int16_t lo = (int16_t)((int16_t)nnue_huff_next(&hd) << 1);
+                int16_t hi = (int16_t)((int16_t)nnue_huff_next(&hd) << 1);
                 dst[j] = NNUE_PACK(lo, hi);
             }
-            pos += (uint32_t)NNUE_H;
         }
     }
 
@@ -332,14 +339,22 @@ static inline const NnueAcc *nnue_sync(const Board *b)
     }
 
 #ifdef __m68k__
-    /* Fast path (~99%): both perspectives dirty==1 and parent clean (or both-dirty chain) */
+    /* Fast path (~99%): walk back any chain where both perspectives are dirty==1 */
     if ((cur->dirty_w | cur->dirty_b) == 0) {
         return cur;
     }
-    if (cur->dirty_w == 1 && cur->dirty_b == 1 && cur > g_nnue_acc &&
-        cur[-1].dirty_w == 0 && cur[-1].dirty_b == 0 && cur->rk_pc == PC_EMPTY) {
-        nnue_apply_both_m68k(cur - 1, cur);
-        return cur;
+    if (cur->dirty_w == 1 && cur->dirty_b == 1) {
+        NnueAcc *p = cur;
+        while (p > g_nnue_acc && p->dirty_w == 1 && p->dirty_b == 1 && p->rk_pc == PC_EMPTY) {
+            p--;
+        }
+        if ((p->dirty_w | p->dirty_b) == 0) {
+            NnueAcc *k;
+            for (k = p + 1; k <= cur; k++) {
+                nnue_apply_both_m68k(k - 1, k);
+            }
+            return cur;
+        }
     }
 #endif
 

@@ -4,11 +4,8 @@
 #include "types.h"
 #include "board.h"
 
-/* 68K-NNUE hidden size (must match nnue_data.h) */
-#ifndef NNUE_H
-#define NNUE_H  32
-#define NNUE_H2 16
-#endif
+/* 68K-NNUE hidden size (shared by C and m68k_hot.S) */
+#include "nnue_config.h"
 
 typedef struct NnueAcc {
     int32_t w[NNUE_H2];     /* White perspective SWAR-32 (pre-doubled: 2*acc) */
@@ -26,7 +23,7 @@ typedef struct NnueAcc {
     uint8_t rk_pc;          /* castling rook piece (or 0) */
     uint8_t rk_from;        /* castling rook origin 0x88 */
     uint8_t rk_to;          /* castling rook dest 0x88 */
-    uint8_t pad[3];         /* exact 144 bytes (4-byte aligned) */
+    uint8_t pad[3];         /* 144 bytes (H=32) or 208 bytes (H=48), 4-byte aligned */
 } NnueAcc;
 
 extern NnueAcc g_nnue_acc[MAX_PLY + 4];

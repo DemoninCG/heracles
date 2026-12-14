@@ -331,13 +331,21 @@ def export_nnue(model_bin: str, out_path: str, scale: float = 1.57):
     tot_disk = len(comp_l0) + 16 + len(sym_order) + len(qb0) * 2 + len(qw1) * 2 + len(qb1) * 2
     print(f"NNUE H={H}: L0 raw={len(raw_l0)} B -> Huff={len(comp_l0)} B + tbl={16+len(sym_order)} B + L1/b={len(qb0)*2+len(qw1)*2+len(qb1)*2} B | TOTAL={tot_disk} B ({tot_disk/1024:.2f} KB)")
 
+    cfg_path = os.path.join(os.path.dirname(out_path), "nnue_config.h")
+    with open(cfg_path, "w") as f:
+        f.write("/* Auto-generated 68K-NNUE architecture dimensions (shared by C and m68k_hot.S) */\n")
+        f.write("#ifndef HERACLES_NNUE_CONFIG_H\n")
+        f.write("#define HERACLES_NNUE_CONFIG_H\n\n")
+        f.write(f"#define NNUE_H   {H}\n")
+        f.write(f"#define NNUE_H2  {H // 2}\n\n")
+        f.write("#endif\n")
+
     with open(out_path, "w") as f:
         f.write(f"/* Auto-generated 68K-NNUE compressed weights (K=1, H={H}, king-mirrored, 8 phase buckets) */\n")
         f.write("#ifndef HERACLES_NNUE_DATA_H\n")
         f.write("#define HERACLES_NNUE_DATA_H\n\n")
-        f.write("#include <stdint.h>\n\n")
-        f.write(f"#define NNUE_H           {H}\n")
-        f.write(f"#define NNUE_H2          {H // 2}\n")
+        f.write("#include <stdint.h>\n")
+        f.write("#include \"nnue_config.h\"\n\n")
         f.write(f"#define NNUE_N_BUCKETS   {N_BUCKETS}\n")
         f.write(f"#define NNUE_L0_RAW_LEN  {len(raw_l0)}u\n")
         f.write(f"#define NNUE_L0_COMP_LEN {len(comp_l0)}u\n")
