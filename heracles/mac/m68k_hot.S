@@ -1274,14 +1274,16 @@ eval_position:
 	cmp.b	#4, %d0
 	blo.s	.ev_bkt_ok
 	move.b	256(%a2), %d1
-	eor.b	272(%a2), %d1
+	move.b	272(%a2), %d2
+	eor.b	%d2, %d1
 	btst	#2, %d1
 	beq.s	.ev_bkt_ok
 	addq.w	#4, %d0
 .ev_bkt_ok:
 #elif NNUE_N_BUCKETS == 16
 	move.b	256(%a2), %d1
-	eor.b	272(%a2), %d1
+	move.b	272(%a2), %d2
+	eor.b	%d2, %d1
 	btst	#2, %d1
 	beq.s	.ev_bkt_ok
 	addq.w	#8, %d0
