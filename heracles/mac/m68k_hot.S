@@ -1202,6 +1202,126 @@ nnue_eval_m68k:
 
 
 | ============================================================================
+| Score eval_position(const Board *b)
+| Pure MC68000 fast path for middlegame/opening (phase > 6, ~85% of all evals!):
+|   - Cache HIT (~40%): ZERO callee-saved regs pushed (~65 cycles total!)
+|   - Cache MISS: inline dirty check -> nnue_apply_both_m68k -> nnue_eval_m68k -> store cache!
+|   - Endgame (phase <= 6): tail-jumps to eval_position_eg_c(b) (KPK + pawnless + scaling).
+| ============================================================================
+	.globl	eval_position
+	.type	eval_position, @function
+eval_position:
+	move.l	4(%sp), %a0		| a0 = b
+	cmp.b	#6, 452(%a0)		| b->phase <= 6? (signed int8_t)
+	bgt.s	.ev_mg
+	jmp	eval_position_eg_c
+.ev_mg:
+	moveq	#0, %d0
+	move.w	444(%a0), %d0		| low 16 bits of big-endian b->hash
+	lsl.l	#2, %d0			| * 4 (sizeof(EvalEntry))
+	lea	g_eval_tt, %a1
+	adda.l	%d0, %a1		| a1 = ee
+	move.w	446(%a0), %d1		| b->hash_hi
+	or.w	#1, %d1			| k16 = hash_hi | 1
+	cmp.w	(%a1), %d1		| ee->key16 == k16?
+	bne.s	.ev_miss
+	move.w	2(%a1), %d0		| CACHE HIT: return ee->score!
+	ext.l	%d0
+	rts
+
+.ev_miss:
+	movem.l	%d3/%a2-%a4, -(%sp)	| 4 regs = 16 bytes
+	move.l	%a0, %a2		| a2 = b
+	move.l	%a1, %a4		| a4 = ee
+	move.w	%d1, %d3		| d3.w = k16
+
+	move.l	456(%a2), %d0		| cur = b->acc
+	beq.s	.ev_sync_slow
+	move.l	%d0, %a3
+	tst.w	ACC_DW_OFF(%a3)		| (dirty_w | dirty_b) == 0?
+	beq.s	.ev_synced
+	cmp.w	#0x0101, ACC_DW_OFF(%a3)
+	bne.s	.ev_sync_slow
+	lea	g_nnue_acc, %a0
+	cmpa.l	%a0, %a3		| cur > g_nnue_acc?
+	bls.s	.ev_sync_slow
+	tst.w	-14(%a3)		| (cur[-1].dirty_w | cur[-1].dirty_b) == 0?
+	bne.s	.ev_sync_slow
+	tst.b	ACC_RKPC_OFF(%a3)	| cur->rk_pc == 0?
+	bne.s	.ev_sync_slow
+	move.l	%a3, -(%sp)
+	pea	-ACC_SIZE(%a3)
+	jsr	nnue_apply_both_m68k
+	addq.l	#8, %sp
+	bra.s	.ev_synced
+
+.ev_sync_slow:
+	move.l	%a2, -(%sp)
+	jsr	nnue_sync_slow
+	addq.l	#4, %sp
+	move.l	%d0, %a3
+
+.ev_synced:
+	moveq	#0, %d0
+	move.b	452(%a2), %d0		| b->phase (> 6)
+	cmp.w	#24, %d0
+	ble.s	.ev_pok
+	moveq	#24, %d0
+.ev_pok:
+	lea	NNUE_PHASE_BKT, %a0
+	move.b	(%a0, %d0.w), %d0	| bkt (0..7; high byte stays 0!)
+#if NNUE_N_BUCKETS == 12
+	cmp.b	#4, %d0
+	blo.s	.ev_bkt_ok
+	move.b	256(%a2), %d1
+	eor.b	272(%a2), %d1
+	btst	#2, %d1
+	beq.s	.ev_bkt_ok
+	addq.w	#4, %d0
+.ev_bkt_ok:
+#elif NNUE_N_BUCKETS == 16
+	move.b	256(%a2), %d1
+	eor.b	272(%a2), %d1
+	btst	#2, %d1
+	beq.s	.ev_bkt_ok
+	addq.w	#8, %d0
+.ev_bkt_ok:
+#endif
+	add.w	%d0, %d0		| bkt * 2
+	lea	g_nnue_b1, %a0
+	move.w	(%a0, %d0.w), %d1
+	ext.l	%d1
+	move.l	%d1, -(%sp)		| bias = (int32_t)g_nnue_b1[bkt]
+	add.w	%d0, %d0		| bkt * 4
+	lea	g_nnue_lut_bkt, %a0
+	move.l	(%a0, %d0.w), -(%sp)	| lut_bkt
+	lea	ACC_B0(%a3), %a1	| acc->b
+	tst.b	438(%a2)		| b->side == WHITE?
+	bne.s	.ev_blk_side
+	move.l	%a1, -(%sp)		| acc_th = acc->b
+	move.l	%a3, -(%sp)		| acc_us = acc->w
+	jsr	nnue_eval_m68k
+	lea	16(%sp), %sp
+	asr.l	#4, %d0
+	add.w	454(%a2), %d0		| + b->mat
+	bra.s	.ev_store
+.ev_blk_side:
+	move.l	%a3, -(%sp)		| acc_th = acc->w
+	move.l	%a1, -(%sp)		| acc_us = acc->b
+	jsr	nnue_eval_m68k
+	lea	16(%sp), %sp
+	asr.l	#4, %d0
+	sub.w	454(%a2), %d0		| - b->mat
+.ev_store:
+	move.w	%d3, (%a4)		| ee->key16 = k16
+	move.w	%d0, 2(%a4)		| ee->score = sc
+	ext.l	%d0
+	movem.l	(%sp)+, %d3/%a2-%a4
+	rts
+	.size	eval_position, .-eval_position
+
+
+| ============================================================================
 | void nnue_refresh_m68k(int32_t *dst, const int32_t *b0, const int32_t **ptrs, int nf)
 | Register-blocked outer-chunk-inner-piece MOVEM.L accumulator refresh (~4x faster than C!).
 | Mutates ptrs[i] in place (caller's stack scratch array) to auto-advance chunks!

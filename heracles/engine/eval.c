@@ -28,7 +28,7 @@ typedef struct {
     int16_t  score;
 } EvalEntry;
 
-static EvalEntry g_eval_tt[EVAL_TT_SIZE];
+EvalEntry g_eval_tt[EVAL_TT_SIZE];
 
 static int g_eval_ready = 0;
 
@@ -291,7 +291,11 @@ static H_NOINLINE int32_t apply_endgame_scaling(const Board *b, int32_t score_w,
     return score_w;
 }
 
+#ifdef __m68k__
+Score eval_position_eg_c(const Board *b)
+#else
 Score eval_position(const Board *b)
+#endif
 {
     EvalEntry *ee;
     Score sc;

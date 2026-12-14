@@ -16,16 +16,16 @@ static int32_t  g_nnue_b0[NNUE_H2];
 
 #define W0_PTR(pc, sq) ((const int32_t *)(g_nnue_wrow[(pc)] + g_nnue_sqoff[(sq)]))
 
-/* Zero-multiply SCReLU output LUT in RAM: [bucket 0..7][neuron 0..2H-1][q 0..63]
- * 64 KB for H=32. Stored in 1/16th centipawn units; >> 4 = exact cp. */
+/* Zero-multiply SCReLU output LUT in RAM: [bucket 0..B-1][neuron 0..2H-1][q 0..63] */
 static int16_t        g_nnue_lut[NNUE_N_BUCKETS][2 * NNUE_H][64];
-static const int16_t *g_nnue_lut_bkt[NNUE_N_BUCKETS];
+const int16_t        *g_nnue_lut_bkt[NNUE_N_BUCKETS];
+int16_t               g_nnue_b1[NNUE_N_BUCKETS];
 
 /* Lazy accumulator stack pointed to directly by b->acc (ZERO MULU #144 indexing!) */
 NnueAcc g_nnue_acc[MAX_PLY + 4];
 
 /* Map game phase (0..24) to NNUE output bucket (0..7) — exact match to train_nnue.c! */
-static const uint8_t NNUE_PHASE_BKT[25] = {
+const uint8_t NNUE_PHASE_BKT[25] = {
     0, 1, 1, 1, 2, 2, 2, 3,
     3, 3, 4, 4, 4, 5, 5, 5,
     6, 6, 6, 6, 7, 7, 7, 7, 7
@@ -141,6 +141,7 @@ void nnue_init(void)
 
     for (b = 0; b < NNUE_N_BUCKETS; b++) {
         g_nnue_lut_bkt[b] = &g_nnue_lut[b][0][0];
+        g_nnue_b1[b] = NNUE_B1[b];
         for (n = 0; n < 2 * NNUE_H; n++) {
             int32_t w1 = (int32_t)NNUE_W1[b * (2 * NNUE_H) + n];
             int16_t *row = g_nnue_lut[b][n];
@@ -381,7 +382,7 @@ static void backfill_black(const Board *b, NnueAcc *p, NnueAcc *cur)
 #define NNUE_NOINLINE
 #endif
 
-static NNUE_NOINLINE const NnueAcc *nnue_sync_slow(const Board *b)
+NNUE_NOINLINE const NnueAcc *nnue_sync_slow(const Board *b)
 {
     NnueAcc *cur = b->acc;
 
