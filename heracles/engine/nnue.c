@@ -16,8 +16,18 @@ static int32_t  g_nnue_b0[NNUE_H2];
 
 #define W0_PTR(pc, sq) ((const int32_t *)(g_nnue_wrow[(pc)] + g_nnue_sqoff[(sq)]))
 
-/* Zero-multiply SCReLU output LUT in RAM: [bucket 0..B-1][neuron 0..2H-1][q 0..63] */
+#ifndef NNUE_BIPOLAR
+#define NNUE_BIPOLAR 0
+#endif
+
+/* Zero-multiply SCReLU output LUT in RAM:
+ * Unipolar: [bucket][neuron 0..2H-1][64] (q = 0..63)
+ * Bipolar:  [bucket][neuron 0..2H-1][128] (q = -64..+63 centered at index 64) */
+#if NNUE_BIPOLAR
+static int16_t        g_nnue_lut[NNUE_N_BUCKETS][2 * NNUE_H][128];
+#else
 static int16_t        g_nnue_lut[NNUE_N_BUCKETS][2 * NNUE_H][64];
+#endif
 const int16_t        *g_nnue_lut_bkt[NNUE_N_BUCKETS];
 int16_t               g_nnue_b1[NNUE_N_BUCKETS];
 
@@ -143,13 +153,25 @@ void nnue_init(void)
         g_nnue_lut_bkt[b] = &g_nnue_lut[b][0][0];
         g_nnue_b1[b] = NNUE_B1[b];
         for (n = 0; n < 2 * NNUE_H; n++) {
-            int32_t w1 = (int32_t)NNUE_W1[b * (2 * NNUE_H) + n];
             int16_t *row = g_nnue_lut[b][n];
+#if NNUE_BIPOLAR
+            int32_t wp = (int32_t)NNUE_W1[b * (4 * NNUE_H) + n];
+            int32_t wn = (int32_t)NNUE_W1[b * (4 * NNUE_H) + (2 * NNUE_H) + n];
+            for (q = -64; q < 64; q++) {
+                int32_t qc = (q < -63) ? -63 : q;
+                int32_t w1 = (qc >= 0) ? wp : wn;
+                int32_t num = w1 * (qc * qc);
+                int32_t val = (num >= 0) ? ((num + 2048) >> 12) : -((-num + 2048) >> 12);
+                row[q + 64] = (int16_t)val;
+            }
+#else
+            int32_t w1 = (int32_t)NNUE_W1[b * (2 * NNUE_H) + n];
             for (q = 0; q < 64; q++) {
                 int32_t num = w1 * (int32_t)(q * q);
                 int32_t val = (num >= 0) ? ((num + 2048) >> 12) : -((-num + 2048) >> 12);
                 row[q] = (int16_t)val;
             }
+#endif
         }
     }
 }
@@ -475,6 +497,32 @@ Score nnue_eval_board(const Board *b)
 #ifdef __m68k__
     sum = nnue_eval_m68k(acc_us, acc_th, g_nnue_lut_bkt[bkt], (int32_t)NNUE_B1[bkt]);
 #else
+#if NNUE_BIPOLAR
+    {
+        const int16_t (*lut_u)[128] = &g_nnue_lut[bkt][0];
+        const int16_t (*lut_t)[128] = &g_nnue_lut[bkt][NNUE_H];
+        int j;
+        sum = (int32_t)NNUE_B1[bkt];
+        for (j = 0; j < NNUE_H2; j++) {
+            uint32_t vu = (uint32_t)acc_us[j];
+            int16_t lo = (int16_t)vu;
+            int16_t hi = (int16_t)((vu + 0x8000u) >> 16);
+            if (lo > 126) lo = 126; else if (lo < -126) lo = -126;
+            if (hi > 126) hi = 126; else if (hi < -126) hi = -126;
+            sum += lut_u[j * 2][64 + (lo >> 1)];
+            sum += lut_u[j * 2 + 1][64 + (hi >> 1)];
+        }
+        for (j = 0; j < NNUE_H2; j++) {
+            uint32_t vt = (uint32_t)acc_th[j];
+            int16_t lo = (int16_t)vt;
+            int16_t hi = (int16_t)((vt + 0x8000u) >> 16);
+            if (lo > 126) lo = 126; else if (lo < -126) lo = -126;
+            if (hi > 126) hi = 126; else if (hi < -126) hi = -126;
+            sum += lut_t[j * 2][64 + (lo >> 1)];
+            sum += lut_t[j * 2 + 1][64 + (hi >> 1)];
+        }
+    }
+#else
     {
         const int16_t (*lut_u)[64] = &g_nnue_lut[bkt][0];
         const int16_t (*lut_t)[64] = &g_nnue_lut[bkt][NNUE_H];
@@ -507,6 +555,7 @@ Score nnue_eval_board(const Board *b)
             }
         }
     }
+#endif
 #endif
 
     {

@@ -1132,6 +1132,71 @@ nnue_upd_cap_m68k:
 	.globl	nnue_eval_m68k
 	.type	nnue_eval_m68k, @function
 nnue_eval_m68k:
+#if defined(NNUE_BIPOLAR) && NNUE_BIPOLAR
+	| Bipolar SCReLU: 128-entry centered RAM-LUT (256 B/row, center at +128 B).
+	| ZERO MULS! Direct signed [-126, +126] byte offset into 0(%a1, %dX.w)!
+	movem.l	%d2-%d6/%a2-%a3, -(%sp)	| 7 regs = 28 bytes
+	move.l	32(%sp), %a0		| a0 = acc_us
+	move.l	36(%sp), %a2		| a2 = acc_th
+	move.l	40(%sp), %a1		| a1 = lut_bkt
+	lea	128(%a1), %a1		| center of row 0 (q = 0)
+	move.l	44(%sp), %a3		| a3 = 32-bit running sum = bias
+
+	moveq	#126, %d3
+	move.w	#256, %d4
+	moveq	#-126, %d5
+	move.l	#0x00008000, %d6
+
+	.macro	NE_PAIR
+	move.l	(%a0)+, %d0
+	move.w	%d0, %d1
+	cmp.w	%d3, %d1
+	ble.s	.Lb_lhi_\@
+	move.w	%d3, %d1
+	bra.s	.Lb_ldo_\@
+.Lb_lhi_\@:
+	cmp.w	%d5, %d1
+	bge.s	.Lb_ldo_\@
+	move.w	%d5, %d1
+.Lb_ldo_\@:
+	adda.w	0(%a1, %d1.w), %a3
+	adda.w	%d4, %a1
+	add.l	%d6, %d0
+	swap	%d0
+	cmp.w	%d3, %d0
+	ble.s	.Lb_hhi_\@
+	move.w	%d3, %d0
+	bra.s	.Lb_hdo_\@
+.Lb_hhi_\@:
+	cmp.w	%d5, %d0
+	bge.s	.Lb_hdo_\@
+	move.w	%d5, %d0
+.Lb_hdo_\@:
+	adda.w	0(%a1, %d0.w), %a3
+	adda.w	%d4, %a1
+	.endm
+
+	moveq	#NE_LOOPS, %d2
+.ne_loop1:
+	NE_PAIR
+	NE_PAIR
+	NE_PAIR
+	NE_PAIR
+	dbra	%d2, .ne_loop1
+
+	move.l	%a2, %a0
+	moveq	#NE_LOOPS, %d2
+.ne_loop2:
+	NE_PAIR
+	NE_PAIR
+	NE_PAIR
+	NE_PAIR
+	dbra	%d2, .ne_loop2
+
+	move.l	%a3, %d0
+	movem.l	(%sp)+, %d2-%d6/%a2-%a3
+	rts
+#else
 	movem.l	%d2-%d4/%a2-%a3, -(%sp)	| 5 regs = 20 bytes
 	move.l	24(%sp), %a0		| a0 = acc_us
 	move.l	28(%sp), %a2		| a2 = acc_th
@@ -1198,6 +1263,7 @@ nnue_eval_m68k:
 	move.l	%a3, %d0
 	movem.l	(%sp)+, %d2-%d4/%a2-%a3
 	rts
+#endif
 	.size	nnue_eval_m68k, .-nnue_eval_m68k
 
 

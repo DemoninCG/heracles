@@ -1,4 +1,4 @@
-/* Auto-generated 68K-NNUE compressed weights (K=1, H=48, king-mirrored, 8 buckets) */
+/* Auto-generated 68K-NNUE compressed weights (K=1, H=48, B=8, bip=0) */
 #ifndef HERACLES_NNUE_DATA_H
 #define HERACLES_NNUE_DATA_H
 

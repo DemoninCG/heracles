@@ -290,18 +290,21 @@ def export_kpk(kpk_h_path: str, out_path: str):
 def export_nnue(model_bin: str, out_path: str, scale: float = 1.57):
     with open(model_bin, "rb") as f:
         magic = struct.unpack("<i", f.read(4))[0]
+        bipolar = 0
         if magic == 0x484E4E33:
             n_kb, H, use_psqt, mirror = struct.unpack("<4i", f.read(16))
             kb_mode, n_buckets = 0, N_BUCKETS
-        elif magic == 0x484E4E34:
+        elif magic in (0x484E4E34, 0x484E4E35):
             n_kb, H, use_psqt, mirror, kb_mode, n_buckets = struct.unpack("<6i", f.read(24))
+            bipolar = 1 if magic == 0x484E4E35 else 0
         else:
             raise AssertionError(f"Bad magic: {hex(magic)}")
         assert n_kb == 1 and use_psqt == 0 and mirror == 1, "Expected K=1, psqt=0, mirror=1"
         n_feat = 768
+        w1_stride = (4 * H) if bipolar else (2 * H)
         w0 = struct.unpack(f"<{n_feat * H}f", f.read(4 * n_feat * H))
         b0 = struct.unpack(f"<{H}f", f.read(4 * H))
-        w1 = struct.unpack(f"<{n_buckets * 2 * H}f", f.read(4 * n_buckets * 2 * H))
+        w1 = struct.unpack(f"<{n_buckets * w1_stride}f", f.read(4 * n_buckets * w1_stride))
         b1 = struct.unpack(f"<{n_buckets}f", f.read(4 * n_buckets))
 
     # Compact L0: skip impossible pawn ranks (rank 0 and rank 7 -> 736 active features)
@@ -335,7 +338,7 @@ def export_nnue(model_bin: str, out_path: str, scale: float = 1.57):
     assert max_w1 * 3969 < 2**31 - 4096
 
     tot_disk = len(comp_l0) + 16 + len(sym_order) + len(qb0) * 2 + len(qw1) * 2 + len(qb1) * 2
-    print(f"NNUE H={H} B={n_buckets}: L0 raw={len(raw_l0)} B -> Huff={len(comp_l0)} B + tbl={16+len(sym_order)} B + L1/b={len(qb0)*2+len(qw1)*2+len(qb1)*2} B | TOTAL={tot_disk} B ({tot_disk/1024:.2f} KB)")
+    print(f"NNUE H={H} B={n_buckets} bip={bipolar}: L0 raw={len(raw_l0)} B -> Huff={len(comp_l0)} B + tbl={16+len(sym_order)} B + L1/b={len(qb0)*2+len(qw1)*2+len(qb1)*2} B | TOTAL={tot_disk} B ({tot_disk/1024:.2f} KB)")
 
     cfg_path = os.path.join(os.path.dirname(out_path), "nnue_config.h")
     with open(cfg_path, "w") as f:
@@ -344,11 +347,12 @@ def export_nnue(model_bin: str, out_path: str, scale: float = 1.57):
         f.write("#define HERACLES_NNUE_CONFIG_H\n\n")
         f.write(f"#define NNUE_H         {H}\n")
         f.write(f"#define NNUE_H2        {H // 2}\n")
-        f.write(f"#define NNUE_N_BUCKETS {n_buckets}\n\n")
+        f.write(f"#define NNUE_N_BUCKETS {n_buckets}\n")
+        f.write(f"#define NNUE_BIPOLAR   {bipolar}\n\n")
         f.write("#endif\n")
 
     with open(out_path, "w") as f:
-        f.write(f"/* Auto-generated 68K-NNUE compressed weights (K=1, H={H}, king-mirrored, {n_buckets} buckets) */\n")
+        f.write(f"/* Auto-generated 68K-NNUE compressed weights (K=1, H={H}, B={n_buckets}, bip={bipolar}) */\n")
         f.write("#ifndef HERACLES_NNUE_DATA_H\n")
         f.write("#define HERACLES_NNUE_DATA_H\n\n")
         f.write("#include <stdint.h>\n")
@@ -370,7 +374,7 @@ def export_nnue(model_bin: str, out_path: str, scale: float = 1.57):
         f.write(fmt_i16_array(qb0))
         f.write("\n};\n\n")
 
-        f.write(f"static const int16_t NNUE_W1[{n_buckets * 2 * H}] = {{\n")
+        f.write(f"static const int16_t NNUE_W1[{n_buckets * w1_stride}] = {{\n")
         f.write(fmt_i16_array(qw1))
         f.write("\n};\n\n")
 
