@@ -21,8 +21,10 @@ typedef struct {
     HMove        killers[MAX_PLY][2];
     HMove        countermove[2][64][64];
     int16_t      history[2][64][64];
+    int16_t      cap_hist[12][64][6]; /* [att_pc12][to64][vic_pt-1] = 9 KB */
     Score        eval_stack[MAX_PLY];
     HMove        move_stack[MAX_PLY];
+    uint8_t      pc_stack[MAX_PLY];   /* moved piece (0..11) for cont hist */
     HMove        root_best;
     Score        root_score;
     HMove        root_best_ok;
@@ -81,6 +83,7 @@ void search_clear_state(void)
     memset(g_ctx.killers, 0, sizeof(g_ctx.killers));
     memset(g_ctx.countermove, 0, sizeof(g_ctx.countermove));
     memset(g_ctx.history, 0, sizeof(g_ctx.history));
+    memset(g_ctx.cap_hist, 0, sizeof(g_ctx.cap_hist));
 }
 
 static S_NOINLINE void check_time_slow(void)
@@ -132,16 +135,26 @@ static int is_insufficient_material(const Board *b)
     return 0;
 }
 
+static inline int pc_to_12(uint8_t pc)
+{
+    return (int)((pc >> 3) * 6 + ((pc & 7u) - 1u));
+}
+
 static inline int16_t score_tactical(const Board *b, HMove m)
 {
     int16_t sc = 0;
     if (MV_IS_CAP(m)) {
-        uint8_t att_pt = PC_TYPE(b->sq[MV_FROM88(m)]);
-        uint8_t vic_pt = (MV_FLAGS(m) == MF_EP) ? PT_PAWN : PC_TYPE(b->sq[MV_TO88(m)]);
-        sc = (int16_t)(vic_pt * 32 - att_pt);
+        uint8_t att_pc = b->sq[MV_FROM88(m)];
+        uint8_t att_pt = PC_TYPE(att_pc);
+        uint8_t to88   = MV_TO88(m);
+        uint8_t vic_pt = (MV_FLAGS(m) == MF_EP) ? PT_PAWN : PC_TYPE(b->sq[to88]);
+        sc = (int16_t)((vic_pt * 32 - att_pt) * 8);
+        if (vic_pt >= PT_PAWN && vic_pt <= PT_KING) {
+            sc = (int16_t)(sc + (g_ctx.cap_hist[pc_to_12(att_pc)][SQ64_TBL[to88]][vic_pt - 1] >> 5));
+        }
     }
     if (MV_IS_PROMO(m)) {
-        sc = (int16_t)(sc + (int16_t)(MV_PROMO_PT(m) * 64));
+        sc = (int16_t)(sc + (int16_t)(MV_PROMO_PT(m) * 256));
     }
     return sc;
 }
@@ -200,6 +213,11 @@ static Score qsearch(Board *b, Score alpha, Score beta, int ply, int q_in_chk)
     if (g_ctx.stopped) return 0;
 
     if (ply >= MAX_PLY - 1) return eval_position(b);
+
+    if (ply + 1 < MAX_PLY) {
+        g_ctx.killers[ply + 1][0] = MV_NONE;
+        g_ctx.killers[ply + 1][1] = MV_NONE;
+    }
 
     tte = tt_probe(b->hash, b->hash_hi);
     if (tte) {
@@ -328,6 +346,10 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
     int n_bad = 0, bad_i = 0;
     HMove quiets_tried[64];
     int n_quiets = 0;
+    HMove tacts_tried[32];
+    uint8_t tacts_att[32];
+    uint8_t tacts_vic[32];
+    int n_tacts = 0;
     int stage = STG_TT;
     int idx = 0, cnt = 0;
     int legal = 0;
@@ -355,6 +377,11 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
 
     if (depth <= 0) {
         return qsearch(b, alpha, beta, ply, in_chk);
+    }
+
+    if (ply + 1 < MAX_PLY) {
+        g_ctx.killers[ply + 1][0] = MV_NONE;
+        g_ctx.killers[ply + 1][1] = MV_NONE;
     }
 
     tte = tt_probe(b->hash, b->hash_hi);
@@ -405,9 +432,13 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
         }
 
         if (allow_null && depth >= 3 && eval >= beta && has_non_pawn_material(b, b->side)) {
-            int R = 2 + (depth >= 6 ? 1 : 0) + ((eval - beta >= 200) ? 1 : 0);
-            int nd = depth - 1 - R;
+            int extra = (eval - beta) >> 8;
+            int R;
+            int nd;
             Score nsc;
+            if (extra > 3) extra = 3;
+            R = 3 + ((depth * 43) >> 7) + extra;
+            nd = depth - 1 - R;
             if (nd < 0) nd = 0;
 
             g_ctx.move_stack[ply] = MV_NONE;
@@ -536,7 +567,8 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
             /* Move-loop pruning (non-PV, not in check, no mate threat, after >= 1 legal move) */
             if (!pv_node && !in_chk && !mate_threat && legal > 0 && best_score > -SCORE_MATE_IN_MAX) {
                 if (!is_tact) {
-                    if (depth <= 4 && n_quiets >= (3 + depth * depth)) {
+                    int lmp_lim = improving ? (3 + depth * depth) : (((3 + depth * depth) >> 1) + 1);
+                    if (depth <= 4 && n_quiets >= lmp_lim) {
                         skip_quiets = 1;
                         continue;
                     }
@@ -548,88 +580,106 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
                         g_ctx.history[b->side][MV_FROM64(m)][MV_TO64(m)] < (int16_t)(-1500 * depth)) {
                         continue;
                     }
+                    if (depth <= 4 && !see_ge(b, m, (int16_t)(-50 * depth))) {
+                        continue;
+                    }
                 } else if (is_bad_cap && depth <= 4) {
                     if (!see_ge(b, m, (int16_t)(-80 * depth))) continue;
                 }
             }
 
-            if (!make_move_fast(b, m, &u, in_chk)) continue;
-            legal++;
-            g_ctx.move_stack[ply] = m;
             {
-                int child_chk = move_gives_check(b, m);
-                if (legal == 1) {
-                    sc = (Score)(-alphabeta(b, depth - 1, (Score)(-beta), (Score)(-alpha), ply + 1, 1, child_chk));
-                } else {
-                    int R = 0;
-                    if (depth >= 3 && legal >= 3 && !is_tact && !in_chk) {
-                        int d_idx = (depth < 64) ? depth : 63;
-                        int m_idx = (legal < 64) ? legal : 63;
-                        R = (int)LMR_TBL[d_idx][m_idx];
-                        if (pv_node) R--;
-                        if (!improving) R++;
-                        if (mate_threat) R--;
-                        if (m == k0 || m == k1 || m == cm) R--;
-                        /* History-modulated LMR (shift by 11 = /2048, zero division!) */
-                        R -= (int)(g_ctx.history[b->side ^ 1u][MV_FROM64(m)][MV_TO64(m)] >> 11);
-                        if (child_chk) R--;
-                        if (R < 0) R = 0;
-                        if (R > depth - 2) R = depth - 2;
-                    }
-
-                    sc = (Score)(-alphabeta(b, depth - 1 - R, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, 1, child_chk));
-
-                    if (R > 0 && sc > alpha && !g_ctx.stopped) {
-                        sc = (Score)(-alphabeta(b, depth - 1, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, 1, child_chk));
-                    }
-                    if (sc > alpha && sc < beta && !g_ctx.stopped) {
+                uint8_t moved_pc = b->sq[MV_FROM88(m)];
+                uint8_t cap_vic = MV_IS_CAP(m) ? ((MV_FLAGS(m) == MF_EP) ? PT_PAWN : PC_TYPE(b->sq[MV_TO88(m)])) : 0;
+                if (!make_move_fast(b, m, &u, in_chk)) continue;
+                legal++;
+                g_ctx.move_stack[ply] = m;
+                g_ctx.pc_stack[ply] = (uint8_t)pc_to_12(moved_pc);
+                {
+                    int child_chk = move_gives_check(b, m);
+                    if (legal == 1) {
                         sc = (Score)(-alphabeta(b, depth - 1, (Score)(-beta), (Score)(-alpha), ply + 1, 1, child_chk));
+                    } else {
+                        int R = 0;
+                        if (depth >= 3 && legal >= 3 && !is_tact && !in_chk) {
+                            int d_idx = (depth < 64) ? depth : 63;
+                            int m_idx = (legal < 64) ? legal : 63;
+                            R = (int)LMR_TBL[d_idx][m_idx];
+                            if (pv_node) R--;
+                            if (!improving) R++;
+                            if (mate_threat) R--;
+                            if (m == k0 || m == k1 || m == cm) R--;
+                            /* History-modulated LMR (shift by 11 = /2048, zero division!) */
+                            R -= (int)(g_ctx.history[b->side ^ 1u][MV_FROM64(m)][MV_TO64(m)] >> 11);
+                            if (child_chk) R--;
+                            if (R < 0) R = 0;
+                            if (R > depth - 2) R = depth - 2;
+                        }
+
+                        sc = (Score)(-alphabeta(b, depth - 1 - R, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, 1, child_chk));
+
+                        if (R > 0 && sc > alpha && !g_ctx.stopped) {
+                            sc = (Score)(-alphabeta(b, depth - 1, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, 1, child_chk));
+                        }
+                        if (sc > alpha && sc < beta && !g_ctx.stopped) {
+                            sc = (Score)(-alphabeta(b, depth - 1, (Score)(-beta), (Score)(-alpha), ply + 1, 1, child_chk));
+                        }
                     }
                 }
-            }
 
-            unmake_move(b, &u);
-            if (g_ctx.stopped) return 0;
+                unmake_move(b, &u);
+                if (g_ctx.stopped) return 0;
 
-            if (sc > best_score) {
-                best_score = sc;
-                best_move = m;
-                if (ply == 0) {
-                    g_ctx.root_best = m;
-                    g_ctx.root_score = sc;
+                if (sc > best_score) {
+                    best_score = sc;
+                    best_move = m;
+                    if (ply == 0) {
+                        g_ctx.root_best = m;
+                        g_ctx.root_score = sc;
+                        if (sc > alpha) {
+                            g_ctx.root_best_ok = m;
+                            g_ctx.root_score_ok = sc;
+                        }
+                    }
                     if (sc > alpha) {
-                        g_ctx.root_best_ok = m;
-                        g_ctx.root_score_ok = sc;
-                    }
-                }
-                if (sc > alpha) {
-                    alpha = sc;
-                    if (alpha >= beta) {
-                        if (!is_tact) {
+                        alpha = sc;
+                        if (alpha >= beta) {
                             int16_t bonus = (int16_t)(depth * depth * 16);
                             int q;
                             if (bonus > 1200) bonus = 1200;
-                            if (m != g_ctx.killers[ply][0]) {
-                                g_ctx.killers[ply][1] = g_ctx.killers[ply][0];
-                                g_ctx.killers[ply][0] = m;
+                            if (!is_tact) {
+                                if (m != g_ctx.killers[ply][0]) {
+                                    g_ctx.killers[ply][1] = g_ctx.killers[ply][0];
+                                    g_ctx.killers[ply][0] = m;
+                                }
+                                if (ply > 0 && g_ctx.move_stack[ply - 1] != MV_NONE) {
+                                    HMove pm = g_ctx.move_stack[ply - 1];
+                                    g_ctx.countermove[b->side ^ 1u][MV_FROM64(pm)][MV_TO64(pm)] = m;
+                                }
+                                update_history(&g_ctx.history[b->side][MV_FROM64(m)][MV_TO64(m)], bonus);
+                                for (q = 0; q < n_quiets; q++) {
+                                    HMove qm = quiets_tried[q];
+                                    update_history(&g_ctx.history[b->side][MV_FROM64(qm)][MV_TO64(qm)], (int16_t)(-bonus));
+                                }
+                            } else if (cap_vic >= PT_PAWN && cap_vic <= PT_KING) {
+                                update_history(&g_ctx.cap_hist[pc_to_12(moved_pc)][MV_TO64(m)][cap_vic - 1], bonus);
                             }
-                            if (ply > 0 && g_ctx.move_stack[ply - 1] != MV_NONE) {
-                                HMove pm = g_ctx.move_stack[ply - 1];
-                                g_ctx.countermove[b->side ^ 1u][MV_FROM64(pm)][MV_TO64(pm)] = m;
+                            for (q = 0; q < n_tacts; q++) {
+                                update_history(&g_ctx.cap_hist[tacts_att[q]][MV_TO64(tacts_tried[q])][tacts_vic[q] - 1], (int16_t)(-bonus));
                             }
-                            update_history(&g_ctx.history[b->side][MV_FROM64(m)][MV_TO64(m)], bonus);
-                            for (q = 0; q < n_quiets; q++) {
-                                HMove qm = quiets_tried[q];
-                                update_history(&g_ctx.history[b->side][MV_FROM64(qm)][MV_TO64(qm)], (int16_t)(-bonus));
-                            }
+                            break;
                         }
-                        break;
                     }
                 }
-            }
 
-            if (!is_tact && n_quiets < 64) {
-                quiets_tried[n_quiets++] = m;
+                if (!is_tact) {
+                    if (n_quiets < 64) quiets_tried[n_quiets++] = m;
+                } else if (cap_vic >= PT_PAWN && cap_vic <= PT_KING && n_tacts < 32) {
+                    tacts_tried[n_tacts] = m;
+                    tacts_att[n_tacts] = (uint8_t)pc_to_12(moved_pc);
+                    tacts_vic[n_tacts] = cap_vic;
+                    n_tacts++;
+                }
             }
         }
     }
