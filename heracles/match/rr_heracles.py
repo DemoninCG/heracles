@@ -115,7 +115,7 @@ class HeraclesMacAdapter:
         self.rem_s = 7200.0
         self.T0 = 0.0
         return {
-            "engine": "Heracles 1.0 (MC68000)",
+            "engine": "Heracles 2.0 (MC68000)",
             "disk": os.path.basename(self.disk),
             "clock_scale": self.clock_scale,
             "tt_bytes": self.hw.tt_bytes,
@@ -143,12 +143,11 @@ class HeraclesMacAdapter:
             if self.moves_played > 0 and in_cycle == 0:
                 self.rem_s += 7200.0
             moves_left = 40 - in_cycle
-            # Target ~150-175s mean per move (matching dedicated anchors & CM2000 L6)
-            # Soft limit is 0.78x of per-move slice because ID finishes the current
-            # iteration after crossing soft_ticks; hard limit caps overshoots cleanly.
+            # Target ~150-175s mean per move (matching dedicated anchors & Heracles 2.0
+            # 72% predictive soft-limit cutoff; hard limit caps fail-low extensions cleanly).
             base = self.rem_s / max(moves_left + 1.5, 1.0)
-            soft_s = max(2.0, min(base * 0.78, 155.0))
-            hard_s = max(soft_s * 1.25, min(base * 2.1, self.rem_s * 0.45, 340.0))
+            soft_s = max(2.0, min(base * 1.05, 200.0))
+            hard_s = max(soft_s * 1.35, min(base * 2.1, self.rem_s * 0.45, 340.0))
             if self.rem_s < 120.0:
                 soft_s = max(1.0, self.rem_s / max(moves_left + 2.0, 2.0) * 0.7)
                 hard_s = max(soft_s * 1.5, min(self.rem_s * 0.35, 30.0))
