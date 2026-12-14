@@ -3,6 +3,7 @@
  * in_check, is_square_attacked, make_move_fast, unmake_move, movegen_*). */
 #include "board.c"
 #include "movegen.c"
+#include "nnue.c"
 #include "eval.c"
 #include "tt.c"
 #include "book.c"

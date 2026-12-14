@@ -3,29 +3,32 @@
 
 #include "types.h"
 
-/* Merged 16-byte Piece-Square entry (exact power-of-2 stride = 16 bytes for shift-only indexing!) */
+struct NnueAcc;
+
+/* Compact 8-byte Zobrist entry (exact power-of-2 stride = 8 bytes for shift-only indexing!) */
 typedef struct {
     uint32_t zob;
-    SScore   psqt;
     uint16_t zob_hi;
-    uint16_t pad1;
-    uint32_t pad2;
+    uint16_t pad;
 } PcSqEntry;
 
 typedef struct {
-    HMove    move;
-    uint8_t  captured;      /* captured piece (or PC_EMPTY) */
-    uint8_t  cap_sq;        /* 0x88 square of captured piece (differs from to for EP) */
-    uint8_t  cap_idx;       /* saved piece-list index of captured piece */
-    uint8_t  promo_pidx;    /* saved pawnlist index when promoting */
-    uint8_t  castle;
-    uint8_t  ep_sq;
-    uint8_t  halfmove;
-    uint32_t hash;
-    uint16_t hash_hi;
-    uint32_t pawn_hash;
-    SScore   psqt;
-    int8_t   phase;
+    HMove    move;          /*  0.. 1 */
+    uint8_t  captured;      /*  2: captured piece (or PC_EMPTY) */
+    uint8_t  cap_sq;        /*  3: 0x88 square of captured piece (differs from to for EP) */
+    uint8_t  cap_idx;       /*  4: saved piece-list index of captured piece */
+    uint8_t  promo_pidx;    /*  5: saved pawnlist index when promoting */
+    /* Contiguous 18-byte mirror of Board[side..mat] for single MOVEM.L save/restore on 68000! */
+    uint8_t  saved_side;    /*  6 */
+    uint8_t  castle;        /*  7 */
+    uint8_t  ep_sq;         /*  8 */
+    uint8_t  halfmove;      /*  9 */
+    uint32_t hash;          /* 10 (m68k) */
+    uint16_t hash_hi;       /* 14 (m68k) */
+    uint32_t pawn_hash;     /* 16 (m68k) */
+    int8_t   phase;         /* 20 (m68k) */
+    uint8_t  pad_phase;     /* 21 (m68k) */
+    int16_t  mat;           /* 22 (m68k) */
 } Undo;
 
 typedef struct {
@@ -47,8 +50,9 @@ typedef struct {
     uint32_t hash;          /* lower 32 bits of 48-bit Zobrist hash */
     uint16_t hash_hi;       /* upper 16 bits of 48-bit Zobrist hash */
     uint32_t pawn_hash;     /* 32-bit pawn Zobrist hash */
-    SScore   psqt;          /* incremental SWAR (mg, eg) material+PSQT score (White - Black) */
     int8_t   phase;         /* incremental game phase (0..24) */
+    int16_t  mat;           /* incremental linear material balance (White - Black) */
+    struct NnueAcc *acc;    /* active lazy NNUE accumulator pointer, or NULL if disabled */
 
     uint16_t ply;           /* total plies from game start (for repetition) */
     uint32_t hist_hash[MAX_GAME_HIST];
@@ -64,6 +68,8 @@ extern uint32_t ZOB_CASTLE[16];
 extern uint16_t ZOB_CASTLE_HI[16];
 extern uint32_t ZOB_EP[8];
 extern uint16_t ZOB_EP_HI[8];
+extern uint16_t SQ64_HI_OFF[128];
+extern uint8_t  SQ64_LO_OFF[128];
 
 void board_init_tables(void);
 void board_clear(Board *b);

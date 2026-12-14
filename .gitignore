@@ -10,8 +10,14 @@ heracles/engine/heracles_uci
 heracles/tuner/data/
 heracles/tuner/gen_kpk
 heracles/tuner/texel_tune
+heracles/tuner/train_nnue
+heracles/tuner/*.bin
 heracles/match/rr_runs/games/
 heracles/match/rr_runs/aux/
 heracles/match/rr_runs/promo_novag/
 heracles/match/rr_runs/*.log
 heracles/match/rr_runs/*.csv
+heracles/match/rr_runs_*/games/
+heracles/match/rr_runs_*/aux/
+heracles/match/rr_runs_*/*.log
+heracles/match/rr_runs_*/*.csv

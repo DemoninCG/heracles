@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -O3 -Wall -Wextra -std=c99 -I.
 
-SRCS = board.c movegen.c eval.c tt.c book.c search.c uci.c
+SRCS = board.c movegen.c nnue.c eval.c tt.c book.c search.c uci.c
 OBJS = $(SRCS:.c=.o)
 
 all: heracles_uci
@@ -9,7 +9,7 @@ all: heracles_uci
 heracles_uci: $(OBJS)
 	$(CC) $(CFLAGS) -o $@ $(OBJS)
 
-%.o: %.c types.h board.h movegen.h eval.h tt.h book.h search.h
+%.o: %.c types.h board.h movegen.h nnue.h eval.h tt.h book.h search.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 perft: heracles_uci
