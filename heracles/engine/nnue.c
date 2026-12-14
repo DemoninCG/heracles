@@ -375,7 +375,13 @@ static void backfill_black(const Board *b, NnueAcc *p, NnueAcc *cur)
     }
 }
 
-static inline const NnueAcc *nnue_sync(const Board *b)
+#if defined(__GNUC__)
+#define NNUE_NOINLINE __attribute__((noinline))
+#else
+#define NNUE_NOINLINE
+#endif
+
+static NNUE_NOINLINE const NnueAcc *nnue_sync_slow(const Board *b)
 {
     NnueAcc *cur = b->acc;
 
@@ -385,10 +391,6 @@ static inline const NnueAcc *nnue_sync(const Board *b)
     }
 
 #ifdef __m68k__
-    /* Fast path (~99%): walk back any chain where both perspectives are dirty==1 */
-    if ((cur->dirty_w | cur->dirty_b) == 0) {
-        return cur;
-    }
     if (cur->dirty_w == 1 && cur->dirty_b == 1) {
         NnueAcc *p = cur;
         while (p > g_nnue_acc && p->dirty_w == 1 && p->dirty_b == 1 && p->rk_pc == PC_EMPTY) {
@@ -427,6 +429,24 @@ static inline const NnueAcc *nnue_sync(const Board *b)
     }
 
     return cur;
+}
+
+static inline const NnueAcc *nnue_sync(const Board *b)
+{
+    NnueAcc *cur = b->acc;
+    if (cur) {
+        if ((cur->dirty_w | cur->dirty_b) == 0) {
+            return cur;
+        }
+#ifdef __m68k__
+        if (cur->dirty_w == 1 && cur->dirty_b == 1 && cur > g_nnue_acc &&
+            (cur[-1].dirty_w | cur[-1].dirty_b) == 0 && cur->rk_pc == PC_EMPTY) {
+            nnue_apply_both_m68k(cur - 1, cur);
+            return cur;
+        }
+#endif
+    }
+    return nnue_sync_slow(b);
 }
 
 Score nnue_eval_board(const Board *b)
