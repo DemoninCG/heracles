@@ -243,9 +243,17 @@ int board_set_fen(Board *b, const char *fen)
     if (*p >= 'a' && *p <= 'h' && p[1] >= '1' && p[1] <= '8') {
         uint8_t f = (uint8_t)(p[0] - 'a');
         uint8_t r = (uint8_t)(p[1] - '1');
-        b->ep_sq = MAKE_SQ(f, r);
-        b->hash    ^= ZOB_EP[f];
-        b->hash_hi ^= ZOB_EP_HI[f];
+        uint8_t ep = MAKE_SQ(f, r);
+        uint8_t pawn_sq = (b->side == WHITE) ? (uint8_t)(ep - 16u) : (uint8_t)(ep + 16u);
+        uint8_t ep_cap = MAKE_PC(b->side, PT_PAWN);
+        if ((!SQ_OFFBOARD((uint8_t)(pawn_sq - 1u)) && b->sq[pawn_sq - 1u] == ep_cap) ||
+            (!SQ_OFFBOARD((uint8_t)(pawn_sq + 1u)) && b->sq[pawn_sq + 1u] == ep_cap)) {
+            b->ep_sq = ep;
+            b->hash    ^= ZOB_EP[f];
+            b->hash_hi ^= ZOB_EP_HI[f];
+        } else {
+            b->ep_sq = SQ_NONE;
+        }
         p += 2;
     } else {
         b->ep_sq = SQ_NONE;
@@ -784,11 +792,15 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
             list_move(b->pwlist[us], b->pidx, from, to);
             b->pawn_hash ^= et->zob;
             if (fl == MF_DBL_PAWN) {
-                b->ep_sq = (us == WHITE) ? (uint8_t)(from + 16u) : (uint8_t)(from - 16u);
-                {
-                    uint8_t ef_file = SQ_FILE(b->ep_sq);
-                    b->hash    ^= ZOB_EP[ef_file];
-                    b->hash_hi ^= ZOB_EP_HI[ef_file];
+                uint8_t ep_cap = MAKE_PC(them, PT_PAWN);
+                if ((!SQ_OFFBOARD((uint8_t)(to - 1u)) && b->sq[to - 1u] == ep_cap) ||
+                    (!SQ_OFFBOARD((uint8_t)(to + 1u)) && b->sq[to + 1u] == ep_cap)) {
+                    b->ep_sq = (us == WHITE) ? (uint8_t)(from + 16u) : (uint8_t)(from - 16u);
+                    {
+                        uint8_t ef_file = SQ_FILE(b->ep_sq);
+                        b->hash    ^= ZOB_EP[ef_file];
+                        b->hash_hi ^= ZOB_EP_HI[ef_file];
+                    }
                 }
             }
         } else {

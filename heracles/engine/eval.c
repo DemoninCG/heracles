@@ -277,6 +277,105 @@ static inline int32_t taper_sscore(SScore sc, int16_t w16)
     return (int32_t)eg + (((int32_t)diff * w16) >> 5);
 }
 
+static const uint8_t CMDIST64[64] = {
+    6, 5, 4, 3, 3, 4, 5, 6,
+    5, 4, 3, 2, 2, 3, 4, 5,
+    4, 3, 2, 1, 1, 2, 3, 4,
+    3, 2, 1, 0, 0, 1, 2, 3,
+    3, 2, 1, 0, 0, 1, 2, 3,
+    4, 3, 2, 1, 1, 2, 3, 4,
+    5, 4, 3, 2, 2, 3, 4, 5,
+    6, 5, 4, 3, 3, 4, 5, 6
+};
+
+/* Pawnless low-material endgame recognizer & mop-up (cold path: zero middlegame cost!) */
+static H_NOINLINE int eval_pawnless_endgame(const Board *b, Score *out_score)
+{
+    int wn = b->npcount[WHITE];
+    int bn = b->npcount[BLACK];
+    int winner, loser;
+    uint8_t wk64, bk64, lksq, wksq;
+
+    /* KK, KNK, KBK */
+    if (wn + bn <= 3) {
+        int c = (wn == 2) ? WHITE : BLACK;
+        if (wn + bn == 2) { *out_score = 0; return 1; }
+        {
+            uint8_t pt = PC_TYPE(b->sq[b->nplist[c][1]]);
+            if (pt == PT_KNIGHT || pt == PT_BISHOP) { *out_score = 0; return 1; }
+        }
+    }
+
+    /* K+minor vs K+minor (KNKN, KBKB, KBKN) -> dead draw */
+    if (wn == 2 && bn == 2) {
+        uint8_t wpt = PC_TYPE(b->sq[b->nplist[WHITE][1]]);
+        uint8_t bpt = PC_TYPE(b->sq[b->nplist[BLACK][1]]);
+        if ((wpt == PT_KNIGHT || wpt == PT_BISHOP) &&
+            (bpt == PT_KNIGHT || bpt == PT_BISHOP)) {
+            *out_score = 0;
+            return 1;
+        }
+    }
+
+    /* One side has ONLY a king -> KNNK draw, KBNK corner mop-up, or generic mop-up */
+    if (wn == 1 || bn == 1) {
+        int cnt, i, nn = 0, nb = 0, nr = 0, nq = 0;
+        uint8_t bsq = SQ_NONE;
+        int32_t sc;
+
+        winner = (bn == 1) ? WHITE : BLACK;
+        loser  = winner ^ 1;
+        cnt    = b->npcount[winner];
+        for (i = 1; i < cnt; i++) {
+            uint8_t sq = b->nplist[winner][i];
+            uint8_t pt = PC_TYPE(b->sq[sq]);
+            if (pt == PT_KNIGHT) nn++;
+            else if (pt == PT_BISHOP) { nb++; bsq = sq; }
+            else if (pt == PT_ROOK) nr++;
+            else if (pt == PT_QUEEN) nq++;
+        }
+
+        /* KNN vs K: dead draw (never steer into it!) */
+        if (nq == 0 && nr == 0 && nb == 0 && nn <= 2) {
+            *out_score = 0;
+            return 1;
+        }
+
+        wk64 = SQ64_TBL[b->nplist[winner][0]];
+        bk64 = SQ64_TBL[b->nplist[loser][0]];
+
+        /* KBN vs K: drive losing king to bishop-colored corner! */
+        if (nq == 0 && nr == 0 && nb == 1 && nn == 1) {
+            int light_sq = (((bsq >> 4) + (bsq & 7)) & 1) != 0;
+            int lf = bk64 & 7, lr = bk64 >> 3;
+            int d1, d2, cd;
+            if (light_sq) {
+                /* Light corners: a8 (0,7) and h1 (7,0) */
+                d1 = lf + (7 - lr);
+                d2 = (7 - lf) + lr;
+            } else {
+                /* Dark corners: a1 (0,0) and h8 (7,7) */
+                d1 = lf + lr;
+                d2 = (7 - lf) + (7 - lr);
+            }
+            cd = (d1 < d2) ? d1 : d2;
+            sc = 500 + 40 * (7 - cd) + 15 * (14 - (int)DIST64[wk64][bk64]);
+            *out_score = (b->side == winner) ? (Score)sc : (Score)(-sc);
+            return 1;
+        }
+
+        /* Generic lone-king mop-up (KQK, KRK, KBBK, etc.) */
+        wksq = wk64;
+        lksq = bk64;
+        sc = (int32_t)nq * 950 + (int32_t)nr * 500 + (int32_t)nb * 330 + (int32_t)nn * 300;
+        sc += (int32_t)CMDIST64[lksq] * 20 + (int32_t)(14 - (int)DIST64[wksq][lksq]) * 10;
+        *out_score = (b->side == winner) ? (Score)sc : (Score)(-sc);
+        return 1;
+    }
+
+    return 0;
+}
+
 Score eval_position(const Board *b)
 {
     PawnEntry *pe;
@@ -289,6 +388,12 @@ Score eval_position(const Board *b)
     if (b->npcount[WHITE] == 1 && b->npcount[BLACK] == 1 &&
         (b->pwcount[WHITE] + b->pwcount[BLACK] == 1)) {
         return probe_kpk(b);
+    }
+
+    /* 0b. Pawnless endgame recognizer (KNNK=0, KBNK corner mop-up, KQK/KRK mop-up) */
+    if ((b->pwcount[WHITE] | b->pwcount[BLACK]) == 0 && b->phase <= 6) {
+        Score eg_sc;
+        if (eval_pawnless_endgame(b, &eg_sc)) return eg_sc;
     }
 
     /* 1. O(1) Incremental SWAR PSQT + 64 KB Pawn Hash (~97.5% hit, ZERO loops!) */

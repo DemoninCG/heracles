@@ -109,15 +109,19 @@ void tt_store(uint32_t hash, uint16_t hash_hi, HMove move, Score score,
     if (b->e[0].key16 == hash_hi && TT_FLAG(&b->e[0]) != TT_NONE) {
         slot = &b->e[0];
         if (move == MV_NONE) move = slot->move;
-        /* Keep deeper exact entry if overwriting with shallower non-exact of same age */
-        if (flag != TT_EXACT && depth + 2 < slot->depth && TT_AGE(slot) == g_age) {
+        /* Protect deeper same-age entries (including against depth-0 qsearch TT_EXACT!) */
+        if (TT_AGE(slot) == g_age &&
+            ((flag == TT_EXACT && depth < slot->depth) ||
+             (flag != TT_EXACT && depth + 2 < slot->depth))) {
             slot->move = move;
             return;
         }
     } else if (b->e[1].key16 == hash_hi && TT_FLAG(&b->e[1]) != TT_NONE) {
         slot = &b->e[1];
         if (move == MV_NONE) move = slot->move;
-        if (flag != TT_EXACT && depth + 2 < slot->depth && TT_AGE(slot) == g_age) {
+        if (TT_AGE(slot) == g_age &&
+            ((flag == TT_EXACT && depth < slot->depth) ||
+             (flag != TT_EXACT && depth + 2 < slot->depth))) {
             slot->move = move;
             return;
         }

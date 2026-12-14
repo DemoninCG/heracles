@@ -3,6 +3,7 @@
 #include "movegen.h"
 #include "eval.h"
 #include "tt.h"
+#include "book.h"
 #include "search.h"
 
 #include <stdio.h>
@@ -183,9 +184,22 @@ int main(int argc, char **argv)
         if (len == 0) continue;
 
         if (strcmp(line, "uci") == 0) {
-            printf("id name Heracles 0.1\n");
+            printf("id name Heracles 1.1\n");
             printf("id author Corban + Antigravity\n");
             printf("uciok\n");
+            fflush(stdout);
+        } else if (strcmp(line, "eval") == 0) {
+            printf("eval %d\n", (int)eval_position(&b));
+            fflush(stdout);
+        } else if (strcmp(line, "book") == 0) {
+            HMove bm = book_probe(&b);
+            if (bm != MV_NONE) {
+                char mbuf[8];
+                move_to_str(bm, mbuf);
+                printf("book %s (hash=%08X:%04X)\n", mbuf, b.hash, b.hash_hi);
+            } else {
+                printf("book none (hash=%08X:%04X)\n", b.hash, b.hash_hi);
+            }
             fflush(stdout);
         } else if (strcmp(line, "isready") == 0) {
             printf("readyok\n");
@@ -229,6 +243,7 @@ int main(int argc, char **argv)
 
             while (tok) {
                 if (strcmp(tok, "depth") == 0 && (tok = strtok(NULL, " "))) depth = atoi(tok);
+                else if (strcmp(tok, "nodes") == 0 && (tok = strtok(NULL, " "))) lim.max_nodes = (uint32_t)strtoul(tok, NULL, 10);
                 else if (strcmp(tok, "movetime") == 0 && (tok = strtok(NULL, " "))) movetime = (uint32_t)atoi(tok);
                 else if (strcmp(tok, "wtime") == 0 && (tok = strtok(NULL, " "))) wtime = (uint32_t)atoi(tok);
                 else if (strcmp(tok, "btime") == 0 && (tok = strtok(NULL, " "))) btime = (uint32_t)atoi(tok);
@@ -239,6 +254,8 @@ int main(int argc, char **argv)
 
             if (depth > 0) {
                 lim.max_depth = depth;
+            } else if (lim.max_nodes > 0) {
+                /* node-limited search */
             } else if (movetime > 0) {
                 lim.soft_ticks = movetime;
                 lim.hard_ticks = movetime;
