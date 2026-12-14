@@ -9,8 +9,8 @@
 /* Expanded 0x88-native SWAR-32 L0 weights in RAM (128 KB for H=32).
  * Pre-doubled (2*w) so accumulator values are even byte offsets 0,2,...,126 into OUT_LUT! */
 static int32_t  g_nnue_w0[16][128][NNUE_H2];
-static uint8_t *g_nnue_wrow[16];
-static uint16_t g_nnue_sqoff[128];
+uint8_t        *g_nnue_wrow[16];
+uint16_t        g_nnue_sqoff[128];
 static int32_t  g_nnue_b0[NNUE_H2];
 
 #define W0_PTR(pc, sq) ((const int32_t *)(g_nnue_wrow[(pc)] + g_nnue_sqoff[(sq)]))
@@ -33,11 +33,20 @@ static const uint8_t NNUE_PHASE_BKT[25] = {
 static int g_nnue_ready = 0;
 
 #ifdef __m68k__
+#include <stddef.h>
+typedef char _chk_acc_sz[(sizeof(NnueAcc) == 144) ? 1 : -1];
+typedef char _chk_acc_b[(offsetof(NnueAcc, b) == 64) ? 1 : -1];
+typedef char _chk_acc_wx[(offsetof(NnueAcc, w_xor) == 128) ? 1 : -1];
+typedef char _chk_acc_dw[(offsetof(NnueAcc, dirty_w) == 130) ? 1 : -1];
+typedef char _chk_acc_pc[(offsetof(NnueAcc, mv_pc) == 132) ? 1 : -1];
+typedef char _chk_acc_cap[(offsetof(NnueAcc, cap_pc) == 136) ? 1 : -1];
+typedef char _chk_acc_rk[(offsetof(NnueAcc, rk_pc) == 138) ? 1 : -1];
 extern void nnue_upd_quiet_m68k(int32_t *dst, const int32_t *src,
                                 const int32_t *w_sub, const int32_t *w_add);
 extern void nnue_upd_cap_m68k(int32_t *dst, const int32_t *src,
                               const int32_t *w_sub1, const int32_t *w_add,
                               const int32_t *w_sub2);
+extern void nnue_apply_both_m68k(const NnueAcc *prev, NnueAcc *cur);
 extern int32_t nnue_eval_m68k(const int32_t *acc_us, const int32_t *acc_th,
                               const int16_t *lut_bkt, int32_t bias);
 #endif
@@ -321,6 +330,18 @@ static inline const NnueAcc *nnue_sync(const Board *b)
         nnue_refresh_slot(b, &g_nnue_acc[0]);
         return &g_nnue_acc[0];
     }
+
+#ifdef __m68k__
+    /* Fast path (~99%): both perspectives dirty==1 and parent clean (or both-dirty chain) */
+    if ((cur->dirty_w | cur->dirty_b) == 0) {
+        return cur;
+    }
+    if (cur->dirty_w == 1 && cur->dirty_b == 1 && cur > g_nnue_acc &&
+        cur[-1].dirty_w == 0 && cur[-1].dirty_b == 0 && cur->rk_pc == PC_EMPTY) {
+        nnue_apply_both_m68k(cur - 1, cur);
+        return cur;
+    }
+#endif
 
     if (cur->dirty_w) {
         NnueAcc *p = cur;

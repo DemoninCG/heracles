@@ -29,7 +29,7 @@ const uint8_t SQ64_TBL[128] = {
 const uint8_t PHASE_WT[8] = { 0, 0, 1, 1, 2, 4, 0, 0 };
 
 /* Linear material skip base (exact 1.57x export of MAT_BASE = {60, 215, 225, 330, 625}) */
-static const int16_t MAT_SKIP_PC[16] = {
+const int16_t MAT_SKIP_PC[16] = {
        0,   94,  338,  353,  518,  981,    0, 0,
        0,  -94, -338, -353, -518, -981,    0, 0
 };
@@ -39,13 +39,13 @@ const uint8_t PC_ATK_BIT[16] = {
     0, ATK_BP, ATK_N, ATK_B, ATK_R, ATK_Q, ATK_K, 0
 };
 
-static uint8_t CASTLE_MASK[128];
+uint8_t CASTLE_MASK[128];
 
 uint8_t DELTA_ATK[256];
 int8_t  DELTA_STEP[256];
 
 PcSqEntry PCSQ_TBL[16][128];
-static PcSqEntry *PCSQ_ROW[16];
+PcSqEntry *PCSQ_ROW[16];
 
 uint32_t ZOB_SIDE;
 uint16_t ZOB_SIDE_HI;
@@ -680,34 +680,54 @@ static inline void list_move(uint8_t *list, uint8_t *pidx, uint8_t from88, uint8
 #define B_NOINLINE
 #endif
 
-static B_NOINLINE void make_move_promo(Board *b, Undo *u, HMove m, uint8_t us,
-                                       uint8_t from, uint8_t to)
+#ifdef __m68k__
+/* Verify exact m68k struct offsets used by make_move_fast / unmake_move in m68k_hot.S */
+typedef char _chk_b_bcount[(offsetof(Board, bcount) == 308) ? 1 : -1];
+typedef char _chk_b_pidx[(offsetof(Board, pidx) == 310) ? 1 : -1];
+typedef char _chk_b_castle[(offsetof(Board, castle) == 439) ? 1 : -1];
+typedef char _chk_b_hm[(offsetof(Board, halfmove) == 441) ? 1 : -1];
+typedef char _chk_b_hash[(offsetof(Board, hash) == 442) ? 1 : -1];
+typedef char _chk_b_hhi[(offsetof(Board, hash_hi) == 446) ? 1 : -1];
+typedef char _chk_b_phash[(offsetof(Board, pawn_hash) == 448) ? 1 : -1];
+typedef char _chk_b_phase[(offsetof(Board, phase) == 452) ? 1 : -1];
+typedef char _chk_b_mat[(offsetof(Board, mat) == 454) ? 1 : -1];
+typedef char _chk_b_acc[(offsetof(Board, acc) == 456) ? 1 : -1];
+typedef char _chk_b_ply[(offsetof(Board, ply) == 460) ? 1 : -1];
+typedef char _chk_b_hhash[(offsetof(Board, hist_hash) == 462) ? 1 : -1];
+typedef char _chk_b_hhhi[(offsetof(Board, hist_hash_hi) == 2510) ? 1 : -1];
+typedef char _chk_u_side[(offsetof(Undo, saved_side) == 6) ? 1 : -1];
+typedef char _chk_u_hash[(offsetof(Undo, hash) == 10) ? 1 : -1];
+typedef char _chk_u_phash[(offsetof(Undo, pawn_hash) == 16) ? 1 : -1];
+typedef char _chk_u_mat[(offsetof(Undo, mat) == 22) ? 1 : -1];
+#endif
+
+B_NOINLINE void make_move_promo(Board *b, Undo *u, int m, int us, int from, int to)
 {
-    uint8_t ppt = MV_PROMO_PT(m);
-    uint8_t ppc = MAKE_PC(us, ppt);
+    uint8_t ppt = MV_PROMO_PT((HMove)m);
+    uint8_t ppc = MAKE_PC((uint8_t)us, ppt);
     uint8_t slot;
     const PcSqEntry *et = &PCSQ_TBL[ppc][to];
 
-    list_remove(b->pwlist[us], &b->pwcount[us], b->pidx, from, &u->promo_pidx);
+    list_remove(b->pwlist[us], &b->pwcount[us], b->pidx, (uint8_t)from, &u->promo_pidx);
     slot = b->npcount[us]++;
-    b->nplist[us][slot] = to;
+    b->nplist[us][slot] = (uint8_t)to;
     b->pidx[to] = slot;
 
     b->sq[to]   = ppc;
     b->hash    ^= et->zob;
     b->hash_hi ^= et->zob_hi;
     b->phase   += (int8_t)PHASE_WT[ppt];
-    b->mat      = (int16_t)(b->mat + MAT_SKIP_PC[ppc] - MAT_SKIP_PC[MAKE_PC(us, PT_PAWN)]);
+    b->mat      = (int16_t)(b->mat + MAT_SKIP_PC[ppc] - MAT_SKIP_PC[MAKE_PC((uint8_t)us, PT_PAWN)]);
     if (ppt == PT_BISHOP) b->bcount[us]++;
 }
 
-static B_NOINLINE void make_move_castle(Board *b, uint8_t us, uint8_t from, uint16_t fl)
+B_NOINLINE void make_move_castle(Board *b, int us, int from, int fl)
 {
     uint8_t rf, rt;
-    uint8_t rook = MAKE_PC(us, PT_ROOK);
+    uint8_t rook = MAKE_PC((uint8_t)us, PT_ROOK);
     const PcSqEntry *erf, *ert;
-    if (fl == MF_CASTLE_K) { rf = (uint8_t)(from + 3u); rt = (uint8_t)(from + 1u); }
-    else                   { rf = (uint8_t)(from - 4u); rt = (uint8_t)(from - 1u); }
+    if (fl == MF_CASTLE_K) { rf = (uint8_t)(from + 3); rt = (uint8_t)(from + 1); }
+    else                   { rf = (uint8_t)(from - 4); rt = (uint8_t)(from - 1); }
     erf = &PCSQ_TBL[rook][rf];
     ert = &PCSQ_TBL[rook][rt];
     b->sq[rf] = PC_EMPTY;
@@ -723,6 +743,7 @@ static B_NOINLINE void make_move_castle(Board *b, uint8_t us, uint8_t from, uint
     }
 }
 
+#ifndef __m68k__
 int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
 {
     uint8_t us    = b->side;
@@ -742,6 +763,7 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
     u->cap_sq     = (uint8_t)to;
     u->cap_idx    = 0;
     u->promo_pidx = 0;
+    u->saved_side = b->side;
     u->castle     = b->castle;
     u->ep_sq      = b->ep_sq;
     u->halfmove   = b->halfmove;
@@ -954,6 +976,12 @@ void unmake_move(Board *b, const Undo *u)
         }
     }
 }
+#else
+int make_move(Board *b, HMove m, Undo *u)
+{
+    return make_move_fast(b, m, u, 1);
+}
+#endif
 
 void make_null_move(Board *b, Undo *u)
 {
