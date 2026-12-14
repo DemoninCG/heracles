@@ -170,7 +170,11 @@ int main(int argc, char **argv)
                     HMove m = move_from_str(&b, mstr);
                     if (m != MV_NONE) {
                         printf("%08X %04X %04X\n", b.hash, (unsigned)b.hash_hi, (unsigned)m);
+                    } else {
+                        printf("NONE\n");
                     }
+                } else {
+                    printf("NONE\n");
                 }
             }
         }
