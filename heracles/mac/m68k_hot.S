@@ -827,245 +827,221 @@ movegen_tactical_q:
 
 
 | ============================================================================
-| SScore eval_nonpawns_m68k(const Board *b, int wf, int bf)
-|   4(%sp)  = const Board *b
-|   10(%sp) = int16 wf (white pawn file bitmask)
-|   14(%sp) = int16 bf (black pawn file bitmask)
-| Returns 32-bit SWAR SScore (White - Black) in %d0.
-| Matches C eval_nonpawns() bit-for-bit!
+| 68K-NNUE SWAR-32 + RAM-LUT MC68000 Assembly Kernels (H=32 -> 16 SWAR-32 longs)
 | ============================================================================
-	.globl	eval_nonpawns_m68k
-	.type	eval_nonpawns_m68k, @function
-eval_nonpawns_m68k:
-	move.l	4(%sp), %a1		| a1 = b
-	move.w	10(%sp), %d0		| d0.w = wf
-	move.w	14(%sp), %d1		| d1.w = bf
-	movem.l	%d2-%d7/%a2-%a4, -(%sp)
 
-	move.l	%a1, %a3		| a3 = b
-	lea	64(%a3), %a0		| a0 = b->sq
-	lea	g_np_weights, %a4	| a4 = &g_np_weights
-	move.l	%d0, %d6		| d6 = wf
-	move.l	%d1, %d5		| d5 = bf
-	moveq	#0, %d7			| d7 = SWAR sc
-	moveq	#0, %d0			| upper bits of d0 stay 0
-	moveq	#0, %d1			| upper bits of d1 stay 0
+| void nnue_upd_quiet_m68k(int32_t *dst, const int32_t *src,
+|                          const int32_t *w_sub, const int32_t *w_add)
+|   4(%sp)  = dst
+|   8(%sp)  = src
+|   12(%sp) = w_sub
+|   16(%sp) = w_add
+	.globl	nnue_upd_quiet_m68k
+	.type	nnue_upd_quiet_m68k, @function
+nnue_upd_quiet_m68k:
+	movem.l	%d2-%d7/%a2-%a3, -(%sp)	| 8 regs = 32 bytes
+	move.l	36(%sp), %a3		| a3 = dst
+	move.l	40(%sp), %a0		| a0 = src
+	move.l	44(%sp), %a1		| a1 = w_sub
+	move.l	48(%sp), %a2		| a2 = w_add
 
-	| ---- 1. White non-pawns ----
-	moveq	#0, %d4
-	move.b	288(%a3), %d4		| d4 = npcount[WHITE]
-	subq.w	#2, %d4
-	bmi.w	.enp_black
+	| Chunk 0: 8 SWAR-32 longs (16 neurons!)
+	movem.l	(%a0)+, %d0-%d7
+	sub.l	(%a1)+, %d0
+	sub.l	(%a1)+, %d1
+	sub.l	(%a1)+, %d2
+	sub.l	(%a1)+, %d3
+	sub.l	(%a1)+, %d4
+	sub.l	(%a1)+, %d5
+	sub.l	(%a1)+, %d6
+	sub.l	(%a1)+, %d7
+	add.l	(%a2)+, %d0
+	add.l	(%a2)+, %d1
+	add.l	(%a2)+, %d2
+	add.l	(%a2)+, %d3
+	add.l	(%a2)+, %d4
+	add.l	(%a2)+, %d5
+	add.l	(%a2)+, %d6
+	add.l	(%a2)+, %d7
+	movem.l	%d0-%d7, (%a3)
 
-	moveq	#0, %d2
-	move.b	272(%a3), %d2		| d2 = bk88 = nplist[BLACK][0]
-	lea	DIST88_4+128, %a2
-	sub.w	%d2, %a2		| a2 = DIST88_4 + 128 - bk88
-	lea	257(%a3), %a1		| a1 = &nplist[WHITE][1]
+	| Chunk 1: 8 SWAR-32 longs (16 neurons!)
+	movem.l	(%a0)+, %d0-%d7
+	sub.l	(%a1)+, %d0
+	sub.l	(%a1)+, %d1
+	sub.l	(%a1)+, %d2
+	sub.l	(%a1)+, %d3
+	sub.l	(%a1)+, %d4
+	sub.l	(%a1)+, %d5
+	sub.l	(%a1)+, %d6
+	sub.l	(%a1)+, %d7
+	add.l	(%a2)+, %d0
+	add.l	(%a2)+, %d1
+	add.l	(%a2)+, %d2
+	add.l	(%a2)+, %d3
+	add.l	(%a2)+, %d4
+	add.l	(%a2)+, %d5
+	add.l	(%a2)+, %d6
+	add.l	(%a2)+, %d7
+	movem.l	%d0-%d7, 32(%a3)
 
-.enp_w_loop:
-	move.b	(%a1)+, %d0		| d0.w = s (0..119)
-	move.b	(%a2, %d0.w), %d1	| d1.w = dist * 4 (0..28)
-	move.b	(%a0, %d0.w), %d2	| d2.b = pc (2=WN, 3=WB, 4=WR, 5=WQ)
-	subq.b	#3, %d2
-	blo.s	.enp_wn
-	beq.s	.enp_wb
-	subq.b	#1, %d2
-	beq.w	.enp_wr
+	movem.l	(%sp)+, %d2-%d7/%a2-%a3
+	rts
+	.size	nnue_upd_quiet_m68k, .-nnue_upd_quiet_m68k
 
-	| WQ (pc == 5)
-	add.l	96(%a4, %d1.w), %d7	| trop_q[dist]
-	cmp.b	#9, 15(%a0, %d0.w)	| sq[s + 15] == BP?
-	beq.s	.enp_wq_thr
-	cmp.b	#9, 17(%a0, %d0.w)	| sq[s + 17] == BP?
-	bne.s	.enp_w_next1
-.enp_wq_thr:
-	add.l	140(%a4), %d7		| threat_q
-.enp_w_next1:
-	dbra	%d4, .enp_w_loop
-	bra.w	.enp_black
 
-.enp_wn:
-	add.l	0(%a4, %d1.w), %d7	| trop_n[dist]
-	cmp.b	#9, 15(%a0, %d0.w)
-	beq.s	.enp_wn_thr
-	cmp.b	#9, 17(%a0, %d0.w)
-	bne.s	.enp_wn_out
-.enp_wn_thr:
-	add.l	128(%a4), %d7		| threat_n
-.enp_wn_out:
-	cmp.w	#0x30, %d0
-	blo.s	.enp_w_next1
-	cmp.w	#0x57, %d0
-	bhi.s	.enp_w_next1
-	cmp.b	#1, -17(%a0, %d0.w)	| sq[s - 17] == WP?
-	beq.s	.enp_wn_op
-	cmp.b	#1, -15(%a0, %d0.w)	| sq[s - 15] == WP?
-	bne.s	.enp_w_next1
-.enp_wn_op:
-	add.l	156(%a4), %d7		| knight_outpost
-	dbra	%d4, .enp_w_loop
-	bra.w	.enp_black
+| void nnue_upd_cap_m68k(int32_t *dst, const int32_t *src,
+|                        const int32_t *w_sub1, const int32_t *w_add,
+|                        const int32_t *w_sub2)
+|   4(%sp)  = dst
+|   8(%sp)  = src
+|   12(%sp) = w_sub1
+|   16(%sp) = w_add
+|   20(%sp) = w_sub2
+	.globl	nnue_upd_cap_m68k
+	.type	nnue_upd_cap_m68k, @function
+nnue_upd_cap_m68k:
+	movem.l	%d2-%d7/%a2-%a4, -(%sp)	| 9 regs = 36 bytes
+	move.l	40(%sp), %a3		| a3 = dst
+	move.l	44(%sp), %a0		| a0 = src
+	move.l	48(%sp), %a1		| a1 = w_sub1
+	move.l	52(%sp), %a2		| a2 = w_add
+	move.l	56(%sp), %a4		| a4 = w_sub2
 
-.enp_wb:
-	add.l	32(%a4, %d1.w), %d7	| trop_b[dist]
-	cmp.b	#9, 15(%a0, %d0.w)
-	beq.s	.enp_wb_thr
-	cmp.b	#9, 17(%a0, %d0.w)
-	bne.s	.enp_wb_out
-.enp_wb_thr:
-	add.l	132(%a4), %d7		| threat_b
-.enp_wb_out:
-	cmp.w	#0x30, %d0
-	blo.s	.enp_w_next
-	cmp.w	#0x57, %d0
-	bhi.s	.enp_w_next
-	cmp.b	#1, -17(%a0, %d0.w)
-	beq.s	.enp_wb_op
-	cmp.b	#1, -15(%a0, %d0.w)
-	bne.s	.enp_w_next
-.enp_wb_op:
-	add.l	160(%a4), %d7		| bishop_outpost
-	dbra	%d4, .enp_w_loop
-	bra.s	.enp_black
+	| Chunk 0: 8 SWAR-32 longs (16 neurons!)
+	movem.l	(%a0)+, %d0-%d7
+	sub.l	(%a1)+, %d0
+	sub.l	(%a1)+, %d1
+	sub.l	(%a1)+, %d2
+	sub.l	(%a1)+, %d3
+	sub.l	(%a1)+, %d4
+	sub.l	(%a1)+, %d5
+	sub.l	(%a1)+, %d6
+	sub.l	(%a1)+, %d7
+	add.l	(%a2)+, %d0
+	add.l	(%a2)+, %d1
+	add.l	(%a2)+, %d2
+	add.l	(%a2)+, %d3
+	add.l	(%a2)+, %d4
+	add.l	(%a2)+, %d5
+	add.l	(%a2)+, %d6
+	add.l	(%a2)+, %d7
+	sub.l	(%a4)+, %d0
+	sub.l	(%a4)+, %d1
+	sub.l	(%a4)+, %d2
+	sub.l	(%a4)+, %d3
+	sub.l	(%a4)+, %d4
+	sub.l	(%a4)+, %d5
+	sub.l	(%a4)+, %d6
+	sub.l	(%a4)+, %d7
+	movem.l	%d0-%d7, (%a3)
 
-.enp_wr:
-	add.l	64(%a4, %d1.w), %d7	| trop_r[dist]
-	cmp.b	#9, 15(%a0, %d0.w)
-	beq.s	.enp_wr_thr
-	cmp.b	#9, 17(%a0, %d0.w)
-	bne.s	.enp_wr_file
-.enp_wr_thr:
-	add.l	136(%a4), %d7		| threat_r
-.enp_wr_file:
-	move.w	%d0, %d2
-	and.w	#7, %d2
-	btst	%d2, %d6		| wf & fbit?
-	bne.s	.enp_wr_7th
-	btst	%d2, %d5		| bf & fbit?
-	bne.s	.enp_wr_semi
-	add.l	144(%a4), %d7		| rook_open
-	bra.s	.enp_wr_7th
-.enp_wr_semi:
-	add.l	148(%a4), %d7		| rook_semiopen
-.enp_wr_7th:
-	move.w	%d0, %d2
-	and.w	#0x70, %d2
-	cmp.w	#0x60, %d2
-	bne.s	.enp_w_next
-	add.l	152(%a4), %d7		| rook_7th
-.enp_w_next:
-	dbra	%d4, .enp_w_loop
+	| Chunk 1: 8 SWAR-32 longs (16 neurons!)
+	movem.l	(%a0)+, %d0-%d7
+	sub.l	(%a1)+, %d0
+	sub.l	(%a1)+, %d1
+	sub.l	(%a1)+, %d2
+	sub.l	(%a1)+, %d3
+	sub.l	(%a1)+, %d4
+	sub.l	(%a1)+, %d5
+	sub.l	(%a1)+, %d6
+	sub.l	(%a1)+, %d7
+	add.l	(%a2)+, %d0
+	add.l	(%a2)+, %d1
+	add.l	(%a2)+, %d2
+	add.l	(%a2)+, %d3
+	add.l	(%a2)+, %d4
+	add.l	(%a2)+, %d5
+	add.l	(%a2)+, %d6
+	add.l	(%a2)+, %d7
+	sub.l	(%a4)+, %d0
+	sub.l	(%a4)+, %d1
+	sub.l	(%a4)+, %d2
+	sub.l	(%a4)+, %d3
+	sub.l	(%a4)+, %d4
+	sub.l	(%a4)+, %d5
+	sub.l	(%a4)+, %d6
+	sub.l	(%a4)+, %d7
+	movem.l	%d0-%d7, 32(%a3)
 
-	| ---- 2. Black non-pawns ----
-.enp_black:
-	moveq	#0, %d4
-	move.b	289(%a3), %d4		| d4 = npcount[BLACK]
-	subq.w	#2, %d4
-	bmi.w	.enp_done
-
-	moveq	#0, %d2
-	move.b	256(%a3), %d2		| d2 = wk88 = nplist[WHITE][0]
-	lea	DIST88_4+128, %a2
-	sub.w	%d2, %a2		| a2 = DIST88_4 + 128 - wk88
-	lea	273(%a3), %a1		| a1 = &nplist[BLACK][1]
-
-.enp_b_loop:
-	move.b	(%a1)+, %d0		| d0.w = s (0..119)
-	move.b	(%a2, %d0.w), %d1	| d1.w = dist * 4 (0..28)
-	move.b	(%a0, %d0.w), %d2	| d2.b = pc (10=BN, 11=BB, 12=BR, 13=BQ)
-	cmp.b	#11, %d2
-	blo.s	.enp_bn
-	beq.s	.enp_bb
-	cmp.b	#12, %d2
-	beq.w	.enp_br
-
-	| BQ (pc == 13)
-	sub.l	96(%a4, %d1.w), %d7	| trop_q[dist]
-	cmp.b	#1, -17(%a0, %d0.w)	| sq[s - 17] == WP?
-	beq.s	.enp_bq_thr
-	cmp.b	#1, -15(%a0, %d0.w)	| sq[s - 15] == WP?
-	bne.s	.enp_b_next1
-.enp_bq_thr:
-	sub.l	140(%a4), %d7		| threat_q
-.enp_b_next1:
-	dbra	%d4, .enp_b_loop
-	bra.w	.enp_done
-
-.enp_bn:
-	sub.l	0(%a4, %d1.w), %d7	| trop_n[dist]
-	cmp.b	#1, -17(%a0, %d0.w)
-	beq.s	.enp_bn_thr
-	cmp.b	#1, -15(%a0, %d0.w)
-	bne.s	.enp_bn_out
-.enp_bn_thr:
-	sub.l	128(%a4), %d7		| threat_n
-.enp_bn_out:
-	cmp.w	#0x20, %d0
-	blo.s	.enp_b_next1
-	cmp.w	#0x47, %d0
-	bhi.s	.enp_b_next1
-	cmp.b	#9, 15(%a0, %d0.w)	| sq[s + 15] == BP?
-	beq.s	.enp_bn_op
-	cmp.b	#9, 17(%a0, %d0.w)	| sq[s + 17] == BP?
-	bne.s	.enp_b_next1
-.enp_bn_op:
-	sub.l	156(%a4), %d7		| knight_outpost
-	dbra	%d4, .enp_b_loop
-	bra.w	.enp_done
-
-.enp_bb:
-	sub.l	32(%a4, %d1.w), %d7	| trop_b[dist]
-	cmp.b	#1, -17(%a0, %d0.w)
-	beq.s	.enp_bb_thr
-	cmp.b	#1, -15(%a0, %d0.w)
-	bne.s	.enp_bb_out
-.enp_bb_thr:
-	sub.l	132(%a4), %d7		| threat_b
-.enp_bb_out:
-	cmp.w	#0x20, %d0
-	blo.s	.enp_b_next
-	cmp.w	#0x47, %d0
-	bhi.s	.enp_b_next
-	cmp.b	#9, 15(%a0, %d0.w)
-	beq.s	.enp_bb_op
-	cmp.b	#9, 17(%a0, %d0.w)
-	bne.s	.enp_b_next
-.enp_bb_op:
-	sub.l	160(%a4), %d7		| bishop_outpost
-	dbra	%d4, .enp_b_loop
-	bra.s	.enp_done
-
-.enp_br:
-	sub.l	64(%a4, %d1.w), %d7	| trop_r[dist]
-	cmp.b	#1, -17(%a0, %d0.w)
-	beq.s	.enp_br_thr
-	cmp.b	#1, -15(%a0, %d0.w)
-	bne.s	.enp_br_file
-.enp_br_thr:
-	sub.l	136(%a4), %d7		| threat_r
-.enp_br_file:
-	move.w	%d0, %d2
-	and.w	#7, %d2
-	btst	%d2, %d5		| bf & fbit?
-	bne.s	.enp_br_7th
-	btst	%d2, %d6		| wf & fbit?
-	bne.s	.enp_br_semi
-	sub.l	144(%a4), %d7		| rook_open
-	bra.s	.enp_br_7th
-.enp_br_semi:
-	sub.l	148(%a4), %d7		| rook_semiopen
-.enp_br_7th:
-	move.w	%d0, %d2
-	and.w	#0x70, %d2
-	cmp.w	#0x10, %d2
-	bne.s	.enp_b_next
-	sub.l	152(%a4), %d7		| rook_7th
-.enp_b_next:
-	dbra	%d4, .enp_b_loop
-
-.enp_done:
-	move.l	%d7, %d0
 	movem.l	(%sp)+, %d2-%d7/%a2-%a4
 	rts
-	.size	eval_nonpawns_m68k, .-eval_nonpawns_m68k
+	.size	nnue_upd_cap_m68k, .-nnue_upd_cap_m68k
+
+
+| int32_t nnue_eval_m68k(const int32_t *acc_us, const int32_t *acc_th,
+|                        const int16_t *lut_bkt, int32_t bias)
+|   4(%sp)  = acc_us (16 SWAR-32 longs = 32 pre-doubled neurons)
+|   8(%sp)  = acc_th (16 SWAR-32 longs = 32 pre-doubled neurons)
+|   12(%sp) = lut_bkt (64 x 128-byte rows of SCReLU int16_t)
+|   16(%sp) = bias (int32_t)
+| ZERO MULS! Uses ADDA.W into %a3 for single-instruction 16->32 sign-extended accumulate!
+	.globl	nnue_eval_m68k
+	.type	nnue_eval_m68k, @function
+nnue_eval_m68k:
+	movem.l	%d2-%d5/%a2-%a3, -(%sp)	| 6 regs = 24 bytes
+	move.l	28(%sp), %a0		| a0 = acc_us
+	move.l	32(%sp), %a2		| a2 = acc_th
+	move.l	36(%sp), %a1		| a1 = lut_bkt
+	lea	128(%a1), %a1		| a1 = lut_bkt + 128 (row 2k at -128, row 2k+1 at 0)
+	move.l	40(%sp), %a3		| a3 = 32-bit running sum = bias
+
+	moveq	#126, %d3		| d3.w = max even byte offset (63 * 2 = 126)
+	move.l	#0x00008000, %d4	| d4.l = SWAR borrow constant
+	move.w	#256, %d5		| d5.w = 2 rows = 256 bytes
+
+	| ---- Perspective 1: acc_us (16 SWAR-32 longs = 32 neurons) ----
+	moveq	#15, %d2
+.ne_loop1:
+	move.l	(%a0)+, %d0
+	tst.w	%d0
+	ble.s	.ne_hi1
+	cmp.w	%d3, %d0
+	ble.s	.ne_lo1_ok
+	move.w	%d3, %d0
+.ne_lo1_ok:
+	adda.w	-128(%a1, %d0.w), %a3
+.ne_hi1:
+	add.l	%d4, %d0
+	swap	%d0
+	tst.w	%d0
+	ble.s	.ne_next1
+	cmp.w	%d3, %d0
+	ble.s	.ne_hi1_ok
+	move.w	%d3, %d0
+.ne_hi1_ok:
+	adda.w	0(%a1, %d0.w), %a3
+.ne_next1:
+	adda.w	%d5, %a1
+	dbra	%d2, .ne_loop1
+
+	| ---- Perspective 2: acc_th (16 SWAR-32 longs = 32 neurons) ----
+	move.l	%a2, %a0
+	moveq	#15, %d2
+.ne_loop2:
+	move.l	(%a0)+, %d0
+	tst.w	%d0
+	ble.s	.ne_hi2
+	cmp.w	%d3, %d0
+	ble.s	.ne_lo2_ok
+	move.w	%d3, %d0
+.ne_lo2_ok:
+	adda.w	-128(%a1, %d0.w), %a3
+.ne_hi2:
+	add.l	%d4, %d0
+	swap	%d0
+	tst.w	%d0
+	ble.s	.ne_next2
+	cmp.w	%d3, %d0
+	ble.s	.ne_hi2_ok
+	move.w	%d3, %d0
+.ne_hi2_ok:
+	adda.w	0(%a1, %d0.w), %a3
+.ne_next2:
+	adda.w	%d5, %a1
+	dbra	%d2, .ne_loop2
+
+	move.l	%a3, %d0
+	movem.l	(%sp)+, %d2-%d5/%a2-%a3
+	rts
+	.size	nnue_eval_m68k, .-nnue_eval_m68k

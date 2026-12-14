@@ -1,6 +1,7 @@
 #include "board.h"
 #include "eval.h"
 #include "movegen.h"
+#include "nnue.h"
 #include <string.h>
 
 const uint8_t SQ88_TBL[64] = {
@@ -26,6 +27,12 @@ const uint8_t SQ64_TBL[128] = {
 };
 
 const uint8_t PHASE_WT[8] = { 0, 0, 1, 1, 2, 4, 0, 0 };
+
+/* Linear material skip base (exact 1.57x export of MAT_BASE = {60, 215, 225, 330, 625}) */
+static const int16_t MAT_SKIP_PC[16] = {
+       0,   94,  338,  353,  518,  981,    0, 0,
+       0,  -94, -338, -353, -518, -981,    0, 0
+};
 
 const uint8_t PC_ATK_BIT[16] = {
     0, ATK_WP, ATK_N, ATK_B, ATK_R, ATK_Q, ATK_K, 0,
@@ -129,9 +136,7 @@ void board_init_tables(void)
             uint8_t sq88 = SQ88_TBL[s];
             PCSQ_TBL[pc][sq88].zob    = rng32();
             PCSQ_TBL[pc][sq88].zob_hi = (uint16_t)(rng32() & 0xFFFFu);
-            PCSQ_TBL[pc][sq88].psqt   = 0;
-            PCSQ_TBL[pc][sq88].pad1   = 0;
-            PCSQ_TBL[pc][sq88].pad2   = 0;
+            PCSQ_TBL[pc][sq88].pad    = 0;
         }
     }
     ZOB_SIDE    = rng32();
@@ -157,6 +162,7 @@ void board_clear(Board *b)
         b->sq[SQ88_TBL[i]] = PC_EMPTY;
     }
     b->ep_sq = SQ_NONE;
+    b->nnue_ply = -1;
 }
 
 static void add_piece(Board *b, uint8_t pc, uint8_t sq88)
@@ -193,8 +199,8 @@ static void add_piece(Board *b, uint8_t pc, uint8_t sq88)
 
     b->hash    ^= e->zob;
     b->hash_hi ^= e->zob_hi;
-    b->psqt    += e->psqt;
     b->phase   += (int8_t)PHASE_WT[pt];
+    b->mat      = (int16_t)(b->mat + MAT_SKIP_PC[pc]);
 }
 
 int board_set_fen(Board *b, const char *fen)
@@ -690,8 +696,8 @@ static B_NOINLINE void make_move_promo(Board *b, Undo *u, HMove m, uint8_t us,
     b->sq[to]   = ppc;
     b->hash    ^= et->zob;
     b->hash_hi ^= et->zob_hi;
-    b->psqt    += et->psqt;
     b->phase   += (int8_t)PHASE_WT[ppt];
+    b->mat      = (int16_t)(b->mat + MAT_SKIP_PC[ppc] - MAT_SKIP_PC[MAKE_PC(us, PT_PAWN)]);
     if (ppt == PT_BISHOP) b->bcount[us]++;
 }
 
@@ -709,7 +715,12 @@ static B_NOINLINE void make_move_castle(Board *b, uint8_t us, uint8_t from, uint
     list_move(b->nplist[us], b->pidx, rf, rt);
     b->hash    ^= erf->zob ^ ert->zob;
     b->hash_hi ^= erf->zob_hi ^ ert->zob_hi;
-    b->psqt    += ert->psqt - erf->psqt;
+    if (b->nnue_ply >= 0) {
+        NnueAcc *acc = &g_nnue_acc[b->nnue_ply];
+        acc->rk_pc   = rook;
+        acc->rk_from = rf;
+        acc->rk_to   = rt;
+    }
 }
 
 int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
@@ -728,17 +739,29 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
     /* Save undo state */
     u->move       = m;
     u->captured   = PC_EMPTY;
-    u->cap_sq     = to;
+    u->cap_sq     = (uint8_t)to;
     u->cap_idx    = 0;
     u->promo_pidx = 0;
     u->castle     = b->castle;
     u->ep_sq      = b->ep_sq;
     u->halfmove   = b->halfmove;
+    u->phase      = b->phase;
+    u->mat        = b->mat;
     u->hash       = b->hash;
     u->hash_hi    = b->hash_hi;
     u->pawn_hash  = b->pawn_hash;
-    u->psqt       = b->psqt;
-    u->phase      = b->phase;
+
+    /* Lazy NNUE delta push (zero arithmetic until eval is actually called!) */
+    if (b->nnue_ply >= 0) {
+        NnueAcc *acc = &g_nnue_acc[++b->nnue_ply];
+        acc->dirty    = (pt == PT_KING && ((from ^ to) & 4)) ? 2u : 1u;
+        acc->mv_pc    = pc;
+        acc->mv_from  = (uint8_t)from;
+        acc->mv_to_pc = pc;
+        acc->mv_to    = (uint8_t)to;
+        acc->cap_pc   = PC_EMPTY;
+        acc->rk_pc    = PC_EMPTY;
+    }
 
     /* Clear old EP */
     if (b->ep_sq != SQ_NONE) {
@@ -764,18 +787,23 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
         ec  = &PCSQ_ROW[cap][csq];
 
         u->captured = cap;
+        if (b->nnue_ply >= 0) {
+            NnueAcc *acc = &g_nnue_acc[b->nnue_ply];
+            acc->cap_pc = cap;
+            acc->cap_sq = (uint8_t)csq;
+        }
         b->sq[csq] = PC_EMPTY;
         if (cpt == PT_PAWN) {
-            list_remove(b->pwlist[them], &b->pwcount[them], b->pidx, csq, &u->cap_idx);
+            list_remove(b->pwlist[them], &b->pwcount[them], b->pidx, (uint8_t)csq, &u->cap_idx);
             b->pawn_hash ^= ec->zob;
         } else {
-            list_remove(b->nplist[them], &b->npcount[them], b->pidx, csq, &u->cap_idx);
+            list_remove(b->nplist[them], &b->npcount[them], b->pidx, (uint8_t)csq, &u->cap_idx);
             b->phase -= (int8_t)PHASE_WT[cpt];
             if (cpt == PT_BISHOP) b->bcount[them]--;
         }
         b->hash    ^= ec->zob;
         b->hash_hi ^= ec->zob_hi;
-        b->psqt    -= ec->psqt;
+        b->mat      = (int16_t)(b->mat - MAT_SKIP_PC[cap]);
         b->halfmove = 0;
     }
 
@@ -783,7 +811,6 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
     b->sq[from] = PC_EMPTY;
     b->hash    ^= ef->zob;
     b->hash_hi ^= ef->zob_hi;
-    b->psqt    -= ef->psqt;
 
     if (pt == PT_PAWN) {
         b->halfmove = 0;
@@ -793,14 +820,16 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
     /* Place piece at destination (or promoted piece) */
     if (MV_IS_PROMO(m)) {
         make_move_promo(b, u, m, us, (uint8_t)from, (uint8_t)to);
+        if (b->nnue_ply >= 0) {
+            g_nnue_acc[b->nnue_ply].mv_to_pc = b->sq[to];
+        }
     } else {
         et = &prow[to];
         b->sq[to]   = pc;
         b->hash    ^= et->zob;
         b->hash_hi ^= et->zob_hi;
-        b->psqt    += et->psqt;
         if (pt == PT_PAWN) {
-            list_move(b->pwlist[us], b->pidx, from, to);
+            list_move(b->pwlist[us], b->pidx, (uint8_t)from, (uint8_t)to);
             b->pawn_hash ^= et->zob;
             if (fl == MF_DBL_PAWN) {
                 uint8_t ep_cap = MAKE_PC(them, PT_PAWN);
@@ -815,9 +844,9 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
                 }
             }
         } else {
-            list_move(b->nplist[us], b->pidx, from, to);
+            list_move(b->nplist[us], b->pidx, (uint8_t)from, (uint8_t)to);
             if (fl == MF_CASTLE_K || fl == MF_CASTLE_Q) {
-                make_move_castle(b, us, from, fl);
+                make_move_castle(b, us, (uint8_t)from, fl);
             }
         }
     }
@@ -871,15 +900,16 @@ void unmake_move(Board *b, const Undo *u)
     uint16_t fl   = MV_FLAGS(m);
 
     b->ply--;
+    if (b->nnue_ply > 0) b->nnue_ply--;
     b->side      = us;
     b->castle    = u->castle;
     b->ep_sq     = u->ep_sq;
     b->halfmove  = u->halfmove;
+    b->phase     = u->phase;
+    b->mat       = u->mat;
     b->hash      = u->hash;
     b->hash_hi   = u->hash_hi;
     b->pawn_hash = u->pawn_hash;
-    b->psqt      = u->psqt;
-    b->phase     = u->phase;
 
     if (MV_IS_PROMO(m)) {
         if (MV_PROMO_PT(m) == PT_BISHOP) b->bcount[us]--;
@@ -990,6 +1020,7 @@ HMove move_from_str(const Board *b, const char *str)
     int n, i;
     char tmp[8];
     Board copy = *b;
+    copy.nnue_ply = -1;
     n = movegen_all(&copy, list);
     for (i = 0; i < n; i++) {
         Undo u;

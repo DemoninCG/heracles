@@ -3,13 +3,11 @@
 
 #include "types.h"
 
-/* Merged 16-byte Piece-Square entry (exact power-of-2 stride = 16 bytes for shift-only indexing!) */
+/* Compact 8-byte Zobrist entry (exact power-of-2 stride = 8 bytes for shift-only indexing!) */
 typedef struct {
     uint32_t zob;
-    SScore   psqt;
     uint16_t zob_hi;
-    uint16_t pad1;
-    uint32_t pad2;
+    uint16_t pad;
 } PcSqEntry;
 
 typedef struct {
@@ -21,11 +19,11 @@ typedef struct {
     uint8_t  castle;
     uint8_t  ep_sq;
     uint8_t  halfmove;
+    int8_t   phase;
+    int16_t  mat;
     uint32_t hash;
     uint16_t hash_hi;
     uint32_t pawn_hash;
-    SScore   psqt;
-    int8_t   phase;
 } Undo;
 
 typedef struct {
@@ -47,8 +45,9 @@ typedef struct {
     uint32_t hash;          /* lower 32 bits of 48-bit Zobrist hash */
     uint16_t hash_hi;       /* upper 16 bits of 48-bit Zobrist hash */
     uint32_t pawn_hash;     /* 32-bit pawn Zobrist hash */
-    SScore   psqt;          /* incremental SWAR (mg, eg) material+PSQT score (White - Black) */
     int8_t   phase;         /* incremental game phase (0..24) */
+    int16_t  mat;           /* incremental linear material balance (White - Black) */
+    int16_t  nnue_ply;      /* active lazy NNUE accumulator ply, or -1 if disabled */
 
     uint16_t ply;           /* total plies from game start (for repetition) */
     uint32_t hist_hash[MAX_GAME_HIST];
