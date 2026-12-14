@@ -22,7 +22,7 @@
 #include <omp.h>
 
 #define MAX_PIECES 32
-#define N_BUCKETS  8
+#define MAX_BUCKETS 16
 #define QA         64       /* int8_t weight scale: 1.0 -> 64, range [-1.984, +1.984] */
 #define QA_MAX     63       /* RAM-LUT entries 0..63 (64 int16_t = 128 bytes/neuron!) */
 #define QB         64       /* output weight scale */
@@ -54,18 +54,26 @@ static Position *g_pos = NULL;
 static size_t    g_npos = 0;
 static size_t    g_ntrain = 0;
 
-/* King bucket mapping on mirrored square (file 0..3, rank 0..7) */
-static inline int king_bucket(int sq_m, int n_kb)
+/* King bucket mapping:
+ * kb_mode 0: own king zone (K=2 castled vs center/active; K=4 2x2)
+ * kb_mode 1: oppwing (K=2 same-wing vs opposite-wing: (wk&4) != (bk&4))
+ * kb_mode 2: zone_opp (K=4: (own_king_center << 1) | opp_wing) */
+static inline int king_bucket(int sq_m, int opp_wing, int n_kb, int kb_mode)
 {
     if (n_kb <= 1) return 0;
     int f = sq_m & 7;
     int r = sq_m >> 3;
+    if (kb_mode == 1) {
+        return opp_wing;
+    }
+    if (kb_mode == 2 && n_kb == 4) {
+        int kc = (f <= 2 && r <= 1) ? 0 : 1;
+        return (kc << 1) | opp_wing;
+    }
     if (n_kb == 2) {
-        /* Bucket 0: castled/wing back ranks (f <= 2 && r <= 1), Bucket 1: center/active */
         return (f <= 2 && r <= 1) ? 0 : 1;
     }
     if (n_kb == 4) {
-        /* 4 buckets: (r <= 1 vs r >= 2) x (f <= 1 vs f >= 2) */
         int rb = (r <= 1) ? 0 : 1;
         int fb = (f <= 1) ? 0 : 1;
         return (rb << 1) | fb;
@@ -73,7 +81,7 @@ static inline int king_bucket(int sq_m, int n_kb)
     return 0;
 }
 
-static int parse_epd_line(const char *line, Position *out, int mirror, int n_kb, float sample_weight)
+static int parse_epd_line(const char *line, Position *out, int mirror, int n_kb, int kb_mode, int out_oppwing, float sample_weight)
 {
     uint8_t sqs[MAX_PIECES];
     uint8_t pcs[MAX_PIECES];
@@ -135,8 +143,9 @@ static int parse_epd_line(const char *line, Position *out, int mirror, int n_kb,
 
     int w_flip = (mirror && ((wk & 7) >= 4)) ? 7 : 0;
     int b_flip = (mirror && ((bk & 7) >= 4)) ? 7 : 0;
-    int w_kb   = king_bucket(wk ^ w_flip, n_kb);
-    int b_kb   = king_bucket((bk ^ 56) ^ b_flip, n_kb);
+    int opp_wing = (((wk & 4) != (bk & 4)) ? 1 : 0);
+    int w_kb   = king_bucket(wk ^ w_flip, opp_wing, n_kb, kb_mode);
+    int b_kb   = king_bucket((bk ^ 56) ^ b_flip, opp_wing, n_kb, kb_mode);
     int mat_w  = 0;
 
     for (int i = 0; i < nf; i++) {
@@ -153,7 +162,12 @@ static int parse_epd_line(const char *line, Position *out, int mirror, int n_kb,
     if (phase > 24) phase = 24;
     out->nf     = (uint8_t)nf;
     out->stm    = (uint8_t)stm;
-    out->bucket = PHASE_TO_BKT[phase];
+    {
+        int pb = PHASE_TO_BKT[phase];
+        if (out_oppwing == 1) pb += opp_wing * 8;
+        else if (out_oppwing == 2 && pb >= 4 && opp_wing) pb += 4;
+        out->bucket = (uint8_t)pb;
+    }
     out->mat_w  = (int16_t)mat_w;
     out->target = target;
     out->weight = sample_weight;
@@ -172,29 +186,37 @@ static inline float randf(void) { return (float)((xorshift64() >> 40) * (1.0 / 1
 
 typedef struct {
     int n_kb;
+    int kb_mode;
+    int n_buckets;
+    int factorized;
     int H;
     int n_feat;    /* n_kb * 768 */
     int use_psqt;
     int mirror;
     int mat_skip;
 
-    float *w0;     /* [n_feat * H] */
+    float *w0;     /* [n_feat * H] (or delta if factorized) */
+    float *w0_sh;  /* [768 * H] shared base if factorized */
     float *b0;     /* [H] */
-    float *w1;     /* [N_BUCKETS * 2 * H] */
-    float *b1;     /* [N_BUCKETS] */
-    float *psqt;   /* [n_feat * N_BUCKETS] if use_psqt */
+    float *w1;     /* [n_buckets * 2 * H] */
+    float *b1;     /* [n_buckets] */
+    float *psqt;   /* [n_feat * n_buckets] if use_psqt */
 
     /* Adam moments */
     float *m_w0, *v_w0;
+    float *m_w0_sh, *v_w0_sh;
     float *m_b0, *v_b0;
     float *m_w1, *v_w1;
     float *m_b1, *v_b1;
     float *m_psqt, *v_psqt;
 } Net;
 
-static void net_init(Net *net, int n_kb, int H, int use_psqt, int mirror, int mat_skip)
+static void net_init(Net *net, int n_kb, int kb_mode, int n_buckets, int factorized, int H, int use_psqt, int mirror, int mat_skip)
 {
     net->n_kb = n_kb;
+    net->kb_mode = kb_mode;
+    net->n_buckets = n_buckets;
+    net->factorized = (factorized && n_kb > 1) ? 1 : 0;
     net->H = H;
     net->n_feat = n_kb * 768;
     net->use_psqt = use_psqt;
@@ -202,21 +224,30 @@ static void net_init(Net *net, int n_kb, int H, int use_psqt, int mirror, int ma
     net->mat_skip = mat_skip;
 
     size_t sz_w0 = (size_t)net->n_feat * H;
-    size_t sz_w1 = (size_t)N_BUCKETS * 2 * H;
-    size_t sz_pq = (size_t)net->n_feat * N_BUCKETS;
+    size_t sz_sh = (size_t)768 * H;
+    size_t sz_w1 = (size_t)n_buckets * 2 * H;
+    size_t sz_pq = (size_t)net->n_feat * n_buckets;
 
     net->w0 = calloc(sz_w0, sizeof(float));
     net->b0 = calloc(H, sizeof(float));
     net->w1 = calloc(sz_w1, sizeof(float));
-    net->b1 = calloc(N_BUCKETS, sizeof(float));
+    net->b1 = calloc(n_buckets, sizeof(float));
     net->m_w0 = calloc(sz_w0, sizeof(float));
     net->v_w0 = calloc(sz_w0, sizeof(float));
     net->m_b0 = calloc(H, sizeof(float));
     net->v_b0 = calloc(H, sizeof(float));
     net->m_w1 = calloc(sz_w1, sizeof(float));
     net->v_w1 = calloc(sz_w1, sizeof(float));
-    net->m_b1 = calloc(N_BUCKETS, sizeof(float));
-    net->v_b1 = calloc(N_BUCKETS, sizeof(float));
+    net->m_b1 = calloc(n_buckets, sizeof(float));
+    net->v_b1 = calloc(n_buckets, sizeof(float));
+
+    if (net->factorized) {
+        net->w0_sh   = calloc(sz_sh, sizeof(float));
+        net->m_w0_sh = calloc(sz_sh, sizeof(float));
+        net->v_w0_sh = calloc(sz_sh, sizeof(float));
+    } else {
+        net->w0_sh = net->m_w0_sh = net->v_w0_sh = NULL;
+    }
 
     if (use_psqt) {
         net->psqt   = calloc(sz_pq, sizeof(float));
@@ -227,8 +258,11 @@ static void net_init(Net *net, int n_kb, int H, int use_psqt, int mirror, int ma
     }
 
     float s0 = 1.0f / sqrtf(32.0f);
-    for (size_t i = 0; i < sz_w0; i++) {
-        net->w0[i] = (randf() * 2.0f - 1.0f) * s0;
+    if (net->factorized) {
+        for (size_t i = 0; i < sz_sh; i++) net->w0_sh[i] = (randf() * 2.0f - 1.0f) * s0;
+        /* deltas start at 0 so shared base learns immediately! */
+    } else {
+        for (size_t i = 0; i < sz_w0; i++) net->w0[i] = (randf() * 2.0f - 1.0f) * s0;
     }
     float s1 = 1.0f / sqrtf((float)(2 * H));
     for (size_t i = 0; i < sz_w1; i++) {
@@ -238,8 +272,9 @@ static void net_init(Net *net, int n_kb, int H, int use_psqt, int mirror, int ma
 
 static void net_free(Net *net)
 {
-    free(net->w0); free(net->b0); free(net->w1); free(net->b1);
-    free(net->m_w0); free(net->v_w0); free(net->m_b0); free(net->v_b0);
+    free(net->w0); free(net->w0_sh); free(net->b0); free(net->w1); free(net->b1);
+    free(net->m_w0); free(net->v_w0); free(net->m_w0_sh); free(net->v_w0_sh);
+    free(net->m_b0); free(net->v_b0);
     free(net->m_w1); free(net->v_w1); free(net->m_b1); free(net->v_b1);
     free(net->psqt); free(net->m_psqt); free(net->v_psqt);
 }
@@ -266,6 +301,8 @@ static double eval_mse_float(const Net *net, size_t start, size_t end)
     double sum_sq = 0.0;
     int H = net->H;
     int use_psqt = net->use_psqt;
+    int nb = net->n_buckets;
+    int fact = net->factorized;
 
     #pragma omp parallel for reduction(+:sum_sq) schedule(static)
     for (size_t idx = start; idx < end; idx++) {
@@ -284,13 +321,22 @@ static double eval_mse_float(const Net *net, size_t start, size_t end)
         for (int i = 0; i < nf; i++) {
             const float *wu = &net->w0[(size_t)f_us[i] * H];
             const float *wt = &net->w0[(size_t)f_th[i] * H];
-            for (int j = 0; j < H; j++) {
-                acc_us[j] += wu[j];
-                acc_th[j] += wt[j];
+            if (fact) {
+                const float *su = &net->w0_sh[(size_t)(f_us[i] % 768) * H];
+                const float *st = &net->w0_sh[(size_t)(f_th[i] % 768) * H];
+                for (int j = 0; j < H; j++) {
+                    acc_us[j] += wu[j] + su[j];
+                    acc_th[j] += wt[j] + st[j];
+                }
+            } else {
+                for (int j = 0; j < H; j++) {
+                    acc_us[j] += wu[j];
+                    acc_th[j] += wt[j];
+                }
             }
             if (use_psqt) {
-                pq_out += net->psqt[(size_t)f_us[i] * N_BUCKETS + bkt]
-                        - net->psqt[(size_t)f_th[i] * N_BUCKETS + bkt];
+                pq_out += net->psqt[(size_t)f_us[i] * nb + bkt]
+                        - net->psqt[(size_t)f_th[i] * nb + bkt];
             }
         }
 
@@ -320,24 +366,34 @@ static double eval_mse_float(const Net *net, size_t start, size_t end)
     return sum_sq / (double)(end - start);
 }
 
+static inline float net_w0_eff(const Net *net, int feat, int j)
+{
+    float v = net->w0[(size_t)feat * net->H + j];
+    if (net->factorized) v += net->w0_sh[(size_t)(feat % 768) * net->H + j];
+    return v;
+}
+
 /* Exact 68000 integer + RAM-LUT quantized MSE verification! */
 static double eval_mse_quant(const Net *net, size_t start, size_t end, int w0_bits)
 {
     int H = net->H;
     int n_feat = net->n_feat;
+    int nb = net->n_buckets;
     int max_q = (1 << (w0_bits - 1)) - 1;
     int8_t *qw0 = malloc((size_t)n_feat * H);
     int16_t *qb0 = malloc((size_t)H * sizeof(int16_t));
-    int16_t *lut = malloc((size_t)N_BUCKETS * 2 * H * 64 * sizeof(int16_t));
-    int16_t *qb1 = malloc(N_BUCKETS * sizeof(int16_t));
-    int16_t *qpsqt = net->use_psqt ? malloc((size_t)n_feat * N_BUCKETS * sizeof(int16_t)) : NULL;
+    int16_t *lut = malloc((size_t)nb * 2 * H * 64 * sizeof(int16_t));
+    int16_t *qb1 = malloc((size_t)nb * sizeof(int16_t));
+    int16_t *qpsqt = net->use_psqt ? malloc((size_t)n_feat * nb * sizeof(int16_t)) : NULL;
 
-    /* Quantize L0 to int8_t with scale QA=64 (optionally clipped to w0_bits) */
-    for (size_t i = 0; i < (size_t)n_feat * H; i++) {
-        int q = (int)lrintf(net->w0[i] * QA);
-        if (q > max_q) q = max_q;
-        if (q < -max_q) q = -max_q;
-        qw0[i] = (int8_t)q;
+    /* Quantize merged L0 to int8_t with scale QA=64 (optionally clipped to w0_bits) */
+    for (int f = 0; f < n_feat; f++) {
+        for (int j = 0; j < H; j++) {
+            int q = (int)lrintf(net_w0_eff(net, f, j) * QA);
+            if (q > max_q) q = max_q;
+            if (q < -max_q) q = -max_q;
+            qw0[(size_t)f * H + j] = (int8_t)q;
+        }
     }
     for (int j = 0; j < H; j++) {
         int q = (int)lrintf(net->b0[j] * QA);
@@ -347,7 +403,7 @@ static double eval_mse_quant(const Net *net, size_t start, size_t end, int w0_bi
     }
     /* Quantize output weights into 68000 RAM-LUT directly in 1/16th centipawn units!
      * Each entry is round(w1 * (q / QA)^2 * EVAL_SCALE * 16), summed then >> 4 = exact cp! */
-    for (int b = 0; b < N_BUCKETS; b++) {
+    for (int b = 0; b < nb; b++) {
         qb1[b] = (int16_t)lrintf(net->b1[b] * EVAL_SCALE * 16.0f);
         for (int n = 0; n < 2 * H; n++) {
             float w = net->w1[(size_t)b * 2 * H + n];
@@ -363,7 +419,7 @@ static double eval_mse_quant(const Net *net, size_t start, size_t end, int w0_bi
         }
     }
     if (net->use_psqt) {
-        for (size_t i = 0; i < (size_t)n_feat * N_BUCKETS; i++) {
+        for (size_t i = 0; i < (size_t)n_feat * nb; i++) {
             int iv = (int)lrintf(net->psqt[i] * 0.5f * EVAL_SCALE * 16.0f);
             if (iv > 30000) iv = 30000;
             if (iv < -30000) iv = -30000;
@@ -394,8 +450,8 @@ static double eval_mse_quant(const Net *net, size_t start, size_t end, int w0_bi
                 acc_th[j] += wt[j];
             }
             if (qpsqt) {
-                sum += qpsqt[(size_t)f_us[i] * N_BUCKETS + bkt]
-                     - qpsqt[(size_t)f_th[i] * N_BUCKETS + bkt];
+                sum += qpsqt[(size_t)f_us[i] * nb + bkt]
+                     - qpsqt[(size_t)f_th[i] * nb + bkt];
             }
         }
         const int16_t *lut_u = &lut[(size_t)bkt * 2 * H * 64];
@@ -438,7 +494,7 @@ static double estimate_entropy_bytes(const Net *net, int w0_bits)
                 if (pt == 0 && (sq < 8 || sq >= 56)) continue; /* pawns never on rank 1/8 */
                 int f = kb * 768 + pc * 64 + sq;
                 for (int j = 0; j < H; j++) {
-                    int q = (int)lrintf(net->w0[(size_t)f * H + j] * QA);
+                    int q = (int)lrintf(net_w0_eff(net, f, j) * QA);
                     if (q > max_q) q = max_q;
                     if (q < -max_q) q = -max_q;
                     counts[(uint8_t)(int8_t)q]++;
@@ -461,14 +517,38 @@ static void save_model_bin(const Net *net, const char *path)
 {
     FILE *fp = fopen(path, "wb");
     if (!fp) { perror("fopen"); return; }
-    int32_t hdr[5] = { 0x484E4E33, net->n_kb, net->H, net->use_psqt, net->mirror };
-    fwrite(hdr, sizeof(int32_t), 5, fp);
-    fwrite(net->w0, sizeof(float), (size_t)net->n_feat * net->H, fp);
+    /* Header: magic, n_kb, H, use_psqt (or flags), mirror;
+     * Keep magic 0x484E4E33 for standard 8-bucket models, use 0x484E4E34 for extended (kb_mode/n_buckets) */
+    int nb = net->n_buckets;
+    if (net->kb_mode == 0 && nb == 8) {
+        int32_t hdr[5] = { 0x484E4E33, net->n_kb, net->H, net->use_psqt, net->mirror };
+        fwrite(hdr, sizeof(int32_t), 5, fp);
+    } else {
+        int32_t hdr[7] = { 0x484E4E34, net->n_kb, net->H, net->use_psqt, net->mirror, net->kb_mode, nb };
+        fwrite(hdr, sizeof(int32_t), 7, fp);
+    }
+    if (net->factorized) {
+        size_t sz = (size_t)net->n_feat * net->H;
+        float *merged = malloc(sz * sizeof(float));
+        const float w0_clamp = 127.0f / (float)QA;
+        for (int f = 0; f < net->n_feat; f++) {
+            for (int j = 0; j < net->H; j++) {
+                float v = net_w0_eff(net, f, j);
+                if (v > w0_clamp) v = w0_clamp;
+                else if (v < -w0_clamp) v = -w0_clamp;
+                merged[(size_t)f * net->H + j] = v;
+            }
+        }
+        fwrite(merged, sizeof(float), sz, fp);
+        free(merged);
+    } else {
+        fwrite(net->w0, sizeof(float), (size_t)net->n_feat * net->H, fp);
+    }
     fwrite(net->b0, sizeof(float), net->H, fp);
-    fwrite(net->w1, sizeof(float), (size_t)N_BUCKETS * 2 * net->H, fp);
-    fwrite(net->b1, sizeof(float), N_BUCKETS, fp);
+    fwrite(net->w1, sizeof(float), (size_t)nb * 2 * net->H, fp);
+    fwrite(net->b1, sizeof(float), nb, fp);
     if (net->use_psqt) {
-        fwrite(net->psqt, sizeof(float), (size_t)net->n_feat * N_BUCKETS, fp);
+        fwrite(net->psqt, sizeof(float), (size_t)net->n_feat * nb, fp);
     }
     fclose(fp);
     printf("Saved float model to %s\n", path);
@@ -482,6 +562,9 @@ int main(int argc, char **argv)
     float extra_weight = 1.0f;
     int H = 64;
     int n_kb = 1;
+    int kb_mode = 0;
+    int factorized = 0;
+    int out_oppwing = 0;
     int mirror = 1;
     int use_psqt = 0;
     int mat_skip = 0;
@@ -498,6 +581,10 @@ int main(int argc, char **argv)
         else if (!strcmp(argv[i], "--save") && i + 1 < argc) save_path = argv[++i];
         else if (!strcmp(argv[i], "--H") && i + 1 < argc) H = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--kb") && i + 1 < argc) n_kb = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--kb-mode") && i + 1 < argc) kb_mode = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--fact")) factorized = 1;
+        else if (!strcmp(argv[i], "--out-oppwing")) out_oppwing = 1;
+        else if (!strcmp(argv[i], "--out-mg-opp")) out_oppwing = 2;
         else if (!strcmp(argv[i], "--nomirror")) mirror = 0;
         else if (!strcmp(argv[i], "--psqt")) use_psqt = 1;
         else if (!strcmp(argv[i], "--matskip")) mat_skip = 1;
@@ -506,9 +593,10 @@ int main(int argc, char **argv)
         else if (!strcmp(argv[i], "--lr") && i + 1 < argc) lr_init = (float)atof(argv[++i]);
         else if (!strcmp(argv[i], "--wd") && i + 1 < argc) wd = (float)atof(argv[++i]);
     }
+    int n_buckets = (out_oppwing == 1) ? 16 : (out_oppwing == 2 ? 12 : 8);
 
-    printf("68K-NNUE Trainer: K=%d H=%d mirror=%d psqt=%d matskip=%d epochs=%d batch=%d lr=%.4f extra_w=%.2f\n",
-           n_kb, H, mirror, use_psqt, mat_skip, epochs, batch_size, lr_init, extra_weight);
+    printf("68K-NNUE Trainer: K=%d(m=%d,fact=%d) H=%d B=%d mirror=%d psqt=%d matskip=%d epochs=%d batch=%d lr=%.4f extra_w=%.2f\n",
+           n_kb, kb_mode, factorized, H, n_buckets, mirror, use_psqt, mat_skip, epochs, batch_size, lr_init, extra_weight);
 
     FILE *fp = fopen(data_path, "r");
     if (!fp) { perror("open data"); return 1; }
@@ -520,7 +608,7 @@ int main(int argc, char **argv)
             cap *= 2;
             g_pos = realloc(g_pos, cap * sizeof(Position));
         }
-        if (parse_epd_line(line, &g_pos[g_npos], mirror, n_kb, 1.0f)) {
+        if (parse_epd_line(line, &g_pos[g_npos], mirror, n_kb, kb_mode, out_oppwing, 1.0f)) {
             g_npos++;
         }
     }
@@ -535,7 +623,7 @@ int main(int argc, char **argv)
                 cap *= 2;
                 g_pos = realloc(g_pos, cap * sizeof(Position));
             }
-            if (parse_epd_line(line, &g_pos[g_npos], mirror, n_kb, extra_weight)) {
+            if (parse_epd_line(line, &g_pos[g_npos], mirror, n_kb, kb_mode, out_oppwing, extra_weight)) {
                 g_npos++;
             }
         }
@@ -554,23 +642,26 @@ int main(int argc, char **argv)
     printf("Loaded %zu positions (train=%zu, val=%zu)\n", g_npos, g_ntrain, g_npos - g_ntrain);
 
     Net net;
-    net_init(&net, n_kb, H, use_psqt, mirror, mat_skip);
+    net_init(&net, n_kb, kb_mode, n_buckets, factorized, H, use_psqt, mirror, mat_skip);
 
     int n_threads = omp_get_max_threads();
     size_t sz_w0 = (size_t)net.n_feat * H;
-    size_t sz_w1 = (size_t)N_BUCKETS * 2 * H;
-    size_t sz_pq = (size_t)net.n_feat * N_BUCKETS;
+    size_t sz_sh = (size_t)768 * H;
+    size_t sz_w1 = (size_t)n_buckets * 2 * H;
+    size_t sz_pq = (size_t)net.n_feat * n_buckets;
 
     float **tg_w0 = malloc((size_t)n_threads * sizeof(float *));
+    float **tg_sh = malloc((size_t)n_threads * sizeof(float *));
     float **tg_b0 = malloc((size_t)n_threads * sizeof(float *));
     float **tg_w1 = malloc((size_t)n_threads * sizeof(float *));
     float **tg_b1 = malloc((size_t)n_threads * sizeof(float *));
     float **tg_pq = malloc((size_t)n_threads * sizeof(float *));
     for (int t = 0; t < n_threads; t++) {
         tg_w0[t] = calloc(sz_w0, sizeof(float));
+        tg_sh[t] = net.factorized ? calloc(sz_sh, sizeof(float)) : NULL;
         tg_b0[t] = calloc(H, sizeof(float));
         tg_w1[t] = calloc(sz_w1, sizeof(float));
-        tg_b1[t] = calloc(N_BUCKETS, sizeof(float));
+        tg_b1[t] = calloc(n_buckets, sizeof(float));
         tg_pq[t] = use_psqt ? calloc(sz_pq, sizeof(float)) : NULL;
     }
 
@@ -603,14 +694,16 @@ int main(int argc, char **argv)
             {
                 int tid = omp_get_thread_num();
                 float *gw0 = tg_w0[tid];
+                float *gsh = tg_sh[tid];
                 float *gb0 = tg_b0[tid];
                 float *gw1 = tg_w1[tid];
                 float *gb1 = tg_b1[tid];
                 float *gpq = tg_pq[tid];
                 memset(gw0, 0, sz_w0 * sizeof(float));
+                if (net.factorized) memset(gsh, 0, sz_sh * sizeof(float));
                 memset(gb0, 0, (size_t)H * sizeof(float));
                 memset(gw1, 0, sz_w1 * sizeof(float));
-                memset(gb1, 0, N_BUCKETS * sizeof(float));
+                memset(gb1, 0, (size_t)n_buckets * sizeof(float));
                 if (use_psqt) memset(gpq, 0, sz_pq * sizeof(float));
 
                 #pragma omp for schedule(static)
@@ -630,13 +723,22 @@ int main(int argc, char **argv)
                     for (int i = 0; i < nf; i++) {
                         const float *wu = &net.w0[(size_t)f_us[i] * H];
                         const float *wt = &net.w0[(size_t)f_th[i] * H];
-                        for (int j = 0; j < H; j++) {
-                            acc_us[j] += wu[j];
-                            acc_th[j] += wt[j];
+                        if (net.factorized) {
+                            const float *su = &net.w0_sh[(size_t)(f_us[i] % 768) * H];
+                            const float *st = &net.w0_sh[(size_t)(f_th[i] % 768) * H];
+                            for (int j = 0; j < H; j++) {
+                                acc_us[j] += wu[j] + su[j];
+                                acc_th[j] += wt[j] + st[j];
+                            }
+                        } else {
+                            for (int j = 0; j < H; j++) {
+                                acc_us[j] += wu[j];
+                                acc_th[j] += wt[j];
+                            }
                         }
                         if (use_psqt) {
-                            pq_out += net.psqt[(size_t)f_us[i] * N_BUCKETS + bkt]
-                                    - net.psqt[(size_t)f_th[i] * N_BUCKETS + bkt];
+                            pq_out += net.psqt[(size_t)f_us[i] * n_buckets + bkt]
+                                    - net.psqt[(size_t)f_th[i] * n_buckets + bkt];
                         }
                     }
 
@@ -691,9 +793,17 @@ int main(int argc, char **argv)
                             gwu[j] += d_au[j];
                             gwt[j] += d_at[j];
                         }
+                        if (net.factorized) {
+                            float *gsu = &gsh[(size_t)(f_us[i] % 768) * H];
+                            float *gst = &gsh[(size_t)(f_th[i] % 768) * H];
+                            for (int j = 0; j < H; j++) {
+                                gsu[j] += d_au[j];
+                                gst[j] += d_at[j];
+                            }
+                        }
                         if (use_psqt) {
-                            gpq[(size_t)f_us[i] * N_BUCKETS + bkt] += d_pq;
-                            gpq[(size_t)f_th[i] * N_BUCKETS + bkt] -= d_pq;
+                            gpq[(size_t)f_us[i] * n_buckets + bkt] += d_pq;
+                            gpq[(size_t)f_th[i] * n_buckets + bkt] -= d_pq;
                         }
                     }
                 }
@@ -710,7 +820,18 @@ int main(int argc, char **argv)
                 float g = 0.0f;
                 for (int t = 0; t < n_threads; t++) g += tg_w0[t][i];
                 if (g != 0.0f || net.m_w0[i] != 0.0f) {
-                    adam_step(&net.w0[i], &net.m_w0[i], &net.v_w0[i], g * inv_bs, lr, b1, b2, bc1, bc2, wd, w0_clamp);
+                    float wd_eff = net.factorized ? (wd * 3.0f) : wd;
+                    adam_step(&net.w0[i], &net.m_w0[i], &net.v_w0[i], g * inv_bs, lr, b1, b2, bc1, bc2, wd_eff, w0_clamp);
+                }
+            }
+            if (net.factorized) {
+                #pragma omp parallel for schedule(static)
+                for (size_t i = 0; i < sz_sh; i++) {
+                    float g = 0.0f;
+                    for (int t = 0; t < n_threads; t++) g += tg_sh[t][i];
+                    if (g != 0.0f || net.m_w0_sh[i] != 0.0f) {
+                        adam_step(&net.w0_sh[i], &net.m_w0_sh[i], &net.v_w0_sh[i], g * inv_bs, lr, b1, b2, bc1, bc2, wd, w0_clamp);
+                    }
                 }
             }
             for (int j = 0; j < H; j++) {
@@ -723,7 +844,7 @@ int main(int argc, char **argv)
                 for (int t = 0; t < n_threads; t++) g += tg_w1[t][i];
                 adam_step(&net.w1[i], &net.m_w1[i], &net.v_w1[i], g * inv_bs, lr, b1, b2, bc1, bc2, wd, 4.0f);
             }
-            for (int b = 0; b < N_BUCKETS; b++) {
+            for (int b = 0; b < n_buckets; b++) {
                 float g = 0.0f;
                 for (int t = 0; t < n_threads; t++) g += tg_b1[t][b];
                 adam_step(&net.b1[b], &net.m_b1[b], &net.v_b1[b], g * inv_bs, lr, b1, b2, bc1, bc2, 0.0f, 4.0f);
@@ -766,9 +887,9 @@ int main(int argc, char **argv)
     if (save_path) save_model_bin(&net, save_path);
 
     for (int t = 0; t < n_threads; t++) {
-        free(tg_w0[t]); free(tg_b0[t]); free(tg_w1[t]); free(tg_b1[t]); free(tg_pq[t]);
+        free(tg_w0[t]); free(tg_sh[t]); free(tg_b0[t]); free(tg_w1[t]); free(tg_b1[t]); free(tg_pq[t]);
     }
-    free(tg_w0); free(tg_b0); free(tg_w1); free(tg_b1); free(tg_pq);
+    free(tg_w0); free(tg_sh); free(tg_b0); free(tg_w1); free(tg_b1); free(tg_pq);
     free(order);
     net_free(&net);
     free(g_pos);

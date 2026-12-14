@@ -395,6 +395,15 @@ Score nnue_eval_board(const Board *b)
     if (p < 0) p = 0;
     else if (p > 24) p = 24;
     bkt = (int)NNUE_PHASE_BKT[p];
+#if NNUE_N_BUCKETS == 12
+    if (bkt >= 4 && (((b->nplist[WHITE][0] ^ b->nplist[BLACK][0]) & 4u) != 0)) {
+        bkt += 4;
+    }
+#elif NNUE_N_BUCKETS == 16
+    if (((b->nplist[WHITE][0] ^ b->nplist[BLACK][0]) & 4u) != 0) {
+        bkt += 8;
+    }
+#endif
 
 #ifdef __m68k__
     sum = nnue_eval_m68k(acc_us, acc_th, g_nnue_lut_bkt[bkt], (int32_t)NNUE_B1[bkt]);

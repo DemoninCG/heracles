@@ -31,8 +31,25 @@
 #define ACC_RKPC_OFF  202
 #define ACC_SIZE      208
 #define NE_LOOPS      5
+#elif NNUE_H == 64
+#define ACC_B0        128
+#define ACC_B1        160
+#define ACC_B2        192
+#define ACC_B3        224
+#define ACC_WXOR_OFF  256
+#define ACC_BXOR_OFF  257
+#define ACC_DW_OFF    258
+#define ACC_MVPC_OFF  260
+#define ACC_MVFR_OFF  261
+#define ACC_MVPR_OFF  262
+#define ACC_MVTO_OFF  263
+#define ACC_CAPPC_OFF 264
+#define ACC_CAPSQ_OFF 265
+#define ACC_RKPC_OFF  266
+#define ACC_SIZE      272
+#define NE_LOOPS      7
 #else
-#error "m68k_hot.S supports NNUE_H == 32 or NNUE_H == 48"
+#error "m68k_hot.S supports NNUE_H == 32, 48, or 64"
 #endif
 
 | Hand-written Motorola MC68000 assembly hot kernels for Heracles.
@@ -922,8 +939,8 @@ nnue_upd_quiet_m68k:
 	add.l	(%a2)+, %d7
 	movem.l	%d0-%d7, 32(%a3)
 
-#if NNUE_H == 48
-	| Chunk 2: 8 SWAR-32 longs (16 more neurons -> 48 total!)
+#if NNUE_H >= 48
+	| Chunk 2: 8 SWAR-32 longs (16 more neurons -> 48!)
 	movem.l	(%a0)+, %d0-%d7
 	sub.l	(%a1)+, %d0
 	sub.l	(%a1)+, %d1
@@ -942,6 +959,27 @@ nnue_upd_quiet_m68k:
 	add.l	(%a2)+, %d6
 	add.l	(%a2)+, %d7
 	movem.l	%d0-%d7, 64(%a3)
+#endif
+#if NNUE_H >= 64
+	| Chunk 3: 8 SWAR-32 longs (16 more neurons -> 64!)
+	movem.l	(%a0)+, %d0-%d7
+	sub.l	(%a1)+, %d0
+	sub.l	(%a1)+, %d1
+	sub.l	(%a1)+, %d2
+	sub.l	(%a1)+, %d3
+	sub.l	(%a1)+, %d4
+	sub.l	(%a1)+, %d5
+	sub.l	(%a1)+, %d6
+	sub.l	(%a1)+, %d7
+	add.l	(%a2)+, %d0
+	add.l	(%a2)+, %d1
+	add.l	(%a2)+, %d2
+	add.l	(%a2)+, %d3
+	add.l	(%a2)+, %d4
+	add.l	(%a2)+, %d5
+	add.l	(%a2)+, %d6
+	add.l	(%a2)+, %d7
+	movem.l	%d0-%d7, 96(%a3)
 #endif
 
 	movem.l	(%sp)+, %d2-%d7/%a2-%a3
@@ -1023,8 +1061,8 @@ nnue_upd_cap_m68k:
 	sub.l	(%a4)+, %d7
 	movem.l	%d0-%d7, 32(%a3)
 
-#if NNUE_H == 48
-	| Chunk 2: 8 SWAR-32 longs (16 more neurons -> 48 total!)
+#if NNUE_H >= 48
+	| Chunk 2: 8 SWAR-32 longs (16 more neurons -> 48!)
 	movem.l	(%a0)+, %d0-%d7
 	sub.l	(%a1)+, %d0
 	sub.l	(%a1)+, %d1
@@ -1051,6 +1089,35 @@ nnue_upd_cap_m68k:
 	sub.l	(%a4)+, %d6
 	sub.l	(%a4)+, %d7
 	movem.l	%d0-%d7, 64(%a3)
+#endif
+#if NNUE_H >= 64
+	| Chunk 3: 8 SWAR-32 longs (16 more neurons -> 64!)
+	movem.l	(%a0)+, %d0-%d7
+	sub.l	(%a1)+, %d0
+	sub.l	(%a1)+, %d1
+	sub.l	(%a1)+, %d2
+	sub.l	(%a1)+, %d3
+	sub.l	(%a1)+, %d4
+	sub.l	(%a1)+, %d5
+	sub.l	(%a1)+, %d6
+	sub.l	(%a1)+, %d7
+	add.l	(%a2)+, %d0
+	add.l	(%a2)+, %d1
+	add.l	(%a2)+, %d2
+	add.l	(%a2)+, %d3
+	add.l	(%a2)+, %d4
+	add.l	(%a2)+, %d5
+	add.l	(%a2)+, %d6
+	add.l	(%a2)+, %d7
+	sub.l	(%a4)+, %d0
+	sub.l	(%a4)+, %d1
+	sub.l	(%a4)+, %d2
+	sub.l	(%a4)+, %d3
+	sub.l	(%a4)+, %d4
+	sub.l	(%a4)+, %d5
+	sub.l	(%a4)+, %d6
+	sub.l	(%a4)+, %d7
+	movem.l	%d0-%d7, 96(%a3)
 #endif
 
 	movem.l	(%sp)+, %d2-%d7/%a2-%a4
@@ -1215,16 +1282,22 @@ nnue_apply_both_m68k:
 	LOAD_W0	%a2, ACC_MVPR_OFF, ACC_MVTO_OFF, ACC_WXOR_OFF, 0
 	SWAR_QUIET_8	0
 	SWAR_QUIET_8	32
-#if NNUE_H == 48
+#if NNUE_H >= 48
 	SWAR_QUIET_8	64
+#endif
+#if NNUE_H >= 64
+	SWAR_QUIET_8	96
 #endif
 
 	LOAD_W0	%a1, ACC_MVPC_OFF, ACC_MVFR_OFF, ACC_BXOR_OFF, 1
 	LOAD_W0	%a2, ACC_MVPR_OFF, ACC_MVTO_OFF, ACC_BXOR_OFF, 1
 	SWAR_QUIET_8	ACC_B0
 	SWAR_QUIET_8	ACC_B1
-#if NNUE_H == 48
+#if NNUE_H >= 48
 	SWAR_QUIET_8	ACC_B2
+#endif
+#if NNUE_H >= 64
+	SWAR_QUIET_8	ACC_B3
 #endif
 
 	movem.l	(%sp)+, %d2-%d7/%a2-%a6
@@ -1236,8 +1309,11 @@ nnue_apply_both_m68k:
 	LOAD_W0	%a4, ACC_CAPPC_OFF, ACC_CAPSQ_OFF, ACC_WXOR_OFF, 0
 	SWAR_CAP_8	0
 	SWAR_CAP_8	32
-#if NNUE_H == 48
+#if NNUE_H >= 48
 	SWAR_CAP_8	64
+#endif
+#if NNUE_H >= 64
+	SWAR_CAP_8	96
 #endif
 
 	LOAD_W0	%a1, ACC_MVPC_OFF, ACC_MVFR_OFF, ACC_BXOR_OFF, 1
@@ -1245,8 +1321,11 @@ nnue_apply_both_m68k:
 	LOAD_W0	%a4, ACC_CAPPC_OFF, ACC_CAPSQ_OFF, ACC_BXOR_OFF, 1
 	SWAR_CAP_8	ACC_B0
 	SWAR_CAP_8	ACC_B1
-#if NNUE_H == 48
+#if NNUE_H >= 48
 	SWAR_CAP_8	ACC_B2
+#endif
+#if NNUE_H >= 64
+	SWAR_CAP_8	ACC_B3
 #endif
 
 	movem.l	(%sp)+, %d2-%d7/%a2-%a6

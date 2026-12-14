@@ -2,7 +2,8 @@
 #ifndef HERACLES_NNUE_CONFIG_H
 #define HERACLES_NNUE_CONFIG_H
 
-#define NNUE_H   48
-#define NNUE_H2  24
+#define NNUE_H         48
+#define NNUE_H2        24
+#define NNUE_N_BUCKETS 8
 
 #endif

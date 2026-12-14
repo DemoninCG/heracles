@@ -1,11 +1,10 @@
-/* Auto-generated 68K-NNUE compressed weights (K=1, H=48, king-mirrored, 8 phase buckets) */
+/* Auto-generated 68K-NNUE compressed weights (K=1, H=48, king-mirrored, 8 buckets) */
 #ifndef HERACLES_NNUE_DATA_H
 #define HERACLES_NNUE_DATA_H
 
 #include <stdint.h>
 #include "nnue_config.h"
 
-#define NNUE_N_BUCKETS   8
 #define NNUE_L0_RAW_LEN  35328u
 #define NNUE_L0_COMP_LEN 25557u
 #define NNUE_HUFF_NSYMS  166u
