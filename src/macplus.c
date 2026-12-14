@@ -902,6 +902,7 @@ const uint8_t *macplus_framebuffer(const macplus_t *m)
 uint64_t macplus_cycles(const macplus_t *m) { return m->total_cycles; }
 uint64_t macplus_ticks(const macplus_t *m)  { return m->total_ticks; }
 double   macplus_time_sec(const macplus_t *m) { return (double)m->total_cycles / (double)m->cycles_per_sec; }
+uint32_t macplus_pc(const macplus_t *m) { return m->core == CORE_JIT ? m->jst.pc : 0u; }
 
 void macplus_key_event(macplus_t *m, int mac_keycode, bool down)
 {

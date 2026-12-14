@@ -33,7 +33,7 @@ static void usage(const char *prog)
 static void run_ctl(macplus_t *m)
 {
     macplus_snap_t *snaps[16] = { 0 };
-    char line[512];
+    char line[1536];
     while (fgets(line, sizeof(line), stdin)) {
         char cmd[32];
         if (sscanf(line, "%31s", cmd) != 1) continue;
@@ -89,6 +89,97 @@ static void run_ctl(macplus_t *m)
             if (sscanf(line, "%*s %x %x", &addr, &val) == 2) {
                 macplus_poke8(m, addr, (uint8_t)val);
                 printf("@@ OK\n");
+            } else {
+                printf("@@ ERR\n");
+            }
+            fflush(stdout);
+        } else if (strcmp(cmd, "POKEHEX") == 0) {
+            unsigned addr = 0;
+            char hex[1040];
+            if (sscanf(line, "%*s %x %1024s", &addr, hex) == 2) {
+                size_t hlen = strlen(hex);
+                for (size_t i = 0; i + 1 < hlen; i += 2) {
+                    unsigned v = 0;
+                    if (sscanf(hex + i, "%2x", &v) == 1) {
+                        macplus_poke8(m, addr + (uint32_t)(i / 2), (uint8_t)v);
+                    }
+                }
+                printf("@@ OK\n");
+            } else {
+                printf("@@ ERR\n");
+            }
+            fflush(stdout);
+        } else if (strcmp(cmd, "FIND") == 0) {
+            char hex[130];
+            if (sscanf(line, "%*s %128s", hex) == 1) {
+                uint8_t pat[64];
+                size_t hlen = strlen(hex), plen = hlen / 2;
+                if (plen > 0 && plen <= 64) {
+                    for (size_t i = 0; i < plen; i++) {
+                        unsigned v = 0;
+                        sscanf(hex + i * 2, "%2x", &v);
+                        pat[i] = (uint8_t)v;
+                    }
+                    int found = -1;
+                    for (uint32_t a = 0; a + plen <= MACPLUS_RAM_SIZE; a++) {
+                        if (macplus_peek8(m, a) == pat[0]) {
+                            size_t j = 1;
+                            while (j < plen && macplus_peek8(m, a + (uint32_t)j) == pat[j]) j++;
+                            if (j == plen) { found = (int)a; break; }
+                        }
+                    }
+                    if (found >= 0) printf("@@ %08X\n", (unsigned)found);
+                    else printf("@@ NONE\n");
+                } else {
+                    printf("@@ ERR\n");
+                }
+            } else {
+                printf("@@ ERR\n");
+            }
+            fflush(stdout);
+        } else if (strcmp(cmd, "WAIT32") == 0) {
+            unsigned addr = 0, target = 0, max_t = 0;
+            if (sscanf(line, "%*s %x %x %u", &addr, &target, &max_t) == 3) {
+                unsigned ran = 0;
+                uint32_t cur = 0;
+                for (;;) {
+                    cur = ((uint32_t)macplus_peek8(m, addr) << 24) |
+                          ((uint32_t)macplus_peek8(m, addr + 1) << 16) |
+                          ((uint32_t)macplus_peek8(m, addr + 2) << 8) |
+                          ((uint32_t)macplus_peek8(m, addr + 3));
+                    if (cur == target || ran >= max_t) break;
+                    macplus_run_ticks(m, 1);
+                    ran++;
+                }
+                if (cur == target) printf("@@ OK %u %08X\n", ran, cur);
+                else printf("@@ TIMEOUT %u %08X\n", ran, cur);
+            } else {
+                printf("@@ ERR\n");
+            }
+            fflush(stdout);
+        } else if (strcmp(cmd, "PROFWAIT") == 0) {
+            unsigned addr = 0, target = 0, max_t = 0;
+            char outp[384];
+            if (sscanf(line, "%*s %x %x %u %383s", &addr, &target, &max_t, outp) == 4) {
+                FILE *pf = fopen(outp, "w");
+                unsigned ran = 0;
+                uint32_t cur = 0;
+                for (;;) {
+                    cur = ((uint32_t)macplus_peek8(m, addr) << 24) |
+                          ((uint32_t)macplus_peek8(m, addr + 1) << 16) |
+                          ((uint32_t)macplus_peek8(m, addr + 2) << 8) |
+                          ((uint32_t)macplus_peek8(m, addr + 3));
+                    if (cur == target || ran >= max_t) break;
+                    /* Sample 8 times per tick (~16k cycles apart) */
+                    for (int s = 0; s < 8; s++) {
+                        macplus_run_cycles(m, 16320);
+                        if (pf) fprintf(pf, "%08X\n", macplus_pc(m));
+                    }
+                    ran++;
+                }
+                if (pf) fclose(pf);
+                if (cur == target) printf("@@ OK %u %08X\n", ran, cur);
+                else printf("@@ TIMEOUT %u %08X\n", ran, cur);
             } else {
                 printf("@@ ERR\n");
             }

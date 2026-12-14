@@ -55,6 +55,7 @@ const uint8_t *macplus_framebuffer(const macplus_t *m);
 uint64_t   macplus_cycles(const macplus_t *m);
 uint64_t   macplus_ticks(const macplus_t *m);
 double     macplus_time_sec(const macplus_t *m);
+uint32_t   macplus_pc(const macplus_t *m);
 
 void       macplus_key_event(macplus_t *m, int mac_keycode, bool down);
 void       macplus_mouse_pos(macplus_t *m, int x, int y);
