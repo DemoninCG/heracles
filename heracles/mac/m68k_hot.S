@@ -1196,6 +1196,74 @@ nnue_eval_m68k:
 	move.l	%a3, %d0
 	movem.l	(%sp)+, %d2-%d6/%a2-%a3
 	rts
+#elif defined(NNUE_QA128) && NNUE_QA128
+	| Zero-cycle QA=128 interleaved pair RAM-LUT: [pair][q 0..127][lo=0, hi=2] (512 B/pair).
+	| Pre-quadrupled SWAR-32 accumulators (4*w) -> even 4-byte offsets 0,4,...,508!
+	movem.l	%d2-%d4/%a2-%a3, -(%sp)	| 5 regs = 20 bytes
+	move.l	24(%sp), %a0		| a0 = acc_us
+	move.l	28(%sp), %a2		| a2 = acc_th
+	move.l	32(%sp), %a1		| a1 = lut_bkt (pair 0)
+	move.l	36(%sp), %a3		| a3 = 32-bit running sum = bias
+
+	move.w	#508, %d3
+	move.w	#512, %d4
+
+	.macro	NE_PAIR_Q128
+	move.l	(%a0)+, %d0		| bit 31 = 1 iff hi <= 0 (skip hi completely!)
+	bmi.s	.Lq_nohi_\@
+	tst.w	%d0
+	bmi.s	.Lq_hip1_\@
+	cmp.w	%d3, %d0
+	ble.s	.Lq_lok1_\@
+	move.w	%d3, %d0
+.Lq_lok1_\@:
+	adda.w	0(%a1, %d0.w), %a3
+	swap	%d0
+	bra.s	.Lq_hido_\@
+.Lq_hip1_\@:
+	swap	%d0
+	addq.w	#1, %d0
+.Lq_hido_\@:
+	cmp.w	%d3, %d0
+	ble.s	.Lq_hok_\@
+	move.w	%d3, %d0
+.Lq_hok_\@:
+	adda.w	2(%a1, %d0.w), %a3
+	bra.s	.Lq_nx_\@
+.Lq_nohi_\@:
+	tst.w	%d0
+	ble.s	.Lq_nx_\@
+	cmp.w	%d3, %d0
+	ble.s	.Lq_lok2_\@
+	move.w	%d3, %d0
+.Lq_lok2_\@:
+	adda.w	0(%a1, %d0.w), %a3
+.Lq_nx_\@:
+	adda.w	%d4, %a1
+	.endm
+
+	| Perspective 1: NNUE_H2 SWAR-32 longs (4x unrolled)
+	moveq	#NE_LOOPS, %d2
+.nq_loop1:
+	NE_PAIR_Q128
+	NE_PAIR_Q128
+	NE_PAIR_Q128
+	NE_PAIR_Q128
+	dbra	%d2, .nq_loop1
+
+	| Perspective 2: NNUE_H2 SWAR-32 longs (4x unrolled)
+	move.l	%a2, %a0
+	moveq	#NE_LOOPS, %d2
+.nq_loop2:
+	NE_PAIR_Q128
+	NE_PAIR_Q128
+	NE_PAIR_Q128
+	NE_PAIR_Q128
+	dbra	%d2, .nq_loop2
+
+	move.l	%a3, %d0
+	movem.l	(%sp)+, %d2-%d4/%a2-%a3
+	rts
 #else
 	movem.l	%d2-%d4/%a2-%a3, -(%sp)	| 5 regs = 20 bytes
 	move.l	24(%sp), %a0		| a0 = acc_us

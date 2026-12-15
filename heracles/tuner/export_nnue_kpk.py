@@ -287,58 +287,113 @@ def export_kpk(kpk_h_path: str, out_path: str):
         f.write("#endif /* HERACLES_KPK_DATA_H */\n")
 
 
-def export_nnue(model_bin: str, out_path: str, scale: float = 1.57):
+def make_qa128_codebook():
+    """256-entry non-uniform codebook in QA=128 units:
+    1:1 in [-96..+96] (193 entries) + step-4 in [-220..-100] and [+100..+220] (62 entries) + 254 -> 256 entries."""
+    vals = list(range(-220, -99, 4)) + list(range(-96, 97, 1)) + list(range(100, 221, 4))
+    vals.append(254)
+    assert len(vals) == 256
+    return vals
+
+
+def quant_qa128_idx(v_float, cb):
+    target = v_float * 128.0
+    lo, hi = 0, len(cb) - 1
+    while lo < hi:
+        mid = (lo + hi) >> 1
+        if cb[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid
+    best_i = lo
+    best_d = abs(target - cb[lo])
+    if lo > 0 and abs(target - cb[lo - 1]) < best_d:
+        best_i = lo - 1
+    return best_i
+
+
+def export_nnue(model_bin: str, out_path: str, scale: float = 1.57, qa128: bool = False):
     with open(model_bin, "rb") as f:
         magic = struct.unpack("<i", f.read(4))[0]
         bipolar = 0
+        use_passers = 0
         if magic == 0x484E4E33:
             n_kb, H, use_psqt, mirror = struct.unpack("<4i", f.read(16))
             kb_mode, n_buckets = 0, N_BUCKETS
         elif magic in (0x484E4E34, 0x484E4E35):
             n_kb, H, use_psqt, mirror, kb_mode, n_buckets = struct.unpack("<6i", f.read(24))
             bipolar = 1 if magic == 0x484E4E35 else 0
+        elif magic == 0x484E4E37:
+            n_kb, H, use_psqt, mirror, kb_mode, n_buckets, use_passers = struct.unpack("<7i", f.read(28))
         else:
             raise AssertionError(f"Bad magic: {hex(magic)}")
-        assert n_kb == 1 and use_psqt == 0 and mirror == 1, "Expected K=1, psqt=0, mirror=1"
-        n_feat = 768
+        qexperts = 1 if (n_kb == 2 and kb_mode == 3) else 0
+        assert (n_kb == 1 or qexperts == 1) and use_psqt == 0 and mirror == 1, "Expected K=1 or qexperts, psqt=0, mirror=1"
+        base_feat = 864 if use_passers else 768
+        n_feat = n_kb * base_feat
         w1_stride = (4 * H) if bipolar else (2 * H)
         w0 = struct.unpack(f"<{n_feat * H}f", f.read(4 * n_feat * H))
         b0 = struct.unpack(f"<{H}f", f.read(4 * H))
         w1 = struct.unpack(f"<{n_buckets * w1_stride}f", f.read(4 * n_buckets * w1_stride))
         b1 = struct.unpack(f"<{n_buckets}f", f.read(4 * n_buckets))
 
-    # Compact L0: skip impossible pawn ranks (rank 0 and rank 7 -> 736 active features)
-    qw0_bytes = bytearray()
-    feat_count = 0
-    for pc in range(12):
-        pt = pc % 6
-        for sq in range(64):
-            if pt == 0 and (sq < 8 or sq >= 56):
-                continue
-            feat_count += 1
-            base = (pc * 64 + sq) * H
-            for j in range(H):
-                q = int(round(w0[base + j] * QA))
-                q = max(-127, min(127, q))
-                qw0_bytes.append(q & 0xFF)
-    assert feat_count == 736
+    # Compact L0: per expert kb, skip impossible pawn ranks (736 piece-sq) + optional 96 passed-pawn features.
+    # For qexperts (kb=1), store lossless mod-256 delta (q1 - q0) & 0xFF for tight Huffman compression!
+    cb = make_qa128_codebook() if qa128 else None
+    qa_val = 128 if qa128 else QA
+    kb_raw = []
+    for kb in range(n_kb):
+        arr = bytearray()
+        feat_count = 0
+        for pc in range(12):
+            pt = pc % 6
+            for sq in range(64):
+                if pt == 0 and (sq < 8 or sq >= 56):
+                    continue
+                feat_count += 1
+                base = (kb * base_feat + pc * 64 + sq) * H
+                for j in range(H):
+                    if qa128:
+                        arr.append(quant_qa128_idx(w0[base + j], cb))
+                    else:
+                        q = int(round(w0[base + j] * QA))
+                        q = max(-127, min(127, q))
+                        arr.append(q & 0xFF)
+        if use_passers:
+            for pf in range(96):
+                feat_count += 1
+                base = (kb * base_feat + 768 + pf) * H
+                for j in range(H):
+                    if qa128:
+                        arr.append(quant_qa128_idx(w0[base + j], cb))
+                    else:
+                        q = int(round(w0[base + j] * QA))
+                        q = max(-127, min(127, q))
+                        arr.append(q & 0xFF)
+        assert feat_count == (832 if use_passers else 736)
+        kb_raw.append(bytes(arr))
 
-    raw_l0 = bytes(qw0_bytes)
+    if qexperts and not qa128:
+        delta = bytes(((b1_v - b0_v) & 0xFF) for b0_v, b1_v in zip(kb_raw[0], kb_raw[1]))
+        raw_l0 = kb_raw[0] + delta
+    else:
+        raw_l0 = b"".join(kb_raw)
     comp_l0, bl_count, sym_order = huff_compress(raw_l0)
     check = huff_decompress(comp_l0, bl_count, sym_order, len(raw_l0))
     assert check == raw_l0, "NNUE Huffman roundtrip mismatch!"
 
     eff_scale = EVAL_SCALE * scale
-    qb0 = [max(-30000, min(30000, int(round(v * QA)))) for v in b0]
+    qb0 = [max(-30000, min(30000, int(round(v * qa_val)))) for v in b0]
     qw1 = [max(-30000, min(30000, int(round(v * eff_scale * 16.0)))) for v in w1]
     qb1 = [max(-30000, min(30000, int(round(v * eff_scale * 16.0)))) for v in b1]
 
-    # Verify max |qw1| doesn't overflow int32 when multiplied by 63*63=3969
+    # Verify max |qw1| doesn't overflow int32 when multiplied by 63*63 or 127*127
     max_w1 = max(abs(x) for x in qw1)
-    assert max_w1 * 3969 < 2**31 - 4096
+    assert max_w1 * ((127 * 127) if qa128 else 3969) < 2**31 - 16384
 
-    tot_disk = len(comp_l0) + 16 + len(sym_order) + len(qb0) * 2 + len(qw1) * 2 + len(qb1) * 2
-    print(f"NNUE H={H} B={n_buckets} bip={bipolar}: L0 raw={len(raw_l0)} B -> Huff={len(comp_l0)} B + tbl={16+len(sym_order)} B + L1/b={len(qb0)*2+len(qw1)*2+len(qb1)*2} B | TOTAL={tot_disk} B ({tot_disk/1024:.2f} KB)")
+    cb_bytes = 512 if qa128 else 0
+    tot_disk = len(comp_l0) + 16 + len(sym_order) + cb_bytes + len(qb0) * 2 + len(qw1) * 2 + len(qb1) * 2
+    print(f"NNUE H={H} B={n_buckets} bip={bipolar} pass={use_passers} qexp={qexperts} qa128={int(qa128)}: L0 raw={len(raw_l0)} B -> Huff={len(comp_l0)} B + tbl={16+len(sym_order)+cb_bytes} B + L1/b={len(qb0)*2+len(qw1)*2+len(qb1)*2} B | TOTAL={tot_disk} B ({tot_disk/1024:.2f} KB)")
 
     cfg_path = os.path.join(os.path.dirname(out_path), "nnue_config.h")
     with open(cfg_path, "w") as f:
@@ -348,7 +403,10 @@ def export_nnue(model_bin: str, out_path: str, scale: float = 1.57):
         f.write(f"#define NNUE_H         {H}\n")
         f.write(f"#define NNUE_H2        {H // 2}\n")
         f.write(f"#define NNUE_N_BUCKETS {n_buckets}\n")
-        f.write(f"#define NNUE_BIPOLAR   {bipolar}\n\n")
+        f.write(f"#define NNUE_BIPOLAR   {bipolar}\n")
+        f.write(f"#define NNUE_PASSERS   {use_passers}\n")
+        f.write(f"#define NNUE_QEXPERTS  {qexperts}\n")
+        f.write(f"#define NNUE_QA128     {1 if qa128 else 0}\n\n")
         f.write("#endif\n")
 
     with open(out_path, "w") as f:
@@ -369,6 +427,11 @@ def export_nnue(model_bin: str, out_path: str, scale: float = 1.57):
         f.write(f"static const uint8_t NNUE_L0_COMP[{len(comp_l0)}] = {{\n")
         f.write(fmt_u8_array(comp_l0))
         f.write("\n};\n\n")
+
+        if qa128:
+            f.write("static const int16_t NNUE_CODEBOOK[256] = {\n")
+            f.write(fmt_i16_array(cb))
+            f.write("\n};\n\n")
 
         f.write(f"static const int16_t NNUE_B0[{H}] = {{\n")
         f.write(fmt_i16_array(qb0))
@@ -392,11 +455,12 @@ def main():
     ap.add_argument("--kpk-out", default="heracles/engine/kpk_data.h")
     ap.add_argument("--skip-kpk", action="store_true")
     ap.add_argument("--scale", type=float, default=1.57)
+    ap.add_argument("--qa128", action="store_true")
     args = ap.parse_args()
 
     if not args.skip_kpk:
         export_kpk(args.kpk_in, args.kpk_out)
-    export_nnue(args.model, args.nnue_out, scale=args.scale)
+    export_nnue(args.model, args.nnue_out, scale=args.scale, qa128=args.qa128)
 
 
 if __name__ == "__main__":
