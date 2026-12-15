@@ -206,7 +206,7 @@ static void draw_panel(void)
 
     TextFont(systemFont);
     TextSize(12);
-    draw_cstr(PANEL_X, y, "HERACLES 3.0");
+    draw_cstr(PANEL_X, y, "HERACLES 3.1");
     y += 18;
 
     TextFont(4); /* Monaco */

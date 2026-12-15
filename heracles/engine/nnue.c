@@ -6,6 +6,35 @@
 #define NNUE_PACK(lo, hi) \
     ((int32_t)(((uint32_t)(int32_t)(hi) << 16) + (uint32_t)(int32_t)(lo)))
 
+#ifndef NNUE_BIPOLAR
+#define NNUE_BIPOLAR 0
+#endif
+#ifndef NNUE_PASSERS
+#define NNUE_PASSERS 0
+#endif
+#ifndef NNUE_QEXPERTS
+#define NNUE_QEXPERTS 0
+#endif
+#ifndef NNUE_QA128
+#define NNUE_QA128 0
+#endif
+
+#if NNUE_QA128
+#define NNUE_LUT_STRIDE 128
+#define NNUE_ACC_MAX    508
+#define NNUE_DEC_W(hd)  NNUE_CODEBOOK[(uint8_t)nnue_huff_next(hd)]
+#else
+#define NNUE_LUT_STRIDE 64
+#define NNUE_ACC_MAX    126
+#define NNUE_DEC_W(hd)  ((int16_t)nnue_huff_next(hd))
+#endif
+
+#if NNUE_PASSERS || NNUE_QEXPERTS
+#define NNUE_N_KB   (NNUE_QEXPERTS ? 2 : 1)
+#define NNUE_N_ROWS (NNUE_PASSERS ? 14 : 12)
+static int32_t  g_nnue_w0_ext[NNUE_N_KB][NNUE_N_ROWS][64][NNUE_H2];
+#endif
+
 /* Compact SWAR-32 L0 weights in RAM: [12 piece types][64 squares][NNUE_H2]
  * (48 KB for H=32, 72 KB for H=48 — saves 80-120 KB vs [16][128] with ZERO extra cycles!).
  * Pre-doubled (2*w) so accumulator values are even byte offsets 0,2,...,126 into OUT_LUT! */
@@ -16,15 +45,14 @@ static int32_t  g_nnue_b0[NNUE_H2];
 
 #define W0_PTR(pc, sq) ((const int32_t *)(g_nnue_wrow[(pc)] + g_nnue_sqoff[(sq)]))
 
-#ifndef NNUE_BIPOLAR
-#define NNUE_BIPOLAR 0
-#endif
-
 /* Zero-multiply SCReLU output LUT in RAM:
  * Unipolar: [bucket][neuron 0..2H-1][64] (q = 0..63)
  * Bipolar:  [bucket][neuron 0..2H-1][128] (q = -64..+63 centered at index 64) */
 #if NNUE_BIPOLAR
 static int16_t        g_nnue_lut[NNUE_N_BUCKETS][2 * NNUE_H][128];
+#elif NNUE_QA128
+/* Interleaved pair LUT: [bucket][pair 0..H-1][q 0..127][0=lo, 1=hi] (512 B/pair, 0 extra 68k cycles!) */
+static int16_t        g_nnue_lut[NNUE_N_BUCKETS][NNUE_H][128][2];
 #else
 static int16_t        g_nnue_lut[NNUE_N_BUCKETS][2 * NNUE_H][64];
 #endif
@@ -126,6 +154,67 @@ void nnue_init(void)
         g_nnue_sqoff[j] = (uint16_t)((uint32_t)sq64 * (uint32_t)(NNUE_H2 * 4));
     }
 
+#if NNUE_PASSERS || NNUE_QEXPERTS
+    {
+        static int8_t raw_kb0[NNUE_N_ROWS][64][NNUE_H];
+        int kb;
+        memset(g_nnue_w0_ext, 0, sizeof(g_nnue_w0_ext));
+        memset(raw_kb0, 0, sizeof(raw_kb0));
+        for (kb = 0; kb < NNUE_N_KB; kb++) {
+            for (pc12 = 0; pc12 < 12; pc12++) {
+                int pt = (pc12 % 6) + 1;
+                for (s64 = 0; s64 < 64; s64++) {
+                    int32_t *dst;
+                    if (pt == PT_PAWN && (s64 < 8 || s64 >= 56)) continue;
+                    dst = g_nnue_w0_ext[kb][pc12][s64];
+                    for (j = 0; j < NNUE_H2; j++) {
+#if NNUE_QA128
+                        int16_t w0v = NNUE_DEC_W(&hd);
+                        int16_t w1v = NNUE_DEC_W(&hd);
+                        dst[j] = NNUE_PACK((int16_t)(w0v << 1), (int16_t)(w1v << 1));
+#else
+                        int8_t v0 = nnue_huff_next(&hd);
+                        int8_t v1 = nnue_huff_next(&hd);
+                        if (kb == 0) {
+                            raw_kb0[pc12][s64][j * 2]     = v0;
+                            raw_kb0[pc12][s64][j * 2 + 1] = v1;
+                        } else {
+                            v0 = (int8_t)((uint8_t)raw_kb0[pc12][s64][j * 2]     + (uint8_t)v0);
+                            v1 = (int8_t)((uint8_t)raw_kb0[pc12][s64][j * 2 + 1] + (uint8_t)v1);
+                        }
+                        dst[j] = NNUE_PACK((int16_t)((int16_t)v0 << 1), (int16_t)((int16_t)v1 << 1));
+#endif
+                    }
+                }
+            }
+#if NNUE_PASSERS
+            for (pc12 = 12; pc12 < 14; pc12++) {
+                for (s64 = 8; s64 < 56; s64++) {
+                    int32_t *dst = g_nnue_w0_ext[kb][pc12][s64];
+                    for (j = 0; j < NNUE_H2; j++) {
+#if NNUE_QA128
+                        int16_t w0v = NNUE_DEC_W(&hd);
+                        int16_t w1v = NNUE_DEC_W(&hd);
+                        dst[j] = NNUE_PACK((int16_t)(w0v << 1), (int16_t)(w1v << 1));
+#else
+                        int8_t v0 = nnue_huff_next(&hd);
+                        int8_t v1 = nnue_huff_next(&hd);
+                        if (kb == 0) {
+                            raw_kb0[pc12][s64][j * 2]     = v0;
+                            raw_kb0[pc12][s64][j * 2 + 1] = v1;
+                        } else {
+                            v0 = (int8_t)((uint8_t)raw_kb0[pc12][s64][j * 2]     + (uint8_t)v0);
+                            v1 = (int8_t)((uint8_t)raw_kb0[pc12][s64][j * 2 + 1] + (uint8_t)v1);
+                        }
+                        dst[j] = NNUE_PACK((int16_t)((int16_t)v0 << 1), (int16_t)((int16_t)v1 << 1));
+#endif
+                    }
+                }
+            }
+#endif
+        }
+    }
+#else
     for (pc12 = 0; pc12 < 12; pc12++) {
         int col = pc12 / 6;
         int pt  = (pc12 % 6) + 1;
@@ -136,20 +225,46 @@ void nnue_init(void)
             if (pt == PT_PAWN && (s64 < 8 || s64 >= 56)) continue;
             dst = g_nnue_w0[pc12][s64];
             for (j = 0; j < NNUE_H2; j++) {
-                int16_t lo = (int16_t)((int16_t)nnue_huff_next(&hd) << 1);
-                int16_t hi = (int16_t)((int16_t)nnue_huff_next(&hd) << 1);
+#if NNUE_QA128
+                /* Pre-quadrupled (4*w) so acc values are 4-byte offsets 0,4,...,508 into interleaved pair LUT! */
+                int16_t lo = (int16_t)(NNUE_DEC_W(&hd) << 2);
+                int16_t hi = (int16_t)(NNUE_DEC_W(&hd) << 2);
+#else
+                int16_t lo = (int16_t)(NNUE_DEC_W(&hd) << 1);
+                int16_t hi = (int16_t)(NNUE_DEC_W(&hd) << 1);
+#endif
                 dst[j] = NNUE_PACK(lo, hi);
             }
         }
     }
+#endif
 
     for (j = 0; j < NNUE_H2; j++) {
+#if NNUE_QA128
+        int16_t lo = (int16_t)(NNUE_B0[j * 2] << 2);
+        int16_t hi = (int16_t)(NNUE_B0[j * 2 + 1] << 2);
+#else
         int16_t lo = (int16_t)(NNUE_B0[j * 2] << 1);
         int16_t hi = (int16_t)(NNUE_B0[j * 2 + 1] << 1);
+#endif
         g_nnue_b0[j] = NNUE_PACK(lo, hi);
     }
 
     for (b = 0; b < NNUE_N_BUCKETS; b++) {
+#if NNUE_QA128 && !NNUE_BIPOLAR
+        g_nnue_lut_bkt[b] = &g_nnue_lut[b][0][0][0];
+        g_nnue_b1[b] = NNUE_B1[b];
+        for (n = 0; n < 2 * NNUE_H; n++) {
+            int32_t w1 = (int32_t)NNUE_W1[b * (2 * NNUE_H) + n];
+            int pk = n >> 1;
+            int ph = n & 1;
+            for (q = 0; q < 128; q++) {
+                int32_t num = w1 * (int32_t)(q * q);
+                int32_t val = (num >= 0) ? ((num + 8192) >> 14) : -((-num + 8192) >> 14);
+                g_nnue_lut[b][pk][q][ph] = (int16_t)val;
+            }
+        }
+#else
         g_nnue_lut_bkt[b] = &g_nnue_lut[b][0][0];
         g_nnue_b1[b] = NNUE_B1[b];
         for (n = 0; n < 2 * NNUE_H; n++) {
@@ -173,6 +288,7 @@ void nnue_init(void)
             }
 #endif
         }
+#endif
     }
 }
 
@@ -474,9 +590,85 @@ static inline const NnueAcc *nnue_sync(const Board *b)
 
 Score nnue_eval_board(const Board *b)
 {
+#if (NNUE_PASSERS || NNUE_QEXPERTS) && !defined(__m68k__)
+    int32_t tmp_w[NNUE_H2], tmp_b[NNUE_H2];
+    const int32_t *acc_us, *acc_th;
+    {
+        uint8_t w_xor = (b->nplist[WHITE][0] & 4u) ? 0x07u : 0x00u;
+        uint8_t b_xor = (b->nplist[BLACK][0] & 4u) ? 0x77u : 0x70u;
+        int w_kb = 0, b_kb = 0;
+        int c, i, j;
+#if NNUE_QEXPERTS
+        for (i = 1; i < (int)b->npcount[BLACK]; i++) if (b->sq[b->nplist[BLACK][i]] == MAKE_PC(BLACK, PT_QUEEN)) { w_kb = 1; break; }
+        for (i = 1; i < (int)b->npcount[WHITE]; i++) if (b->sq[b->nplist[WHITE][i]] == MAKE_PC(WHITE, PT_QUEEN)) { b_kb = 1; break; }
+#endif
+        memcpy(tmp_w, g_nnue_b0, sizeof(tmp_w));
+        memcpy(tmp_b, g_nnue_b0, sizeof(tmp_b));
+        for (c = 0; c < 2; c++) {
+            const uint8_t *np = b->nplist[c];
+            int cnt = (int)b->npcount[c];
+            for (i = 0; i < cnt; i++) {
+                uint8_t sq = np[i];
+                uint8_t pc = b->sq[sq];
+                int pt = (pc & 7) - 1;
+                int wrow = c * 6 + pt;
+                int brow = (c ^ 1) * 6 + pt;
+                const int32_t *ww = g_nnue_w0_ext[w_kb][wrow][SQ64_TBL[sq ^ w_xor]];
+                const int32_t *wb = g_nnue_w0_ext[b_kb][brow][SQ64_TBL[sq ^ b_xor]];
+                for (j = 0; j < NNUE_H2; j++) { tmp_w[j] += ww[j]; tmp_b[j] += wb[j]; }
+            }
+            {
+                const uint8_t *pw = b->pwlist[c];
+                int pcnt = (int)b->pwcount[c];
+                int wrow = c * 6;
+                int brow = (c ^ 1) * 6;
+                for (i = 0; i < pcnt; i++) {
+                    uint8_t sq = pw[i];
+                    const int32_t *ww = g_nnue_w0_ext[w_kb][wrow][SQ64_TBL[sq ^ w_xor]];
+                    const int32_t *wb = g_nnue_w0_ext[b_kb][brow][SQ64_TBL[sq ^ b_xor]];
+                    for (j = 0; j < NNUE_H2; j++) { tmp_w[j] += ww[j]; tmp_b[j] += wb[j]; }
+                }
+            }
+        }
+#if NNUE_PASSERS
+        {
+            uint8_t wp_f[10] = {0}, bp_f[10] = {0};
+            for (i = 0; i < (int)b->pwcount[WHITE]; i++) {
+                uint8_t s = b->pwlist[WHITE][i];
+                wp_f[(s & 7) + 1] |= (uint8_t)(1u << (s >> 4));
+            }
+            for (i = 0; i < (int)b->pwcount[BLACK]; i++) {
+                uint8_t s = b->pwlist[BLACK][i];
+                bp_f[(s & 7) + 1] |= (uint8_t)(1u << (s >> 4));
+            }
+            for (i = 0; i < (int)b->pwcount[WHITE]; i++) {
+                uint8_t s = b->pwlist[WHITE][i];
+                int r = s >> 4, f = (s & 7) + 1;
+                if (((bp_f[f - 1] | bp_f[f] | bp_f[f + 1]) & (uint8_t)(0xFEu << r)) == 0) {
+                    const int32_t *ww = g_nnue_w0_ext[w_kb][12][SQ64_TBL[s ^ w_xor]];
+                    const int32_t *wb = g_nnue_w0_ext[b_kb][13][SQ64_TBL[s ^ b_xor]];
+                    for (j = 0; j < NNUE_H2; j++) { tmp_w[j] += ww[j]; tmp_b[j] += wb[j]; }
+                }
+            }
+            for (i = 0; i < (int)b->pwcount[BLACK]; i++) {
+                uint8_t s = b->pwlist[BLACK][i];
+                int r = s >> 4, f = (s & 7) + 1;
+                if (((wp_f[f - 1] | wp_f[f] | wp_f[f + 1]) & (uint8_t)((1u << r) - 1u)) == 0) {
+                    const int32_t *ww = g_nnue_w0_ext[w_kb][13][SQ64_TBL[s ^ w_xor]];
+                    const int32_t *wb = g_nnue_w0_ext[b_kb][12][SQ64_TBL[s ^ b_xor]];
+                    for (j = 0; j < NNUE_H2; j++) { tmp_w[j] += ww[j]; tmp_b[j] += wb[j]; }
+                }
+            }
+        }
+#endif
+        acc_us = (b->side == WHITE) ? tmp_w : tmp_b;
+        acc_th = (b->side == WHITE) ? tmp_b : tmp_w;
+    }
+#else
     const NnueAcc *acc = nnue_sync(b);
     const int32_t *acc_us = (b->side == WHITE) ? acc->w : acc->b;
     const int32_t *acc_th = (b->side == WHITE) ? acc->b : acc->w;
+#endif
     int p = b->phase;
     int bkt;
     int32_t sum;
@@ -522,6 +714,39 @@ Score nnue_eval_board(const Board *b)
             sum += lut_t[j * 2 + 1][64 + (hi >> 1)];
         }
     }
+#elif NNUE_QA128
+    {
+        const int16_t (*lut_u)[128][2] = &g_nnue_lut[bkt][0];
+        const int16_t (*lut_t)[128][2] = &g_nnue_lut[bkt][NNUE_H2];
+        int j;
+        sum = (int32_t)NNUE_B1[bkt];
+        for (j = 0; j < NNUE_H2; j++) {
+            uint32_t vu = (uint32_t)acc_us[j];
+            int16_t lo = (int16_t)vu;
+            int16_t hi = (int16_t)((vu + 0x8000u) >> 16);
+            if (lo > 0) {
+                if (lo > NNUE_ACC_MAX) lo = NNUE_ACC_MAX;
+                sum += lut_u[j][lo >> 2][0];
+            }
+            if (hi > 0) {
+                if (hi > NNUE_ACC_MAX) hi = NNUE_ACC_MAX;
+                sum += lut_u[j][hi >> 2][1];
+            }
+        }
+        for (j = 0; j < NNUE_H2; j++) {
+            uint32_t vt = (uint32_t)acc_th[j];
+            int16_t lo = (int16_t)vt;
+            int16_t hi = (int16_t)((vt + 0x8000u) >> 16);
+            if (lo > 0) {
+                if (lo > NNUE_ACC_MAX) lo = NNUE_ACC_MAX;
+                sum += lut_t[j][lo >> 2][0];
+            }
+            if (hi > 0) {
+                if (hi > NNUE_ACC_MAX) hi = NNUE_ACC_MAX;
+                sum += lut_t[j][hi >> 2][1];
+            }
+        }
+    }
 #else
     {
         const int16_t (*lut_u)[64] = &g_nnue_lut[bkt][0];
@@ -533,11 +758,11 @@ Score nnue_eval_board(const Board *b)
             int16_t lo = (int16_t)vu;
             int16_t hi = (int16_t)((vu + 0x8000u) >> 16);
             if (lo > 0) {
-                if (lo > 126) lo = 126;
+                if (lo > NNUE_ACC_MAX) lo = NNUE_ACC_MAX;
                 sum += lut_u[j * 2][lo >> 1];
             }
             if (hi > 0) {
-                if (hi > 126) hi = 126;
+                if (hi > NNUE_ACC_MAX) hi = NNUE_ACC_MAX;
                 sum += lut_u[j * 2 + 1][hi >> 1];
             }
         }
@@ -546,11 +771,11 @@ Score nnue_eval_board(const Board *b)
             int16_t lo = (int16_t)vt;
             int16_t hi = (int16_t)((vt + 0x8000u) >> 16);
             if (lo > 0) {
-                if (lo > 126) lo = 126;
+                if (lo > NNUE_ACC_MAX) lo = NNUE_ACC_MAX;
                 sum += lut_t[j * 2][lo >> 1];
             }
             if (hi > 0) {
-                if (hi > 126) hi = 126;
+                if (hi > NNUE_ACC_MAX) hi = NNUE_ACC_MAX;
                 sum += lut_t[j * 2 + 1][hi >> 1];
             }
         }

@@ -6,5 +6,8 @@
 #define NNUE_H2        24
 #define NNUE_N_BUCKETS 8
 #define NNUE_BIPOLAR   0
+#define NNUE_PASSERS   0
+#define NNUE_QEXPERTS  0
+#define NNUE_QA128     1
 
 #endif

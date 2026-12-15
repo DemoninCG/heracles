@@ -26,6 +26,8 @@ typedef struct {
     Score        eval_stack[MAX_PLY];
     HMove        move_stack[MAX_PLY];
     uint8_t      pc_stack[MAX_PLY];
+    HMove        child_best[MAX_PLY]; /* Best move returned by child (for NMP threat-escape!) */
+    Score        last_move_score;     /* Previous turn root score (for score-trend TM) */
     HMove        root_best;
     Score        root_score;
     HMove        root_best_ok;
@@ -103,6 +105,7 @@ void search_clear_state(void)
     memset(g_ctx.countermove, 0, sizeof(g_ctx.countermove));
     memset(g_ctx.history, 0, sizeof(g_ctx.history));
     memset(g_ctx.cap_hist, 0, sizeof(g_ctx.cap_hist));
+    g_ctx.last_move_score = SCORE_NONE;
 }
 
 void search_alloc_time(uint32_t rem_ticks, uint32_t inc_ticks, int moves_to_go,
@@ -464,9 +467,10 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
     int n_tacts = 0;
     int stage = STG_TT;
     int idx = 0, cnt = 0;
-    int q_pos_end = 0, q_neg_start = 0;
+    int q_pos_end = 0, q_neg_start = 0, q_spec_end = 0;
     int legal = 0;
     int skip_quiets = 0;
+    uint8_t threat_sq = SQ_NONE;
     Undo u;
 
     g_ctx.nodes++;
@@ -569,6 +573,7 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
             if (nd < 0) nd = 0;
 
             g_ctx.move_stack[ply] = MV_NONE;
+            g_ctx.child_best[ply + 1] = MV_NONE;
             make_null_move(b, &u);
             nsc = (Score)(-alphabeta(b, nd, (Score)(-beta), (Score)(-beta + 1), ply + 1, 0, 0));
             unmake_null_move(b, &u);
@@ -577,6 +582,9 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
             if (nsc >= beta) {
                 if (nsc >= SCORE_MATE_IN_MAX) nsc = beta;
                 return nsc;
+            }
+            if (g_ctx.child_best[ply + 1] != MV_NONE) {
+                threat_sq = MV_TO88(g_ctx.child_best[ply + 1]);
             }
             if (nsc <= -SCORE_MATE_IN_MAX) {
                 mate_threat = 1;
@@ -654,22 +662,81 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
                     m = cm;
                 }
             } else if (stage == STG_GEN_QUIET) {
+                int prune_quiets = 0;
                 if (!skip_quiets && !pv_node && !in_chk && !mate_threat && legal > 0 &&
                     depth <= 4 && best_score > -SCORE_MATE_IN_MAX) {
                     int lmp_lim = improving ? (int)LMP_IMP[depth] : (int)LMP_NOIMP[depth];
                     if (n_quiets >= lmp_lim || static_eval + FUT_MARGIN[depth] <= alpha) {
-                        skip_quiets = 1;
+                        prune_quiets = 1;
                     }
                 }
                 if (skip_quiets) {
                     stage = STG_BAD_TACT;
+                } else if (prune_quiets) {
+                    /* Fast path: skip movegen_quiet unless a threat-escape or 7th-rank pawn push may exist */
+                    uint8_t us_c = b->side;
+                    uint8_t rank6 = (us_c == WHITE) ? 0x50u : 0x20u;
+                    int pi, has_r6 = 0;
+                    for (pi = 0; pi < (int)b->pwcount[us_c]; pi++) {
+                        if ((b->pwlist[us_c][pi] & 0x70u) == rank6) { has_r6 = 1; break; }
+                    }
+                    if (threat_sq == SQ_NONE && !has_r6) {
+                        skip_quiets = 1;
+                        stage = STG_BAD_TACT;
+                    } else {
+                        int ti, n_sp = 0;
+                        cnt = movegen_quiet(b, moves);
+                        for (ti = 0; ti < cnt; ti++) {
+                            HMove qm = moves[ti];
+                            uint8_t f88 = MV_FROM88(qm);
+                            uint8_t t88 = MV_TO88(qm);
+                            if ((threat_sq != SQ_NONE && f88 == threat_sq) ||
+                                (has_r6 && PC_TYPE(b->sq[f88]) == PT_PAWN && ((t88 & 0x70u) == 0x60u || (t88 & 0x70u) == 0x10u))) {
+                                moves[n_sp] = qm;
+                                scores[n_sp++] = 10000;
+                            }
+                        }
+                        cnt = n_sp;
+                        q_spec_end = n_sp;
+                        q_pos_end = n_sp;
+                        q_neg_start = n_sp;
+                        idx = 0;
+                        stage = (cnt > 0) ? STG_QUIET : STG_BAD_TACT;
+                    }
                 } else {
                     uint8_t us = b->side;
+                    q_spec_end = 0;
                     cnt = movegen_quiet(b, moves);
                     if (cnt > 0) {
-                        uint32_t part = score_quiets_part(moves, scores, cnt, &g_ctx.history[us][0][0]);
-                        q_pos_end   = (int)(part & 0xFFFFu);
-                        q_neg_start = (int)(part >> 16);
+                        uint8_t rank6 = (us == WHITE) ? 0x50u : 0x20u;
+                        int pi, has_r6 = 0;
+                        for (pi = 0; pi < (int)b->pwcount[us]; pi++) {
+                            if ((b->pwlist[us][pi] & 0x70u) == rank6) { has_r6 = 1; break; }
+                        }
+                        if (threat_sq != SQ_NONE || has_r6) {
+                            /* Pull special quiets (threat-escape & 7th-rank pushes) to [0..q_spec_end-1] BEFORE DNF partition! */
+                            int ti;
+                            for (ti = 0; ti < cnt; ti++) {
+                                HMove qm = moves[ti];
+                                uint8_t f88 = MV_FROM88(qm);
+                                uint8_t t88 = MV_TO88(qm);
+                                if ((threat_sq != SQ_NONE && f88 == threat_sq) ||
+                                    (has_r6 && PC_TYPE(b->sq[f88]) == PT_PAWN && ((t88 & 0x70u) == 0x60u || (t88 & 0x70u) == 0x10u))) {
+                                    moves[ti] = moves[q_spec_end];
+                                    moves[q_spec_end] = qm;
+                                    scores[q_spec_end++] = 10000;
+                                }
+                            }
+                        }
+                        if (cnt > q_spec_end) {
+                            uint32_t part = score_quiets_part(moves + q_spec_end, scores + q_spec_end,
+                                                              cnt - q_spec_end, &g_ctx.history[us][0][0]);
+                            q_pos_end   = q_spec_end + (int)(part & 0xFFFFu);
+                            q_neg_start = q_spec_end + (int)(part >> 16);
+                        } else {
+                            q_pos_end   = q_spec_end;
+                            q_neg_start = q_spec_end;
+                        }
                     } else {
                         q_pos_end = 0;
                         q_neg_start = 0;
@@ -712,19 +779,24 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
 
         {
             int is_tact = MV_IS_TACTICAL(m);
+            uint8_t moved_pc = b->sq[MV_FROM88(m)];
+            int is_special_quiet = (!is_tact) && (
+                (threat_sq != SQ_NONE && MV_FROM88(m) == threat_sq) ||
+                (PC_TYPE(moved_pc) == PT_PAWN && ((MV_TO88(m) & 0x70u) == 0x60u || (MV_TO88(m) & 0x70u) == 0x10u))
+            );
             Score sc;
 
             /* Move-loop pruning (non-PV, not in check, no mate threat, after >= 1 legal move) */
             if (!pv_node && !in_chk && !mate_threat && legal > 0 && best_score > -SCORE_MATE_IN_MAX) {
                 if (!is_tact) {
-                    if (depth <= 4) {
+                    if (!is_special_quiet && depth <= 4) {
                         int lmp_lim = improving ? (int)LMP_IMP[depth] : (int)LMP_NOIMP[depth];
                         if (n_quiets >= lmp_lim) {
-                            skip_quiets = 1;
+                            if (stage == STG_QUIET && idx > q_spec_end) skip_quiets = 1;
                             continue;
                         }
                         if (static_eval + FUT_MARGIN[depth] <= alpha) {
-                            skip_quiets = 1;
+                            if (stage == STG_QUIET && idx > q_spec_end) skip_quiets = 1;
                             continue;
                         }
                         if (depth <= 3 && legal >= 4) {
@@ -741,7 +813,6 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
             }
 
             {
-                uint8_t moved_pc = b->sq[MV_FROM88(m)];
                 uint8_t cap_vic = MV_IS_CAP(m) ? ((MV_FLAGS(m) == MF_EP) ? PT_PAWN : PC_TYPE(b->sq[MV_TO88(m)])) : 0;
                 uint32_t nodes_before = (ply == 0) ? g_ctx.nodes : 0u;
                 if (!make_move_fast(b, m, &u, in_chk)) continue;
@@ -754,7 +825,7 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
                         sc = (Score)(-alphabeta(b, depth - 1, (Score)(-beta), (Score)(-alpha), ply + 1, 1, child_chk));
                     } else {
                         int R = 0;
-                        if (depth >= 3 && legal >= 3 && !is_tact && !in_chk) {
+                        if (depth >= 3 && legal >= 3 && !is_tact && !in_chk && !is_special_quiet) {
                             int d_idx = (depth < 64) ? depth : 63;
                             int m_idx = (legal < 64) ? legal : 63;
                             R = (int)LMR_TBL[d_idx][m_idx];
@@ -851,6 +922,7 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
         else                          flag = TT_EXACT;
         tt_store(b->hash, b->hash_hi, best_move, best_score, depth, flag, ply);
     }
+    g_ctx.child_best[ply] = best_move;
 
     return best_score;
 }
@@ -973,6 +1045,7 @@ void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
         }
 
         if (g_ctx.root_best != MV_NONE) {
+            Score tm_prev = prev_score;
             int score_drop = (d >= 3 && sc + 25 < prev_score);
             if (g_ctx.root_best == prev_best && !score_drop && !failed_low) {
                 stable_iters++;
@@ -985,7 +1058,7 @@ void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
             res->depth = d;
             prev_score = sc;
 
-            /* Dynamic soft time limit: fail-low / stability / root best-move node dominance! */
+            /* Dynamic soft time limit: fail-low / stability / root best-move node dominance + score trend! */
             if (soft_lim > 0 && d >= 4) {
                 uint32_t iter_nodes = g_ctx.nodes - iter_nodes_start;
                 if (failed_low || score_drop) {
@@ -997,6 +1070,15 @@ void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
                     soft_lim = (soft_lim * 96u) >> 7;  /* -25% stable bestmove */
                 } else if (d >= 5 && iter_nodes > 256u && g_ctx.root_best_nodes * 5u < iter_nodes * 2u) {
                     soft_lim = (soft_lim * 154u) >> 7; /* +20% contested root moves */
+                    if (lim->hard_ticks && soft_lim > lim->hard_ticks) soft_lim = lim->hard_ticks;
+                }
+                /* Score-trend multiplier (Obsidian/Alexandria, 32-bit shift math, 0 extra search cycles) */
+                if (sc < SCORE_MATE_IN_MAX && sc > -SCORE_MATE_IN_MAX) {
+                    int32_t lastm = (g_ctx.last_move_score != SCORE_NONE) ? (int32_t)g_ctx.last_move_score : (int32_t)sc;
+                    int32_t f = 110 + ((((int32_t)tm_prev - sc) * 41) >> 5) + (((lastm - sc) * 51) >> 4);
+                    if (f < 104) f = 104;
+                    else if (f > 192) f = 192;
+                    soft_lim = (soft_lim * (uint32_t)f) >> 7;
                     if (lim->hard_ticks && soft_lim > lim->hard_ticks) soft_lim = lim->hard_ticks;
                 }
             }
@@ -1017,6 +1099,7 @@ void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
     }
 
     b->acc = NULL;
+    g_ctx.last_move_score = (res->score < SCORE_MATE_IN_MAX && res->score > -SCORE_MATE_IN_MAX) ? res->score : SCORE_NONE;
 
     res->nodes = g_ctx.nodes;
     res->elapsed_ticks = lim->ticks_fn ? (lim->ticks_fn() - g_ctx.start_ticks) : 0;
