@@ -1033,14 +1033,21 @@ void unmake_null_move(Board *b, const Undo *u)
 
 int is_repetition_or_fifty(const Board *b)
 {
-    int i, lim;
-    if (b->halfmove >= 100) return 1;
-    if (b->halfmove < 4) return 0;
-    lim = (int)b->ply - (int)b->halfmove;
+    int i, lim, hm = (int)b->halfmove;
+    uint32_t h;
+    const uint32_t *hp;
+    if (hm >= 100) return 1;
+    if (hm < 4) return 0;
+    lim = (int)b->ply - hm;
     if (lim < 0) lim = 0;
-    for (i = (int)b->ply - 2; i >= lim; i -= 2) {
-        if (i < MAX_GAME_HIST && b->hist_hash[i] == b->hash && b->hist_hash_hi[i] == b->hash_hi)
-            return 1;
+    /* ply-2 can never repeat (two half-moves cannot cancel; null-null is forbidden),
+     * so start at ply-4 and hoist the MAX_GAME_HIST bound out of the loop. */
+    i = (int)b->ply - 4;
+    while (i >= MAX_GAME_HIST) i -= 2;
+    h  = b->hash;
+    hp = &b->hist_hash[i];
+    for (; i >= lim; i -= 2, hp -= 2) {
+        if (*hp == h && b->hist_hash_hi[i] == b->hash_hi) return 1;
     }
     return 0;
 }
