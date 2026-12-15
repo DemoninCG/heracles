@@ -25,7 +25,6 @@ typedef struct {
     int16_t      cap_hist[16][64][8]; /* [att_pc 0..15][to64][vic_pt 0..7] = 16 KB, power-of-2 stride! */
     Score        eval_stack[MAX_PLY];
     HMove        move_stack[MAX_PLY];
-    uint8_t      pc_stack[MAX_PLY];
     HMove        child_best[MAX_PLY]; /* Best move returned by child (for NMP threat-escape!) */
     Score        last_move_score;     /* Previous turn root score (for score-trend TM) */
     HMove        root_best;
@@ -268,22 +267,6 @@ static uint32_t score_quiets_part(HMove *moves, int16_t *scores, int cnt, const 
 }
 #endif
 
-/* O(1) check filter after make_move_fast: skips is_square_attacked on ~88% of moves! */
-static inline int move_gives_check(const Board *b, HMove m)
-{
-    int16_t ksq  = (int16_t)b->nplist[b->side][0];
-    int16_t to   = (int16_t)MV_TO88(m);
-    int16_t from = (int16_t)MV_FROM88(m);
-    uint8_t pc   = b->sq[to];
-    uint16_t fl  = MV_FLAGS(m);
-    if ((DELTA_ATK[128 + ksq - to] & PC_ATK_BIT[pc]) ||
-        (DELTA_ATK[128 + ksq - from] & (ATK_B | ATK_R)) ||
-        fl == MF_EP || fl == MF_CASTLE_K || fl == MF_CASTLE_Q) {
-        return is_square_attacked(b, (int)ksq, (int)(b->side ^ 1u));
-    }
-    return 0;
-}
-
 static Score qsearch(Board *b, Score alpha, Score beta, int ply, int q_in_chk)
 {
     Score stand_pat = -SCORE_INF, best = -SCORE_INF, sc;
@@ -346,19 +329,21 @@ static Score qsearch(Board *b, Score alpha, Score beta, int ply, int q_in_chk)
                     if (vic_pt < att_pt && !see_ge(b, tt_move, 0)) ok_tt = 0;
                 }
             }
-            if (ok_tt && make_move_fast(b, tt_move, &u, 0)) {
-                int child_chk = move_gives_check(b, tt_move);
-                sc = (Score)(-qsearch(b, (Score)(-beta), (Score)(-alpha), ply + 1, child_chk));
-                unmake_move(b, &u);
-                if (g_ctx.stopped) return 0;
-                if (sc > best) {
-                    best = sc;
-                    best_move = tt_move;
-                    if (sc > alpha) {
-                        alpha = sc;
-                        if (alpha >= beta) {
-                            tt_store(b->hash, b->hash_hi, best_move, best, 0, TT_LOWER, ply);
-                            return best;
+            if (ok_tt) {
+                int mk = make_move_search(b, tt_move, &u, 0);
+                if (mk) {
+                    sc = (Score)(-qsearch(b, (Score)(-beta), (Score)(-alpha), ply + 1, mk - 1));
+                    unmake_move(b, &u);
+                    if (g_ctx.stopped) return 0;
+                    if (sc > best) {
+                        best = sc;
+                        best_move = tt_move;
+                        if (sc > alpha) {
+                            alpha = sc;
+                            if (alpha >= beta) {
+                                tt_store(b->hash, b->hash_hi, best_move, best, 0, TT_LOWER, ply);
+                                return best;
+                            }
                         }
                     }
                 }
@@ -398,11 +383,11 @@ static Score qsearch(Board *b, Score alpha, Score beta, int ply, int q_in_chk)
             }
         }
 
-        if (!make_move_fast(b, m, &u, q_in_chk)) continue;
-        legal++;
         {
-            int child_chk = move_gives_check(b, m);
-            sc = (Score)(-qsearch(b, (Score)(-beta), (Score)(-alpha), ply + 1, child_chk));
+            int mk = make_move_search(b, m, &u, q_in_chk);
+            if (!mk) continue;
+            legal++;
+            sc = (Score)(-qsearch(b, (Score)(-beta), (Score)(-alpha), ply + 1, mk - 1));
         }
         unmake_move(b, &u);
 
@@ -815,12 +800,12 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
             {
                 uint8_t cap_vic = MV_IS_CAP(m) ? ((MV_FLAGS(m) == MF_EP) ? PT_PAWN : PC_TYPE(b->sq[MV_TO88(m)])) : 0;
                 uint32_t nodes_before = (ply == 0) ? g_ctx.nodes : 0u;
-                if (!make_move_fast(b, m, &u, in_chk)) continue;
+                int mk = make_move_search(b, m, &u, in_chk);
+                if (!mk) continue;
                 legal++;
                 g_ctx.move_stack[ply] = m;
-                g_ctx.pc_stack[ply] = moved_pc;
                 {
-                    int child_chk = move_gives_check(b, m);
+                    int child_chk = mk - 1;
                     if (legal == 1) {
                         sc = (Score)(-alphabeta(b, depth - 1, (Score)(-beta), (Score)(-alpha), ply + 1, 1, child_chk));
                     } else {
