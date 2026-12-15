@@ -18,17 +18,16 @@ typedef struct {
     uint8_t  cap_sq;        /*  3: 0x88 square of captured piece (differs from to for EP) */
     uint8_t  cap_idx;       /*  4: saved piece-list index of captured piece */
     uint8_t  promo_pidx;    /*  5: saved pawnlist index when promoting */
-    /* Contiguous 18-byte mirror of Board[side..mat] for single MOVEM.L save/restore on 68000! */
+    /* Contiguous 14-byte mirror of Board[side..mat] for single MOVEM.L save/restore on 68000! */
     uint8_t  saved_side;    /*  6 */
     uint8_t  castle;        /*  7 */
     uint8_t  ep_sq;         /*  8 */
     uint8_t  halfmove;      /*  9 */
     uint32_t hash;          /* 10 (m68k) */
     uint16_t hash_hi;       /* 14 (m68k) */
-    uint32_t pawn_hash;     /* 16 (m68k) */
-    int8_t   phase;         /* 20 (m68k) */
-    uint8_t  pad_phase;     /* 21 (m68k) */
-    int16_t  mat;           /* 22 (m68k) */
+    int8_t   phase;         /* 16 (m68k) */
+    uint8_t  pad_phase;     /* 17 (m68k) */
+    int16_t  mat;           /* 18 (m68k) */
 } Undo;
 
 typedef struct {
@@ -39,7 +38,6 @@ typedef struct {
     uint8_t  npcount[2];    /* number of live non-pawns per color (1..16) */
     uint8_t  pwlist[2][8];  /* pawn list per color (0..8) */
     uint8_t  pwcount[2];    /* number of live pawns per color (0..8) */
-    uint8_t  bcount[2];     /* bishop count per color (for O(1) bishop pair!) */
     uint8_t  pidx[128];     /* reverse map: 0x88 sq -> index in nplist or pwlist */
 
     uint8_t  side;          /* WHITE or BLACK */
@@ -49,8 +47,8 @@ typedef struct {
 
     uint32_t hash;          /* lower 32 bits of 48-bit Zobrist hash */
     uint16_t hash_hi;       /* upper 16 bits of 48-bit Zobrist hash */
-    uint32_t pawn_hash;     /* 32-bit pawn Zobrist hash */
     int8_t   phase;         /* incremental game phase (0..24) */
+    uint8_t  pad_phase;     /* explicit alignment pad matching Undo */
     int16_t  mat;           /* incremental linear material balance (White - Black) */
     struct NnueAcc *acc;    /* active lazy NNUE accumulator pointer, or NULL if disabled */
 
@@ -87,8 +85,10 @@ int  is_pseudo_legal(const Board *b, HMove m);
 int  see_ge(const Board *b, HMove m, int16_t threshold);
 
 /* Make/unmake: returns 1 if legal, 0 if illegal (already undone).
- * Pass in_chk = in_check(b, b->side) to skip king-attack scan on ~82% of moves! */
+ * Pass in_chk = in_check(b, b->side) to skip king-attack scan on ~82% of moves!
+ * make_move_search() additionally fuses move_gives_check(): 0=illegal, 1=legal, 2=legal+check. */
 int  make_move_fast(Board *b, HMove m, Undo *u, int in_chk);
+int  make_move_search(Board *b, HMove m, Undo *u, int in_chk);
 int  make_move(Board *b, HMove m, Undo *u);
 void unmake_move(Board *b, const Undo *u);
 

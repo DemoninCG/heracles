@@ -184,7 +184,6 @@ static void add_piece(Board *b, uint8_t pc, uint8_t sq88)
         uint8_t slot = b->pwcount[c]++;
         b->pwlist[c][slot] = sq88;
         b->pidx[sq88] = slot;
-        b->pawn_hash ^= e->zob;
     } else if (pt == PT_KING) {
         if (b->npcount[c] == 0) {
             b->nplist[c][0] = sq88;
@@ -202,7 +201,6 @@ static void add_piece(Board *b, uint8_t pc, uint8_t sq88)
         uint8_t slot = b->npcount[c]++;
         b->nplist[c][slot] = sq88;
         b->pidx[sq88] = slot;
-        if (pt == PT_BISHOP) b->bcount[c]++;
     }
 
     b->hash    ^= e->zob;
@@ -356,8 +354,8 @@ typedef char _chk_off_nplist[(offsetof(Board, nplist) == 256) ? 1 : -1];
 typedef char _chk_off_npcount[(offsetof(Board, npcount) == 288) ? 1 : -1];
 typedef char _chk_off_pwlist[(offsetof(Board, pwlist) == 290) ? 1 : -1];
 typedef char _chk_off_pwcount[(offsetof(Board, pwcount) == 306) ? 1 : -1];
-typedef char _chk_off_side[(offsetof(Board, side) == 438) ? 1 : -1];
-typedef char _chk_off_ep[(offsetof(Board, ep_sq) == 440) ? 1 : -1];
+typedef char _chk_off_side[(offsetof(Board, side) == 436) ? 1 : -1];
+typedef char _chk_off_ep[(offsetof(Board, ep_sq) == 438) ? 1 : -1];
 
 #ifndef __m68k__
 /* 68000-tuned 0x88 attack check: scans ONLY non-pawns (nplist) with offset pointer! */
@@ -689,24 +687,22 @@ static inline void list_move(uint8_t *list, uint8_t *pidx, uint8_t from88, uint8
 #endif
 
 #ifdef __m68k__
-/* Verify exact m68k struct offsets used by make_move_fast / unmake_move in m68k_hot.S */
-typedef char _chk_b_bcount[(offsetof(Board, bcount) == 308) ? 1 : -1];
-typedef char _chk_b_pidx[(offsetof(Board, pidx) == 310) ? 1 : -1];
-typedef char _chk_b_castle[(offsetof(Board, castle) == 439) ? 1 : -1];
-typedef char _chk_b_hm[(offsetof(Board, halfmove) == 441) ? 1 : -1];
-typedef char _chk_b_hash[(offsetof(Board, hash) == 442) ? 1 : -1];
-typedef char _chk_b_hhi[(offsetof(Board, hash_hi) == 446) ? 1 : -1];
-typedef char _chk_b_phash[(offsetof(Board, pawn_hash) == 448) ? 1 : -1];
-typedef char _chk_b_phase[(offsetof(Board, phase) == 452) ? 1 : -1];
-typedef char _chk_b_mat[(offsetof(Board, mat) == 454) ? 1 : -1];
-typedef char _chk_b_acc[(offsetof(Board, acc) == 456) ? 1 : -1];
-typedef char _chk_b_ply[(offsetof(Board, ply) == 460) ? 1 : -1];
-typedef char _chk_b_hhash[(offsetof(Board, hist_hash) == 462) ? 1 : -1];
-typedef char _chk_b_hhhi[(offsetof(Board, hist_hash_hi) == 2510) ? 1 : -1];
+/* Verify exact m68k struct offsets used by make_move_fast / make_move_search / unmake_move in m68k_hot.S */
+typedef char _chk_b_pidx[(offsetof(Board, pidx) == 308) ? 1 : -1];
+typedef char _chk_b_castle[(offsetof(Board, castle) == 437) ? 1 : -1];
+typedef char _chk_b_hm[(offsetof(Board, halfmove) == 439) ? 1 : -1];
+typedef char _chk_b_hash[(offsetof(Board, hash) == 440) ? 1 : -1];
+typedef char _chk_b_hhi[(offsetof(Board, hash_hi) == 444) ? 1 : -1];
+typedef char _chk_b_phase[(offsetof(Board, phase) == 446) ? 1 : -1];
+typedef char _chk_b_mat[(offsetof(Board, mat) == 448) ? 1 : -1];
+typedef char _chk_b_acc[(offsetof(Board, acc) == 450) ? 1 : -1];
+typedef char _chk_b_ply[(offsetof(Board, ply) == 454) ? 1 : -1];
+typedef char _chk_b_hhash[(offsetof(Board, hist_hash) == 456) ? 1 : -1];
+typedef char _chk_b_hhhi[(offsetof(Board, hist_hash_hi) == 2504) ? 1 : -1];
 typedef char _chk_u_side[(offsetof(Undo, saved_side) == 6) ? 1 : -1];
 typedef char _chk_u_hash[(offsetof(Undo, hash) == 10) ? 1 : -1];
-typedef char _chk_u_phash[(offsetof(Undo, pawn_hash) == 16) ? 1 : -1];
-typedef char _chk_u_mat[(offsetof(Undo, mat) == 22) ? 1 : -1];
+typedef char _chk_u_phase[(offsetof(Undo, phase) == 16) ? 1 : -1];
+typedef char _chk_u_mat[(offsetof(Undo, mat) == 18) ? 1 : -1];
 #endif
 
 B_NOINLINE void make_move_promo(Board *b, Undo *u, int m, int us, int from, int to)
@@ -726,7 +722,6 @@ B_NOINLINE void make_move_promo(Board *b, Undo *u, int m, int us, int from, int 
     b->hash_hi ^= et->zob_hi;
     b->phase   += (int8_t)PHASE_WT[ppt];
     b->mat      = (int16_t)(b->mat + MAT_SKIP_PC[ppc] - MAT_SKIP_PC[MAKE_PC((uint8_t)us, PT_PAWN)]);
-    if (ppt == PT_BISHOP) b->bcount[us]++;
 }
 
 B_NOINLINE void make_move_castle(Board *b, int us, int from, int fl)
@@ -779,7 +774,6 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
     u->mat        = b->mat;
     u->hash       = b->hash;
     u->hash_hi    = b->hash_hi;
-    u->pawn_hash  = b->pawn_hash;
 
     /* Lazy NNUE delta push (pointer increment: 8 cycles, ZERO MULU!) */
     if (b->acc) {
@@ -831,11 +825,9 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
         b->sq[csq] = PC_EMPTY;
         if (cpt == PT_PAWN) {
             list_remove(b->pwlist[them], &b->pwcount[them], b->pidx, (uint8_t)csq, &u->cap_idx);
-            b->pawn_hash ^= ec->zob;
         } else {
             list_remove(b->nplist[them], &b->npcount[them], b->pidx, (uint8_t)csq, &u->cap_idx);
             b->phase -= (int8_t)PHASE_WT[cpt];
-            if (cpt == PT_BISHOP) b->bcount[them]--;
         }
         b->hash    ^= ec->zob;
         b->hash_hi ^= ec->zob_hi;
@@ -850,7 +842,6 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
 
     if (pt == PT_PAWN) {
         b->halfmove = 0;
-        b->pawn_hash ^= ef->zob;
     }
 
     /* Place piece at destination (or promoted piece) */
@@ -866,7 +857,6 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
         b->hash_hi ^= et->zob_hi;
         if (pt == PT_PAWN) {
             list_move(b->pwlist[us], b->pidx, (uint8_t)from, (uint8_t)to);
-            b->pawn_hash ^= et->zob;
             if (fl == MF_DBL_PAWN) {
                 uint8_t ep_cap = MAKE_PC(them, PT_PAWN);
                 if ((!SQ_OFFBOARD((uint8_t)(to - 1u)) && b->sq[to - 1u] == ep_cap) ||
@@ -921,6 +911,25 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
     return 1;
 }
 
+int make_move_search(Board *b, HMove m, Undo *u, int in_chk)
+{
+    int16_t ksq, to, from;
+    uint8_t pc;
+    uint16_t fl;
+    if (!make_move_fast(b, m, u, in_chk)) return 0;
+    ksq  = (int16_t)b->nplist[b->side][0];
+    to   = (int16_t)MV_TO88(m);
+    from = (int16_t)MV_FROM88(m);
+    pc   = b->sq[to];
+    fl   = MV_FLAGS(m);
+    if ((DELTA_ATK[128 + ksq - to] & PC_ATK_BIT[pc]) ||
+        (DELTA_ATK[128 + ksq - from] & (ATK_B | ATK_R)) ||
+        fl == MF_EP || fl == MF_CASTLE_K || fl == MF_CASTLE_Q) {
+        return is_square_attacked(b, (int)ksq, (int)(b->side ^ 1u)) ? 2 : 1;
+    }
+    return 1;
+}
+
 int make_move(Board *b, HMove m, Undo *u)
 {
     return make_move_fast(b, m, u, 1);
@@ -945,10 +954,8 @@ void unmake_move(Board *b, const Undo *u)
     b->mat       = u->mat;
     b->hash      = u->hash;
     b->hash_hi   = u->hash_hi;
-    b->pawn_hash = u->pawn_hash;
 
     if (MV_IS_PROMO(m)) {
-        if (MV_PROMO_PT(m) == PT_BISHOP) b->bcount[us]--;
         /* Pop promoted piece from end of nplist, restore pawn to pwlist */
         b->npcount[us]--;
         list_restore(b->pwlist[us], &b->pwcount[us], b->pidx, from, u->promo_pidx);
@@ -980,7 +987,6 @@ void unmake_move(Board *b, const Undo *u)
             list_restore(b->pwlist[them], &b->pwcount[them], b->pidx, u->cap_sq, u->cap_idx);
         } else {
             list_restore(b->nplist[them], &b->npcount[them], b->pidx, u->cap_sq, u->cap_idx);
-            if (PC_TYPE(u->captured) == PT_BISHOP) b->bcount[them]++;
         }
     }
 }
@@ -1027,14 +1033,21 @@ void unmake_null_move(Board *b, const Undo *u)
 
 int is_repetition_or_fifty(const Board *b)
 {
-    int i, lim;
-    if (b->halfmove >= 100) return 1;
-    if (b->halfmove < 4) return 0;
-    lim = (int)b->ply - (int)b->halfmove;
+    int i, lim, hm = (int)b->halfmove;
+    uint32_t h;
+    const uint32_t *hp;
+    if (hm >= 100) return 1;
+    if (hm < 4) return 0;
+    lim = (int)b->ply - hm;
     if (lim < 0) lim = 0;
-    for (i = (int)b->ply - 2; i >= lim; i -= 2) {
-        if (i < MAX_GAME_HIST && b->hist_hash[i] == b->hash && b->hist_hash_hi[i] == b->hash_hi)
-            return 1;
+    /* ply-2 can never repeat (two half-moves cannot cancel; null-null is forbidden),
+     * so start at ply-4 and hoist the MAX_GAME_HIST bound out of the loop. */
+    i = (int)b->ply - 4;
+    while (i >= MAX_GAME_HIST) i -= 2;
+    h  = b->hash;
+    hp = &b->hist_hash[i];
+    for (; i >= lim; i -= 2, hp -= 2) {
+        if (*hp == h && b->hist_hash_hi[i] == b->hash_hi) return 1;
     }
     return 0;
 }

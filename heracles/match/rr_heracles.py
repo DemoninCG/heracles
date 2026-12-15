@@ -115,7 +115,7 @@ class HeraclesMacAdapter:
         self.rem_s = 7200.0
         self.T0 = 0.0
         return {
-            "engine": "Heracles 3.1 (MC68000)",
+            "engine": "Heracles 3.2 (MC68000)",
             "disk": os.path.basename(self.disk),
             "clock_scale": self.clock_scale,
             "tt_bytes": self.hw.tt_bytes,

@@ -215,23 +215,27 @@ static H_NOINLINE int eval_pawnless_endgame(const Board *b, Score *out_score)
 static H_NOINLINE int32_t apply_endgame_scaling(const Board *b, int32_t score_w, int p)
 {
     /* 1. Opposite-Colored Bishops scaling */
-    if (b->bcount[WHITE] == 1 && b->bcount[BLACK] == 1 && p <= 6) {
-        int i;
+    if (p <= 6) {
+        int i, wbc = 0, bbc = 0;
         uint8_t wb = SQ_NONE, bb = SQ_NONE;
         for (i = 1; i < (int)b->npcount[WHITE]; i++) {
-            if (PC_TYPE(b->sq[b->nplist[WHITE][i]]) == PT_BISHOP) { wb = b->nplist[WHITE][i]; break; }
+            uint8_t s = b->nplist[WHITE][i];
+            if (PC_TYPE(b->sq[s]) == PT_BISHOP) { wb = s; wbc++; }
         }
-        for (i = 1; i < (int)b->npcount[BLACK]; i++) {
-            if (PC_TYPE(b->sq[b->nplist[BLACK][i]]) == PT_BISHOP) { bb = b->nplist[BLACK][i]; break; }
-        }
-        if (wb != SQ_NONE && bb != SQ_NONE) {
-            int c0 = ((wb >> 4) + (wb & 7)) & 1;
-            int c1 = ((bb >> 4) + (bb & 7)) & 1;
-            if (c0 != c1) {
-                if (b->npcount[WHITE] == 2 && b->npcount[BLACK] == 2) {
-                    score_w = (score_w * 5) >> 3;
-                } else {
-                    score_w = (score_w * 6) >> 3;
+        if (wbc == 1) {
+            for (i = 1; i < (int)b->npcount[BLACK]; i++) {
+                uint8_t s = b->nplist[BLACK][i];
+                if (PC_TYPE(b->sq[s]) == PT_BISHOP) { bb = s; bbc++; }
+            }
+            if (bbc == 1) {
+                int c0 = ((wb >> 4) + (wb & 7)) & 1;
+                int c1 = ((bb >> 4) + (bb & 7)) & 1;
+                if (c0 != c1) {
+                    if (b->npcount[WHITE] == 2 && b->npcount[BLACK] == 2) {
+                        score_w = (score_w * 5) >> 3;
+                    } else {
+                        score_w = (score_w * 6) >> 3;
+                    }
                 }
             }
         }
