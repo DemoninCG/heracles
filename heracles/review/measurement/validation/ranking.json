@@ -1,0 +1,417 @@
+{
+  "ledger": "01d33bb4d03d338199ef1e70dd06e20aecd8244750aec9ae4455b68b4fa79642",
+  "forecasts": "06d9a1246e3c5058864b343f252c6e7b1d7e507988c4a2a4afd8a40ac3333999",
+  "diverse": 203,
+  "children": 629,
+  "judge_nodes": {
+    "native": 9879009,
+    "sf": 64764275,
+    "pat": 41008157
+  },
+  "panel_nodes": 46739196,
+  "seconds": {
+    "build": 26.17,
+    "panel": 33.0,
+    "native": 6.98,
+    "sf": 158.87,
+    "pat": 55.08,
+    "tournament_and_checks": 419.1
+  },
+  "games": 1152,
+  "ends": {
+    "CHECKMATE": 891,
+    "THREEFOLD_REPETITION": 170,
+    "FIFTY_MOVES": 26,
+    "INSUFFICIENT_MATERIAL": 60,
+    "CAP": 1,
+    "STALEMATE": 4
+  },
+  "turns": 147334,
+  "replayed": 8926,
+  "nodes": 575998402,
+  "metrics": {
+    "external": {
+      "primary": [
+        7.7009,
+        4.9541,
+        10.4476
+      ],
+      "adverse": [
+        7.7009,
+        4.9541,
+        10.4476
+      ],
+      "positive": true,
+      "wdl": [
+        420,
+        194,
+        282
+      ],
+      "orders_as_good": 1436,
+      "vs_X": [
+        6.0547,
+        1.3031,
+        10.8063
+      ],
+      "within": [
+        15.625,
+        8.4374,
+        22.8126
+      ],
+      "omit": {
+        "bias": [
+          5.0,
+          1.2613,
+          8.7387
+        ],
+        "consensus": [
+          12.6042,
+          8.9077,
+          16.3007
+        ],
+        "gain": [
+          6.25,
+          2.4369,
+          10.0631
+        ],
+        "split": [
+          9.0625,
+          5.3115,
+          12.8135
+        ]
+      },
+      "split_same": 21,
+      "half_returns": [
+        9.4866,
+        7.5893
+      ],
+      "picks": 28,
+      "positive_matchups": 19,
+      "negative_matchups": 8
+    },
+    "native": {
+      "primary": [
+        8.817,
+        6.0702,
+        11.5637
+      ],
+      "adverse": [
+        8.817,
+        6.0702,
+        11.5637
+      ],
+      "positive": true,
+      "wdl": [
+        430,
+        194,
+        272
+      ],
+      "orders_as_good": 531,
+      "vs_X": [
+        2.9297,
+        -1.8219,
+        7.6813
+      ],
+      "within": [
+        16.4062,
+        9.2186,
+        23.5939
+      ],
+      "omit": {
+        "bias": [
+          7.2917,
+          3.5529,
+          11.0304
+        ],
+        "consensus": [
+          9.2708,
+          5.5743,
+          12.9673
+        ],
+        "gain": [
+          8.3333,
+          4.5203,
+          12.1464
+        ],
+        "split": [
+          12.3958,
+          8.6449,
+          16.1468
+        ]
+      },
+      "split_same": 19,
+      "half_returns": [
+        7.1429,
+        5.2455
+      ],
+      "picks": 28,
+      "positive_matchups": 22,
+      "negative_matchups": 5
+    },
+    "agreement": {
+      "primary": [
+        5.692,
+        2.9452,
+        8.4387
+      ],
+      "adverse": [
+        5.692,
+        2.9452,
+        8.4387
+      ],
+      "positive": true,
+      "wdl": [
+        402,
+        194,
+        300
+      ],
+      "orders_as_good": 4327,
+      "vs_X": [
+        2.9297,
+        -1.8219,
+        7.6813
+      ],
+      "within": [
+        0.7812,
+        -6.4064,
+        7.9689
+      ],
+      "omit": {
+        "bias": [
+          1.25,
+          -2.4887,
+          4.9887
+        ],
+        "consensus": [
+          5.1042,
+          1.4077,
+          8.8007
+        ],
+        "gain": [
+          8.9583,
+          5.1453,
+          12.7714
+        ],
+        "split": [
+          6.1458,
+          2.3949,
+          9.8968
+        ]
+      },
+      "split_same": 22,
+      "half_returns": [
+        4.9107,
+        4.5759
+      ],
+      "picks": 28,
+      "positive_matchups": 21,
+      "negative_matchups": 6
+    },
+    "static": {
+      "primary": [
+        -8.817,
+        -11.5637,
+        -6.0702
+      ],
+      "adverse": [
+        -8.817,
+        -11.5637,
+        -6.0702
+      ],
+      "positive": false,
+      "wdl": [
+        272,
+        194,
+        430
+      ],
+      "orders_as_good": 39853,
+      "vs_X": [
+        -6.4453,
+        -11.1969,
+        -1.6937
+      ],
+      "within": [
+        -16.4062,
+        -23.5939,
+        -9.2186
+      ],
+      "omit": {
+        "bias": [
+          -6.0417,
+          -9.7804,
+          -2.3029
+        ],
+        "consensus": [
+          -12.1875,
+          -15.884,
+          -8.491
+        ],
+        "gain": [
+          -8.75,
+          -12.5631,
+          -4.9369
+        ],
+        "split": [
+          -10.3125,
+          -14.0635,
+          -6.5615
+        ]
+      },
+      "split_same": null,
+      "half_returns": null,
+      "picks": 28,
+      "positive_matchups": 4,
+      "negative_matchups": 23
+    }
+  },
+  "paired": {
+    "external-native": [
+      -1.1161,
+      -4.2578,
+      2.0256
+    ],
+    "external-agreement": [
+      2.0089,
+      -0.9626,
+      4.9805
+    ],
+    "external-static": [
+      16.5179,
+      12.2447,
+      20.791
+    ],
+    "native-agreement": [
+      3.125,
+      0.9433,
+      5.3067
+    ],
+    "native-static": [
+      17.6339,
+      12.7766,
+      22.4913
+    ],
+    "agreement-static": [
+      14.5089,
+      9.9518,
+      19.0661
+    ]
+  },
+  "scores": {
+    "external": {
+      "X": 0.0,
+      "bias+": -0.7069978234943788,
+      "bias-": -0.2365712581299864,
+      "gain+": -0.27950323339009825,
+      "gain-": 0.25538103092805325,
+      "consensus+": -0.17472839078894364,
+      "consensus-": -0.3421649935948282,
+      "split+": -0.04356364124651665,
+      "split-": -0.4243577855334469
+    },
+    "native": {
+      "X": 0.0,
+      "bias+": -0.3924015563994677,
+      "bias-": -0.10938785856858473,
+      "gain+": -0.07604226184906578,
+      "gain-": -0.009385544024714068,
+      "consensus+": -0.2731233844645302,
+      "consensus-": -0.0681502007235397,
+      "split+": -0.10506176789798348,
+      "split-": -0.2114750630144526
+    },
+    "agreement": {
+      "X": 0.0,
+      "bias+": -0.25223214285714285,
+      "bias-": -0.21875,
+      "gain+": -0.19196428571428573,
+      "gain-": -0.20758928571428573,
+      "consensus+": -0.24553571428571427,
+      "consensus-": -0.24107142857142858,
+      "split+": -0.21205357142857142,
+      "split-": -0.23883928571428573
+    },
+    "static": {
+      "X": -0.02783994705881754,
+      "bias+": -0.023680881941453444,
+      "bias-": -0.03472820521052031,
+      "gain+": -0.027809317338833035,
+      "gain-": -0.029806669813540583,
+      "consensus+": -0.027216487313053588,
+      "consensus-": -0.03070152704189623,
+      "split+": -0.02899962986874135,
+      "split-": -0.028986564025623888
+    }
+  },
+  "played": {
+    "bias+": {
+      "vs_others": -17.1875,
+      "vs_X": -20.3125
+    },
+    "bias-": {
+      "vs_others": 8.482142857142858,
+      "vs_X": 17.1875
+    },
+    "consensus+": {
+      "vs_others": -2.6785714285714284,
+      "vs_X": -10.9375
+    },
+    "consensus-": {
+      "vs_others": 2.6785714285714284,
+      "vs_X": -4.6875
+    },
+    "gain+": {
+      "vs_others": -8.928571428571429,
+      "vs_X": -6.25
+    },
+    "gain-": {
+      "vs_others": 16.964285714285715,
+      "vs_X": 12.5
+    },
+    "split+": {
+      "vs_others": 3.794642857142857,
+      "vs_X": -3.125
+    },
+    "split-": {
+      "vs_others": -3.125,
+      "vs_X": -7.8125
+    }
+  },
+  "matchup_pp": {
+    "X v bias+": 20.3125,
+    "X v bias-": -17.1875,
+    "X v consensus+": 10.9375,
+    "X v consensus-": 4.6875,
+    "X v gain+": 6.25,
+    "X v gain-": -12.5,
+    "X v split+": 3.125,
+    "X v split-": 7.8125,
+    "bias+ v bias-": -23.4375,
+    "bias+ v consensus+": -12.5,
+    "bias+ v consensus-": -28.125,
+    "bias+ v gain+": -1.5625,
+    "bias+ v gain-": -26.5625,
+    "bias+ v split+": -12.5,
+    "bias+ v split-": -15.625,
+    "bias- v consensus+": 9.375,
+    "bias- v consensus-": 1.5625,
+    "bias- v gain+": 9.375,
+    "bias- v gain-": -3.125,
+    "bias- v split+": 1.5625,
+    "bias- v split-": 17.1875,
+    "consensus+ v consensus-": -1.5625,
+    "consensus+ v gain+": -7.8125,
+    "consensus+ v gain-": -10.9375,
+    "consensus+ v split+": 0.0,
+    "consensus+ v split-": -1.5625,
+    "consensus- v gain+": 17.1875,
+    "consensus- v gain-": -23.4375,
+    "consensus- v split+": 4.6875,
+    "consensus- v split-": -7.8125,
+    "gain+ v gain-": -31.25,
+    "gain+ v split+": -15.625,
+    "gain+ v split-": 1.5625,
+    "gain- v split+": 4.6875,
+    "gain- v split-": 18.75,
+    "split+ v split-": 9.375
+  }
+}

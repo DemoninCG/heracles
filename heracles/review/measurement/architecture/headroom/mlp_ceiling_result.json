@@ -1,0 +1,30 @@
+{
+ "mlp32_decay_0.0001": {
+  "val": 40.3934,
+  "holdout_gain_over_unary_pairs_e4": -0.9825,
+  "se_e4": 0.0972,
+  "iters": 200
+ },
+ "mlp32_decay_0.001": {
+  "val": 39.1087,
+  "holdout_gain_over_unary_pairs_e4": 0.0553,
+  "se_e4": 0.0263,
+  "iters": 200
+ },
+ "mlp32_decay_0.01": {
+  "val": 39.229,
+  "holdout_gain_over_unary_pairs_e4": 0.0364,
+  "se_e4": 0.0039,
+  "iters": 200
+ },
+ "mlp32_decay_0.1": {
+  "val": 39.2897,
+  "holdout_gain_over_unary_pairs_e4": 0.0014,
+  "se_e4": 0.0014,
+  "iters": 200
+ },
+ "chosen_by_validation": {
+  "decay": 0.001,
+  "holdout_gain_over_unary_pairs_e4": 0.0553
+ }
+}

@@ -1,0 +1,7 @@
+lanes active (raw>0): 0.421; saturated (>127): 0.006; exactly 0: 0.0063
+readout pair-program cycles per eval: mean 3163, p10 2952, p90 3440
+all-dead floor 2448, all-live ceiling 6000
+mean cost per pair program: 65.9
+deactivate 10% of active lanes -> mean 3092 cycles (-2.2% of readout)
+deactivate 25% of active lanes -> mean 2985 cycles (-5.6% of readout)
+deactivate 50% of active lanes -> mean 2808 cycles (-11.2% of readout)

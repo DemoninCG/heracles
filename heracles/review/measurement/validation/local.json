@@ -1,0 +1,99 @@
+{
+  "ledger": "4570b0c7957df504b4fd4e12872d96c9b80efe83cb271e3aea5af107e28f900a",
+  "n": 532,
+  "openings": 352,
+  "games": 895,
+  "ends": {
+    "CHECKMATE": 665,
+    "THREEFOLD_REPETITION": 153,
+    "INSUFFICIENT_MATERIAL": 51,
+    "FIFTY_MOVES": 25,
+    "STALEMATE": 1
+  },
+  "turns": 92428,
+  "nodes": 357857005,
+  "replayed": 1237,
+  "seconds": 212.92,
+  "primary": [
+    0.53063,
+    -0.05794,
+    1.1192
+  ],
+  "flat": [
+    0.65679,
+    -0.01068,
+    1.32427
+  ],
+  "others": [
+    0.30915,
+    -0.65379,
+    1.2721
+  ],
+  "sf": [
+    0.24726,
+    -0.09872,
+    0.59323
+  ],
+  "pat": [
+    1.57129,
+    0.3317,
+    2.81089
+  ],
+  "strong": {
+    "n": 112,
+    "better": 35,
+    "worse": 33,
+    "margin_pp": [
+      6.25,
+      -6.14274,
+      18.64274
+    ]
+  },
+  "rest": {
+    "n": 420,
+    "better": 115,
+    "worse": 106,
+    "margin_pp": [
+      1.19048,
+      -4.56596,
+      6.94691
+    ]
+  },
+  "coverage": {
+    "flat": {
+      "roots": 1280,
+      "changed": 302,
+      "substitutions": 44,
+      "extra_points": 6.5,
+      "per_root_pp": 0.50781
+    },
+    "counts": {
+      "roots": 1280,
+      "changed": 52,
+      "substitutions": 7,
+      "extra_points": 0.0,
+      "per_root_pp": 0.0
+    },
+    "A": {
+      "roots": 256,
+      "changed": 61,
+      "substitutions": 3,
+      "extra_points": -1.0,
+      "per_root_pp": -0.39062
+    },
+    "R": {
+      "roots": 256,
+      "changed": 59,
+      "substitutions": 5,
+      "extra_points": -0.5,
+      "per_root_pp": -0.19531
+    },
+    "AR": {
+      "roots": 256,
+      "changed": 58,
+      "substitutions": 3,
+      "extra_points": -0.5,
+      "per_root_pp": -0.19531
+    }
+  }
+}

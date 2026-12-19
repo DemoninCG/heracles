@@ -1,0 +1,6 @@
+q24 (a) last -> distinct rows 15
+q80 (b) last -> distinct rows 15
+q5 (c) last -> distinct rows 7
+rewrite verified on 512
+distinct s: [(-48, 4), (-16, 13), (-4, 17), (0, 8), (4, 10), (16, 8), (48, 4)]
+nonzero F count 68

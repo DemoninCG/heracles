@@ -1,0 +1,457 @@
+{
+ "data": "/home/corban/heracles-tune-data/sf/big_avg_part02.epd",
+ "net": "/home/corban/heracles-exact/heracles/build/exact/X01/heracles/engine/nnue_data.h",
+ "n_total": 240000,
+ "block": 5000,
+ "x01_extractor_check": "q, bucket and integer score matched X01 features on 3000 positions",
+ "sizes": {
+  "tr": 130000,
+  "va": 30000,
+  "hold": 80000
+ },
+ "gate_all_on_changed_high_codes_frac": 0.09075546875,
+ "gate_pick": [
+  1,
+  0,
+  1,
+  1,
+  0,
+  1,
+  1,
+  0,
+  1,
+  1,
+  1,
+  0,
+  0,
+  1,
+  1,
+  1,
+  0,
+  1,
+  0,
+  1,
+  0,
+  1,
+  1,
+  1
+ ],
+ "pair_gn_gain_e4_quantiles": [
+  0.028,
+  0.0425,
+  0.0713,
+  0.1148
+ ],
+ "top_pairs": [
+  {
+   "pair": [
+    16,
+    63
+   ],
+   "kind": "cross-view",
+   "gn_e4": 0.1148
+  },
+  {
+   "pair": [
+    63,
+    80
+   ],
+   "kind": "same-view",
+   "gn_e4": 0.1118
+  },
+  {
+   "pair": [
+    37,
+    63
+   ],
+   "kind": "cross-view",
+   "gn_e4": 0.1107
+  },
+  {
+   "pair": [
+    63,
+    77
+   ],
+   "kind": "same-view",
+   "gn_e4": 0.1061
+  },
+  {
+   "pair": [
+    14,
+    63
+   ],
+   "kind": "cross-view",
+   "gn_e4": 0.105
+  },
+  {
+   "pair": [
+    46,
+    63
+   ],
+   "kind": "cross-view",
+   "gn_e4": 0.1029
+  },
+  {
+   "pair": [
+    38,
+    63
+   ],
+   "kind": "cross-view",
+   "gn_e4": 0.1027
+  },
+  {
+   "pair": [
+    25,
+    63
+   ],
+   "kind": "cross-view",
+   "gn_e4": 0.1024
+  },
+  {
+   "pair": [
+    1,
+    63
+   ],
+   "kind": "cross-view",
+   "gn_e4": 0.1006
+  },
+  {
+   "pair": [
+    62,
+    63
+   ],
+   "kind": "same-view",
+   "gn_e4": 0.0991
+  },
+  {
+   "pair": [
+    63,
+    78
+   ],
+   "kind": "same-view",
+   "gn_e4": 0.0957
+  },
+  {
+   "pair": [
+    2,
+    63
+   ],
+   "kind": "cross-view",
+   "gn_e4": 0.0874
+  },
+  {
+   "pair": [
+    63,
+    94
+   ],
+   "kind": "same-view",
+   "gn_e4": 0.0865
+  },
+  {
+   "pair": [
+    51,
+    63
+   ],
+   "kind": "same-view",
+   "gn_e4": 0.0855
+  },
+  {
+   "pair": [
+    36,
+    63
+   ],
+   "kind": "cross-view",
+   "gn_e4": 0.0853
+  },
+  {
+   "pair": [
+    43,
+    63
+   ],
+   "kind": "cross-view",
+   "gn_e4": 0.0849
+  }
+ ],
+ "borrow_pair_gn_e4": [
+  0.0283,
+  0.0256,
+  0.0439,
+  0.0364,
+  0.0248,
+  0.0272,
+  0.0337,
+  0.0338,
+  0.0348,
+  0.022,
+  0.0242,
+  0.0179,
+  0.0278,
+  0.023,
+  0.0248,
+  0.0309,
+  0.0211,
+  0.018,
+  0.0371,
+  0.0534,
+  0.0197,
+  0.0224,
+  0.029,
+  0.0263
+ ],
+ "results": {
+  "M0_x01_as_shipped": {
+   "hold_mse_e4": 39.29766638116416,
+   "params": 0,
+   "note": "",
+   "fit": null,
+   "delta_vs_M1": [
+    0.2674,
+    0.0373
+   ],
+   "delta_vs_M2": [
+    0.2751,
+    0.0378
+   ]
+  },
+  "M1_refit_screlu_readout": {
+   "hold_mse_e4": 39.030239099157285,
+   "params": 776,
+   "note": "",
+   "fit": {
+    "val": 39.37513217137431,
+    "best_iter": 15,
+    "iters": 300,
+    "train": 38.520711775207744
+   },
+   "delta_vs_M2": [
+    0.0077,
+    0.002
+   ]
+  },
+  "Y_drop_8_random_neurons": {
+   "hold_mse_e4": 52.004534919277624,
+   "params": 648,
+   "note": "neurons [1, 5, 12, 17, 20, 38, 40, 45]",
+   "fit": {
+    "val": 52.264758334466435,
+    "best_iter": 55,
+    "iters": 200,
+    "train": 51.75413938654035
+   },
+   "delta_vs_M1": [
+    12.9743,
+    0.2362
+   ],
+   "delta_vs_M2": [
+    12.982,
+    0.2367
+   ]
+  },
+  "M2_plus_unary_curves": {
+   "hold_mse_e4": 39.0225410272178,
+   "params": 2312,
+   "note": "per-lane LUT shape, shared by buckets",
+   "fit": {
+    "val": 39.36965860519683,
+    "best_iter": 1,
+    "iters": 300,
+    "train": 37.61975014398717
+   },
+   "delta_vs_M1": [
+    -0.0077,
+    0.002
+   ]
+  },
+  "M3_gates_all_on": {
+   "hold_mse_e4": 39.00032543425833,
+   "params": 776,
+   "note": "",
+   "fit": {
+    "val": 39.330126687832525,
+    "best_iter": 9,
+    "iters": 200,
+    "train": 38.539257502651
+   },
+   "delta_vs_M1": [
+    -0.0299,
+    0.0121
+   ],
+   "delta_vs_M2": [
+    -0.0222,
+    0.0119
+   ]
+  },
+  "M3_gates_selected": {
+   "hold_mse_e4": 38.9853151840415,
+   "params": 776,
+   "note": "16/24 on",
+   "fit": {
+    "val": 39.32741857676084,
+    "best_iter": 9,
+    "iters": 200,
+    "train": 38.52658030383066
+   },
+   "delta_vs_M1": [
+    -0.0449,
+    0.0134
+   ],
+   "delta_vs_M2": [
+    -0.0372,
+    0.0131
+   ]
+  },
+  "M4_curves_plus_8_JOIN8x8": {
+   "hold_mse_e4": 39.01422393802601,
+   "params": 512,
+   "note": "top pairs by GN",
+   "fit": {
+    "val": 39.357260088337235,
+    "best_iter": 2,
+    "iters": 200,
+    "train": 38.119456728507245
+   },
+   "delta_vs_M1": [
+    -0.016,
+    0.0033
+   ],
+   "delta_vs_M2": [
+    -0.0083,
+    0.0041
+   ]
+  },
+  "M4_curves_plus_24_JOIN8x8": {
+   "hold_mse_e4": 39.00268431548136,
+   "params": 1536,
+   "note": "top pairs by GN",
+   "fit": {
+    "val": 39.35007541416828,
+    "best_iter": 2,
+    "iters": 200,
+    "train": 37.43652802268791
+   },
+   "delta_vs_M1": [
+    -0.0276,
+    0.0041
+   ],
+   "delta_vs_M2": [
+    -0.0199,
+    0.0038
+   ]
+  },
+  "M4r_curves_plus_24_random_JOIN": {
+   "hold_mse_e4": 39.010111793864866,
+   "params": 1536,
+   "note": "random pairs",
+   "fit": {
+    "val": 39.35736363366879,
+    "best_iter": 2,
+    "iters": 200,
+    "train": 38.06112010195456
+   },
+   "delta_vs_M1": [
+    -0.0201,
+    0.0052
+   ],
+   "delta_vs_M2": [
+    -0.0124,
+    0.0048
+   ]
+  },
+  "M6_curves_plus_12_sign_patterns": {
+   "hold_mse_e4": 38.994938775556484,
+   "params": 3072,
+   "note": "",
+   "fit": {
+    "val": 39.354521268178075,
+    "best_iter": 1,
+    "iters": 200,
+    "train": 37.52249221623026
+   },
+   "delta_vs_M1": [
+    -0.0353,
+    0.0071
+   ],
+   "delta_vs_M2": [
+    -0.0276,
+    0.0068
+   ]
+  },
+  "M5_curves_plus_MLP8_ceiling": {
+   "hold_mse_e4": 39.02507998567873,
+   "params": 840,
+   "note": "dense, unaffordable on 68000",
+   "fit": {
+    "val": 39.35787866014411,
+    "best_iter": 5,
+    "iters": 250,
+    "train": 36.85703272453869
+   },
+   "delta_vs_M1": [
+    -0.0052,
+    0.011
+   ],
+   "delta_vs_M2": [
+    0.0025,
+    0.011
+   ]
+  },
+  "M5_curves_plus_MLP32_ceiling": {
+   "hold_mse_e4": 39.03832434168987,
+   "params": 3360,
+   "note": "dense, unaffordable on 68000",
+   "fit": {
+    "val": 39.33754526715738,
+    "best_iter": 13,
+    "iters": 250,
+    "train": 33.78830922028161
+   },
+   "delta_vs_M1": [
+    0.0081,
+    0.0236
+   ],
+   "delta_vs_M2": [
+    0.0158,
+    0.0233
+   ]
+  },
+  "M7_curves_plus_4_new_L0_neurons": {
+   "hold_mse_e4": 39.0218141530562,
+   "params": 3140,
+   "note": "ordinary width on frozen base",
+   "fit": {
+    "val": 39.36654348301499,
+    "best_iter": 2,
+    "iters": 300,
+    "train": 36.74756930224515
+   },
+   "delta_vs_M1": [
+    -0.0084,
+    0.0062
+   ],
+   "delta_vs_M2": [
+    -0.0007,
+    0.0059
+   ]
+  },
+  "M7_curves_plus_8_new_L0_neurons": {
+   "hold_mse_e4": 39.024854627573404,
+   "params": 6280,
+   "note": "ordinary width on frozen base",
+   "fit": {
+    "val": 39.36244372088825,
+    "best_iter": 2,
+    "iters": 300,
+    "train": 35.291586096462574
+   },
+   "delta_vs_M1": [
+    -0.0054,
+    0.0049
+   ],
+   "delta_vs_M2": [
+    0.0023,
+    0.0052
+   ]
+  }
+ },
+ "elapsed_s": 871.5
+}

@@ -1,0 +1,33 @@
+[    9.3s] parsed 240000
+[   15.2s] q, bucket and integer score matched X01 features on 3000 positions
+[   17.0s] sizes {'tr': 130000, 'va': 30000, 'hold': 80000} train bucket counts [14114, 19083, 22510, 6833, 14574, 7929, 13603, 31354]
+[   17.3s] M0_x01_as_shipped                  hold 39.2977  params      0  
+[  103.7s] M1_refit_screlu_readout            hold 39.0302  params    776 (val 39.3751 @it 15/300) 
+[  163.6s] Y_drop_8_random_neurons            hold 52.0045  params    648 (val 52.2648 @it 55/200) neurons [1, 5, 12, 17, 20, 38, 40, 45]
+[  359.5s] M2_plus_unary_curves               hold 39.0225  params   2312 (val 39.3697 @it 1/300) per-lane LUT shape, shared by buckets
+[  414.4s] M3_gates_all_on                    hold 39.0003  params    776 (val 39.3301 @it 9/200) 
+[  468.3s] M3_gates_selected                  hold 38.9853  params    776 (val 39.3274 @it 9/200) 16/24 on
+[  500.3s] pair GN gains x1e4: median/p90/p99/max [0.028, 0.0425, 0.0713, 0.1148]
+[  507.4s] M4_curves_plus_8_JOIN8x8           hold 39.0142  params    512 (val 39.3573 @it 2/200) top pairs by GN
+[  522.8s] M4_curves_plus_24_JOIN8x8          hold 39.0027  params   1536 (val 39.3501 @it 2/200) top pairs by GN
+[  537.3s] M4r_curves_plus_24_random_JOIN     hold 39.0101  params   1536 (val 39.3574 @it 2/200) random pairs
+[  545.1s] M6_curves_plus_12_sign_patterns    hold 38.9949  params   3072 (val 39.3545 @it 1/200) 
+[  630.8s] M5_curves_plus_MLP8_ceiling        hold 39.0251  params    840 (val 39.3579 @it 5/250) dense, unaffordable on 68000
+[  769.8s] M5_curves_plus_MLP32_ceiling       hold 39.0383  params   3360 (val 39.3375 @it 13/250) dense, unaffordable on 68000
+[  808.5s] M7_curves_plus_4_new_L0_neurons    hold 39.0218  params   3140 (val 39.3665 @it 2/300) ordinary width on frozen base
+[  871.4s] M7_curves_plus_8_new_L0_neurons    hold 39.0249  params   6280 (val 39.3624 @it 2/300) ordinary width on frozen base
+[  871.5s] wrote probe_full.json
+M0_x01_as_shipped                   39.2977  dM1 (0.2674, 0.0373)  dM2 (0.2751, 0.0378)
+M1_refit_screlu_readout             39.0302  dM1 None  dM2 (0.0077, 0.002)
+Y_drop_8_random_neurons             52.0045  dM1 (12.9743, 0.2362)  dM2 (12.982, 0.2367)
+M2_plus_unary_curves                39.0225  dM1 (-0.0077, 0.002)  dM2 None
+M3_gates_all_on                     39.0003  dM1 (-0.0299, 0.0121)  dM2 (-0.0222, 0.0119)
+M3_gates_selected                   38.9853  dM1 (-0.0449, 0.0134)  dM2 (-0.0372, 0.0131)
+M4_curves_plus_8_JOIN8x8            39.0142  dM1 (-0.016, 0.0033)  dM2 (-0.0083, 0.0041)
+M4_curves_plus_24_JOIN8x8           39.0027  dM1 (-0.0276, 0.0041)  dM2 (-0.0199, 0.0038)
+M4r_curves_plus_24_random_JOIN      39.0101  dM1 (-0.0201, 0.0052)  dM2 (-0.0124, 0.0048)
+M6_curves_plus_12_sign_patterns     38.9949  dM1 (-0.0353, 0.0071)  dM2 (-0.0276, 0.0068)
+M5_curves_plus_MLP8_ceiling         39.0251  dM1 (-0.0052, 0.011)  dM2 (0.0025, 0.011)
+M5_curves_plus_MLP32_ceiling        39.0383  dM1 (0.0081, 0.0236)  dM2 (0.0158, 0.0233)
+M7_curves_plus_4_new_L0_neurons     39.0218  dM1 (-0.0084, 0.0062)  dM2 (-0.0007, 0.0059)
+M7_curves_plus_8_new_L0_neurons     39.0249  dM1 (-0.0054, 0.0049)  dM2 (0.0023, 0.0052)

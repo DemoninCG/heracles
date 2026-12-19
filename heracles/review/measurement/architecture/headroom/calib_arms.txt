@@ -1,0 +1,7 @@
+X01 holdout 39.2977
+K90                    holdout delta +0.5093 x1e-4
+K80                    holdout delta +2.0930 x1e-4
+T8                     holdout delta +0.4623 x1e-4
+T16                    holdout delta +1.3826 x1e-4
+K90T8                  holdout delta +1.2671 x1e-4
+label-direction: T+6   holdout delta -0.0472 x1e-4

@@ -1,0 +1,8 @@
+[   14.9s] data ready {'tr': 130000, 'va': 30000, 'hold': 80000}
+prep done
+[  105.5s] unary+top24 predictor: holdout gain over calibrated base +0.2881
+[  166.1s] MLP32 decay 0.0001: val 40.3934  holdout gain over unary+top24 -0.9825 +- 0.0972 (iters 200)
+[  225.4s] MLP32 decay 0.001: val 39.1087  holdout gain over unary+top24 +0.0553 +- 0.0263 (iters 200)
+[  290.8s] MLP32 decay 0.01: val 39.2290  holdout gain over unary+top24 +0.0364 +- 0.0039 (iters 200)
+[  359.1s] MLP32 decay 0.1: val 39.2897  holdout gain over unary+top24 +0.0014 +- 0.0014 (iters 200)
+[  359.1s] done
