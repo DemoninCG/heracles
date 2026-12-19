@@ -1,0 +1,5 @@
+CPU ceiling heracles-multi.slice: 12000 20000; pause 80C, resume 77C; /home/corban/heracles/heracles/review/measurement/throughput/runs/B1q60.tsv
+2026-12-19T13:13:57+13:00 65000 cooling
+2026-12-19T13:14:00+13:00 61000 running
+B1q60.jsonl: 299 games from 1 workers
+Finished: 373 readings, 3 paused; peak 66.0C

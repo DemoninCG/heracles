@@ -1,0 +1,5 @@
+CPU ceiling heracles-multi.slice: 240000 20000; pause 80C, resume 77C; /home/corban/heracles/heracles/review/measurement/throughput/runs/P12-soak.tsv
+2026-12-19T14:02:36+13:00 49375 cooling
+2026-12-19T14:02:39+13:00 48750 running
+P12-soak.jsonl: 1728 games from 12 workers
+Finished: 1208 readings, 3 paused; peak 75.8C

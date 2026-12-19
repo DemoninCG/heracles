@@ -1,0 +1,120 @@
+{
+ "plan": "plan.md",
+ "configs": [
+  {
+   "name": "B1q60",
+   "profile": "balanced",
+   "quota": 60,
+   "workers": 1,
+   "seconds": 360,
+   "stage": "mid",
+   "began": "2026-12-19T13:13:57+13:00",
+   "mono0": 178185.182838008,
+   "rc": 0,
+   "mono1": 178559.57527842,
+   "after": "balanced",
+   "ran": true
+  },
+  {
+   "name": "B2",
+   "profile": "balanced",
+   "quota": 200,
+   "workers": 2,
+   "seconds": 360,
+   "stage": "mid",
+   "began": "2026-12-19T13:20:57+13:00",
+   "mono0": 178604.722957516,
+   "rc": 0,
+   "mono1": 178975.093772523,
+   "after": "balanced",
+   "ran": true
+  },
+  {
+   "name": "P4",
+   "profile": "power-saver",
+   "quota": 400,
+   "workers": 4,
+   "seconds": 360,
+   "stage": "mid",
+   "began": "2026-12-19T13:27:52+13:00",
+   "mono0": 179020.248453214,
+   "rc": 0,
+   "mono1": 179394.288438975,
+   "after": "balanced",
+   "ran": true
+  },
+  {
+   "name": "P6",
+   "profile": "power-saver",
+   "quota": 600,
+   "workers": 6,
+   "seconds": 360,
+   "stage": "mid",
+   "began": "2026-12-19T13:34:51+13:00",
+   "mono0": 179439.44041878,
+   "rc": 0,
+   "mono1": 179811.612749155,
+   "after": "balanced",
+   "ran": true
+  },
+  {
+   "name": "B4",
+   "profile": "balanced",
+   "quota": 400,
+   "workers": 4,
+   "seconds": 360,
+   "stage": "mid",
+   "began": "2026-12-19T13:41:49+13:00",
+   "mono0": 179856.759280786,
+   "rc": 0,
+   "mono1": 180226.160243495,
+   "after": "balanced",
+   "ran": true
+  },
+  {
+   "name": "P12",
+   "profile": "power-saver",
+   "quota": 1200,
+   "workers": 12,
+   "seconds": 360,
+   "stage": "mid",
+   "began": "2026-12-19T13:48:43+13:00",
+   "mono0": 180271.312685717,
+   "rc": 0,
+   "mono1": 180643.557901414,
+   "after": "balanced",
+   "ran": true
+  },
+  {
+   "name": "B6",
+   "profile": "balanced",
+   "quota": 600,
+   "workers": 6,
+   "seconds": 360,
+   "stage": "mid",
+   "began": "2026-12-19T13:55:41+13:00",
+   "mono0": 180688.718374099,
+   "rc": 0,
+   "mono1": 181058.264287005,
+   "after": "balanced",
+   "ran": true
+  }
+ ],
+ "soak": [
+  {
+   "name": "P12-soak",
+   "profile": "power-saver",
+   "quota": 1200,
+   "workers": 12,
+   "seconds": 1200,
+   "stage": "deep",
+   "began": "2026-12-19T14:02:36+13:00",
+   "mono0": 181103.463838535,
+   "rc": 0,
+   "mono1": 182318.373356761,
+   "after": "balanced",
+   "ran": true
+  }
+ ],
+ "selected": "P12"
+}
