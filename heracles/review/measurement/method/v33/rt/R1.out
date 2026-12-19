@@ -1,0 +1,5 @@
+CPU ceiling heracles-multi.slice: 240000 20000; pause 80C, resume 77C; rt/R1-lite.tsv
+2026-12-19T23:23:21+13:00 54250 cooling
+2026-12-19T23:23:24+13:00 51750 running
+R1-lite: 50/500 pairs, 315 s
+2026-12-19T23:31:32+13:00 86125 cooling

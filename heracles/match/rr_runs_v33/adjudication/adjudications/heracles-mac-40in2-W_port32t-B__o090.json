@@ -1,0 +1,174 @@
+{
+ "adjudicator": "rr_adjudicate.py (16 Nov 2026)",
+ "adjudicated_at": "2026-12-20T02:19:00",
+ "gid": "heracles-mac-40in2-W_port32t-B__o090",
+ "machines": {
+  "white": "heracles-mac-40in2",
+  "black": "port32t"
+ },
+ "levels": {
+  "white": "40/2",
+  "black": 8
+ },
+ "opening_index": 90,
+ "synthetic": false,
+ "note": null,
+ "stop": {
+  "ply": 132,
+  "colour": "black",
+  "machine": "port32t",
+  "stage": "machine_move",
+  "exception": "MephistoError",
+  "text": "ERR no such input :board:board:SPAWN|Spawn Piece 11",
+  "fen_before_stop": "8/6P1/8/7p/3K4/2N5/1pk5/8 b - - 0 66",
+  "class": "machine",
+  "reply_uci": null,
+  "promotion_candidates": null
+ },
+ "stage": "machine_move",
+ "ply": 132,
+ "fen": "8/6P1/8/7p/3K4/2N5/1pk5/8 b - - 0 66",
+ "stopper": "port32t",
+ "stopper_colour": "black",
+ "params": {
+  "depth": 20,
+  "threshold_cp": 300,
+  "engine": "/home/corban/engines/stockfish/stockfish/stockfish-linux-x86-64-universal",
+  "engine_name": "Stockfish 19",
+  "threads": 1,
+  "hash_mb": 64,
+  "syzygy": "/home/corban/syzygy/3-4-5-wdl",
+  "tb_max_pieces": 5,
+  "evaluation": "engine depth (fixed), no time limit; cp is the engine's own reported cp"
+ },
+ "narrow_known_moves": true,
+ "side_to_move": "black",
+ "stop_class": "machine stop",
+ "adjudicable": true,
+ "candidate_basis": "all legal moves of the machine's side",
+ "n_candidates": 8,
+ "candidates": [
+  {
+   "uci": "c2b3",
+   "san": "Kb3",
+   "method": "engine",
+   "class": "W",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 8019,
+    "mate_white": 4,
+    "cp_white": null,
+    "pieces": 6
+   }
+  },
+  {
+   "uci": "c2d2",
+   "san": "Kd2",
+   "method": "engine",
+   "class": "W",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 11462,
+    "mate_white": 6,
+    "cp_white": null,
+    "pieces": 6
+   }
+  },
+  {
+   "uci": "c2c1",
+   "san": "Kc1",
+   "method": "engine",
+   "class": "W",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 7523,
+    "mate_white": 5,
+    "cp_white": null,
+    "pieces": 6
+   }
+  },
+  {
+   "uci": "h5h4",
+   "san": "h4",
+   "method": "engine",
+   "class": "W",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 8410,
+    "mate_white": 5,
+    "cp_white": null,
+    "pieces": 6
+   }
+  },
+  {
+   "uci": "b2b1q",
+   "san": "b1=Q",
+   "method": "engine",
+   "class": "W",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 28483,
+    "mate_white": 6,
+    "cp_white": null,
+    "pieces": 6
+   }
+  },
+  {
+   "uci": "b2b1r",
+   "san": "b1=R",
+   "method": "engine",
+   "class": "W",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 5918,
+    "mate_white": 6,
+    "cp_white": null,
+    "pieces": 6
+   }
+  },
+  {
+   "uci": "b2b1b",
+   "san": "b1=B",
+   "method": "engine",
+   "class": "W",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 12576,
+    "mate_white": 5,
+    "cp_white": null,
+    "pieces": 6
+   }
+  },
+  {
+   "uci": "b2b1n",
+   "san": "b1=N",
+   "method": "engine",
+   "class": "W",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 12030,
+    "mate_white": 6,
+    "cp_white": null,
+    "pieces": 6
+   }
+  }
+ ],
+ "class_counts": {
+  "W": 8
+ },
+ "method_counts": {
+  "engine": 8
+ },
+ "verdict": "white win",
+ "winner_machine": "heracles-mac-40in2",
+ "engine_depth": 20,
+ "tablebase_path": "/home/corban/syzygy/3-4-5-wdl"
+}

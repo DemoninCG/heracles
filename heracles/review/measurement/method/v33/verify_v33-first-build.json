@@ -1,0 +1,128 @@
+{
+ "passed": true,
+ "guard": "guard.py",
+ "probe_sha256": "57b11ceabfe16c8b653b01e679ee24461a669dc25484f78e660370ea755a2249",
+ "seconds": 101,
+ "guests": {
+  "v33": {
+   "disk_sha256": "8e146d7ce67ca9fe9bd8d4d5e1f5572ac823c86d272b96916c374adcfdf6938d",
+   "tt_bytes": 2097152,
+   "suites": {
+    "ordinary": {
+     "searches": 56,
+     "ticks": 801132,
+     "nodes": 5734400,
+     "matched": 56
+    },
+    "late": {
+     "searches": 96,
+     "ticks": 1040290,
+     "nodes": 8599001,
+     "matched": 96
+    },
+    "second": {
+     "searches": 96,
+     "ticks": 860523,
+     "nodes": 6162287,
+     "matched": 96
+    },
+    "special-64": {
+     "searches": 17,
+     "ticks": 130,
+     "nodes": 1086,
+     "matched": 17
+    },
+    "special-1024": {
+     "searches": 17,
+     "ticks": 1468,
+     "nodes": 16446,
+     "matched": 17
+    },
+    "special-16384": {
+     "searches": 17,
+     "ticks": 24876,
+     "nodes": 233230,
+     "matched": 17
+    }
+   },
+   "first_mismatch": null,
+   "parity": true
+  },
+  "x01": {
+   "disk_sha256": "7c8359dd802c6616ae935ae53355b07dd3433dfcfd43643cdda628b4504ddc5a",
+   "tt_bytes": 2097152,
+   "suites": {
+    "ordinary": {
+     "searches": 56,
+     "ticks": 629957,
+     "nodes": 5734400,
+     "matched": 56
+    },
+    "late": {
+     "searches": 96,
+     "ticks": 839945,
+     "nodes": 8572990,
+     "matched": 96
+    },
+    "second": {
+     "searches": 96,
+     "ticks": 670507,
+     "nodes": 6162121,
+     "matched": 96
+    },
+    "special-64": {
+     "searches": 17,
+     "ticks": 116,
+     "nodes": 1086,
+     "matched": 17
+    },
+    "special-1024": {
+     "searches": 17,
+     "ticks": 1223,
+     "nodes": 16446,
+     "matched": 17
+    },
+    "special-16384": {
+     "searches": 17,
+     "ticks": 19985,
+     "nodes": 233008,
+     "matched": 17
+    }
+   },
+   "first_mismatch": null,
+   "parity": true
+  }
+ },
+ "speed": {
+  "ordinary": {
+   "v33_ticks_per_knode": 139.71,
+   "x01_ticks_per_knode": 109.86,
+   "cost_pct": 27.17
+  },
+  "late": {
+   "v33_ticks_per_knode": 120.98,
+   "x01_ticks_per_knode": 97.98,
+   "cost_pct": 23.48
+  },
+  "second": {
+   "v33_ticks_per_knode": 139.64,
+   "x01_ticks_per_knode": 108.81,
+   "cost_pct": 28.34
+  },
+  "special-64": {
+   "v33_ticks_per_knode": 119.71,
+   "x01_ticks_per_knode": 106.81,
+   "cost_pct": 12.07
+  },
+  "special-1024": {
+   "v33_ticks_per_knode": 89.26,
+   "x01_ticks_per_knode": 74.36,
+   "cost_pct": 20.03
+  },
+  "special-16384": {
+   "v33_ticks_per_knode": 106.66,
+   "x01_ticks_per_knode": 85.77,
+   "cost_pct": 24.35
+  }
+ }
+}

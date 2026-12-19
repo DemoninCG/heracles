@@ -1,0 +1,78 @@
+{
+ "adjudicator": "rr_adjudicate.py (16 Nov 2026)",
+ "adjudicated_at": "2026-12-20T02:19:00",
+ "gid": "heracles-mac-40in2-W_port32t-B__o102",
+ "machines": {
+  "white": "heracles-mac-40in2",
+  "black": "port32t"
+ },
+ "levels": {
+  "white": "40/2",
+  "black": 8
+ },
+ "opening_index": 102,
+ "synthetic": false,
+ "note": null,
+ "stop": {
+  "ply": 107,
+  "colour": "white",
+  "machine": "heracles-mac-40in2",
+  "stage": "entry on other side",
+  "exception": "MephistoError",
+  "text": "ERR no such input :board:board:SPAWN|Spawn Piece 5",
+  "fen_before_stop": "5R2/6P1/1p1K1P2/2p5/1P6/2k5/6r1/8 w - - 0 54",
+  "class": "harness",
+  "reply_uci": "g7g8q",
+  "promotion_candidates": null
+ },
+ "stage": "entry on other side",
+ "ply": 107,
+ "fen": "5R2/6P1/1p1K1P2/2p5/1P6/2k5/6r1/8 w - - 0 54",
+ "stopper": "heracles-mac-40in2",
+ "stopper_colour": "white",
+ "params": {
+  "depth": 20,
+  "threshold_cp": 300,
+  "engine": "/home/corban/engines/stockfish/stockfish/stockfish-linux-x86-64-universal",
+  "engine_name": "Stockfish 19",
+  "threads": 1,
+  "hash_mb": 64,
+  "syzygy": "/home/corban/syzygy/3-4-5-wdl",
+  "tb_max_pieces": 5,
+  "evaluation": "engine depth (fixed), no time limit; cp is the engine's own reported cp"
+ },
+ "narrow_known_moves": true,
+ "side_to_move": "white",
+ "entry_machine": "port32t",
+ "stop_class": "harness stop",
+ "adjudicable": true,
+ "candidate_basis": "the reply is named in the record (reply_uci g7g8q); that one move",
+ "n_candidates": 1,
+ "candidates": [
+  {
+   "uci": "g7g8q",
+   "san": "g8=Q",
+   "method": "engine",
+   "class": "W",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 1780384,
+    "cp_white": 1158,
+    "mate_white": null,
+    "pieces": 9,
+    "cp_mover": 1158
+   }
+  }
+ ],
+ "class_counts": {
+  "W": 1
+ },
+ "method_counts": {
+  "engine": 1
+ },
+ "verdict": "white win",
+ "winner_machine": "heracles-mac-40in2",
+ "engine_depth": 20,
+ "tablebase_path": "/home/corban/syzygy/3-4-5-wdl"
+}

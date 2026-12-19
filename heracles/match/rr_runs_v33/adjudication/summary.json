@@ -1,0 +1,1167 @@
+{
+ "adjudicator": "rr_adjudicate.py (16 Nov 2026)",
+ "params": {
+  "depth": 20,
+  "threshold_cp": 300,
+  "engine": "/home/corban/engines/stockfish/stockfish/stockfish-linux-x86-64-universal",
+  "engine_name": "Stockfish 19",
+  "threads": 1,
+  "hash_mb": 64,
+  "syzygy": "/home/corban/syzygy/3-4-5-wdl",
+  "tb_max_pieces": 5,
+  "evaluation": "engine depth (fixed), no time limit; cp is the engine's own reported cp"
+ },
+ "anchors": {
+  "heracles-mac-40in2": {
+   "games_started": 381,
+   "completed": {
+    "W": 240,
+    "D": 19,
+    "L": 41,
+    "no_result_no_stop": 6
+   },
+   "forfeits": 0,
+   "harness_exclusions": {
+    "n": 0,
+    "gids": []
+   },
+   "classes": {
+    "promotion stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 1,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 1
+     },
+     "unclear": 0,
+     "gids": [
+      "montreux-W_heracles-mac-40in2-B__o126"
+     ],
+     "stop_rate_in_games": 0.0026246719160104987,
+     "stop_rate_as_stopper": 0.0
+    },
+    "machine stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 23,
+     "adjudicated": {
+      "W": 5,
+      "D": 0,
+      "L": 5
+     },
+     "unclear": 13,
+     "gids": [
+      "alm32-W_heracles-mac-40in2-B__o081",
+      "alm32-W_heracles-mac-40in2-B__o086",
+      "heracles-mac-40in2-W_alm32-B__o047",
+      "heracles-mac-40in2-W_alm32-B__o079",
+      "heracles-mac-40in2-W_alm32-B__o081",
+      "heracles-mac-40in2-W_alm32-B__o086",
+      "heracles-mac-40in2-W_port32t-B__o019",
+      "heracles-mac-40in2-W_port32t-B__o022",
+      "heracles-mac-40in2-W_port32t-B__o026",
+      "heracles-mac-40in2-W_port32t-B__o058",
+      "heracles-mac-40in2-W_port32t-B__o078",
+      "heracles-mac-40in2-W_port32t-B__o090",
+      "heracles-mac-40in2-W_port32t-B__o115",
+      "port32t-W_heracles-mac-40in2-B__o004",
+      "port32t-W_heracles-mac-40in2-B__o019",
+      "port32t-W_heracles-mac-40in2-B__o025",
+      "port32t-W_heracles-mac-40in2-B__o033",
+      "port32t-W_heracles-mac-40in2-B__o043",
+      "port32t-W_heracles-mac-40in2-B__o088",
+      "port32t-W_heracles-mac-40in2-B__o090",
+      "port32t-W_heracles-mac-40in2-B__o093",
+      "port32t-W_heracles-mac-40in2-B__o098",
+      "port32t-W_heracles-mac-40in2-B__o121"
+     ],
+     "stop_rate_in_games": 0.06036745406824147,
+     "stop_rate_as_stopper": 0.0
+    },
+    "harness stop": {
+     "stops_as_stopper": 51,
+     "stops_in_games": 51,
+     "adjudicated": {
+      "W": 50,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 1,
+     "gids": [
+      "alm32-W_heracles-mac-40in2-B__o000",
+      "alm32-W_heracles-mac-40in2-B__o057",
+      "alm32-W_heracles-mac-40in2-B__o106",
+      "heracles-mac-40in2-W_alm32-B__o000",
+      "heracles-mac-40in2-W_alm32-B__o057",
+      "heracles-mac-40in2-W_alm32-B__o100",
+      "heracles-mac-40in2-W_port32t-B__o000",
+      "heracles-mac-40in2-W_port32t-B__o004",
+      "heracles-mac-40in2-W_port32t-B__o007",
+      "heracles-mac-40in2-W_port32t-B__o012",
+      "heracles-mac-40in2-W_port32t-B__o014",
+      "heracles-mac-40in2-W_port32t-B__o020",
+      "heracles-mac-40in2-W_port32t-B__o021",
+      "heracles-mac-40in2-W_port32t-B__o030",
+      "heracles-mac-40in2-W_port32t-B__o033",
+      "heracles-mac-40in2-W_port32t-B__o041",
+      "heracles-mac-40in2-W_port32t-B__o042",
+      "heracles-mac-40in2-W_port32t-B__o072",
+      "heracles-mac-40in2-W_port32t-B__o076",
+      "heracles-mac-40in2-W_port32t-B__o079",
+      "heracles-mac-40in2-W_port32t-B__o081",
+      "heracles-mac-40in2-W_port32t-B__o086",
+      "heracles-mac-40in2-W_port32t-B__o087",
+      "heracles-mac-40in2-W_port32t-B__o089",
+      "heracles-mac-40in2-W_port32t-B__o091",
+      "heracles-mac-40in2-W_port32t-B__o098",
+      "heracles-mac-40in2-W_port32t-B__o102",
+      "heracles-mac-40in2-W_port32t-B__o113",
+      "heracles-mac-40in2-W_port32t-B__o121",
+      "heracles-mac-40in2-W_port32t-B__o126",
+      "port32t-W_heracles-mac-40in2-B__o000",
+      "port32t-W_heracles-mac-40in2-B__o003",
+      "port32t-W_heracles-mac-40in2-B__o005",
+      "port32t-W_heracles-mac-40in2-B__o007",
+      "port32t-W_heracles-mac-40in2-B__o013",
+      "port32t-W_heracles-mac-40in2-B__o016",
+      "port32t-W_heracles-mac-40in2-B__o021",
+      "port32t-W_heracles-mac-40in2-B__o026",
+      "port32t-W_heracles-mac-40in2-B__o027",
+      "port32t-W_heracles-mac-40in2-B__o028",
+      "port32t-W_heracles-mac-40in2-B__o030",
+      "port32t-W_heracles-mac-40in2-B__o044",
+      "port32t-W_heracles-mac-40in2-B__o072",
+      "port32t-W_heracles-mac-40in2-B__o075",
+      "port32t-W_heracles-mac-40in2-B__o081",
+      "port32t-W_heracles-mac-40in2-B__o087",
+      "port32t-W_heracles-mac-40in2-B__o089",
+      "port32t-W_heracles-mac-40in2-B__o104",
+      "port32t-W_heracles-mac-40in2-B__o113",
+      "port32t-W_heracles-mac-40in2-B__o115",
+      "port32t-W_heracles-mac-40in2-B__o126"
+     ],
+     "stop_rate_in_games": 0.13385826771653545,
+     "stop_rate_as_stopper": 0.13385826771653545
+    }
+   },
+   "promotions_entered_in_plies": 162,
+   "unclear_total": 14,
+   "score_without_adjudicated": {
+    "games": 300,
+    "points": 249.5,
+    "fraction": 0.8316666666666667
+   },
+   "score_with_adjudicated": {
+    "games": 361,
+    "points": 304.5,
+    "fraction": 0.8434903047091413
+   },
+   "bounds": {
+    "games": 375,
+    "unclear_as_loss_for_anchor": 0.812,
+    "unclear_as_win_for_anchor": 0.8493333333333334,
+    "spread": 0.03733333333333333
+   }
+  },
+  "alm32": {
+   "games_started": 16,
+   "completed": {
+    "W": 0,
+    "D": 0,
+    "L": 4,
+    "no_result_no_stop": 0
+   },
+   "forfeits": 0,
+   "harness_exclusions": {
+    "n": 0,
+    "gids": []
+   },
+   "classes": {
+    "promotion stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "machine stop": {
+     "stops_as_stopper": 6,
+     "stops_in_games": 6,
+     "adjudicated": {
+      "W": 2,
+      "D": 0,
+      "L": 1
+     },
+     "unclear": 3,
+     "gids": [
+      "alm32-W_heracles-mac-40in2-B__o081",
+      "alm32-W_heracles-mac-40in2-B__o086",
+      "heracles-mac-40in2-W_alm32-B__o047",
+      "heracles-mac-40in2-W_alm32-B__o079",
+      "heracles-mac-40in2-W_alm32-B__o081",
+      "heracles-mac-40in2-W_alm32-B__o086"
+     ],
+     "stop_rate_in_games": 0.375,
+     "stop_rate_as_stopper": 0.375
+    },
+    "harness stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 6,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 6
+     },
+     "unclear": 0,
+     "gids": [
+      "alm32-W_heracles-mac-40in2-B__o000",
+      "alm32-W_heracles-mac-40in2-B__o057",
+      "alm32-W_heracles-mac-40in2-B__o106",
+      "heracles-mac-40in2-W_alm32-B__o000",
+      "heracles-mac-40in2-W_alm32-B__o057",
+      "heracles-mac-40in2-W_alm32-B__o100"
+     ],
+     "stop_rate_in_games": 0.375,
+     "stop_rate_as_stopper": 0.0
+    }
+   },
+   "promotions_entered_in_plies": 0,
+   "unclear_total": 3,
+   "score_without_adjudicated": {
+    "games": 4,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "score_with_adjudicated": {
+    "games": 13,
+    "points": 2.0,
+    "fraction": 0.15384615384615385
+   },
+   "bounds": {
+    "games": 16,
+    "unclear_as_loss_for_anchor": 0.125,
+    "unclear_as_win_for_anchor": 0.3125,
+    "spread": 0.1875
+   }
+  },
+  "amsterd": {
+   "games_started": 2,
+   "completed": {
+    "W": 0,
+    "D": 0,
+    "L": 2,
+    "no_result_no_stop": 0
+   },
+   "forfeits": 0,
+   "harness_exclusions": {
+    "n": 0,
+    "gids": []
+   },
+   "classes": {
+    "promotion stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "machine stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "harness stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    }
+   },
+   "promotions_entered_in_plies": 0,
+   "unclear_total": 0,
+   "score_without_adjudicated": {
+    "games": 2,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "score_with_adjudicated": {
+    "games": 2,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "bounds": {
+    "games": 2,
+    "unclear_as_loss_for_anchor": 0.0,
+    "unclear_as_win_for_anchor": 0.0,
+    "spread": 0.0
+   }
+  },
+  "dallas32": {
+   "games_started": 12,
+   "completed": {
+    "W": 0,
+    "D": 0,
+    "L": 12,
+    "no_result_no_stop": 0
+   },
+   "forfeits": 0,
+   "harness_exclusions": {
+    "n": 0,
+    "gids": []
+   },
+   "classes": {
+    "promotion stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "machine stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "harness stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    }
+   },
+   "promotions_entered_in_plies": 0,
+   "unclear_total": 0,
+   "score_without_adjudicated": {
+    "games": 12,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "score_with_adjudicated": {
+    "games": 12,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "bounds": {
+    "games": 12,
+    "unclear_as_loss_for_anchor": 0.0,
+    "unclear_as_win_for_anchor": 0.0,
+    "spread": 0.0
+   }
+  },
+  "diablo68": {
+   "games_started": 15,
+   "completed": {
+    "W": 0,
+    "D": 0,
+    "L": 15,
+    "no_result_no_stop": 0
+   },
+   "forfeits": 0,
+   "harness_exclusions": {
+    "n": 0,
+    "gids": []
+   },
+   "classes": {
+    "promotion stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "machine stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "harness stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    }
+   },
+   "promotions_entered_in_plies": 2,
+   "unclear_total": 0,
+   "score_without_adjudicated": {
+    "games": 15,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "score_with_adjudicated": {
+    "games": 15,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "bounds": {
+    "games": 15,
+    "unclear_as_loss_for_anchor": 0.0,
+    "unclear_as_win_for_anchor": 0.0,
+    "spread": 0.0
+   }
+  },
+  "fdes2265": {
+   "games_started": 4,
+   "completed": {
+    "W": 0,
+    "D": 0,
+    "L": 4,
+    "no_result_no_stop": 0
+   },
+   "forfeits": 0,
+   "harness_exclusions": {
+    "n": 0,
+    "gids": []
+   },
+   "classes": {
+    "promotion stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "machine stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "harness stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    }
+   },
+   "promotions_entered_in_plies": 0,
+   "unclear_total": 0,
+   "score_without_adjudicated": {
+    "games": 4,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "score_with_adjudicated": {
+    "games": 4,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "bounds": {
+    "games": 4,
+    "unclear_as_loss_for_anchor": 0.0,
+    "unclear_as_win_for_anchor": 0.0,
+    "spread": 0.0
+   }
+  },
+  "cexpert": {
+   "games_started": 1,
+   "completed": {
+    "W": 0,
+    "D": 0,
+    "L": 1,
+    "no_result_no_stop": 0
+   },
+   "forfeits": 0,
+   "harness_exclusions": {
+    "n": 0,
+    "gids": []
+   },
+   "classes": {
+    "promotion stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "machine stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "harness stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    }
+   },
+   "promotions_entered_in_plies": 0,
+   "unclear_total": 0,
+   "score_without_adjudicated": {
+    "games": 1,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "score_with_adjudicated": {
+    "games": 1,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "bounds": {
+    "games": 1,
+    "unclear_as_loss_for_anchor": 0.0,
+    "unclear_as_win_for_anchor": 0.0,
+    "spread": 0.0
+   }
+  },
+  "cforteb": {
+   "games_started": 1,
+   "completed": {
+    "W": 0,
+    "D": 0,
+    "L": 1,
+    "no_result_no_stop": 0
+   },
+   "forfeits": 0,
+   "harness_exclusions": {
+    "n": 0,
+    "gids": []
+   },
+   "classes": {
+    "promotion stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "machine stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "harness stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    }
+   },
+   "promotions_entered_in_plies": 0,
+   "unclear_total": 0,
+   "score_without_adjudicated": {
+    "games": 1,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "score_with_adjudicated": {
+    "games": 1,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "bounds": {
+    "games": 1,
+    "unclear_as_loss_for_anchor": 0.0,
+    "unclear_as_win_for_anchor": 0.0,
+    "spread": 0.0
+   }
+  },
+  "fexcelp": {
+   "games_started": 1,
+   "completed": {
+    "W": 0,
+    "D": 0,
+    "L": 1,
+    "no_result_no_stop": 0
+   },
+   "forfeits": 0,
+   "harness_exclusions": {
+    "n": 0,
+    "gids": []
+   },
+   "classes": {
+    "promotion stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "machine stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "harness stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    }
+   },
+   "promotions_entered_in_plies": 0,
+   "unclear_total": 0,
+   "score_without_adjudicated": {
+    "games": 1,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "score_with_adjudicated": {
+    "games": 1,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "bounds": {
+    "games": 1,
+    "unclear_as_loss_for_anchor": 0.0,
+    "unclear_as_win_for_anchor": 0.0,
+    "spread": 0.0
+   }
+  },
+  "montreux": {
+   "games_started": 163,
+   "completed": {
+    "W": 21,
+    "D": 10,
+    "L": 127,
+    "no_result_no_stop": 4
+   },
+   "forfeits": 0,
+   "harness_exclusions": {
+    "n": 0,
+    "gids": []
+   },
+   "classes": {
+    "promotion stop": {
+     "stops_as_stopper": 1,
+     "stops_in_games": 1,
+     "adjudicated": {
+      "W": 1,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [
+      "montreux-W_heracles-mac-40in2-B__o126"
+     ],
+     "stop_rate_in_games": 0.006134969325153374,
+     "stop_rate_as_stopper": 0.006134969325153374
+    },
+    "machine stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "harness stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    }
+   },
+   "promotions_entered_in_plies": 21,
+   "unclear_total": 0,
+   "score_without_adjudicated": {
+    "games": 158,
+    "points": 26.0,
+    "fraction": 0.16455696202531644
+   },
+   "score_with_adjudicated": {
+    "games": 159,
+    "points": 27.0,
+    "fraction": 0.16981132075471697
+   },
+   "bounds": {
+    "games": 159,
+    "unclear_as_loss_for_anchor": 0.16981132075471697,
+    "unclear_as_win_for_anchor": 0.16981132075471697,
+    "spread": 0.0
+   }
+  },
+  "port32t": {
+   "games_started": 121,
+   "completed": {
+    "W": 14,
+    "D": 5,
+    "L": 39,
+    "no_result_no_stop": 1
+   },
+   "forfeits": 0,
+   "harness_exclusions": {
+    "n": 0,
+    "gids": []
+   },
+   "classes": {
+    "promotion stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "machine stop": {
+     "stops_as_stopper": 17,
+     "stops_in_games": 17,
+     "adjudicated": {
+      "W": 3,
+      "D": 0,
+      "L": 4
+     },
+     "unclear": 10,
+     "gids": [
+      "heracles-mac-40in2-W_port32t-B__o019",
+      "heracles-mac-40in2-W_port32t-B__o022",
+      "heracles-mac-40in2-W_port32t-B__o026",
+      "heracles-mac-40in2-W_port32t-B__o058",
+      "heracles-mac-40in2-W_port32t-B__o078",
+      "heracles-mac-40in2-W_port32t-B__o090",
+      "heracles-mac-40in2-W_port32t-B__o115",
+      "port32t-W_heracles-mac-40in2-B__o004",
+      "port32t-W_heracles-mac-40in2-B__o019",
+      "port32t-W_heracles-mac-40in2-B__o025",
+      "port32t-W_heracles-mac-40in2-B__o033",
+      "port32t-W_heracles-mac-40in2-B__o043",
+      "port32t-W_heracles-mac-40in2-B__o088",
+      "port32t-W_heracles-mac-40in2-B__o090",
+      "port32t-W_heracles-mac-40in2-B__o093",
+      "port32t-W_heracles-mac-40in2-B__o098",
+      "port32t-W_heracles-mac-40in2-B__o121"
+     ],
+     "stop_rate_in_games": 0.14049586776859505,
+     "stop_rate_as_stopper": 0.14049586776859505
+    },
+    "harness stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 45,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 44
+     },
+     "unclear": 1,
+     "gids": [
+      "heracles-mac-40in2-W_port32t-B__o000",
+      "heracles-mac-40in2-W_port32t-B__o004",
+      "heracles-mac-40in2-W_port32t-B__o007",
+      "heracles-mac-40in2-W_port32t-B__o012",
+      "heracles-mac-40in2-W_port32t-B__o014",
+      "heracles-mac-40in2-W_port32t-B__o020",
+      "heracles-mac-40in2-W_port32t-B__o021",
+      "heracles-mac-40in2-W_port32t-B__o030",
+      "heracles-mac-40in2-W_port32t-B__o033",
+      "heracles-mac-40in2-W_port32t-B__o041",
+      "heracles-mac-40in2-W_port32t-B__o042",
+      "heracles-mac-40in2-W_port32t-B__o072",
+      "heracles-mac-40in2-W_port32t-B__o076",
+      "heracles-mac-40in2-W_port32t-B__o079",
+      "heracles-mac-40in2-W_port32t-B__o081",
+      "heracles-mac-40in2-W_port32t-B__o086",
+      "heracles-mac-40in2-W_port32t-B__o087",
+      "heracles-mac-40in2-W_port32t-B__o089",
+      "heracles-mac-40in2-W_port32t-B__o091",
+      "heracles-mac-40in2-W_port32t-B__o098",
+      "heracles-mac-40in2-W_port32t-B__o102",
+      "heracles-mac-40in2-W_port32t-B__o113",
+      "heracles-mac-40in2-W_port32t-B__o121",
+      "heracles-mac-40in2-W_port32t-B__o126",
+      "port32t-W_heracles-mac-40in2-B__o000",
+      "port32t-W_heracles-mac-40in2-B__o003",
+      "port32t-W_heracles-mac-40in2-B__o005",
+      "port32t-W_heracles-mac-40in2-B__o007",
+      "port32t-W_heracles-mac-40in2-B__o013",
+      "port32t-W_heracles-mac-40in2-B__o016",
+      "port32t-W_heracles-mac-40in2-B__o021",
+      "port32t-W_heracles-mac-40in2-B__o026",
+      "port32t-W_heracles-mac-40in2-B__o027",
+      "port32t-W_heracles-mac-40in2-B__o028",
+      "port32t-W_heracles-mac-40in2-B__o030",
+      "port32t-W_heracles-mac-40in2-B__o044",
+      "port32t-W_heracles-mac-40in2-B__o072",
+      "port32t-W_heracles-mac-40in2-B__o075",
+      "port32t-W_heracles-mac-40in2-B__o081",
+      "port32t-W_heracles-mac-40in2-B__o087",
+      "port32t-W_heracles-mac-40in2-B__o089",
+      "port32t-W_heracles-mac-40in2-B__o104",
+      "port32t-W_heracles-mac-40in2-B__o113",
+      "port32t-W_heracles-mac-40in2-B__o115",
+      "port32t-W_heracles-mac-40in2-B__o126"
+     ],
+     "stop_rate_in_games": 0.371900826446281,
+     "stop_rate_as_stopper": 0.0
+    }
+   },
+   "promotions_entered_in_plies": 0,
+   "unclear_total": 11,
+   "score_without_adjudicated": {
+    "games": 58,
+    "points": 16.5,
+    "fraction": 0.28448275862068967
+   },
+   "score_with_adjudicated": {
+    "games": 109,
+    "points": 19.5,
+    "fraction": 0.17889908256880735
+   },
+   "bounds": {
+    "games": 120,
+    "unclear_as_loss_for_anchor": 0.1625,
+    "unclear_as_win_for_anchor": 0.25416666666666665,
+    "spread": 0.09166666666666665
+   }
+  },
+  "risc2500": {
+   "games_started": 44,
+   "completed": {
+    "W": 6,
+    "D": 4,
+    "L": 33,
+    "no_result_no_stop": 1
+   },
+   "forfeits": 0,
+   "harness_exclusions": {
+    "n": 0,
+    "gids": []
+   },
+   "classes": {
+    "promotion stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "machine stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "harness stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    }
+   },
+   "promotions_entered_in_plies": 7,
+   "unclear_total": 0,
+   "score_without_adjudicated": {
+    "games": 43,
+    "points": 8.0,
+    "fraction": 0.18604651162790697
+   },
+   "score_with_adjudicated": {
+    "games": 43,
+    "points": 8.0,
+    "fraction": 0.18604651162790697
+   },
+   "bounds": {
+    "games": 43,
+    "unclear_as_loss_for_anchor": 0.18604651162790697,
+    "unclear_as_win_for_anchor": 0.18604651162790697,
+    "spread": 0.0
+   }
+  },
+  "sfortea": {
+   "games_started": 1,
+   "completed": {
+    "W": 0,
+    "D": 0,
+    "L": 1,
+    "no_result_no_stop": 0
+   },
+   "forfeits": 0,
+   "harness_exclusions": {
+    "n": 0,
+    "gids": []
+   },
+   "classes": {
+    "promotion stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "machine stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    },
+    "harness stop": {
+     "stops_as_stopper": 0,
+     "stops_in_games": 0,
+     "adjudicated": {
+      "W": 0,
+      "D": 0,
+      "L": 0
+     },
+     "unclear": 0,
+     "gids": [],
+     "stop_rate_in_games": 0.0,
+     "stop_rate_as_stopper": 0.0
+    }
+   },
+   "promotions_entered_in_plies": 0,
+   "unclear_total": 0,
+   "score_without_adjudicated": {
+    "games": 1,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "score_with_adjudicated": {
+    "games": 1,
+    "points": 0.0,
+    "fraction": 0.0
+   },
+   "bounds": {
+    "games": 1,
+    "unclear_as_loss_for_anchor": 0.0,
+    "unclear_as_win_for_anchor": 0.0,
+    "spread": 0.0
+   }
+  }
+ },
+ "unclear_rate": {
+  "adjudicable_stops": 75,
+  "unclear": 14,
+  "decided": 61,
+  "not_adjudicable": 0,
+  "unclear_rate": 0.18666666666666668
+ },
+ "unclear_by_stop_class": {
+  "harness stop": {
+   "n": 51,
+   "unclear": 1
+  },
+  "machine stop": {
+   "n": 23,
+   "unclear": 13
+  },
+  "promotion stop": {
+   "n": 1,
+   "unclear": 0
+  }
+ },
+ "unclear_by_method": {
+  "engine": {
+   "n": 68,
+   "unclear": 14
+  },
+  "terminal": {
+   "n": 5,
+   "unclear": 0
+  },
+  "tablebase": {
+   "n": 1,
+   "unclear": 0
+  },
+  "engine+terminal": {
+   "n": 1,
+   "unclear": 0
+  }
+ },
+ "policy_notes": [
+  "forfeits are 0 by construction: the runner records stops, not forfeits (policy section 7)",
+  "harness exclusions here = stops that are not adjudicable (setup, colour, start, opening, wall-clock guard)",
+  "bounds: every unclear game counted as a win for the anchor, then as a loss for the anchor (policy 3.4); a draw verdict counts 0.5; an anchor's own completed games count in both bounds"
+ ]
+}

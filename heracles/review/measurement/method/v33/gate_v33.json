@@ -1,0 +1,21 @@
+{
+ "passed": true,
+ "guard": "guard.py",
+ "v33_sha256": "5efd7f7b77dc5f262f43acc81500b68f0aab6e97b4ba7409dc4251c7c90993d8",
+ "switch_new_sha256": "105590852411bb30b6b6ebe9bfae06e0f723a65eaef32fcacd0de6131ec86088",
+ "c_sha256": "d2a93a8a1e60ab7c44d1cd923f6a331a542e69095aaef6ff2c17bd7f954497a3",
+ "results": [
+  {
+   "gate": "V1 3.3 == C package",
+   "identical": true,
+   "searches": 199,
+   "first_difference": null
+  },
+  {
+   "gate": "V2 new switchboard == C binary, all on",
+   "identical": true,
+   "searches": 199,
+   "first_difference": null
+  }
+ ]
+}

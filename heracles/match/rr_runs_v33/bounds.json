@@ -1,0 +1,7 @@
+{
+ "method": "flat-prior median and 95% interval, anchors' uncertainty carried; unresolved games counted all as Heracles wins, then all as Heracles losses",
+ "unclear_14": {"as_heracles_wins": {"median": 2461.7, "mean": 2463.6, "sd": 14.8, "ci95": [2437.0, 2495.0]},
+                "as_heracles_losses": {"median": 2434.0, "mean": 2437.2, "sd": 17.9, "ci95": [2411.1, 2495.3]}},
+ "unclear14_plus_plycap6": {"as_heracles_wins": {"median": 2464.6, "mean": 2466.7, "sd": 15.3, "ci95": [2440.0, 2501.0]},
+                            "as_heracles_losses": {"median": 2425.9, "mean": 2427.6, "sd": 13.2, "ci95": [2404.2, 2451.6]}}
+}

@@ -1,0 +1,1139 @@
+diff --git a/heracles/engine/Makefile b/heracles/engine/Makefile
+index 5a18143..d44e7cb 100644
+--- a/heracles/engine/Makefile
++++ b/heracles/engine/Makefile
+@@ -22,7 +22,12 @@ bench: heracles_uci
+ heracles_tune: $(SRCS) tune_params.h types.h board.h movegen.h nnue.h eval.h tt.h book.h search.h
+ 	$(CC) $(CFLAGS) -DHERACLES_TUNE -o $@ $(SRCS)
+ 
++# Host-only method switchboard: tune options + runtime switches + HeadFile
++# (heracles/review/measurement/method). Default, tune and Mac builds unchanged.
++heracles_switch: $(SRCS) tune_params.h types.h board.h movegen.h nnue.h eval.h tt.h book.h search.h
++	$(CC) $(CFLAGS) -DHERACLES_TUNE -DHERACLES_SWITCHBOARD -o $@ $(SRCS)
++
+ clean:
+-	rm -f $(OBJS) heracles_uci heracles_tune
++	rm -f $(OBJS) heracles_uci heracles_tune heracles_switch
+ 
+ .PHONY: all perft bench clean
+diff --git a/heracles/engine/eval.c b/heracles/engine/eval.c
+index aa08acb..7e2c00f 100644
+--- a/heracles/engine/eval.c
++++ b/heracles/engine/eval.c
+@@ -82,6 +82,13 @@ void eval_init_tables(void)
+     memset(g_eval_tt, 0, sizeof(g_eval_tt));
+ }
+ 
++#ifdef HERACLES_SWITCHBOARD
++void eval_cache_clear(void)
++{
++    memset(g_eval_tt, 0, sizeof(g_eval_tt));
++}
++#endif
++
+ /* Cold path: Exact 24 KB KPK Bitbase probe */
+ static H_NOINLINE Score probe_kpk(const Board *b)
+ {
+diff --git a/heracles/engine/eval.h b/heracles/engine/eval.h
+index 67b6b56..75955bb 100644
+--- a/heracles/engine/eval.h
++++ b/heracles/engine/eval.h
+@@ -16,4 +16,8 @@ Score eval_position_lazy(const Board *b, Score alpha, Score beta);
+ extern const Score PIECE_VAL_MG[8];
+ extern const Score PIECE_VAL_EG[8];
+ 
++#ifdef HERACLES_SWITCHBOARD
++void eval_cache_clear(void);
++#endif
++
+ #endif /* HERACLES_EVAL_H */
+diff --git a/heracles/engine/nnue.c b/heracles/engine/nnue.c
+index f060548..83b7ab7 100644
+--- a/heracles/engine/nnue.c
++++ b/heracles/engine/nnue.c
+@@ -1,5 +1,10 @@
+ #include "nnue.h"
++#include "version.h"
++#ifdef HERACLES_V33
++#include "nnue_data_v33.h"   /* X01 net with the K90T8 readout head */
++#else
+ #include "nnue_data.h"
++#endif
+ #include <string.h>
+ 
+ /* Packed SWAR-32: lo in bits 0..15, hi in bits 16..31 (borrow-safe exact signed 16-bit pair) */
+@@ -59,6 +64,14 @@ static int16_t        g_nnue_lut[NNUE_N_BUCKETS][2 * NNUE_H][64];
+ const int16_t        *g_nnue_lut_bkt[NNUE_N_BUCKETS];
+ int16_t               g_nnue_b1[NNUE_N_BUCKETS];
+ 
++/* Host evaluation reads the output bias from the RAM copy only in the
++ * switchboard build, where nnue_set_head() can replace it. */
++#ifdef HERACLES_SWITCHBOARD
++#define NNUE_B1_RT(bkt) g_nnue_b1[bkt]
++#else
++#define NNUE_B1_RT(bkt) NNUE_B1[bkt]
++#endif
++
+ /* Lazy accumulator stack pointed to directly by b->acc (ZERO MULU #144 indexing!) */
+ NnueAcc g_nnue_acc[MAX_PLY + 4];
+ 
+@@ -292,6 +305,55 @@ void nnue_init(void)
+     }
+ }
+ 
++#ifdef HERACLES_SWITCHBOARD
++#if !(NNUE_QA128 && !NNUE_BIPOLAR)
++#error "switchboard head install supports the QA128 pair layout only"
++#endif
++static uint32_t head_checksum(void)
++{
++    /* Order-sensitive sum over the installed head: B1 then W1, as int16. */
++    uint32_t s = 0u;
++    int b, n, q;
++    for (b = 0; b < NNUE_N_BUCKETS; b++)
++        s = s * 31u + (uint32_t)(uint16_t)g_nnue_b1[b];
++    for (b = 0; b < NNUE_N_BUCKETS; b++)
++        for (n = 0; n < 2 * NNUE_H; n++)
++            for (q = 0; q < 128; q++)
++                s = s * 31u + (uint32_t)(uint16_t)g_nnue_lut[b][n >> 1][q][n & 1];
++    return s;
++}
++
++/* Same formula as nnue_init()'s QA128 output LUT; NULL restores the compiled head. */
++uint32_t nnue_set_head(const int16_t *w1, const int16_t *b1)
++{
++    int b, n, q;
++    nnue_init();
++    for (b = 0; b < NNUE_N_BUCKETS; b++) {
++        g_nnue_b1[b] = b1 ? b1[b] : NNUE_B1[b];
++        for (n = 0; n < 2 * NNUE_H; n++) {
++            int32_t w = (int32_t)(w1 ? w1[b * (2 * NNUE_H) + n] : NNUE_W1[b * (2 * NNUE_H) + n]);
++            for (q = 0; q < 128; q++) {
++                int32_t num = w * (int32_t)(q * q);
++                int32_t val = (num >= 0) ? ((num + 8192) >> 14) : -((-num + 8192) >> 14);
++                g_nnue_lut[b][n >> 1][q][n & 1] = (int16_t)val;
++            }
++        }
++    }
++    return head_checksum();
++}
++
++uint32_t nnue_head_checksum(void)
++{
++    nnue_init();
++    return head_checksum();
++}
++
++void nnue_reset_acc(void)
++{
++    memset(g_nnue_acc, 0, sizeof(g_nnue_acc));
++}
++#endif
++
+ static void nnue_refresh_white(const Board *b, NnueAcc *acc)
+ {
+     uint8_t w_xor = (b->nplist[WHITE][0] & 4u) ? 0x07u : 0x00u;
+@@ -694,7 +756,7 @@ Score nnue_eval_board(const Board *b)
+         const int16_t (*lut_u)[128] = &g_nnue_lut[bkt][0];
+         const int16_t (*lut_t)[128] = &g_nnue_lut[bkt][NNUE_H];
+         int j;
+-        sum = (int32_t)NNUE_B1[bkt];
++        sum = (int32_t)NNUE_B1_RT(bkt);
+         for (j = 0; j < NNUE_H2; j++) {
+             uint32_t vu = (uint32_t)acc_us[j];
+             int16_t lo = (int16_t)vu;
+@@ -719,7 +781,7 @@ Score nnue_eval_board(const Board *b)
+         const int16_t (*lut_u)[128][2] = &g_nnue_lut[bkt][0];
+         const int16_t (*lut_t)[128][2] = &g_nnue_lut[bkt][NNUE_H2];
+         int j;
+-        sum = (int32_t)NNUE_B1[bkt];
++        sum = (int32_t)NNUE_B1_RT(bkt);
+         for (j = 0; j < NNUE_H2; j++) {
+             uint32_t vu = (uint32_t)acc_us[j];
+             int16_t lo = (int16_t)vu;
+@@ -752,7 +814,7 @@ Score nnue_eval_board(const Board *b)
+         const int16_t (*lut_u)[64] = &g_nnue_lut[bkt][0];
+         const int16_t (*lut_t)[64] = &g_nnue_lut[bkt][NNUE_H];
+         int j;
+-        sum = (int32_t)NNUE_B1[bkt];
++        sum = (int32_t)NNUE_B1_RT(bkt);
+         for (j = 0; j < NNUE_H2; j++) {
+             uint32_t vu = (uint32_t)acc_us[j];
+             int16_t lo = (int16_t)vu;
+diff --git a/heracles/engine/nnue.h b/heracles/engine/nnue.h
+index cc5f833..cb302f7 100644
+--- a/heracles/engine/nnue.h
++++ b/heracles/engine/nnue.h
+@@ -32,4 +32,12 @@ void  nnue_init(void);
+ void  nnue_refresh_slot(const Board *b, NnueAcc *acc);
+ Score nnue_eval_board(const Board *b);
+ 
++#ifdef HERACLES_SWITCHBOARD
++/* Host-only: install an output head (w1: [8][96] in NNUE_W1 order, b1: [8]);
++ * NULL restores the compiled head. Returns a checksum of the installed head. */
++uint32_t nnue_set_head(const int16_t *w1, const int16_t *b1);
++uint32_t nnue_head_checksum(void);
++void     nnue_reset_acc(void);
++#endif
++
+ #endif /* HERACLES_NNUE_H */
+diff --git a/heracles/engine/search.c b/heracles/engine/search.c
+index ec3e17a..4f7b628 100644
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -97,11 +97,32 @@ AB_LINK const uint8_t NMP_BASE_R[32]    = {
+ AB_LINK SearchCtx g_ctx;
+ 
+ /* Re-checks of written-off ideas (docs/RECURSIVE_REVIEW.md Part 2); all off by default. */
++#ifdef HERACLES_SB
++#ifdef HERACLES_SWITCHBOARD
++/* Host-only switchboard (heracles/review/measurement/method): each re-check
++ * idea is a runtime switch, so one build plays any combination. All off
++ * reproduces X01; one on reproduces that idea's own compile-time build. */
++uint32_t g_sw = 0;
++#define SW_IS(bit)      ((g_sw & (bit)) != 0u)
++#else
++/* A fixed feature set (HERACLES_FEATURES, e.g. Heracles 3.3 in version.h):
++ * the same code with constant switches, for the host and the Mac. */
++#define SW_IS(bit)      ((((uint32_t)(HERACLES_FEATURES)) & (bit)) != 0u)
++#endif
++#define RC_SPC_ON       SW_IS(SW_SPC)
++#define RC_LMRDS_ON     SW_IS(SW_LMRDS)
++#define RC_ALPHARED1_ON SW_IS(SW_ALPHARED1)
++#define RC_DRAW_SCORE   (SW_IS(SW_DRAW) ? (Score)((int)(node_count() & 2u) - 1) : (Score)0)
++#else
++#define RC_SPC_ON       1
++#define RC_LMRDS_ON     1
++#define RC_ALPHARED1_ON 1
+ #ifdef RC_DRAW
+ #define RC_DRAW_SCORE ((Score)((int)(node_count() & 2u) - 1))  /* EXP_DRAW: +-1 draw jitter */
+ #else
+ #define RC_DRAW_SCORE 0
+ #endif
++#endif
+ 
+ /* Precomputed LMR reduction table [depth 0..63][move_idx 0..63] */
+ AB_LINK uint8_t LMR_TBL[64][64];
+@@ -185,10 +206,34 @@ int search_tune_set(const char *name, int value)
+ #define TP(n, d) if (!strcmp(name, #n)) { tp_##n = value; search_tune_apply(); return 1; }
+ #include "tune_params.h"
+ #undef TP
++#ifdef HERACLES_SWITCHBOARD
++    {
++        static const struct { const char *name; uint32_t bit; } SW[] = {
++            { "SW_SPC", SW_SPC }, { "SW_LMRDS", SW_LMRDS },
++            { "SW_ALPHARED1", SW_ALPHARED1 }, { "SW_DRAW", SW_DRAW },
++            { "SW_QSMC", SW_QSMC }, { "SW_CORR", SW_CORR }, { "SW_CONTH", SW_CONTH },
++            { "SW_SE", SW_SE }, { "SW_R50", SW_R50 }, { "SW_HIND", SW_HIND },
++            { "SW_THREAT", SW_THREAT }
++        };
++        unsigned i;
++        for (i = 0; i < sizeof SW / sizeof SW[0]; i++) {
++            if (!strcmp(name, SW[i].name)) {
++                g_sw = value ? (g_sw | SW[i].bit) : (g_sw & ~SW[i].bit);
++                return 1;
++            }
++        }
++    }
++#endif
+     return 0;
+ }
+ #endif
+ 
++#ifdef HERACLES_SB
++/* F2 state (defined with the F2 ports), cleared with the histories, as the
++ * original EXP_* tables were in search_clear_state(). */
++static void sb_clear(void);
++#endif
++
+ void search_clear_state(void)
+ {
+ #ifdef HERACLES_TUNE
+@@ -200,7 +245,19 @@ void search_clear_state(void)
+     memset(g_ctx.history, 0, sizeof(g_ctx.history));
+     memset(g_ctx.cap_hist, 0, sizeof(g_ctx.cap_hist));
+     g_ctx.last_move_score = SCORE_NONE;
++#ifdef HERACLES_SB
++    sb_clear();
++#endif
++}
++
++#ifdef HERACLES_SWITCHBOARD
++/* The per-game reset of recursive/control/host.c start_player(), for UCI. */
++void search_full_reset(void)
++{
++    memset(&g_ctx, 0, sizeof(g_ctx));
++    search_clear_state();
+ }
++#endif
+ 
+ void search_alloc_time(uint32_t rem_ticks, uint32_t inc_ticks, int moves_to_go,
+                        uint32_t fixed_ticks, uint32_t *out_soft, uint32_t *out_hard)
+@@ -394,6 +451,218 @@ static uint32_t score_quiets_part(HMove *moves, int16_t *scores, int cnt, const
+ }
+ #endif
+ 
++#ifdef HERACLES_SB
++/* ---- F2 ports: review/search-ideas (fcc35c7) EXP_* ideas as runtime switches ----
++ * Each helper copies the original's arithmetic. State that 3.2 dropped is
++ * rebuilt here: a pawn-structure key (computed per call) and the piece that
++ * now stands on each ply's destination square. Host-only; never on the Mac. */
++typedef struct {
++    HMove   excluded[MAX_PLY];        /* SE: move excluded at this ply */
++    int8_t  red[MAX_PLY];             /* HIND: reduction given to the child of this ply */
++    uint8_t pc[MAX_PLY];              /* CORR/CONTH: piece on MV_TO88(move_stack[ply]) after it */
++    uint32_t pkey[MAX_PLY + 1];       /* CORR: sb_pawn_key() of the position at each ply, kept incrementally */
++    int16_t corr_pawn[2][16384];      /* CORR: [stm][pawn key], 1/1024 units, applied >> 4 */
++    int16_t corr_cont[2][16384];      /* CORR: [stm][(piece,to) at ply-1 and ply-2] */
++    int16_t conth[2][32768];          /* CONTH: [ply-1 / ply-2][hash(prev pc,to ; cur pc,to)] */
++} SbCtx;
++static SbCtx g_sb;
++static int16_t SB_R50F[128];
++static uint32_t SB_PZ[2][128];
++static int sb_ready = 0;
++
++static void sb_init(void)
++{
++    int h, c, s;
++    uint32_t x = 0x9E3779B9u;
++    if (sb_ready) return;
++    sb_ready = 1;
++    for (h = 0; h < 128; h++) SB_R50F[h] = (int16_t)((256 * (200 - (h > 100 ? 100 : h))) / 200);
++    for (c = 0; c < 2; c++) {
++        for (s = 0; s < 128; s++) {
++            x ^= x << 13; x ^= x >> 17; x ^= x << 5;   /* xorshift32 */
++            SB_PZ[c][s] = x;
++        }
++    }
++}
++
++static void sb_clear(void)
++{
++    sb_init();
++    memset(&g_sb, 0, sizeof(g_sb));
++}
++
++static uint32_t sb_pawn_key(const Board *b)
++{
++    uint32_t k = 0u;
++    int c, i;
++    for (c = 0; c < 2; c++)
++        for (i = 0; i < (int)b->pwcount[c]; i++)
++            k ^= SB_PZ[c][b->pwlist[c][i] & 127u];
++    return k;
++}
++
++/* sb_pawn_key() after move m, from the key before it (m not yet made). The
++ * key is an XOR over (colour, square) values, so updating only the pawns
++ * that move, promote or are captured gives exactly the rescanned value. */
++static uint32_t sb_pawn_key_after(const Board *b, HMove m, uint32_t k)
++{
++    uint8_t from = MV_FROM88(m), to = MV_TO88(m);
++    int us = b->side;
++    if (MV_FLAGS(m) == MF_EP) {
++        k ^= SB_PZ[us][from & 127u] ^ SB_PZ[us][to & 127u];
++        return k ^ SB_PZ[us ^ 1][(us == WHITE ? to - 16 : to + 16) & 127u];
++    }
++    if (PC_TYPE(b->sq[to]) == PT_PAWN) k ^= SB_PZ[us ^ 1][to & 127u];
++    if (PC_TYPE(b->sq[from]) == PT_PAWN) {
++        k ^= SB_PZ[us][from & 127u];
++        if (!MV_IS_PROMO(m)) k ^= SB_PZ[us][to & 127u];
++    }
++    return k;
++}
++
++#ifdef SB_CHECK_PKEY
++#include <stdlib.h>
++#define SB_PKEY(b, ply) (g_sb.pkey[ply] == sb_pawn_key(b) ? g_sb.pkey[ply] : (abort(), 0u))
++#else
++#define SB_PKEY(b, ply) (g_sb.pkey[ply])
++#endif
++
++/* EXP_CORR: pawn + continuation correction history of the static evaluation */
++static int corr_cont_idx(int ply)
++{
++    HMove m1, m2;
++    unsigned a, c;
++    if (ply < 2) return -1;
++    m1 = g_ctx.move_stack[ply - 1]; m2 = g_ctx.move_stack[ply - 2];
++    if (m1 == MV_NONE || m2 == MV_NONE) return -1;
++    a = ((unsigned)(g_sb.pc[ply - 1] & 15u) << 6) | MV_TO64(m1);
++    c = ((unsigned)(g_sb.pc[ply - 2] & 15u) << 6) | MV_TO64(m2);
++    return (int)(((a << 4) ^ c) & 16383u);
++}
++static Score corr_apply(const Board *b, int ply, Score raw)
++{
++    int side = b->side, ci = corr_cont_idx(ply);
++    int c = g_sb.corr_pawn[side][SB_PKEY(b, ply) & 16383u];
++    int v;
++    if (ci >= 0) c += g_sb.corr_cont[side][ci];
++    if (raw >= SCORE_MATE_IN_MAX || raw <= -SCORE_MATE_IN_MAX) return raw;
++    v = (int)raw + (c >> 4);
++    if (v > SCORE_MATE_IN_MAX - 1) v = SCORE_MATE_IN_MAX - 1;
++    if (v < -SCORE_MATE_IN_MAX + 1) v = -SCORE_MATE_IN_MAX + 1;
++    return (Score)v;
++}
++static void corr_grav(int16_t *e, int bonus)
++{
++    int ab = bonus < 0 ? -bonus : bonus;
++    int32_t v = (int32_t)*e + bonus - (((int32_t)*e * ab) >> 10);
++    if (v > 1024) v = 1024; else if (v < -1024) v = -1024;
++    *e = (int16_t)v;
++}
++static void corr_update(const Board *b, int ply, int depth, Score best, Score raw)
++{
++    int side = b->side, ci = corr_cont_idx(ply);
++    int bonus = ((int)best - (int)raw) * depth / 8;
++    if (bonus > 256) bonus = 256; else if (bonus < -256) bonus = -256;
++    corr_grav(&g_sb.corr_pawn[side][SB_PKEY(b, ply) & 16383u], bonus);
++    if (ci >= 0) corr_grav(&g_sb.corr_cont[side][ci], bonus);
++}
++
++/* EXP_CONTH: two-ply continuation history summed into the quiet ordering value */
++static int ch_prevkey(int ply, int k)
++{
++    HMove pm;
++    if (ply < k) return -1;
++    pm = g_ctx.move_stack[ply - k];
++    if (pm == MV_NONE) return -1;
++    return (int)((((unsigned)(g_sb.pc[ply - k] & 15u) << 6) | MV_TO64(pm)) << 5);
++}
++static int ch_idx(int pk, uint8_t pc, HMove m)
++{
++    return (int)(((unsigned)pk ^ (((unsigned)(pc & 15u) << 6) | MV_TO64(m))) & 32767u);
++}
++static void ch_update(const Board *b, int k1, int k2, HMove m, int16_t bonus)
++{
++    /* k1, k2 = ch_prevkey(ply, 1), ch_prevkey(ply, 2), computed once per cutoff */
++    uint8_t pc = b->sq[MV_FROM88(m)];
++    if (k1 >= 0) update_history(&g_sb.conth[0][ch_idx(k1, pc, m)], bonus);
++    if (k2 >= 0) update_history(&g_sb.conth[1][ch_idx(k2, pc, m)], bonus);
++}
++
++/* EXP_THREAT: move pieces out of pawn attacks first, and not into them */
++static int pawn_attacks_sq(const Board *b, int s, int by)
++{
++    int t1, t2;
++    uint8_t pawn = MAKE_PC(by, PT_PAWN);
++    if (by == WHITE) { t1 = s - 15; t2 = s - 17; }
++    else             { t1 = s + 15; t2 = s + 17; }
++    return (!(t1 & 0x88) && b->sq[t1] == pawn) || (!(t2 & 0x88) && b->sq[t2] == pawn);
++}
++static int threat_bonus(const Board *b, HMove m)
++{
++    int from = MV_FROM88(m), to = MV_TO88(m), them = b->side ^ 1, v = 0;
++    uint8_t pt = PC_TYPE(b->sq[from]);
++    if (pt < PT_KNIGHT || pt > PT_QUEEN) return 0;
++    if (pawn_attacks_sq(b, from, them)) v += 4000;
++    if (pawn_attacks_sq(b, to, them))   v -= 4000;
++    return v;
++}
++
++/* score_quiets_part's contract (positives first, zeros, negatives last) on the
++ * combined CONTH / THREAT value, as the original score_quiets_ch. */
++static uint32_t score_quiets_sb(const Board *b, int ply, HMove *moves, int16_t *scores, int cnt,
++                                const int16_t *hist_us)
++{
++    int pos_end = 0, neg_start = cnt, i = 0;
++    /* ch_combined() with its two previous-move keys hoisted out of the loop
++     * (they depend only on ply): identical values, fewer 68000 cycles. */
++    int k1 = SW_IS(SW_CONTH) ? ch_prevkey(ply, 1) : -1;
++    int k2 = SW_IS(SW_CONTH) ? ch_prevkey(ply, 2) : -1;
++    while (i < neg_start) {
++        HMove qm = moves[i];
++        int32_t v = hist_us[(MV_FROM64(qm) << 6) | MV_TO64(qm)];
++        int16_t sc;
++        if (SW_IS(SW_CONTH)) {
++            uint8_t pc = b->sq[MV_FROM88(qm)];
++            int32_t c = 2 * (int32_t)(int16_t)v;
++            if (k1 >= 0) c += g_sb.conth[0][ch_idx(k1, pc, qm)];
++            if (k2 >= 0) c += g_sb.conth[1][ch_idx(k2, pc, qm)];
++            v = (int16_t)(c >> 2);
++        }
++        if (SW_IS(SW_THREAT)) {
++            v += threat_bonus(b, qm);
++            if (v > 16000) v = 16000; else if (v < -16000) v = -16000;
++        }
++        sc = (int16_t)v;
++        if (sc > 0) {
++            if (i != pos_end) { moves[i] = moves[pos_end]; moves[pos_end] = qm; }
++            scores[pos_end++] = sc; i++;
++        } else if (sc < 0) {
++            neg_start--; moves[i] = moves[neg_start]; moves[neg_start] = qm; scores[neg_start] = sc;
++        } else {
++            i++;
++        }
++    }
++    return ((uint32_t)neg_start << 16) | (uint32_t)pos_end;
++}
++
++/* EXP_R50: 50-move damping v - v*r50/200 through a 1/256 table */
++static Score r50_damp(const Board *b, Score v)
++{
++    int hm = b->halfmove;
++    if (hm < 4 || v >= SCORE_MATE_IN_MAX || v <= -SCORE_MATE_IN_MAX) return v;
++    if (hm > 127) hm = 127;
++    return (Score)(((int32_t)v * SB_R50F[hm]) >> 8);
++}
++
++/* Static-evaluation adjustments in the original order: R50, then CORR. */
++static Score sb_adjust(const Board *b, int ply, Score v)
++{
++    if (SW_IS(SW_R50)) v = r50_damp(b, v);
++    if (SW_IS(SW_CORR)) v = corr_apply(b, ply, v);
++    return v;
++}
++#endif
++
+ /* Both entry points share the first four arguments. On the 68000 the
+  * two following words alias Q's mode. Only unchecked depth zero (never
+  * a root) can skip the large alpha-beta frame. Checked nodes may extend. */
+@@ -423,6 +692,9 @@ Score q_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int mode)
+     int16_t *scores;
+     sint n, i, legal = 0;
+     Undo u;
++#ifdef HERACLES_SB
++    sint q_tt_done = 0;   /* EXP_QSMC: the TT move was searched before the loop */
++#endif
+ 
+     if (!mode) {
+         /* Preserve AB's first poll, early returns and mate clamp. The Q
+@@ -469,6 +741,9 @@ Score q_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int mode)
+         }
+     } else {
+         stand_pat = eval_position_lazy(b, alpha, beta);
++#ifdef HERACLES_SB
++        stand_pat = sb_adjust(b, ply, stand_pat);   /* EXP_R50, EXP_CORR */
++#endif
+         if (stand_pat >= beta) return stand_pat;
+         if (stand_pat > alpha) alpha = stand_pat;
+         best = stand_pat;
+@@ -486,8 +761,19 @@ Score q_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int mode)
+                 }
+             }
+             if (ok_tt) {
++#ifdef HERACLES_SB
++                uint32_t sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, tt_move, g_sb.pkey[ply]) : 0u;
++#endif
+                 sint mk = make_move_search(b, tt_move, &u, 0);
+                 if (mk) {
++#ifdef HERACLES_SB
++                    q_tt_done = 1;
++                    if (SW_IS(SW_CORR)) g_sb.pkey[ply + 1] = sb_ck;
++                    if (SW_IS(SW_QSMC) || SW_IS(SW_CORR)) {
++                        g_ctx.move_stack[ply] = tt_move;
++                        g_sb.pc[ply] = b->sq[MV_TO88(tt_move)];
++                    }
++#endif
+                     sc = (Score)(-q_entry(b, (Score)(-beta), (Score)(-alpha), ply + 1, mk));
+                     unmake_move(b, &u);
+                     if (g_ctx.stopped) return 0;
+@@ -540,9 +826,26 @@ Score q_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int mode)
+         }
+ 
+         {
++#ifdef HERACLES_SB
++            uint32_t sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, m, g_sb.pkey[ply]) : 0u;
++#endif
+             sint mk = make_move_search(b, m, &u, q_in_chk);
+             if (!mk) continue;
+             legal++;
++#ifdef HERACLES_SB
++            if (SW_IS(SW_CORR)) g_sb.pkey[ply + 1] = sb_ck;
++            /* EXP_QSMC: after two moves, only recaptures and checks */
++            if (SW_IS(SW_QSMC) && !q_in_chk && legal + q_tt_done > 2 && mk != 2 &&
++                best > -SCORE_MATE_IN_MAX &&
++                (ply == 0 || MV_TO64(m) != MV_TO64(g_ctx.move_stack[ply - 1]))) {
++                unmake_move(b, &u);
++                continue;
++            }
++            if (SW_IS(SW_QSMC) || SW_IS(SW_CORR)) {
++                g_ctx.move_stack[ply] = m;
++                g_sb.pc[ply] = b->sq[MV_TO88(m)];
++            }
++#endif
+             sc = (Score)(-q_entry(b, (Score)(-beta), (Score)(-alpha), ply + 1, mk));
+         }
+         unmake_move(b, &u);
+@@ -615,6 +918,11 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+     sint skip_quiets = 0;
+     uint8_t threat_sq = SQ_NONE;
+     Undo u;
++#ifdef HERACLES_SB
++    HMove excl = SW_IS(SW_SE) ? g_sb.excluded[ply] : MV_NONE;   /* EXP_SE */
++    sint se_ext = 0;
++    Score raw_eval = SCORE_NONE;                                 /* EXP_CORR */
++#endif
+ 
+     if (charge_node()) return 0;
+ 
+@@ -644,8 +952,13 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+ 
+     tte = tt_probe(b->hash, b->hash_hi);
+     if (tte) {
++#ifdef HERACLES_SB
++        tt_move = (excl != MV_NONE) ? MV_NONE : tte->move;
++        if (ply > 0 && !pv_node && excl == MV_NONE && tte->depth >= depth) {
++#else
+         tt_move = tte->move;
+         if (ply > 0 && !pv_node && tte->depth >= depth) {
++#endif
+             Score ts = tt_score_to_search(tte->score, ply);
+             uint8_t fl = TT_FLAG(tte);
+             if (fl == TT_EXACT) return ts;
+@@ -671,6 +984,11 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+         }
+         if (!was_lazy) {
+             static_eval = eval_position(b);
++#ifdef HERACLES_SB
++            if (SW_IS(SW_R50)) static_eval = r50_damp(b, static_eval);     /* EXP_R50 */
++            raw_eval = static_eval;
++            if (SW_IS(SW_CORR)) static_eval = corr_apply(b, ply, static_eval);  /* EXP_CORR */
++#endif
+             g_ctx.eval_stack[ply] = static_eval;
+             improving = (ply >= 2 && g_ctx.eval_stack[ply - 2] != SCORE_NONE &&
+                          static_eval > g_ctx.eval_stack[ply - 2]);
+@@ -688,8 +1006,22 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+         }
+     }
+ 
++#ifdef HERACLES_SB
++    /* EXP_HIND: hindsight depth from the parent's reduction and the eval swing */
++    if (SW_IS(SW_HIND) && !pv_node && !in_chk && excl == MV_NONE && ply > 0 &&
++        g_ctx.eval_stack[ply] != SCORE_NONE && g_ctx.eval_stack[ply - 1] != SCORE_NONE) {
++        int pr = g_sb.red[ply - 1];
++        int diff = (int)g_ctx.eval_stack[ply] + (int)g_ctx.eval_stack[ply - 1];
++        if (pr >= 3 && diff <= 0) depth++;
++        else if (pr >= 1 && depth >= 2 && diff > 100) depth--;
++    }
++#endif
+     /* Whole-node pruning (ZERO MULS on 68000!) */
++#ifdef HERACLES_SB
++    if (!pv_node && !in_chk && excl == MV_NONE) {
++#else
+     if (!pv_node && !in_chk) {
++#endif
+         if (depth <= 6 && beta < SCORE_MATE_IN_MAX && beta > -SCORE_MATE_IN_MAX) {
+             int16_t rfp_margin = (int16_t)(RFP_MARGIN[depth] - (improving ? RFP_IMP_BONUS : 0));
+             if (eval - rfp_margin >= beta) {
+@@ -714,6 +1046,10 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+             if (nd < 0) nd = 0;
+ 
+             g_ctx.move_stack[ply] = MV_NONE;
++#ifdef HERACLES_SB
++            g_sb.red[ply] = 0;
++            g_sb.pkey[ply + 1] = g_sb.pkey[ply];
++#endif
+             g_ctx.child_best[ply + 1] = MV_NONE;
+             make_null_move(b, &u);
+             nsc = (Score)(-via_gate(b, (Score)(-beta), (Score)(-beta + 1), ply + 1, nd, 0, 0));
+@@ -733,18 +1069,45 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+         }
+     }
+ 
+-#ifdef RC_SPC
+-    /* Re-check of EXP_SPC (small ProbCut via a shallower TT lower bound). */
+-    if (tte && !pv_node && (TT_FLAG(tte) == TT_LOWER || TT_FLAG(tte) == TT_EXACT) && tte->depth >= depth - 4 &&
++#if defined(RC_SPC) || defined(HERACLES_SB)
++    /* Re-check of EXP_SPC (small ProbCut via a shallower TT lower bound).
++     * Switchboard: never inside an EXP_SE excluded search (no-op unless SE is on). */
++    if (RC_SPC_ON && tte && !pv_node && (TT_FLAG(tte) == TT_LOWER || TT_FLAG(tte) == TT_EXACT) && tte->depth >= depth - 4 &&
++#ifdef HERACLES_SB
++        excl == MV_NONE &&
++#endif
+         beta > -SCORE_MATE_IN_MAX && beta < SCORE_MATE_IN_MAX - 400) {
+         Score ts = tt_score_to_search(tte->score, ply);
+         if (ts < SCORE_MATE_IN_MAX && ts >= beta + 200) return (Score)(beta + 200);
+     }
+ #endif
+     /* IIR */
++#ifdef HERACLES_SB
++    if (depth >= 4 && tt_move == MV_NONE && excl == MV_NONE) {
++#else
+     if (depth >= 4 && tt_move == MV_NONE) {
++#endif
+         depth--;
+     }
++#ifdef HERACLES_SB
++    /* EXP_SE: singular extension, multi-cut and negative extension of the TT move */
++    if (SW_IS(SW_SE) && excl == MV_NONE && ply > 0 && depth >= 6 && tt_move != MV_NONE && tte &&
++        (TT_FLAG(tte) == TT_LOWER || TT_FLAG(tte) == TT_EXACT) && tte->depth >= depth - 3 &&
++        ply < g_ctx.root_depth * 2) {
++        Score ts = tt_score_to_search(tte->score, ply);
++        if (ts < SCORE_MATE_IN_MAX && ts > -SCORE_MATE_IN_MAX && is_pseudo_legal(b, tt_move)) {
++            Score sbeta = (Score)(ts - 2 * depth);
++            Score v;
++            g_sb.excluded[ply] = tt_move;
++            v = ab_entry(b, (Score)(sbeta - 1), sbeta, ply, (int16_t)((depth - 1) / 2), in_chk, 0);
++            g_sb.excluded[ply] = MV_NONE;
++            if (g_ctx.stopped) return 0;
++            if (v < sbeta) se_ext = (!pv_node && v < sbeta - 20) ? 2 : 1;
++            else if (sbeta >= beta) return sbeta;           /* multi-cut */
++            else if (ts >= beta) se_ext = -2;               /* negative extension */
++        }
++    }
++#endif
+ 
+     k0 = g_ctx.killers[ply][0];
+     k1 = g_ctx.killers[ply][1];
+@@ -878,8 +1241,17 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+                             }
+                         }
+                         if (cnt > q_spec_end) {
++#ifdef HERACLES_SB
++                            /* EXP_CONTH / EXP_THREAT: combined ordering value */
++                            uint32_t part = (SW_IS(SW_CONTH) || SW_IS(SW_THREAT))
++                                ? score_quiets_sb(b, ply, moves + q_spec_end, scores + q_spec_end,
++                                                  cnt - q_spec_end, &g_ctx.history[us][0][0])
++                                : score_quiets_part(moves + q_spec_end, scores + q_spec_end,
++                                                    cnt - q_spec_end, &g_ctx.history[us][0][0]);
++#else
+                             uint32_t part = score_quiets_part(moves + q_spec_end, scores + q_spec_end,
+                                                               cnt - q_spec_end, &g_ctx.history[us][0][0]);
++#endif
+                             q_pos_end   = q_spec_end + (int)(part & 0xFFFFu);
+                             q_neg_start = q_spec_end + (int)(part >> 16);
+                         } else {
+@@ -925,6 +1297,9 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+         }
+ 
+         if (m == MV_NONE) break;
++#ifdef HERACLES_SB
++        if (excl != MV_NONE && m == excl) continue;   /* EXP_SE */
++#endif
+ 
+         {
+             sint is_tact = MV_IS_TACTICAL(m);
+@@ -964,14 +1339,27 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+             {
+                 uint8_t cap_vic = MV_IS_CAP(m) ? ((MV_FLAGS(m) == MF_EP) ? PT_PAWN : PC_TYPE(b->sq[MV_TO88(m)])) : 0;
+                 uint32_t nodes_before = (ply == 0) ? node_count() : 0u;
++#ifdef HERACLES_SB
++                uint32_t sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, m, g_sb.pkey[ply]) : 0u;
++#endif
+                 sint mk = make_move_search(b, m, &u, in_chk);
+                 if (!mk) continue;
+                 legal++;
+                 g_ctx.move_stack[ply] = m;
++#ifdef HERACLES_SB
++                g_sb.pc[ply] = b->sq[MV_TO88(m)];
++                if (SW_IS(SW_CORR)) g_sb.pkey[ply + 1] = sb_ck;
++#endif
+                 {
+                     sint child_chk = mk - 1;
+                     if (legal == 1) {
++#ifdef HERACLES_SB
++                        g_sb.red[ply] = 0;
++                        sc = (Score)(-via_gate(b, (Score)(-beta), (Score)(-alpha), ply + 1,
++                                               (int16_t)(depth - 1 + (m == tt_move ? se_ext : 0)), child_chk, 1));
++#else
+                         sc = (Score)(-via_gate(b, (Score)(-beta), (Score)(-alpha), ply + 1, depth - 1, child_chk, 1));
++#endif
+                     } else {
+                         sint R = 0;
+                         if (depth >= 3 && legal >= 3 && !is_tact && !in_chk && !is_special_quiet) {
+@@ -992,17 +1380,24 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+                             if (R > depth - 2) R = depth - 2;
+                         }
+ 
++#ifdef HERACLES_SB
++                        g_sb.red[ply] = (int8_t)R;   /* EXP_HIND */
++#endif
+                         sc = (Score)(-via_gate(b, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, depth - 1 - R, child_chk, 1));
++#ifdef HERACLES_SB
++                        g_sb.red[ply] = 0;
++#endif
+ 
+                         if (R > 0 && sc > alpha && !g_ctx.stopped) {
+-#ifdef RC_LMRDS
++#if defined(RC_LMRDS) || defined(HERACLES_SB)
++                            if (RC_LMRDS_ON) {
+                             /* Re-check of EXP_LMRDS: deeper/shallower re-search after a reduced fail-high. */
+                             sint nd = depth - 1 + ((sc > best_score + 40) ? 1 : 0) - ((sc < best_score + 5) ? 1 : 0);
+                             if (nd > depth - 1 - R)
+                                 sc = (Score)(-via_gate(b, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, nd, child_chk, 1));
+-#else
+-                            sc = (Score)(-via_gate(b, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, depth - 1, child_chk, 1));
++                            } else
+ #endif
++                            sc = (Score)(-via_gate(b, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, depth - 1, child_chk, 1));
+                         }
+                         if (sc > alpha && sc < beta && !g_ctx.stopped) {
+                             sc = (Score)(-via_gate(b, (Score)(-beta), (Score)(-alpha), ply + 1, depth - 1, child_chk, 1));
+@@ -1040,9 +1435,17 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+                                     g_ctx.countermove[b->side ^ 1u][MV_FROM64(pm)][MV_TO64(pm)] = m;
+                                 }
+                                 update_history(&g_ctx.history[b->side][MV_FROM64(m)][MV_TO64(m)], bonus);
++#ifdef HERACLES_SB
++                                int ck1 = SW_IS(SW_CONTH) ? ch_prevkey(ply, 1) : -1;
++                                int ck2 = SW_IS(SW_CONTH) ? ch_prevkey(ply, 2) : -1;
++                                if (SW_IS(SW_CONTH)) ch_update(b, ck1, ck2, m, bonus);   /* EXP_CONTH */
++#endif
+                                 for (q = 0; q < n_quiets; q++) {
+                                     HMove qm = quiets_tried[q];
+                                     update_history(&g_ctx.history[b->side][MV_FROM64(qm)][MV_TO64(qm)], (int16_t)(-bonus));
++#ifdef HERACLES_SB
++                                    if (SW_IS(SW_CONTH)) ch_update(b, ck1, ck2, qm, (int16_t)(-bonus));
++#endif
+                                 }
+                             } else if (cap_vic >= PT_PAWN && cap_vic <= PT_KING) {
+                                 update_history(&g_ctx.cap_hist[moved_pc][MV_TO64(m)][cap_vic], bonus);
+@@ -1052,9 +1455,9 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+                             }
+                             break;
+                         }
+-#ifdef RC_ALPHARED1
++#if defined(RC_ALPHARED1) || defined(HERACLES_SB)
+                         /* Re-check of EXP_ALPHARED1: one ply less for siblings after alpha rises. */
+-                        if (ply > 0 && depth > 3 && depth < 12 && sc < SCORE_MATE_IN_MAX && sc > -SCORE_MATE_IN_MAX)
++                        if (RC_ALPHARED1_ON && ply > 0 && depth > 3 && depth < 12 && sc < SCORE_MATE_IN_MAX && sc > -SCORE_MATE_IN_MAX)
+                             depth -= 1;
+ #endif
+                     }
+@@ -1073,9 +1476,29 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+     }
+ 
+     if (legal == 0) {
++#ifdef HERACLES_SB
++        if (excl != MV_NONE) return alpha;   /* EXP_SE: only the excluded move */
++#endif
+         return in_chk ? (Score)(-SCORE_MATE + ply) : 0;
+     }
+ 
++#ifdef HERACLES_SB
++    if (excl == MV_NONE) {   /* EXP_SE: excluded searches store nothing */
++        uint8_t flag;
++        if (best_score <= orig_alpha) flag = TT_UPPER;
++        else if (best_score >= beta)  flag = TT_LOWER;
++        else                          flag = TT_EXACT;
++        /* EXP_CORR: learn from non-tactical results that bound the raw static eval */
++        if (SW_IS(SW_CORR) && !in_chk && raw_eval != SCORE_NONE &&
++            !(best_move != MV_NONE && MV_IS_TACTICAL(best_move)) &&
++            best_score < SCORE_MATE_IN_MAX && best_score > -SCORE_MATE_IN_MAX &&
++            (flag == TT_EXACT || (flag == TT_LOWER && best_score > raw_eval) ||
++             (flag == TT_UPPER && best_score < raw_eval))) {
++            corr_update(b, ply, depth, best_score, raw_eval);
++        }
++        save_bound(b, best_move, best_score, depth, flag, ply);
++    }
++#else
+     {
+         uint8_t flag;
+         if (best_score <= orig_alpha) flag = TT_UPPER;
+@@ -1083,6 +1506,7 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+         else                          flag = TT_EXACT;
+         save_bound(b, best_move, best_score, depth, flag, ply);
+     }
++#endif
+     g_ctx.child_best[ply] = best_move;
+ 
+     return best_score;
+@@ -1127,6 +1551,12 @@ void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
+     g_ctx.start_ticks = lim->ticks_fn ? lim->ticks_fn() : 0;
+ 
+     tt_new_age();
++#ifdef HERACLES_SB
++    /* Root pawn key for CORR. sb_init() also runs in search_clear_state();
++     * calling it here keeps the key table valid if no new game was announced. */
++    sb_init();
++    if (SW_IS(SW_CORR)) g_sb.pkey[0] = sb_pawn_key(b);
++#endif
+ 
+     {
+         int c, f, t;
+diff --git a/heracles/engine/search.h b/heracles/engine/search.h
+index 10ce234..49c2b7c 100644
+--- a/heracles/engine/search.h
++++ b/heracles/engine/search.h
+@@ -2,6 +2,7 @@
+ #define HERACLES_SEARCH_H
+ 
+ #include "board.h"
++#include "version.h"
+ 
+ /* Clock callback returning monotonic ticks (e.g., 60Hz Mac TickCount or host ms) */
+ typedef uint32_t (*HeraclesTicksFn)(void);
+@@ -38,4 +39,29 @@ void search_alloc_time(uint32_t rem_ticks, uint32_t inc_ticks, int moves_to_go,
+                        uint32_t fixed_ticks, uint32_t *out_soft, uint32_t *out_hard);
+ void search_go(Board *b, const SearchLimits *lim, SearchResult *res);
+ 
++#if defined(HERACLES_SWITCHBOARD) || defined(HERACLES_FEATURES)
++#if defined(HERACLES_SWITCHBOARD) && defined(HERACLES_FEATURES)
++#error "runtime switches (HERACLES_SWITCHBOARD) or a fixed feature set (HERACLES_FEATURES), not both"
++#endif
++#define HERACLES_SB 1
++/* Feature bits: runtime switches on the host switchboard (UCI "setoption name
++ * SW_<NAME> value 0|1"), or a fixed set compiled in (HERACLES_FEATURES). */
++#define SW_SPC       0x0001u
++#define SW_LMRDS     0x0002u
++#define SW_ALPHARED1 0x0004u
++#define SW_DRAW      0x0008u
++/* F2 ports of the review/search-ideas EXP_* flags (search.c, "F2 ports") */
++#define SW_QSMC      0x0010u
++#define SW_CORR      0x0020u
++#define SW_CONTH     0x0040u
++#define SW_SE        0x0080u
++#define SW_R50       0x0100u
++#define SW_HIND      0x0200u
++#define SW_THREAT    0x0400u
++#endif
++#ifdef HERACLES_SWITCHBOARD
++extern uint32_t g_sw;
++void search_full_reset(void);
++#endif
++
+ #endif /* HERACLES_SEARCH_H */
+diff --git a/heracles/engine/tt.c b/heracles/engine/tt.c
+index ecae147..5bff945 100644
+--- a/heracles/engine/tt.c
++++ b/heracles/engine/tt.c
+@@ -93,6 +93,15 @@ void tt_clear(void)
+     }
+ }
+ 
++#ifdef HERACLES_SWITCHBOARD
++/* As tt_init_buf() on the existing table: age 0 and empty (host.c per game). */
++void tt_reset(void)
++{
++    g_age = 0;
++    tt_clear();
++}
++#endif
++
+ void tt_new_age(void)
+ {
+ #ifdef __m68k__
+diff --git a/heracles/engine/tt.h b/heracles/engine/tt.h
+index e82507f..c78122e 100644
+--- a/heracles/engine/tt.h
++++ b/heracles/engine/tt.h
+@@ -54,4 +54,8 @@ static inline Score tt_score_to_search(Score s, int ply)
+ 
+ uint32_t tt_size_bytes(void);
+ 
++#ifdef HERACLES_SWITCHBOARD
++void tt_reset(void);
++#endif
++
+ #endif /* HERACLES_TT_H */
+diff --git a/heracles/engine/uci.c b/heracles/engine/uci.c
+index 1ffc402..994b10f 100644
+--- a/heracles/engine/uci.c
++++ b/heracles/engine/uci.c
+@@ -18,6 +18,61 @@ static uint32_t host_ms(void)
+     return (uint32_t)(ts.tv_sec * 1000u + ts.tv_nsec / 1000000u);
+ }
+ 
++#ifdef HERACLES_SWITCHBOARD
++#ifndef HERACLES_TUNE
++#error "HERACLES_SWITCHBOARD needs HERACLES_TUNE (runtime search constants)"
++#endif
++#include "nnue.h"
++#include "nnue_config.h"
++
++/* setoption name HeadFile value PATH|default. PATH holds NNUE_N_BUCKETS lines
++ * of "B1 W1[0] ... W1[2H-1]" in NNUE_W1 order (descent heads[:, 0], heads[:, 1:]).
++ * The evaluation cache is cleared because cached scores belong to the old head. */
++static void load_head(const char *path)
++{
++    static int16_t w1[NNUE_N_BUCKETS * 2 * NNUE_H], b1[NNUE_N_BUCKETS];
++    uint32_t sum;
++    if (strcmp(path, "default") == 0) {
++        sum = nnue_set_head(NULL, NULL);
++    } else {
++        FILE *f = fopen(path, "r");
++        int b, n, ok = f != NULL;
++        long v;
++        for (b = 0; ok && b < NNUE_N_BUCKETS; b++) {
++            for (n = -1; ok && n < 2 * NNUE_H; n++) {
++                ok = fscanf(f, "%ld", &v) == 1 && v >= -32768 && v <= 32767;
++                if (ok && n < 0) b1[b] = (int16_t)v;
++                else if (ok) w1[b * (2 * NNUE_H) + n] = (int16_t)v;
++            }
++        }
++        if (ok && fscanf(f, "%ld", &v) == 1) ok = 0;   /* trailing numbers: wrong shape */
++        if (f) fclose(f);
++        if (!ok) {
++            printf("info string head error %s\n", path);
++            fflush(stdout);
++            return;
++        }
++        sum = nnue_set_head(w1, b1);
++    }
++    eval_cache_clear();
++    printf("info string head %08x\n", (unsigned)sum);
++    fflush(stdout);
++}
++
++static void sw_info(void)
++{
++#define TP(n, d) extern int tp_##n;
++#include "tune_params.h"
++#undef TP
++    printf("info string sw %08x head %08x", (unsigned)g_sw, (unsigned)nnue_head_checksum());
++#define TP(n, d) printf(" %s=%d", #n, tp_##n);
++#include "tune_params.h"
++#undef TP
++    printf("\n");
++    fflush(stdout);
++}
++#endif
++
+ static void uci_info_cb(int depth, Score score, uint32_t nodes,
+                         uint32_t elapsed_ms, HMove best_move)
+ {
+@@ -188,7 +243,7 @@ int main(int argc, char **argv)
+         if (len == 0) continue;
+ 
+         if (strcmp(line, "uci") == 0) {
+-            printf("id name Heracles 3.2\n");
++            printf("id name Heracles " HERACLES_VERSION "\n");
+             printf("id author Corban + Antigravity\n");
+             printf("uciok\n");
+             fflush(stdout);
+@@ -208,6 +263,12 @@ int main(int argc, char **argv)
+         } else if (strcmp(line, "isready") == 0) {
+             printf("readyok\n");
+             fflush(stdout);
++#ifdef HERACLES_SWITCHBOARD
++        } else if (strncmp(line, "setoption name HeadFile value ", 30) == 0) {
++            load_head(line + 30);
++        } else if (strcmp(line, "swinfo") == 0) {
++            sw_info();
++#endif
+ #ifdef HERACLES_TUNE
+         } else if (strncmp(line, "setoption name ", 15) == 0) {
+             /* setoption name <param> value <int>; unknown names are ignored */
+@@ -218,9 +279,18 @@ int main(int argc, char **argv)
+                 fflush(stdout);
+             }
+ #endif
++#ifdef HERACLES_SWITCHBOARD
++        } else if (strcmp(line, "ucinewgame") == 0) {
++            /* Full per-game reset, as recursive/control/host.c start_player(). */
++            tt_reset();
++            search_full_reset();
++            eval_cache_clear();
++            nnue_reset_acc();
++#else
+         } else if (strcmp(line, "ucinewgame") == 0) {
+             tt_clear();
+             search_clear_state();
++#endif
+         } else if (strncmp(line, "position", 8) == 0) {
+             char *p = line + 8;
+             char *mp;
+diff --git a/heracles/mac/main_mac.c b/heracles/mac/main_mac.c
+index bcb3e5a..d505d9d 100644
+--- a/heracles/mac/main_mac.c
++++ b/heracles/mac/main_mac.c
+@@ -206,7 +206,7 @@ static void draw_panel(void)
+ 
+     TextFont(systemFont);
+     TextSize(12);
+-    draw_cstr(PANEL_X, y, "HERACLES 3.2");
++    draw_cstr(PANEL_X, y, "HERACLES " HERACLES_VERSION);
+     y += 18;
+ 
+     TextFont(4); /* Monaco */
+@@ -742,9 +742,19 @@ uint16_t *quiet_memory(void)
+     return (uint16_t *)NewPtr(0xff00L);
+ }
+ 
++/* Free heap kept for the interface after the edge table. 3.3's 256 KB of
++ * search-history tables (correction and continuation history) would otherwise
++ * crowd the 423 KB edge accelerator out; measured with -DMEMDIAG in Max Plus,
++ * the window and first board drawing use about 3 KB and 3.3 keeps about 170 KB. */
++#ifdef HERACLES_V33
++#define EDGE_UI_RESERVE 131072u
++#else
++#define EDGE_UI_RESERVE 262144u
++#endif
++
+ uint32_t *edge_memory(uint32_t bytes)
+ {
+-    if ((uint32_t)FreeMem() < bytes + 262144u) return NULL;
++    if ((uint32_t)FreeMem() < bytes + EDGE_UI_RESERVE) return NULL;
+     return (uint32_t *)NewPtr((Size)bytes);
+ }
+ 
+@@ -774,11 +784,29 @@ int main(void)
+     }
+ 
+     /* Initialize chess engine tables & 2 MB Transposition Table */
++#ifdef MEMDIAG
++    /* Diagnostic builds only: free memory around each allocation, written to
++     * the mailbox padding (+0xC4, big-endian longs) for the host to PEEK. */
++    uint32_t *diag = (uint32_t *)(void *)g_mailbox.pad;
++    extern uint16_t *quiet_mid;
++    extern uint32_t *edge_bank;
++    diag[0] = (uint32_t)FreeMem(); diag[1] = (uint32_t)MaxBlock();
++#endif
+     board_init_tables();
++#ifdef MEMDIAG
++    diag[2] = (uint32_t)FreeMem(); diag[3] = (uint32_t)MaxBlock();
++#endif
+     book_seed(mac_ticks() ^ 0x5A3C9E17u);
+     init_tt_mac();
++#ifdef MEMDIAG
++    diag[4] = (uint32_t)FreeMem(); diag[5] = (uint32_t)MaxBlock();
++#endif
+     extern void init_edges(void);
+     init_edges();
++#ifdef MEMDIAG
++    diag[6] = (uint32_t)FreeMem(); diag[7] = (uint32_t)MaxBlock();
++    diag[8] = (quiet_mid != NULL) | ((edge_bank != NULL) << 1);
++#endif
+     g_mailbox.out_tt_bytes = tt_size_bytes();
+     board_set_startpos(&g_board);
+     search_clear_state();
+@@ -794,6 +822,10 @@ int main(void)
+     }
+ 
+     (void)g_human_side;
++#ifdef MEMDIAG
++    /* After the window and the first board drawing. */
++    diag[9] = (uint32_t)FreeMem(); diag[10] = (uint32_t)MaxBlock();
++#endif
+ 
+     while (running) {
+         EventRecord ev;
+diff --git a/heracles/engine/version.h b/heracles/engine/version.h
+new file mode 100644
+index 0000000..d637c1d
+--- /dev/null
++++ b/heracles/engine/version.h
+@@ -0,0 +1,33 @@
++#ifndef HERACLES_VERSION_H
++#define HERACLES_VERSION_H
++
++/* Release identity.
++ *
++ * Default: X01, the exact speed ports to shipped Heracles 3.2, which plays
++ * 3.2's moves (heracles/exact32/README.md).
++ *
++ * -DHERACLES_V33: Heracles 3.3 = X01 + the two zero-cost parts of the package
++ * confirmed by the M1 method experiments (heracles/review/measurement/method
++ * in the main repository):
++ *   - the K90T8 readout head (nnue_data_v33.h: buckets 3-7 scaled by 0.9,
++ *     side-to-move bias lowered by 8 cp);  F1 at 98k: +22.6 +- 2.9 Elo
++ *   - one ply less for siblings after alpha rises (RC_ALPHARED1, compiled
++ *     directly: no switch code, X01's 68000 speed);  +6.4 / +10.3 +- 2.9
++ * The rest of that package (correction history, continuation history and
++ * singular extensions: confirmation C, +58.8 Elo at equal nodes) costs 24%
++ * more 68000 time per node as ported, so it is deferred to 3.4
++ * (method/v33/plan.md). Measurement builds may compile it with
++ * -DHERACLES_FEATURES=mask. */
++#ifdef HERACLES_V33
++#define HERACLES_VERSION "3.3"
++#ifndef RC_ALPHARED1
++#define RC_ALPHARED1 1
++#endif
++#if defined(HERACLES_FEATURES) && (HERACLES_FEATURES) == 0
++#undef HERACLES_FEATURES   /* no switch code at all */
++#endif
++#else
++#define HERACLES_VERSION "3.2"
++#endif
++
++#endif /* HERACLES_VERSION_H */

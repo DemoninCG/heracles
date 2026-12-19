@@ -1,0 +1,119 @@
+{
+ "adjudicator": "rr_adjudicate.py (16 Nov 2026)",
+ "adjudicated_at": "2026-12-20T02:19:10",
+ "gid": "montreux-W_heracles-mac-40in2-B__o126",
+ "machines": {
+  "white": "montreux",
+  "black": "heracles-mac-40in2"
+ },
+ "levels": {
+  "white": "40/2",
+  "black": "40/2"
+ },
+ "opening_index": 126,
+ "synthetic": false,
+ "note": null,
+ "stop": {
+  "ply": 147,
+  "colour": "white",
+  "machine": "montreux",
+  "stage": "machine_move",
+  "exception": "PromotionStop",
+  "text": "montreux: PROMOTION stop: promotion: display symbol '@' is not a verified piece on montreux; LCD text 'Move g7-g8@!'; position before the move 8/5QP1/P1p4k/2P5/1P6/6K1/7p/8 w - - 0 74",
+  "fen_before_stop": "8/5QP1/P1p4k/2P5/1P6/6K1/7p/8 w - - 0 74",
+  "class": "promotion",
+  "promotion": {},
+  "reply_uci": null,
+  "promotion_candidates": null
+ },
+ "stage": "machine_move",
+ "ply": 147,
+ "fen": "8/5QP1/P1p4k/2P5/1P6/6K1/7p/8 w - - 0 74",
+ "stopper": "montreux",
+ "stopper_colour": "white",
+ "params": {
+  "depth": 20,
+  "threshold_cp": 300,
+  "engine": "/home/corban/engines/stockfish/stockfish/stockfish-linux-x86-64-universal",
+  "engine_name": "Stockfish 19",
+  "threads": 1,
+  "hash_mb": 64,
+  "syzygy": "/home/corban/syzygy/3-4-5-wdl",
+  "tb_max_pieces": 5,
+  "evaluation": "engine depth (fixed), no time limit; cp is the engine's own reported cp"
+ },
+ "narrow_known_moves": true,
+ "side_to_move": "white",
+ "stop_class": "promotion stop",
+ "adjudicable": true,
+ "candidate_basis": "promotion stop, squares not in the record: all legal promotion moves",
+ "n_candidates": 4,
+ "candidates": [
+  {
+   "uci": "g7g8q",
+   "san": "g8=Q",
+   "method": "engine",
+   "class": "W",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 697,
+    "mate_white": 2,
+    "cp_white": null,
+    "pieces": 9
+   }
+  },
+  {
+   "uci": "g7g8r",
+   "san": "g8=R",
+   "method": "engine",
+   "class": "W",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 511,
+    "mate_white": 2,
+    "cp_white": null,
+    "pieces": 9
+   }
+  },
+  {
+   "uci": "g7g8b",
+   "san": "g8=B",
+   "method": "engine",
+   "class": "W",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 21172,
+    "mate_white": 5,
+    "cp_white": null,
+    "pieces": 9
+   }
+  },
+  {
+   "uci": "g7g8n",
+   "san": "g8=N+",
+   "method": "engine",
+   "class": "W",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 721,
+    "mate_white": 2,
+    "cp_white": null,
+    "pieces": 9
+   }
+  }
+ ],
+ "class_counts": {
+  "W": 4
+ },
+ "method_counts": {
+  "engine": 4
+ },
+ "verdict": "white win",
+ "winner_machine": "montreux",
+ "engine_depth": 20,
+ "tablebase_path": "/home/corban/syzygy/3-4-5-wdl"
+}

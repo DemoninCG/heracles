@@ -1,0 +1,133 @@
+{
+ "flags": [
+  "-DHERACLES_V33",
+  "-DHERACLES_FEATURES=0",
+  "-DRC_ALPHARED1"
+ ],
+ "passed": true,
+ "guard": "guard.py",
+ "probe_sha256": "26be151777097448091e7b538809614919bc89d83b19b0d09b1d0cc85b9398f6",
+ "seconds": 92,
+ "guests": {
+  "v33": {
+   "disk_sha256": "5739b789315110cc645a29ac99945f06171986d6826c40ddd84c6dd200ee2abd",
+   "tt_bytes": 2097152,
+   "suites": {
+    "ordinary": {
+     "searches": 56,
+     "ticks": 634851,
+     "nodes": 5734400,
+     "matched": 56
+    },
+    "late": {
+     "searches": 96,
+     "ticks": 854005,
+     "nodes": 8735060,
+     "matched": 96
+    },
+    "second": {
+     "searches": 96,
+     "ticks": 680170,
+     "nodes": 6161847,
+     "matched": 96
+    },
+    "special-64": {
+     "searches": 17,
+     "ticks": 116,
+     "nodes": 1086,
+     "matched": 17
+    },
+    "special-1024": {
+     "searches": 17,
+     "ticks": 1221,
+     "nodes": 16446,
+     "matched": 17
+    },
+    "special-16384": {
+     "searches": 17,
+     "ticks": 20075,
+     "nodes": 233008,
+     "matched": 17
+    }
+   },
+   "first_mismatch": null,
+   "parity": true
+  },
+  "x01": {
+   "disk_sha256": "7c8359dd802c6616ae935ae53355b07dd3433dfcfd43643cdda628b4504ddc5a",
+   "tt_bytes": 2097152,
+   "suites": {
+    "ordinary": {
+     "searches": 56,
+     "ticks": 629957,
+     "nodes": 5734400,
+     "matched": 56
+    },
+    "late": {
+     "searches": 96,
+     "ticks": 839945,
+     "nodes": 8572990,
+     "matched": 96
+    },
+    "second": {
+     "searches": 96,
+     "ticks": 670507,
+     "nodes": 6162121,
+     "matched": 96
+    },
+    "special-64": {
+     "searches": 17,
+     "ticks": 116,
+     "nodes": 1086,
+     "matched": 17
+    },
+    "special-1024": {
+     "searches": 17,
+     "ticks": 1223,
+     "nodes": 16446,
+     "matched": 17
+    },
+    "special-16384": {
+     "searches": 17,
+     "ticks": 19985,
+     "nodes": 233008,
+     "matched": 17
+    }
+   },
+   "first_mismatch": null,
+   "parity": true
+  }
+ },
+ "speed": {
+  "ordinary": {
+   "v33_ticks_per_knode": 110.71,
+   "x01_ticks_per_knode": 109.86,
+   "cost_pct": 0.78
+  },
+  "late": {
+   "v33_ticks_per_knode": 97.77,
+   "x01_ticks_per_knode": 97.98,
+   "cost_pct": -0.21
+  },
+  "second": {
+   "v33_ticks_per_knode": 110.38,
+   "x01_ticks_per_knode": 108.81,
+   "cost_pct": 1.45
+  },
+  "special-64": {
+   "v33_ticks_per_knode": 106.81,
+   "x01_ticks_per_knode": 106.81,
+   "cost_pct": 0.0
+  },
+  "special-1024": {
+   "v33_ticks_per_knode": 74.24,
+   "x01_ticks_per_knode": 74.36,
+   "cost_pct": -0.16
+  },
+  "special-16384": {
+   "v33_ticks_per_knode": 86.16,
+   "x01_ticks_per_knode": 85.77,
+   "cost_pct": 0.45
+  }
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "flags": [
+  "-DHERACLES_V33",
+  "-DHERACLES_FEATURES=0x20"
+ ],
+ "passed": true,
+ "guard": "guard.py",
+ "probe_sha256": "53e2c1a3aecff283cf206cc87283efac7064fa0ee2ffc3e2d309dd9e3019c6b1",
+ "seconds": 96,
+ "guests": {
+  "v33": {
+   "disk_sha256": "fe273071ac5c8167be48d5134b7f2b1b7e92170121d142d1e17579c11f86c8d4",
+   "tt_bytes": 2097152,
+   "suites": {
+    "ordinary": {
+     "searches": 56,
+     "ticks": 697564,
+     "nodes": 5734400,
+     "matched": 56
+    },
+    "late": {
+     "searches": 96,
+     "ticks": 944147,
+     "nodes": 8702703,
+     "matched": 96
+    },
+    "second": {
+     "searches": 96,
+     "ticks": 752882,
+     "nodes": 6162271,
+     "matched": 96
+    },
+    "special-64": {
+     "searches": 17,
+     "ticks": 123,
+     "nodes": 1086,
+     "matched": 17
+    },
+    "special-1024": {
+     "searches": 17,
+     "ticks": 1377,
+     "nodes": 16446,
+     "matched": 17
+    },
+    "special-16384": {
+     "searches": 17,
+     "ticks": 22272,
+     "nodes": 233008,
+     "matched": 17
+    }
+   },
+   "first_mismatch": null,
+   "parity": true
+  },
+  "x01": {
+   "disk_sha256": "7c8359dd802c6616ae935ae53355b07dd3433dfcfd43643cdda628b4504ddc5a",
+   "tt_bytes": 2097152,
+   "suites": {
+    "ordinary": {
+     "searches": 56,
+     "ticks": 629957,
+     "nodes": 5734400,
+     "matched": 56
+    },
+    "late": {
+     "searches": 96,
+     "ticks": 839945,
+     "nodes": 8572990,
+     "matched": 96
+    },
+    "second": {
+     "searches": 96,
+     "ticks": 670507,
+     "nodes": 6162121,
+     "matched": 96
+    },
+    "special-64": {
+     "searches": 17,
+     "ticks": 116,
+     "nodes": 1086,
+     "matched": 17
+    },
+    "special-1024": {
+     "searches": 17,
+     "ticks": 1223,
+     "nodes": 16446,
+     "matched": 17
+    },
+    "special-16384": {
+     "searches": 17,
+     "ticks": 19985,
+     "nodes": 233008,
+     "matched": 17
+    }
+   },
+   "first_mismatch": null,
+   "parity": true
+  }
+ },
+ "speed": {
+  "ordinary": {
+   "v33_ticks_per_knode": 121.65,
+   "x01_ticks_per_knode": 109.86,
+   "cost_pct": 10.73
+  },
+  "late": {
+   "v33_ticks_per_knode": 108.49,
+   "x01_ticks_per_knode": 97.98,
+   "cost_pct": 10.73
+  },
+  "second": {
+   "v33_ticks_per_knode": 122.18,
+   "x01_ticks_per_knode": 108.81,
+   "cost_pct": 12.28
+  },
+  "special-64": {
+   "v33_ticks_per_knode": 113.26,
+   "x01_ticks_per_knode": 106.81,
+   "cost_pct": 6.03
+  },
+  "special-1024": {
+   "v33_ticks_per_knode": 83.73,
+   "x01_ticks_per_knode": 74.36,
+   "cost_pct": 12.59
+  },
+  "special-16384": {
+   "v33_ticks_per_knode": 95.58,
+   "x01_ticks_per_knode": 85.77,
+   "cost_pct": 11.44
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "v33": {
+  "sha256": "bd29c219e377e1f51a93c0b0995f84a8cf37b9d6236bea1e998749af50559260",
+  "searches": 199,
+  "game_plies": 2352,
+  "en_passant_or_promotion_moves": 18
+ },
+ "switchboard": {
+  "sha256": "c2311175e16cc1e54a12b8c631dfd553dbaf239c5939da2795bdb6372f9ccb56",
+  "searches": 199,
+  "game_plies": 2236,
+  "en_passant_or_promotion_moves": 28
+ },
+ "passed": true,
+ "guard": "guard.py"
+}

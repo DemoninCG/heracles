@@ -1,0 +1,11 @@
+{
+ "passed": true,
+ "guard": "guard.py",
+ "lite_sha256": "8931e3898f2bafe0307dacb6303fa29d1147a5e083772be2236ea7810e3768ed",
+ "result": {
+  "gate": "L1 lite == C binary (ALPHARED1 + K90T8)",
+  "identical": true,
+  "searches": 199,
+  "first_difference": null
+ }
+}

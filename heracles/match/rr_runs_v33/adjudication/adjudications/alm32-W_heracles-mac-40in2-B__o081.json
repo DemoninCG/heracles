@@ -1,0 +1,649 @@
+{
+ "adjudicator": "rr_adjudicate.py (16 Nov 2026)",
+ "adjudicated_at": "2026-12-20T02:09:18",
+ "gid": "alm32-W_heracles-mac-40in2-B__o081",
+ "machines": {
+  "white": "alm32",
+  "black": "heracles-mac-40in2"
+ },
+ "levels": {
+  "white": 8,
+  "black": "40/2"
+ },
+ "opening_index": 81,
+ "synthetic": false,
+ "note": null,
+ "stop": {
+  "ply": 27,
+  "colour": "white",
+  "machine": "alm32",
+  "stage": "machine_move",
+  "exception": "MachineCrash",
+  "text": "the machine shows an error screen ('VECT ERROR  000B', ' AT 40000000') at 5.6 s after T0 (led changes [[0.85, ['e8', 'f8']], [3.35, []]]); fen r1b1r1k1/2q1ppb1/p1p3pp/2Pp3n/7B/2P1PP2/PPN1N1PP/R2QK2R w KQ - 3 14",
+  "fen_before_stop": "r1b1r1k1/2q1ppb1/p1p3pp/2Pp3n/7B/2P1PP2/PPN1N1PP/R2QK2R w KQ - 3 14",
+  "class": "machine",
+  "reply_uci": null,
+  "promotion_candidates": null
+ },
+ "stage": "machine_move",
+ "ply": 27,
+ "fen": "r1b1r1k1/2q1ppb1/p1p3pp/2Pp3n/7B/2P1PP2/PPN1N1PP/R2QK2R w KQ - 3 14",
+ "stopper": "alm32",
+ "stopper_colour": "white",
+ "params": {
+  "depth": 20,
+  "threshold_cp": 300,
+  "engine": "/home/corban/engines/stockfish/stockfish/stockfish-linux-x86-64-universal",
+  "engine_name": "Stockfish 19",
+  "threads": 1,
+  "hash_mb": 64,
+  "syzygy": "/home/corban/syzygy/3-4-5-wdl",
+  "tb_max_pieces": 5,
+  "evaluation": "engine depth (fixed), no time limit; cp is the engine's own reported cp"
+ },
+ "narrow_known_moves": true,
+ "side_to_move": "white",
+ "stop_class": "machine stop",
+ "adjudicable": true,
+ "candidate_basis": "all legal moves of the machine's side",
+ "n_candidates": 37,
+ "candidates": [
+  {
+   "uci": "h4e7",
+   "san": "Bxe7",
+   "method": "engine",
+   "class": "B",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 184934,
+    "cp_white": -709,
+    "mate_white": null,
+    "pieces": 28,
+    "cp_mover": -709
+   }
+  },
+  {
+   "uci": "h4f6",
+   "san": "Bf6",
+   "method": "engine",
+   "class": "B",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 1481220,
+    "cp_white": -728,
+    "mate_white": null,
+    "pieces": 29,
+    "cp_mover": -728
+   }
+  },
+  {
+   "uci": "h4g5",
+   "san": "Bg5",
+   "method": "engine",
+   "class": "B",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 294047,
+    "cp_white": -674,
+    "mate_white": null,
+    "pieces": 29,
+    "cp_mover": -674
+   }
+  },
+  {
+   "uci": "h4g3",
+   "san": "Bg3",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 460139,
+    "cp_white": -170,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -170
+   }
+  },
+  {
+   "uci": "h4f2",
+   "san": "Bf2",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 608821,
+    "cp_white": -55,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -55
+   }
+  },
+  {
+   "uci": "e2f4",
+   "san": "Nf4",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 921151,
+    "cp_white": -201,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -201
+   }
+  },
+  {
+   "uci": "e2d4",
+   "san": "Ned4",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 918969,
+    "cp_white": -73,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -73
+   }
+  },
+  {
+   "uci": "e2g3",
+   "san": "Ng3",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 857327,
+    "cp_white": -114,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -114
+   }
+  },
+  {
+   "uci": "e2g1",
+   "san": "Ng1",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 897633,
+    "cp_white": -252,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -252
+   }
+  },
+  {
+   "uci": "e2c1",
+   "san": "Nc1",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 998459,
+    "cp_white": -114,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -114
+   }
+  },
+  {
+   "uci": "c2d4",
+   "san": "Ncd4",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 686712,
+    "cp_white": -74,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -74
+   }
+  },
+  {
+   "uci": "c2b4",
+   "san": "Nb4",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 1106338,
+    "cp_white": -113,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -113
+   }
+  },
+  {
+   "uci": "c2a3",
+   "san": "Na3",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 809398,
+    "cp_white": -133,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -133
+   }
+  },
+  {
+   "uci": "h1g1",
+   "san": "Rg1",
+   "method": "engine",
+   "class": "B",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 2039605,
+    "cp_white": -327,
+    "mate_white": null,
+    "pieces": 29,
+    "cp_mover": -327
+   }
+  },
+  {
+   "uci": "h1f1",
+   "san": "Rf1",
+   "method": "engine",
+   "class": "B",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 1590866,
+    "cp_white": -490,
+    "mate_white": null,
+    "pieces": 29,
+    "cp_mover": -490
+   }
+  },
+  {
+   "uci": "e1f2",
+   "san": "Kf2",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 774064,
+    "cp_white": -139,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -139
+   }
+  },
+  {
+   "uci": "e1d2",
+   "san": "Kd2",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 1181690,
+    "cp_white": -248,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -248
+   }
+  },
+  {
+   "uci": "e1f1",
+   "san": "Kf1",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 1080113,
+    "cp_white": -183,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -183
+   }
+  },
+  {
+   "uci": "d1d5",
+   "san": "Qxd5",
+   "method": "engine",
+   "class": "B",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 1647856,
+    "cp_white": -914,
+    "mate_white": null,
+    "pieces": 28,
+    "cp_mover": -914
+   }
+  },
+  {
+   "uci": "d1d4",
+   "san": "Qd4",
+   "method": "engine",
+   "class": "B",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 772368,
+    "cp_white": -783,
+    "mate_white": null,
+    "pieces": 29,
+    "cp_mover": -783
+   }
+  },
+  {
+   "uci": "d1d3",
+   "san": "Qd3",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 761927,
+    "cp_white": -160,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -160
+   }
+  },
+  {
+   "uci": "d1d2",
+   "san": "Qd2",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 989015,
+    "cp_white": -54,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -54
+   }
+  },
+  {
+   "uci": "d1c1",
+   "san": "Qc1",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 727085,
+    "cp_white": -140,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -140
+   }
+  },
+  {
+   "uci": "d1b1",
+   "san": "Qb1",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 723275,
+    "cp_white": -145,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -145
+   }
+  },
+  {
+   "uci": "a1c1",
+   "san": "Rc1",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 621089,
+    "cp_white": -69,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -69
+   }
+  },
+  {
+   "uci": "a1b1",
+   "san": "Rb1",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 813137,
+    "cp_white": -41,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -41
+   }
+  },
+  {
+   "uci": "e1g1",
+   "san": "O-O",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 557879,
+    "cp_white": -48,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -48
+   }
+  },
+  {
+   "uci": "f3f4",
+   "san": "f4",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 1281064,
+    "cp_white": -114,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -114
+   }
+  },
+  {
+   "uci": "e3e4",
+   "san": "e4",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 1309347,
+    "cp_white": -235,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -235
+   }
+  },
+  {
+   "uci": "c3c4",
+   "san": "c4",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 1394958,
+    "cp_white": -225,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -225
+   }
+  },
+  {
+   "uci": "h2h3",
+   "san": "h3",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 1078792,
+    "cp_white": -78,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -78
+   }
+  },
+  {
+   "uci": "g2g3",
+   "san": "g3",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 1386962,
+    "cp_white": -147,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -147
+   }
+  },
+  {
+   "uci": "b2b3",
+   "san": "b3",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 533769,
+    "cp_white": -74,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -74
+   }
+  },
+  {
+   "uci": "a2a3",
+   "san": "a3",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 303595,
+    "cp_white": -45,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -45
+   }
+  },
+  {
+   "uci": "g2g4",
+   "san": "g4",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 479788,
+    "cp_white": -106,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -106
+   }
+  },
+  {
+   "uci": "b2b4",
+   "san": "b4",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 282944,
+    "cp_white": -51,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -51
+   }
+  },
+  {
+   "uci": "a2a4",
+   "san": "a4",
+   "method": "engine",
+   "class": "U",
+   "eval": {
+    "depth_requested": 20,
+    "depth_reached": 20,
+    "nodes": 948759,
+    "cp_white": -56,
+    "mate_white": null,
+    "note": "inside the band",
+    "pieces": 29,
+    "cp_mover": -56
+   }
+  }
+ ],
+ "class_counts": {
+  "B": 7,
+  "U": 30
+ },
+ "method_counts": {
+  "engine": 37
+ },
+ "verdict": "unclear",
+ "unclear_reason": "candidate classes {\"B\": 7, \"U\": 30} (W white wins, B black wins, D exact draw, U engine inside the band, None skipped)",
+ "winner_machine": null,
+ "engine_depth": 20,
+ "tablebase_path": "/home/corban/syzygy/3-4-5-wdl"
+}
