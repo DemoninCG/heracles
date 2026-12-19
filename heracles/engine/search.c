@@ -6,6 +6,11 @@
 #include "book.h"
 #include <string.h>
 
+#if defined(HERACLES_HOST_WDL) || defined(HERACLES_SMALL_WDL)
+#define WDL_TRIAL
+#include "wdl_trial.h"
+#endif
+
 #if defined(__GNUC__)
 #define S_NOINLINE __attribute__((noinline))
 #else
@@ -19,6 +24,9 @@ typedef struct {
     uint32_t     start_ticks;
     uint32_t     nodes;
     int          stopped;
+#ifdef HERACLES_TIMING
+    int          stop_reason;
+#endif
     HMove        killers[MAX_PLY][2];
     HMove        countermove[2][64][64];
     int16_t      history[2][64][64];
@@ -32,6 +40,11 @@ typedef struct {
     HMove        root_best_ok;
     Score        root_score_ok;
     uint32_t     root_best_nodes;
+#ifdef ROOT_COMMIT
+    HMove        incumbent, verified;
+    Score        verified_score;
+    int          incumbent_exact;
+#endif
     int          root_depth;
     HMove        mv_buf[MAX_PLY][MV_STRIDE];
     int16_t      sc_buf[MAX_PLY][MV_STRIDE];
@@ -55,6 +68,32 @@ static const uint8_t NMP_BASE_R[32]    = {
 };
 
 static SearchCtx g_ctx;
+
+#ifdef NODE_VIEW
+#include "node_view.h"
+#else
+#define VIEW(x)
+#endif
+
+/* Diagnostic builds include the host-only sampler before the search.
+ * The ordinary build has no counters or replay state. */
+#ifdef HERACLES_REPLAY
+#include "replay.h"
+#define TRACE(x) x
+#else
+#define TRACE(x)
+#endif
+
+#ifdef TT_PROOF
+#define PROOF(x) x
+#else
+#define PROOF(x)
+#endif
+#if TT_PROOF == 3
+#define SEARCH_DRAW(b, p) tt_search_draw(b, p)
+#else
+#define SEARCH_DRAW(b, p) is_repetition_or_fifty(b)
+#endif
 
 /* Precomputed LMR reduction table [depth 0..63][move_idx 0..63] */
 static uint8_t LMR_TBL[64][64];
@@ -100,6 +139,7 @@ static void init_lmr_table(void)
 void search_clear_state(void)
 {
     init_lmr_table();
+    eval_clear_cache();
     memset(g_ctx.killers, 0, sizeof(g_ctx.killers));
     memset(g_ctx.countermove, 0, sizeof(g_ctx.countermove));
     memset(g_ctx.history, 0, sizeof(g_ctx.history));
@@ -149,17 +189,26 @@ void search_alloc_time(uint32_t rem_ticks, uint32_t inc_ticks, int moves_to_go,
 static S_NOINLINE void check_time_slow(void)
 {
     if (g_ctx.lim.max_nodes && g_ctx.nodes >= g_ctx.lim.max_nodes) {
+#ifdef HERACLES_TIMING
+        g_ctx.stop_reason = END_NODES;
+#endif
         g_ctx.stopped = 1;
         return;
     }
     if (g_ctx.lim.hard_ticks && g_ctx.lim.ticks_fn) {
         uint32_t elapsed = g_ctx.lim.ticks_fn() - g_ctx.start_ticks;
         if (elapsed >= g_ctx.lim.hard_ticks) {
+#ifdef HERACLES_TIMING
+            g_ctx.stop_reason = END_HARD;
+#endif
             g_ctx.stopped = 1;
             return;
         }
     }
     if ((g_ctx.nodes & 511u) == 0 && g_ctx.lim.poll_fn && g_ctx.lim.poll_fn()) {
+#ifdef HERACLES_TIMING
+        g_ctx.stop_reason = END_ABORT;
+#endif
         g_ctx.stopped = 1;
     }
 }
@@ -267,8 +316,61 @@ static uint32_t score_quiets_part(HMove *moves, int16_t *scores, int cnt, const 
 }
 #endif
 
+/* A single known attacker is enough to reject impossible ordinary replies.
+ * Do this only after picking: pre-compaction changes equal-score tie order.
+ * King moves, EP (off-destination capture) and survivors still need make. */
+#ifndef EARLY_EVASIONS
+#define EARLY_EVASIONS 2
+#endif
+static inline int impossible_evasion(const Board *b, HMove m, int *checker)
+{
+#if EARLY_EVASIONS
+    int king = b->nplist[b->side][0], to = MV_TO88(m);
+    if (MV_FROM88(m) == king || MV_FLAGS(m) == MF_EP) return 0;
+#if EARLY_EVASIONS == 1
+    (void)checker;
+    return !(DELTA_ATK[128 + to - king] & (ATK_N | ATK_B | ATK_R));
+#else
+    if (*checker < 0) {
+        uint8_t pt;
+        *checker = find_lva(b->sq, b, king, b->side ^ 1, &pt);
+    }
+    if (*checker == SQ_NONE || to == *checker) return 0;
+    if (!IS_SLIDER(PC_TYPE(b->sq[*checker]))) return 1;
+    return DELTA_STEP[128 + to - king] != DELTA_STEP[128 + *checker - king] ||
+           (*checker > king ? to > *checker : to < *checker);
+#endif
+#else
+    (void)b; (void)m; (void)checker;
+    return 0;
+#endif
+}
+
+static S_NOINLINE int has_reply(Board *b, int ply, int checked)
+{
+    HMove *moves = g_ctx.mv_buf[ply];
+    int i, n = movegen_all(b, moves);
+    Undo u;
+    for (i = 0; i < n; i++) {
+        if (make_move_fast(b, moves[i], &u, checked)) {
+            unmake_move(b, &u);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static Score draw_or_mate(Board *b, int ply, int checked)
+{
+    PROOF(tt_proof_draw(b, ply);)
+    if (checked && b->halfmove >= 100 && !has_reply(b, ply, 1))
+        return (Score)(-SCORE_MATE + ply);
+    return 0;
+}
+
 static Score qsearch(Board *b, Score alpha, Score beta, int ply, int q_in_chk)
 {
+    TRACE(int direct = direct_q; direct_q = 0;)
     Score stand_pat = -SCORE_INF, best = -SCORE_INF, sc;
     Score orig_alpha = alpha;
     TTEntry *tte;
@@ -276,30 +378,47 @@ static Score qsearch(Board *b, Score alpha, Score beta, int ply, int q_in_chk)
     HMove best_move = MV_NONE;
     HMove *moves;
     int16_t *scores;
-    int n, i, legal = 0;
+    int n, i, legal = 0, checker = -1;
     Undo u;
 
     g_ctx.nodes++;
+    VIEW(node_view(b, ply, alpha, beta, -100, q_in_chk);)
+    TRACE(clear_leaf(ply);)
+    PROOF(PROOF_START(ply);)
     check_time();
     if (g_ctx.stopped) return 0;
 
+    /* Recursive evasions need a draw check too, before any cached bound. */
+    if (b->halfmove >= 4 && SEARCH_DRAW(b, ply))
+        return draw_or_mate(b, ply, q_in_chk);
+    if (!q_in_chk && !b->pwcount[b->side] && b->npcount[b->side] == 1 &&
+        !has_reply(b, ply, 0)) return 0;
+#if defined(WDL_TRIAL) && defined(HERACLES_WDL_CUTOFF)
+    if (!q_in_chk) {
+        Score wdl = trial_wdl_bound(b, alpha, beta);
+        if (wdl != SCORE_NONE) return wdl;
+    }
+#endif
     if (ply >= MAX_PLY - 1) return eval_position(b);
 
     tte = tt_probe(b->hash, b->hash_hi);
-    if (tte) {
+    if (tte) tt_move = tte->move;
+    if (tte && tt_usable(tte, b)) {
         Score ts = tt_score_to_search(tte->score, ply);
         uint8_t fl = TT_FLAG(tte);
-        tt_move = tte->move;
-        if (fl == TT_EXACT) return ts;
-        if (fl == TT_LOWER && ts >= beta) return ts;
-        if (fl == TT_UPPER && ts <= alpha) return ts;
+        if (fl == TT_EXACT || (fl == TT_LOWER && ts >= beta) || (fl == TT_UPPER && ts <= alpha)) {
+            PROOF(PROOF_TT(ply, tte);)
+            return ts;
+        }
     }
+#ifdef TT_PROJECT
+    else if (tte && tt_proof_zero(tte, b, alpha, beta)) return 0;
+#endif
 
     moves  = g_ctx.mv_buf[ply];
     scores = g_ctx.sc_buf[ply];
 
     if (q_in_chk) {
-        if (is_repetition_or_fifty(b)) return 0;
         n = movegen_all(b, moves);
         if (n == 0) return (Score)(-SCORE_MATE + ply);
         if (n > 1) {
@@ -313,6 +432,8 @@ static Score qsearch(Board *b, Score alpha, Score beta, int ply, int q_in_chk)
         }
     } else {
         stand_pat = eval_position_lazy(b, alpha, beta);
+        VIEW(node_eval(stand_pat);)
+        TRACE(stand_pat = trace_q(b, ply, alpha, beta, stand_pat, direct);)
         if (stand_pat >= beta) return stand_pat;
         if (stand_pat > alpha) alpha = stand_pat;
         best = stand_pat;
@@ -336,12 +457,13 @@ static Score qsearch(Board *b, Score alpha, Score beta, int ply, int q_in_chk)
                     unmake_move(b, &u);
                     if (g_ctx.stopped) return 0;
                     if (sc > best) {
+                        TRACE(copy_leaf(ply);)
                         best = sc;
                         best_move = tt_move;
                         if (sc > alpha) {
                             alpha = sc;
                             if (alpha >= beta) {
-                                tt_store(b->hash, b->hash_hi, best_move, best, 0, TT_LOWER, ply);
+                                tt_store(b, best_move, best, 0, TT_LOWER, ply);
                                 return best;
                             }
                         }
@@ -372,6 +494,7 @@ static Score qsearch(Board *b, Score alpha, Score beta, int ply, int q_in_chk)
 
     for (i = 0; i < n; i++) {
         HMove m = (n > 1) ? pick_best_move(moves, scores, n, i) : moves[0];
+        if (q_in_chk && impossible_evasion(b, m, &checker)) continue;
         if (!q_in_chk && m == tt_move) continue;
 
         if (!q_in_chk && !MV_IS_PROMO(m)) {
@@ -388,17 +511,20 @@ static Score qsearch(Board *b, Score alpha, Score beta, int ply, int q_in_chk)
             if (!mk) continue;
             legal++;
             sc = (Score)(-qsearch(b, (Score)(-beta), (Score)(-alpha), ply + 1, mk - 1));
+            /* Nonchecked q only searches captures and promotions. */
+            PROOF(if (q_in_chk) tt_proof_edge(b, ply, sc >= beta);)
         }
         unmake_move(b, &u);
 
         if (g_ctx.stopped) return 0;
         if (sc > best) {
+            TRACE(copy_leaf(ply);)
             best = sc;
             best_move = m;
             if (sc > alpha) {
                 alpha = sc;
                 if (alpha >= beta) {
-                    tt_store(b->hash, b->hash_hi, best_move, best, 0, TT_LOWER, ply);
+                    tt_store(b, best_move, best, 0, TT_LOWER, ply);
                     return best;
                 }
             }
@@ -410,7 +536,7 @@ static Score qsearch(Board *b, Score alpha, Score beta, int ply, int q_in_chk)
     }
 
     if (best > orig_alpha) {
-        tt_store(b->hash, b->hash_hi, best_move, best, 0, TT_EXACT, ply);
+        tt_store(b, best_move, best, 0, TT_EXACT, ply);
     }
     return best;
 }
@@ -455,15 +581,29 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
     int q_pos_end = 0, q_neg_start = 0, q_spec_end = 0;
     int legal = 0;
     int skip_quiets = 0;
+    int checker = -1;
+#if defined(HERACLES_REPLAY) || (VERIFY_LMR > 0 && VERIFY_LMR < 3)
+    int ticket = 0;
+#endif
     uint8_t threat_sq = SQ_NONE;
     Undo u;
 
     g_ctx.nodes++;
+    VIEW(node_view(b, ply, alpha, beta, depth, in_chk);)
+    TRACE(begin_node(ply, alpha, beta);)
+    PROOF(PROOF_START(ply);)
     check_time();
     if (g_ctx.stopped) return 0;
 
     if (ply > 0) {
-        if (is_repetition_or_fifty(b) || is_insufficient_material(b)) return 0;
+        if (SEARCH_DRAW(b, ply)) return draw_or_mate(b, ply, in_chk);
+        if (is_insufficient_material(b)) return 0;
+#if defined(WDL_TRIAL) && defined(HERACLES_WDL_CUTOFF)
+        if (!in_chk && depth > 0) {
+            Score wdl = trial_wdl_bound(b, alpha, beta);
+            if (wdl != SCORE_NONE) return wdl;
+        }
+#endif
         {
             Score mate_lo = (Score)(-SCORE_MATE + ply);
             Score mate_hi = (Score)(SCORE_MATE - ply - 1);
@@ -478,6 +618,7 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
     if (in_chk && ply < g_ctx.root_depth * 2) depth++;
 
     if (depth <= 0) {
+        TRACE(direct_q = 1;)
         return qsearch(b, alpha, beta, ply, in_chk);
     }
 
@@ -489,12 +630,30 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
     tte = tt_probe(b->hash, b->hash_hi);
     if (tte) {
         tt_move = tte->move;
+        if (!tt_usable(tte, b)) {
+#ifdef TT_PROJECT
+            if (ply && !pv_node && tte->depth >= depth && tt_proof_zero(tte, b, alpha, beta))
+                return 0;
+#endif
+#ifdef TT_REVISIT
+            /* Re-search a previously explored move on this path. The
+             * score is unavailable; only the depth and legal ordering
+             * move determine the reduction. Store the actual depth. */
+            if (ply && !pv_node && !in_chk && depth >= 3 && tte->depth >= depth &&
+                tt_move && is_pseudo_legal(b, tt_move) && b->halfmove < 90)
+                depth -= depth >= 6 ? 2 : 1;
+#endif
+            tte = NULL;
+        }
+    }
+    if (tte) {
         if (ply > 0 && !pv_node && tte->depth >= depth) {
             Score ts = tt_score_to_search(tte->score, ply);
             uint8_t fl = TT_FLAG(tte);
-            if (fl == TT_EXACT) return ts;
-            if (fl == TT_LOWER && ts >= beta) return ts;
-            if (fl == TT_UPPER && ts <= alpha) return ts;
+            if (fl == TT_EXACT || (fl == TT_LOWER && ts >= beta) || (fl == TT_UPPER && ts <= alpha)) {
+                PROOF(PROOF_TT(ply, tte);)
+                return ts;
+            }
         }
     }
 
@@ -515,6 +674,7 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
         }
         if (!was_lazy) {
             static_eval = eval_position(b);
+            TRACE(visit(b, static_eval, alpha, beta, pv_node);)
             g_ctx.eval_stack[ply] = static_eval;
             improving = (ply >= 2 && g_ctx.eval_stack[ply - 2] != SCORE_NONE &&
                          static_eval > g_ctx.eval_stack[ply - 2]);
@@ -523,16 +683,20 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
             improving = 0;
         }
         eval = static_eval;
+        VIEW(node_eval(static_eval);)
         if (tte) {
             Score ts = tt_score_to_search(tte->score, ply);
             uint8_t fl = TT_FLAG(tte);
             if (fl == TT_EXACT || (fl == TT_LOWER && ts > eval) || (fl == TT_UPPER && ts < eval)) {
                 eval = ts;
+                PROOF(PROOF_TT(ply, tte);)
             }
         }
     }
 
-    /* Whole-node pruning (ZERO MULS on 68000!) */
+    /* A shallow LOWER can raise the RFP estimate. An UPPER can only
+     * lower it, so cannot trigger RFP where static_eval would not.
+     * Razor and null cutoffs use their own searches' certificates. */
     if (!pv_node && !in_chk) {
         if (depth <= 6 && beta < SCORE_MATE_IN_MAX && beta > -SCORE_MATE_IN_MAX) {
             int16_t rfp_margin = (int16_t)(RFP_MARGIN[depth] - (improving ? 20 : 0));
@@ -565,6 +729,7 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
 
             if (g_ctx.stopped) return 0;
             if (nsc >= beta) {
+                PROOF(tt_proof[ply] = tt_proof[ply+1]; AUDIT(audit_null(ply);))
                 if (nsc >= SCORE_MATE_IN_MAX) nsc = beta;
                 return nsc;
             }
@@ -577,6 +742,10 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
         }
     }
 
+    /* The shallow TT estimate only feeds the whole-node exits above.
+     * The move loop uses static_eval, not eval. Begin a new certificate
+     * here, including after an unsuccessful razor or null search. */
+    PROOF(PROOF_START(ply);)
     /* IIR */
     if (depth >= 4 && tt_move == MV_NONE) {
         depth--;
@@ -800,7 +969,9 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
             {
                 uint8_t cap_vic = MV_IS_CAP(m) ? ((MV_FLAGS(m) == MF_EP) ? PT_PAWN : PC_TYPE(b->sq[MV_TO88(m)])) : 0;
                 uint32_t nodes_before = (ply == 0) ? g_ctx.nodes : 0u;
-                int mk = make_move_search(b, m, &u, in_chk);
+                int mk;
+                if (in_chk && impossible_evasion(b, m, &checker)) continue;
+                mk = make_move_search(b, m, &u, in_chk);
                 if (!mk) continue;
                 legal++;
                 g_ctx.move_stack[ply] = m;
@@ -810,6 +981,9 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
                         sc = (Score)(-alphabeta(b, depth - 1, (Score)(-beta), (Score)(-alpha), ply + 1, 1, child_chk));
                     } else {
                         int R = 0;
+#if defined(HERACLES_REPLAY) || (VERIFY_LMR > 0 && VERIFY_LMR < 3)
+                        int retry = 0;
+#endif
                         if (depth >= 3 && legal >= 3 && !is_tact && !in_chk && !is_special_quiet) {
                             int d_idx = (depth < 64) ? depth : 63;
                             int m_idx = (legal < 64) ? legal : 63;
@@ -821,6 +995,14 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
                             /* History-modulated LMR (shift by 11 = /2048, zero division!) */
                             {
                                 int16_t hval = have_hist ? m_hist : g_ctx.history[b->side ^ 1u][MV_FROM64(m)][MV_TO64(m)];
+#if defined(HERACLES_REPLAY) || (VERIFY_LMR > 0 && VERIFY_LMR < 3)
+                                retry = !ticket && !pv_node && ply && depth <= 5 && !child_chk &&
+                                        !mate_threat && hval < 0 && hval > -2048 && R == depth - 3 &&
+                                        alpha > -SCORE_MATE_IN_MAX && beta < SCORE_MATE_IN_MAX;
+#endif
+#if VERIFY_LMR == 3
+                                if (hval <= -2048 || hval >= 0)
+#endif
                                 R -= (int)(hval >> 11);
                             }
                             if (child_chk) R--;
@@ -830,6 +1012,21 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
 
                         sc = (Score)(-alphabeta(b, depth - 1 - R, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, 1, child_chk));
 
+#if defined(HERACLES_REPLAY) || (VERIFY_LMR > 0 && VERIFY_LMR < 3)
+                        if (retry && sc <= alpha && !g_ctx.stopped) {
+#if VERIFY_LMR == 2
+                            int fire = 1;
+#else
+                            int fire = sc >= alpha - 24;
+#endif
+                            TRACE(fire = trace_retry(b, &u, ply, depth, alpha, sc, fire, stage);)
+                            if (fire) {
+                                ticket = 1;
+                                sc = (Score)-alphabeta(b, 2, (Score)(-alpha-1), (Score)-alpha, ply+1, 1, 0);
+                                if (depth == 3) R = 0;
+                            }
+                        }
+#endif
                         if (R > 0 && sc > alpha && !g_ctx.stopped) {
                             sc = (Score)(-alphabeta(b, depth - 1, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, 1, child_chk));
                         }
@@ -839,10 +1036,12 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
                     }
                 }
 
+                PROOF(tt_proof_edge(b, ply, sc >= beta);)
                 unmake_move(b, &u);
                 if (g_ctx.stopped) return 0;
 
                 if (sc > best_score) {
+                    TRACE(copy_leaf(ply);)
                     best_score = sc;
                     best_move = m;
                     if (ply == 0) {
@@ -852,6 +1051,17 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
                         if (sc > alpha) {
                             g_ctx.root_best_ok = m;
                             g_ctx.root_score_ok = sc;
+#ifdef ROOT_COMMIT
+                            /* PVS has finished the full-depth, full-window
+                             * call here. Neither bound is sufficient. */
+                            if (sc < beta) {
+                                if (m == g_ctx.incumbent) g_ctx.incumbent_exact = 1;
+                                else if (g_ctx.incumbent_exact) {
+                                    g_ctx.verified = m;
+                                    g_ctx.verified_score = sc;
+                                }
+                            }
+#endif
                         }
                     }
                     if (sc > alpha) {
@@ -905,12 +1115,57 @@ static Score alphabeta(Board *b, int depth, Score alpha, Score beta, int ply, in
         if (best_score <= orig_alpha) flag = TT_UPPER;
         else if (best_score >= beta)  flag = TT_LOWER;
         else                          flag = TT_EXACT;
-        tt_store(b->hash, b->hash_hi, best_move, best_score, depth, flag, ply);
+        tt_store(b, best_move, best_score, depth, flag, ply);
     }
     g_ctx.child_best[ply] = best_move;
+    TRACE(finish_node(b, ply, depth, best_move, best_score, orig_alpha, beta);)
 
     return best_score;
 }
+
+#ifdef HERACLES_KPK_DTZ
+static int kpk_move_rank(Board *b, HMove move)
+{
+    Undo undo;
+    int rank = 0;
+    make_move(b, move, &undo); /* The caller has already tested legality. */
+    if (MV_IS_PROMO(move)) {
+        uint8_t to = MV_TO88(move);
+        if (MV_PROMO_PT(move) >= PT_ROOK &&
+            (!is_square_attacked(b, to, b->side) || is_square_attacked(b, to, b->side ^ 1u))) {
+            HMove replies[MAX_MOVES];
+            if (in_check(b, b->side) || movegen_legal(b, replies) != 0) rank = 100;
+        }
+    } else if (b->pwcount[WHITE] || b->pwcount[BLACK]) {
+        int child = kpk_dtz(b);
+        if (child > 0) rank = -child;
+        if (child < 0 && !is_repetition_or_fifty(b)) {
+            rank = b->halfmove ? 99 + child : 100;
+        }
+    }
+    unmake_move(b, &undo);
+    return rank;
+}
+
+static HMove kpk_root_guard(Board *b, HMove chosen, const HMove *legal, int count)
+{
+    int i, best;
+    if (b->npcount[WHITE] != 1 || b->npcount[BLACK] != 1 ||
+        b->pwcount[WHITE] + b->pwcount[BLACK] != 1 || b->halfmove >= 75 ||
+        kpk_dtz(b) < 0) return chosen;
+    best = kpk_move_rank(b, chosen);
+    if (best == 100 || (best == 0 && kpk_dtz(b) == 0)) return chosen;
+    for (i = 0; i < count; i++) {
+        int rank;
+        if (legal[i] == chosen) continue;
+        rank = kpk_move_rank(b, legal[i]);
+        if (rank <= best) continue;
+        best = rank;
+        chosen = legal[i];
+    }
+    return chosen;
+}
+#endif
 
 void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
 {
@@ -933,6 +1188,9 @@ void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
             res->depth = 0;
             res->nodes = 0;
             res->from_book = 1;
+#ifdef HERACLES_TIMING
+            res->stop_reason = END_BOOK;
+#endif
             return;
         }
     }
@@ -941,9 +1199,15 @@ void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
     g_ctx.stopped = 0;
     g_ctx.root_best = MV_NONE;
     g_ctx.root_score = 0;
+#ifdef HERACLES_TIMING
+    g_ctx.stop_reason = END_DEPTH;
+#endif
     g_ctx.start_ticks = lim->ticks_fn ? lim->ticks_fn() : 0;
 
     tt_new_age();
+#if TT_PROOF == 3
+    tt_proof_root(b);
+#endif
 
     {
         int c, f, t;
@@ -965,6 +1229,9 @@ void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
         res->score = eval_position(b);
         res->depth = 1;
         res->nodes = 1;
+#ifdef HERACLES_TIMING
+        res->stop_reason = END_FORCED;
+#endif
         return;
     }
 
@@ -977,7 +1244,10 @@ void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
     for (d = 1; d <= max_d; d++) {
         Score alpha = -SCORE_INF;
         Score beta  =  SCORE_INF;
-        Score delta = 25;
+#ifndef ROOT_WINDOW
+#define ROOT_WINDOW 25
+#endif
+        Score delta = ROOT_WINDOW;
         Score sc;
         uint32_t elapsed;
         uint32_t soft_lim = lim->soft_ticks;
@@ -997,20 +1267,39 @@ void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
         {
             int root_chk = in_check(b, b->side);
             for (;;) {
+#ifdef ROOT_COMMIT
+                g_ctx.incumbent = res->best_move;
+                g_ctx.incumbent_exact = 0;
+                g_ctx.verified = MV_NONE;
+#endif
+                TRACE(uint32_t start = g_ctx.nodes;)
                 sc = alphabeta(b, d, alpha, beta, 0, 1, root_chk);
+                TRACE(pass(d, alpha, beta, sc, start);)
                 if (g_ctx.stopped) break;
 
+                TRACE(if (retry_once(d, sc, &alpha, &beta)) {
+                    if (tr.open_low) failed_low = 1;
+                    continue;
+                })
                 if (sc <= alpha) {
                     failed_low = 1;
+#if OPEN_RETRY
+                    alpha = -SCORE_INF;
+#else
                     alpha = (Score)(alpha - delta);
                     if (alpha < -SCORE_INF) alpha = -SCORE_INF;
                     delta = (Score)(delta * 2 + delta / 2);
                     if (delta > 1000) alpha = -SCORE_INF;
+#endif
                 } else if (sc >= beta) {
+#if OPEN_RETRY
+                    beta = SCORE_INF;
+#else
                     beta = (Score)(beta + delta);
                     if (beta > SCORE_INF) beta = SCORE_INF;
                     delta = (Score)(delta * 2 + delta / 2);
                     if (delta > 1000) beta = SCORE_INF;
+#endif
                 } else {
                     break;
                 }
@@ -1019,13 +1308,22 @@ void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
 
         elapsed = lim->ticks_fn ? (lim->ticks_fn() - g_ctx.start_ticks) : 0;
 
-        if (g_ctx.stopped && d > 1) {
+        if (g_ctx.stopped) {
             /* Salvage partial iteration if a new root move completed and beat prev_score */
-            if (g_ctx.root_best_ok != MV_NONE && g_ctx.root_best_ok != res->best_move &&
+            if (d > 1 && g_ctx.root_best_ok != MV_NONE && g_ctx.root_best_ok != res->best_move &&
                 g_ctx.root_score_ok >= prev_score) {
                 res->best_move = g_ctx.root_best_ok;
                 res->score = g_ctx.root_score_ok;
             }
+#ifdef ROOT_COMMIT
+            else if (d > 1 && g_ctx.verified != MV_NONE) {
+                res->best_move = g_ctx.verified;
+                res->score = g_ctx.verified_score;
+            }
+#endif
+#ifdef HERACLES_TIMING
+            if (d > 1 && res->best_move != res->completed_move) res->chosen_depth = d;
+#endif
             break;
         }
 
@@ -1041,6 +1339,11 @@ void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
             res->best_move = g_ctx.root_best;
             res->score = sc;
             res->depth = d;
+#ifdef HERACLES_TIMING
+            res->chosen_depth = d;
+            res->completed_move = res->best_move;
+            res->completed_nodes = g_ctx.nodes;
+#endif
             prev_score = sc;
 
             /* Dynamic soft time limit: fail-low / stability / root best-move node dominance + score trend! */
@@ -1074,21 +1377,44 @@ void search_go(Board *b, const SearchLimits *lim, SearchResult *res)
         }
 
         if (g_ctx.stopped) break;
-        if (sc > SCORE_MATE_IN_MAX || sc < -SCORE_MATE_IN_MAX) break;
+        if (sc > SCORE_MATE_IN_MAX || sc < -SCORE_MATE_IN_MAX) {
+#ifdef HERACLES_TIMING
+            g_ctx.stop_reason = END_MATE;
+#endif
+            break;
+        }
         /* Predictive stop: ~2.2x branching per ply -> stop past ~72% soft to avoid wasting hard limit */
         if (soft_lim) {
             uint32_t cutoff = (d >= 3 && !failed_low) ? ((soft_lim * 92u) >> 7) : soft_lim;
-            if (elapsed >= cutoff) break;
+            if (elapsed >= cutoff) {
+#ifdef HERACLES_TIMING
+                g_ctx.stop_reason = END_SOFT;
+#endif
+                break;
+            }
         }
         }
     }
 
     b->acc = NULL;
+#ifdef HERACLES_KPK_DTZ
+    if (res->score < SCORE_MATE_IN_MAX) {
+        res->best_move = kpk_root_guard(b, res->best_move, legal_moves, n_legal);
+    }
+#endif
+#ifdef WDL_TRIAL
+    if (res->score < SCORE_MATE_IN_MAX) {
+        res->best_move = trial_wdl_guard(b, res->best_move, legal_moves, n_legal);
+    }
+#endif
     g_ctx.last_move_score = (res->score < SCORE_MATE_IN_MAX && res->score > -SCORE_MATE_IN_MAX) ? res->score : SCORE_NONE;
 
     res->nodes = g_ctx.nodes;
     res->elapsed_ticks = lim->ticks_fn ? (lim->ticks_fn() - g_ctx.start_ticks) : 0;
     res->stopped = g_ctx.stopped;
+#ifdef HERACLES_TIMING
+    res->stop_reason = g_ctx.stop_reason;
+#endif
 
     if (res->best_move != MV_NONE) {
         Undo u;

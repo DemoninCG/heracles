@@ -7,10 +7,13 @@ OUT_DIR="${ROOT_DIR}/heracles/build"
 AUTOLAUNCH="${AUTOLAUNCH:-1}"
 
 mkdir -p "${OUT_DIR}/cmake"
+# Each build owns its writable copy. Do not relabel the shared system
+# image when building multiple variants in separate SELinux containers.
+cp "${SYS6_BASE}" "${OUT_DIR}/heracles_boot_800k.dsk"
 
 podman run --rm \
+    -e "CFLAGS=${HERACLES_FLAGS:-}" -e "ASMFLAGS=${HERACLES_FLAGS:-}" \
     -v "${ROOT_DIR}:/work:Z" \
-    -v "$(dirname "${SYS6_BASE}"):/sys6:ro,Z" \
     ghcr.io/autc04/retro68 bash -c "
         set -euo pipefail
         mkdir -p /work/heracles/build/cmake
@@ -20,7 +23,6 @@ podman run --rm \
         make -j\$(nproc)
 
         cp Heracles.bin /work/heracles/build/Heracles.bin
-        cp /sys6/$(basename "${SYS6_BASE}") /work/heracles/build/heracles_boot_800k.dsk
 
         hmount /work/heracles/build/heracles_boot_800k.dsk
         hcd 'System Folder'

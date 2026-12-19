@@ -1,0 +1,1709 @@
+{
+  "args": {
+    "input": "heracles/tuner/tb_trials/results/selfplay_g200_n1200.json",
+    "out": "heracles/tuner/tb_trials/results/root_guard_critical_n1200.json",
+    "engine": "/home/corban/heracles/heracles/engine/heracles_uci",
+    "tables": "/home/corban/syzygy/3-4-5-wdl",
+    "cohort": "critical",
+    "scopes": [
+      3,
+      4,
+      5
+    ],
+    "nodes": 1200,
+    "max_plies": 220,
+    "limit": null
+  },
+  "input_sha256": "baa8c1e6e0b2fe188da85de871de6ed2d5321bc2244c9c46b7180d8d558d7c2f",
+  "engine_sha256": "77747e835963848f380f8302e431c784170550ce09df1aa9e7e6637e7df7b144",
+  "summary": {
+    "3": {
+      "results": {
+        "loss": 15,
+        "win": 16,
+        "draw": 13
+      },
+      "arms_with_change": 1,
+      "moves_changed_by_material": {
+        "KPvK": 1
+      },
+      "improved": 1,
+      "worsened": 0,
+      "comparisons_with_cap": 0,
+      "net_points": 0.5
+    },
+    "4": {
+      "results": {
+        "loss": 14,
+        "win": 16,
+        "draw": 14
+      },
+      "arms_with_change": 2,
+      "moves_changed_by_material": {
+        "KRvKB": 10,
+        "KPvK": 1
+      },
+      "improved": 2,
+      "worsened": 0,
+      "comparisons_with_cap": 0,
+      "net_points": 1.0
+    },
+    "5": {
+      "results": {
+        "loss": 12,
+        "win": 18,
+        "draw": 14
+      },
+      "arms_with_change": 10,
+      "moves_changed_by_material": {
+        "KNPvKR": 10,
+        "KRvKN": 3,
+        "KNPvKN": 4,
+        "KRvKB": 10,
+        "KRNvKQ": 8,
+        "KRPvKQ": 5,
+        "KPvK": 1
+      },
+      "improved": 6,
+      "worsened": 0,
+      "comparisons_with_cap": 0,
+      "net_points": 3.0
+    }
+  },
+  "rows": [
+    {
+      "game": 16,
+      "fen": "8/8/4K3/8/8/1k6/R7/5r2 b - - 0 59",
+      "baseline": {
+        "result": "0-1",
+        "termination": "CHECKMATE",
+        "plies": 31,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 31,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 31,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 31,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 31,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 31,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 31,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 17,
+      "fen": "8/6N1/8/4k1K1/1P6/6r1/8/8 w - - 1 53",
+      "baseline": {
+        "result": "1/2-1/2",
+        "termination": "FIFTY_MOVES",
+        "plies": 135,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "FIFTY_MOVES",
+          "plies": 135,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "FIFTY_MOVES",
+          "plies": 135,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "FIFTY_MOVES",
+          "plies": 135,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "FIFTY_MOVES",
+          "plies": 135,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "FIFTY_MOVES",
+          "plies": 135,
+          "changes": [
+            {
+              "fen": "6r1/8/5k1K/8/1P3N2/8/8/8 w - - 15 60",
+              "material": "KNPvKR",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "h6h7",
+              "replacement": "f4d5",
+              "n_best": 2
+            },
+            {
+              "fen": "6r1/8/7K/3Nk3/1P6/8/8/8 w - - 17 61",
+              "material": "KNPvKR",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "d5e3",
+              "replacement": "d5b6",
+              "n_best": 2
+            },
+            {
+              "fen": "6r1/8/1N5K/8/1P1k4/8/8/8 w - - 19 62",
+              "material": "KNPvKR",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "b4b5",
+              "replacement": "b6a4",
+              "n_best": 3
+            }
+          ]
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 78,
+          "changes": [
+            {
+              "fen": "6r1/7K/5k2/8/1P3N2/8/8/8 b - - 16 60",
+              "material": "KNPvKR",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "g8c8",
+              "replacement": "g8d8",
+              "n_best": 1
+            },
+            {
+              "fen": "3r4/7K/5k2/1P6/5N2/8/8/8 b - - 0 61",
+              "material": "KNPvKR",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "f6e5",
+              "replacement": "d8d4",
+              "n_best": 3
+            },
+            {
+              "fen": "8/6NK/8/1P4k1/3r4/8/8/8 b - - 4 63",
+              "material": "KNPvKR",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "d4h4",
+              "replacement": "d4d7",
+              "n_best": 3
+            },
+            {
+              "fen": "6K1/3r4/5k2/1P5N/8/8/8/8 b - - 8 65",
+              "material": "KNPvKR",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "f6e5",
+              "replacement": "f6g6",
+              "n_best": 1
+            },
+            {
+              "fen": "6K1/3r4/8/1P3k1N/8/8/8/8 b - - 12 67",
+              "material": "KNPvKR",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "f5e5",
+              "replacement": "f5g6",
+              "n_best": 1
+            },
+            {
+              "fen": "6K1/3r4/8/1P4k1/8/8/6N1/8 b - - 16 69",
+              "material": "KNPvKR",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "d7e7",
+              "replacement": "d7b7",
+              "n_best": 3
+            },
+            {
+              "fen": "6K1/1r6/8/1P4k1/8/4N3/8/8 b - - 18 70",
+              "material": "KNPvKR",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "b7b5",
+              "replacement": "g5g6",
+              "n_best": 1
+            },
+            {
+              "fen": "5K2/8/6k1/1r6/6N1/8/8/8 b - - 1 72",
+              "material": "KRvKN",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "b5b4",
+              "replacement": "b5a5",
+              "n_best": 8
+            },
+            {
+              "fen": "8/4K3/6k1/r7/6N1/8/8/8 b - - 3 73",
+              "material": "KRvKN",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "a5f5",
+              "replacement": "a5g5",
+              "n_best": 2
+            },
+            {
+              "fen": "8/4K3/6k1/6r1/8/8/5N2/8 b - - 5 74",
+              "material": "KRvKN",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "g5f5",
+              "replacement": "g5g2",
+              "n_best": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "game": 20,
+      "fen": "8/rK3R2/8/8/8/6p1/8/6k1 w - - 0 84",
+      "baseline": {
+        "result": "1/2-1/2",
+        "termination": "INSUFFICIENT_MATERIAL",
+        "plies": 12,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 12,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 12,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 12,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 12,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 12,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 12,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 32,
+      "fen": "2Kr4/5k2/2R5/8/5p2/8/8/8 w - - 0 71",
+      "baseline": {
+        "result": "1-0",
+        "termination": "CHECKMATE",
+        "plies": 35,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 35,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 35,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 35,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 35,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 35,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 35,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 42,
+      "fen": "8/4k3/7P/8/1p3P2/6K1/8/8 w - - 0 58",
+      "baseline": {
+        "result": "1-0",
+        "termination": "CHECKMATE",
+        "plies": 27,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 27,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 27,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 27,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 27,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 27,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 27,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 53,
+      "fen": "8/8/8/8/8/2r2n1k/4K3/6R1 b - - 0 66",
+      "baseline": {
+        "result": "0-1",
+        "termination": "CHECKMATE",
+        "plies": 27,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 27,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 27,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 27,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 27,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 27,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 27,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 59,
+      "fen": "8/8/8/8/2n3p1/1N1K4/5k2/8 w - - 0 61",
+      "baseline": {
+        "result": "0-1",
+        "termination": "CHECKMATE",
+        "plies": 110,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 110,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 110,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 110,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 110,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "THREEFOLD_REPETITION",
+          "plies": 12,
+          "changes": [
+            {
+              "fen": "8/8/8/8/2n3p1/1N1K4/5k2/8 w - - 0 61",
+              "material": "KNPvKN",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "b3d4",
+              "replacement": "b3c1",
+              "n_best": 2
+            },
+            {
+              "fen": "8/8/8/8/2n5/3K2p1/5k2/2N5 w - - 0 62",
+              "material": "KNPvKN",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "d3c4",
+              "replacement": "c1e2",
+              "n_best": 1
+            }
+          ]
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 20,
+          "changes": [
+            {
+              "fen": "8/8/8/8/2nN2p1/3K4/5k2/8 b - - 1 61",
+              "material": "KNPvKN",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "g4g3",
+              "replacement": "c4b2",
+              "n_best": 2
+            },
+            {
+              "fen": "8/8/8/8/3N2p1/2K5/1n3k2/8 b - - 3 62",
+              "material": "KNPvKN",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "b2a4",
+              "replacement": "g4g3",
+              "n_best": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "game": 63,
+      "fen": "5r2/4K3/8/5k2/p7/3R4/8/8 w - - 0 57",
+      "baseline": {
+        "result": "1-0",
+        "termination": "CHECKMATE",
+        "plies": 33,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 33,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 33,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 33,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 33,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 33,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 33,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 77,
+      "fen": "1k2r3/1P1K3R/8/8/8/8/8/8 w - - 0 59",
+      "baseline": {
+        "result": "1-0",
+        "termination": "CHECKMATE",
+        "plies": 11,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 11,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 11,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 11,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 11,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 11,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 11,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 79,
+      "fen": "8/5p2/6kP/8/K7/8/1P6/8 b - - 0 45",
+      "baseline": {
+        "result": "1/2-1/2",
+        "termination": "INSUFFICIENT_MATERIAL",
+        "plies": 26,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 26,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 26,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 26,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 26,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 26,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 26,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 80,
+      "fen": "8/8/8/8/R6K/6p1/5r2/5k2 b - - 0 75",
+      "baseline": {
+        "result": "0-1",
+        "termination": "CHECKMATE",
+        "plies": 21,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 21,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 21,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 21,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 21,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 21,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 21,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 90,
+      "fen": "8/8/8/8/5b1p/1R4k1/8/5K2 b - - 9 77",
+      "baseline": {
+        "result": "1-0",
+        "termination": "CHECKMATE",
+        "plies": 70,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 70,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 70,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 70,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "FIFTY_MOVES",
+          "plies": 131,
+          "changes": [
+            {
+              "fen": "8/8/8/8/6K1/2R5/6k1/2b5 b - - 2 94",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "c1d2",
+              "replacement": "c1h6",
+              "n_best": 1
+            },
+            {
+              "fen": "8/8/7b/8/8/5K2/4R3/7k b - - 10 98",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "h1g1",
+              "replacement": "h6f8",
+              "n_best": 2
+            },
+            {
+              "fen": "8/4b3/8/8/8/5K2/6R1/6k1 b - - 20 103",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "g1f1",
+              "replacement": "g1h1",
+              "n_best": 1
+            },
+            {
+              "fen": "8/8/8/8/1bR5/5K2/8/6k1 b - - 30 108",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "b4d2",
+              "replacement": "b4a3",
+              "n_best": 5
+            },
+            {
+              "fen": "8/2R5/8/8/8/b4K2/8/6k1 b - - 32 109",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "g1f1",
+              "replacement": "a3b2",
+              "n_best": 5
+            },
+            {
+              "fen": "6R1/8/8/8/8/5K2/3b4/6k1 b - - 42 114",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "g1f1",
+              "replacement": "g1h1",
+              "n_best": 1
+            },
+            {
+              "fen": "8/2R5/8/8/8/5K2/1b6/6k1 b - - 50 118",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "g1f1",
+              "replacement": "b2a3",
+              "n_best": 6
+            },
+            {
+              "fen": "8/R7/8/b7/8/5K2/8/6k1 b - - 58 122",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "a5d2",
+              "replacement": "a5b4",
+              "n_best": 4
+            },
+            {
+              "fen": "8/8/8/2R5/8/2b2K2/8/6k1 b - - 74 130",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "c3b2",
+              "replacement": "c3b4",
+              "n_best": 3
+            },
+            {
+              "fen": "8/8/8/8/8/2b2K2/6Rk/8 b - - 86 136",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "h2h3",
+              "replacement": "h2h1",
+              "n_best": 1
+            }
+          ]
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 70,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "FIFTY_MOVES",
+          "plies": 131,
+          "changes": [
+            {
+              "fen": "8/8/8/8/6K1/2R5/6k1/2b5 b - - 2 94",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "c1d2",
+              "replacement": "c1h6",
+              "n_best": 1
+            },
+            {
+              "fen": "8/8/7b/8/8/5K2/4R3/7k b - - 10 98",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "h1g1",
+              "replacement": "h6f8",
+              "n_best": 2
+            },
+            {
+              "fen": "8/4b3/8/8/8/5K2/6R1/6k1 b - - 20 103",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "g1f1",
+              "replacement": "g1h1",
+              "n_best": 1
+            },
+            {
+              "fen": "8/8/8/8/1bR5/5K2/8/6k1 b - - 30 108",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "b4d2",
+              "replacement": "b4a3",
+              "n_best": 5
+            },
+            {
+              "fen": "8/2R5/8/8/8/b4K2/8/6k1 b - - 32 109",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "g1f1",
+              "replacement": "a3b2",
+              "n_best": 5
+            },
+            {
+              "fen": "6R1/8/8/8/8/5K2/3b4/6k1 b - - 42 114",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "g1f1",
+              "replacement": "g1h1",
+              "n_best": 1
+            },
+            {
+              "fen": "8/2R5/8/8/8/5K2/1b6/6k1 b - - 50 118",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "g1f1",
+              "replacement": "b2a3",
+              "n_best": 6
+            },
+            {
+              "fen": "8/R7/8/b7/8/5K2/8/6k1 b - - 58 122",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "a5d2",
+              "replacement": "a5b4",
+              "n_best": 4
+            },
+            {
+              "fen": "8/8/8/2R5/8/2b2K2/8/6k1 b - - 74 130",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "c3b2",
+              "replacement": "c3b4",
+              "n_best": 3
+            },
+            {
+              "fen": "8/8/8/8/8/2b2K2/6Rk/8 b - - 86 136",
+              "material": "KRvKB",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "h2h3",
+              "replacement": "h2h1",
+              "n_best": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "game": 101,
+      "fen": "8/8/8/2k5/6P1/7K/1Rr5/8 b - - 0 59",
+      "baseline": {
+        "result": "0-1",
+        "termination": "CHECKMATE",
+        "plies": 75,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 75,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 75,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 75,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 75,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 75,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 75,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 102,
+      "fen": "8/8/p4P2/k7/2b1K3/8/8/8 b - - 1 55",
+      "baseline": {
+        "result": "0-1",
+        "termination": "CHECKMATE",
+        "plies": 37,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 37,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 37,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 37,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 37,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 37,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 37,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 111,
+      "fen": "1B6/1k6/8/3K4/8/5p2/8/8 w - - 0 55",
+      "baseline": {
+        "result": "1/2-1/2",
+        "termination": "INSUFFICIENT_MATERIAL",
+        "plies": 3,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 3,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 3,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 3,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 3,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 3,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 3,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 122,
+      "fen": "8/8/1kn5/8/5Q2/8/5Kr1/8 w - - 0 70",
+      "baseline": {
+        "result": "1-0",
+        "termination": "CHECKMATE",
+        "plies": 47,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 47,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 47,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 47,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 47,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 53,
+          "changes": [
+            {
+              "fen": "8/8/1kn5/8/5Q2/8/5Kr1/8 w - - 0 70",
+              "material": "KRNvKQ",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "f2f1",
+              "replacement": "f2g2",
+              "n_best": 1
+            }
+          ]
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 23,
+          "changes": [
+            {
+              "fen": "8/8/1kn5/8/5Q2/8/6r1/5K2 b - - 1 70",
+              "material": "KRNvKQ",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "b6a5",
+              "replacement": "g2a2",
+              "n_best": 6
+            },
+            {
+              "fen": "8/8/1kn4Q/8/8/8/r7/5K2 b - - 3 71",
+              "material": "KRNvKQ",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "b6a5",
+              "replacement": "a2a1",
+              "n_best": 13
+            },
+            {
+              "fen": "8/8/1kn5/8/8/4QK2/2r5/8 b - - 9 74",
+              "material": "KRNvKQ",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "c6d4",
+              "replacement": "b6a5",
+              "n_best": 6
+            },
+            {
+              "fen": "8/8/2n5/k7/8/4Q1K1/2r5/8 b - - 11 75",
+              "material": "KRNvKQ",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "c6e5",
+              "replacement": "a5a4",
+              "n_best": 5
+            },
+            {
+              "fen": "8/8/2n5/8/k7/3Q2K1/2r5/8 b - - 13 76",
+              "material": "KRNvKQ",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "a4a5",
+              "replacement": "c2b2",
+              "n_best": 4
+            },
+            {
+              "fen": "8/8/2n5/8/k7/6K1/1r6/3Q4 b - - 15 77",
+              "material": "KRNvKQ",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "a4a5",
+              "replacement": "a4a3",
+              "n_best": 4
+            },
+            {
+              "fen": "8/8/2n5/8/8/k6K/1r6/3Q4 b - - 17 78",
+              "material": "KRNvKQ",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "c6e5",
+              "replacement": "a3b4",
+              "n_best": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "game": 127,
+      "fen": "8/8/8/8/8/2K5/5Q1p/6rk w - - 19 91",
+      "baseline": {
+        "result": "1/2-1/2",
+        "termination": "THREEFOLD_REPETITION",
+        "plies": 28,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "THREEFOLD_REPETITION",
+          "plies": 28,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "THREEFOLD_REPETITION",
+          "plies": 28,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "THREEFOLD_REPETITION",
+          "plies": 28,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "THREEFOLD_REPETITION",
+          "plies": 28,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "THREEFOLD_REPETITION",
+          "plies": 10,
+          "changes": [
+            {
+              "fen": "8/8/8/8/8/2K5/5Q1p/6rk w - - 19 91",
+              "material": "KRPvKQ",
+              "best_outcome": 1,
+              "engine_outcome": -1,
+              "engine_move": "c3b2",
+              "replacement": "f2f3",
+              "n_best": 1
+            },
+            {
+              "fen": "8/8/8/8/8/2K2Q2/6rp/7k w - - 21 92",
+              "material": "KRPvKQ",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "c3d4",
+              "replacement": "f3d1",
+              "n_best": 3
+            },
+            {
+              "fen": "8/8/8/3Q4/8/2K5/6rp/7k w - - 25 94",
+              "material": "KRPvKQ",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "d5f3",
+              "replacement": "d5d1",
+              "n_best": 2
+            },
+            {
+              "fen": "8/8/8/8/8/2K5/7p/3Q2rk w - - 27 95",
+              "material": "KRPvKQ",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "d1e2",
+              "replacement": "d1d5",
+              "n_best": 2
+            }
+          ]
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 22,
+          "changes": [
+            {
+              "fen": "8/8/8/8/8/8/1K3Q1p/6rk b - - 20 91",
+              "material": "KRPvKQ",
+              "best_outcome": 1,
+              "engine_outcome": 0,
+              "engine_move": "g1g4",
+              "replacement": "g1g2",
+              "n_best": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "game": 135,
+      "fen": "8/8/6Q1/4k3/7P/8/4K3/5q2 w - - 0 59",
+      "baseline": {
+        "result": "1-0",
+        "termination": "CHECKMATE",
+        "plies": 23,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 23,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 23,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 23,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 23,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 23,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 23,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 138,
+      "fen": "8/7R/5pk1/8/6P1/6K1/8/8 b - - 0 89",
+      "baseline": {
+        "result": "0-1",
+        "termination": "CHECKMATE",
+        "plies": 51,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 20,
+          "changes": [
+            {
+              "fen": "8/8/8/5kp1/8/8/8/6K1 w - - 4 93",
+              "material": "KPvK",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "g1h1",
+              "replacement": "g1f1",
+              "n_best": 1
+            }
+          ]
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 51,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 20,
+          "changes": [
+            {
+              "fen": "8/8/8/5kp1/8/8/8/6K1 w - - 4 93",
+              "material": "KPvK",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "g1h1",
+              "replacement": "g1f1",
+              "n_best": 1
+            }
+          ]
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 51,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "INSUFFICIENT_MATERIAL",
+          "plies": 20,
+          "changes": [
+            {
+              "fen": "8/8/8/5kp1/8/8/8/6K1 w - - 4 93",
+              "material": "KPvK",
+              "best_outcome": 0,
+              "engine_outcome": -1,
+              "engine_move": "g1h1",
+              "replacement": "g1f1",
+              "n_best": 1
+            }
+          ]
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 51,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 187,
+      "fen": "8/8/8/8/6pk/6r1/R5K1/8 w - - 4 78",
+      "baseline": {
+        "result": "1/2-1/2",
+        "termination": "THREEFOLD_REPETITION",
+        "plies": 68,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "THREEFOLD_REPETITION",
+          "plies": 68,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "THREEFOLD_REPETITION",
+          "plies": 68,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "THREEFOLD_REPETITION",
+          "plies": 68,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "THREEFOLD_REPETITION",
+          "plies": 68,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1/2-1/2",
+          "termination": "THREEFOLD_REPETITION",
+          "plies": 68,
+          "changes": []
+        },
+        "black": {
+          "result": "1/2-1/2",
+          "termination": "THREEFOLD_REPETITION",
+          "plies": 68,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 188,
+      "fen": "8/8/8/8/5p1K/5k2/8/1r2R3 b - - 0 69",
+      "baseline": {
+        "result": "0-1",
+        "termination": "CHECKMATE",
+        "plies": 25,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 25,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 25,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 25,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 25,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 25,
+          "changes": []
+        },
+        "black": {
+          "result": "0-1",
+          "termination": "CHECKMATE",
+          "plies": 25,
+          "changes": []
+        }
+      }
+    },
+    {
+      "game": 198,
+      "fen": "k7/1Rr5/P7/K7/8/8/8/8 w - - 0 91",
+      "baseline": {
+        "result": "1-0",
+        "termination": "CHECKMATE",
+        "plies": 5,
+        "changes": []
+      },
+      "3": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 5,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 5,
+          "changes": []
+        }
+      },
+      "4": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 5,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 5,
+          "changes": []
+        }
+      },
+      "5": {
+        "white": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 5,
+          "changes": []
+        },
+        "black": {
+          "result": "1-0",
+          "termination": "CHECKMATE",
+          "plies": 5,
+          "changes": []
+        }
+      }
+    }
+  ]
+}

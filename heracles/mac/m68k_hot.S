@@ -1,5 +1,228 @@
 #include "../engine/nnue_config.h"
 
+#ifdef FAST_PROOF
+| Exact Scope port of tt.c. Retro68 volatile registers: d0-d2/a0-a1.
+| No calls, no state outside this frame and tt_proof[ply].
+	.text
+	.even
+.pf_bits:
+	.word	1,2,4,8,16,32,64,128,256,512,1024,2048,1,2,4,8
+
+| Expand a span-one singleton into its one-bit mask. Nonempty low
+| masks are the multi-key span-one form; zero means no dependencies.
+	.macro	PF_EXPAND reg
+	cmp.w	#0x2000, \reg
+	bhs.s	.Lexpanded\@
+	tst.w	\reg
+	beq.s	.Lexpanded\@
+	cmp.w	#0x1000, \reg
+	blo.s	.Lone\@
+	and.w	#15, \reg
+	add.w	\reg, \reg
+	move.w	(%a1,\reg\().w), \reg
+.Lone\@:
+	or.w	#0x1000, \reg
+.Lexpanded\@:
+	.endm
+
+	.globl	tt_proof_edge
+	.type	tt_proof_edge, @function
+tt_proof_edge:
+	move.l	4(%sp), %a1		| child
+	move.w	10(%sp), %d0		| low half of int ply
+	add.w	%d0, %d0
+	lea	tt_proof, %a0
+	adda.w	%d0, %a0
+	moveq	#0, %d0
+	tst.w	14(%sp)			| cutoff keeps only this child
+	bne.s	.pf_child
+	move.w	(%a0), %d0
+.pf_child:
+	tst.b	439(%a1)		| pawn move/capture
+	beq.s	.pf_done
+	move.w	2(%a0), %d1
+	move.w	442(%a1), %d2		| low hash word
+	tst.w	%d0
+	bne.s	.pf_merge
+	tst.w	%d1
+	bne.s	.pf_merge
+	move.w	%d2, %d0
+	and.w	#4095, %d0
+	or.w	#0x1000, %d0
+.pf_done:
+	move.w	%d0, (%a0)
+	rts
+.pf_merge:
+	cmp.w	#0xf000, %d0
+	bhi.w	.pf_special
+	cmp.w	#0xf000, %d1
+	bhi.w	.pf_special
+	cmp.w	#0xe000, %d1
+	bhs.s	.pf_long
+	cmp.w	#0xf000, %d0
+	beq.s	.pf_long
+	lea	.pf_bits(%pc), %a1
+	PF_EXPAND %d0
+	PF_EXPAND %d1
+	add.w	#0x1000, %d1
+	cmp.w	%d1, %d0
+	bhs.s	.pf_max
+	exg	%d0, %d1
+.pf_max:
+	and.w	#4095, %d1
+	or.w	%d1, %d0
+	and.w	#15, %d2
+	add.w	%d2, %d2
+	or.w	(%a1,%d2.w), %d0
+	cmp.w	#0x2000, %d0
+	bhs.w	.pf_done
+	and.w	#4095, %d0
+	bra.w	.pf_done
+.pf_long:
+	move.w	#0xf000, (%a0)
+	rts
+.pf_special:
+	cmp.w	#0xf200, %d0
+	bhs.s	.pf_dirty
+	cmp.w	#0xf200, %d1
+	bhs.s	.pf_dirty
+	cmp.w	#0xf001, %d0
+	beq.s	.pf_dirty
+	cmp.w	#0xf001, %d1
+	beq.s	.pf_dirty
+	cmp.w	#0xf100, %d1
+	bls.s	.pf_max_need
+	subq.w	#1, %d1
+.pf_max_need:
+	cmp.w	%d1, %d0
+	bhs.s	.pf_need
+	move.w	%d1, %d0
+.pf_need:
+	cmp.w	#0xf100, %d0
+	beq.s	.pf_long
+	bra.w	.pf_done
+.pf_dirty:
+	move.w	#-1, (%a0)
+	rts
+	.size	tt_proof_edge, .-tt_proof_edge
+
+	.globl	tt_usable
+	.type	tt_usable, @function
+tt_usable:
+	move.l	8(%sp), %a0		| board
+	move.l	4(%sp), %a1		| entry
+	moveq	#0, %d0
+	move.b	439(%a0), %d0
+	cmp.w	#100, %d0
+	bhs.s	.pf_no
+	move.w	454(%a0), %d2
+	cmp.w	#512, %d2
+	bhs.s	.pf_no
+	move.w	10(%a1), %d1
+	sub.w	3528(%a0), %d2		| ply - rep_start
+	bcs.s	.pf_pass
+	cmp.w	#0xf001, %d1
+	bhi.s	.pf_no
+	tst.w	%d0
+	beq.s	.pf_yes
+	tst.w	%d1
+	beq.s	.pf_yes
+	cmp.w	#0xf001, %d1
+	beq.s	.pf_no
+	cmp.w	%d2, %d0
+	bls.s	.pf_flag
+	move.w	%d2, %d0		| known suffix length; clock reloaded below
+	bra.s	.pf_flag
+.pf_pass:
+	add.w	#0xf200, %d0
+	cmp.w	%d1, %d0
+	beq.s	.pf_yes
+.pf_no:
+	moveq	#0, %d0
+	rts
+.pf_yes:
+	moveq	#1, %d0
+	rts
+.pf_flag:
+	move.b	9(%a1), %d2
+	and.b	#3, %d2
+	cmp.b	#2, %d2
+	bne.s	.pf_upper
+	tst.w	6(%a1)
+	ble.s	.pf_yes
+	bra.s	.pf_span
+.pf_upper:
+	cmp.b	#3, %d2
+	bne.s	.pf_span
+	tst.w	6(%a1)
+	bge.s	.pf_yes
+.pf_span:
+	move.w	%d1, %d2
+	rol.w	#4, %d2
+	and.w	#15, %d2
+	bne.s	.pf_clock
+	moveq	#1, %d2
+.pf_clock:
+	cmp.w	#15, %d2
+	beq.s	.pf_no
+	add.b	439(%a0), %d2
+	cmp.w	#100, %d2
+	bhs.s	.pf_no
+	cmp.w	#4, %d2
+	blo.s	.pf_yes
+	move.w	454(%a0), %d2
+	add.w	%d2, %d2
+	add.w	%d2, %d2
+	lea	458(%a0), %a0
+	adda.w	%d2, %a0
+	lea	.pf_bits(%pc), %a1
+	cmp.w	#0x2000, %d1
+	bhs.s	.pf_many
+	subq.w	#3, %d0
+	bmi.s	.pf_yes
+	cmp.w	#0x1000, %d1
+	blo.s	.pf_mask1
+.pf_single:
+	move.w	-12(%a0), %d2
+	eor.w	%d1, %d2
+	and.w	#4095, %d2
+	beq.w	.pf_no
+	subq.l	#8, %a0
+	subq.w	#2, %d0
+	bpl.s	.pf_single
+	bra.w	.pf_yes
+.pf_mask1:
+	move.w	-12(%a0), %d2
+	and.w	#15, %d2
+	add.w	%d2, %d2
+	move.w	(%a1,%d2.w), %d2
+	and.w	%d1, %d2
+	bne.w	.pf_no
+	subq.l	#8, %a0
+	subq.w	#2, %d0
+	bpl.s	.pf_mask1
+	bra.w	.pf_yes
+.pf_many:
+	cmp.w	#0x3000, %d1
+	bhs.s	.pf_test
+	subq.l	#4, %a0
+	subq.w	#1, %d0
+.pf_test:
+	subq.w	#1, %d0
+	bmi.w	.pf_yes
+.pf_scan:
+	move.w	-4(%a0), %d2
+	and.w	#15, %d2
+	add.w	%d2, %d2
+	move.w	(%a1,%d2.w), %d2
+	and.w	%d1, %d2
+	bne.w	.pf_no
+	subq.l	#4, %a0
+	dbra	%d0, .pf_scan
+	bra.w	.pf_yes
+	.size	tt_usable, .-tt_usable
+#endif
+
 #if NNUE_H == 32
 #define ACC_B0        64
 #define ACC_B1        96
@@ -1210,7 +1433,7 @@ nnue_eval_m68k:
 	move.w	#512, %d4
 
 	.macro	NE_PAIR_Q128
-	move.l	(%a0)+, %d0		| bit 31 = 1 iff hi <= 0 (skip hi completely!)
+	move.l	(%a0)+, %d0		| sign set for hi<0 or (hi==0 and lo<0)
 	bmi.s	.Lq_nohi_\@
 	tst.w	%d0
 	bmi.s	.Lq_hip1_\@
@@ -1351,16 +1574,58 @@ eval_position:
 	bgt.s	.ev_mg
 	jmp	eval_position_eg_c
 .ev_mg:
+#ifdef EVAL_DIRECT
+	move.l	440(%a0), %d0
+	and.l	#131071, %d0
+	move.l	%d0, %d1
+	add.l	%d0, %d0
+	add.l	%d1, %d0
+	add.l	%d0, %d0		| index * 6
+#else
 	moveq	#0, %d0
 	move.w	442(%a0), %d0		| low 16 bits of big-endian b->hash
-	lsl.l	#2, %d0			| * 4 (sizeof(EvalEntry))
+#if defined(TT_TRAIL) || defined(TT_WITNESS)
+	cmp.w	#54613, %d0
+	blo.s	.ev_double
+	add.l	#54613, %d0
+	move.l	%d0, %d1
+	add.l	%d0, %d0
+	add.l	%d1, %d0
+	add.l	%d0, %d0
+	bra.s	.ev_add
+.ev_double:
+#endif
+	move.l	%d0, %d1
+	add.l	%d0, %d0
+	add.l	%d1, %d0
+	lsl.l	#2, %d0			| index * 12 (two six-byte entries)
+#endif
+.ev_add:
 	lea	g_eval_tt, %a1
 	adda.l	%d0, %a1		| a1 = ee
-	move.w	444(%a0), %d1		| b->hash_hi
-	or.w	#1, %d1			| k16 = hash_hi | 1
-	cmp.w	(%a1), %d1		| ee->key16 == k16?
+	move.l	440(%a0), %d1
+	move.w	444(%a0), %d1		| high 16 bits of hash, then hash_hi
+	tst.l	%d1
+	beq.s	.ev_miss
+	cmp.l	(%a1), %d1
+#ifndef EVAL_DIRECT
+	beq.s	.ev_hit
+#if defined(TT_TRAIL) || defined(TT_WITNESS)
+	cmpa.l	#g_eval_tt+655356, %a1
+	bhs.s	.ev_miss
+#endif
+	cmp.l	6(%a1), %d1
 	bne.s	.ev_miss
-	move.w	2(%a1), %d0		| CACHE HIT: return ee->score!
+	move.w	10(%a1), %d0
+	move.l	(%a1), 6(%a1)
+	move.w	4(%a1), 10(%a1)
+	move.l	%d1, (%a1)
+	move.w	%d0, 4(%a1)
+.ev_hit:
+#else
+	bne.s	.ev_miss
+#endif
+	move.w	4(%a1), %d0
 	ext.l	%d0
 	rts
 
@@ -1368,7 +1633,7 @@ eval_position:
 	movem.l	%d3/%a2-%a4, -(%sp)	| 4 regs = 16 bytes
 	move.l	%a0, %a2		| a2 = b
 	move.l	%a1, %a4		| a4 = ee
-	move.w	%d1, %d3		| d3.w = k16
+	move.l	%d1, %d3
 
 	move.l	450(%a2), %d0		| cur = b->acc
 	beq.s	.ev_sync_slow
@@ -1450,8 +1715,17 @@ eval_position:
 	asr.l	#4, %d0
 	sub.w	448(%a2), %d0		| - b->mat
 .ev_store:
-	move.w	%d3, (%a4)		| ee->key16 = k16
-	move.w	%d0, 2(%a4)		| ee->score = sc
+#ifndef EVAL_DIRECT
+#if defined(TT_TRAIL) || defined(TT_WITNESS)
+	cmpa.l	#g_eval_tt+655356, %a4
+	bhs.s	.ev_store_front
+#endif
+	move.l	(%a4), 6(%a4)
+	move.w	4(%a4), 10(%a4)
+.ev_store_front:
+#endif
+	move.l	%d3, (%a4)
+	move.w	%d0, 4(%a4)
 	ext.l	%d0
 	movem.l	(%sp)+, %d3/%a2-%a4
 	rts
@@ -2028,6 +2302,14 @@ make_move_fast:
 	lea	ACC_DW_OFF(%a0), %a1
 	move.b	#2, (%a1, %d0.w)
 .mm_acc_fill:
+#ifdef TT_TRAIL
+	move.b	437(%a5), ACC_SIZE-3(%a0)
+	tst.b	438(%a5)
+	bmi.s	.mm_trail
+	st	ACC_SIZE-3(%a0)
+.mm_trail:
+	clr.w	ACC_SIZE-2(%a0)
+#endif
 	move.b	%d5, ACC_MVPC_OFF(%a0)
 	move.b	%d2, ACC_MVFR_OFF(%a0)
 	move.b	%d5, ACC_MVPR_OFF(%a0)
@@ -2052,6 +2334,9 @@ make_move_fast:
 .mm_no_oldep:
 
 	addq.b	#1, 439(%a5)		| b->halfmove++
+	bcc.s	.mm_hm_ok
+	subq.b	#1, 439(%a5)
+.mm_hm_ok:
 
 	| Capture check (bit 15 of m -> tst.w %d4 < 0; quiet moves fall straight through!)
 	tst.w	%d4
@@ -2250,6 +2535,14 @@ make_move_fast:
 	rts
 
 .mm_legal:
+	cmp.b	#0x80, 438(%a5)
+	beq.s	.mm_ep_done
+	move.l	%d2, -(%sp)		| C may clobber from; needed for discovered checks
+	move.l	%a5, -(%sp)
+	jsr	record_ep_history
+	addq.l	#4, %sp
+	move.l	(%sp)+, %d2
+.mm_ep_done:
 	tst.l	%d4			| make_move_search (bit 31 set)?
 	bmi.s	.mm_gives_chk
 	moveq	#1, %d0

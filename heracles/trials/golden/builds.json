@@ -1,0 +1,65 @@
+{
+  "Bsafe": {
+    "flags": [],
+    "disk": "6f746a97f96b25931d295998097035cb7341358bf073d9811c2af164713f5137",
+    "free": 4096,
+    "uci": "2c6a1e726dde275b976400990e705307b57a697d7c9a499bfb673fdd4bbc85f8",
+    "reference": "e9568d25590226fef51a6619ae256a0e862e9a1cd42f65f8aafd31584ed3bf8f",
+    "application": "3ef53261df20b1604d02e3b0e907798be28fe705d9427f6d841363c5e48fee52",
+    "late": "1eceb72999d965c5829442222bb722b01825a5a00894e3748e5deee8d9280830",
+    "network": "ae3fb5ccca2e55d68efcb43e93936dfcdd493399429b5359540e30456fd86982",
+    "book": "7e18a5e43494cdc4bf1b18cafc252484e465cfe8a745ef6945fa164c9586a913",
+    "resources": {
+      "tt": 1572864,
+      "min_heap_free": 946426,
+      "stack": 57344,
+      "deepest_changed_byte": 13432,
+      "slack": 43912,
+      "depth": 15
+    }
+  },
+  "Sprint": {
+    "flags": [
+      "-DTT_PROOF=2",
+      "-DFAST_PROOF"
+    ],
+    "disk": "deafad0c6cacd2942a14458966403754c4c44f94f14b88f8fab6ab659e5b3557",
+    "free": 13824,
+    "uci": "d50b55d5eabd6f2d8887773062f1649d9e40e87d854599f74372b2375e261d7d",
+    "reference": "6ec1ee5b8f46dbbdb08eeb12714a73f4d916e334f4bb89e440ace8b9346474d2",
+    "application": "f87aecf3415f57be3cfb09cbdedcee0958f87dabe7086aa9fd7a0ea9730d7e9f",
+    "late": "1eceb72999d965c5829442222bb722b01825a5a00894e3748e5deee8d9280830",
+    "network": "ae3fb5ccca2e55d68efcb43e93936dfcdd493399429b5359540e30456fd86982",
+    "book": "001aed295acaeef85061efbaca6e00a4d0563fed6697a86685e023c2bf32a980",
+    "resources": {
+      "tt": 1572864,
+      "min_heap_free": 955658,
+      "stack": 57344,
+      "deepest_changed_byte": 14644,
+      "slack": 42700,
+      "depth": 17
+    }
+  },
+  "SprintAD": {
+    "flags": [
+      "-DTT_PROOF=2",
+      "-DFAST_PROOF"
+    ],
+    "disk": "619cbb6d90b2efbef9615b741a753082a7aed56dce7c9323e6692bb63650f11e",
+    "free": 10240,
+    "uci": "2353a2838097e8108621ab836629ff0e57b2331ef336f41f8c25e801c53544b4",
+    "reference": "b46e71ec3195fc2d11ce964731fffa42ef5ea12e54b22111bdc06d4febd81426",
+    "application": "0db31d8defe065e56cd9fecf4bd7772cf8882cdc25f83bd7c0e968f47ca296dc",
+    "late": "1eceb72999d965c5829442222bb722b01825a5a00894e3748e5deee8d9280830",
+    "network": "63c5d00b2d3405cee9b75be50df4080f23049a71a5147e4442280697dc8e4ba8",
+    "book": "001aed295acaeef85061efbaca6e00a4d0563fed6697a86685e023c2bf32a980",
+    "resources": {
+      "tt": 1572864,
+      "min_heap_free": 952164,
+      "stack": 57344,
+      "deepest_changed_byte": 15200,
+      "slack": 42144,
+      "depth": 16
+    }
+  }
+}

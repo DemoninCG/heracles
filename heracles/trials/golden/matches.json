@@ -1,0 +1,2141 @@
+{
+  "decks": {
+    "price": {
+      "sha256": "528208c282be85c067fd93c6294c0fb8919a82ca30f75f8ece6cf98d7ccd56aa",
+      "clusters": [
+        148,
+        78,
+        141,
+        123,
+        133,
+        27,
+        94,
+        75,
+        83,
+        52,
+        147,
+        62,
+        24,
+        111,
+        23,
+        146,
+        114,
+        80,
+        59,
+        60,
+        115,
+        103,
+        136,
+        76,
+        108,
+        13,
+        4,
+        44,
+        22,
+        46,
+        104,
+        31,
+        139,
+        106,
+        28,
+        53,
+        56,
+        98,
+        102,
+        96,
+        116,
+        48,
+        64,
+        135,
+        48,
+        42,
+        9,
+        18,
+        90,
+        65,
+        152,
+        5,
+        38,
+        91,
+        50,
+        12,
+        100,
+        81,
+        143,
+        150,
+        61,
+        47,
+        30,
+        41,
+        32,
+        149,
+        85,
+        58,
+        45,
+        140,
+        43,
+        37,
+        72,
+        134,
+        118,
+        33,
+        51,
+        124,
+        15,
+        0,
+        49,
+        99,
+        89,
+        153,
+        86,
+        67,
+        37,
+        87,
+        93,
+        117,
+        119,
+        20,
+        129,
+        138,
+        40,
+        17,
+        6,
+        21,
+        35,
+        125,
+        122,
+        36,
+        68,
+        151,
+        39,
+        110,
+        26,
+        25,
+        74,
+        107,
+        105,
+        112,
+        109,
+        117,
+        145,
+        120,
+        79,
+        14,
+        63,
+        132,
+        7,
+        127,
+        154,
+        1,
+        84,
+        130,
+        3,
+        113,
+        70,
+        128,
+        69,
+        11,
+        55,
+        73,
+        131,
+        19,
+        101,
+        97,
+        95,
+        137,
+        144,
+        8,
+        66,
+        121,
+        126,
+        92,
+        16,
+        54,
+        142,
+        88,
+        57,
+        33,
+        71,
+        2,
+        10,
+        77,
+        34,
+        155,
+        82,
+        29
+      ]
+    },
+    "host": {
+      "sha256": "e8092f5488471ab5612ba758df4a0ed297d1a973b6bf186327461591709484ca",
+      "clusters": [
+        78,
+        18,
+        74,
+        56,
+        94,
+        15,
+        49,
+        14,
+        61,
+        12,
+        31,
+        10,
+        60,
+        16,
+        90,
+        11,
+        87,
+        41,
+        92,
+        65,
+        51,
+        44,
+        0,
+        67,
+        81,
+        59,
+        89,
+        86,
+        4,
+        13,
+        53,
+        66,
+        33,
+        17,
+        35,
+        72,
+        73,
+        26,
+        80,
+        63,
+        7,
+        88,
+        32,
+        8,
+        64,
+        27,
+        47,
+        40,
+        62,
+        21,
+        84,
+        76,
+        20,
+        95,
+        93,
+        30,
+        83,
+        34,
+        46,
+        37,
+        22,
+        39,
+        58,
+        75,
+        6,
+        54,
+        85,
+        68,
+        29,
+        48,
+        5,
+        2,
+        1,
+        82,
+        24,
+        52,
+        43,
+        69,
+        79,
+        38,
+        45,
+        77,
+        42,
+        50,
+        91,
+        28,
+        70,
+        3,
+        55,
+        9,
+        23,
+        25,
+        57,
+        36,
+        19,
+        71
+      ]
+    },
+    "clock": {
+      "sha256": "31e66240d5972b10938a5854b2296aae5d8595796b44b9c4fafb438b986147d0",
+      "clusters": [
+        0,
+        14,
+        6,
+        7,
+        2,
+        5,
+        12,
+        10,
+        8,
+        13,
+        4,
+        1,
+        15,
+        11,
+        9,
+        3
+      ]
+    },
+    "mac": {
+      "sha256": "711faf8f93bc209a76016d0d4e9fa9c2fc7c26a0732ed7832de0b1d9cc5f1f36",
+      "clusters": [
+        8,
+        16,
+        8,
+        29,
+        12,
+        58,
+        50,
+        73,
+        51,
+        78,
+        11,
+        93,
+        80,
+        25,
+        30,
+        83,
+        1,
+        75,
+        31,
+        6,
+        2,
+        72,
+        9,
+        62,
+        42,
+        59,
+        15,
+        54,
+        82,
+        71,
+        32,
+        28,
+        26,
+        33,
+        60,
+        45,
+        43,
+        66,
+        3,
+        24,
+        14,
+        37,
+        67,
+        0,
+        44,
+        52,
+        65,
+        30,
+        49,
+        84,
+        69,
+        77,
+        19,
+        57,
+        39,
+        79,
+        92,
+        64,
+        46,
+        89,
+        40,
+        53,
+        17,
+        85,
+        91,
+        18,
+        23,
+        27,
+        34,
+        87,
+        74,
+        21,
+        48,
+        61,
+        36,
+        4,
+        10,
+        76,
+        5,
+        20,
+        35,
+        68,
+        38,
+        63,
+        86,
+        47,
+        22,
+        41,
+        88,
+        90,
+        55,
+        81,
+        70,
+        13,
+        7,
+        56
+      ]
+    }
+  },
+  "matches": {
+    "price": {
+      "games_sha256": "da6ddd0c9d0e5a7fe3ceb0b95a9983bbc6a0df5bfabbbddc0246f9f6e3903317",
+      "engines": [
+        "Bcheck",
+        "Bcheck"
+      ],
+      "pairs": 160,
+      "counts": [
+        2,
+        20,
+        54,
+        55,
+        29
+      ],
+      "margin": 13.90625,
+      "se": 1.916430055295424,
+      "ci": [
+        10.121307898757772,
+        17.691192101242226
+      ],
+      "clusters": 156,
+      "bootstrap": [
+        10.156,
+        17.656
+      ],
+      "pessimistic": 13.4375,
+      "ends": {
+        "CHECKMATE": 179,
+        "THREEFOLD_REPETITION": 96,
+        "FIFTY_MOVES": 24,
+        "INSUFFICIENT_MATERIAL": 16,
+        "STALEMATE": 2,
+        "CAP": 3
+      },
+      "plies": 48131,
+      "deck": "price",
+      "nodes": [
+        128000,
+        81920
+      ],
+      "period": null,
+      "manifest": "c2fd150ffd7f1dd6b240d207b7990606f904d32e2da090d9d10d27afc8a15c2f",
+      "quarters": "4232243243212213330333142311344221442222144432243322224143333432223222322332134222244133132413343321331332204311324323234142322342322341333221322332333231442234",
+      "white_black": "WWLWWDLWDDWWWDDDWWWDDDDLDDDDDLWDDWDWLLWDDWWDDLWWDDDWDLDLDWWWWWDDWLDLWWWWDDLWDDDDLDWWWWWWDWDDDDWWDWDWDDDDDDWLWWLDWWDWDWDWDWWWWDDDLWDDDWWLDDWLWDDDWLWDDWDDDLDWWWWLDDWLDDWWWWDLWDWDLDDWLWWWDLDWWDWWDWWDWLLDWDDWDLWDDWDDLWLLWWWDLDDLWDDDWWWDWLWDDDWDWWLDWWLWWDWLDDWDWWDDWDLWDDWDWWDLDWDWDWLWDDDLWDDDDDWDDWWLDWDWWDDDDWDLWWWWDDLWDWWW",
+      "wdl": [
+        134,
+        141,
+        45
+      ]
+    },
+    "host-a": {
+      "games_sha256": "2d0d3e3d58e0326999f2a48948353f494005a0175a3808c9a36c5dac1907cdaf",
+      "engines": [
+        "Afull",
+        "Ffull"
+      ],
+      "pairs": 96,
+      "counts": [
+        3,
+        28,
+        37,
+        21,
+        7
+      ],
+      "margin": 0.2604166666666667,
+      "se": 2.4695178870912726,
+      "ci": [
+        -4.642196196856059,
+        5.163029530189393
+      ],
+      "clusters": 96,
+      "bootstrap": [
+        -4.688,
+        5.208
+      ],
+      "pessimistic": 0.2604166666666667,
+      "ends": {
+        "CHECKMATE": 115,
+        "THREEFOLD_REPETITION": 55,
+        "INSUFFICIENT_MATERIAL": 15,
+        "FIFTY_MOVES": 6,
+        "STALEMATE": 1
+      },
+      "plies": 27988,
+      "speed_pp": 0.09717272025865707,
+      "adjusted": 0.35758938692532377,
+      "adjusted_se": 2.4711178445446196,
+      "adjusted_ci": [
+        -4.411401219375189,
+        5.303247886101903
+      ],
+      "deck": "host",
+      "nodes": [
+        102400,
+        102400
+      ],
+      "period": null,
+      "manifest": "221e71a943f53124b01de847fd47073b965c562190e3c23215c62be6c38bc731",
+      "quarters": "442311311223322401214112212232323334312222124210113333213123223323312222201112111321222122112142",
+      "white_black": "WWWWWLDWLDDLDWLDLDDDDDWDWDWLDDWWLLDLWLDLWWDLLDLWDDLDLWDDWDLWWDLWWDDWWDWWWDDLDDWLDDLWDLLWWWWLLDLLLDLDDWWDWDDWLWLDDWDLWLDWWLDDWDWDWLWDDWDLDDWLLWDDLWLLLDDLDLWLLDDLLDWDLWDLWLDDWLLDDDWLLDDLDDDLWWDD",
+      "wdl": [
+        58,
+        77,
+        57
+      ]
+    },
+    "host-d": {
+      "games_sha256": "656c887f54d8a0b9587382bf0fa4df625c844e9da1ebaf2c95a8714fe995a931",
+      "engines": [
+        "Dfull",
+        "Ffull"
+      ],
+      "pairs": 96,
+      "counts": [
+        2,
+        22,
+        41,
+        24,
+        7
+      ],
+      "margin": 3.125,
+      "se": 2.3487702082639057,
+      "ci": [
+        -1.537898412959736,
+        7.787898412959736
+      ],
+      "clusters": 96,
+      "bootstrap": [
+        -1.302,
+        7.812
+      ],
+      "pessimistic": 3.125,
+      "ends": {
+        "CHECKMATE": 114,
+        "THREEFOLD_REPETITION": 59,
+        "INSUFFICIENT_MATERIAL": 11,
+        "FIFTY_MOVES": 8
+      },
+      "plies": 27778,
+      "speed_pp": -0.0559201334783694,
+      "adjusted": 3.069079866521631,
+      "adjusted_se": 2.3161184936325427,
+      "adjusted_ci": [
+        -1.4281468400669315,
+        7.658121482226042
+      ],
+      "deck": "host",
+      "nodes": [
+        102400,
+        102400
+      ],
+      "period": null,
+      "manifest": "eff9d6cf3fdc365782c3f094e0e4176bf4cf6df911dbcc17491cd3f32585b41c",
+      "quarters": "222122133321232232221221123412131231422123321311224321022224430222122211231233324432331312333212",
+      "white_black": "WLDDDDDLWLLWDLWDWDWDWLDLDDWDWLWLDWWLWLWLLDLWLWLDLDDDWDWWLDDDLDDWDLDDDWLDWWDDWLLDDDWDDWLWLDWDDLLDLWWLWWWDDDLDLLLWWLLWLWWWWWDWLLLWDDWLDLDDDDWLDLLDWLDWLDWLWDDWDWDDWWWWDWWLWDDWLDWDLDDDDWWDWDDDDLDD",
+      "wdl": [
+        63,
+        78,
+        51
+      ]
+    },
+    "host-ad": {
+      "games_sha256": "ba1bf8a7a73186e9237c7b6eebefb75eed234327896a64beb568b36420301fff",
+      "engines": [
+        "ADfull",
+        "Ffull"
+      ],
+      "pairs": 96,
+      "counts": [
+        5,
+        22,
+        32,
+        29,
+        8
+      ],
+      "margin": 3.3854166666666665,
+      "se": 2.6340120901687167,
+      "ci": [
+        -1.8437584785863925,
+        8.614591811919725
+      ],
+      "clusters": 96,
+      "bootstrap": [
+        -1.823,
+        8.333
+      ],
+      "pessimistic": 3.3854166666666665,
+      "ends": {
+        "CHECKMATE": 97,
+        "THREEFOLD_REPETITION": 72,
+        "FIFTY_MOVES": 11,
+        "INSUFFICIENT_MATERIAL": 12
+      },
+      "plies": 27439,
+      "speed_pp": -0.055646035858497714,
+      "adjusted": 3.3297706308081687,
+      "adjusted_se": 2.6456807397379976,
+      "adjusted_ci": [
+        -1.8242801903463777,
+        8.593587849642669
+      ],
+      "deck": "host",
+      "nodes": [
+        102400,
+        102400
+      ],
+      "period": null,
+      "manifest": "9d3bf8ccdcfc4cc3053f93025d82e9eefc53283980f868f712e3bed75a3d6e33",
+      "quarters": "231132223331421232333242423420230221132111333312134231233410222223131312024231113432123232310221",
+      "white_black": "LWDWLDDLWDDDWLLWWDWDDWDLWWDDLDWLWDWLWDWDWDDDWWDDWWDDWDWWDDLLDDDWLLDDDDDLLDDWWLDLLDLDWDDWDWWDDLDDDLWDWWDDWDDLDDWDWDWWLDLLDDLWDDDDDDWDLDWDLDWDLDLWLLDDWWDDWDLDLDDLWDWWDWWLDLDDWDDDWDDDDWLDLLDDWLLD",
+      "wdl": [
+        55,
+        95,
+        42
+      ]
+    },
+    "host-adp": {
+      "games_sha256": "6dd47e6ea82f63f58d44b0172e8ad4f33048c4913b1f8b5587f28c313701e408",
+      "engines": [
+        "ADp",
+        "ADfull"
+      ],
+      "pairs": 96,
+      "counts": [
+        4,
+        21,
+        43,
+        24,
+        4
+      ],
+      "margin": 0.78125,
+      "se": 2.2957437317344995,
+      "ci": [
+        -3.776377547217372,
+        5.338877547217371
+      ],
+      "clusters": 96,
+      "bootstrap": [
+        -3.646,
+        5.208
+      ],
+      "pessimistic": 0.78125,
+      "ends": {
+        "CHECKMATE": 95,
+        "FIFTY_MOVES": 10,
+        "THREEFOLD_REPETITION": 74,
+        "INSUFFICIENT_MATERIAL": 13
+      },
+      "plies": 26035,
+      "speed_pp": -0.14138783359333956,
+      "adjusted": 0.6398621664066604,
+      "adjusted_se": 2.2760787317049966,
+      "adjusted_ci": [
+        -3.7862096081095893,
+        5.1394124220824295
+      ],
+      "deck": "host",
+      "nodes": [
+        102400,
+        102400
+      ],
+      "period": null,
+      "manifest": "20bb3a826bb1ed106826a1297b98ea378311a5659cef7222c5b4bcf9fb9cb89c",
+      "quarters": "202222422232132112023232112322332212123213212232141313322322333142331141211203222130332311222222",
+      "white_black": "LWLLLWDDWLWLWWDDDDWLWDWLLDDWDDLDDLWLLLDDWDDDWDDDDLDLDDWDDDLWDWDWWLLWDLDDDLDDDWDDDLDWDDLDDDDDDWDDLDWWDLWDLDDWDWLWWLWDDDLWDWWDDWLDWWDDWDDWLDDLWWLDDDLDLDDDLLWDDDDDDDDLDWLLDWWDWLWDDLDLLWDDDDWLWLDD",
+      "wdl": [
+        49,
+        97,
+        46
+      ]
+    },
+    "fresh-clock": {
+      "games_sha256": "19a6a27dc66b37f955fcc6933b0f1c9a93b55d7be27adae5755a561e8c052396",
+      "engines": [
+        "Bcheck",
+        "Bcheck"
+      ],
+      "pairs": 16,
+      "counts": [
+        0,
+        0,
+        16,
+        0,
+        0
+      ],
+      "margin": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "clusters": 16,
+      "bootstrap": [
+        0.0,
+        0.0
+      ],
+      "pessimistic": 0.0,
+      "ends": {
+        "CHECKMATE": 14,
+        "THREEFOLD_REPETITION": 14,
+        "INSUFFICIENT_MATERIAL": 2,
+        "FIFTY_MOVES": 2
+      },
+      "plies": 4018,
+      "clock": [
+        {
+          "turns": 2009,
+          "ticks": 21854877,
+          "nps": 539.4227832991236,
+          "depth": 11.69437531110005,
+          "hard_stops": 172,
+          "max_over": 12,
+          "outside": 4,
+          "minimum_left": 7479
+        },
+        {
+          "turns": 2009,
+          "ticks": 21854877,
+          "nps": 539.4227832991236,
+          "depth": 11.69437531110005,
+          "hard_stops": 172,
+          "max_over": 12,
+          "outside": 4,
+          "minimum_left": 7479
+        }
+      ],
+      "deck": "clock",
+      "nodes": null,
+      "period": 432000,
+      "manifest": "cc4535267b02e3fbc040d66a57a04cbd7231f896bfcb3a26e6e60e1128c5e306",
+      "quarters": "2222222222222222",
+      "white_black": "WLDDDDWLDDWLDDWLWLDDWLDDDDDDDDLW",
+      "wdl": [
+        7,
+        18,
+        7
+      ],
+      "counts_searched": 392967286,
+      "unfinished": 0,
+      "max_debit_over": 13
+    },
+    "control-cost": {
+      "games_sha256": "092471a8e74c9591c24c9aa7126bd3e2a4ae6d3cbf2fc4f4be019ffae5fa9cb1",
+      "engines": [
+        "Bcheck",
+        "S"
+      ],
+      "pairs": 96,
+      "counts": [
+        9,
+        38,
+        38,
+        10,
+        1
+      ],
+      "margin": -11.458333333333334,
+      "se": 2.1560765143362874,
+      "ci": [
+        -15.738686397054085,
+        -7.177980269612584
+      ],
+      "clusters": 94,
+      "bootstrap": [
+        -15.691,
+        -7.368
+      ],
+      "pessimistic": -11.71875,
+      "ends": {
+        "CHECKMATE": 94,
+        "THREEFOLD_REPETITION": 77,
+        "FIFTY_MOVES": 8,
+        "INSUFFICIENT_MATERIAL": 12,
+        "CAP": 1
+      },
+      "plies": 28831,
+      "clock": [
+        {
+          "turns": 14404,
+          "ticks": 155838693,
+          "nps": 561.3731182922588,
+          "depth": 11.73472646487087,
+          "hard_stops": 1358,
+          "max_over": 14,
+          "outside": 5,
+          "minimum_left": 3956
+        },
+        {
+          "turns": 14427,
+          "ticks": 150581190,
+          "nps": 516.1605407687374,
+          "depth": 14.020863658418243,
+          "hard_stops": 1302,
+          "max_over": 19,
+          "outside": 5,
+          "minimum_left": 3334
+        }
+      ],
+      "deck": "mac",
+      "nodes": null,
+      "period": 432000,
+      "manifest": "fcf29d1339d55a0dd508711bc326e88eaf1504ee38971b4058998d9586718499",
+      "quarters": "112221222222122111112211211323102031130110031242232130122130221311212110202221221221211121112213",
+      "white_black": "DLDLDDLWLWDLDDWLDDWLDDDDLDDDDDDLDLDLDLLDDDDDDLLDDDDLDLDWLWDWDLLLDDLLWDDLDLWDLLDLLDLLLLWDDLDDWWWLLWWDDDDLWDLLLDWLDDLDDWLLDDDDDLWDDLDLDDDLWLLDDLLLWLLLDDWLDDLDDDDDDLDDWLLDDDLDDLDLLWDLLDLDDDDDLDWD",
+      "wdl": [
+        25,
+        98,
+        69
+      ],
+      "counts_searched": 2753462025,
+      "unfinished": 0,
+      "max_debit_over": 20,
+      "divergent_sides": [
+        [
+          17,
+          1,
+          0
+        ],
+        [
+          31,
+          0,
+          0
+        ],
+        [
+          36,
+          0,
+          0
+        ],
+        [
+          47,
+          0,
+          0
+        ],
+        [
+          55,
+          0,
+          0
+        ],
+        [
+          61,
+          0,
+          0
+        ],
+        [
+          66,
+          1,
+          0
+        ],
+        [
+          69,
+          0,
+          0
+        ]
+      ],
+      "phases": {
+        "engines": [
+          "Bcheck",
+          "S"
+        ],
+        "sf15": {
+          "40": {
+            "live": 191,
+            "points": -5.151,
+            "ci": [
+              -8.148,
+              -2.107
+            ]
+          },
+          "80": {
+            "live": 170,
+            "points": -5.841,
+            "ci": [
+              -9.874,
+              -1.917
+            ]
+          },
+          "120": {
+            "live": 141,
+            "points": -9.47,
+            "ci": [
+              -13.782,
+              -5.256
+            ]
+          },
+          "160": {
+            "live": 85,
+            "points": -10.404,
+            "ci": [
+              -14.462,
+              -6.426
+            ]
+          },
+          "200": {
+            "live": 41,
+            "points": -10.648,
+            "ci": [
+              -14.799,
+              -6.571
+            ]
+          }
+        },
+        "entries": 96,
+        "wdl_by_result": [
+          [
+            41,
+            0,
+            0
+          ],
+          [
+            0,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            21
+          ]
+        ],
+        "at_entry": {
+          "points": -11.458,
+          "ci": [
+            -15.691,
+            -7.368
+          ]
+        },
+        "after_entry": {
+          "points": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "final": {
+          "points": -11.458,
+          "ci": [
+            -15.691,
+            -7.368
+          ]
+        }
+      }
+    },
+    "select-fe": {
+      "games_sha256": "617b84a98626d2456906dd7f7169d4988e32df978a3d0fddae36b1d484d5bc89",
+      "engines": [
+        "Sprint",
+        "S"
+      ],
+      "pairs": 96,
+      "counts": [
+        16,
+        32,
+        26,
+        18,
+        4
+      ],
+      "margin": -9.895833333333334,
+      "se": 2.8068087316110364,
+      "ci": [
+        -15.468053184412138,
+        -4.3236134822545305
+      ],
+      "clusters": 94,
+      "bootstrap": [
+        -15.206,
+        -4.426
+      ],
+      "pessimistic": -9.895833333333334,
+      "ends": {
+        "CHECKMATE": 112,
+        "THREEFOLD_REPETITION": 64,
+        "FIFTY_MOVES": 8,
+        "INSUFFICIENT_MATERIAL": 8
+      },
+      "plies": 26846,
+      "clock": [
+        {
+          "turns": 13410,
+          "ticks": 144391331,
+          "nps": 516.8218911978864,
+          "depth": 12.187322893363161,
+          "hard_stops": 1357,
+          "max_over": 14,
+          "outside": 5,
+          "minimum_left": 2454
+        },
+        {
+          "turns": 13436,
+          "ticks": 141388950,
+          "nps": 507.62391742777635,
+          "depth": 13.498511461744567,
+          "hard_stops": 1397,
+          "max_over": 26,
+          "outside": 5,
+          "minimum_left": 1879
+        }
+      ],
+      "deck": "mac",
+      "nodes": null,
+      "period": 432000,
+      "manifest": "96120ca598746aa39ad4edced41df6be296807f57f1a3bcf420c43b2e46b6fa5",
+      "quarters": "101011021001113212123223211110133210033132334210214222124231210121200333232214232110123010312110",
+      "white_black": "DLLLDLLLLDDLLLWLLDLLLLDLLDDLDWDDLDWLLDDDWDDDDDWDDDDLDLLDLDLLDLWDDWWLDLLLLLWDWDDLWDWLDWWDWWWLDLLLDDLDWWWLDDWLDLWLWWDDDWDLLWDLLLDLWLDLDDLLLLWDWDWDDDDWDDDDDLWWDDWDDDLDDLLLLDDDWDLLLDLLDWLDWLLDDLLL",
+      "wdl": [
+        37,
+        80,
+        75
+      ],
+      "counts_searched": 2439950224,
+      "unfinished": 0,
+      "max_debit_over": 28,
+      "divergent_sides": [],
+      "phases": {
+        "engines": [
+          "Sprint",
+          "S"
+        ],
+        "sf15": {
+          "40": {
+            "live": 191,
+            "points": -1.377,
+            "ci": [
+              -4.999,
+              2.193
+            ]
+          },
+          "80": {
+            "live": 172,
+            "points": -4.711,
+            "ci": [
+              -9.632,
+              0.299
+            ]
+          },
+          "120": {
+            "live": 141,
+            "points": -8.328,
+            "ci": [
+              -13.611,
+              -3.027
+            ]
+          },
+          "160": {
+            "live": 72,
+            "points": -9.384,
+            "ci": [
+              -14.714,
+              -3.871
+            ]
+          },
+          "200": {
+            "live": 23,
+            "points": -9.627,
+            "ci": [
+              -15.042,
+              -4.033
+            ]
+          }
+        },
+        "entries": 91,
+        "wdl_by_result": [
+          [
+            41,
+            0,
+            0
+          ],
+          [
+            0,
+            26,
+            0
+          ],
+          [
+            0,
+            0,
+            24
+          ]
+        ],
+        "at_entry": {
+          "points": -9.896,
+          "ci": [
+            -15.206,
+            -4.426
+          ]
+        },
+        "after_entry": {
+          "points": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "final": {
+          "points": -9.896,
+          "ci": [
+            -15.206,
+            -4.426
+          ]
+        }
+      }
+    },
+    "select-ad": {
+      "games_sha256": "b843f2af13ab2b4a7a87966e3902dca8015b76b86f5143e41a6c4e2ca36c77c7",
+      "engines": [
+        "SprintAD",
+        "S"
+      ],
+      "pairs": 96,
+      "counts": [
+        7,
+        28,
+        35,
+        24,
+        2
+      ],
+      "margin": -3.6458333333333335,
+      "se": 2.427093921744843,
+      "ci": [
+        -8.464223977079378,
+        1.1725573104127096
+      ],
+      "clusters": 94,
+      "bootstrap": [
+        -8.333,
+        1.053
+      ],
+      "pessimistic": -4.166666666666667,
+      "ends": {
+        "THREEFOLD_REPETITION": 75,
+        "CHECKMATE": 86,
+        "INSUFFICIENT_MATERIAL": 18,
+        "FIFTY_MOVES": 11,
+        "CAP": 2
+      },
+      "plies": 27768,
+      "clock": [
+        {
+          "turns": 13879,
+          "ticks": 148421720,
+          "nps": 523.8148277758808,
+          "depth": 12.4011095900281,
+          "hard_stops": 1256,
+          "max_over": 13,
+          "outside": 5,
+          "minimum_left": 2553
+        },
+        {
+          "turns": 13889,
+          "ticks": 145927525,
+          "nps": 513.5083439536166,
+          "depth": 13.899776801785586,
+          "hard_stops": 1319,
+          "max_over": 18,
+          "outside": 5,
+          "minimum_left": 2571
+        }
+      ],
+      "deck": "mac",
+      "nodes": null,
+      "period": 432000,
+      "manifest": "ab233ed2402e0730a10a9d4c5dd9e4975e2b98968c5ec0e21502b1d482d78d11",
+      "quarters": "213221242222211333222123123121122030221201124111220110312213113122331313120303323223121223321333",
+      "white_black": "DDDLDWWLDDDLDDWWWLDDDDDDDDLDDLDWDWWDWLDDDDLDDDWDDLDDWDDLDDDLDLDDDDLLDWLLDDDDLDDDLLDLLDDDWWLDLDDLDDDDLLDLLDLLWDDLDDDDDLDWLDDLDWLDDDWLDWWDDLWDLDDWLDDDLLWDLLDWDWDDWDWLDDWDDLWLDLWLDDWDWDLWDLDWDWWD",
+      "wdl": [
+        36,
+        106,
+        50
+      ],
+      "counts_searched": 2544674990,
+      "unfinished": 0,
+      "max_debit_over": 19,
+      "divergent_sides": [],
+      "phases": {
+        "engines": [
+          "SprintAD",
+          "S"
+        ],
+        "sf15": {
+          "40": {
+            "live": 189,
+            "points": -1.833,
+            "ci": [
+              -5.255,
+              1.536
+            ]
+          },
+          "80": {
+            "live": 172,
+            "points": -2.455,
+            "ci": [
+              -6.855,
+              1.895
+            ]
+          },
+          "120": {
+            "live": 131,
+            "points": -3.37,
+            "ci": [
+              -7.817,
+              1.111
+            ]
+          },
+          "160": {
+            "live": 81,
+            "points": -3.183,
+            "ci": [
+              -7.816,
+              1.499
+            ]
+          },
+          "200": {
+            "live": 36,
+            "points": -3.692,
+            "ci": [
+              -8.339,
+              0.967
+            ]
+          }
+        },
+        "entries": 92,
+        "wdl_by_result": [
+          [
+            27,
+            0,
+            0
+          ],
+          [
+            0,
+            40,
+            0
+          ],
+          [
+            0,
+            0,
+            25
+          ]
+        ],
+        "at_entry": {
+          "points": -3.646,
+          "ci": [
+            -8.333,
+            1.053
+          ]
+        },
+        "after_entry": {
+          "points": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "final": {
+          "points": -3.646,
+          "ci": [
+            -8.333,
+            1.053
+          ]
+        }
+      }
+    },
+    "increment": {
+      "games_sha256": "6f4a8fc9b1c71844fc68b240db1986cbf4b8ab0ba81b60772092ab132d42f436",
+      "engines": [
+        "SprintAD",
+        "Bsafe"
+      ],
+      "pairs": 96,
+      "counts": [
+        0,
+        19,
+        41,
+        28,
+        8
+      ],
+      "margin": 6.510416666666667,
+      "se": 2.228847687868414,
+      "ci": [
+        2.0855945576649892,
+        10.935238775668344
+      ],
+      "clusters": 94,
+      "bootstrap": [
+        2.105,
+        10.789
+      ],
+      "pessimistic": 6.25,
+      "ends": {
+        "THREEFOLD_REPETITION": 68,
+        "CHECKMATE": 99,
+        "FIFTY_MOVES": 13,
+        "INSUFFICIENT_MATERIAL": 11,
+        "CAP": 1
+      },
+      "plies": 29111,
+      "clock": [
+        {
+          "turns": 14561,
+          "ticks": 154279034,
+          "nps": 524.3381063690093,
+          "depth": 12.500515074514112,
+          "hard_stops": 1243,
+          "max_over": 13,
+          "outside": 5,
+          "minimum_left": 2606
+        },
+        {
+          "turns": 14550,
+          "ticks": 156976424,
+          "nps": 558.6235581465405,
+          "depth": 11.654501718213059,
+          "hard_stops": 1377,
+          "max_over": 14,
+          "outside": 5,
+          "minimum_left": 2591
+        }
+      ],
+      "deck": "mac",
+      "nodes": null,
+      "period": 432000,
+      "manifest": "bcc9462212c38fac968e6a35547f4f73b81ea6e0328a0b4584f1f73c484b0f3d",
+      "quarters": "322113321342241322132222433222211222431332133222222221332312111322223133334423212421241313322332",
+      "white_black": "WDDDDDDLLDWDWDWLLDDWWWDDWLWWLDWDWLWLLDWDDDDDDDWLWWWDWDDDLWDDDDDLDLLWLWWLWWDWDLDWDWDDLDDWWDDDDDDDDDWLWLWLDDDLDWWDDDDWLDDDDLDLDLWDDDWLLWWLWDDLWDWDDWWDWWWWDDDWDDLDWLWWDDDLDDWWLDWDDLWDWDLWDDWDWDWL",
+      "wdl": [
+        62,
+        93,
+        37
+      ],
+      "counts_searched": 2809751751,
+      "unfinished": 0,
+      "max_debit_over": 15,
+      "divergent_sides": [],
+      "phases": {
+        "engines": [
+          "SprintAD",
+          "Bsafe"
+        ],
+        "sf15": {
+          "40": {
+            "live": 189,
+            "points": -0.178,
+            "ci": [
+              -3.836,
+              3.502
+            ]
+          },
+          "80": {
+            "live": 178,
+            "points": 4.874,
+            "ci": [
+              0.391,
+              9.384
+            ]
+          },
+          "120": {
+            "live": 146,
+            "points": 3.538,
+            "ci": [
+              -1.257,
+              8.239
+            ]
+          },
+          "160": {
+            "live": 79,
+            "points": 5.041,
+            "ci": [
+              0.684,
+              9.351
+            ]
+          },
+          "200": {
+            "live": 39,
+            "points": 6.276,
+            "ci": [
+              2.011,
+              10.474
+            ]
+          }
+        },
+        "entries": 103,
+        "wdl_by_result": [
+          [
+            22,
+            0,
+            0
+          ],
+          [
+            0,
+            42,
+            1
+          ],
+          [
+            0,
+            0,
+            38
+          ]
+        ],
+        "at_entry": {
+          "points": 6.25,
+          "ci": [
+            1.823,
+            10.526
+          ]
+        },
+        "after_entry": {
+          "points": 0.26,
+          "ci": [
+            0.0,
+            0.798
+          ]
+        },
+        "final": {
+          "points": 6.51,
+          "ci": [
+            2.105,
+            10.789
+          ]
+        }
+      }
+    }
+  },
+  "baseline": {
+    "reference": "4480cfd8bfbc9d76af589fbb2ad949a983706ce911f16d5d113aa032b0d7b70e",
+    "late": "8162ddccf7f031de3394cbc70d49adc85e9995b5460eac49b16857c2de949e68",
+    "milestones": [
+      [
+        17,
+        57537,
+        77955
+      ],
+      [
+        27,
+        77311,
+        98145
+      ],
+      [
+        11,
+        33085,
+        47028
+      ],
+      [
+        11,
+        35736,
+        56029
+      ],
+      [
+        13,
+        65501,
+        91792
+      ],
+      [
+        13,
+        52268,
+        98708
+      ],
+      [
+        17,
+        64563,
+        75060
+      ],
+      [
+        11,
+        27648,
+        73527
+      ],
+      [
+        12,
+        39384,
+        64731
+      ],
+      [
+        11,
+        84019,
+        99542
+      ],
+      [
+        12,
+        64243,
+        94837
+      ],
+      [
+        12,
+        73911,
+        93975
+      ],
+      [
+        12,
+        47367,
+        74320
+      ],
+      [
+        12,
+        51491,
+        60800
+      ],
+      [
+        11,
+        82249,
+        95366
+      ],
+      [
+        10,
+        27265,
+        47067
+      ],
+      [
+        14,
+        47033,
+        91916
+      ],
+      [
+        11,
+        53178,
+        87551
+      ],
+      [
+        11,
+        26138,
+        45228
+      ],
+      [
+        11,
+        48563,
+        60378
+      ],
+      [
+        13,
+        80147,
+        100701
+      ],
+      [
+        9,
+        56427,
+        79098
+      ],
+      [
+        13,
+        74132,
+        95710
+      ],
+      [
+        12,
+        52105,
+        66416
+      ],
+      [
+        12,
+        70956,
+        83962
+      ],
+      [
+        13,
+        47148,
+        79393
+      ],
+      [
+        11,
+        54950,
+        65089
+      ],
+      [
+        12,
+        75506,
+        97368
+      ],
+      [
+        12,
+        64028,
+        86735
+      ],
+      [
+        12,
+        68481,
+        86780
+      ],
+      [
+        11,
+        40342,
+        72422
+      ],
+      [
+        9,
+        14069,
+        50660
+      ],
+      [
+        12,
+        39508,
+        55314
+      ],
+      [
+        12,
+        30608,
+        71302
+      ],
+      [
+        12,
+        14787,
+        93654
+      ],
+      [
+        11,
+        27523,
+        54561
+      ],
+      [
+        11,
+        28150,
+        76647
+      ],
+      [
+        12,
+        49402,
+        67392
+      ],
+      [
+        12,
+        43230,
+        67099
+      ],
+      [
+        14,
+        52433,
+        89628
+      ],
+      [
+        14,
+        14567,
+        56974
+      ],
+      [
+        13,
+        40556,
+        53584
+      ],
+      [
+        13,
+        63835,
+        96130
+      ],
+      [
+        12,
+        52319,
+        75885
+      ],
+      [
+        11,
+        38645,
+        55658
+      ],
+      [
+        11,
+        37030,
+        66541
+      ],
+      [
+        12,
+        31137,
+        71092
+      ],
+      [
+        10,
+        38335,
+        94648
+      ],
+      [
+        11,
+        27721,
+        83207
+      ],
+      [
+        11,
+        41191,
+        73243
+      ],
+      [
+        11,
+        31743,
+        72090
+      ],
+      [
+        11,
+        37687,
+        66716
+      ],
+      [
+        13,
+        55137,
+        71646
+      ],
+      [
+        12,
+        53618,
+        69716
+      ],
+      [
+        12,
+        16176,
+        91872
+      ],
+      [
+        13,
+        49756,
+        95086
+      ],
+      [
+        9,
+        40331,
+        81798
+      ],
+      [
+        12,
+        49878,
+        79686
+      ],
+      [
+        14,
+        73635,
+        84952
+      ],
+      [
+        19,
+        83449,
+        98007
+      ],
+      [
+        20,
+        53407,
+        64056
+      ],
+      [
+        26,
+        90687,
+        100758
+      ],
+      null,
+      null,
+      null,
+      [
+        12,
+        64233,
+        94766
+      ],
+      [
+        15,
+        49287,
+        87802
+      ],
+      [
+        17,
+        62920,
+        101761
+      ],
+      [
+        11,
+        53325,
+        73253
+      ],
+      [
+        12,
+        13453,
+        46797
+      ],
+      [
+        17,
+        40406,
+        57762
+      ],
+      [
+        15,
+        83475,
+        93761
+      ],
+      [
+        14,
+        59537,
+        75415
+      ],
+      [
+        14,
+        93371,
+        98079
+      ],
+      [
+        22,
+        86701,
+        99471
+      ],
+      [
+        28,
+        85201,
+        99614
+      ],
+      [
+        43,
+        80412,
+        91857
+      ],
+      [
+        10,
+        31579,
+        83979
+      ],
+      [
+        12,
+        53840,
+        74707
+      ],
+      [
+        12,
+        24990,
+        50274
+      ],
+      [
+        14,
+        81777,
+        97614
+      ],
+      [
+        22,
+        83234,
+        98020
+      ],
+      [
+        26,
+        47513,
+        78453
+      ],
+      [
+        15,
+        51267,
+        92222
+      ],
+      [
+        19,
+        79059,
+        93252
+      ],
+      [
+        18,
+        50614,
+        78359
+      ],
+      [
+        12,
+        63347,
+        75188
+      ],
+      [
+        14,
+        73885,
+        102173
+      ],
+      [
+        13,
+        67456,
+        98233
+      ],
+      null,
+      null,
+      null,
+      [
+        17,
+        74734,
+        89655
+      ],
+      [
+        20,
+        52032,
+        74894
+      ],
+      [
+        18,
+        48910,
+        62460
+      ],
+      null,
+      null,
+      null,
+      [
+        13,
+        55169,
+        73477
+      ],
+      [
+        14,
+        84667,
+        102277
+      ],
+      [
+        17,
+        41666,
+        75705
+      ],
+      [
+        13,
+        49776,
+        70053
+      ],
+      [
+        14,
+        30239,
+        59665
+      ],
+      [
+        14,
+        8863,
+        96472
+      ],
+      [
+        13,
+        47092,
+        71558
+      ],
+      [
+        15,
+        61672,
+        99203
+      ],
+      [
+        14,
+        47702,
+        63862
+      ],
+      [
+        12,
+        62548,
+        78555
+      ],
+      [
+        11,
+        70266,
+        96200
+      ],
+      [
+        12,
+        29299,
+        38716
+      ],
+      [
+        10,
+        51092,
+        93150
+      ],
+      [
+        9,
+        26683,
+        59694
+      ],
+      [
+        10,
+        27936,
+        89607
+      ],
+      [
+        29,
+        81014,
+        94835
+      ],
+      [
+        29,
+        93568,
+        99617
+      ],
+      [
+        35,
+        70176,
+        90691
+      ],
+      [
+        12,
+        40104,
+        89415
+      ],
+      [
+        14,
+        72134,
+        85571
+      ],
+      [
+        15,
+        49320,
+        77741
+      ],
+      [
+        16,
+        78018,
+        98640
+      ],
+      [
+        15,
+        60684,
+        84929
+      ],
+      [
+        16,
+        61394,
+        99763
+      ],
+      [
+        22,
+        88818,
+        95082
+      ],
+      [
+        21,
+        19905,
+        59942
+      ],
+      [
+        24,
+        60160,
+        92080
+      ],
+      [
+        12,
+        40866,
+        87960
+      ],
+      [
+        12,
+        25595,
+        50533
+      ],
+      [
+        11,
+        15690,
+        29866
+      ],
+      [
+        12,
+        44151,
+        77069
+      ],
+      [
+        11,
+        29108,
+        74773
+      ],
+      [
+        13,
+        68530,
+        87194
+      ],
+      null,
+      null,
+      null,
+      [
+        10,
+        34891,
+        65021
+      ],
+      null,
+      [
+        17,
+        72746,
+        92786
+      ],
+      [
+        12,
+        32249,
+        65310
+      ],
+      [
+        12,
+        29357,
+        74805
+      ],
+      [
+        12,
+        35859,
+        45937
+      ],
+      [
+        13,
+        60807,
+        78684
+      ],
+      [
+        13,
+        89931,
+        101275
+      ],
+      [
+        13,
+        68167,
+        102093
+      ],
+      [
+        11,
+        17030,
+        91532
+      ],
+      [
+        14,
+        86180,
+        101285
+      ],
+      [
+        15,
+        77930,
+        97913
+      ],
+      [
+        14,
+        70097,
+        76907
+      ],
+      [
+        13,
+        45164,
+        87600
+      ],
+      [
+        15,
+        36198,
+        49396
+      ],
+      [
+        12,
+        34063,
+        81540
+      ],
+      [
+        14,
+        37627,
+        79728
+      ],
+      [
+        14,
+        53489,
+        89552
+      ]
+    ]
+  },
+  "teachers": {
+    "sha256": "d2f062a2d92878232a6d2379532543fe075f9d36738381a79d080450d1cf3493",
+    "versions": {
+      "sf": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "dem": "cf1730bbf70c992daa3a08adc6216adabc8663d71004b0b65e5e00643b84d2ae",
+      "pat": "3378f3c5712c5c2080fd6c095fd75a451d8be9326d187daedd3e9397f2ee941a"
+    },
+    "calls": {
+      "dem-14": 909,
+      "pat-6": 20000,
+      "sf-10": 21924,
+      "sf-14": 3780,
+      "sf-15": 3755,
+      "sf-8": 20000
+    }
+  }
+}

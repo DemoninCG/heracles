@@ -25,7 +25,7 @@ enum {
 
 typedef struct {
     char     magic[8];        /* +0x00: "HRC1MAIL" */
-    uint32_t version;         /* +0x08: 1 */
+    uint32_t version;         /* +0x08: 1, or 2 with trial telemetry */
     uint32_t cmd;             /* +0x0C: command written by host, cleared to 0 when done */
     uint32_t status;          /* +0x10: MB_ST_* */
     uint32_t arg_depth;       /* +0x14: max depth (0 = time-based) */
@@ -40,7 +40,11 @@ typedef struct {
     uint32_t out_tt_bytes;    /* +0x38: allocated TT bytes */
     char     move_str[8];     /* +0x3C: UCI move string in/out */
     char     fen[128];        /* +0x44: FEN string in/out */
-    uint8_t  pad[60];         /* +0xC4..0xFF: pad to 256 bytes */
+#ifdef HERACLES_TIMING
+    uint32_t trial[15];       /* +0xC4: bit 0 requests GUI callbacks; +0xC8.. outputs */
+#else
+    uint8_t  pad[60];
+#endif
 } HeraclesMailbox;
 
 #endif /* HERACLES_MAILBOX_H */

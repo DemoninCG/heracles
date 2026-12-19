@@ -8,8 +8,8 @@
 #include "nnue_config.h"
 
 typedef struct NnueAcc {
-    int32_t w[NNUE_H2];     /* White perspective SWAR-32 (pre-doubled: 2*acc) */
-    int32_t b[NNUE_H2];     /* Black perspective SWAR-32 (pre-doubled: 2*acc) */
+    int32_t w[NNUE_H2];     /* White packed perspective (4*acc for QA128) */
+    int32_t b[NNUE_H2];     /* Black packed perspective (4*acc for QA128) */
     uint8_t w_xor;          /* 0x00 or 0x07 (horizontal king mirror) */
     uint8_t b_xor;          /* 0x70 or 0x77 (vertical flip + king mirror) */
     uint8_t dirty_w;        /* 0=clean, 1=step from prev, 2=white king crossed d/e */
@@ -23,7 +23,12 @@ typedef struct NnueAcc {
     uint8_t rk_pc;          /* castling rook piece (or 0) */
     uint8_t rk_from;        /* castling rook origin 0x88 */
     uint8_t rk_to;          /* castling rook dest 0x88 */
-    uint8_t pad[3];         /* 144 bytes (H=32) or 208 bytes (H=48), 4-byte aligned */
+#ifdef TT_TRAIL
+    uint8_t  previous_rights;
+    uint16_t trail;         /* memoized name for this reversible suffix */
+#else
+    uint8_t pad[3];
+#endif
 } NnueAcc;
 
 extern NnueAcc g_nnue_acc[MAX_PLY + 4];

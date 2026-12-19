@@ -58,14 +58,37 @@ uint16_t SQ64_HI_OFF[128];
 uint8_t  SQ64_LO_OFF[128];
 
 static uint32_t rng_s = 0x5EED1987u;
-static uint32_t rng32(void)
+static uint32_t xorshift(uint32_t x)
 {
-    uint32_t x = rng_s;
     x ^= x << 13;
     x ^= x >> 17;
     x ^= x << 5;
-    rng_s = x;
     return x;
+}
+
+uint16_t legacy_book_tag(uint32_t hash)
+{
+    /* The v3 book's high nibble was derived from the very next xorshift
+     * draw per feature. Linearity lets us reproduce it from the low key. */
+    return (uint16_t)xorshift(hash);
+}
+
+static uint32_t rng32(void)
+{
+    rng_s = xorshift(rng_s);
+    return rng_s;
+}
+
+static uint16_t independent_tag(void)
+{
+    /* Keep every advance of the legacy low stream. Use a separate Weyl
+     * sequence and a nonlinear finalizer for the high word, once at boot. */
+    static uint32_t counter;
+    uint32_t x = (counter += 0x9e3779b9u);
+    (void)rng32();
+    x = (x ^ (x >> 16)) * 0x85ebca6bu;
+    x = (x ^ (x >> 13)) * 0xc2b2ae35u;
+    return (uint16_t)(x ^ (x >> 16));
 }
 
 static int tables_ready = 0;
@@ -143,19 +166,19 @@ void board_init_tables(void)
         for (s = 0; s < 64; s++) {
             uint8_t sq88 = SQ88_TBL[s];
             PCSQ_TBL[pc][sq88].zob    = rng32();
-            PCSQ_TBL[pc][sq88].zob_hi = (uint16_t)(rng32() & 0xFFFFu);
+            PCSQ_TBL[pc][sq88].zob_hi = independent_tag();
             PCSQ_TBL[pc][sq88].pad    = 0;
         }
     }
     ZOB_SIDE    = rng32();
-    ZOB_SIDE_HI = (uint16_t)(rng32() & 0xFFFFu);
+    ZOB_SIDE_HI = independent_tag();
     for (i = 0; i < 16; i++) {
         ZOB_CASTLE[i]    = rng32();
-        ZOB_CASTLE_HI[i] = (uint16_t)(rng32() & 0xFFFFu);
+        ZOB_CASTLE_HI[i] = independent_tag();
     }
     for (i = 0; i < 8; i++) {
         ZOB_EP[i]    = rng32();
-        ZOB_EP_HI[i] = (uint16_t)(rng32() & 0xFFFFu);
+        ZOB_EP_HI[i] = independent_tag();
     }
 
     eval_init_tables();
@@ -207,6 +230,25 @@ static void add_piece(Board *b, uint8_t pc, uint8_t sq88)
     b->hash_hi ^= e->zob_hi;
     b->phase   += (int8_t)PHASE_WT[pt];
     b->mat      = (int16_t)(b->mat + MAT_SKIP_PC[pc]);
+}
+
+/* Keep the legacy book key even when both potential EP captures are
+ * pinned. Only the repetition history requires a legal capture. */
+void record_ep_history(Board *b)
+{
+    int ep = b->ep_sq, pawn = ep + (b->side == WHITE ? -16 : 16);
+    int from;
+    if (b->ply >= MAX_GAME_HIST) return;
+    for (from = pawn - 1; from <= pawn + 1; from += 2) {
+        Undo u;
+        if (SQ_OFFBOARD(from) || b->sq[from] != MAKE_PC(b->side, PT_PAWN)) continue;
+        if (make_move(b, MAKE_MOVE(from, ep, MF_EP), &u)) {
+            unmake_move(b, &u);
+            return;
+        }
+    }
+    b->hist_hash[b->ply] ^= ZOB_EP[SQ_FILE(ep)];
+    b->hist_hash_hi[b->ply] ^= ZOB_EP_HI[SQ_FILE(ep)];
 }
 
 int board_set_fen(Board *b, const char *fen)
@@ -267,8 +309,10 @@ int board_set_fen(Board *b, const char *fen)
         uint8_t ep = MAKE_SQ(f, r);
         uint8_t pawn_sq = (b->side == WHITE) ? (uint8_t)(ep - 16u) : (uint8_t)(ep + 16u);
         uint8_t ep_cap = MAKE_PC(b->side, PT_PAWN);
-        if ((!SQ_OFFBOARD((uint8_t)(pawn_sq - 1u)) && b->sq[pawn_sq - 1u] == ep_cap) ||
-            (!SQ_OFFBOARD((uint8_t)(pawn_sq + 1u)) && b->sq[pawn_sq + 1u] == ep_cap)) {
+        if (r == (b->side == WHITE ? 5 : 2) && b->sq[ep] == PC_EMPTY &&
+            b->sq[pawn_sq] == MAKE_PC(b->side ^ 1, PT_PAWN) &&
+            ((f > 0 && b->sq[pawn_sq - 1] == ep_cap) ||
+             (f < 7 && b->sq[pawn_sq + 1] == ep_cap))) {
             b->ep_sq = ep;
             b->hash    ^= ZOB_EP[f];
             b->hash_hi ^= ZOB_EP_HI[f];
@@ -291,6 +335,7 @@ int board_set_fen(Board *b, const char *fen)
     b->ply = 0;
     b->hist_hash[0]    = b->hash;
     b->hist_hash_hi[0] = b->hash_hi;
+    if (b->ep_sq != SQ_NONE) record_ep_history(b);
     return 1;
 }
 
@@ -340,10 +385,12 @@ void board_to_fen(const Board *b, char *buf, size_t buflen)
             *o++ = (char)('a' + SQ_FILE(b->ep_sq));
             *o++ = (char)('1' + SQ_RANK(b->ep_sq));
         }
-        *o++ = ' ';
-        *o++ = '0';
-        *o++ = ' ';
-        *o++ = '1';
+        if (o < end) *o++ = ' ';
+        if (o < end && b->halfmove >= 100) *o++ = '0' + b->halfmove / 100;
+        if (o < end && b->halfmove >= 10) *o++ = '0' + (b->halfmove / 10) % 10;
+        if (o < end) *o++ = '0' + b->halfmove % 10;
+        if (o < end) *o++ = ' ';
+        if (o < end) *o++ = '1';
     }
     *o = '\0';
 }
@@ -409,9 +456,7 @@ int in_check(const Board *b, uint8_t side)
 /* Fast 68000-friendly Static Exchange Evaluation (see_ge) using 0x88 + piece lists. */
 static const int16_t SEE_VAL[8] = { 0, 100, 320, 330, 500, 950, 20000, 0 };
 
-#ifdef __m68k__
-extern uint8_t find_lva(const uint8_t *occ, const Board *b, int sq, int side, uint8_t *out_pt);
-#else
+#ifndef __m68k__
 uint8_t find_lva(const uint8_t *occ, const Board *b, int sq, int side, uint8_t *out_pt)
 {
     int16_t sq16 = (int16_t)sq;
@@ -778,6 +823,10 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
     /* Lazy NNUE delta push (pointer increment: 8 cycles, ZERO MULU!) */
     if (b->acc) {
         NnueAcc *acc = ++b->acc;
+#ifdef TT_TRAIL
+        acc->previous_rights = b->ep_sq == SQ_NONE ? b->castle : 255;
+        acc->trail = 0;
+#endif
         if (pt == PT_KING && ((from ^ to) & 4)) {
             acc->dirty_w = (us == WHITE) ? 2u : 1u;
             acc->dirty_b = (us == BLACK) ? 2u : 1u;
@@ -801,7 +850,7 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
         b->ep_sq    = SQ_NONE;
     }
 
-    b->halfmove++;
+    if (b->halfmove < 255) b->halfmove++;
 
     /* Handle captures */
     if (MV_IS_CAP(m)) {
@@ -908,6 +957,7 @@ int make_move_fast(Board *b, HMove m, Undo *u, int in_chk)
             }
         }
     }
+    if (b->ep_sq != SQ_NONE) record_ep_history(b);
     return 1;
 }
 
@@ -999,6 +1049,7 @@ int make_move(Board *b, HMove m, Undo *u)
 
 void make_null_move(Board *b, Undo *u)
 {
+    u->move     = b->rep_start; /* no real move to undo */
     u->ep_sq    = b->ep_sq;
     u->halfmove = b->halfmove;
     u->hash     = b->hash;
@@ -1013,16 +1064,14 @@ void make_null_move(Board *b, Undo *u)
     b->side     ^= 1u;
     b->hash     ^= ZOB_SIDE;
     b->hash_hi  ^= ZOB_SIDE_HI;
-    b->halfmove++;
+    /* A pass isn't a reversible game move. Do not give it a draw claim. */
     b->ply++;
-    if (b->ply < MAX_GAME_HIST) {
-        b->hist_hash[b->ply]    = b->hash;
-        b->hist_hash_hi[b->ply] = b->hash_hi;
-    }
+    b->rep_start = b->ply + 1;
 }
 
 void unmake_null_move(Board *b, const Undo *u)
 {
+    b->rep_start = u->move;
     b->ply--;
     b->side    ^= 1u;
     b->ep_sq    = u->ep_sq;
@@ -1031,25 +1080,41 @@ void unmake_null_move(Board *b, const Undo *u)
     b->hash_hi  = u->hash_hi;
 }
 
-int is_repetition_or_fifty(const Board *b)
+static int repetitions(const Board *b, int needed)
 {
     int i, lim, hm = (int)b->halfmove;
-    uint32_t h;
-    const uint32_t *hp;
-    if (hm >= 100) return 1;
+    if (hm >= (needed == 4 ? 150 : 100)) return 1;
     if (hm < 4) return 0;
     lim = (int)b->ply - hm;
-    if (lim < 0) lim = 0;
+    if (lim < b->rep_start) lim = b->rep_start;
     /* ply-2 can never repeat (two half-moves cannot cancel; null-null is forbidden),
      * so start at ply-4 and hoist the MAX_GAME_HIST bound out of the loop. */
     i = (int)b->ply - 4;
     while (i >= MAX_GAME_HIST) i -= 2;
-    h  = b->hash;
-    hp = &b->hist_hash[i];
-    for (; i >= lim; i -= 2, hp -= 2) {
-        if (*hp == h && b->hist_hash_hi[i] == b->hash_hi) return 1;
+    for (; i >= lim; i -= 2) {
+        if (b->hist_hash[i] == b->hash && b->hist_hash_hi[i] == b->hash_hi &&
+            --needed == 0) return 1;
     }
     return 0;
+}
+
+int is_repetition_or_fifty(const Board *b) { return repetitions(b, 1); }
+int game_draw_claimable(const Board *b) { return repetitions(b, 2); }
+int game_draw_automatic(const Board *b) { return repetitions(b, 4); }
+
+/* Only compact between turns, never in a reversible search make/unmake. */
+int play_game_move(Board *b, HMove m)
+{
+    Undo undo;
+    if (!make_move(b, m, &undo)) return 0;
+    if (b->ply >= MAX_GAME_HIST - MAX_PLY - 2) {
+        int start = b->ply - b->halfmove;
+        size_t n = b->halfmove + 1;
+        memmove(b->hist_hash, b->hist_hash + start, n * sizeof(uint32_t));
+        memmove(b->hist_hash_hi, b->hist_hash_hi + start, n * sizeof(uint16_t));
+        b->ply = b->halfmove;
+    }
+    return 1;
 }
 
 void move_to_str(HMove m, char *buf)

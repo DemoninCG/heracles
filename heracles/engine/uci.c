@@ -6,6 +6,10 @@
 #include "book.h"
 #include "search.h"
 
+#ifdef HERACLES_HOST_WDL
+#include "host_wdl.h"
+#endif
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -143,6 +147,9 @@ int main(int argc, char **argv)
     board_init_tables();
     tt_init(2u * 1024u * 1024u);
     board_set_startpos(&b);
+#ifdef HERACLES_HOST_WDL
+    host_wdl_init();
+#endif
 
     if (argc > 1 && strcmp(argv[1], "perft") == 0) {
         int rc = run_perft_suite();
@@ -169,7 +176,7 @@ int main(int argc, char **argv)
                 if (board_set_fen(&b, line)) {
                     HMove m = move_from_str(&b, mstr);
                     if (m != MV_NONE) {
-                        printf("%08X %04X %04X\n", b.hash, (unsigned)b.hash_hi, (unsigned)m);
+                        printf("%08X %04X %04X\n", b.hash, (unsigned)legacy_book_tag(b.hash), (unsigned)m);
                     } else {
                         printf("NONE\n");
                     }
@@ -228,8 +235,7 @@ int main(int argc, char **argv)
                 char *tok = strtok(mp + 7, " ");
                 while (tok) {
                     HMove m = move_from_str(&b, tok);
-                    Undo u;
-                    if (m != MV_NONE) make_move(&b, m, &u);
+                    if (m != MV_NONE) play_game_move(&b, m);
                     tok = strtok(NULL, " ");
                 }
             }

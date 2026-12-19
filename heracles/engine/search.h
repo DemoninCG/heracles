@@ -31,7 +31,17 @@ typedef struct {
     uint32_t elapsed_ticks;
     int      stopped;
     int      from_book;
+#ifdef HERACLES_TIMING
+    int      chosen_depth;
+    int      stop_reason;
+    HMove    completed_move;
+    uint32_t completed_nodes;
+#endif
 } SearchResult;
+
+#ifdef HERACLES_TIMING
+enum { END_DEPTH, END_FORCED, END_BOOK, END_SOFT, END_HARD, END_NODES, END_ABORT, END_MATE };
+#endif
 
 void search_clear_state(void);
 void search_alloc_time(uint32_t rem_ticks, uint32_t inc_ticks, int moves_to_go,

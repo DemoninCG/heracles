@@ -1,6 +1,10 @@
 #include "eval.h"
 #include "nnue.h"
+#ifdef HERACLES_KPK_DTZ
+#include "kpk_dtz_data.h"
+#else
 #include "kpk_data.h"
+#endif
 #include <string.h>
 
 #if defined(__GNUC__)
@@ -16,19 +20,30 @@ const Score PIECE_VAL_EG[8] = { 0, 100, 275, 290, 520,  900, 0, 0 };
 /* Precomputed 64x64 Chebyshev distance LUT (4 KB) */
 static uint8_t DIST64[64][64];
 
-/* Decompressed 24 KB KPK Win/Draw Bitbase (unpacked from ~8 KB LZSS at startup!) */
+/* Decompressed KPK bitbase (WDL in the default build). */
 static uint8_t g_kpk_bitbase[KPK_RAW_SIZE];
 
-/* 256 KB Eval Cache (65,536 x 4 B): skips lazy NNUE update + output on ~40% of probes! */
-#define EVAL_TT_SIZE 65536u
-#define EVAL_TT_MASK (EVAL_TT_SIZE - 1u)
-
+/* 768 KiB, 48-bit identity including 16 index bits. Keep the six-byte
+ * layout in sync with .ev_mg in m68k_hot.S. A zero tag is always a miss. */
 typedef struct {
-    uint16_t key16;
+    uint16_t upper;
+    uint16_t hi;
     int16_t  score;
 } EvalEntry;
 
-EvalEntry g_eval_tt[EVAL_TT_SIZE];
+#if defined(TT_TRAIL) || defined(TT_WITNESS)
+/* Reclaim the second way in the highest 10923 sets to fund 64 KiB of
+ * reversible paths. Never fold two different index bits onto one key. */
+#define SINGLE_START 54613u
+EvalEntry g_eval_tt[65536 + SINGLE_START];
+#else
+EvalEntry g_eval_tt[131072];
+#endif
+
+void eval_clear_cache(void)
+{
+    memset(g_eval_tt, 0, sizeof(g_eval_tt));
+}
 
 static int g_eval_ready = 0;
 
@@ -79,20 +94,16 @@ void eval_init_tables(void)
     kpk_lzss_decompress();
     nnue_init();
 
-    memset(g_eval_tt, 0, sizeof(g_eval_tt));
+    eval_clear_cache();
 }
 
-/* Cold path: Exact 24 KB KPK Bitbase probe */
-static H_NOINLINE Score probe_kpk(const Board *b)
+static uint32_t kpk_index(const Board *b, uint8_t strong)
 {
-    uint8_t strong = (b->pwcount[WHITE] > 0) ? WHITE : BLACK;
     uint8_t weak   = (uint8_t)(strong ^ 1u);
     uint8_t wk64   = SQ64_TBL[b->nplist[strong][0]];
     uint8_t bk64   = SQ64_TBL[b->nplist[weak][0]];
     uint8_t wp64   = SQ64_TBL[b->pwlist[strong][0]];
     uint8_t stm    = (b->side == strong) ? 0u : 1u;
-    uint32_t idx;
-    int win;
 
     if (strong == BLACK) {
         wk64 ^= 56u;
@@ -106,19 +117,47 @@ static H_NOINLINE Score probe_kpk(const Board *b)
     }
 
     {
-        uint8_t wr = (uint8_t)(wp64 >> 3);
-        uint8_t wf = (uint8_t)(wp64 & 3u);
-        uint8_t wp_idx = (uint8_t)(((wr - 1u) << 2) | wf);
-        idx = ((((uint32_t)stm << 6) | wk64) << 6) | bk64;
-        idx = idx * 24u + wp_idx;
-        win = (g_kpk_bitbase[idx >> 3] >> (idx & 7u)) & 1u;
-        if (!win) return 0;
-        {
-            Score s = (Score)(350 + (int16_t)wr * 25);
-            return (b->side == strong) ? s : (Score)(-s);
-        }
+        uint8_t wp_idx = (uint8_t)(((wp64 >> 3) - 1u) * 4u + (wp64 & 3u));
+        uint32_t kings = ((uint32_t)wk64 << 6) | bk64;
+#ifdef HERACLES_KPK_DTZ
+        return ((((uint32_t)wp_idx << 1) | stm) << 12) | kings;
+#else
+        return (((uint32_t)stm << 12) | kings) * 24u + wp_idx;
+#endif
     }
 }
+
+#ifdef HERACLES_KPK_DTZ
+int kpk_dtz(const Board *b)
+{
+    uint8_t strong = b->pwcount[WHITE] ? WHITE : BLACK;
+    int distance = g_kpk_bitbase[kpk_index(b, strong)];
+    return b->side == strong ? distance : -distance;
+}
+#endif
+
+/* Cold path: exact KPK win/draw with a heuristic preference for advanced pawns. */
+static H_NOINLINE Score probe_kpk(const Board *b)
+{
+    uint8_t strong = b->pwcount[WHITE] ? WHITE : BLACK;
+    uint32_t idx = kpk_index(b, strong);
+    Score s;
+#ifdef HERACLES_KPK_DTZ
+    if (!g_kpk_bitbase[idx]) return 0;
+#else
+    if (!((g_kpk_bitbase[idx >> 3] >> (idx & 7u)) & 1u)) return 0;
+#endif
+    s = (Score)(350 + (int16_t)REL_RANK(strong, b->pwlist[strong][0]) * 25);
+    return b->side == strong ? s : (Score)(-s);
+}
+
+#ifdef HERACLES_SMALL_WDL
+int kpk_wdl(const Board *b)
+{
+    Score score = probe_kpk(b);
+    return (score > 0) - (score < 0);
+}
+#endif
 
 static const uint8_t CMDIST64[64] = {
     6, 5, 4, 3, 3, 4, 5, 6,
@@ -304,7 +343,7 @@ Score eval_position(const Board *b)
     EvalEntry *ee;
     Score sc;
 
-    /* 0. Exact 24 KB KPK Bitbase fast path */
+    /* 0. Exact KPK bitbase */
     if (b->npcount[WHITE] == 1 && b->npcount[BLACK] == 1 &&
         (b->pwcount[WHITE] + b->pwcount[BLACK] == 1)) {
         return probe_kpk(b);
@@ -318,12 +357,30 @@ Score eval_position(const Board *b)
         }
     }
 
-    /* 1. 256 KB Eval Cache probe (~35 cycles on 68000, skips lazy NNUE update + output!) */
+    /* Probe before touching the lazy accumulator. */
     {
-        uint16_t k16 = (uint16_t)(b->hash_hi | 1u);
-        ee = &g_eval_tt[b->hash & EVAL_TT_MASK];
-        if (ee->key16 == k16) {
-            return (Score)ee->score;
+        uint16_t upper = (uint16_t)(b->hash >> 16);
+#if defined(TT_TRAIL) || defined(TT_WITNESS)
+        unsigned idx = b->hash & 65535u;
+        ee = &g_eval_tt[idx < SINGLE_START ? idx * 2 : idx + SINGLE_START];
+#elif defined(EVAL_DIRECT)
+        ee = &g_eval_tt[b->hash & 131071u];
+#else
+        ee = &g_eval_tt[2u * (b->hash & 65535u)];
+#endif
+        if (upper || b->hash_hi) {
+            if (ee->upper == upper && ee->hi == b->hash_hi) return ee->score;
+#ifndef EVAL_DIRECT
+#if defined(TT_TRAIL) || defined(TT_WITNESS)
+            if (idx < SINGLE_START)
+#endif
+            if (ee[1].upper == upper && ee[1].hi == b->hash_hi) {
+                EvalEntry hit = ee[1];
+                ee[1] = ee[0];
+                ee[0] = hit;
+                return hit.score;
+            }
+#endif
         }
 
         /* 2. 68K-NNUE evaluation (SWAR-32 lazy accumulator + zero-multiply SCReLU RAM-LUT) */
@@ -336,7 +393,14 @@ Score eval_position(const Board *b)
             sc = (b->side == WHITE) ? (Score)sc_w : (Score)(-sc_w);
         }
 
-        ee->key16 = k16;
+#ifndef EVAL_DIRECT
+#if defined(TT_TRAIL) || defined(TT_WITNESS)
+        if (idx < SINGLE_START)
+#endif
+        ee[1] = ee[0];
+#endif
+        ee->upper = upper;
+        ee->hi = b->hash_hi;
         ee->score = (int16_t)sc;
         return sc;
     }

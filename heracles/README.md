@@ -1,5 +1,7 @@
 # Heracles 3.2 — 68K-NNUE Chess Engine for the 1987 Macintosh Plus
 
+**Development status:** The release figures below describe archived 3.2. The current source builds the repaired `Bsafe` control by default. [Build and check `SprintAD`](trials/README.md), the repaired optimization reference, or read the [architecture trial results](../reports/Heracles%20architecture%20trials.md). The [discovery experiments](discovery/README.md) produced a [development disk](discovery/reproduce.md#build-the-selected-disk-in-a-new-root), `d63-D`, that saves 10.4–12.0% of fixed-work search time over `SprintAD` in Max Plus. The playing trials have not qualified a replacement for 3.2.
+
 **Heracles 3.2** is a from-scratch C + MC68000 assembly neural-network chess engine built with [Retro68](https://github.com/autc04/Retro68) for the **1987 Macintosh Plus** (7.8336 MHz Motorola MC68000, no CPU cache, no barrel shifter, 70-cycle `MULS`, 4 MB flat RAM, 512×342 1-bit monochrome display, booting from a single 800 KB floppy disk).
 
 Heracles uses **68K-NNUE**: a multiply-free, SWAR-32 packed accumulator architecture with interleaved pair RAM-LUT SCReLU output layers (`NE_PAIR_Q128`), Stockfish 19 + Patricia 5.1 averaged multi-teacher training, and hand-written MC68000 assembly hot kernels. Version 3.2 speeds up the search with smaller undo records, register-cached Zobrist updates, fused move application and check detection, and a tighter repetition scan. It scores **2356 FIDE** over 48 games at authentic 40/2, and the six-position 68000 benchmark rises from **582 to 598 nodes/s** with identical moves, scores, depths, and node counts.
@@ -82,7 +84,7 @@ Because the calibrated FIDE anchor scale compresses computer-vs-computer Elo by 
 - **Real-68000 Perft:** `9/9` passed (including Kiwipete d3 `97862`, Pos3 d4 `43238`, Pos5 d3 `62379`, Pos6 d3 `89890`)
 - **68000 vs x86-64 C Depth-5 Bit-Exactness:** `10/10` exact matches (identical bestmove, node count, and score across `NE_PAIR_Q128` asm vs C)
 - **68000 Opening Book:** `7/7` instant `0`-node / `0`-tick hits
-- **Mac Plus Memory & Floppy Budget:** `TT = 2,048 KB` (262,144 entries) + `256 KB` Eval Cache + `192 KB` `QA=128` Interleaved Pair RAM-LUT + `55 KB` L0 weights inside 4 MB RAM; `Heracles` application = **`147,222 bytes`** with **`158,208 bytes` free** on the self-booting 800 KB System 6.0.8 floppy (`heracles_boot_800k.dc42` checksum `0xCBA96CB4`)!
+- **Mac Plus Memory & Floppy Budget:** `TT = 2,048 KB` (262,144 entries) + `256 KB` Eval Cache + `192 KB` `QA=128` Interleaved Pair RAM-LUT + `55 KB` L0 weights inside 4 MB RAM. The bare 800 KB System 6.0.8 image has **158,208 bytes** available for the app; the `v3.1_800k.dsk` release has **8,704 bytes** free with Heracles installed.
 
 ---
 
@@ -111,7 +113,7 @@ Because the calibrated FIDE anchor scale compresses computer-vs-computer Elo by 
 Build outputs in `heracles/build/`:
 - **`heracles_boot_800k.dc42`** (819,284 bytes) — **Self-booting 800 KB minimal System 6.0.8 + Heracles 3.2** in Apple Disk Copy 4.2 format (recommended for writing on the LC III)
 - **`heracles_boot_800k.dsk`** (819,200 bytes) — Raw 800 KB HFS image with the same contents
-- **`Heracles.bin`** (149,248 bytes) — Standalone MacBinary II application (with **158,208 bytes free** on the self-booting 800 KB floppy; Disk Copy 4.2 checksum `0xF296F371`)
+- **`Heracles.bin`** (149,248 bytes) — Standalone MacBinary II application. The bootable 3.2 image has **7,680 bytes** free with the app installed (Disk Copy 4.2 checksum `0xF296F371`).
 
 ### Steps (Linux -> 1.44 MB Floppy -> Mac LC III -> 800 KB Floppy -> Mac Plus)
 1. Copy `heracles/build/heracles_boot_800k.dc42` onto a standard **1.44 MB DOS/FAT floppy** (ensure Disk Copy 4.2 is available on the LC III).

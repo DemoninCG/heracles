@@ -55,7 +55,11 @@ static char     g_status_str[48] = "Ready (White to move)";
 /* RAM Mailbox for Max Plus headless evaluation (volatile so compiler keeps accesses) */
 volatile HeraclesMailbox g_mailbox = {
     { 'H', 'R', 'C', '1', 'M', 'A', 'I', 'L' },
+#ifdef HERACLES_TIMING
+    2,
+#else
     1,
+#endif
     MB_CMD_IDLE,
     MB_ST_READY,
     0, 0, 0, 0,
@@ -374,17 +378,27 @@ static void update_status_text(void)
         } else {
             strcpy(g_status_str, "Stalemate! Draw");
         }
-    } else if (is_repetition_or_fifty(&g_board)) {
-        strcpy(g_status_str, "Draw (50-move / rep)");
+    } else if (game_draw_automatic(&g_board)) {
+        strcpy(g_status_str, "Draw (75-move / rep)");
+    } else if (game_draw_claimable(&g_board)) {
+        strcpy(g_status_str, "Draw claim available");
     } else {
         strcpy(g_status_str, (g_board.side == WHITE) ? "White to move" : "Black to move");
     }
 }
 
+static int ui_search(void)
+{
+#ifdef HERACLES_TIMING
+    if (g_mailbox.trial[0] & 1) return 1;
+#endif
+    return g_mailbox.cmd == MB_CMD_IDLE;
+}
+
 static int mac_poll_abort(void)
 {
     EventRecord ev;
-    if (g_mailbox.cmd != MB_CMD_IDLE) return 0; /* headless mailbox runs uninterrupted */
+    if (!ui_search()) return 0;
     if (EventAvail(keyDownMask | mDownMask, &ev)) {
         if (ev.what == keyDown) {
             char c = (char)(ev.message & charCodeMask);
@@ -406,7 +420,7 @@ static void mac_info_cb(int depth, Score score, uint32_t nodes,
     g_last_nodes = nodes;
     g_last_ticks = elapsed_ticks;
     move_to_str(best_move, g_last_move_str);
-    if (g_mailbox.cmd == MB_CMD_IDLE) {
+    if (ui_search()) {
         draw_panel();
     }
 }
@@ -435,9 +449,9 @@ static void engine_think_and_play(void)
     static const uint32_t fixed_s[5] = { 1u, 3u, 5u, 15u, 30u };
     SearchLimits lim;
     SearchResult res;
-    Undo u;
     int side = g_board.side;
 
+    if (game_draw_automatic(&g_board)) return;
     g_thinking = 1;
     g_abort_req = 0;
     strcpy(g_status_str, "Thinking...");
@@ -484,7 +498,7 @@ static void engine_think_and_play(void)
         if (res.from_book) {
             append_str(g_last_move_str + strlen(g_last_move_str), " bk");
         }
-        make_move(&g_board, res.best_move, &u);
+        play_game_move(&g_board, res.best_move);
     }
 
     g_thinking = 0;
@@ -551,11 +565,10 @@ static void handle_mailbox(void)
     } else if (cmd == MB_CMD_PLAY_MOVE) {
         char mstr[8];
         HMove m;
-        Undo u;
         memcpy(mstr, (const void *)g_mailbox.move_str, 8);
         mstr[7] = '\0';
         m = move_from_str(&g_board, mstr);
-        if (m != MV_NONE && make_move(&g_board, m, &u)) {
+        if (m != MV_NONE && play_game_move(&g_board, m)) {
             board_to_fen(&g_board, (char *)g_mailbox.fen, sizeof(g_mailbox.fen));
             g_mailbox.status = MB_ST_DONE;
         } else {
@@ -565,6 +578,15 @@ static void handle_mailbox(void)
         SearchLimits lim;
         SearchResult res;
         char mbuf[8];
+#ifdef NODE_VIEW
+        extern uint32_t view_start;
+        extern int16_t view_data[][16];
+        memcpy(&view_start, (const void *)g_mailbox.pad, 4);
+        *(volatile uint32_t *)(g_mailbox.pad + 4) = (uint32_t)view_data;
+#endif
+#ifdef HERACLES_TIMING
+        uint32_t begin = mac_ticks();
+#endif
         memset(&lim, 0, sizeof(lim));
         lim.max_depth  = (int)g_mailbox.arg_depth;
         lim.soft_ticks = g_mailbox.arg_soft_ticks;
@@ -578,6 +600,14 @@ static void handle_mailbox(void)
         }
         lim.ticks_fn   = mac_ticks;
 
+#ifdef HERACLES_TIMING
+        if (ui_search()) {
+            g_abort_req = 0;
+            lim.info_fn = mac_info_cb;
+            lim.poll_fn = mac_poll_abort;
+            draw_panel();
+        }
+#endif
         search_go(&g_board, &lim, &res);
         move_to_str(res.best_move, mbuf);
 
@@ -587,6 +617,16 @@ static void handle_mailbox(void)
         g_mailbox.out_nodes     = res.nodes;
         g_mailbox.out_ticks     = res.elapsed_ticks;
         memcpy((void *)g_mailbox.move_str, mbuf, 8);
+#ifdef HERACLES_TIMING
+        if (ui_search()) draw_board();
+        g_mailbox.trial[1] = lim.soft_ticks;
+        g_mailbox.trial[2] = lim.hard_ticks;
+        g_mailbox.trial[3] = res.stop_reason;
+        g_mailbox.trial[4] = res.chosen_depth;
+        g_mailbox.trial[5] = res.completed_move;
+        g_mailbox.trial[6] = res.completed_nodes;
+        g_mailbox.trial[7] = mac_ticks() - begin;
+#endif
         g_mailbox.status = MB_ST_DONE;
     } else if (cmd == MB_CMD_PERFT) {
         uint32_t t0 = mac_ticks();
@@ -614,6 +654,7 @@ static void handle_click(Point pt)
     /* Check board click */
     if (pt.h >= BRD_X && pt.h < BRD_X + BRD_SZ &&
         pt.v >= BRD_Y && pt.v < BRD_Y + BRD_SZ) {
+        if (game_draw_automatic(&g_board)) return;
         int col = (pt.h - BRD_X) / SQ_SZ;
         int row = (pt.v - BRD_Y) / SQ_SZ;
         int bf = g_flipped ? (7 - col) : col;
@@ -645,14 +686,13 @@ static void handle_click(Point pt)
                 }
             }
             if (chosen != MV_NONE) {
-                Undo u;
                 move_to_str(chosen, g_last_move_str);
-                make_move(&g_board, chosen, &u);
+                play_game_move(&g_board, chosen);
                 g_sel_sq = -1;
                 update_status_text();
                 draw_board();
                 /* Auto-reply if game not over */
-                if (movegen_legal(&g_board, legal) > 0 && !is_repetition_or_fifty(&g_board)) {
+                if (movegen_legal(&g_board, legal) > 0 && !game_draw_claimable(&g_board)) {
                     engine_think_and_play();
                 }
             } else {
@@ -708,13 +748,9 @@ static int handle_menu(long choice)
 
 static void init_tt_mac(void)
 {
-    /* Allocate largest power-of-2 TT up to 2 MB that fits comfortably in heap */
+    /* 64K two-way buckets. The other 512 KiB now goes to the eval cache. */
     static const uint32_t sizes[] = {
-        2u * 1024u * 1024u,
-        1u * 1024u * 1024u,
-        512u * 1024u,
-        256u * 1024u,
-        128u * 1024u
+        1536u * 1024u, 768u * 1024u, 384u * 1024u, 192u * 1024u, 96u * 1024u
     };
     int i;
     for (i = 0; i < 5; i++) {
@@ -762,7 +798,7 @@ int main(void)
         DrawMenuBar();
     }
 
-    /* Initialize chess engine tables & 2 MB Transposition Table */
+    /* Initialize chess engine tables and allocate the TT. */
     board_init_tables();
     book_seed(mac_ticks() ^ 0x5A3C9E17u);
     init_tt_mac();

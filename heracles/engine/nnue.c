@@ -37,7 +37,7 @@ static int32_t  g_nnue_w0_ext[NNUE_N_KB][NNUE_N_ROWS][64][NNUE_H2];
 
 /* Compact SWAR-32 L0 weights in RAM: [12 piece types][64 squares][NNUE_H2]
  * (48 KB for H=32, 72 KB for H=48 — saves 80-120 KB vs [16][128] with ZERO extra cycles!).
- * Pre-doubled (2*w) so accumulator values are even byte offsets 0,2,...,126 into OUT_LUT! */
+ * Pre-scaled by the LUT stride: 4*w in QA128, 2*w in QA64. */
 static int32_t  g_nnue_w0[12][64][NNUE_H2];
 uint8_t        *g_nnue_wrow[16];
 uint16_t        g_nnue_sqoff[128];
@@ -46,7 +46,8 @@ static int32_t  g_nnue_b0[NNUE_H2];
 #define W0_PTR(pc, sq) ((const int32_t *)(g_nnue_wrow[(pc)] + g_nnue_sqoff[(sq)]))
 
 /* Zero-multiply SCReLU output LUT in RAM:
- * Unipolar: [bucket][neuron 0..2H-1][64] (q = 0..63)
+ * QA128:    [bucket][packed pair][128][low/high] (q = 0..127)
+ * QA64:     [bucket][neuron 0..2H-1][64] (q = 0..63)
  * Bipolar:  [bucket][neuron 0..2H-1][128] (q = -64..+63 centered at index 64) */
 #if NNUE_BIPOLAR
 static int16_t        g_nnue_lut[NNUE_N_BUCKETS][2 * NNUE_H][128];
@@ -227,8 +228,8 @@ void nnue_init(void)
             for (j = 0; j < NNUE_H2; j++) {
 #if NNUE_QA128
                 /* Pre-quadrupled (4*w) so acc values are 4-byte offsets 0,4,...,508 into interleaved pair LUT! */
-                int16_t lo = (int16_t)(NNUE_DEC_W(&hd) << 2);
-                int16_t hi = (int16_t)(NNUE_DEC_W(&hd) << 2);
+                int16_t lo = (int16_t)(NNUE_DEC_W(&hd) * 4);
+                int16_t hi = (int16_t)(NNUE_DEC_W(&hd) * 4);
 #else
                 int16_t lo = (int16_t)(NNUE_DEC_W(&hd) << 1);
                 int16_t hi = (int16_t)(NNUE_DEC_W(&hd) << 1);
@@ -241,8 +242,8 @@ void nnue_init(void)
 
     for (j = 0; j < NNUE_H2; j++) {
 #if NNUE_QA128
-        int16_t lo = (int16_t)(NNUE_B0[j * 2] << 2);
-        int16_t hi = (int16_t)(NNUE_B0[j * 2 + 1] << 2);
+        int16_t lo = (int16_t)(NNUE_B0[j * 2] * 4);
+        int16_t hi = (int16_t)(NNUE_B0[j * 2 + 1] * 4);
 #else
         int16_t lo = (int16_t)(NNUE_B0[j * 2] << 1);
         int16_t hi = (int16_t)(NNUE_B0[j * 2 + 1] << 1);
@@ -260,6 +261,17 @@ void nnue_init(void)
             int ph = n & 1;
             for (q = 0; q < 128; q++) {
                 int32_t num = w1 * (int32_t)(q * q);
+#ifdef NNUE_RESIDUAL
+                /* Four signed bends in output sixteenths. Virtual end
+                 * knots at 0 and 128 are zero. Round the total only once. */
+                const int8_t *d = NNUE_RESIDUAL + (b * 2 * NNUE_H + n) * 4;
+                int left = q < 32 ? (q >> 4) : (1 + (q >> 5));
+                int h = q < 32 ? 16 : 32;
+                int t = q & (h - 1);
+                int32_t p = (h - t) * (left ? d[left - 1] : 0) +
+                            t * (left < 4 ? d[left] : 0);
+                num += p * (q < 32 ? 1024 : 512);
+#endif
                 int32_t val = (num >= 0) ? ((num + 8192) >> 14) : -((-num + 8192) >> 14);
                 g_nnue_lut[b][pk][q][ph] = (int16_t)val;
             }
