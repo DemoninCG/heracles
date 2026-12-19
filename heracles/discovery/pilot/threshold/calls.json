@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "discovery/pilot/threshold.md": "47c7b519455c908eabaac121a4237837015aca777d6a70798784b430be20506b",
+    "discovery/pilot/parcel/result.json": "82ee0729954bf84f73f90f7b8d3b0f2c3f567b6df1fe5b3956bc434afcf94e20",
+    "discovery/pilot/parcel/B-trace.json": "dda329fb1a8432c380be701edb08d5b88f5cb44eee07e3fd44bd7862414f4dac",
+    "discovery/threshold_write.py": "03052dfc0d428ce95c3ec68e832cdc3d64557d7621287a9d92308fe6a3e6d354",
+    "discovery/round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051",
+    "discovery/audit.py": "e956fec5edf1d800676e921e7111283100c6a4cf072998a944b0456bf994d5c7",
+    "discovery/edge_write.py": "39117fbf93f077ed6fec6df7975cc6f46f5b5b146a7588d4857936f4173fd1ac"
+  },
+  "calls": {
+    "F.txt": "2a3c5519304f41ae3516711b7217be59e0124b5e647028e35eb1e7ecb02e97b5",
+    "LF.json": "d81f4fac5f6d0be9ae4356ec2b6ae7ee6c27d49b44610745e4ca6b48670e4a53",
+    "Lplus.json": "6ec777cfc9b6588733dddfbfdede0dd90a65e1e202eb7e03c2b930f26c8e7bc2",
+    "SF.json": "61c2994192ad58f5eb4bbb3726bb64647989173426e5089a6578d85e0c012c50",
+    "Splus.json": "6d8a3f8714cd6b401cd791178a5f255f5f4a2b2c92838967212047bbf2e846f9",
+    "manifest.json": "89eb3ff5047b7faf5e986b752e4f168f55c4ae368cfa98c25168efe80c9741c7",
+    "plus.txt": "0036b35a06170efd08c556ab13d219fd00489006c99ff6de091831a9abf64e81"
+  },
+  "bytes": 10298,
+  "seconds": 109.202,
+  "errors": []
+}

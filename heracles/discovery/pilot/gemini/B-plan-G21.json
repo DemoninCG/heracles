@@ -1,0 +1,157 @@
+{
+  "calls": [
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible plan choices:\np7: Return legality and child check together. Reuse decoded fields after the own-king filter and keep a boolean entry for other callers.\np3: Reorder the undo record, copying the same fields in fewer grouped moves.\np1: Place the running hash in D1:D2 through promotion and castling calls, write once on success.\np9: Drop capture-list restoration indices by appending the captured piece on rollback.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "922d05cdb8cdc7fcf382d630f1fc2ff4d9ecb25229e120d9d1566d55f1bbd81d",
+        "input_bytes": 1059,
+        "started": "2026-12-17T00:54:52.569701+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p7",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.5821344603391804
+            },
+            {
+              "value": "p3",
+              "probability": 0.1621547123636811
+            },
+            {
+              "value": "p1",
+              "probability": 0.1638259854776952
+            },
+            {
+              "value": "p9",
+              "probability": 0.051209495595449135
+            },
+            {
+              "value": "STOP",
+              "probability": 0.04067534622399417
+            }
+          ],
+          "confidence": 0.5821344603391804
+        },
+        "usd": 2.66e-05,
+        "tokens": {
+          "input": 266,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p7",
+        "seconds": 0.463
+      }
+    },
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible plan choices:\np7: Return legality and child check together. Reuse decoded fields after the own-king filter and keep a boolean entry for other callers.\np3: Reorder the undo record, copying the same fields in fewer grouped moves.\np1: Place the running hash in D1:D2 through promotion and castling calls, write once on success.\np9: Drop capture-list restoration indices by appending the captured piece on rollback.\nProbe p7: The filter overwrites from and to on some paths. Recover from the preserved move, read the final piece, handle special moves and keep the full scan on possible hits.",
+      "legal": [
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "1877c5f2b1a6f1b9473dadbd35d73465c2abfe168e95b31c7b572ee54841cb65",
+        "input_bytes": 1219,
+        "started": "2026-12-17T00:54:53.032518+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p1",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.36119930894292424
+            },
+            {
+              "value": "p1",
+              "probability": 0.3745398039775582
+            },
+            {
+              "value": "p9",
+              "probability": 0.145917673015949
+            },
+            {
+              "value": "STOP",
+              "probability": 0.11834321406356854
+            }
+          ],
+          "confidence": 0.3745398039775582
+        },
+        "usd": 2.99e-05,
+        "tokens": {
+          "input": 299,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google",
+        "text": "p1",
+        "seconds": 0.544
+      }
+    },
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible plan choices:\np7: Return legality and child check together. Reuse decoded fields after the own-king filter and keep a boolean entry for other callers.\np3: Reorder the undo record, copying the same fields in fewer grouped moves.\np1: Place the running hash in D1:D2 through promotion and castling calls, write once on success.\np9: Drop capture-list restoration indices by appending the captured piece on rollback.\nProbe p7: The filter overwrites from and to on some paths. Recover from the preserved move, read the final piece, handle special moves and keep the full scan on possible hits.\nProbe p1: Those C helpers modify the board key and can overwrite both registers. A quiet promotion loses a key delta.",
+      "legal": [
+        "p7",
+        "p1",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "0b361e34d0eb05e80d04edc588ecb396d164802b517377af2c6e97a4446dd672",
+        "input_bytes": 1307,
+        "started": "2026-12-17T00:54:53.576866+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p7",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.7337946640227316
+            },
+            {
+              "value": "p1",
+              "probability": 0.02230718524148026
+            },
+            {
+              "value": "STOP",
+              "probability": 0.2438981507357881
+            }
+          ],
+          "confidence": 0.7337946640227316
+        },
+        "usd": 3.15e-05,
+        "tokens": {
+          "input": 315,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p7",
+        "seconds": 0.576
+      }
+    }
+  ],
+  "seen": [
+    0,
+    1
+  ],
+  "nominee": 0,
+  "status": "ok"
+}

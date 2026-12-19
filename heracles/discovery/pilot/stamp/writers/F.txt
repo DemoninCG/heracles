@@ -1,0 +1,40 @@
+Invent one exact coupled speedup for a chess cache writer and
+its callers. No tools. Stock big-endian MC68000. C plus hand assembly.
+Five scratch registers D0-D2, A0-A1. No scaled indexing. Can change
+internal call and temporary representations. No new allocations,
+no change to resident bytes, replacement or search. Hot routine saves
+five more registers and costs 574 bytes; can grow by 256. Four million
+writes. Search also probes the same key before recursive calls which
+can mutate ANY slot, even that same key. Probes cannot change the table.
+
+The entire table is zeroed at initialization or clear. No other
+transitions except these writes. Array of two-way buckets. On a
+null base do nothing. Board contains halfmove U8 at +439, hash U32
+at +440, hi U16 at +444, gamePly U16 +454, start U16 +3528. Index =
+hash & global mask (2^k-1, k<=16), key = (hash & 0xffff0000)|hi.
+All keys including zero possible. Each way in order: key U32, move U16,
+score I16, depth I8, tag U8, proof U16. Flag = tag&3; zero flag means
+empty; age = tag>>2. Current global age 0..63 wraps without clearing.
+Arguments: board pointer, move U16 (zero means no move), score I16
+[-30000,30000], depth int 0..64, flag U8 1..3, ply int 0..62. Q calls
+use depth zero with flag 1 or 2; AB positive depths, all flags.
+
+* Find first nonempty key match. On match, use stored move if
+  incoming move is zero. If current age equals stored age and
+  stored depth > incoming depth + (incoming flag==1 ? 0 : 2),
+  write that resulting move alone and return. Else overwrite this way.
+* No match: select first empty way, else if exactly one way has age
+  different from current take that one, else take shallower (ties way 0).
+* Full write: key, resulting move, score adjusted by +ply if >28872,
+  by -ply if <-28872, depth, tag=(current age<<2)|flag, proof as follows:
+  take global U16 proofs[ply]. If >0xf001 and halfmove==0, set 0xf001.
+  If start>gamePly replace with 0xf200+halfmove. Finally if mask<65535
+  or halfmove>=100 replace with 0xffff.
+
+Work backward from what later readers and writers observe. Which
+intermediate distinctions can be dropped while producing byte-identical
+buckets, including both ways in order, after every write?
+
+Give precise dataflow or pseudocode, why correct at the boundaries,
+what work it removes including at the caller and one discriminating
+test. Up to 500 words. No general tuning list or policy changes.

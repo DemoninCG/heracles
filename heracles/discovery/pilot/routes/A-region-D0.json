@@ -1,0 +1,151 @@
+{
+  "calls": [
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible region choices:\np7: Final bias and rounding (11.22% readout): tune the last rounding rule.\np3: Endgame scaling: change the factor applied after scoring.\np1: Accumulator update (7.95% PC): replace sums by clipped running totals.\np9: Input export and boot representation: change the grid used before addition, then adapt the readout.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "D",
+        "request_sha": "1fc02e8177b59558d935ee6b858b55cc13d92ffe8419332cbb0b0358914793a4",
+        "input_bytes": 970,
+        "started": "2026-12-17T00:50:03.927592+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p7",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.41
+            },
+            {
+              "value": "p3",
+              "probability": 0.07
+            },
+            {
+              "value": "p1",
+              "probability": 0.21
+            },
+            {
+              "value": "p9",
+              "probability": 0.23
+            },
+            {
+              "value": "STOP",
+              "probability": 0.08
+            }
+          ],
+          "confidence": 0.26
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 477,
+          "output": 57
+        },
+        "text": "p7",
+        "seconds": 0.641
+      }
+    },
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible region choices:\np7: Final bias and rounding (11.22% readout): tune the last rounding rule.\np3: Endgame scaling: change the factor applied after scoring.\np1: Accumulator update (7.95% PC): replace sums by clipped running totals.\np9: Input export and boot representation: change the grid used before addition, then adapt the readout.\nProbe p7: Arithmetic shift rounds negative totals down. A half-unit correction is feasible; error benefit unknown.",
+      "legal": [
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "D",
+        "request_sha": "6d4d9db437be6906b78107ae4bba6c65430e6b542d3de1c51ab0bc2290ea9d82",
+        "input_bytes": 1069,
+        "started": "2026-12-17T00:50:04.568965+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p1",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.16
+            },
+            {
+              "value": "p1",
+              "probability": 0.33
+            },
+            {
+              "value": "p9",
+              "probability": 0.29
+            },
+            {
+              "value": "STOP",
+              "probability": 0.22
+            }
+          ],
+          "confidence": 0.11
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 492,
+          "output": 49
+        },
+        "text": "p1",
+        "seconds": 0.502
+      }
+    },
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible region choices:\np7: Final bias and rounding (11.22% readout): tune the last rounding rule.\np3: Endgame scaling: change the factor applied after scoring.\np1: Accumulator update (7.95% PC): replace sums by clipped running totals.\np9: Input export and boot representation: change the grid used before addition, then adapt the readout.\nProbe p7: Arithmetic shift rounds negative totals down. A half-unit correction is feasible; error benefit unknown.\nProbe p1: With clip at 63, 70 then -10 gives 60, but clipping at each step gives 53. No recovery data.",
+      "legal": [
+        "p7",
+        "p1",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "D",
+        "request_sha": "72cb4cc35d46e0a0899ffc4a7eafcab394ac893dc489c9e8333928291d1b6b64",
+        "input_bytes": 1142,
+        "started": "2026-12-17T00:50:05.071329+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p7",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.65
+            },
+            {
+              "value": "p1",
+              "probability": 0.03
+            },
+            {
+              "value": "STOP",
+              "probability": 0.32
+            }
+          ],
+          "confidence": 0.48
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 520,
+          "output": 41
+        },
+        "text": "p7",
+        "seconds": 0.73
+      }
+    }
+  ],
+  "seen": [
+    1,
+    0
+  ],
+  "nominee": 1,
+  "status": "ok"
+}

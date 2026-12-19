@@ -1,0 +1,125 @@
+--- round.py
++++ round.py
+@@ -9,13 +9,12 @@
+ import subprocess
+ import time
+ 
+-from packets import HERE, packet
++from packets import CONTROL, HERE, packet
+ from slates import GOALS, SLATES
+ 
+ MODELS = {"S": dict(providerID="openai", id="gpt-6.2-sol", variant="medium"),
+           "L": dict(providerID="openai", id="gpt-6.3-astra", variant="medium"),
+-          "D": dict(providerID="opencode", id="jev-1.13-free"),
+-          "G2": dict(providerID="openrouter", id="google/gemini-decision-2")}
++          "D": dict(providerID="opencode", id="jev-1.13-free")}
+ PICK = "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early."
+ NOMINATE = "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan."
+ 
+@@ -41,7 +40,7 @@
+ def generate(arm, text, choices=None, instruction=""):
+     """One-shot requests only. No agent, prior messages, hidden context or code execution."""
+     body = dict(model=MODELS[arm])
+-    if arm in ("D", "G2"):
++    if arm == "D":
+         method = "decisions"
+         body.update(input=[dict(type="text", text=text)],
+                     questions=[dict(name="pick", type="choice", instructions=instruction,
+@@ -61,11 +60,9 @@
+         if r.returncode:
+             raise ValueError(f"client status {r.returncode}: {(r.stdout or r.stderr)[:240]}")
+         data = json.loads(r.stdout)["data"]
+-        if method == "decisions":
++        if arm == "D":
+             answer, = data["answers"]
+             log.update(answer=answer, usd=data.get("cost"), tokens=data.get("tokens"))
+-            native = data.get("native", {}).get(body["model"]["providerID"], {})
+-            log.update(served=native.get("model"), provider=native.get("provider"))
+             choice = answer["choice"]
+         else:
+             choice = data["text"].strip()
+@@ -144,10 +141,10 @@
+                 nominee=None if pick == "STOP" else options[pick], status="ok")
+ 
+ 
+-def routes(dst, arms):
++def routes(dst):
+     start(dst, "Desk probes; one location and one plan menu per historical case.",
+-          dict(slates=SLATES, goals=GOALS, prior=PRIOR, arms=arms))
+-    jobs = [(n, i, a) for i in range(2) for n in SLATES for a in arms]
++          dict(slates=SLATES, goals=GOALS, prior=PRIOR))
++    jobs = [(n, i, a) for i in range(2) for n in SLATES for a in "DL"]
+ 
+     def run(job):
+         n, i, a = job
+@@ -164,10 +161,10 @@
+ 
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("trial", choices=["free", "assigned", "routes", "gemini"])
++    parser.add_argument("trial", choices=["free", "assigned", "routes"])
+     parser.add_argument("destination", type=Path)
+     args = parser.parse_args()
+-    if args.trial in ("routes", "gemini"):
+-        routes(args.destination, ["G2"] if args.trial == "gemini" else ["D", "L"])
++    if args.trial == "routes":
++        routes(args.destination)
+     else:
+         authors(args.destination, args.trial == "free")
+--- repair.py
++++ repair.py
+@@ -65,7 +65,7 @@
+     return sizes
+ 
+ 
+-def branch(case, order, model):
++def branch(case, order):
+     plans = PLANS[case]
+     ids = dict(zip(["p7", "p3", "p1", "p9"], ((1, 3, 0, 2), (0, 2, 1, 3))[order]))
+     menu = [GOAL[case], "Possible plan choices:"]+[f"{k}: {plans[i][0]}" for k, i in ids.items()]
+@@ -73,7 +73,7 @@
+     def ask(seen, question, final=False):
+         state = "\n".join(menu+[f"Probe {k}: {plans[ids[k]][1]}" for k in seen])
+         legal = [k for k in ids if (k in seen) == final]+["STOP"]
+-        response = generate(model, state, legal, question)
++        response = generate("D", state, legal, question)
+         return dict(state=state, legal=legal, question=question, response=response)
+ 
+     first = ask([], PICK)
+@@ -96,12 +96,12 @@
+     return record
+ 
+ 
+-def run(dst, model):
++def run(dst):
+     start(dst, "D02. See pilot/repair.md", dict(revisions=REVISIONS, goals=GOAL, plans=PLANS,
+-                                               intervention=DELTA, rice_bytes=desk(), model=model))
++                                               intervention=DELTA, rice_bytes=desk()))
+     def job(pair):
+         case, order = pair
+-        data = branch(case, order, model)
++        data = branch(case, order)
+         save(dst/f"{case}{order}.json", data)
+         for arm in ("D", "D+"):
+             row = data.get(arm, {})
+@@ -111,4 +111,4 @@
+ 
+ 
+ if __name__ == "__main__":
+-    run(Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "D")
++    run(Path(sys.argv[1]))
+--- score.py
++++ score.py
+@@ -44,10 +44,10 @@
+ 
+ def routes(dst):
+     config = load(dst/"manifest.json")["inputs"]
+-    for arm in ["uniform", "H", *config.get("arms", ["D", "L"])]:
++    for arm in ["uniform", "H", "D", "L"]:
+         total, calls, flips = Counter(), [], 0
+         for name, items in config["slates"].items():
+-            if arm not in ("uniform", "H"):
++            if arm in ("D", "L"):
+                 nominees = []
+                 for order in range(2):
+                     data = load(dst/f"{name}-{arm}{order}.json")

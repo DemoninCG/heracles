@@ -1,0 +1,35 @@
+{
+  "name": "d40-SF",
+  "uci": "c88944ef355eb852a585bc58c3f65eb9be8f0fd3e54623ee078130f4e62cce0e",
+  "disk": "7547d6c1773385035f13859db9969c875692127e03133e347d1e7556059d10b5",
+  "free": 4608,
+  "application": "ffba9eb6e42f84d3aa717f14f763d97655263c8be7324adecf521443357f9913",
+  "elf": "2e123d4d19cf244bd1f6a7eca4f009d76b35af1d550666da56849a8707dc98b8",
+  "asm": "6f926db702348109772079897288c6484cbeea1cb6b7c43420695a5fa34f01b8",
+  "header": "cdb596dbee08ee59b452f49c1a29a15f06468c5cb095c113318fc051a5515deb",
+  "changes": {
+    "heracles/engine/search.c": "d44dadf8cc9666b1c1821b9a826097a8eb105169f6c48a095a7d018df778f2c8",
+    "heracles/mac/m68k_hot.S": "6f926db702348109772079897288c6484cbeea1cb6b7c43420695a5fa34f01b8"
+  },
+  "inputs": {
+    "discovery/threshold_build.py": "0c6ec25f27c2c80ba4bf84351fa5a9458da1a75dd4bb4e0f5910ab32587b2eb8",
+    "discovery/parcel_build.py": "1a1ea0769811eea80946efccf2e876673e353b025370ec80bffb9719ec2af8a1",
+    "discovery/spool_build.py": "95b83bd1eb894c50038280b63abb7c94c09ca0e6f2e499368929b82fb6f86b4a",
+    "trials/build.py": "c651723a9eeef1326699e8b5c6fb33f410e54b0874a432c74366c84c6598b95c",
+    "discovery/pilot/threshold/wires.json": "346b66488bbe1d5a8bb8247c7448580ad25f326fb9d736aff0d9ba946ec4b340",
+    "discovery/pilot/spool/build.json": "4e3cb9610e2c9b92867bac6ce68269dc7706b97198d0cc5936a13c0409d09448",
+    "discovery/pilot/parcel/result.json": "82ee0729954bf84f73f90f7b8d3b0f2c3f567b6df1fe5b3956bc434afcf94e20"
+  },
+  "slot": "SF",
+  "wire": {
+    "ab": "BAZpdin",
+    "q": "BAZpM",
+    "offset": 14,
+    "modes": [
+      0,
+      1,
+      2
+    ]
+  },
+  "seconds": 5.831
+}

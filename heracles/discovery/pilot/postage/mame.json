@@ -1,0 +1,106 @@
+{
+  "manifest": {
+    "tag": "P-mame",
+    "arm": "d56-P",
+    "disk": "d41539f36a7fabdbcd44afec05dab754156389029e5559386ef764a3f28fd273",
+    "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "executable": "f9a7b566ec6c146ff20f8f79140d99bb30bff4a14890170092a208e568f27267",
+    "args": [
+      "macplus",
+      "-noreadconfig",
+      "-video",
+      "none",
+      "-sound",
+      "none",
+      "-skip_gameinfo",
+      "-nothrottle",
+      "-rompath",
+      ".",
+      "-ram",
+      "4M",
+      "-bios",
+      "v3",
+      "-kbd",
+      "",
+      "-flop1",
+      "mac.dsk",
+      "-autoboot_script",
+      "cross.lua",
+      "-seconds_to_run",
+      "5000"
+    ],
+    "settle": 120,
+    "bank": 790784,
+    "files": {
+      "cross.md": "fa4fe8f0c0c89c9076de657488066525c4d68ed63008f13d9fc06372a9381b25",
+      "cross.py": "14f5c2c819f1749c09ac167eb8f5e198aeb8bdc15021e796180d9f2909176f43",
+      "cross.lua": "f8b3ef61b7ad38458a2f8605794065d60540801a60a9e5d0f689ace3c0202946",
+      "Q-jit.json": "d4adf2ada13b5f8d829beafb575c22b9ff403b0b4d017c9ee0cbcd7563acf463",
+      "result.json": "fb89aaaa2754c68f0ce78ffdff7cd3cee4c515aba02d62680a02e9211eb5ba46",
+      "SprintAD.json": "b46e71ec3195fc2d11ce964731fffa42ef5ea12e54b22111bdc06d4febd81426",
+      "late.json": "1eceb72999d965c5829442222bb722b01825a5a00894e3748e5deee8d9280830",
+      "reference.py": "75cee3dabd86dd8a05b1a3f01d3a226a7816992651974bfc515cd180c94075ca",
+      "mac_driver.py": "0154e575b95e72c82453bec42500b3383ac75cab3d1d5715f5defb8b91232f7f",
+      "edge_result.py": "31d4ef8890347b6b58b407da6c4ff290865600d79b6bccfa431ea0892f1bc8bd"
+    },
+    "layout": {
+      "a": 19884,
+      "b": 16948,
+      "lo": 58736,
+      "hi": 433520,
+      "size": 564592
+    },
+    "indices": {
+      "ordinary": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        33,
+        34
+      ],
+      "late": [
+        0,
+        1,
+        2,
+        48,
+        49,
+        50
+      ],
+      "transfer": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        84
+      ]
+    },
+    "lua": "b5d56c2a92ed787c293f7ea54d8c843f0ce4e20d4ae08ff96402a6b5ce4f9d46",
+    "commands": "5d81faf97be8944ef527435429ca1e14ecce2fa2b5d6342b28af05d2ad8af90e",
+    "inputs": {
+      "discovery/pilot/echo.md": "b89fb59d4c256b5965edaa44183bfd5232b4494a13bb403953e3569419611fc2",
+      "discovery/echo.py": "c1181bedd25f249cc25e987e3a303b3b85697c857f673eae3abd4494d2df22d9",
+      "discovery/spool_check.py": "d1af6a3128a0aced8e31271adbd40f578a25e8b752fc0356ba35e6cbba6c0b87",
+      "discovery/spool_build.py": "95b83bd1eb894c50038280b63abb7c94c09ca0e6f2e499368929b82fb6f86b4a",
+      "discovery/pilot/package-transfer.json": "7a7922b65be3dcbebbb2985ea73504b0ab48d20ab4cfce501149ba88e86aa21c",
+      "discovery/pilot/threshold/result.json": "7c768ce6259f2e11d945350fc516e1946ca525c28aeca25d84847afb27f7e514",
+      "discovery/pilot/threshold/G.json": "cb2689cd26f6b165294ec89b6bbd47f44edfe98c7e4d178185c3a4b64bb66053",
+      "discovery/pilot/threshold/G-audit.json": "9c5068d54139b0ae6359a182dd50eb948396938f8349319665812eafb5096c38",
+      "discovery/pilot/threshold/G-jit.json": "57e711b26c1f205b457860bf52e618d7eb0d52a94a570f6345c1f31c262f447a",
+      "discovery/pilot/loom/result.json": "dd9373fce4a698963201eb56a438b448e9f05a4f41bbec24002f87aacf4fdfed",
+      "discovery/pilot/spool/build.json": "4e3cb9610e2c9b92867bac6ce68269dc7706b97198d0cc5936a13c0409d09448"
+    },
+    "application": "85d07a6d349adaeb9e9c5fef73beddeb8e35c106cc4640134cd0b2b46cc81281",
+    "predictions": "09ebcd2965cb7ba138ef85cdc877d6692256a4d7b412aaa3e8dbcc7228ae0b11"
+  },
+  "raw": {
+    "code": 0,
+    "stdout": "BOOT\t3720\t2141\t2866024\t1572864\t1877736\nSEARCH\t3\tb4c6\t0\t17\t102400\t7698\t2385\t10083\t3965\t11663\t1877736\nSEARCH\t6\tf5d5\t-17\t9\t102400\t10674\t10188\t20863\t11768\t22443\t1877736\nSEARCH\t9\tf1f7\t386\t13\t102400\t10495\t20968\t31463\t22548\t33043\t1877736\nSEARCH\t12\tf4f5\t35\t12\t102400\t10558\t31568\t42127\t33148\t43707\t1877736\nSEARCH\t15\tg1f3\t35\t13\t102400\t10807\t42232\t53039\t43812\t54619\t1877736\nSEARCH\t18\tg1e2\t30\t13\t102400\t10967\t53041\t64010\t54621\t65590\t1877736\nSEARCH\t21\te1g1\t22\t11\t102400\t11179\t64013\t75192\t65593\t76772\t1877736\nSEARCH\t152\ta1g1\t-74\t9\t102400\t10911\t75450\t86362\t77030\t87942\t1877736\nSEARCH\t155\td2d3\t-100\t10\t102400\t10770\t86364\t97134\t87944\t98714\t1877736\nSEARCH\t158\tg1d1\t-69\t11\t102400\t10505\t97136\t107641\t98716\t109221\t1877736\nSEARCH\t293\tc7b7\t-306\t12\t102400\t9769\t107899\t117668\t109479\t119248\t1877736\nSEARCH\t296\tb7b8\t-333\t13\t102400\t9480\t117670\t127151\t119250\t128731\t1877736\nSEARCH\t299\tf5e3\t-335\t13\t102400\t9232\t127153\t136386\t128733\t137966\t1877736\nSEARCH\t302\td1b1\t-300\t13\t65536\t6182\t136491\t142673\t138071\t144253\t1877736\nSEARCH\t305\te7g7\t28999\t1\t43\t6\t142778\t142785\t144358\t144365\t1877736\nSEARCH\t308\ta1h8\t499\t14\t65536\t5983\t142890\t148873\t144470\t150453\t1877736\nSEARCH\t311\td2h2\t372\t11\t65536\t6802\t148978\t155781\t150558\t157361\t1877736\nSEARCH\t314\td2c4\t78\t11\t65536\t7122\t155886\t163009\t157466\t164589\t1877736\nSEARCH\t317\te8f8\t86\t10\t65536\t7170\t163114\t170284\t164694\t171864\t1877736\nSEARCH\t320\te4e5\t7\t12\t65536\t7593\t170389\t177982\t171969\t179562\t1877736\nSEARCH\t323\tc3a4\t74\t10\t65536\t7205\t178087\t185292\t179667\t186872\t1877736\nDONE\t323\nAverage speed: 1705.63% (3106 seconds)\n",
+    "stderr": ""
+  },
+  "seconds": 182.464
+}

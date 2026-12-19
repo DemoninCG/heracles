@@ -1,0 +1,27 @@
+{
+  "application": "c0f6daa95ffb1401e47573d19b25ead29fb1d44aaff0f83690fda6cdbf337f48",
+  "elf": "87c01b5021d2efc79a19543c81e0103caa813d02ad4d14e6542c935814b494f1",
+  "pc": 69840,
+  "macro": "20186a104a406f2cb0436f023003d6f1000060204a406b0eb0436f023003d6f100004840600448405240b0436f023003d6f10002d2c4",
+  "proof": "PASS 268402689 logical pairs, stride 516; ordered loads, bounds, advances",
+  "score_bound": 22801,
+  "updates": {
+    "roots": 1037,
+    "rebuilt": 2277100,
+    "rejected": 52007,
+    "ep": 141,
+    "castles": 3767,
+    "promotions": 848,
+    "white_crossings": 3340,
+    "black_crossings": 5594,
+    "hits": 29204
+  },
+  "observed": {
+    "tt": 2097152,
+    "min_heap_free": 951662,
+    "stack": 57344,
+    "deepest_changed_byte": 14598,
+    "slack": 42746,
+    "depth": 18
+  }
+}

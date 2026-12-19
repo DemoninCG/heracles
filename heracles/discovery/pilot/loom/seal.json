@@ -1,0 +1,157 @@
+{
+  "design": {
+    "scores": {
+      "G": [
+        {
+          "program": "QRBNKP -N +T",
+          "width": 5616,
+          "bytes": 151680
+        },
+        {
+          "program": "RQBNKP -N +T",
+          "width": 5616,
+          "bytes": 151680
+        },
+        {
+          "program": "QRNBKP -N +T",
+          "width": 5616,
+          "bytes": 151680
+        },
+        {
+          "program": "QRBNPK -N +T",
+          "width": 5616,
+          "bytes": 151680
+        }
+      ],
+      "G2": [
+        {
+          "program": "QRBNKP +T -D -N",
+          "width": 5374,
+          "bytes": 153616
+        },
+        {
+          "program": "RQBNKP +T -D -N",
+          "width": 5515,
+          "bytes": 152488
+        },
+        {
+          "program": "QRNBKP +T -D -N",
+          "width": 5380,
+          "bytes": 153568
+        },
+        {
+          "program": "QRBNPK +T -D -N",
+          "width": 5374,
+          "bytes": 153616
+        }
+      ],
+      "SF": [
+        {
+          "program": "QRBNKP -N -S -D +T",
+          "width": 5230,
+          "bytes": 154768
+        },
+        {
+          "program": "RQBNKP -N -S -D +T",
+          "width": 5230,
+          "bytes": 154768
+        },
+        {
+          "program": "QRNBKP -N -S -D +T",
+          "width": 5230,
+          "bytes": 154768
+        },
+        {
+          "program": "QRBNPK -N -S -D +T",
+          "width": 5230,
+          "bytes": 154768
+        }
+      ],
+      "LF": [
+        {
+          "program": "QRBNKP +T -N +F",
+          "width": 5393,
+          "bytes": 153464
+        },
+        {
+          "program": "RQBNKP +T -N +F",
+          "width": 5662,
+          "bytes": 151312
+        },
+        {
+          "program": "QRNBKP +T -N +F",
+          "width": 5431,
+          "bytes": 153160
+        },
+        {
+          "program": "QRBNPK +T -N +F",
+          "width": 5393,
+          "bytes": 153464
+        }
+      ],
+      "Splus": [
+        {
+          "program": "QRBNKP -N +T +R -X -F",
+          "width": 5467,
+          "bytes": 152872
+        },
+        {
+          "program": "RQBNKP -N +T +R -X -F",
+          "width": 5467,
+          "bytes": 152872
+        },
+        {
+          "program": "QRNBKP -N +T +R -X -F",
+          "width": 5467,
+          "bytes": 152872
+        },
+        {
+          "program": "QRBNPK -N +T +R -X -F",
+          "width": 5467,
+          "bytes": 152872
+        }
+      ],
+      "Lplus": [
+        {
+          "program": "QRBNKP +T -N +R +X",
+          "width": 5715,
+          "bytes": 150888
+        },
+        {
+          "program": "RQBNKP +T -N +R +X",
+          "width": 5677,
+          "bytes": 151192
+        },
+        {
+          "program": "QRNBKP +T -N +R +X",
+          "width": 5715,
+          "bytes": 150888
+        },
+        {
+          "program": "QRBNPK +T -N +R +X",
+          "width": 5715,
+          "bytes": 150888
+        }
+      ]
+    },
+    "H": "SF",
+    "plus": "SF",
+    "distinct_authors": 4,
+    "buy": false,
+    "files": {
+      "pilot/loom/inputs.json": "6f58d6770429d434e9e25c436c601c252a5a353a4a96df5b5a8850530db4badc",
+      "pilot/loom/writers/F.txt": "b099b13eddca98a821fd1bd125db43e8987aecb56f70e53bb1a8639dabf90823",
+      "pilot/loom/writers/LF.json": "056df8e4c79610488a68747d591000f7340b364c44ac5e4669bb739539adeaf5",
+      "pilot/loom/writers/Lplus.json": "0baae6fd1b402e666b6982ee552b9b31212fce2cffe7cda8482f18b2cd704b24",
+      "pilot/loom/writers/SF.json": "5e60fa20651a93eeaf4949b3ff7b07ff68a9853f36df2288b7e814300b865c34",
+      "pilot/loom/writers/Splus.json": "5d704c1e02eafb29be0464054384b45a2a20f254bc2421da61a3fe77e41aab29",
+      "pilot/loom/writers/manifest.json": "5a89e7dd103df48be4a9ca570e4a3870be3c05738a8c90f9121a8cdbd389e4f6",
+      "pilot/loom/writers/plus.txt": "f4aa56e85230e708c3fac4bbf97ee8305d603e611f19f916de724825c29a6137",
+      "loom_route.py": "83e82e494be5af108b13d725051c5736b7e28c773e829a274296f9bf515b44a0",
+      "reply_score.py": "bbd6ad151a27d63fba76019d2c6f3ae6811103bc71e69f3edbb07204c8c26117"
+    }
+  },
+  "choices": {},
+  "files": {},
+  "errors": []
+}

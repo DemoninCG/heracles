@@ -1,0 +1,121 @@
+{
+  "design": {
+    "picks": {
+      "linked": "B",
+      "short": "P"
+    },
+    "rows": {
+      "B": {
+        "linked": 13658,
+        "components": {
+          "ab": 9598,
+          "q": 3802,
+          "join": 258
+        },
+        "short": 16046
+      },
+      "M": {
+        "linked": 13916,
+        "components": {
+          "ab": 9628,
+          "q": 4052,
+          "join": 236
+        },
+        "short": 16064
+      },
+      "L": {
+        "linked": 13726,
+        "components": {
+          "ab": 9506,
+          "q": 3984,
+          "join": 236
+        },
+        "short": 16039
+      },
+      "P": {
+        "linked": 13672,
+        "components": {
+          "ab": 9410,
+          "q": 4026,
+          "join": 236
+        },
+        "short": 16005
+      },
+      "H": {
+        "linked": 13700,
+        "components": {
+          "ab": 9398,
+          "q": 4066,
+          "join": 236
+        },
+        "short": 16019
+      }
+    },
+    "inputs": {
+      "discovery/parcel_route.py": "15b11450f86af3dec9214080bc6843f4ab23f6ce763fc72a9f6e468b26cc9b82",
+      "discovery/round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051",
+      "discovery/audit.py": "e956fec5edf1d800676e921e7111283100c6a4cf072998a944b0456bf994d5c7",
+      "discovery/pilot/parcel/B.json": "5b8e4492651c4bc86c8f157aed98806838dbd42dced07113221b1429cee56924",
+      "discovery/pilot/parcel/B-audit.json": "523ac276fa4973cb0903e21dcfb5a2238508b0bd630add7f4959106a072be754",
+      "discovery/pilot/parcel/B-trace.json": "dda329fb1a8432c380be701edb08d5b88f5cb44eee07e3fd44bd7862414f4dac",
+      "discovery/pilot/parcel/M.json": "057421c83a184d616c9016e6d552c3811dafc90024eddcea9bbc7659277bf848",
+      "discovery/pilot/parcel/M-audit.json": "a03b7bf38cf87cdc13077253c365fb26c524a8239ab33cdb02afabadc36a0257",
+      "discovery/pilot/parcel/M-trace.json": "c61a7884cb2f246c9fb8421173451f9141ff4c8e503856499510ed93c9bafdcc",
+      "discovery/pilot/parcel/L.json": "386c10a7aae5836bceaadb5971a5bef085153d2937bb12eaad9e5453b4376b70",
+      "discovery/pilot/parcel/L-audit.json": "ce634a6f2a8824bf456bbbe64b3653e835fd91a8e00832f73cd6392337a033aa",
+      "discovery/pilot/parcel/L-trace.json": "67b09aad2a1cf67e7d77b691116a53aed5f1b3b19fa82e61ce0cb35ea2ef5795",
+      "discovery/pilot/parcel/P.json": "cda168eb0b73b61861fa929a1750ed9cd3676eca9be28931bb33eebc9955d8fc",
+      "discovery/pilot/parcel/P-audit.json": "f81bfd6dcd9a09da856b2062ae5ca9d0d8ad70b618bf9648c0b915f6e28c48b2",
+      "discovery/pilot/parcel/P-trace.json": "fbf3cd48a7553bca58b20093a7ea3801cc48e869a55f258a4fc595085a7c8b27",
+      "discovery/pilot/parcel/H.json": "b343ff4a31e36426b812e34ddb7c4b78885835c040135c2b66d1ba886d4f5364",
+      "discovery/pilot/parcel/H-audit.json": "8be9f2c408322a5549e7f78206799c85c1cc731cd03caf8d4d0b2bae3adec2da",
+      "discovery/pilot/parcel/H-trace.json": "2550822c351b0de7d62c05c8bae319909c64e772d0e424d8f76e81537ab3685d"
+    }
+  },
+  "choices": {
+    "linked": {
+      "D": [
+        "B",
+        "B"
+      ],
+      "G2": [
+        "B",
+        "P"
+      ],
+      "L": [
+        "P",
+        "P"
+      ]
+    },
+    "short": {
+      "D": [
+        "P",
+        "P"
+      ],
+      "G2": [
+        "P",
+        "P"
+      ],
+      "L": [
+        "P",
+        "P"
+      ]
+    }
+  },
+  "files": {
+    "routes.plan": "4d5ad7557dd8241c2ccabc648f9885e9a2ff71e89dee94c3e5da80e7c9bed6be",
+    "D-0-linked.json": "552ba16a1d817474ddf2bbeb1e943cf903cd2c0855f2a27bb228cba2a6f2e23a",
+    "D-0-short.json": "f5943204b8492da9f2634ee25954d35841dd4ed17b5f399e651735b5ac1d6056",
+    "G2-0-short.json": "fa9f929c7e27e3ac55d34e4ada111430a486c5fb2cb501f6dce3a082e8d82c68",
+    "G2-0-linked.json": "91cbbf0a2110191ba23f498491ade84500598f4efb4cb8a87240d65f66f3b47c",
+    "L-0-linked.json": "0912ca75aeac46c291697a28071d695558fb04427f03dea556aa33ff17ce8558",
+    "L-0-short.json": "7fbfc225fa641f168a15cf5eb46c36bca886769fe487aa40aabefa7d2561dad2",
+    "D-1-short.json": "dc8767cc1ae3618d5c7c55563ab216a5546858418f55c7359eb277b5537c38db",
+    "D-1-linked.json": "ed96cc2ea8bcdb9a462ae5dddd720a0f9b82951610dca082ad4016e9d7de3427",
+    "G2-1-linked.json": "dc259c1faecd2a5fdbb381dde6a0b55e08ad63a5a172bc97a2b73bd64233a83e",
+    "G2-1-short.json": "d4e199736910082732cc8321f78279bc88c98074a29b5c8155798b455aa2f564",
+    "L-1-short.json": "f686a9873f8e5908917726364aa69c84de238c02d28c11b8dd2a63a1c7a1c549",
+    "L-1-linked.json": "12d5c216903ac2a4f7ff6f9f4d25a52259e10778d8eff2b2fdcf5387243fd282"
+  },
+  "errors": []
+}

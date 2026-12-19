@@ -1,0 +1,136 @@
+{
+  "nomination": "da5d1566d5a7473608c64bbd1f0bc694f47e64a3615a0902e09ddc3cd8832e10",
+  "candidate": "G",
+  "retain": true,
+  "development": "d40-G",
+  "interp": {
+    "ordinary": {
+      "ticks": 659897,
+      "B": {
+        "saved": 7413,
+        "percent": 1.1108780027273681,
+        "signs": [
+          56,
+          0,
+          0
+        ]
+      },
+      "J": {
+        "saved": 7412,
+        "percent": 1.1107298118263054,
+        "signs": [
+          56,
+          0,
+          0
+        ]
+      }
+    },
+    "64": {
+      "ticks": 121,
+      "B": {
+        "saved": 1,
+        "percent": 0.819672131147541,
+        "signs": [
+          1,
+          16,
+          0
+        ]
+      },
+      "J": {
+        "saved": 1,
+        "percent": 0.819672131147541,
+        "signs": [
+          1,
+          16,
+          0
+        ]
+      }
+    },
+    "1024": {
+      "ticks": 1305,
+      "B": {
+        "saved": 34,
+        "percent": 2.539208364451083,
+        "signs": [
+          15,
+          2,
+          0
+        ]
+      },
+      "J": {
+        "saved": 34,
+        "percent": 2.539208364451083,
+        "signs": [
+          15,
+          2,
+          0
+        ]
+      }
+    },
+    "16384": {
+      "ticks": 22443,
+      "B": {
+        "saved": 462,
+        "percent": 2.0170268500327437,
+        "signs": [
+          15,
+          2,
+          0
+        ]
+      },
+      "J": {
+        "saved": 462,
+        "percent": 2.0170268500327437,
+        "signs": [
+          15,
+          2,
+          0
+        ]
+      }
+    },
+    "late": {
+      "ticks": 900194,
+      "B": {
+        "saved": 18697,
+        "percent": 2.034735349459294,
+        "signs": [
+          94,
+          2,
+          0
+        ]
+      },
+      "J": {
+        "saved": 18697,
+        "percent": 2.034735349459294,
+        "signs": [
+          94,
+          2,
+          0
+        ]
+      }
+    },
+    "transfer": {
+      "ticks": 703464,
+      "B": {
+        "saved": 7736,
+        "percent": 1.0877390326209224,
+        "signs": [
+          95,
+          1,
+          0
+        ]
+      },
+      "J": {
+        "saved": 7738,
+        "percent": 1.088017187803184,
+        "signs": [
+          95,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "interp_record": "756f1dbdb39f5b24ba1f27728608a2f42ae3b15704f780bc3d2b6dbd051c719c",
+  "rebuild": "794ceafa53def5a4f8e3d4ef878167b8f38bc3c4e0cc375b2739c85c17fbd1cd"
+}

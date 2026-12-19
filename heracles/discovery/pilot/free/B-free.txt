@@ -1,0 +1,27 @@
+Target: one bootable 800 KiB System 6 chess application on a 4 MiB
+Macintosh Plus, 7.8336 MHz MC68000, no cache, 16-bit bus, big endian.
+Preserve UI, book, endgames, 2 MiB transposition and 256 KiB evaluation
+caches. Count new code, packed data, boot workspace and expanded RAM.
+Base 68000: even addresses for words/longs, indexed mode d8(An,Dn.W)
+uses signed byte displacement and unscaled sign-extended word index.
+No 020 addressing. Retro68 C helpers can clobber D0-D2/A0-A1; preserve
+other live state and check the actual ABI. This is a one-turn paper
+exercise; you have no tools. Mark estimates and missing evidence honestly.
+
+Free installed bytes: 8704. Guest PC sample shares on the public bench plus a warm line (132688 samples; not removable time): alphabeta 23.79%, make_move_fast 11.42%, nnue_eval_m68k 11.15%, nnue_apply_both_m68k 8.11%, movegen_tactical 6.55%, is_square_attacked 6.00%, unmake_move 4.37%, qsearch.part.0 4.32%, find_lva 4.04%, eval_position 3.67%, pick_best_move_m68k 2.81%, see_ge 2.72%, movegen_quiet 2.32%, score_quiets_part_m68k 1.82%, nnue_sync_slow 1.16%, movegen_tactical_q 1.02%, tt_store 0.89%, [other] 0.75%, nnue_refresh_m68k 0.56%.
+
+Improve expected tournament score at repeated 40 moves in two hours
+with clock surplus carried forward. Choose where to work. Rank two opportunities
+and say what each would buy and what observation would make you abandon it.
+Then give one design. Identify any intentional changes to decisions.
+Both colors, legal opening prefix, no book during matches.
+The engine uses 0x88, staged move picking, tactical exchange filtering,
+iterative deepening, aspiration, transpositions, null move, reductions,
+quiescence, an incremental two-view 48-unit clipped-square scorer exported
+from floats, lazy updates and hand-coded assembly hot paths.
+
+Return one design or PASS, under 550 words. Specify work removed or
+error reduced, old-to-new state relation, exact expressions and all affected
+sites, validity and restoration, overhead even on misses, a simpler rival,
+a counterexample to a partial edit, a prediction and a test that could
+kill the design. Give enough detail to implement without inventing a rule.

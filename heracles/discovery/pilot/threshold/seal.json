@@ -1,0 +1,34 @@
+{
+  "short": {
+    "B": 16046,
+    "C": 15916,
+    "W": 15972,
+    "G": 15867,
+    "SF": 15901
+  },
+  "pick": "G",
+  "control": "G",
+  "authors": {
+    "SF": "SF",
+    "LF": "SF",
+    "Splus": "SF",
+    "Lplus": "SF"
+  },
+  "inputs": {
+    "discovery/threshold_time.py": "52fffb653ef6bd6c8778d1adea15e59185a4e46fca7c5d7d35e34127794f80ea",
+    "discovery/pilot/threshold/wires.json": "346b66488bbe1d5a8bb8247c7448580ad25f326fb9d736aff0d9ba946ec4b340",
+    "discovery/pilot/spool/audit.json": "62057f40496f33d939a764ad17fc993941c28c9a955f1c10ed532bcc62c3f4f9",
+    "discovery/pilot/threshold/C.json": "6e2dab7c07c3c7dfe816c76ef9383fb08c37b0cd4cec8fd115becce4a44fb70a",
+    "discovery/pilot/threshold/C-trace.json": "177da50fb23bd5ba3f108445ad10cef1eb0bf072d4c0ea674fd0df0b8f982642",
+    "discovery/pilot/threshold/C-audit.json": "223bb8aa297b362e4843770d81679703222355d53b452cc793609e25eca36750",
+    "discovery/pilot/threshold/W.json": "f62ce71f3919aa266171e3ffd80db322e9ab30c0ac30f4c9fd5f7cea983309cc",
+    "discovery/pilot/threshold/W-trace.json": "4a45beedec69be726a161f417c51fdc474afb400281a9be9e58904eb7a5b63e2",
+    "discovery/pilot/threshold/W-audit.json": "1bcc88f3829bc998f1f80f5d6b3f38c97b9dfbbe6af1c9c90bf8384bfc68d2f3",
+    "discovery/pilot/threshold/G.json": "cb2689cd26f6b165294ec89b6bbd47f44edfe98c7e4d178185c3a4b64bb66053",
+    "discovery/pilot/threshold/G-trace.json": "939a7091870c5172eeff08a6de58f09612bc83e4049e37e1e070943cc8f23220",
+    "discovery/pilot/threshold/G-audit.json": "9c5068d54139b0ae6359a182dd50eb948396938f8349319665812eafb5096c38",
+    "discovery/pilot/threshold/SF.json": "f7143a2d85872ea32ee7cfda0cc13dce7205c4af77b43cc9f6c469e88636d548",
+    "discovery/pilot/threshold/SF-trace.json": "22f12e872a9f7f36fc7d78134342a9d9349b75f7618f8be16a72eee0cbd80f2a",
+    "discovery/pilot/threshold/SF-audit.json": "42e436ec9c1312c140c07facdd63be7e2f26803b45108f0dfad992fcc586b770"
+  }
+}

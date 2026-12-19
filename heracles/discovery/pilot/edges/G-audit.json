@@ -1,0 +1,41 @@
+{
+  "application": "258b9d0cb354a321bc9dbe63adb63eee760a373d5eb8de1108d8ceb99dcb549e",
+  "lab": "2f99225e4614ce331994bc5f1aa19ddd668b216f41b1c0662ff817c0086fd1b3",
+  "boot": {
+    "kernel": {
+      "bytes": 1368,
+      "refs": {
+        "edge_direct": 14,
+        "edge_bank": 30
+      },
+      "sha": "88980d5a902542aca2125dd52911845a34f28c3e98abf47e6745e3144e4ae9c1"
+    },
+    "weights": "cf7e7f22e073b85def1d2d1edad8c5cf07dafc8193c2230bd37c7bd44ae8f2c7",
+    "edges": "1851fb854a19a53d035b704f0aeb744dc57bb9aea70ed4716170616b99c89e01",
+    "vectors": 3820,
+    "uses": {
+      "direct": 768,
+      "miss": 45332,
+      "plus": 3820
+    }
+  },
+  "tests": {
+    "normal": [
+      15112,
+      15112,
+      15112,
+      15112
+    ],
+    "fallback": [
+      15112,
+      15112,
+      15112,
+      15112
+    ]
+  },
+  "files": {
+    "edge_check.h": "b1ebcd834b93dbb216b487891568682e7a87a259fc94321f17887d8d239c0d6e",
+    "edge_check.py": "8fcd75c86ea9309490d2d22de3daedb84f817796dbce459ed4ff658b0d7f952d"
+  },
+  "seconds": 11.83
+}

@@ -1,0 +1,499 @@
+{
+  "inputs": {
+    "footprint-build.md": "d6a73bc5f5e26b1adc9394f2921dece135e61544e09e52bd62c7dde5072c95a9",
+    "footprint_result.py": "3b0c23cbe342fddd568623f01da8f901257841d0f7b86815c788e8d297acd603",
+    "design.json": "70142f2b080f332bd1606da8e235be4e6114bd2dd082b197e6e198b885b08ae9",
+    "seal.json": "928790141c264e767ced2eab57906a5d9b3c4dc6a768f7d4debb58c8d24dad11",
+    "resume": "aec0f5cca759f89024c783e6ffb6cfdd5441e65ba9c7d030dd8e47ce15d8ed23"
+  },
+  "first": {
+    "plain": {
+      "binary": "151694930778e39f335d9666b12b1f42d69aafdc216dcce7e69bc9c9d1935bdf",
+      "flags": [
+        "gcc",
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTT_PROOF=2",
+        "-DFAST_PROOF"
+      ],
+      "sources": {
+        "probe.c": "ee3c3a97ddce77c27d6b76e6f0d605ef7b34cd0535f4a2004ab0f51a16aa6e3a",
+        "search.c": "f22f9e85da1c28d3b2fe8b46f5b8673d7c7d28d767219a1513cdc4e816db95b7",
+        "tt.c": "035ddf7155fdb31103820e0cbd612fb5c13355279726af97f9f5f4dbf0f8a328"
+      }
+    },
+    "G": {
+      "binary": "f1b4c9ac9c0081f97c0ef745689ebf7d9f649862681812ff4f1bb07a92c51d0e",
+      "flags": [
+        "gcc",
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTT_PROOF=2",
+        "-DFAST_PROOF",
+        "-DFP_MODE=-1",
+        "-DAUDIT_PROOF"
+      ],
+      "sources": {
+        "probe.c": "a87d10cb59a19a32561607cf8c0dca6a29eb871dfe67f2927f541408625542d2",
+        "search.c": "178e2c17b3a2bd7ea789c96c3edbd30278cededd9d4d0f89cc7cf1182210424a",
+        "tt.c": "ba84da0e40e2d7ae2fd91b99a69136bc48fb7388453c8895e8eacb7a58d2d77f",
+        "proofcheck.h": "a0df8570ba946ca284cb0e9a7293d1161db8550b5787dd0a2d40e826f726bb1a"
+      }
+    },
+    "H": {
+      "binary": "d035cf2962281d2711f8bfa1e014c164abafe23838405cf58bbe2e591598ac0d",
+      "flags": [
+        "gcc",
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTT_PROOF=2",
+        "-DFAST_PROOF",
+        "-DFP_MODE=0",
+        "-DAUDIT_PROOF"
+      ],
+      "sources": {
+        "probe.c": "a87d10cb59a19a32561607cf8c0dca6a29eb871dfe67f2927f541408625542d2",
+        "search.c": "178e2c17b3a2bd7ea789c96c3edbd30278cededd9d4d0f89cc7cf1182210424a",
+        "tt.c": "ba84da0e40e2d7ae2fd91b99a69136bc48fb7388453c8895e8eacb7a58d2d77f",
+        "proofcheck.h": "a0df8570ba946ca284cb0e9a7293d1161db8550b5787dd0a2d40e826f726bb1a"
+      }
+    },
+    "P": {
+      "binary": "52903382420559eee23160880b968e9bbeeb9b2ff6ee5a575e0cc22bce649cdd",
+      "flags": [
+        "gcc",
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTT_PROOF=2",
+        "-DFAST_PROOF",
+        "-DFP_MODE=1",
+        "-DAUDIT_PROOF"
+      ],
+      "sources": {
+        "probe.c": "a87d10cb59a19a32561607cf8c0dca6a29eb871dfe67f2927f541408625542d2",
+        "search.c": "178e2c17b3a2bd7ea789c96c3edbd30278cededd9d4d0f89cc7cf1182210424a",
+        "tt.c": "ba84da0e40e2d7ae2fd91b99a69136bc48fb7388453c8895e8eacb7a58d2d77f",
+        "proofcheck.h": "a0df8570ba946ca284cb0e9a7293d1161db8550b5787dd0a2d40e826f726bb1a"
+      }
+    },
+    "B": {
+      "binary": "940e382ec683cf345e6e52b0299fc4e177a71aeb82b5f5ee53789581ae34f371",
+      "flags": [
+        "gcc",
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTT_PROOF=2",
+        "-DFAST_PROOF",
+        "-DFP_MODE=2",
+        "-DAUDIT_PROOF"
+      ],
+      "sources": {
+        "probe.c": "a87d10cb59a19a32561607cf8c0dca6a29eb871dfe67f2927f541408625542d2",
+        "search.c": "178e2c17b3a2bd7ea789c96c3edbd30278cededd9d4d0f89cc7cf1182210424a",
+        "tt.c": "ba84da0e40e2d7ae2fd91b99a69136bc48fb7388453c8895e8eacb7a58d2d77f",
+        "proofcheck.h": "a0df8570ba946ca284cb0e9a7293d1161db8550b5787dd0a2d40e826f726bb1a"
+      }
+    },
+    "J": {
+      "binary": "4452fe0a2743e48f98430ad07352b129fd0e602e8633c232364851ff5a580e1b",
+      "flags": [
+        "gcc",
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTT_PROOF=2",
+        "-DFAST_PROOF",
+        "-DFP_MODE=3",
+        "-DAUDIT_PROOF"
+      ],
+      "sources": {
+        "probe.c": "a87d10cb59a19a32561607cf8c0dca6a29eb871dfe67f2927f541408625542d2",
+        "search.c": "178e2c17b3a2bd7ea789c96c3edbd30278cededd9d4d0f89cc7cf1182210424a",
+        "tt.c": "ba84da0e40e2d7ae2fd91b99a69136bc48fb7388453c8895e8eacb7a58d2d77f",
+        "proofcheck.h": "a0df8570ba946ca284cb0e9a7293d1161db8550b5787dd0a2d40e826f726bb1a"
+      }
+    },
+    "fastH": {
+      "binary": "2c1fff71d7546fb400c4b16a8dcaec99c36250ecdcddb65ae6222ace10d34a35",
+      "flags": [
+        "gcc",
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTT_PROOF=2",
+        "-DFAST_PROOF",
+        "-DFP_MODE=0"
+      ],
+      "sources": {
+        "probe.c": "ee3c3a97ddce77c27d6b76e6f0d605ef7b34cd0535f4a2004ab0f51a16aa6e3a",
+        "search.c": "ad93541903067cc60aef45b67020f2f09c5285d7587624d11c2a03787368c013",
+        "tt.c": "f083609732107d4576ee2ebc19bbfaf7ab9c6d3a8d3dd61e1d0db02a1c9b90c9"
+      },
+      "preflight": [
+        0,
+        30
+      ]
+    },
+    "fastP": {
+      "binary": "438db06c9ccc265f807393a480c2a0aedfb71bee7e210edbe1da1ba961147992",
+      "flags": [
+        "gcc",
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTT_PROOF=2",
+        "-DFAST_PROOF",
+        "-DFP_MODE=1"
+      ],
+      "sources": {
+        "probe.c": "ee3c3a97ddce77c27d6b76e6f0d605ef7b34cd0535f4a2004ab0f51a16aa6e3a",
+        "search.c": "ad93541903067cc60aef45b67020f2f09c5285d7587624d11c2a03787368c013",
+        "tt.c": "f083609732107d4576ee2ebc19bbfaf7ab9c6d3a8d3dd61e1d0db02a1c9b90c9"
+      },
+      "preflight": [
+        1,
+        30
+      ]
+    },
+    "fastB": {
+      "binary": "2b0ce713d6b4361d31df595c78a01f6197f22318cdfda5b9a32ab6c817ea5a70",
+      "flags": [
+        "gcc",
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTT_PROOF=2",
+        "-DFAST_PROOF",
+        "-DFP_MODE=2"
+      ],
+      "sources": {
+        "probe.c": "ee3c3a97ddce77c27d6b76e6f0d605ef7b34cd0535f4a2004ab0f51a16aa6e3a",
+        "search.c": "ad93541903067cc60aef45b67020f2f09c5285d7587624d11c2a03787368c013",
+        "tt.c": "f083609732107d4576ee2ebc19bbfaf7ab9c6d3a8d3dd61e1d0db02a1c9b90c9"
+      },
+      "preflight": [
+        2,
+        30
+      ]
+    },
+    "fastJ": {
+      "binary": "f09c79fb601f8081730d4c19a00e03ffcbaa168d68806ff388088a0295b96f8e",
+      "flags": [
+        "gcc",
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTT_PROOF=2",
+        "-DFAST_PROOF",
+        "-DFP_MODE=3"
+      ],
+      "sources": {
+        "probe.c": "ee3c3a97ddce77c27d6b76e6f0d605ef7b34cd0535f4a2004ab0f51a16aa6e3a",
+        "search.c": "ad93541903067cc60aef45b67020f2f09c5285d7587624d11c2a03787368c013",
+        "tt.c": "f083609732107d4576ee2ebc19bbfaf7ab9c6d3a8d3dd61e1d0db02a1c9b90c9"
+      },
+      "preflight": [
+        3,
+        30
+      ]
+    }
+  },
+  "audit": {
+    "G": [
+      {
+        "raw": "f1b4c9ac9c0081f97c0ef745689ebf7d9f649862681812ff4f1bb07a92c51d0e",
+        "directory": "/tmp/opencode/tmpqi5xpkwn",
+        "paths": {
+          "proofcheck.h": 82168,
+          "footprint_tree.h": 82224,
+          "footprint_check.h": 82424,
+          "orbit_tree.h": 82712,
+          "tt.c": 83024,
+          "search.c": 83512
+        },
+        "note": 904,
+        "build_id": "9525a31ec7a8dfefa06ef095f0e34654caf25301",
+        "canonical": "8f97516605b76baac309f16def777417a32ce44298123f89d81969f8648956f6"
+      },
+      {
+        "raw": "9b2477c9ca55827fc8a7d1a635d8d3b3a3d50a49039ff9c52e612b19e7200571",
+        "directory": "/tmp/opencode/tmpml928le6",
+        "paths": {
+          "proofcheck.h": 82168,
+          "footprint_tree.h": 82224,
+          "footprint_check.h": 82424,
+          "orbit_tree.h": 82712,
+          "tt.c": 83024,
+          "search.c": 83512
+        },
+        "note": 904,
+        "build_id": "9250b6ae2e2c9668423b04d3493b03da680a64b4",
+        "canonical": "8f97516605b76baac309f16def777417a32ce44298123f89d81969f8648956f6"
+      }
+    ],
+    "H": [
+      {
+        "raw": "d035cf2962281d2711f8bfa1e014c164abafe23838405cf58bbe2e591598ac0d",
+        "directory": "/tmp/opencode/tmpqi5xpkwn",
+        "paths": {
+          "proofcheck.h": 78048,
+          "footprint_tree.h": 78104,
+          "footprint_check.h": 78304,
+          "orbit_tree.h": 78592,
+          "tt.c": 78904,
+          "search.c": 79256
+        },
+        "note": 904,
+        "build_id": "0f7284ac2a367d39bb6708affbc83d526f1ec53d",
+        "canonical": "b59cb129db464785d85a12d5ae5082b98fa9872db7de789bd51865ddc44985dc"
+      },
+      {
+        "raw": "c65ace9628a1c3972fa501278dd151952b5def07f1effff116b364309d7eb46d",
+        "directory": "/tmp/opencode/tmpml928le6",
+        "paths": {
+          "proofcheck.h": 78048,
+          "footprint_tree.h": 78104,
+          "footprint_check.h": 78304,
+          "orbit_tree.h": 78592,
+          "tt.c": 78904,
+          "search.c": 79256
+        },
+        "note": 904,
+        "build_id": "3347f660b341d8cf6dc359088f84169883b47c7c",
+        "canonical": "b59cb129db464785d85a12d5ae5082b98fa9872db7de789bd51865ddc44985dc"
+      }
+    ],
+    "P": [
+      {
+        "raw": "52903382420559eee23160880b968e9bbeeb9b2ff6ee5a575e0cc22bce649cdd",
+        "directory": "/tmp/opencode/tmpqi5xpkwn",
+        "paths": {
+          "proofcheck.h": 82144,
+          "footprint_tree.h": 82200,
+          "footprint_check.h": 82400,
+          "orbit_tree.h": 82688,
+          "tt.c": 83000,
+          "search.c": 83352
+        },
+        "note": 904,
+        "build_id": "8ca8b1445c62a928bc29c1c9e18f0db493aaad4e",
+        "canonical": "7d1f91caadc57db5d35a63a77175b60a20dba3befd6512ac8f0aa3825eb8fc20"
+      },
+      {
+        "raw": "1d15bfc62a95a2e2486f648f7b6c042a45c7dcfe8411bd46a7e2518755e2b49c",
+        "directory": "/tmp/opencode/tmpml928le6",
+        "paths": {
+          "proofcheck.h": 82144,
+          "footprint_tree.h": 82200,
+          "footprint_check.h": 82400,
+          "orbit_tree.h": 82688,
+          "tt.c": 83000,
+          "search.c": 83352
+        },
+        "note": 904,
+        "build_id": "64f719071168fc20b31b2234249191d4485e3d2b",
+        "canonical": "7d1f91caadc57db5d35a63a77175b60a20dba3befd6512ac8f0aa3825eb8fc20"
+      }
+    ],
+    "B": [
+      {
+        "raw": "940e382ec683cf345e6e52b0299fc4e177a71aeb82b5f5ee53789581ae34f371",
+        "directory": "/tmp/opencode/tmpqi5xpkwn",
+        "paths": {
+          "proofcheck.h": 78056,
+          "footprint_tree.h": 78112,
+          "footprint_check.h": 78312,
+          "orbit_tree.h": 78600,
+          "tt.c": 78912,
+          "search.c": 79264
+        },
+        "note": 904,
+        "build_id": "c07b1f8a1f2b272b64fc1d4ad31d6150c43b4e06",
+        "canonical": "9a7fc6ade329296722b4da807b547b159bafcbb1f79d8f6aa0425626d7d765b1"
+      },
+      {
+        "raw": "afbcb4fa86dc9005a4df4dcda88792145008aaaab41e76413361ab9628570f4a",
+        "directory": "/tmp/opencode/tmpml928le6",
+        "paths": {
+          "proofcheck.h": 78056,
+          "footprint_tree.h": 78112,
+          "footprint_check.h": 78312,
+          "orbit_tree.h": 78600,
+          "tt.c": 78912,
+          "search.c": 79264
+        },
+        "note": 904,
+        "build_id": "c0cd7bc6961d534e92cee1c3c65d2d7d1a3409d7",
+        "canonical": "9a7fc6ade329296722b4da807b547b159bafcbb1f79d8f6aa0425626d7d765b1"
+      }
+    ],
+    "J": [
+      {
+        "raw": "4452fe0a2743e48f98430ad07352b129fd0e602e8633c232364851ff5a580e1b",
+        "directory": "/tmp/opencode/tmpqi5xpkwn",
+        "paths": {
+          "proofcheck.h": 82152,
+          "footprint_tree.h": 82208,
+          "footprint_check.h": 82408,
+          "orbit_tree.h": 82696,
+          "tt.c": 83008,
+          "search.c": 83360
+        },
+        "note": 904,
+        "build_id": "7a8647f48a4cee13bf92c0e745773b1a2eb6e635",
+        "canonical": "4edcf9a0ff0ccd08008feaabae1ab23e1a536ccdab873a72a56aeabe961fcd7c"
+      },
+      {
+        "raw": "c6b3b8b4826fab33d462ae5452b97c86b958882dd9668b0a5668795fc18fce9c",
+        "directory": "/tmp/opencode/tmpml928le6",
+        "paths": {
+          "proofcheck.h": 82152,
+          "footprint_tree.h": 82208,
+          "footprint_check.h": 82408,
+          "orbit_tree.h": 82696,
+          "tt.c": 83008,
+          "search.c": 83360
+        },
+        "note": 904,
+        "build_id": "336364a051ce4f367396b585ba4b014b9ce236d6",
+        "canonical": "4edcf9a0ff0ccd08008feaabae1ab23e1a536ccdab873a72a56aeabe961fcd7c"
+      }
+    ]
+  },
+  "second": {
+    "G": {
+      "binary": "9b2477c9ca55827fc8a7d1a635d8d3b3a3d50a49039ff9c52e612b19e7200571",
+      "flags": [
+        "gcc",
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTT_PROOF=2",
+        "-DFAST_PROOF",
+        "-DFP_MODE=-1",
+        "-DAUDIT_PROOF"
+      ],
+      "sources": {
+        "probe.c": "a87d10cb59a19a32561607cf8c0dca6a29eb871dfe67f2927f541408625542d2",
+        "search.c": "178e2c17b3a2bd7ea789c96c3edbd30278cededd9d4d0f89cc7cf1182210424a",
+        "tt.c": "ba84da0e40e2d7ae2fd91b99a69136bc48fb7388453c8895e8eacb7a58d2d77f",
+        "proofcheck.h": "a0df8570ba946ca284cb0e9a7293d1161db8550b5787dd0a2d40e826f726bb1a"
+      }
+    },
+    "H": {
+      "binary": "c65ace9628a1c3972fa501278dd151952b5def07f1effff116b364309d7eb46d",
+      "flags": [
+        "gcc",
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTT_PROOF=2",
+        "-DFAST_PROOF",
+        "-DFP_MODE=0",
+        "-DAUDIT_PROOF"
+      ],
+      "sources": {
+        "probe.c": "a87d10cb59a19a32561607cf8c0dca6a29eb871dfe67f2927f541408625542d2",
+        "search.c": "178e2c17b3a2bd7ea789c96c3edbd30278cededd9d4d0f89cc7cf1182210424a",
+        "tt.c": "ba84da0e40e2d7ae2fd91b99a69136bc48fb7388453c8895e8eacb7a58d2d77f",
+        "proofcheck.h": "a0df8570ba946ca284cb0e9a7293d1161db8550b5787dd0a2d40e826f726bb1a"
+      }
+    },
+    "P": {
+      "binary": "1d15bfc62a95a2e2486f648f7b6c042a45c7dcfe8411bd46a7e2518755e2b49c",
+      "flags": [
+        "gcc",
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTT_PROOF=2",
+        "-DFAST_PROOF",
+        "-DFP_MODE=1",
+        "-DAUDIT_PROOF"
+      ],
+      "sources": {
+        "probe.c": "a87d10cb59a19a32561607cf8c0dca6a29eb871dfe67f2927f541408625542d2",
+        "search.c": "178e2c17b3a2bd7ea789c96c3edbd30278cededd9d4d0f89cc7cf1182210424a",
+        "tt.c": "ba84da0e40e2d7ae2fd91b99a69136bc48fb7388453c8895e8eacb7a58d2d77f",
+        "proofcheck.h": "a0df8570ba946ca284cb0e9a7293d1161db8550b5787dd0a2d40e826f726bb1a"
+      }
+    },
+    "B": {
+      "binary": "afbcb4fa86dc9005a4df4dcda88792145008aaaab41e76413361ab9628570f4a",
+      "flags": [
+        "gcc",
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTT_PROOF=2",
+        "-DFAST_PROOF",
+        "-DFP_MODE=2",
+        "-DAUDIT_PROOF"
+      ],
+      "sources": {
+        "probe.c": "a87d10cb59a19a32561607cf8c0dca6a29eb871dfe67f2927f541408625542d2",
+        "search.c": "178e2c17b3a2bd7ea789c96c3edbd30278cededd9d4d0f89cc7cf1182210424a",
+        "tt.c": "ba84da0e40e2d7ae2fd91b99a69136bc48fb7388453c8895e8eacb7a58d2d77f",
+        "proofcheck.h": "a0df8570ba946ca284cb0e9a7293d1161db8550b5787dd0a2d40e826f726bb1a"
+      }
+    },
+    "J": {
+      "binary": "c6b3b8b4826fab33d462ae5452b97c86b958882dd9668b0a5668795fc18fce9c",
+      "flags": [
+        "gcc",
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTT_PROOF=2",
+        "-DFAST_PROOF",
+        "-DFP_MODE=3",
+        "-DAUDIT_PROOF"
+      ],
+      "sources": {
+        "probe.c": "a87d10cb59a19a32561607cf8c0dca6a29eb871dfe67f2927f541408625542d2",
+        "search.c": "178e2c17b3a2bd7ea789c96c3edbd30278cededd9d4d0f89cc7cf1182210424a",
+        "tt.c": "ba84da0e40e2d7ae2fd91b99a69136bc48fb7388453c8895e8eacb7a58d2d77f",
+        "proofcheck.h": "a0df8570ba946ca284cb0e9a7293d1161db8550b5787dd0a2d40e826f726bb1a"
+      }
+    }
+  },
+  "roots": [
+    "/tmp/opencode/tmpqi5xpkwn",
+    "/tmp/opencode/tmpml928le6"
+  ]
+}

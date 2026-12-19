@@ -1,0 +1,10 @@
+{
+  "arm": "L",
+  "request_sha": "326e6f24a09f69d51a024fb33c5fb4078b24321581d8392d2053900cdec0cccb",
+  "input_bytes": 1723,
+  "started": "2026-12-17T05:05:12.111442+00:00",
+  "usd": null,
+  "tokens": null,
+  "text": "{\"types\":\"QRBNKP\",\"keys\":[\"+T\",\"-N\",\"+F\"]}",
+  "seconds": 59.836
+}

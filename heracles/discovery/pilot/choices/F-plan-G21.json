@@ -1,0 +1,157 @@
+{
+  "calls": [
+    {
+      "state": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.\nPossible plan choices:\np7: Fold side into main departures in unused half-rows after evaluator initialization. Use +64 displacement. Preserve origin on stack across full legality test (24 clocks on that path). Estimate: 48 clocks.\np3: Fold side into main departures in private rows at boot. Use +64 displacement. Duplicate ordinary arrivals too; +16,448 resident bytes. No extra saves. Estimate: 48 clocks.\np1: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Save origin in dead hash register immediately around full legality call (8 clocks on that path). Estimate: 48 clocks.\np9: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Preserve origin in dead hash register across legality argument setup and call (8 clocks on that path). Estimate: 48 clocks.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "db5ca6c8e1bebbdce3548dfd678bf01888da310374663128d6da8064a073bf46",
+        "input_bytes": 1875,
+        "started": "2026-12-17T01:29:06.488641+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p1",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.2164240912000235
+            },
+            {
+              "value": "p3",
+              "probability": 0.1271592898768455
+            },
+            {
+              "value": "p1",
+              "probability": 0.30506371614533445
+            },
+            {
+              "value": "p9",
+              "probability": 0.3013285191622341
+            },
+            {
+              "value": "STOP",
+              "probability": 0.05002438361556238
+            }
+          ],
+          "confidence": 0.30506371614533445
+        },
+        "usd": 4.52e-05,
+        "tokens": {
+          "input": 452,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p1",
+        "seconds": 0.322
+      }
+    },
+    {
+      "state": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.\nPossible plan choices:\np7: Fold side into main departures in unused half-rows after evaluator initialization. Use +64 displacement. Preserve origin on stack across full legality test (24 clocks on that path). Estimate: 48 clocks.\np3: Fold side into main departures in private rows at boot. Use +64 displacement. Duplicate ordinary arrivals too; +16,448 resident bytes. No extra saves. Estimate: 48 clocks.\np1: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Save origin in dead hash register immediately around full legality call (8 clocks on that path). Estimate: 48 clocks.\np9: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Preserve origin in dead hash register across legality argument setup and call (8 clocks on that path). Estimate: 48 clocks.\nProbe p1: Boot, tables and short submissions pass. 10240 bytes free; 16999 total ticks.",
+      "legal": [
+        "p7",
+        "p3",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "24bd49ea67062a74c027e543cfd2c7410148f661d59b0ff13cb1cdccabf70c18",
+        "input_bytes": 1947,
+        "started": "2026-12-17T01:29:06.810587+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p9",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.12711271104914884
+            },
+            {
+              "value": "p3",
+              "probability": 0.16203632436916482
+            },
+            {
+              "value": "p9",
+              "probability": 0.5411837198291106
+            },
+            {
+              "value": "STOP",
+              "probability": 0.1696672447525756
+            }
+          ],
+          "confidence": 0.5411837198291106
+        },
+        "usd": 4.77e-05,
+        "tokens": {
+          "input": 477,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google",
+        "text": "p9",
+        "seconds": 0.515
+      }
+    },
+    {
+      "state": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.\nPossible plan choices:\np7: Fold side into main departures in unused half-rows after evaluator initialization. Use +64 displacement. Preserve origin on stack across full legality test (24 clocks on that path). Estimate: 48 clocks.\np3: Fold side into main departures in private rows at boot. Use +64 displacement. Duplicate ordinary arrivals too; +16,448 resident bytes. No extra saves. Estimate: 48 clocks.\np1: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Save origin in dead hash register immediately around full legality call (8 clocks on that path). Estimate: 48 clocks.\np9: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Preserve origin in dead hash register across legality argument setup and call (8 clocks on that path). Estimate: 48 clocks.\nProbe p1: Boot, tables and short submissions pass. 10240 bytes free; 16999 total ticks.\nProbe p9: Boot, tables and short submissions pass. 10240 bytes free; 16999 total ticks.",
+      "legal": [
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "4f1f06b45b324ad38a561422aee5153297665a9d29f044b34bb49437f2f7cc7e",
+        "input_bytes": 2005,
+        "started": "2026-12-17T01:29:07.325510+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p9",
+          "probabilities": [
+            {
+              "value": "p1",
+              "probability": 0.45698638539404823
+            },
+            {
+              "value": "p9",
+              "probability": 0.5069311612991765
+            },
+            {
+              "value": "STOP",
+              "probability": 0.03608245330677538
+            }
+          ],
+          "confidence": 0.5069311612991765
+        },
+        "usd": 4.98e-05,
+        "tokens": {
+          "input": 498,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p9",
+        "seconds": 0.351
+      }
+    }
+  ],
+  "seen": [
+    1,
+    3
+  ],
+  "nominee": 3,
+  "status": "ok"
+}

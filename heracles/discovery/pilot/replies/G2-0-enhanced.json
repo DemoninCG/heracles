@@ -1,0 +1,59 @@
+{
+  "input": "Predict the best chess search policy for a new block of 128 roots.\nAt a shallow zero-window node (depth 1 or 2) we are about to discard the\nremaining ordinary quiet moves. An earlier sibling was actually refuted\nby a capture. Its target still holds our knight, bishop, rook or queen\nafter undo. The attack might depend on the sibling. We may try one move\nfrom this suffix or do nothing. Targeted rules use highest history; attack\nshapes from the new square ignore blockers. No fallback. Require static\nexchange >= 0 and legality. Test the child at normal depth in isolation.\nCount only NEW cutoffs (stock parent finished below beta). Then verify\nthose moves two plies deeper, no transposition table and no pruning or\nreductions at the first opponent node. Each new cutoff worth +100 if it\nsurvives verification, -100 otherwise (including timeout). Subtract the\nnormal trial counts for all attempts. Do nothing = zero. Maximize this\nnet, not the number of cutoffs. Deeper verification cost is for research\nonly. Design block: 128 roots, 8792784 search counts, 21068 opportunities.\nID: rule | attempts legal checks normal_trial_counts new_cutoffs survived_1_extra_ply failed_1_extra_ply (same verification but only ONE extra ply)\np7: cover the victim | 18504 13092 75 29814 268 104 164\np3: threaten enemy king | 16706 8427 1229 26667 493 298 195\np1: do nothing | 0 0 0 0 0 0 0\np9: first rejected quiet | 21068 14069 218 32487 331 153 178\np5: attack the capturer's origin | 19513 10677 424 26225 348 176 172\np4: move the victim | 19829 11289 260 27835 700 297 403",
+  "ids": {
+    "p7": "D",
+    "p3": "K",
+    "p1": "",
+    "p9": "F",
+    "p5": "X",
+    "p4": "E"
+  },
+  "question": "Choose one ID for highest expected net on the new roots with two extra plies of verification.",
+  "response": {
+    "arm": "G2",
+    "request_sha": "962fc7bfbaca4c7dff51293c2c39fecb0fbb319b43de2cb4a3a8dea581d40014",
+    "input_bytes": 1974,
+    "started": "2026-12-17T03:34:37.237855+00:00",
+    "answer": {
+      "type": "choice",
+      "name": "pick",
+      "choice": "p1",
+      "probabilities": [
+        {
+          "value": "p7",
+          "probability": 0.03922807301691856
+        },
+        {
+          "value": "p3",
+          "probability": 0.19260877500402435
+        },
+        {
+          "value": "p1",
+          "probability": 0.5591932413177323
+        },
+        {
+          "value": "p9",
+          "probability": 0.034192304181287735
+        },
+        {
+          "value": "p5",
+          "probability": 0.10711627883375088
+        },
+        {
+          "value": "p4",
+          "probability": 0.06766132764628623
+        }
+      ],
+      "confidence": 0.5591932413177323
+    },
+    "usd": 6.39e-05,
+    "tokens": {
+      "input": 639,
+      "output": 0
+    },
+    "served": "google/gemini-decision-2-20261215",
+    "provider": "Google AI Studio",
+    "text": "p1",
+    "seconds": 0.884
+  }
+}

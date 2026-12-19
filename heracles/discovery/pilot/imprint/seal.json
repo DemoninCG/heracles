@@ -1,0 +1,33 @@
+{
+  "inputs": {
+    "discovery/imprint_time.py": "b51d1e381d1e57ae8d6a03e2cb25004b2c0ba588f38c8e2c26233d43a414bb0d",
+    "discovery/pilot/balance/result.json": "402586243fc1012515162db8e2c8c334e29f67bb0077c68fd9146ec1b07e9dab",
+    "discovery/pilot/balance/Y.json": "da123d0824b67734b607becf4318670c955104aa19b012f18c25fc224f34cfcf",
+    "discovery/pilot/balance/Y-audit.json": "d8196b1c98ecf7cc5f2d5a6dae8129f6bae9e95a706ee60d98160844960c416e",
+    "discovery/imprint_check.py": "02ab74cf76a09e160bedc80e0b6a13a5d2107096fec977acfab5e70ebe305a55",
+    "discovery/pilot/imprint/C.json": "ec4abc6c15b212d3e452875796d287053e9123ccb2e0b03c0d51373866099f19",
+    "discovery/pilot/imprint/C-audit.json": "f915fdd5617990c078c9f9a590c88272d7c8cfea38ea88b6da65fbb10fd464e4",
+    "discovery/pilot/imprint/V.json": "c256df3ff223adec91eee1b53900efdab79f587829c6daeb363eaa19d821968d",
+    "discovery/pilot/imprint/V-audit.json": "2fdfc1b205e675947b5be89b1f775d9789d93375680841386dffbb7e16833b05",
+    "discovery/pilot/imprint/P.json": "0188e9fe80949e8d742774606e3aeb0da96bed6c07ef405e1f5ac6f08bfeef91",
+    "discovery/pilot/imprint/P-audit.json": "05c8761b7de6252b6dcb892105738da88823a8ef443937991ebdcb1a6a2de161",
+    "discovery/pilot/imprint/A.json": "34223b1088c5f98fcab39879add4dc0c1b6cc5c31d2eb6ed19a4f8888f9af9d8",
+    "discovery/pilot/imprint/A-audit.json": "09540b6ceb773dce2c28037807e110e21975987b2ba9c0ec2564159b2e3d60b6"
+  },
+  "short": {
+    "Y": 15327,
+    "C": 15262,
+    "V": 15253,
+    "P": 15251,
+    "A": 15302
+  },
+  "sizes": {
+    "Y": 574,
+    "C": 328,
+    "V": 300,
+    "P": 298,
+    "A": 274
+  },
+  "control": "V",
+  "pick": "P"
+}

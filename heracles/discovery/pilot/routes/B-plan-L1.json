@@ -1,0 +1,70 @@
+{
+  "calls": [
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible plan choices:\np7: Return legality and child check together. Reuse decoded fields after the own-king filter and keep a boolean entry for other callers.\np3: Reorder the undo record, copying the same fields in fewer grouped moves.\np1: Place the running hash in D1:D2 through promotion and castling calls, write once on success.\np9: Drop capture-list restoration indices by appending the captured piece on rollback.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "L",
+        "request_sha": "6b10cae58147d54c0942f866676080ff117edac68173e6e9979c2b4770aae499",
+        "input_bytes": 911,
+        "started": "2026-12-17T00:50:30.954071+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p7",
+        "seconds": 4.843
+      }
+    },
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible plan choices:\np7: Return legality and child check together. Reuse decoded fields after the own-king filter and keep a boolean entry for other callers.\np3: Reorder the undo record, copying the same fields in fewer grouped moves.\np1: Place the running hash in D1:D2 through promotion and castling calls, write once on success.\np9: Drop capture-list restoration indices by appending the captured piece on rollback.\nProbe p7: The filter overwrites from and to on some paths. Recover from the preserved move, read the final piece, handle special moves and keep the full scan on possible hits.",
+      "legal": [
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "L",
+        "request_sha": "257e19bd0a0bf1dae620966098891038b84be367762af4e50d911efef464500f",
+        "input_bytes": 1084,
+        "started": "2026-12-17T00:50:35.797210+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p3",
+        "seconds": 6.689
+      }
+    },
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible plan choices:\np7: Return legality and child check together. Reuse decoded fields after the own-king filter and keep a boolean entry for other callers.\np3: Reorder the undo record, copying the same fields in fewer grouped moves.\np1: Place the running hash in D1:D2 through promotion and castling calls, write once on success.\np9: Drop capture-list restoration indices by appending the captured piece on rollback.\nProbe p7: The filter overwrites from and to on some paths. Recover from the preserved move, read the final piece, handle special moves and keep the full scan on possible hits.\nProbe p3: 18 state bytes are already grouped as four longs plus a word. Savings require a verified new layout; unknown.",
+      "legal": [
+        "p7",
+        "p3",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "L",
+        "request_sha": "4085d6c03707df71faca4be7fae2749ef1ce313451c6daad0561ef73884b418f",
+        "input_bytes": 1187,
+        "started": "2026-12-17T00:50:42.486370+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p7",
+        "seconds": 1.948
+      }
+    }
+  ],
+  "seen": [
+    0,
+    2
+  ],
+  "nominee": 0,
+  "status": "ok"
+}

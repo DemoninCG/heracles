@@ -1,0 +1,10 @@
+--- layouts.py
++++ layouts.py
+@@ -167,7 +167,1 @@
+     assert (eng/"search.c").read_bytes() == source("A","engine/search.c")
+-    build_tree(dst)
+-
+-
+-def build_tree(dst):
+-    src = dst/"heracles"
+-    eng = src/"engine"

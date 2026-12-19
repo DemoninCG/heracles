@@ -1,0 +1,68 @@
+{
+  "E": {
+    "bench": {
+      "calls": 184574,
+      "singleton": 21910,
+      "comparisons": 2241658,
+      "updates": 191210,
+      "block_calls": 187,
+      "block_comparisons": 9443,
+      "ties": 913002,
+      "longest": 63
+    },
+    "ordinary": {
+      "calls": 7627513,
+      "singleton": 941412,
+      "comparisons": 97017635,
+      "updates": 11526326,
+      "block_calls": 5280,
+      "block_comparisons": 257087,
+      "ties": 13346383,
+      "longest": 64
+    }
+  },
+  "F": {
+    "bench": {
+      "calls": 166585,
+      "singleton": 17013,
+      "comparisons": 2247575,
+      "updates": 197008,
+      "block_calls": 75,
+      "block_comparisons": 3683,
+      "ties": 866818,
+      "longest": 60
+    },
+    "ordinary": {
+      "calls": 6766844,
+      "singleton": 789350,
+      "comparisons": 95505430,
+      "updates": 11153070,
+      "block_calls": 5716,
+      "block_comparisons": 280296,
+      "ties": 11673830,
+      "longest": 67
+    }
+  },
+  "AD": {
+    "bench": {
+      "calls": 123425,
+      "singleton": 24352,
+      "comparisons": 840355,
+      "updates": 92373,
+      "block_calls": 63,
+      "block_comparisons": 3090,
+      "ties": 323094,
+      "longest": 58
+    },
+    "ordinary": {
+      "calls": 5869033,
+      "singleton": 1077513,
+      "comparisons": 41499756,
+      "updates": 6399975,
+      "block_calls": 926,
+      "block_comparisons": 45350,
+      "ties": 5081754,
+      "longest": 64
+    }
+  }
+}

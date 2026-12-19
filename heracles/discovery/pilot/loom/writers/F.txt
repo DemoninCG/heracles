@@ -1,0 +1,29 @@
+Choose ONE row order for a Macintosh chess cache. No tools.
+Minimize width of a first-fit packing. Use only white pieces on an empty
+board, type order P pawn N knight B bishop R rook Q queen K king. Origin
+and target numbers are 16*rank+file, both coordinates 0..7. All ordinary
+attacks up to board edges, including king steps, no castles. For P include
+push, both diagonals and starting double from rank 1; require BOTH ranks in
+1..6. Omit empty rows. Each row is one type and one origin. Initially all
+cells free. In sorted order choose smallest integer i>=0 such that all
+i+target cells for that row are free, mark just them, never move earlier
+rows. Width = 120 + max i. Each unit costs 8 bytes across both colors.
+Sort ALL rows lexicographically by 1 to 5 signed keys, then increasing
+origin number. '+' increasing, '-' decreasing. No repeated letter.
+Include +T exactly once, at ANY priority. T indexes your type permutation.
+N number of targets, S max target minus min target plus one, L min target,
+H max target, R origin rank, F origin file, Y min(R,7-R), X min(F,7-F),
+C number of other rows sharing any target before shifting, D number of
+distinct positive differences of two targets in this row.
+Type: rows live_cells
+P: 40 118
+N: 64 336
+B: 64 560
+R: 64 896
+Q: 64 1456
+K: 64 420
+Reference program QRBNKP -N +T gives width 5616 and saves
+151680 bytes (196608 - 8*width). Find a better program.
+Return ONLY strict JSON with exactly two fields "types" (permutation
+string of PNBRQK) and "keys" (array of signed two-character strings).
+Use ASCII + and -. No prose, extra fields or markdown.

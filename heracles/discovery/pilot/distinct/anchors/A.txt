@@ -1,0 +1,285 @@
+Find one exact speedup to a chess engine. Which cost is imposed by a
+contract another component could change? Scope: the assigned assembly routine
+and boot-produced tables only. Keep the C reference, board, clients, policy
+and cache allocations fixed. A stock 7.8336 MHz MC68000 Mac Plus, 4 MiB,
+bootable System 6 disk with 10,240 bytes free; retain at least 4,096.
+At most 64 KiB extra resident data. Big endian, even words and longs, base
+68000 (unscaled signed d8 indexed), Retro68. No tools. Supplied comments
+and frequencies are not timing measurements.
+
+Optimize is_square_attacked on the 68000. Every caller needs the exact
+boolean for any playable square (empty or occupied), either attacking side,
+even during move simulation. Preserve the present saved registers including
+D2. The position has guarded 0x88 squares, off-board bytes = 0x80. Ordered
+piece lists; a live nonpawn entry is a playable square. Retain behavior on
+zero count and on blocked rays. Board data must not change. The existing
+attack tables have other readers, including movegen, SEE and move application.
+
+engine/types.h
+/* ---- Colors ---- */
+enum { WHITE = 0, BLACK = 1 };
+
+/* ---- Piece types (1..6) ---- */
+enum {
+    PT_NONE   = 0,
+    PT_PAWN   = 1,
+    PT_KNIGHT = 2,
+    PT_BISHOP = 3,
+    PT_ROOK   = 4,
+    PT_QUEEN  = 5,
+    PT_KING   = 6
+};
+
+/* ---- Encoded pieces (bit 3 = color: 0 White, 8 Black; bits 0..2 = piece type; 0x80 = offboard sentinel) ---- */
+enum {
+    PC_EMPTY    = 0,
+    WP = 1, WN = 2, WB = 3, WR = 4, WQ = 5, WK = 6,
+    BP = 9, BN = 10, BB = 11, BR = 12, BQ = 13, BK = 14,
+    PC_OFFBOARD = 0x80
+};
+
+#define PC_COLOR(p)      ((uint8_t)((p) >> 3))
+#define PC_TYPE(p)       ((uint8_t)((p) & 7u))
+#define MAKE_PC(c, pt)   ((uint8_t)(((c) << 3) | (pt)))
+#define IS_SLIDER(pt)    ((pt) >= PT_BISHOP && (pt) <= PT_QUEEN)
+
+/* ---- 0x88 Square helpers (rank 0 = rank 1, rank 7 = rank 8) ---- */
+#define SQ_NONE          0x80u
+#define SQ_OFFBOARD(sq)  ((sq) & 0x88u)
+#define SQ_RANK(sq)      ((uint8_t)((sq) >> 4))
+#define SQ_FILE(sq)      ((uint8_t)((sq) & 7u))
+#define MAKE_SQ(f, r)    ((uint8_t)(((r) << 4) | (f)))
+#define SQ_TO_64(sq)     ((uint8_t)((((sq) & 0x70u) >> 1) | ((sq) & 7u)))
+#define SQ_FROM_64(s64)  ((uint8_t)((((s64) & 0x38u) << 1) | ((s64) & 7u)))
+
+engine/types.h
+/* Attack delta tables indexed by (dst - src + 128) */
+enum {
+    ATK_WP = 1,
+    ATK_BP = 2,
+    ATK_N  = 4,
+    ATK_B  = 8,
+    ATK_R  = 16,
+    ATK_Q  = 32,
+    ATK_K  = 64
+};
+
+extern uint8_t DELTA_ATK[256];
+extern int8_t  DELTA_STEP[256];
+extern const uint8_t PC_ATK_BIT[16];
+
+engine/board.c
+const uint8_t PC_ATK_BIT[16] = {
+    0, ATK_WP, ATK_N, ATK_B, ATK_R, ATK_Q, ATK_K, 0,
+    0, ATK_BP, ATK_N, ATK_B, ATK_R, ATK_Q, ATK_K, 0
+};
+
+uint8_t CASTLE_MASK[128];
+
+uint8_t DELTA_ATK[256];
+int8_t  DELTA_STEP[256];
+
+engine/board.c
+    memset(DELTA_ATK, 0, sizeof(DELTA_ATK));
+    memset(DELTA_STEP, 0, sizeof(DELTA_STEP));
+
+    /* Pawn attacks (dst - src) */
+    DELTA_ATK[128 + 15] |= ATK_WP;
+    DELTA_ATK[128 + 17] |= ATK_WP;
+    DELTA_ATK[128 - 15] |= ATK_BP;
+    DELTA_ATK[128 - 17] |= ATK_BP;
+
+    /* Knight jumps */
+    {
+        static const int8_t nd[8] = { -33, -31, -18, -14, 14, 18, 31, 33 };
+        for (i = 0; i < 8; i++) DELTA_ATK[128 + nd[i]] |= ATK_N;
+    }
+
+    /* King steps */
+    {
+        static const int8_t kd[8] = { -17, -16, -15, -1, 1, 15, 16, 17 };
+        for (i = 0; i < 8; i++) DELTA_ATK[128 + kd[i]] |= ATK_K;
+    }
+
+    /* Diagonal rays (B, Q) */
+    {
+        static const int8_t bd[4] = { -17, -15, 15, 17 };
+        for (i = 0; i < 4; i++) {
+            int k;
+            for (k = 1; k <= 7; k++) {
+                int idx = 128 + k * bd[i];
+                DELTA_ATK[idx] |= (ATK_B | ATK_Q);
+                DELTA_STEP[idx] = bd[i];
+            }
+        }
+    }
+
+    /* Orthogonal rays (R, Q) */
+    {
+        static const int8_t rd[4] = { -16, -1, 1, 16 };
+        for (i = 0; i < 4; i++) {
+            int k;
+            for (k = 1; k <= 7; k++) {
+                int idx = 128 + k * rd[i];
+                DELTA_ATK[idx] |= (ATK_R | ATK_Q);
+                DELTA_STEP[idx] = rd[i];
+            }
+        }
+    }
+
+
+engine/board.c
+#ifndef __m68k__
+/* 68000-tuned 0x88 attack check: scans ONLY non-pawns (nplist) with offset pointer! */
+int is_square_attacked(const Board *b, int sq, int by_side)
+{
+    const uint8_t *sq_arr = b->sq;
+    const uint8_t *np = b->nplist[by_side];
+    int16_t cnt = (int16_t)b->npcount[by_side];
+    const uint8_t *atk_row = DELTA_ATK + 128 - (int16_t)sq;
+    int16_t sq16 = (int16_t)sq;
+
+    /* 1. Direct pawn check (2 byte loads, 0x80 offboard sentinel avoids SQ_OFFBOARD!) */
+    if (by_side == WHITE) {
+        if (sq_arr[sq16 - 17] == WP || sq_arr[sq16 - 15] == WP) return 1;
+    } else {
+        if (sq_arr[sq16 + 17] == BP || sq_arr[sq16 + 15] == BP) return 1;
+    }
+
+    /* 2. Non-pawn loop: check DELTA_ATK BEFORE reading board[psq]!
+     * Non-pawn attacks (N, B, R, Q, K) are symmetric so atk_row[psq] == DELTA_ATK[128 + psq - sq]. */
+    while (--cnt >= 0) {
+        int16_t psq = (int16_t)(*np++);
+        uint8_t mask = atk_row[psq];
+        if (mask) {
+            uint8_t pc = sq_arr[psq];
+            if (mask & PC_ATK_BIT[pc]) {
+                uint8_t pt = PC_TYPE(pc);
+                if (!IS_SLIDER(pt)) return 1;
+                {
+                    int8_t step = DELTA_STEP[128 + sq16 - psq];
+                    int16_t cur = (int16_t)(psq + step);
+                    while (cur != sq16) {
+                        if (sq_arr[cur] != PC_EMPTY) goto blocked;
+                        cur = (int16_t)(cur + step);
+                    }
+                    return 1;
+                }
+            }
+        }
+    blocked: ;
+    }
+    return 0;
+}
+#endif
+
+mac/m68k_hot.S
+| Hand-written Motorola MC68000 assembly hot kernels for Heracles.
+| Matches struct Board offsets verified by _Static_assert in board.c:
+|   sq = 64, nplist = 256, npcount = 288, pwlist = 290, pwcount = 306,
+|   pidx = 308, side = 436, castle = 437, ep_sq = 438, halfmove = 439,
+|   hash = 440, hash_hi = 444, phase = 446, mat = 448, acc = 450, ply = 454.
+|   b->sq has 64-byte 0x80 (PC_OFFBOARD) guard bands before and after,
+|   and 0x80 in every offboard 0x88 square.
+
+	.text
+	.align 2
+
+| ============================================================================
+| int is_square_attacked(const Board *b, int sq, int by_side)
+|   4(%sp)  = const Board *b
+|   10(%sp) = int16 sq (0..119)
+|   14(%sp) = int16 by_side (0 = WHITE, 1 = BLACK)
+| ============================================================================
+	.globl	is_square_attacked
+	.type	is_square_attacked, @function
+is_square_attacked:
+	move.l	4(%sp), %a1		| a1 = b
+	move.w	10(%sp), %d0		| d0.w = sq
+	move.w	14(%sp), %d1		| d1.w = by_side (0 or 1)
+	lea	64(%a1), %a0		| a0 = b->sq
+
+	| 1. Direct pawn check (zero callee-saved regs pushed on hit!)
+	tst.w	%d1
+	bne.s	.isa_bpawn
+	cmp.b	#1, -17(%a0, %d0.w)	| sq_arr[sq - 17] == WP?
+	beq.s	.isa_hit0
+	cmp.b	#1, -15(%a0, %d0.w)	| sq_arr[sq - 15] == WP?
+	beq.s	.isa_hit0
+	bra.s	.isa_np
+.isa_bpawn:
+	cmp.b	#9, 17(%a0, %d0.w)	| sq_arr[sq + 17] == BP?
+	beq.s	.isa_hit0
+	cmp.b	#9, 15(%a0, %d0.w)	| sq_arr[sq + 15] == BP?
+	bne.s	.isa_np
+.isa_hit0:
+	moveq	#1, %d0
+	rts
+
+	| 2. Non-pawn piece list scan
+.isa_np:
+	movem.l	%d2-%d4/%a2-%a3, -(%sp)
+	lea	256(%a1), %a2		| a2 = b->nplist[0] (npcount at +32)
+	moveq	#0, %d3
+	move.b	32(%a2, %d1.w), %d3	| d3 = npcount[by_side]
+	subq.w	#1, %d3
+	bmi.s	.isa_ret0
+	lsl.w	#4, %d1
+	add.w	%d1, %a2		| a2 = &b->nplist[by_side][0]
+	lea	DELTA_ATK+128, %a3
+	sub.w	%d0, %a3		| a3 = DELTA_ATK + 128 - sq
+	lea	PC_ATK_BIT, %a1		| a1 = PC_ATK_BIT
+	moveq	#0, %d2			| keep upper bits of d2 zero
+
+.isa_loop:
+	move.b	(%a2)+, %d2		| d2.w = psq (0..119)
+	move.b	(%a3, %d2.w), %d1	| mask = atk_row[psq]
+	bne.s	.isa_cand
+.isa_next:
+	dbra	%d3, .isa_loop
+.isa_ret0:
+	moveq	#0, %d0
+	movem.l	(%sp)+, %d2-%d4/%a2-%a3
+	rts
+
+.isa_cand:
+	moveq	#0, %d4
+	move.b	(%a0, %d2.w), %d4	| d4 = pc (1..14)
+	and.b	(%a1, %d4.w), %d1	| mask & PC_ATK_BIT[pc]
+	beq.s	.isa_next
+	and.b	#7, %d4			| pt = pc & 7
+	cmp.b	#3, %d4			| pt < PT_BISHOP (N=2)?
+	blo.s	.isa_ret1
+	cmp.b	#5, %d4			| pt > PT_QUEEN (K=6)?
+	bhi.s	.isa_ret1
+
+	| Slider ray walk from psq (d2.w) to sq (d0.w)
+	move.w	%d0, %d1
+	sub.w	%d2, %d1		| d1.w = sq - psq
+	lea	DELTA_STEP+128, %a1
+	move.b	(%a1, %d1.w), %d4
+	ext.w	%d4			| d4.w = step
+	move.w	%d2, %d1		| cur = psq
+.isa_ray:
+	add.w	%d4, %d1
+	cmp.w	%d0, %d1
+	beq.s	.isa_ret1
+	tst.b	(%a0, %d1.w)
+	beq.s	.isa_ray
+	lea	PC_ATK_BIT, %a1		| restore PC_ATK_BIT
+	dbra	%d3, .isa_loop
+	moveq	#0, %d0
+	movem.l	(%sp)+, %d2-%d4/%a2-%a3
+	rts
+
+.isa_ret1:
+	moveq	#1, %d0
+	movem.l	(%sp)+, %d2-%d4/%a2-%a3
+	rts
+	.size	is_square_attacked, .-is_square_attacked
+
+Return one design or PASS, under 550 words. Specify work removed or
+error reduced, old-to-new state relation, exact expressions and all affected
+sites, validity and restoration, overhead even on misses, a simpler rival,
+a counterexample to a partial edit, a prediction and a test that could
+kill the design. Give enough detail to implement without inventing a rule.

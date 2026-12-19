@@ -1,0 +1,55 @@
+{
+  "started": "2026-12-17T00:50:03.799994+00:00",
+  "note": "Free choice",
+  "files": {
+    "history.py": "5b489a3ee8aa36f8de49122e5939b2e19a019cc2fc17e227673f52b9d1834ddc",
+    "packets.py": "7f54ee7348e98ffff46c3bbb8194d153d1d7de26418a9a7e9d724e93e95da221",
+    "round.py": "6e0db8117257cb50ccadc35f8109dde0b65094dd7663df5498a8a587290b9e5d",
+    "slates.py": "407c170e8da45c1863d390e74861f98d6122279797380d01f8759fd58f4d9e8d"
+  },
+  "models": {
+    "S": {
+      "providerID": "openai",
+      "id": "gpt-6.2-sol",
+      "variant": "medium"
+    },
+    "L": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "D": {
+      "providerID": "opencode",
+      "id": "jev-1.13-free"
+    }
+  },
+  "inputs": {
+    "prompts": {
+      "A-free": "1b9274cf484141627d1bc721d94c598181f22c5b4a525b19cad23ac80b6d4a77",
+      "B-free": "33d700f7a5f794cf4678fc9ae4ab513795824f3f04544851f74605f75f288567"
+    },
+    "jobs": [
+      [
+        "A-free-S0",
+        "S",
+        "A-free"
+      ],
+      [
+        "A-free-L0",
+        "L",
+        "A-free"
+      ],
+      [
+        "B-free-S0",
+        "S",
+        "B-free"
+      ],
+      [
+        "B-free-L0",
+        "L",
+        "B-free"
+      ]
+    ]
+  },
+  "client": "opencode v2.2.6"
+}

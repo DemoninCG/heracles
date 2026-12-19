@@ -1,0 +1,27 @@
+{
+  "name": "d39-P",
+  "uci": "2f9f936b842790ad47cea1335a118cd491790a644900a1d0cebbe3e386683002",
+  "disk": "28f30aa31d3fb25f6c89959b64445c473abc6d5d68017377888a9dea70df510b",
+  "free": 5120,
+  "application": "a0083aa0264ee0030664ff04857aa52ef5be37b7fb5c3fa9ab1dc74da68f8bdf",
+  "elf": "09fe7463b56216a53acf2559dd5908e030affc2a8beb4eff0129283382ab1e5d",
+  "asm": "18bd0dd4f05e6b491c471120a27bf982d150022c8b280d5677dbe180587e82a1",
+  "header": "cdb596dbee08ee59b452f49c1a29a15f06468c5cb095c113318fc051a5515deb",
+  "changes": {
+    "heracles/engine/search.c": "5c8e0ad8ce6afd37d006df4c02e378485bd1d3346e4315aa7b9577b708d2f3e3",
+    "heracles/engine/tt.c": "d21cfe3d882eb1e01fdc1c62a976e37f62cb3fe1187f7e2015ac81bda69fef0b",
+    "heracles/mac/m68k_hot.S": "18bd0dd4f05e6b491c471120a27bf982d150022c8b280d5677dbe180587e82a1"
+  },
+  "slot": "P",
+  "inputs": {
+    "discovery/pilot/parcel.md": "f34046e871329cc62787693423ee47a2439b20b1114c6c55a7b66225db65132c",
+    "discovery/pilot/weft/result.json": "a4bce376eea23880b3e93c55ea24de9fdc368ebed91e08f72fcbcca52eee86b2",
+    "discovery/parcel.h": "e8060a7802c569533df2cff7cbd1f3e3fb0cb85a41b1ac74c53e59a55ba27ce7",
+    "discovery/parcel_build.py": "1a1ea0769811eea80946efccf2e876673e353b025370ec80bffb9719ec2af8a1",
+    "discovery/spool_build.py": "95b83bd1eb894c50038280b63abb7c94c09ca0e6f2e499368929b82fb6f86b4a",
+    "discovery/census.py": "35251a41ff28e454b6fd4255ec436da57a05430c42c61ea9976b33232bcb6560",
+    "discovery/pilot/spool/build.json": "4e3cb9610e2c9b92867bac6ce68269dc7706b97198d0cc5936a13c0409d09448",
+    "trials/build.py": "c651723a9eeef1326699e8b5c6fb33f410e54b0874a432c74366c84c6598b95c"
+  },
+  "seconds": 6.266
+}

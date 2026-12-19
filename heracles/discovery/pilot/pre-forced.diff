@@ -1,0 +1,41 @@
+--- weft_data.py
++++ weft_data.py
+@@ -15 +14,0 @@
+-import short_roots
+@@ -20,2 +18,0 @@
+-REPAIR = PILOT/"weft-forced.md"
+-DIFF = PILOT/"pre-forced.diff"
+@@ -32 +28,0 @@
+-    assert digest(REPAIR)=="410035eff8dc19f99f4c818a61146241c1253bc5c7c4901fdecdf7f14a8da869"
+@@ -36 +32 @@
+-    files = [LOCK,REPAIR,DIFF,HERE/"short_roots.py",Path(__file__),HERE/"weft.h",HERE/"weft_score.py",PILOT/"spool/result.json",
++    files = [LOCK,Path(__file__),HERE/"weft.h",HERE/"weft_score.py",PILOT/"spool/result.json",
+@@ -106 +101,0 @@
+-    short_roots.check(fixtures())
+@@ -125,15 +120,2 @@
+-    record = DATA/f"{name}.json"
+-    rec = load(record)
+-    expected = pins()
+-    if rec["inputs"]["files"]["weft_data.py"]!=expected["files"]["weft_data.py"]:
+-        assert name in SETS[:2] and digest(record) in REPAIR.read_text()
+-        with tempfile.TemporaryDirectory() as tmp:
+-            src = Path(tmp)/"weft_data.py"
+-            shutil.copyfile(__file__,src)
+-            subprocess.run(["git","apply","-p0","--unidiff-zero",DIFF],cwd=tmp,check=True)
+-            assert digest(src) in REPAIR.read_text()
+-            expected["files"]["weft_data.py"] = digest(src)
+-        for f in (REPAIR,DIFF,HERE/"short_roots.py"):
+-            del expected["files"][str(f.relative_to(HERE))]
+-    assert rec["inputs"]==expected and rec["fields"]==FIELDS and rec["counters"]==COUNTERS
+-    forced = short_roots.check(fixtures())[name]
++    rec = load(DATA/f"{name}.json")
++    assert rec["inputs"]==pins() and rec["fields"]==FIELDS and rec["counters"]==COUNTERS
+@@ -148 +130 @@
+-        for i,(r,line) in enumerate(zip(rows,rec["lines"],strict=True)):
++        for r,line in zip(rows,rec["lines"],strict=True):
+@@ -172,4 +154 @@
+-            if i in forced:
+-                assert line==forced[i][1] and n==1 and not len(r) and not entries and not any(bill.values())
+-            else:
+-                assert bill["starts"]>=n>=bill["edges"]>=bill["reversible"]
++            assert bill["starts"]>=n>=bill["edges"]>=bill["reversible"]

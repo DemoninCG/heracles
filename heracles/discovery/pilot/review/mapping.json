@@ -1,0 +1,46 @@
+{
+  "A-S": {
+    "d3fd52": "A-near-S1",
+    "480a6c": "A-near-L1",
+    "584b7d": "A-uses-L1",
+    "b5a65d": "A-uses-S1",
+    "161536": "A-near-S0",
+    "18d5c1": "A-near-L0",
+    "8afe3d": "A-uses-S0",
+    "7075e1": "A-uses-L0",
+    "70f50d": "duplicate"
+  },
+  "A-L": {
+    "f1ba55": "A-near-S1",
+    "c65319": "A-near-L1",
+    "719b4f": "A-uses-L1",
+    "e5ad7c": "A-uses-S1",
+    "10dd02": "A-near-S0",
+    "640718": "A-near-L0",
+    "cb8e15": "A-uses-S0",
+    "11648e": "A-uses-L0",
+    "64e993": "duplicate"
+  },
+  "B-S": {
+    "5f22c3": "B-near-L1",
+    "0b62df": "B-near-S1",
+    "8e01c2": "B-uses-S1",
+    "f1c7a0": "B-uses-L1",
+    "4857d8": "B-near-S0",
+    "bfde42": "B-near-L0",
+    "2f0bd3": "B-uses-S0",
+    "36cb8c": "B-uses-L0",
+    "8864d6": "duplicate"
+  },
+  "B-L": {
+    "4f4a18": "B-near-L1",
+    "7fa94f": "B-near-S1",
+    "3aca3f": "B-uses-S1",
+    "893b14": "B-uses-L1",
+    "5267cc": "B-near-S0",
+    "81a505": "B-near-L0",
+    "2493f4": "B-uses-S0",
+    "72e67c": "B-uses-L0",
+    "b165ce": "duplicate"
+  }
+}

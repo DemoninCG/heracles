@@ -1,0 +1,51 @@
+Invent TWO integer scores to predict when a chess engine should NOT
+start the next iterative deepening level. No tools. On a Mac Plus with
+40 moves in 2 hours repeated, the engine already adjusts a soft time
+limit for stability, best move effort and score drops. Consider ONLY
+decisions at depth >=5 where it chose to continue. The hard deadline is
+known. An iteration interrupted at that deadline may salvage a new move.
+Work backward from the decision: can you identify a last finished level
+immediately BEFORE an interruption without giving up useful completions?
+
+Score each eligible prefix. First score >= threshold that meets filters
+is an alarm, at most one per search. Credit only a HIT: the next level
+gets interrupted, the chosen move is the same and there is another own
+turn. Credit is work after that finish. Otherwise lose counts through
+the last completed level. Also subtract 409600 per changed submission.
+Maximize credit - lost - change penalty minus the largest positive
+opening's net. Want good transfer, >=60% hit precision and credit >=1%
+of all work. A high score should favor an alarm. We fit every integer
+threshold observed and all filters s>=0/1/2/3, abs(g)<=8/24/96 on
+design, or PASS for zero. Return new score expressions, not filters.
+
+Inputs available NOW:
+x = floor(256 * cumulative counts / (9 * hard deadline ticks)).
+a,b,c = same units for the last three levels individually, newest first.
+u = like x, replacing 9 counts/tick by previous own turn rate clipped
+to [6,14]. s = same-move streak in transitions ending now, max 8.
+g,h = signed score changes in centipawns, latest and one before,
+clipped to +/-96. d = depth now, 5..63. The five work features are
+nonnegative, each <=65535. No current elapsed time or future inputs.
+Negative g, large effort or alternating winners may signal trouble.
+An expensive level can also leave a table that makes the next cheap.
+
+Design: 16 openings both colors, 1655 searches 171578160 counts.
+Unfiltered best design thresholds including PASS:
+score threshold alarms hits credit lost changes net net_minus_best_opening
+"x" 206 31 28 652476 38875 0 613601 426018
+"u" 164 71 51 1932152 497484 1 1025068 725000
+["+","x","a"] 287 51 39 1352670 285368 1 657702 441966
+["+","x",["*",2,"a"]] 417 36 27 960936 187208 1 364128 120198
+["+","x",["*",3,"a"]] 547 34 26 946440 150419 1 386421 142491
+["+","x",["*",4,"a"]] 677 31 23 834611 150419 1 274592 58856
+["+","x",["*",2,"b"]] 273 50 35 1070271 405945 1 254726 139857
+["+","x",["+","a","b"]] 311 62 45 1658971 328584 2 511187 266649
+["+","x",["*",2,["max","a","b"]]] 417 37 27 960936 187208 1 364128 120198
+["+","x",["max","a",["*",2,"b"]]] 287 69 48 1807049 447768 2 540081 270559
+
+Return ONLY a JSON list of two expressions in prefix form. An expression
+is one input string, an integer -16..16, or an array ["+",E,E],
+["-",E,E],["min",E,E],["max",E,E],["abs",E],["*",integer,E].
+No other operators. Max 10 operators per expression. Absolute bound
+by triangle inequality (max for min/max) must fit signed 32 bits.
+No explanation or threshold. Example syntax: [["-","x","b"],"u"].

@@ -1,0 +1,57 @@
+Find a cheap stop rule for an iterative deepening chess engine.
+On 256 actual legal histories, half with a preceding search, the normal
+soft/hard budgets are 102400/204800 counts. The dynamic soft decision is
+between iterations and uses stability, winner effort and score trends.
+We can stop early at exactly one mid-iteration poll (76800 counts).
+If the normal search already ended, no action. If the rule fires, unwind
+as usual: submit the last completed winner unless a new root move raised
+alpha and reached at least the previous completed score. Keep the existing
+salvage logic. The rule can only say stop or keep searching.
+
+Propose TWO rules for high utility on another 256 histories. Maximize net =
+counts saved vs normal minus 409600 times the number of different submitted
+moves. Want >=4% of normal work saved and <=3 changes in 256. No stopping
+gives zero. The higher-net proposal on this first block or no stopping
+will be evaluated on the unseen block. Prefer a robust relation to a fluke.
+First-block work: 25977844, eligible polls: 159.
+
+Return ONLY a JSON array of two strings. Each is an AND of 1 to 3 DIFFERENT
+letters A to J, uppercase = require true, lowercase = require false.
+Use a letter at most once per rule. No other syntax.
+Facts at the poll from the last COMPLETED iteration:
+A winner stable for at least two consecutive increments (winner change,
+  aspiration fail-low or >25 cp drop at depth >=3 resets stability)
+B stable for at least four
+C last winning search spent >=40% of that iteration including retries
+D no more than 8 cp worse than preceding depth
+E no more than 8 cp worse than prior turn or that score unavailable
+Facts from the UNFINISHED iteration:
+F latest move to raise alpha is the completed winner
+G F and its new value is no worse than the old score minus 8
+H a different move is latest to raise alpha (if none, F/G/H all false)
+I some non-first root move has already triggered a full-depth verification
+  of a reduced scout or full-window re-search after a scout this depth
+J some aspiration pass this depth has failed low
+F/G/H describe the search's latest root result above alpha, which may
+survive a retry or be a lower bound. I/J stay true across retries.
+Training rows: rule polls_stopped saved_counts changes net
+A 42 1607901 7 -1259299
+a 117 6498149 31 -6199451
+B 14 415543 1 5943
+b 145 7690507 37 -7464693
+C 106 5218981 26 -5430619
+c 53 2887069 12 -2028131
+D 100 4956315 26 -5693285
+d 59 3149735 12 -1765465
+E 112 5143308 25 -5096692
+e 47 2962742 13 -2362058
+F 48 2059876 5 11876
+f 111 6046174 33 -7470626
+G 35 1243603 2 424403
+g 124 6862447 36 -7883153
+H 11 610869 9 -3075531
+h 148 7495181 29 -4383219
+I 49 2911143 27 -8148057
+i 110 5194907 11 689307
+J 38 2674255 12 -2240945
+j 121 5431795 26 -5217805

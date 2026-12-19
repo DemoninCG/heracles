@@ -1,0 +1,273 @@
+{
+  "ids": {
+    "p7": "U",
+    "p3": "M",
+    "p1": "T",
+    "p9": "R"
+  },
+  "calls": [
+    {
+      "state": "Optimize the square attack query in a chess search on a 7.83 MHz 68000.\nMaximize total ticks saved in the long ordinary workload. Keep exact behavior,\n1.5 MiB TT and at least 4096 installed bytes free. Pawn checks precede a\nscan of nonpawns. Each list entry first tests its geometry mask for zero;\na candidate (nonzero mask) still has to match the actual piece and a ray\ncan be blocked. A probe buys a completed implementation including any\nfollow-up, with nine short searches, 17037 stock ticks; smaller is better.\nNo revision. The scoring histories are hidden. Possible plan choices:\np7: Tag a private geometry mask with an immediate-hit bit. Test the raw piece modulo 8 in memory, rereading the mask. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np3: Combine register-tested distant-ray tags with co-oriented reverse steps at +256 and a DBNE scan of zero geometry. Remove the piece-bit lookup and both base changes. Skip adjacent walks. Cheaper zero skips but extra exit work on every candidate. 512 resident bytes.\np1: Tag a private geometry mask with a distant-ray bit. Test piece type in a register. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np9: Share the mask base with reverse steps. Reuse the target bias, add 256 to the source index and advance the source as the ray cursor. Avoid step rebasing and blocked-path restoration. 512 resident bytes.",
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "response": {
+        "arm": "G2",
+        "request_sha": "83424d763021f6e7277ed89632190e72266f3748f9826d2baad59d7a7e13511d",
+        "input_bytes": 1913,
+        "started": "2026-12-17T02:14:55.247498+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p1",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.15314125772271328
+            },
+            {
+              "value": "p3",
+              "probability": 0.20847220549050577
+            },
+            {
+              "value": "p1",
+              "probability": 0.3648048986446677
+            },
+            {
+              "value": "p9",
+              "probability": 0.2164194383133139
+            },
+            {
+              "value": "STOP",
+              "probability": 0.05716219982879948
+            }
+          ],
+          "confidence": 0.3648048986446677
+        },
+        "usd": 4.79e-05,
+        "tokens": {
+          "input": 479,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p1",
+        "seconds": 0.801
+      }
+    },
+    {
+      "state": "Optimize the square attack query in a chess search on a 7.83 MHz 68000.\nMaximize total ticks saved in the long ordinary workload. Keep exact behavior,\n1.5 MiB TT and at least 4096 installed bytes free. Pawn checks precede a\nscan of nonpawns. Each list entry first tests its geometry mask for zero;\na candidate (nonzero mask) still has to match the actual piece and a ray\ncan be blocked. A probe buys a completed implementation including any\nfollow-up, with nine short searches, 17037 stock ticks; smaller is better.\nNo revision. The scoring histories are hidden. Possible plan choices:\np7: Tag a private geometry mask with an immediate-hit bit. Test the raw piece modulo 8 in memory, rereading the mask. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np3: Combine register-tested distant-ray tags with co-oriented reverse steps at +256 and a DBNE scan of zero geometry. Remove the piece-bit lookup and both base changes. Skip adjacent walks. Cheaper zero skips but extra exit work on every candidate. 512 resident bytes.\np1: Tag a private geometry mask with a distant-ray bit. Test piece type in a register. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np9: Share the mask base with reverse steps. Reuse the target bias, add 256 to the source index and advance the source as the ray cursor. Avoid step rebasing and blocked-path restoration. 512 resident bytes.\nProbe p1: Boot, table and short submissions pass. 10240 installed bytes free; 17017 total ticks.",
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "legal": [
+        "p7",
+        "p3",
+        "p9",
+        "STOP"
+      ],
+      "response": {
+        "arm": "G2",
+        "request_sha": "ff7ecb28d765da2971008432680f89b9cd7fd3c9b57557c5d23b886a9fa9352c",
+        "input_bytes": 1994,
+        "started": "2026-12-17T02:14:56.048499+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.23069109373714672
+            },
+            {
+              "value": "p3",
+              "probability": 0.37296740470800677
+            },
+            {
+              "value": "p9",
+              "probability": 0.2727459986771175
+            },
+            {
+              "value": "STOP",
+              "probability": 0.12359550287772894
+            }
+          ],
+          "confidence": 0.37296740470800677
+        },
+        "usd": 5.05e-05,
+        "tokens": {
+          "input": 505,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p3",
+        "seconds": 0.541
+      }
+    },
+    {
+      "state": "Optimize the square attack query in a chess search on a 7.83 MHz 68000.\nMaximize total ticks saved in the long ordinary workload. Keep exact behavior,\n1.5 MiB TT and at least 4096 installed bytes free. Pawn checks precede a\nscan of nonpawns. Each list entry first tests its geometry mask for zero;\na candidate (nonzero mask) still has to match the actual piece and a ray\ncan be blocked. A probe buys a completed implementation including any\nfollow-up, with nine short searches, 17037 stock ticks; smaller is better.\nNo revision. The scoring histories are hidden. Possible plan choices:\np7: Tag a private geometry mask with an immediate-hit bit. Test the raw piece modulo 8 in memory, rereading the mask. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np3: Combine register-tested distant-ray tags with co-oriented reverse steps at +256 and a DBNE scan of zero geometry. Remove the piece-bit lookup and both base changes. Skip adjacent walks. Cheaper zero skips but extra exit work on every candidate. 512 resident bytes.\np1: Tag a private geometry mask with a distant-ray bit. Test piece type in a register. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np9: Share the mask base with reverse steps. Reuse the target bias, add 256 to the source index and advance the source as the ray cursor. Avoid step rebasing and blocked-path restoration. 512 resident bytes.\nProbe p1: Boot, table and short submissions pass. 10240 installed bytes free; 17017 total ticks.\nProbe p3: Boot, table and short submissions pass. 10240 installed bytes free; 17004 total ticks.",
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "legal": [
+        "p3",
+        "p1",
+        "STOP"
+      ],
+      "response": {
+        "arm": "G2",
+        "request_sha": "69531435dd37acc614b2a82cd93ad4e6d69ff12f0fa2b9a91df69384cc35dfe8",
+        "input_bytes": 2061,
+        "started": "2026-12-17T02:14:56.589296+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.602614588872994
+            },
+            {
+              "value": "p1",
+              "probability": 0.30414391099210325
+            },
+            {
+              "value": "STOP",
+              "probability": 0.09324150013490262
+            }
+          ],
+          "confidence": 0.602614588872994
+        },
+        "usd": 5.27e-05,
+        "tokens": {
+          "input": 527,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p3",
+        "seconds": 0.365
+      }
+    },
+    {
+      "state": "Optimize the square attack query in a chess search on a 7.83 MHz 68000.\nMaximize total ticks saved in the long ordinary workload. Keep exact behavior,\n1.5 MiB TT and at least 4096 installed bytes free. Pawn checks precede a\nscan of nonpawns. Each list entry first tests its geometry mask for zero;\na candidate (nonzero mask) still has to match the actual piece and a ray\ncan be blocked. A probe buys a completed implementation including any\nfollow-up, with nine short searches, 17037 stock ticks; smaller is better.\nNo revision. The scoring histories are hidden. Possible plan choices:\np7: Tag a private geometry mask with an immediate-hit bit. Test the raw piece modulo 8 in memory, rereading the mask. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np3: Combine register-tested distant-ray tags with co-oriented reverse steps at +256 and a DBNE scan of zero geometry. Remove the piece-bit lookup and both base changes. Skip adjacent walks. Cheaper zero skips but extra exit work on every candidate. 512 resident bytes.\np1: Tag a private geometry mask with a distant-ray bit. Test piece type in a register. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np9: Share the mask base with reverse steps. Reuse the target bias, add 256 to the source index and advance the source as the ray cursor. Avoid step rebasing and blocked-path restoration. 512 resident bytes.\nProbe p1: Boot, table and short submissions pass. 10240 installed bytes free; 17017 total ticks.",
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "legal": [
+        "p3",
+        "p9",
+        "STOP"
+      ],
+      "response": {
+        "arm": "G2",
+        "request_sha": "143a0427bb86bf6f0d602523f3e5b99078cd934ab3d42a57ab941ec7b35e9fd7",
+        "input_bytes": 1977,
+        "started": "2026-12-17T02:14:56.954851+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.49208611898186194
+            },
+            {
+              "value": "p9",
+              "probability": 0.34692849476340637
+            },
+            {
+              "value": "STOP",
+              "probability": 0.16098538625473177
+            }
+          ],
+          "confidence": 0.49208611898186194
+        },
+        "usd": 4.99e-05,
+        "tokens": {
+          "input": 499,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google",
+        "text": "p3",
+        "seconds": 0.65
+      }
+    },
+    {
+      "state": "Optimize the square attack query in a chess search on a 7.83 MHz 68000.\nMaximize total ticks saved in the long ordinary workload. Keep exact behavior,\n1.5 MiB TT and at least 4096 installed bytes free. Pawn checks precede a\nscan of nonpawns. Each list entry first tests its geometry mask for zero;\na candidate (nonzero mask) still has to match the actual piece and a ray\ncan be blocked. A probe buys a completed implementation including any\nfollow-up, with nine short searches, 17037 stock ticks; smaller is better.\nNo revision. The scoring histories are hidden. Possible plan choices:\np7: Tag a private geometry mask with an immediate-hit bit. Test the raw piece modulo 8 in memory, rereading the mask. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np3: Combine register-tested distant-ray tags with co-oriented reverse steps at +256 and a DBNE scan of zero geometry. Remove the piece-bit lookup and both base changes. Skip adjacent walks. Cheaper zero skips but extra exit work on every candidate. 512 resident bytes.\np1: Tag a private geometry mask with a distant-ray bit. Test piece type in a register. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np9: Share the mask base with reverse steps. Reuse the target bias, add 256 to the source index and advance the source as the ray cursor. Avoid step rebasing and blocked-path restoration. 512 resident bytes.\nProbe p1: Boot, table and short submissions pass. 10240 installed bytes free; 17017 total ticks.\nProbe p3: Boot, table and short submissions pass. 10240 installed bytes free; 17004 total ticks.",
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "legal": [
+        "p3",
+        "p1",
+        "STOP"
+      ],
+      "response": {
+        "arm": "G2",
+        "request_sha": "69531435dd37acc614b2a82cd93ad4e6d69ff12f0fa2b9a91df69384cc35dfe8",
+        "input_bytes": 2061,
+        "started": "2026-12-17T02:14:57.604481+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.602614588872994
+            },
+            {
+              "value": "p1",
+              "probability": 0.30414391099210325
+            },
+            {
+              "value": "STOP",
+              "probability": 0.09324150013490262
+            }
+          ],
+          "confidence": 0.602614588872994
+        },
+        "usd": 5.27e-05,
+        "tokens": {
+          "input": 527,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google",
+        "text": "p3",
+        "seconds": 0.674
+      }
+    }
+  ],
+  "branches": {
+    "parent": {
+      "seen": [
+        "T",
+        "M"
+      ],
+      "nominee": "M",
+      "calls": [
+        0,
+        1,
+        2
+      ],
+      "failed": false
+    },
+    "restrict": {
+      "seen": [
+        "T",
+        "M"
+      ],
+      "nominee": "M",
+      "calls": [
+        0,
+        3,
+        4
+      ],
+      "failed": false
+    }
+  }
+}

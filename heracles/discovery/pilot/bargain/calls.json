@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "discovery/bargain_write.py": "01280ebe19499338480fb54882686df872f92c40f5f778846083b7bae64eeb69",
+    "discovery/pilot/bargain.md": "423314ef7f0d67fced40b7373b361e0ce2b5892759f405a45eb9f52b10ed140f",
+    "discovery/pilot/stride/result.json": "c583b27aa909b69d9543d7fa22e905b2aa718875ced4309ed6816175599368b1",
+    "discovery/pilot/threshold/G.json": "cb2689cd26f6b165294ec89b6bbd47f44edfe98c7e4d178185c3a4b64bb66053",
+    "discovery/round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051",
+    "discovery/audit.py": "e956fec5edf1d800676e921e7111283100c6a4cf072998a944b0456bf994d5c7",
+    "discovery/edge_write.py": "39117fbf93f077ed6fec6df7975cc6f46f5b5b146a7588d4857936f4173fd1ac"
+  },
+  "files": {
+    "F.txt": "ddcc40b8b919b2c8f2fa3c5daaa098dbf24bee8fa296f6befd98e7db95541ea2",
+    "LF.json": "9f4b0cf38ca9f1cdb0407375be49dd89918a5234106c9814791444ac6d85b31e",
+    "Lplus.json": "e93d92c33bc256ed714f2756dc0add5fc5f696b51994fa16fdbfe18e213da0e3",
+    "SF.json": "6301cf0e2efc5a6cb4365fb854fa8ee8c13f1494452e7e067e7bc7c92e9dcee7",
+    "Splus.json": "00f7d6c8ca5c09f05a5d934b66688311bab952b490df1bcb77af74a4412e3c45",
+    "manifest.json": "4d565281f2f2363b5e64af08835806fe59ca0683d07e9227701e5f32fd7c2c29",
+    "plus.txt": "dd44ec0802300ef9353d2a6e97b58a293c7d868940ee27ea66254e3e47947488"
+  },
+  "bytes": 11506,
+  "seconds": 248.952,
+  "errors": []
+}

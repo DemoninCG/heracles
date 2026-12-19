@@ -1,0 +1,151 @@
+{
+  "calls": [
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible plan choices:\np7: Double the 64 levels in consecutive rows of signed words; adjust just the cap, step and shared base.\np3: Use a 128-level grid, four-byte index units for weights, and reuse existing doubled biases.\np1: Wider rows with a separate pointer advance per lane; next let both lanes share a level stride, changing producers too.\np9: Keep 64 levels and optimize input rounding per feature via offline reconstruction error.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "D",
+        "request_sha": "06f3eab9aa376cbbac053cdf03dbb7a397600cb619b78d795619a5015aeac3b6",
+        "input_bytes": 1069,
+        "started": "2026-12-17T00:50:20.957540+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p7",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.5
+            },
+            {
+              "value": "p3",
+              "probability": 0.05
+            },
+            {
+              "value": "p1",
+              "probability": 0.08
+            },
+            {
+              "value": "p9",
+              "probability": 0.27
+            },
+            {
+              "value": "STOP",
+              "probability": 0.1
+            }
+          ],
+          "confidence": 0.37
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 492,
+          "output": 57
+        },
+        "text": "p7",
+        "seconds": 0.473
+      }
+    },
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible plan choices:\np7: Double the 64 levels in consecutive rows of signed words; adjust just the cap, step and shared base.\np3: Use a 128-level grid, four-byte index units for weights, and reuse existing doubled biases.\np1: Wider rows with a separate pointer advance per lane; next let both lanes share a level stride, changing producers too.\np9: Keep 64 levels and optimize input rounding per feature via offline reconstruction error.\nProbe p7: Origins 256 bytes apart cannot share a signed d8 base with the same unscaled index convention.",
+      "legal": [
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "D",
+        "request_sha": "257e778075942364d6f0c349b23f4ac4e766457147baa1f47d3557e9ee4d379f",
+        "input_bytes": 1158,
+        "started": "2026-12-17T00:50:21.430499+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p9",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.15
+            },
+            {
+              "value": "p1",
+              "probability": 0.29
+            },
+            {
+              "value": "p9",
+              "probability": 0.44
+            },
+            {
+              "value": "STOP",
+              "probability": 0.12
+            }
+          ],
+          "confidence": 0.25
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 512,
+          "output": 49
+        },
+        "text": "p9",
+        "seconds": 0.409
+      }
+    },
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible plan choices:\np7: Double the 64 levels in consecutive rows of signed words; adjust just the cap, step and shared base.\np3: Use a 128-level grid, four-byte index units for weights, and reuse existing doubled biases.\np1: Wider rows with a separate pointer advance per lane; next let both lanes share a level stride, changing producers too.\np9: Keep 64 levels and optimize input rounding per feature via offline reconstruction error.\nProbe p7: Origins 256 bytes apart cannot share a signed d8 base with the same unscaled index convention.\nProbe p9: No extra runtime lookup required; aggregate error under correlations between features is unmeasured.",
+      "legal": [
+        "p7",
+        "p9",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "D",
+        "request_sha": "9a67535048401de1e42c3f77748030c9a3cc66e6df894131fdbdcb281c1fe0f1",
+        "input_bytes": 1239,
+        "started": "2026-12-17T00:50:21.839892+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p9",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.05
+            },
+            {
+              "value": "p9",
+              "probability": 0.77
+            },
+            {
+              "value": "STOP",
+              "probability": 0.18
+            }
+          ],
+          "confidence": 0.66
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 525,
+          "output": 41
+        },
+        "text": "p9",
+        "seconds": 0.422
+      }
+    }
+  ],
+  "seen": [
+    0,
+    3
+  ],
+  "nominee": 3,
+  "status": "ok"
+}

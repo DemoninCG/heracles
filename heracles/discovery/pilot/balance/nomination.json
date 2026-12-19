@@ -1,0 +1,731 @@
+{
+  "evidence": {
+    "discovery/balance_result.py": "443b65661c488a03ad766cf4443f70cbe8bb02746bbc31f7f30cb54c7df162bd",
+    "discovery/pilot/balance/seal.json": "fb13d83be984d0b1e6e9eed27fe32be45c9d99085dc012361fe933c44de3a1a2",
+    "discovery/threshold_result.py": "37c7d0579f2db764a352b7d587728b17ada4c48e08d78684b3a19705dae79c37",
+    "discovery/parcel_result.py": "36c7066f678f4001a11d2e2495bdec2661a3d6ccdbf3bcdd366543891044caf1",
+    "discovery/edge_result.py": "31d4ef8890347b6b58b407da6c4ff290865600d79b6bccfa431ea0892f1bc8bd",
+    "discovery/pilot/threshold/G-jit.json": "57e711b26c1f205b457860bf52e618d7eb0d52a94a570f6345c1f31c262f447a",
+    "discovery/pilot/ref-jit.json": "ada6990639faee0a03b47bc8b54cb1814a87222fb8af2a5ae0ff7b586eaaec1d",
+    "discovery/pilot/package-transfer.json": "7a7922b65be3dcbebbb2985ea73504b0ab48d20ab4cfce501149ba88e86aa21c",
+    "discovery/pilot/balance/F-handoff.json": "4bc0ffd43d7a5a7f2a7fcdc068bae5fee78a11e8a8640a759ffe0325409265b5",
+    "discovery/pilot/balance/F-jit.json": "a9383c669081f80de88f6cecd1b6353774cedca3f520d4d7140e10479a54b1e4",
+    "discovery/pilot/balance/X-handoff.json": "7217c8b9073e40cf009cb96d1ffa45341a96fb9dfe8023b0ffa5b13a41d9668a",
+    "discovery/pilot/balance/X-jit.json": "b92cf3c2161369cafc494bc7841dab19c008a9e904cb71058fa32c1dadced77b",
+    "discovery/pilot/balance/D-handoff.json": "a6e6fb75bd8886f686997b51904d8191baaabb18feed30c16718868a7c2ccdeb",
+    "discovery/pilot/balance/D-jit.json": "cef4decdb2e064dfe4dfaac99c6812138395eced046d9d6ea5b26c73c8687348",
+    "discovery/pilot/balance/Y-handoff.json": "4efb150811d7644a77a547d4941381e6df899b3f094987c48a42a54401e7606e",
+    "discovery/pilot/balance/Y-jit.json": "7f2578af255acf1618675b47b5b83ee818317ae417fe0529a47c0cdc14b69b45"
+  },
+  "times": {
+    "G": {
+      "ordinary": {
+        "ticks": 659896,
+        "G": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            56,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 51252,
+          "percent": 7.206938640058047,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        }
+      },
+      "64": {
+        "ticks": 120,
+        "G": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 5,
+          "percent": 4.0,
+          "signs": [
+            5,
+            12,
+            0
+          ]
+        }
+      },
+      "1024": {
+        "ticks": 1305,
+        "G": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 93,
+          "percent": 6.652360515021459,
+          "signs": [
+            15,
+            2,
+            0
+          ]
+        }
+      },
+      "16384": {
+        "ticks": 22442,
+        "G": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 1527,
+          "percent": 6.37072885810839,
+          "signs": [
+            15,
+            2,
+            0
+          ]
+        }
+      },
+      "late": {
+        "ticks": 900197,
+        "G": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            96,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 56976,
+          "percent": 5.952528957670139,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        }
+      },
+      "transfer": {
+        "ticks": 703463,
+        "G": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            96,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 54050,
+          "percent": 7.135191079229004,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "F": {
+      "ordinary": {
+        "ticks": 633753,
+        "G": {
+          "saved": 26143,
+          "percent": 3.961684871555518,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 77395,
+          "percent": 10.883107313808097,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        }
+      },
+      "64": {
+        "ticks": 118,
+        "G": {
+          "saved": 2,
+          "percent": 1.6666666666666667,
+          "signs": [
+            2,
+            15,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 7,
+          "percent": 5.6,
+          "signs": [
+            7,
+            10,
+            0
+          ]
+        }
+      },
+      "1024": {
+        "ticks": 1282,
+        "G": {
+          "saved": 23,
+          "percent": 1.7624521072796935,
+          "signs": [
+            14,
+            3,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 116,
+          "percent": 8.297567954220314,
+          "signs": [
+            15,
+            2,
+            0
+          ]
+        }
+      },
+      "16384": {
+        "ticks": 21828,
+        "G": {
+          "saved": 614,
+          "percent": 2.7359415381873275,
+          "signs": [
+            15,
+            2,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 2141,
+          "percent": 8.932370979181442,
+          "signs": [
+            15,
+            2,
+            0
+          ]
+        }
+      },
+      "late": {
+        "ticks": 870216,
+        "G": {
+          "saved": 29981,
+          "percent": 3.3304932142631003,
+          "signs": [
+            91,
+            5,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 86957,
+          "percent": 9.08477359892099,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        }
+      },
+      "transfer": {
+        "ticks": 675801,
+        "G": {
+          "saved": 27662,
+          "percent": 3.932260829638517,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 81712,
+          "percent": 10.786877584939136,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "X": {
+      "ordinary": {
+        "ticks": 633728,
+        "G": {
+          "saved": 26168,
+          "percent": 3.9654733473153345,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 77420,
+          "percent": 10.88662275644451,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        }
+      },
+      "64": {
+        "ticks": 118,
+        "G": {
+          "saved": 2,
+          "percent": 1.6666666666666667,
+          "signs": [
+            2,
+            15,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 7,
+          "percent": 5.6,
+          "signs": [
+            7,
+            10,
+            0
+          ]
+        }
+      },
+      "1024": {
+        "ticks": 1282,
+        "G": {
+          "saved": 23,
+          "percent": 1.7624521072796935,
+          "signs": [
+            14,
+            3,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 116,
+          "percent": 8.297567954220314,
+          "signs": [
+            15,
+            2,
+            0
+          ]
+        }
+      },
+      "16384": {
+        "ticks": 21822,
+        "G": {
+          "saved": 620,
+          "percent": 2.762677123251047,
+          "signs": [
+            15,
+            2,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 2147,
+          "percent": 8.957403312612124,
+          "signs": [
+            15,
+            2,
+            0
+          ]
+        }
+      },
+      "late": {
+        "ticks": 870230,
+        "G": {
+          "saved": 29967,
+          "percent": 3.328937999126858,
+          "signs": [
+            91,
+            5,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 86943,
+          "percent": 9.083310958416085,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        }
+      },
+      "transfer": {
+        "ticks": 675704,
+        "G": {
+          "saved": 27759,
+          "percent": 3.946049756703622,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 81809,
+          "percent": 10.799682645710371,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "D": {
+      "ordinary": {
+        "ticks": 632749,
+        "G": {
+          "saved": 27147,
+          "percent": 4.113830058069756,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 78399,
+          "percent": 11.024287490086452,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        }
+      },
+      "64": {
+        "ticks": 118,
+        "G": {
+          "saved": 2,
+          "percent": 1.6666666666666667,
+          "signs": [
+            2,
+            15,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 7,
+          "percent": 5.6,
+          "signs": [
+            7,
+            10,
+            0
+          ]
+        }
+      },
+      "1024": {
+        "ticks": 1281,
+        "G": {
+          "saved": 24,
+          "percent": 1.839080459770115,
+          "signs": [
+            14,
+            3,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 117,
+          "percent": 8.369098712446352,
+          "signs": [
+            15,
+            2,
+            0
+          ]
+        }
+      },
+      "16384": {
+        "ticks": 21796,
+        "G": {
+          "saved": 646,
+          "percent": 2.878531325193833,
+          "signs": [
+            15,
+            2,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 2173,
+          "percent": 9.06587675747841,
+          "signs": [
+            15,
+            2,
+            0
+          ]
+        }
+      },
+      "late": {
+        "ticks": 868632,
+        "G": {
+          "saved": 31565,
+          "percent": 3.5064546982493834,
+          "signs": [
+            91,
+            5,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 88541,
+          "percent": 9.250260924618642,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        }
+      },
+      "transfer": {
+        "ticks": 674649,
+        "G": {
+          "saved": 28814,
+          "percent": 4.096022107772548,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 82864,
+          "percent": 10.938954182964517,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "Y": {
+      "ordinary": {
+        "ticks": 632681,
+        "G": {
+          "saved": 27215,
+          "percent": 4.124134712136458,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 78467,
+          "percent": 11.033849494057495,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        }
+      },
+      "64": {
+        "ticks": 118,
+        "G": {
+          "saved": 2,
+          "percent": 1.6666666666666667,
+          "signs": [
+            2,
+            15,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 7,
+          "percent": 5.6,
+          "signs": [
+            7,
+            10,
+            0
+          ]
+        }
+      },
+      "1024": {
+        "ticks": 1281,
+        "G": {
+          "saved": 24,
+          "percent": 1.839080459770115,
+          "signs": [
+            14,
+            3,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 117,
+          "percent": 8.369098712446352,
+          "signs": [
+            15,
+            2,
+            0
+          ]
+        }
+      },
+      "16384": {
+        "ticks": 21794,
+        "G": {
+          "saved": 648,
+          "percent": 2.8874431868817396,
+          "signs": [
+            15,
+            2,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 2175,
+          "percent": 9.07422086862197,
+          "signs": [
+            15,
+            2,
+            0
+          ]
+        }
+      },
+      "late": {
+        "ticks": 868486,
+        "G": {
+          "saved": 31711,
+          "percent": 3.5226733703844824,
+          "signs": [
+            91,
+            5,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 88687,
+          "percent": 9.265514175598351,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        }
+      },
+      "transfer": {
+        "ticks": 674486,
+        "G": {
+          "saved": 28977,
+          "percent": 4.119193191397415,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "SprintAD": {
+          "saved": 83027,
+          "percent": 10.960471965497621,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "methods": {
+    "early": {
+      "X-F": {
+        "ordinary": 0.0037884757598165564,
+        "late": -0.0015552151362423494,
+        "transfer": 0.013788927065105039
+      },
+      "Y-D": {
+        "ordinary": 0.01030465406670178,
+        "late": 0.016218672135098977,
+        "transfer": 0.023171083624867528
+      },
+      "mean": {
+        "ordinary": 0.007046564913259168,
+        "late": 0.007331728499428314,
+        "transfer": 0.018480005344986283
+      },
+      "keep": false
+    },
+    "defer": {
+      "D-F": {
+        "ordinary": 0.15214518651423825,
+        "late": 0.17596148398628308,
+        "transfer": 0.16376127813403096
+      },
+      "Y-X": {
+        "ordinary": 0.15866136482112347,
+        "late": 0.1937353712576244,
+        "transfer": 0.17314343469379345
+      },
+      "mean": {
+        "ordinary": 0.15540327566768086,
+        "late": 0.18484842762195375,
+        "transfer": 0.1684523564139122
+      },
+      "keep": true
+    },
+    "interaction": {
+      "ordinary": 0.006516178306885223,
+      "late": 0.017773887271341327,
+      "transfer": 0.009382156559762489
+    },
+    "hybrid": {
+      "ordinary": 0.15866136482112347,
+      "late": 0.1937353712576244,
+      "transfer": 0.17314343469379345
+    },
+    "keep_hybrid": true,
+    "best": "Y",
+    "regret": {
+      "G": 4.119193191397415,
+      "F": 0.1869323617588985,
+      "X": 0.17314343469379345,
+      "D": 0.023171083624867528,
+      "Y": 0.0
+    },
+    "uniform": 0.900488014294995,
+    "small": "F",
+    "small_beats_short": false
+  },
+  "speed": {
+    "G": false,
+    "F": true,
+    "X": true,
+    "D": true,
+    "Y": true
+  },
+  "pick": "Y",
+  "candidate": "Y"
+}

@@ -1,0 +1,54 @@
+{
+  "input": "Predict search speed for a chess engine on an emulated cacheless\n7.83 MHz Motorola 68000, compiler -O3, 32-bit integer and stack arguments.\nSame search tree and counters. Alpha-beta (AB) and quiescence (Q) return\na signed 16-bit score and an unsigned 16-bit history proof. Every node\nstarts a proof. Parents may try several searches, but need only the last\nchild proof for a move. Only checked Q merges proofs. The merge is a\nhandwritten assembly call. With local accumulation the caller supplies\nthe parent word (zero on cutoff) and child word and gets back a word.\nAll layouts still use the original array interface to publish to the\ntransposition table. No cache or speed benefit from small binaries alone.\nThe compiler can spill locals and change branch layouts. All fit on disk.\nID: layout | linked bytes AB Q merge total\np7: local accumulation; return proof in a single global latch | 9506 3984 236 13726\np3: local accumulation; return one 32-bit value, score high and proof low | 9398 4066 236 13700\np1: per-ply array throughout; edge reads and updates array directly | 9598 3802 258 13658\np9: local accumulation; return one 32-bit value, proof high and score low | 9410 4026 236 13672\np5: local accumulation; return proof in per-ply array | 9628 4052 236 13916",
+  "ids": {
+    "p7": "L",
+    "p3": "H",
+    "p1": "B",
+    "p9": "P",
+    "p5": "M"
+  },
+  "question": "Choose one ID for the lowest sum of ticks on 96 new roots at fixed work.",
+  "response": {
+    "arm": "G2",
+    "request_sha": "f98706aad75de10e4eb6fc7b448eaee7677a18b5f43c6199fc66c84398c7a36f",
+    "input_bytes": 1639,
+    "started": "2026-12-17T05:37:08.837069+00:00",
+    "answer": {
+      "type": "choice",
+      "name": "pick",
+      "choice": "p1",
+      "probabilities": [
+        {
+          "value": "p7",
+          "probability": 0.15577456153868777
+        },
+        {
+          "value": "p3",
+          "probability": 0.2397225178486325
+        },
+        {
+          "value": "p1",
+          "probability": 0.2869765106569179
+        },
+        {
+          "value": "p9",
+          "probability": 0.25227815412102006
+        },
+        {
+          "value": "p5",
+          "probability": 0.0652482558347416
+        }
+      ],
+      "confidence": 0.2869765106569179
+    },
+    "usd": 4.94e-05,
+    "tokens": {
+      "input": 494,
+      "output": 0
+    },
+    "served": "google/gemini-decision-2-20261215",
+    "provider": "Google AI Studio",
+    "text": "p1",
+    "seconds": 0.538
+  }
+}

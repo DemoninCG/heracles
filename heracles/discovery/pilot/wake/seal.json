@@ -1,0 +1,3987 @@
+{
+  "inputs": {
+    "discovery/pilot/wake.md": "7fd85ea44ff1d7a677df33a09d49df922e345e46d476217a5fe6ab959ecd676e",
+    "discovery/pilot/wake-launch.md": "2b54b57a9d13da62da9c4b5c69abb26ad5561dfb533fbd4edf5919877412e0e6",
+    "discovery/wake_data.py": "d6805e51e5d563f5f68a6cdaea73d08a52d630ed65d588fc334aa162ad5f69b7",
+    "discovery/wake.h": "43e1194e2c19596351a397c1827200388105c97e97962131bc14aa802624f1eb",
+    "discovery/wake_tree.h": "88c854bb7c34576d5db56c9c61693c9bdf164ea62402f0c612eb04c8b722a7b5",
+    "discovery/wake_check.h": "966e75facce4769da7beea5a26fac4b1c3ef7e17617bda3b2a1cf18623b6bacb",
+    "discovery/wake_cases.c": "44e2220a27660bcede7ee6deee340483350878f6a6968c06f1a4365aa6b7505e",
+    "discovery/orbit_tree.h": "669ae9b7e0a4dad0a607f38fa69d4ba7f9d52f52136e68951bd949e34354543e",
+    "discovery/orbit_keys.h": "d73a1abf1a3b600367ac3f7beff2ebec4023ee9b195c15c93caf6df34302115c",
+    "discovery/orbit_keys.py": "81994dde05cb8937a77c42eb9133e2043f096b992262f84585744e62a86dc79f",
+    "discovery/short_roots.py": "63441e41de4c7bf3cfae572c78a3a2259dd5c1e256cee7da1560cc567ac3d89a",
+    "discovery/threshold_build.py": "0c6ec25f27c2c80ba4bf84351fa5a9458da1a75dd4bb4e0f5910ab32587b2eb8",
+    "discovery/threshold_trace.py": "6fe05f8e85d3a491903e781b03b09b20646ab91ddb525e24ce9dc2d925145e75",
+    "trials/probe.c": "ee3c3a97ddce77c27d6b76e6f0d605ef7b34cd0535f4a2004ab0f51a16aa6e3a",
+    "trials/proofcheck.h": "8f287ec79a475b04c2cc3c9dacb27519eb79a9345bef6510831da060d291950f",
+    "discovery/pilot/orbit/result.json": "a6679925349457b9aaede5b022783ca6d1113a9ec07c1715665aa5444f27567d",
+    "discovery/pilot/orbit/seal.json": "6b4e1d6bf599d5d275a53bfc66e71ebbac3ce48468452412579045d8b32fff92",
+    "discovery/pilot/threshold/result.json": "7c768ce6259f2e11d945350fc516e1946ca525c28aeca25d84847afb27f7e514",
+    "discovery/pilot/threshold/G.json": "cb2689cd26f6b165294ec89b6bbd47f44edfe98c7e4d178185c3a4b64bb66053",
+    "discovery/pilot/threshold/G-jit.json": "57e711b26c1f205b457860bf52e618d7eb0d52a94a570f6345c1f31c262f447a"
+  },
+  "scripts": {
+    "wake_score.py": "1478053b5317d50c45367198f208a6a70739dbf0d0354d43a2978cd20ad6ac9c",
+    "orbit_score.py": "880ff7badce7b7abe9e8b618502db13c94c926a629f9d02a90ac17a6dec37538",
+    "bridge.py": "ea2ef769b2d0dc9ec4ef11ead88828c4f74e48f3f2ac775b80cf8a7f3d57219a",
+    "cash_data.py": "60d129a3e9c1de337e9267292b54fb44f5f73a461468bf55066a6c41ef25dca2",
+    "census.py": "35251a41ff28e454b6fd4255ec436da57a05430c42c61ea9976b33232bcb6560"
+  },
+  "baseline": "d7ff52bd41422c9bcb9551c92ca6d2a9555c440a9a73065638e0b7443dabc1ec",
+  "cost": {
+    "denied": 32,
+    "direct": 72,
+    "eligible": 100,
+    "tested": 56,
+    "lookups": 88,
+    "D": 84,
+    "grants": 60
+  },
+  "blocks": {
+    "ordinary": {
+      "rows": [
+        {
+          "covered": 72,
+          "offers": 18,
+          "stopped": 0,
+          "scores": 2,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 7635,
+          "offers": 3263,
+          "stopped": 0,
+          "scores": 1577,
+          "disagree": 10,
+          "witness": [
+            6091,
+            6091,
+            0,
+            4270,
+            1,
+            0,
+            -5,
+            97
+          ]
+        },
+        {
+          "covered": 718,
+          "offers": 143,
+          "stopped": 0,
+          "scores": 17,
+          "disagree": 5,
+          "witness": [
+            14625,
+            14625,
+            0,
+            94016,
+            3,
+            55,
+            -11,
+            144
+          ]
+        },
+        {
+          "covered": 474,
+          "offers": 103,
+          "stopped": 0,
+          "scores": 24,
+          "disagree": 2,
+          "witness": [
+            20261,
+            20261,
+            0,
+            120130,
+            1,
+            -165,
+            -196,
+            -86
+          ]
+        },
+        {
+          "covered": 485,
+          "offers": 143,
+          "stopped": 0,
+          "scores": 25,
+          "disagree": 13,
+          "witness": [
+            33438,
+            33440,
+            0,
+            96634,
+            3,
+            -979,
+            -1405,
+            -978
+          ]
+        },
+        {
+          "covered": 796,
+          "offers": 198,
+          "stopped": 0,
+          "scores": 92,
+          "disagree": 27,
+          "witness": [
+            6300,
+            6300,
+            0,
+            10260,
+            4,
+            90,
+            89,
+            191
+          ]
+        },
+        {
+          "covered": 1199,
+          "offers": 243,
+          "stopped": 0,
+          "scores": 73,
+          "disagree": 10,
+          "witness": [
+            4205,
+            4213,
+            0,
+            34084,
+            4,
+            32,
+            91,
+            14
+          ]
+        },
+        {
+          "covered": 183,
+          "offers": 66,
+          "stopped": 0,
+          "scores": 7,
+          "disagree": 3,
+          "witness": [
+            16635,
+            16643,
+            0,
+            103094,
+            4,
+            1708,
+            1719,
+            1626
+          ]
+        },
+        {
+          "covered": 1541,
+          "offers": 289,
+          "stopped": 0,
+          "scores": 71,
+          "disagree": 21,
+          "witness": [
+            5190,
+            5196,
+            0,
+            16908,
+            5,
+            -24,
+            15,
+            -49
+          ]
+        },
+        {
+          "covered": 2410,
+          "offers": 574,
+          "stopped": 0,
+          "scores": 218,
+          "disagree": 35,
+          "witness": [
+            3561,
+            3567,
+            0,
+            61616,
+            3,
+            135,
+            201,
+            131
+          ]
+        },
+        {
+          "covered": 1020,
+          "offers": 192,
+          "stopped": 2,
+          "scores": 37,
+          "disagree": 7,
+          "witness": [
+            33163,
+            33184,
+            0,
+            116,
+            11,
+            112,
+            176,
+            107
+          ]
+        },
+        {
+          "covered": 847,
+          "offers": 185,
+          "stopped": 0,
+          "scores": 69,
+          "disagree": 12,
+          "witness": [
+            21916,
+            21926,
+            0,
+            78396,
+            4,
+            48,
+            50,
+            34
+          ]
+        },
+        {
+          "covered": 194,
+          "offers": 26,
+          "stopped": 0,
+          "scores": 8,
+          "disagree": 3,
+          "witness": [
+            34295,
+            34305,
+            0,
+            95878,
+            4,
+            401,
+            437,
+            378
+          ]
+        },
+        {
+          "covered": 545,
+          "offers": 106,
+          "stopped": 0,
+          "scores": 26,
+          "disagree": 5,
+          "witness": [
+            14090,
+            14098,
+            0,
+            36608,
+            8,
+            590,
+            646,
+            584
+          ]
+        },
+        {
+          "covered": 458,
+          "offers": 105,
+          "stopped": 0,
+          "scores": 35,
+          "disagree": 10,
+          "witness": [
+            5240,
+            5240,
+            0,
+            117088,
+            3,
+            -75,
+            -79,
+            0
+          ]
+        },
+        {
+          "covered": 853,
+          "offers": 188,
+          "stopped": 0,
+          "scores": 67,
+          "disagree": 32,
+          "witness": [
+            6501,
+            6501,
+            0,
+            32928,
+            4,
+            -47,
+            -75,
+            22
+          ]
+        },
+        {
+          "covered": 596,
+          "offers": 141,
+          "stopped": 0,
+          "scores": 54,
+          "disagree": 7,
+          "witness": [
+            11060,
+            11060,
+            0,
+            111522,
+            4,
+            -418,
+            -423,
+            -347
+          ]
+        },
+        {
+          "covered": 535,
+          "offers": 106,
+          "stopped": 0,
+          "scores": 33,
+          "disagree": 9,
+          "witness": [
+            30658,
+            30668,
+            0,
+            87884,
+            8,
+            -24,
+            4,
+            -48
+          ]
+        },
+        {
+          "covered": 583,
+          "offers": 83,
+          "stopped": 0,
+          "scores": 10,
+          "disagree": 5,
+          "witness": [
+            28924,
+            28932,
+            0,
+            44556,
+            3,
+            62,
+            79,
+            22
+          ]
+        },
+        {
+          "covered": 474,
+          "offers": 91,
+          "stopped": 0,
+          "scores": 31,
+          "disagree": 10,
+          "witness": [
+            6073,
+            6079,
+            0,
+            88804,
+            10,
+            99,
+            127,
+            57
+          ]
+        },
+        {
+          "covered": 1006,
+          "offers": 115,
+          "stopped": 0,
+          "scores": 26,
+          "disagree": 4,
+          "witness": [
+            21118,
+            21151,
+            0,
+            40312,
+            4,
+            -56,
+            -95,
+            -28
+          ]
+        },
+        {
+          "covered": 1151,
+          "offers": 246,
+          "stopped": 0,
+          "scores": 52,
+          "disagree": 37,
+          "witness": [
+            8483,
+            8491,
+            0,
+            17324,
+            7,
+            -9,
+            22,
+            -20
+          ]
+        },
+        {
+          "covered": 80,
+          "offers": 15,
+          "stopped": 0,
+          "scores": 3,
+          "disagree": 2,
+          "witness": [
+            89790,
+            89799,
+            0,
+            5288,
+            9,
+            8,
+            -9,
+            117
+          ]
+        },
+        {
+          "covered": 34,
+          "offers": 5,
+          "stopped": 0,
+          "scores": 2,
+          "disagree": 1,
+          "witness": [
+            54923,
+            54923,
+            0,
+            29065,
+            2,
+            -384,
+            -437,
+            -308
+          ]
+        },
+        {
+          "covered": 257,
+          "offers": 72,
+          "stopped": 0,
+          "scores": 24,
+          "disagree": 4,
+          "witness": [
+            22360,
+            22366,
+            0,
+            105009,
+            2,
+            -19,
+            3,
+            -40
+          ]
+        },
+        {
+          "covered": 974,
+          "offers": 159,
+          "stopped": 0,
+          "scores": 101,
+          "disagree": 20,
+          "witness": [
+            6533,
+            6533,
+            0,
+            14498,
+            18,
+            -318,
+            -398,
+            -254
+          ]
+        },
+        {
+          "covered": 59,
+          "offers": 21,
+          "stopped": 0,
+          "scores": 8,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 600,
+          "offers": 56,
+          "stopped": 0,
+          "scores": 14,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 180,
+          "offers": 41,
+          "stopped": 0,
+          "scores": 10,
+          "disagree": 1,
+          "witness": [
+            72287,
+            72289,
+            0,
+            5366,
+            12,
+            -9,
+            -18,
+            -8
+          ]
+        },
+        {
+          "covered": 1169,
+          "offers": 242,
+          "stopped": 0,
+          "scores": 66,
+          "disagree": 20,
+          "witness": [
+            3079,
+            3079,
+            0,
+            2416,
+            8,
+            -54,
+            -129,
+            33
+          ]
+        },
+        {
+          "covered": 166,
+          "offers": 30,
+          "stopped": 0,
+          "scores": 6,
+          "disagree": 1,
+          "witness": [
+            85306,
+            85312,
+            0,
+            130802,
+            15,
+            150,
+            180,
+            103
+          ]
+        },
+        {
+          "covered": 545,
+          "offers": 106,
+          "stopped": 0,
+          "scores": 24,
+          "disagree": 9,
+          "witness": [
+            8373,
+            8381,
+            0,
+            34490,
+            6,
+            29,
+            36,
+            19
+          ]
+        },
+        {
+          "covered": 381,
+          "offers": 28,
+          "stopped": 0,
+          "scores": 2,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 110,
+          "offers": 18,
+          "stopped": 0,
+          "scores": 8,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 72,
+          "offers": 14,
+          "stopped": 0,
+          "scores": 3,
+          "disagree": 1,
+          "witness": [
+            8527,
+            8543,
+            0,
+            34004,
+            5,
+            23,
+            -32,
+            38
+          ]
+        },
+        {
+          "covered": 285,
+          "offers": 66,
+          "stopped": 0,
+          "scores": 17,
+          "disagree": 1,
+          "witness": [
+            70059,
+            70071,
+            0,
+            74310,
+            11,
+            -29,
+            -101,
+            -17
+          ]
+        },
+        {
+          "covered": 145,
+          "offers": 34,
+          "stopped": 0,
+          "scores": 9,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 161,
+          "offers": 32,
+          "stopped": 0,
+          "scores": 8,
+          "disagree": 1,
+          "witness": [
+            72936,
+            72940,
+            0,
+            37143,
+            5,
+            83,
+            60,
+            103
+          ]
+        },
+        {
+          "covered": 802,
+          "offers": 148,
+          "stopped": 0,
+          "scores": 21,
+          "disagree": 1,
+          "witness": [
+            35568,
+            35568,
+            0,
+            6886,
+            8,
+            -67,
+            -80,
+            -11
+          ]
+        },
+        {
+          "covered": 2802,
+          "offers": 621,
+          "stopped": 0,
+          "scores": 151,
+          "disagree": 6,
+          "witness": [
+            14647,
+            14651,
+            0,
+            69960,
+            5,
+            -43,
+            -47,
+            -6
+          ]
+        },
+        {
+          "covered": 1787,
+          "offers": 464,
+          "stopped": 0,
+          "scores": 125,
+          "disagree": 9,
+          "witness": [
+            4462,
+            4462,
+            0,
+            54292,
+            12,
+            -62,
+            -981,
+            11
+          ]
+        },
+        {
+          "covered": 441,
+          "offers": 89,
+          "stopped": 0,
+          "scores": 21,
+          "disagree": 1,
+          "witness": [
+            96816,
+            96816,
+            0,
+            24658,
+            11,
+            -45,
+            -71,
+            28
+          ]
+        },
+        {
+          "covered": 258,
+          "offers": 50,
+          "stopped": 0,
+          "scores": 15,
+          "disagree": 3,
+          "witness": [
+            23091,
+            23095,
+            0,
+            85504,
+            28,
+            80,
+            90,
+            39
+          ]
+        },
+        {
+          "covered": 2135,
+          "offers": 359,
+          "stopped": 0,
+          "scores": 62,
+          "disagree": 9,
+          "witness": [
+            30511,
+            30511,
+            0,
+            122182,
+            6,
+            -53,
+            -68,
+            6
+          ]
+        },
+        {
+          "covered": 135,
+          "offers": 18,
+          "stopped": 0,
+          "scores": 5,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 482,
+          "offers": 54,
+          "stopped": 0,
+          "scores": 7,
+          "disagree": 1,
+          "witness": [
+            59063,
+            59069,
+            0,
+            98052,
+            18,
+            -9,
+            5,
+            -14
+          ]
+        },
+        {
+          "covered": 349,
+          "offers": 32,
+          "stopped": 0,
+          "scores": 11,
+          "disagree": 1,
+          "witness": [
+            11182,
+            11188,
+            0,
+            8168,
+            7,
+            -6,
+            19,
+            -8
+          ]
+        },
+        {
+          "covered": 1507,
+          "offers": 242,
+          "stopped": 0,
+          "scores": 37,
+          "disagree": 1,
+          "witness": [
+            61316,
+            61325,
+            0,
+            105014,
+            17,
+            -62,
+            -92,
+            5
+          ]
+        },
+        {
+          "covered": 1079,
+          "offers": 189,
+          "stopped": 0,
+          "scores": 41,
+          "disagree": 8,
+          "witness": [
+            4960,
+            4962,
+            0,
+            83342,
+            8,
+            -39,
+            -60,
+            -34
+          ]
+        },
+        {
+          "covered": 2636,
+          "offers": 484,
+          "stopped": 0,
+          "scores": 85,
+          "disagree": 15,
+          "witness": [
+            8853,
+            8868,
+            0,
+            5007,
+            6,
+            16,
+            -14,
+            27
+          ]
+        },
+        {
+          "covered": 259,
+          "offers": 41,
+          "stopped": 0,
+          "scores": 9,
+          "disagree": 1,
+          "witness": [
+            67804,
+            67808,
+            0,
+            71260,
+            13,
+            -98,
+            -117,
+            -95
+          ]
+        },
+        {
+          "covered": 66,
+          "offers": 14,
+          "stopped": 0,
+          "scores": 1,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 261,
+          "offers": 79,
+          "stopped": 0,
+          "scores": 22,
+          "disagree": 4,
+          "witness": [
+            8441,
+            8447,
+            0,
+            79697,
+            4,
+            9,
+            26,
+            -4
+          ]
+        },
+        {
+          "covered": 414,
+          "offers": 76,
+          "stopped": 0,
+          "scores": 27,
+          "disagree": 2,
+          "witness": [
+            9163,
+            9223,
+            0,
+            125122,
+            26,
+            12,
+            -9,
+            12
+          ]
+        },
+        {
+          "covered": 314,
+          "offers": 49,
+          "stopped": 0,
+          "scores": 12,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 364,
+          "offers": 45,
+          "stopped": 0,
+          "scores": 12,
+          "disagree": 4,
+          "witness": [
+            38689,
+            38698,
+            0,
+            40840,
+            8,
+            1,
+            49,
+            -2
+          ]
+        }
+      ],
+      "volume": [
+        1,
+        39,
+        49,
+        9,
+        43,
+        40,
+        8,
+        47,
+        6,
+        29,
+        21,
+        48,
+        10,
+        20
+      ],
+      "contradiction": [
+        21,
+        9,
+        15,
+        5,
+        8,
+        29,
+        25,
+        49,
+        4,
+        11,
+        1,
+        6,
+        19,
+        14
+      ],
+      "summary": {
+        "covered": 45084,
+        "offers": 10617,
+        "stopped": 2,
+        "scores": 3523,
+        "disagree": 394
+      }
+    },
+    "late": {
+      "rows": [
+        {
+          "covered": 1503,
+          "offers": 245,
+          "stopped": 0,
+          "scores": 63,
+          "disagree": 14,
+          "witness": [
+            6979,
+            6979,
+            0,
+            76874,
+            1,
+            -69,
+            -87,
+            -4
+          ]
+        },
+        {
+          "covered": 2216,
+          "offers": 432,
+          "stopped": 0,
+          "scores": 122,
+          "disagree": 29,
+          "witness": [
+            3987,
+            3987,
+            0,
+            51130,
+            2,
+            -106,
+            -129,
+            -25
+          ]
+        },
+        {
+          "covered": 1711,
+          "offers": 312,
+          "stopped": 0,
+          "scores": 86,
+          "disagree": 11,
+          "witness": [
+            403,
+            403,
+            0,
+            100108,
+            9,
+            -143,
+            -284,
+            -60
+          ]
+        },
+        {
+          "covered": 5133,
+          "offers": 807,
+          "stopped": 0,
+          "scores": 135,
+          "disagree": 38,
+          "witness": [
+            676,
+            680,
+            0,
+            78734,
+            1,
+            -90,
+            -113,
+            -90
+          ]
+        },
+        {
+          "covered": 5984,
+          "offers": 876,
+          "stopped": 0,
+          "scores": 102,
+          "disagree": 31,
+          "witness": [
+            5865,
+            5871,
+            0,
+            23621,
+            2,
+            -60,
+            -74,
+            -58
+          ]
+        },
+        {
+          "covered": 5309,
+          "offers": 787,
+          "stopped": 0,
+          "scores": 167,
+          "disagree": 60,
+          "witness": [
+            5132,
+            5134,
+            0,
+            103340,
+            8,
+            -83,
+            -102,
+            -81
+          ]
+        },
+        {
+          "covered": 35,
+          "offers": 32,
+          "stopped": 0,
+          "scores": 7,
+          "disagree": 7,
+          "witness": [
+            39935,
+            39935,
+            0,
+            63752,
+            11,
+            -1089,
+            -28987,
+            -1020
+          ]
+        },
+        {
+          "covered": 0,
+          "offers": 0,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 0,
+          "offers": 0,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 5475,
+          "offers": 1010,
+          "stopped": 1,
+          "scores": 105,
+          "disagree": 31,
+          "witness": [
+            3097,
+            3104,
+            0,
+            72330,
+            10,
+            -207,
+            -272,
+            -103
+          ]
+        },
+        {
+          "covered": 12003,
+          "offers": 2591,
+          "stopped": 0,
+          "scores": 243,
+          "disagree": 11,
+          "witness": [
+            2019,
+            2051,
+            0,
+            72330,
+            111,
+            -185,
+            -272,
+            -36
+          ]
+        },
+        {
+          "covered": 3322,
+          "offers": 643,
+          "stopped": 0,
+          "scores": 178,
+          "disagree": 37,
+          "witness": [
+            2045,
+            2063,
+            0,
+            52588,
+            24,
+            -269,
+            -386,
+            -269
+          ]
+        },
+        {
+          "covered": 3228,
+          "offers": 929,
+          "stopped": 0,
+          "scores": 331,
+          "disagree": 39,
+          "witness": [
+            2021,
+            2021,
+            0,
+            17200,
+            3,
+            -645,
+            -1169,
+            -431
+          ]
+        },
+        {
+          "covered": 2365,
+          "offers": 725,
+          "stopped": 0,
+          "scores": 276,
+          "disagree": 47,
+          "witness": [
+            597,
+            597,
+            0,
+            117772,
+            36,
+            -640,
+            -1017,
+            -469
+          ]
+        },
+        {
+          "covered": 1513,
+          "offers": 419,
+          "stopped": 0,
+          "scores": 102,
+          "disagree": 43,
+          "witness": [
+            2330,
+            2355,
+            0,
+            76112,
+            9,
+            1024,
+            1055,
+            905
+          ]
+        },
+        {
+          "covered": 2291,
+          "offers": 360,
+          "stopped": 0,
+          "scores": 80,
+          "disagree": 34,
+          "witness": [
+            7404,
+            7410,
+            0,
+            13113,
+            1,
+            -14,
+            -15,
+            -14
+          ]
+        },
+        {
+          "covered": 2421,
+          "offers": 373,
+          "stopped": 0,
+          "scores": 87,
+          "disagree": 28,
+          "witness": [
+            940,
+            944,
+            0,
+            88148,
+            62,
+            -13,
+            -14,
+            -6
+          ]
+        },
+        {
+          "covered": 2580,
+          "offers": 410,
+          "stopped": 0,
+          "scores": 94,
+          "disagree": 27,
+          "witness": [
+            6739,
+            6743,
+            0,
+            106948,
+            5,
+            -10,
+            -18,
+            -10
+          ]
+        },
+        {
+          "covered": 5164,
+          "offers": 776,
+          "stopped": 0,
+          "scores": 229,
+          "disagree": 37,
+          "witness": [
+            1841,
+            1841,
+            0,
+            31576,
+            5,
+            -70,
+            -126,
+            -6
+          ]
+        },
+        {
+          "covered": 8516,
+          "offers": 1134,
+          "stopped": 0,
+          "scores": 347,
+          "disagree": 48,
+          "witness": [
+            4201,
+            4209,
+            0,
+            58598,
+            7,
+            -21,
+            -52,
+            -9
+          ]
+        },
+        {
+          "covered": 8438,
+          "offers": 1228,
+          "stopped": 0,
+          "scores": 366,
+          "disagree": 46,
+          "witness": [
+            685,
+            693,
+            0,
+            37458,
+            66,
+            56,
+            165,
+            18
+          ]
+        },
+        {
+          "covered": 6575,
+          "offers": 738,
+          "stopped": 0,
+          "scores": 57,
+          "disagree": 5,
+          "witness": [
+            7587,
+            7597,
+            0,
+            66006,
+            1,
+            -38,
+            -41,
+            -36
+          ]
+        },
+        {
+          "covered": 2310,
+          "offers": 488,
+          "stopped": 0,
+          "scores": 77,
+          "disagree": 11,
+          "witness": [
+            802,
+            808,
+            0,
+            73942,
+            10,
+            1,
+            49,
+            -8
+          ]
+        },
+        {
+          "covered": 2982,
+          "offers": 514,
+          "stopped": 0,
+          "scores": 55,
+          "disagree": 11,
+          "witness": [
+            4634,
+            4640,
+            0,
+            4450,
+            11,
+            3,
+            5,
+            -3
+          ]
+        },
+        {
+          "covered": 2039,
+          "offers": 274,
+          "stopped": 0,
+          "scores": 67,
+          "disagree": 15,
+          "witness": [
+            1047,
+            1047,
+            0,
+            47880,
+            7,
+            46,
+            -112,
+            134
+          ]
+        },
+        {
+          "covered": 1009,
+          "offers": 208,
+          "stopped": 0,
+          "scores": 74,
+          "disagree": 2,
+          "witness": [
+            887,
+            887,
+            0,
+            100360,
+            7,
+            0,
+            -42,
+            79
+          ]
+        },
+        {
+          "covered": 582,
+          "offers": 189,
+          "stopped": 0,
+          "scores": 87,
+          "disagree": 1,
+          "witness": [
+            9586,
+            9595,
+            0,
+            77500,
+            7,
+            0,
+            6,
+            -42
+          ]
+        },
+        {
+          "covered": 2609,
+          "offers": 426,
+          "stopped": 0,
+          "scores": 103,
+          "disagree": 44,
+          "witness": [
+            14466,
+            14471,
+            0,
+            46382,
+            5,
+            117,
+            130,
+            106
+          ]
+        },
+        {
+          "covered": 3401,
+          "offers": 523,
+          "stopped": 0,
+          "scores": 143,
+          "disagree": 53,
+          "witness": [
+            1765,
+            1767,
+            0,
+            66808,
+            45,
+            -124,
+            -134,
+            -119
+          ]
+        },
+        {
+          "covered": 4510,
+          "offers": 669,
+          "stopped": 0,
+          "scores": 176,
+          "disagree": 64,
+          "witness": [
+            2017,
+            2022,
+            0,
+            39110,
+            8,
+            -119,
+            -137,
+            -117
+          ]
+        },
+        {
+          "covered": 1235,
+          "offers": 166,
+          "stopped": 0,
+          "scores": 62,
+          "disagree": 13,
+          "witness": [
+            6715,
+            6722,
+            0,
+            34814,
+            5,
+            -212,
+            -247,
+            -149
+          ]
+        },
+        {
+          "covered": 3576,
+          "offers": 290,
+          "stopped": 0,
+          "scores": 101,
+          "disagree": 35,
+          "witness": [
+            1585,
+            1585,
+            0,
+            101644,
+            3,
+            -194,
+            -304,
+            -62
+          ]
+        },
+        {
+          "covered": 1801,
+          "offers": 268,
+          "stopped": 0,
+          "scores": 71,
+          "disagree": 21,
+          "witness": [
+            661,
+            661,
+            0,
+            69762,
+            6,
+            -311,
+            -336,
+            -235
+          ]
+        },
+        {
+          "covered": 68,
+          "offers": 21,
+          "stopped": 0,
+          "scores": 1,
+          "disagree": 1,
+          "witness": [
+            29037,
+            29058,
+            0,
+            68700,
+            13,
+            -1490,
+            -1500,
+            -1480
+          ]
+        },
+        {
+          "covered": 14,
+          "offers": 9,
+          "stopped": 0,
+          "scores": 1,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 0,
+          "offers": 0,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 293,
+          "offers": 98,
+          "stopped": 0,
+          "scores": 33,
+          "disagree": 23,
+          "witness": [
+            8740,
+            8740,
+            0,
+            76706,
+            10,
+            -300,
+            -314,
+            -242
+          ]
+        },
+        {
+          "covered": 123,
+          "offers": 65,
+          "stopped": 0,
+          "scores": 32,
+          "disagree": 28,
+          "witness": [
+            2834,
+            2834,
+            0,
+            41722,
+            19,
+            -349,
+            -411,
+            -260
+          ]
+        },
+        {
+          "covered": 81,
+          "offers": 49,
+          "stopped": 0,
+          "scores": 19,
+          "disagree": 18,
+          "witness": [
+            2200,
+            2200,
+            0,
+            79154,
+            41,
+            -327,
+            -475,
+            -263
+          ]
+        },
+        {
+          "covered": 61,
+          "offers": 29,
+          "stopped": 0,
+          "scores": 1,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 0,
+          "offers": 0,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 0,
+          "offers": 0,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 492,
+          "offers": 112,
+          "stopped": 0,
+          "scores": 11,
+          "disagree": 8,
+          "witness": [
+            49693,
+            49693,
+            0,
+            122870,
+            10,
+            -517,
+            -654,
+            -305
+          ]
+        },
+        {
+          "covered": 477,
+          "offers": 172,
+          "stopped": 0,
+          "scores": 34,
+          "disagree": 22,
+          "witness": [
+            9286,
+            9286,
+            0,
+            57320,
+            14,
+            -506,
+            -1248,
+            -374
+          ]
+        },
+        {
+          "covered": 526,
+          "offers": 187,
+          "stopped": 0,
+          "scores": 49,
+          "disagree": 19,
+          "witness": [
+            2792,
+            2792,
+            0,
+            80070,
+            5,
+            457,
+            456,
+            531
+          ]
+        },
+        {
+          "covered": 1392,
+          "offers": 209,
+          "stopped": 0,
+          "scores": 67,
+          "disagree": 24,
+          "witness": [
+            8687,
+            8703,
+            0,
+            18312,
+            6,
+            -49,
+            -163,
+            0
+          ]
+        },
+        {
+          "covered": 1647,
+          "offers": 223,
+          "stopped": 0,
+          "scores": 58,
+          "disagree": 5,
+          "witness": [
+            1377,
+            1381,
+            0,
+            45152,
+            13,
+            -130,
+            -178,
+            -126
+          ]
+        },
+        {
+          "covered": 2229,
+          "offers": 398,
+          "stopped": 0,
+          "scores": 106,
+          "disagree": 17,
+          "witness": [
+            18704,
+            18711,
+            0,
+            63126,
+            8,
+            109,
+            139,
+            108
+          ]
+        },
+        {
+          "covered": 1517,
+          "offers": 308,
+          "stopped": 0,
+          "scores": 70,
+          "disagree": 16,
+          "witness": [
+            1274,
+            1282,
+            0,
+            56342,
+            9,
+            310,
+            294,
+            344
+          ]
+        },
+        {
+          "covered": 1948,
+          "offers": 447,
+          "stopped": 0,
+          "scores": 126,
+          "disagree": 36,
+          "witness": [
+            1600,
+            1605,
+            0,
+            20286,
+            12,
+            309,
+            331,
+            308
+          ]
+        },
+        {
+          "covered": 1889,
+          "offers": 371,
+          "stopped": 0,
+          "scores": 88,
+          "disagree": 17,
+          "witness": [
+            399,
+            399,
+            0,
+            95076,
+            36,
+            -341,
+            -368,
+            -285
+          ]
+        },
+        {
+          "covered": 2523,
+          "offers": 383,
+          "stopped": 0,
+          "scores": 82,
+          "disagree": 41,
+          "witness": [
+            8408,
+            8419,
+            0,
+            78200,
+            32,
+            -86,
+            -133,
+            -84
+          ]
+        },
+        {
+          "covered": 3303,
+          "offers": 541,
+          "stopped": 0,
+          "scores": 84,
+          "disagree": 39,
+          "witness": [
+            2608,
+            2621,
+            0,
+            8958,
+            31,
+            -58,
+            -95,
+            -45
+          ]
+        },
+        {
+          "covered": 2385,
+          "offers": 372,
+          "stopped": 0,
+          "scores": 63,
+          "disagree": 24,
+          "witness": [
+            1134,
+            1140,
+            0,
+            86857,
+            1,
+            -78,
+            -98,
+            -66
+          ]
+        },
+        {
+          "covered": 8166,
+          "offers": 1273,
+          "stopped": 0,
+          "scores": 148,
+          "disagree": 69,
+          "witness": [
+            1405,
+            1409,
+            0,
+            2388,
+            8,
+            -512,
+            -518,
+            -512
+          ]
+        },
+        {
+          "covered": 7963,
+          "offers": 1158,
+          "stopped": 0,
+          "scores": 202,
+          "disagree": 77,
+          "witness": [
+            1049,
+            1053,
+            0,
+            16788,
+            32,
+            -498,
+            -527,
+            -495
+          ]
+        },
+        {
+          "covered": 7605,
+          "offers": 1138,
+          "stopped": 0,
+          "scores": 222,
+          "disagree": 134,
+          "witness": [
+            568,
+            575,
+            0,
+            112284,
+            13,
+            513,
+            556,
+            506
+          ]
+        },
+        {
+          "covered": 2828,
+          "offers": 496,
+          "stopped": 0,
+          "scores": 126,
+          "disagree": 33,
+          "witness": [
+            1952,
+            1960,
+            0,
+            100658,
+            9,
+            -59,
+            -61,
+            -50
+          ]
+        },
+        {
+          "covered": 2743,
+          "offers": 482,
+          "stopped": 0,
+          "scores": 97,
+          "disagree": 18,
+          "witness": [
+            4481,
+            4487,
+            0,
+            120984,
+            11,
+            40,
+            -22,
+            46
+          ]
+        },
+        {
+          "covered": 3527,
+          "offers": 819,
+          "stopped": 0,
+          "scores": 233,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 3605,
+          "offers": 554,
+          "stopped": 0,
+          "scores": 68,
+          "disagree": 17,
+          "witness": [
+            1364,
+            1373,
+            0,
+            9074,
+            13,
+            -159,
+            -168,
+            -138
+          ]
+        },
+        {
+          "covered": 3447,
+          "offers": 609,
+          "stopped": 0,
+          "scores": 87,
+          "disagree": 21,
+          "witness": [
+            3683,
+            3686,
+            0,
+            115352,
+            8,
+            -149,
+            -165,
+            0
+          ]
+        },
+        {
+          "covered": 4819,
+          "offers": 773,
+          "stopped": 0,
+          "scores": 121,
+          "disagree": 34,
+          "witness": [
+            703,
+            711,
+            0,
+            51812,
+            47,
+            179,
+            184,
+            151
+          ]
+        },
+        {
+          "covered": 2808,
+          "offers": 613,
+          "stopped": 0,
+          "scores": 105,
+          "disagree": 30,
+          "witness": [
+            6834,
+            6842,
+            0,
+            128330,
+            26,
+            282,
+            283,
+            268
+          ]
+        },
+        {
+          "covered": 5476,
+          "offers": 1063,
+          "stopped": 0,
+          "scores": 216,
+          "disagree": 40,
+          "witness": [
+            2730,
+            2734,
+            0,
+            2642,
+            23,
+            -294,
+            -313,
+            -293
+          ]
+        },
+        {
+          "covered": 4652,
+          "offers": 785,
+          "stopped": 0,
+          "scores": 221,
+          "disagree": 45,
+          "witness": [
+            526,
+            533,
+            0,
+            91896,
+            8,
+            282,
+            298,
+            273
+          ]
+        },
+        {
+          "covered": 2189,
+          "offers": 594,
+          "stopped": 0,
+          "scores": 74,
+          "disagree": 42,
+          "witness": [
+            1782,
+            1783,
+            0,
+            86896,
+            21,
+            -449,
+            -450,
+            -425
+          ]
+        },
+        {
+          "covered": 4100,
+          "offers": 1250,
+          "stopped": 0,
+          "scores": 87,
+          "disagree": 27,
+          "witness": [
+            159,
+            159,
+            0,
+            86896,
+            65,
+            -666,
+            -1070,
+            -400
+          ]
+        },
+        {
+          "covered": 5680,
+          "offers": 1453,
+          "stopped": 0,
+          "scores": 188,
+          "disagree": 31,
+          "witness": [
+            906,
+            906,
+            0,
+            95708,
+            117,
+            -741,
+            -1100,
+            -450
+          ]
+        },
+        {
+          "covered": 2928,
+          "offers": 705,
+          "stopped": 0,
+          "scores": 153,
+          "disagree": 15,
+          "witness": [
+            25047,
+            25047,
+            0,
+            71154,
+            4,
+            -487,
+            -583,
+            -431
+          ]
+        },
+        {
+          "covered": 2321,
+          "offers": 623,
+          "stopped": 0,
+          "scores": 174,
+          "disagree": 27,
+          "witness": [
+            755,
+            755,
+            0,
+            1327,
+            18,
+            -498,
+            -500,
+            -388
+          ]
+        },
+        {
+          "covered": 3888,
+          "offers": 991,
+          "stopped": 0,
+          "scores": 282,
+          "disagree": 42,
+          "witness": [
+            4686,
+            4690,
+            0,
+            123780,
+            15,
+            -511,
+            -546,
+            -506
+          ]
+        },
+        {
+          "covered": 2319,
+          "offers": 375,
+          "stopped": 1,
+          "scores": 106,
+          "disagree": 50,
+          "witness": [
+            2739,
+            2739,
+            0,
+            55978,
+            49,
+            69,
+            -424,
+            149
+          ]
+        },
+        {
+          "covered": 1726,
+          "offers": 299,
+          "stopped": 0,
+          "scores": 79,
+          "disagree": 38,
+          "witness": [
+            1687,
+            1687,
+            0,
+            64589,
+            17,
+            -120,
+            -141,
+            -39
+          ]
+        },
+        {
+          "covered": 2713,
+          "offers": 432,
+          "stopped": 0,
+          "scores": 93,
+          "disagree": 38,
+          "witness": [
+            6977,
+            6984,
+            0,
+            78079,
+            11,
+            -67,
+            -136,
+            -28
+          ]
+        },
+        {
+          "covered": 0,
+          "offers": 0,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 2,
+          "offers": 1,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 0,
+          "offers": 0,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 1671,
+          "offers": 378,
+          "stopped": 0,
+          "scores": 68,
+          "disagree": 20,
+          "witness": [
+            2736,
+            2751,
+            0,
+            20850,
+            44,
+            -462,
+            -493,
+            -411
+          ]
+        },
+        {
+          "covered": 0,
+          "offers": 0,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 10703,
+          "offers": 2502,
+          "stopped": 0,
+          "scores": 284,
+          "disagree": 118,
+          "witness": [
+            8996,
+            8998,
+            0,
+            104708,
+            16,
+            -544,
+            -552,
+            -531
+          ]
+        },
+        {
+          "covered": 2796,
+          "offers": 643,
+          "stopped": 0,
+          "scores": 106,
+          "disagree": 25,
+          "witness": [
+            5046,
+            5046,
+            0,
+            39580,
+            27,
+            -380,
+            -381,
+            -319
+          ]
+        },
+        {
+          "covered": 3644,
+          "offers": 913,
+          "stopped": 0,
+          "scores": 187,
+          "disagree": 33,
+          "witness": [
+            3225,
+            3225,
+            0,
+            16586,
+            25,
+            -410,
+            -413,
+            -335
+          ]
+        },
+        {
+          "covered": 2737,
+          "offers": 703,
+          "stopped": 0,
+          "scores": 190,
+          "disagree": 38,
+          "witness": [
+            1039,
+            1039,
+            0,
+            35586,
+            35,
+            -421,
+            -423,
+            -329
+          ]
+        },
+        {
+          "covered": 203,
+          "offers": 59,
+          "stopped": 0,
+          "scores": 16,
+          "disagree": 1,
+          "witness": [
+            1290,
+            1305,
+            0,
+            74734,
+            16,
+            -299,
+            -344,
+            -273
+          ]
+        },
+        {
+          "covered": 257,
+          "offers": 63,
+          "stopped": 0,
+          "scores": 25,
+          "disagree": 1,
+          "witness": [
+            2755,
+            2804,
+            0,
+            113722,
+            177,
+            -272,
+            -300,
+            -270
+          ]
+        },
+        {
+          "covered": 941,
+          "offers": 230,
+          "stopped": 0,
+          "scores": 51,
+          "disagree": 9,
+          "witness": [
+            19244,
+            19250,
+            0,
+            13496,
+            30,
+            280,
+            284,
+            268
+          ]
+        },
+        {
+          "covered": 2892,
+          "offers": 569,
+          "stopped": 0,
+          "scores": 95,
+          "disagree": 35,
+          "witness": [
+            9096,
+            9100,
+            0,
+            22210,
+            21,
+            -404,
+            -413,
+            -369
+          ]
+        },
+        {
+          "covered": 3555,
+          "offers": 741,
+          "stopped": 0,
+          "scores": 149,
+          "disagree": 51,
+          "witness": [
+            1196,
+            1196,
+            0,
+            22426,
+            27,
+            -416,
+            -546,
+            -337
+          ]
+        },
+        {
+          "covered": 5557,
+          "offers": 1575,
+          "stopped": 0,
+          "scores": 404,
+          "disagree": 188,
+          "witness": [
+            1250,
+            1250,
+            0,
+            26806,
+            17,
+            -477,
+            -511,
+            -359
+          ]
+        },
+        {
+          "covered": 3821,
+          "offers": 1254,
+          "stopped": 0,
+          "scores": 290,
+          "disagree": 33,
+          "witness": [
+            720,
+            740,
+            0,
+            22758,
+            17,
+            431,
+            461,
+            348
+          ]
+        },
+        {
+          "covered": 2395,
+          "offers": 793,
+          "stopped": 0,
+          "scores": 173,
+          "disagree": 39,
+          "witness": [
+            436,
+            436,
+            0,
+            32126,
+            39,
+            -570,
+            -571,
+            -345
+          ]
+        },
+        {
+          "covered": 2226,
+          "offers": 637,
+          "stopped": 0,
+          "scores": 114,
+          "disagree": 42,
+          "witness": [
+            288,
+            288,
+            0,
+            40868,
+            47,
+            -640,
+            -720,
+            -385
+          ]
+        },
+        {
+          "covered": 266,
+          "offers": 82,
+          "stopped": 0,
+          "scores": 20,
+          "disagree": 8,
+          "witness": [
+            27087,
+            27089,
+            0,
+            37712,
+            17,
+            -401,
+            -406,
+            -389
+          ]
+        },
+        {
+          "covered": 445,
+          "offers": 130,
+          "stopped": 0,
+          "scores": 40,
+          "disagree": 5,
+          "witness": [
+            41178,
+            41181,
+            0,
+            44710,
+            17,
+            -397,
+            -413,
+            -353
+          ]
+        },
+        {
+          "covered": 1017,
+          "offers": 242,
+          "stopped": 0,
+          "scores": 62,
+          "disagree": 21,
+          "witness": [
+            2294,
+            2296,
+            0,
+            44436,
+            49,
+            -397,
+            -402,
+            -391
+          ]
+        }
+      ],
+      "volume": [
+        10,
+        80,
+        19,
+        20,
+        54,
+        55,
+        56,
+        21,
+        4,
+        68,
+        89,
+        64,
+        9,
+        5,
+        18,
+        3,
+        62,
+        65,
+        29,
+        67,
+        71,
+        90,
+        82,
+        60
+      ],
+      "contradiction": [
+        89,
+        56,
+        80,
+        55,
+        54,
+        29,
+        5,
+        28,
+        88,
+        72,
+        19,
+        13,
+        20,
+        65,
+        27,
+        14,
+        71,
+        92,
+        66,
+        51,
+        64,
+        52,
+        12,
+        91
+      ],
+      "summary": {
+        "covered": 263435,
+        "offers": 50836,
+        "stopped": 2,
+        "scores": 10474,
+        "disagree": 2726
+      }
+    },
+    "transfer": {
+      "rows": [
+        {
+          "covered": 682,
+          "offers": 136,
+          "stopped": 0,
+          "scores": 46,
+          "disagree": 4,
+          "witness": [
+            5586,
+            5595,
+            0,
+            125556,
+            2,
+            -314,
+            -358,
+            -314
+          ]
+        },
+        {
+          "covered": 445,
+          "offers": 37,
+          "stopped": 0,
+          "scores": 10,
+          "disagree": 1,
+          "witness": [
+            18504,
+            18512,
+            0,
+            103908,
+            1,
+            90,
+            124,
+            50
+          ]
+        },
+        {
+          "covered": 0,
+          "offers": 0,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 306,
+          "offers": 64,
+          "stopped": 0,
+          "scores": 25,
+          "disagree": 12,
+          "witness": [
+            11836,
+            11846,
+            0,
+            90776,
+            2,
+            147,
+            162,
+            143
+          ]
+        },
+        {
+          "covered": 203,
+          "offers": 28,
+          "stopped": 0,
+          "scores": 8,
+          "disagree": 1,
+          "witness": [
+            63397,
+            63414,
+            0,
+            125362,
+            5,
+            -146,
+            -192,
+            -103
+          ]
+        },
+        {
+          "covered": 122,
+          "offers": 43,
+          "stopped": 0,
+          "scores": 19,
+          "disagree": 1,
+          "witness": [
+            33022,
+            33022,
+            0,
+            60110,
+            4,
+            219,
+            211,
+            275
+          ]
+        },
+        {
+          "covered": 393,
+          "offers": 94,
+          "stopped": 0,
+          "scores": 19,
+          "disagree": 3,
+          "witness": [
+            10485,
+            10494,
+            0,
+            8248,
+            2,
+            -117,
+            -152,
+            -103
+          ]
+        },
+        {
+          "covered": 53,
+          "offers": 5,
+          "stopped": 0,
+          "scores": 1,
+          "disagree": 1,
+          "witness": [
+            14246,
+            14246,
+            0,
+            46550,
+            4,
+            -113,
+            -122,
+            -31
+          ]
+        },
+        {
+          "covered": 304,
+          "offers": 60,
+          "stopped": 0,
+          "scores": 10,
+          "disagree": 1,
+          "witness": [
+            38470,
+            38476,
+            0,
+            110318,
+            2,
+            62,
+            80,
+            36
+          ]
+        },
+        {
+          "covered": 241,
+          "offers": 52,
+          "stopped": 0,
+          "scores": 19,
+          "disagree": 3,
+          "witness": [
+            44456,
+            44466,
+            0,
+            78220,
+            2,
+            309,
+            311,
+            296
+          ]
+        },
+        {
+          "covered": 631,
+          "offers": 93,
+          "stopped": 0,
+          "scores": 39,
+          "disagree": 4,
+          "witness": [
+            18045,
+            18045,
+            0,
+            62314,
+            1,
+            -105,
+            -115,
+            -32
+          ]
+        },
+        {
+          "covered": 621,
+          "offers": 105,
+          "stopped": 0,
+          "scores": 39,
+          "disagree": 12,
+          "witness": [
+            5778,
+            5810,
+            0,
+            55216,
+            5,
+            86,
+            121,
+            56
+          ]
+        },
+        {
+          "covered": 0,
+          "offers": 0,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 63,
+          "offers": 11,
+          "stopped": 0,
+          "scores": 2,
+          "disagree": 1,
+          "witness": [
+            21234,
+            21234,
+            0,
+            62856,
+            5,
+            164,
+            131,
+            231
+          ]
+        },
+        {
+          "covered": 935,
+          "offers": 217,
+          "stopped": 0,
+          "scores": 58,
+          "disagree": 20,
+          "witness": [
+            3853,
+            3869,
+            0,
+            83842,
+            8,
+            -136,
+            -146,
+            -100
+          ]
+        },
+        {
+          "covered": 192,
+          "offers": 42,
+          "stopped": 0,
+          "scores": 20,
+          "disagree": 2,
+          "witness": [
+            17430,
+            17489,
+            0,
+            124928,
+            3,
+            -322,
+            -438,
+            -294
+          ]
+        },
+        {
+          "covered": 115,
+          "offers": 25,
+          "stopped": 0,
+          "scores": 6,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 153,
+          "offers": 58,
+          "stopped": 0,
+          "scores": 19,
+          "disagree": 1,
+          "witness": [
+            5038,
+            5044,
+            0,
+            68324,
+            10,
+            0,
+            57,
+            -23
+          ]
+        },
+        {
+          "covered": 135,
+          "offers": 28,
+          "stopped": 0,
+          "scores": 2,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 1626,
+          "offers": 397,
+          "stopped": 0,
+          "scores": 87,
+          "disagree": 28,
+          "witness": [
+            8577,
+            8583,
+            0,
+            128944,
+            15,
+            92,
+            101,
+            73
+          ]
+        },
+        {
+          "covered": 102,
+          "offers": 24,
+          "stopped": 0,
+          "scores": 10,
+          "disagree": 4,
+          "witness": [
+            26425,
+            26425,
+            0,
+            49076,
+            2,
+            1,
+            -8,
+            67
+          ]
+        },
+        {
+          "covered": 8,
+          "offers": 1,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 51,
+          "offers": 9,
+          "stopped": 0,
+          "scores": 1,
+          "disagree": 1,
+          "witness": [
+            21051,
+            21060,
+            0,
+            123480,
+            9,
+            -3,
+            -9,
+            -3
+          ]
+        },
+        {
+          "covered": 505,
+          "offers": 73,
+          "stopped": 0,
+          "scores": 23,
+          "disagree": 5,
+          "witness": [
+            16771,
+            16777,
+            0,
+            8826,
+            2,
+            208,
+            278,
+            181
+          ]
+        },
+        {
+          "covered": 403,
+          "offers": 102,
+          "stopped": 0,
+          "scores": 34,
+          "disagree": 7,
+          "witness": [
+            17863,
+            17863,
+            0,
+            79470,
+            17,
+            -458,
+            -496,
+            -340
+          ]
+        },
+        {
+          "covered": 178,
+          "offers": 35,
+          "stopped": 0,
+          "scores": 3,
+          "disagree": 2,
+          "witness": [
+            20746,
+            20758,
+            0,
+            41942,
+            17,
+            -681,
+            -698,
+            -664
+          ]
+        },
+        {
+          "covered": 209,
+          "offers": 49,
+          "stopped": 0,
+          "scores": 24,
+          "disagree": 4,
+          "witness": [
+            7708,
+            7714,
+            0,
+            108950,
+            6,
+            44,
+            92,
+            41
+          ]
+        },
+        {
+          "covered": 525,
+          "offers": 173,
+          "stopped": 0,
+          "scores": 50,
+          "disagree": 8,
+          "witness": [
+            10159,
+            10167,
+            0,
+            106822,
+            11,
+            58,
+            73,
+            39
+          ]
+        },
+        {
+          "covered": 101,
+          "offers": 26,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 808,
+          "offers": 63,
+          "stopped": 0,
+          "scores": 32,
+          "disagree": 10,
+          "witness": [
+            5371,
+            5379,
+            0,
+            102042,
+            22,
+            7,
+            87,
+            -18
+          ]
+        },
+        {
+          "covered": 154,
+          "offers": 17,
+          "stopped": 0,
+          "scores": 6,
+          "disagree": 4,
+          "witness": [
+            32429,
+            32429,
+            0,
+            81562,
+            7,
+            -243,
+            -268,
+            -186
+          ]
+        },
+        {
+          "covered": 29,
+          "offers": 5,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 721,
+          "offers": 126,
+          "stopped": 0,
+          "scores": 33,
+          "disagree": 8,
+          "witness": [
+            23136,
+            23142,
+            0,
+            83274,
+            6,
+            240,
+            260,
+            226
+          ]
+        },
+        {
+          "covered": 117,
+          "offers": 7,
+          "stopped": 0,
+          "scores": 4,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 137,
+          "offers": 20,
+          "stopped": 0,
+          "scores": 7,
+          "disagree": 4,
+          "witness": [
+            12188,
+            12217,
+            0,
+            120046,
+            6,
+            105,
+            128,
+            88
+          ]
+        },
+        {
+          "covered": 464,
+          "offers": 96,
+          "stopped": 0,
+          "scores": 52,
+          "disagree": 28,
+          "witness": [
+            16174,
+            16180,
+            0,
+            59856,
+            6,
+            485,
+            494,
+            448
+          ]
+        },
+        {
+          "covered": 340,
+          "offers": 62,
+          "stopped": 0,
+          "scores": 12,
+          "disagree": 3,
+          "witness": [
+            22927,
+            22927,
+            0,
+            51614,
+            11,
+            -372,
+            -394,
+            -303
+          ]
+        },
+        {
+          "covered": 555,
+          "offers": 34,
+          "stopped": 0,
+          "scores": 10,
+          "disagree": 2,
+          "witness": [
+            27228,
+            27236,
+            0,
+            80540,
+            9,
+            54,
+            73,
+            45
+          ]
+        },
+        {
+          "covered": 19,
+          "offers": 12,
+          "stopped": 0,
+          "scores": 6,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 39,
+          "offers": 9,
+          "stopped": 0,
+          "scores": 1,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 91,
+          "offers": 24,
+          "stopped": 0,
+          "scores": 13,
+          "disagree": 10,
+          "witness": [
+            9429,
+            9438,
+            0,
+            63494,
+            6,
+            -998,
+            -1023,
+            -878
+          ]
+        },
+        {
+          "covered": 265,
+          "offers": 60,
+          "stopped": 0,
+          "scores": 13,
+          "disagree": 3,
+          "witness": [
+            41797,
+            41803,
+            0,
+            34452,
+            13,
+            -136,
+            -168,
+            -53
+          ]
+        },
+        {
+          "covered": 27,
+          "offers": 5,
+          "stopped": 0,
+          "scores": 1,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 200,
+          "offers": 30,
+          "stopped": 0,
+          "scores": 4,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 663,
+          "offers": 114,
+          "stopped": 0,
+          "scores": 28,
+          "disagree": 4,
+          "witness": [
+            49968,
+            49976,
+            0,
+            123738,
+            19,
+            65,
+            71,
+            62
+          ]
+        },
+        {
+          "covered": 54,
+          "offers": 9,
+          "stopped": 0,
+          "scores": 2,
+          "disagree": 1,
+          "witness": [
+            13964,
+            13972,
+            0,
+            73532,
+            8,
+            -183,
+            -224,
+            -140
+          ]
+        },
+        {
+          "covered": 74,
+          "offers": 15,
+          "stopped": 0,
+          "scores": 6,
+          "disagree": 2,
+          "witness": [
+            9483,
+            9483,
+            0,
+            100896,
+            8,
+            -280,
+            -347,
+            -213
+          ]
+        },
+        {
+          "covered": 242,
+          "offers": 54,
+          "stopped": 0,
+          "scores": 7,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 485,
+          "offers": 105,
+          "stopped": 0,
+          "scores": 31,
+          "disagree": 4,
+          "witness": [
+            4415,
+            4424,
+            0,
+            95590,
+            6,
+            -139,
+            -175,
+            -76
+          ]
+        },
+        {
+          "covered": 680,
+          "offers": 118,
+          "stopped": 0,
+          "scores": 47,
+          "disagree": 11,
+          "witness": [
+            9398,
+            9398,
+            0,
+            114524,
+            7,
+            195,
+            181,
+            253
+          ]
+        },
+        {
+          "covered": 130,
+          "offers": 21,
+          "stopped": 0,
+          "scores": 8,
+          "disagree": 1,
+          "witness": [
+            43079,
+            43079,
+            0,
+            62550,
+            6,
+            59,
+            -533,
+            185
+          ]
+        },
+        {
+          "covered": 616,
+          "offers": 70,
+          "stopped": 0,
+          "scores": 16,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 207,
+          "offers": 73,
+          "stopped": 0,
+          "scores": 37,
+          "disagree": 17,
+          "witness": [
+            25805,
+            25805,
+            0,
+            125580,
+            4,
+            -505,
+            -571,
+            -352
+          ]
+        },
+        {
+          "covered": 92,
+          "offers": 7,
+          "stopped": 0,
+          "scores": 1,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 686,
+          "offers": 146,
+          "stopped": 0,
+          "scores": 48,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 426,
+          "offers": 83,
+          "stopped": 0,
+          "scores": 26,
+          "disagree": 15,
+          "witness": [
+            18756,
+            18760,
+            0,
+            58550,
+            23,
+            -6,
+            -35,
+            -3
+          ]
+        },
+        {
+          "covered": 667,
+          "offers": 81,
+          "stopped": 0,
+          "scores": 40,
+          "disagree": 6,
+          "witness": [
+            28464,
+            28464,
+            0,
+            16868,
+            8,
+            81,
+            80,
+            167
+          ]
+        },
+        {
+          "covered": 133,
+          "offers": 31,
+          "stopped": 0,
+          "scores": 17,
+          "disagree": 10,
+          "witness": [
+            16625,
+            16629,
+            0,
+            25648,
+            21,
+            -423,
+            -557,
+            0
+          ]
+        },
+        {
+          "covered": 556,
+          "offers": 66,
+          "stopped": 0,
+          "scores": 24,
+          "disagree": 8,
+          "witness": [
+            20776,
+            20776,
+            0,
+            97410,
+            9,
+            -90,
+            -118,
+            9
+          ]
+        },
+        {
+          "covered": 0,
+          "offers": 0,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 472,
+          "offers": 95,
+          "stopped": 0,
+          "scores": 43,
+          "disagree": 12,
+          "witness": [
+            23310,
+            23310,
+            0,
+            113732,
+            8,
+            -9,
+            -60,
+            118
+          ]
+        },
+        {
+          "covered": 274,
+          "offers": 47,
+          "stopped": 0,
+          "scores": 9,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 43,
+          "offers": 5,
+          "stopped": 0,
+          "scores": 1,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 494,
+          "offers": 55,
+          "stopped": 0,
+          "scores": 16,
+          "disagree": 3,
+          "witness": [
+            18124,
+            18255,
+            0,
+            53020,
+            7,
+            307,
+            324,
+            302
+          ]
+        },
+        {
+          "covered": 208,
+          "offers": 43,
+          "stopped": 0,
+          "scores": 18,
+          "disagree": 6,
+          "witness": [
+            6961,
+            6982,
+            0,
+            10952,
+            9,
+            -89,
+            -144,
+            -89
+          ]
+        },
+        {
+          "covered": 182,
+          "offers": 43,
+          "stopped": 0,
+          "scores": 15,
+          "disagree": 3,
+          "witness": [
+            3594,
+            3594,
+            0,
+            8418,
+            15,
+            211,
+            210,
+            333
+          ]
+        },
+        {
+          "covered": 510,
+          "offers": 110,
+          "stopped": 0,
+          "scores": 30,
+          "disagree": 9,
+          "witness": [
+            9205,
+            9213,
+            0,
+            124354,
+            8,
+            483,
+            516,
+            450
+          ]
+        },
+        {
+          "covered": 403,
+          "offers": 34,
+          "stopped": 0,
+          "scores": 17,
+          "disagree": 1,
+          "witness": [
+            22134,
+            22142,
+            0,
+            116262,
+            5,
+            92,
+            140,
+            68
+          ]
+        },
+        {
+          "covered": 210,
+          "offers": 26,
+          "stopped": 0,
+          "scores": 8,
+          "disagree": 2,
+          "witness": [
+            6364,
+            6364,
+            0,
+            39902,
+            17,
+            -44,
+            -60,
+            48
+          ]
+        },
+        {
+          "covered": 296,
+          "offers": 66,
+          "stopped": 0,
+          "scores": 22,
+          "disagree": 7,
+          "witness": [
+            10750,
+            10757,
+            0,
+            55230,
+            13,
+            304,
+            351,
+            287
+          ]
+        },
+        {
+          "covered": 151,
+          "offers": 25,
+          "stopped": 0,
+          "scores": 3,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 846,
+          "offers": 244,
+          "stopped": 0,
+          "scores": 65,
+          "disagree": 1,
+          "witness": [
+            1958,
+            1966,
+            0,
+            53438,
+            10,
+            77,
+            87,
+            69
+          ]
+        },
+        {
+          "covered": 8,
+          "offers": 2,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 313,
+          "offers": 21,
+          "stopped": 0,
+          "scores": 9,
+          "disagree": 1,
+          "witness": [
+            42064,
+            42215,
+            0,
+            33532,
+            13,
+            30,
+            -29,
+            92
+          ]
+        },
+        {
+          "covered": 625,
+          "offers": 71,
+          "stopped": 0,
+          "scores": 31,
+          "disagree": 2,
+          "witness": [
+            20113,
+            20435,
+            0,
+            128090,
+            11,
+            -426,
+            -440,
+            -359
+          ]
+        },
+        {
+          "covered": 419,
+          "offers": 89,
+          "stopped": 0,
+          "scores": 7,
+          "disagree": 4,
+          "witness": [
+            1286,
+            1287,
+            0,
+            110256,
+            13,
+            1264,
+            1593,
+            795
+          ]
+        },
+        {
+          "covered": 25,
+          "offers": 2,
+          "stopped": 0,
+          "scores": 1,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 511,
+          "offers": 94,
+          "stopped": 0,
+          "scores": 34,
+          "disagree": 17,
+          "witness": [
+            20779,
+            20779,
+            0,
+            12452,
+            18,
+            -41,
+            -42,
+            34
+          ]
+        },
+        {
+          "covered": 170,
+          "offers": 38,
+          "stopped": 0,
+          "scores": 13,
+          "disagree": 2,
+          "witness": [
+            24036,
+            24047,
+            0,
+            63448,
+            9,
+            14,
+            -12,
+            17
+          ]
+        },
+        {
+          "covered": 741,
+          "offers": 156,
+          "stopped": 0,
+          "scores": 70,
+          "disagree": 11,
+          "witness": [
+            3162,
+            3168,
+            0,
+            58094,
+            19,
+            106,
+            123,
+            57
+          ]
+        },
+        {
+          "covered": 145,
+          "offers": 25,
+          "stopped": 0,
+          "scores": 10,
+          "disagree": 1,
+          "witness": [
+            44560,
+            44568,
+            0,
+            9964,
+            7,
+            384,
+            408,
+            354
+          ]
+        },
+        {
+          "covered": 147,
+          "offers": 30,
+          "stopped": 0,
+          "scores": 1,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 1870,
+          "offers": 343,
+          "stopped": 0,
+          "scores": 99,
+          "disagree": 25,
+          "witness": [
+            11353,
+            11360,
+            0,
+            33930,
+            22,
+            -246,
+            -259,
+            -225
+          ]
+        },
+        {
+          "covered": 292,
+          "offers": 66,
+          "stopped": 0,
+          "scores": 23,
+          "disagree": 7,
+          "witness": [
+            44860,
+            44860,
+            0,
+            50082,
+            16,
+            -402,
+            -410,
+            -245
+          ]
+        },
+        {
+          "covered": 126,
+          "offers": 21,
+          "stopped": 0,
+          "scores": 9,
+          "disagree": 1,
+          "witness": [
+            13206,
+            13217,
+            0,
+            79146,
+            25,
+            -45,
+            -57,
+            -42
+          ]
+        },
+        {
+          "covered": 692,
+          "offers": 104,
+          "stopped": 0,
+          "scores": 29,
+          "disagree": 7,
+          "witness": [
+            6413,
+            6413,
+            0,
+            34120,
+            30,
+            -29,
+            -132,
+            28
+          ]
+        },
+        {
+          "covered": 400,
+          "offers": 55,
+          "stopped": 1,
+          "scores": 25,
+          "disagree": 5,
+          "witness": [
+            58720,
+            58728,
+            0,
+            88072,
+            21,
+            40,
+            89,
+            31
+          ]
+        },
+        {
+          "covered": 5,
+          "offers": 2,
+          "stopped": 0,
+          "scores": 0,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 133,
+          "offers": 27,
+          "stopped": 0,
+          "scores": 10,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 58,
+          "offers": 10,
+          "stopped": 0,
+          "scores": 3,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 1337,
+          "offers": 276,
+          "stopped": 0,
+          "scores": 103,
+          "disagree": 17,
+          "witness": [
+            13372,
+            13382,
+            0,
+            49342,
+            16,
+            -22,
+            26,
+            -40
+          ]
+        },
+        {
+          "covered": 95,
+          "offers": 15,
+          "stopped": 0,
+          "scores": 4,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 24,
+          "offers": 10,
+          "stopped": 0,
+          "scores": 5,
+          "disagree": 2,
+          "witness": [
+            14884,
+            14884,
+            0,
+            31414,
+            22,
+            -194,
+            -195,
+            -101
+          ]
+        },
+        {
+          "covered": 145,
+          "offers": 16,
+          "stopped": 0,
+          "scores": 5,
+          "disagree": 0,
+          "witness": null
+        },
+        {
+          "covered": 644,
+          "offers": 132,
+          "stopped": 0,
+          "scores": 38,
+          "disagree": 9,
+          "witness": [
+            7656,
+            7669,
+            0,
+            71570,
+            16,
+            27,
+            -55,
+            69
+          ]
+        },
+        {
+          "covered": 1533,
+          "offers": 308,
+          "stopped": 0,
+          "scores": 96,
+          "disagree": 12,
+          "witness": [
+            10308,
+            10314,
+            0,
+            97604,
+            13,
+            34,
+            47,
+            18
+          ]
+        }
+      ],
+      "volume": [
+        82,
+        19,
+        95,
+        90,
+        14,
+        71,
+        29,
+        79,
+        32,
+        85,
+        54,
+        0,
+        49,
+        56,
+        44,
+        94,
+        10,
+        74,
+        11,
+        51,
+        58,
+        37,
+        27,
+        77
+      ],
+      "contradiction": [
+        19,
+        35,
+        82,
+        14,
+        90,
+        77,
+        52,
+        55,
+        95,
+        11,
+        60,
+        3,
+        79,
+        49,
+        29,
+        57,
+        40,
+        94,
+        66,
+        32,
+        58,
+        27,
+        85,
+        24
+      ],
+      "summary": {
+        "covered": 33526,
+        "offers": 6256,
+        "stopped": 1,
+        "scores": 1978,
+        "disagree": 444
+      }
+    }
+  }
+}

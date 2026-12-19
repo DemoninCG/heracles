@@ -1,0 +1,55 @@
+{
+  "choices": {
+    "base": {
+      "H": [
+        "G3",
+        "G3"
+      ],
+      "D": [
+        "M2",
+        "M2"
+      ],
+      "G2": [
+        "F+3",
+        "F+3"
+      ],
+      "L": [
+        "F+3",
+        "F+3"
+      ]
+    },
+    "windows": {
+      "H": [
+        "F+3",
+        "F+3"
+      ],
+      "D": [
+        "G3",
+        "M2"
+      ],
+      "G2": [
+        "F+3",
+        "G3"
+      ],
+      "L": [
+        "F+3",
+        "F+3"
+      ]
+    }
+  },
+  "files": {
+    "D-0-base.json": "d5e15fbb11c7a4f9423657fdfd180889b53f8c77b5d74cf8c0134adb5df67c8a",
+    "D-0-windows.json": "12dbdbf56afd5114daf085d230d68d6425dafaf160d2cfdf3bf59cbecb111379",
+    "G2-0-windows.json": "adabadff8f71dd3fa8aa10ef4e9afebafc7d1e3617f406fa34acc88ea94b646d",
+    "G2-0-base.json": "15c42ca01ee45a67be4f4be3a5636844c5ca833ecc9429f8c1f5edf3b6340151",
+    "L-0-base.json": "4050e085d0ecfc6387381f6df413be9f48550cf6dfb43382cbba671100ce0003",
+    "L-0-windows.json": "1dd49bf010bb46cdb7be7fa6049f5bb9abd563fcedb089119c5f713164274d25",
+    "D-1-windows.json": "9ff81b56af2b5aab60f48bb5191423a208cc743014ed2e1a594c3d2538cc25fc",
+    "D-1-base.json": "eed1a7e137d5b7d88aa488fb69e6876dc346a349296eb1344a6d3697b220f523",
+    "G2-1-base.json": "4c7c82676d4679e06ac0decae1f770d9fe6fb91133cc5b1a203c3d7ee9c37335",
+    "G2-1-windows.json": "50083193c6bce75a5bb7d14e1a84911971b7739f171af8c84ccce798868dc982",
+    "L-1-windows.json": "67b3b5288389c464c299826dc2914055a42bcb3f9423578c2c85c1f82b27af9f",
+    "L-1-base.json": "65a3d2b6794c59df96201b79974202303a7ffbf738fdaed2243eaa80c51fe99c"
+  },
+  "plan": "66c2a0d9e5d510d38ea4a6020aceff46ade6b74d85632da7f916e6aeb68f7c0f"
+}

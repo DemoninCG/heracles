@@ -1,0 +1,70 @@
+{
+  "calls": [
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible region choices:\np7: Neural readout (11.15% PC): reverse one hot branch and place a rare path out of line.\np3: Move application and undo (15.79% PC combined): inspect saved fields and downstream tests together.\np1: Alpha-beta (23.79% PC): prune an extra late quiet when history is weak.\np9: Attack scan (6.00% PC): only test whether the moved piece attacks the opposing king.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "L",
+        "request_sha": "12779cc749c88cd6a9eb036735092d51f31a3cf2c0d662170d5909e71e4e6565",
+        "input_bytes": 874,
+        "started": "2026-12-17T00:50:05.801886+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p3",
+        "seconds": 9.791
+      }
+    },
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible region choices:\np7: Neural readout (11.15% PC): reverse one hot branch and place a rare path out of line.\np3: Move application and undo (15.79% PC combined): inspect saved fields and downstream tests together.\np1: Alpha-beta (23.79% PC): prune an extra late quiet when history is weak.\np9: Attack scan (6.00% PC): only test whether the moved piece attacks the opposing king.\nProbe p3: All three search paths recompute child check immediately on legal moves. The called routine already decodes the move and has the board.",
+      "legal": [
+        "p7",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "L",
+        "request_sha": "da7db7d6cdf3689bbc4d0dac3455768a790506c67451940a781ffb3ed88a5318",
+        "input_bytes": 1017,
+        "started": "2026-12-17T00:50:15.592708+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p7",
+        "seconds": 5.859
+      }
+    },
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible region choices:\np7: Neural readout (11.15% PC): reverse one hot branch and place a rare path out of line.\np3: Move application and undo (15.79% PC combined): inspect saved fields and downstream tests together.\np1: Alpha-beta (23.79% PC): prune an extra late quiet when history is weak.\np9: Attack scan (6.00% PC): only test whether the moved piece attacks the opposing king.\nProbe p3: All three search paths recompute child check immediately on legal moves. The called routine already decodes the move and has the board.\nProbe p7: Branch changes preserve arithmetic if short displacements fit. No path frequencies measured here.",
+      "legal": [
+        "p7",
+        "p3",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "L",
+        "request_sha": "b3619a1ed072aa8626ee95180ded70fb35f47e8240d7ed02089d256e4c0dcd57",
+        "input_bytes": 1108,
+        "started": "2026-12-17T00:50:21.452234+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p3",
+        "seconds": 6.565
+      }
+    }
+  ],
+  "seen": [
+    3,
+    1
+  ],
+  "nominee": 3,
+  "status": "ok"
+}

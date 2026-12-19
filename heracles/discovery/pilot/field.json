@@ -1,0 +1,14 @@
+{
+  "G": [
+    ["G0", 56, "Use immediate side keys and piece color bits to form list addresses. Delay clock reset to pawn and promotion branches. No new table."],
+    ["G1", 48, "Fold side into main departures using unused half-rows at boot. Read them with a +64 displacement. No extra storage."],
+    ["G2", 64, "Put a signed list bias in each destination record's spare word. One add computes slot and dispatch sign. Delay clock reset to pawn and promotion branches. No extra storage."],
+    ["G3", 112, "Build signed list biases in destination padding and side-adjusted departures in unused half-rows. Add for slot and dispatch sign; delayed clock reset; +64 departure displacement. No extra storage."]
+  ],
+  "F": [
+    ["S0", 48, "Fold side into main departures in unused half-rows after evaluator initialization. Use +64 displacement. Preserve origin on stack across full legality test (24 clocks on that path)."],
+    ["L0", 48, "Fold side into main departures in unused half-rows at boot. Use +64 displacement. Save origin in dead hash register immediately around full legality call (8 clocks on that path)."],
+    ["S1", 48, "Fold side into main departures in private rows at boot. Use +64 displacement. Duplicate ordinary arrivals too; +16,448 resident bytes. No extra saves."],
+    ["L1", 48, "Fold side into main departures in unused half-rows at boot. Use +64 displacement. Preserve origin in dead hash register across legality argument setup and call (8 clocks on that path)."]
+  ]
+}

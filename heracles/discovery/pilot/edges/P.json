@@ -1,0 +1,77 @@
+{
+  "name": "d28-P",
+  "pc": 78936,
+  "macro": "20186a104a406f2cb0436f023003d6f1000060204a406b0eb0436f023003d6f100004840600448405240b0436f023003d6f10002d2c4",
+  "application": "2d84e0c0ecf46e35060f3121d9cdb972a0ef7a0ef33784cd791fbede812099b7",
+  "disk": "740082c0dff1f21f7bffa73795c3b261f438e27f21b90d1d2317c30b26efae87",
+  "free": 9216,
+  "uci": "2353a2838097e8108621ab836629ff0e57b2331ef336f41f8c25e801c53544b4",
+  "elf": "76e9b6035bb63b13b7f5dc3c8c4ffa63b28a69808ff53cc81cdff3985d803081",
+  "asm": "ec229b839fa85ac13fe43e0f74ad743c9a62aa3bb34ce93d7dab9e3d0f759136",
+  "board": "dfcfa2f287ade4ac3e4ce602da89893f2f683296ab5c2cb77316505f2d9d3243",
+  "tables": {
+    "PCSQ_TBL": "3e5539de94ff321449bdce28f9d1ec3fe6a63418584cf8b92e38e2ba3dfce789"
+  },
+  "tt": 1572864,
+  "ticks": [
+    1836,
+    2222,
+    1779,
+    1998,
+    1874,
+    1443,
+    1836,
+    1835,
+    1824
+  ],
+  "slot": "P",
+  "picker_pc": 80096,
+  "picker": "48e72030246f0010226f0014342f001a322f001e9441d241d2c1d4c155426b3c3011264941e90002b0585dcafffc6c0c3028fffe47e8fffe51caffeeb7c9671c3691328097c9220b34127000303210003480358210004cdf0c044e75700030124cdf0c044e75",
+  "cases": 33920,
+  "inputs": {
+    "edge_build.py": "b9e86809964a54978a20237580ca723cfa641f4bf8815bf90db813cdf3bf7bfb",
+    "edge_boot.h": "7ea8e6eee1dbf072d736ab32136732e49ca006d39713b2ef30c7e6b9256d6bdc",
+    "edges.md": "04afd21f28c4213c1969f8487ee12653987c3f57e1f5bb07d63cacaaa80c10ea",
+    "solve.json": "a4bf907726b1d76f449aeb944f729852ec3636db6aac73adde66e62024452c21",
+    "seal.json": "6bb29ced20ee2c51d9820b5208edb1db2a6246066b9b0944c7ca733c8dcd4183",
+    "cards.md": "0923674fa9a8fb67afb317665b0ed5400ef7b1438fd75c013ae271f6f8bfcd1a"
+  },
+  "make": {
+    "bytes": 1246,
+    "relocs": 21,
+    "normalized": "71dd6378e2796fa477ae8003ccb59884e56d24370d3ecf6e52932217d8ff37db"
+  },
+  "raw": {
+    "center": 267138,
+    "entries": 24576,
+    "ordered_offsets": "db611cb902bad0e56b639b69be73945a1aaca824754217246139ee3b8f8660f7"
+  },
+  "partition": {
+    "bytes": 228,
+    "refs": [
+      [
+        38,
+        "quiet_mid",
+        0
+      ],
+      [
+        124,
+        "SQ64_HI_OFF",
+        0
+      ],
+      [
+        130,
+        "SQ64_LO_OFF",
+        0
+      ]
+    ],
+    "normalized": "a422123fe15fa9b44df6cc8894ee690f56204f50396c4c07c7c6a978fb057906"
+  },
+  "ticks_to_tt": 1432,
+  "parent": "a13aa75849b86343eb719eb22baf99590c63992e5caca6045acb1852f7bd2331",
+  "sources": {
+    "engine/nnue.c": "8a6672b0b6cfcf3d4fe8756a4ce6cfa93df246389e455c32a5b88b70e75c2075",
+    "mac/main_mac.c": "ebb892fa0be0dc4a8c15e94ce748ebeb6c4cec9070ef0c6b4b3a3f2f9ab0d655"
+  },
+  "seconds": 11.838
+}

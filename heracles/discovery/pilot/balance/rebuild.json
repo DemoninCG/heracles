@@ -1,0 +1,44 @@
+{
+  "inputs": {
+    "discovery/balance_rebuild.py": "f2544b22f5eb9579dcb7c0b99b6aeb9d5d2f732cc3b9bf1a7cc665e3159966c1",
+    "discovery/threshold_rebuild.py": "c82d1b405addd33bf00ebbb7e77492b9d9fc9cbfd42bf3dd9e4616de3413b36b",
+    "discovery/spool_rebuild.py": "f6f4fc826e57ff79eaff43cb82da05b1c25a618e53bf00b0fc592bc3ecf382d6",
+    "discovery/joint_rebuild.py": "addbbde07080026c2dfa517b3506055e9548e6eaa16db522e431ffeefb4e266c",
+    "discovery/edge_rebuild.py": "c5a2110624815f67301d06313806670d0055bf3483f546140fced8fde7bce90f",
+    "discovery/replicate.py": "ddb535f0bf12a35bbbf0c06b624d6ff374e83290a4b85112b4958bfbb1ad9655",
+    "discovery/pilot/balance/nomination.json": "c4814cb0a2d8ed743e1cb437ac0875396ad29c4dba068f082d7d8fe62c684934",
+    "discovery/pilot/balance/Y.json": "da123d0824b67734b607becf4318670c955104aa19b012f18c25fc224f34cfcf",
+    "discovery/pilot/balance/Y-audit.json": "d8196b1c98ecf7cc5f2d5a6dae8129f6bae9e95a706ee60d98160844960c416e"
+  },
+  "G": {
+    "inputs": {
+      "discovery/threshold_rebuild.py": "c82d1b405addd33bf00ebbb7e77492b9d9fc9cbfd42bf3dd9e4616de3413b36b",
+      "discovery/spool_rebuild.py": "f6f4fc826e57ff79eaff43cb82da05b1c25a618e53bf00b0fc592bc3ecf382d6",
+      "discovery/joint_rebuild.py": "addbbde07080026c2dfa517b3506055e9548e6eaa16db522e431ffeefb4e266c",
+      "discovery/edge_rebuild.py": "c5a2110624815f67301d06313806670d0055bf3483f546140fced8fde7bce90f",
+      "discovery/replicate.py": "ddb535f0bf12a35bbbf0c06b624d6ff374e83290a4b85112b4958bfbb1ad9655",
+      "discovery/pilot/threshold/nomination.json": "da5d1566d5a7473608c64bbd1f0bc694f47e64a3615a0902e09ddc3cd8832e10",
+      "discovery/pilot/threshold/wires.json": "346b66488bbe1d5a8bb8247c7448580ad25f326fb9d736aff0d9ba946ec4b340",
+      "discovery/pilot/threshold/G.json": "cb2689cd26f6b165294ec89b6bbd47f44edfe98c7e4d178185c3a4b64bb66053",
+      "discovery/pilot/threshold/G-trace.json": "939a7091870c5172eeff08a6de58f09612bc83e4049e37e1e070943cc8f23220",
+      "discovery/pilot/threshold/G-audit.json": "9c5068d54139b0ae6359a182dd50eb948396938f8349319665812eafb5096c38"
+    },
+    "arm": "G",
+    "application": "9f52b06320ce5abe1970e70fdf64538041fe93fd51300bb8f2fc0c43d7456e21",
+    "uci": "970b4769ab435f82c58eb480d65a3a0cc9eb9f20feff57a4f1646ca7090cac5c",
+    "lab": "b3b8d1767c0caf16e3603c1087a54355cc5c3128fce6019b90d394a2a7130174",
+    "disk": "01473ca22d752dede59e62025d0495647b639484a9d581d4bcb77a8483449bd9",
+    "size": 819200,
+    "free": 4608,
+    "seconds": 137.305
+  },
+  "arm": "Y",
+  "application": "e0dbf520c7d57567b4570178d57d9c1cc3ee1ec55f54394c869cca459c87044b",
+  "uci": "970b4769ab435f82c58eb480d65a3a0cc9eb9f20feff57a4f1646ca7090cac5c",
+  "exchange": "54775923b03c6880df89b9a5eb7091b15d0c41d99d0479e4fc64a0c9c402c9e9",
+  "update": "3eb4c74d00a5cfd6fdc219f7ac4390a83f4caf649b2703a2db3e991dcb348379",
+  "free": 5120,
+  "disk": "df880acdee4bfd47c21216e19bbdd83d4ffacdc32a3287d1cedae11a012099db",
+  "size": 819200,
+  "seconds": 173.181
+}

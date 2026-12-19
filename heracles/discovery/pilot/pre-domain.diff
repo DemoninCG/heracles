@@ -1,0 +1,122 @@
+--- partition_check.h
++++ partition_check.h
+@@ -14,16 +14,8 @@
+     int pos = 1, end = 1+n;
+     memset(&expected,0x55,sizeof expected);
+     for (int j=0; j<n; ++j) {
+-        unsigned k = first + j*127u;
+-        HMove m = (HMove)((k&127u) | ((k&0x3f80u)<<1));
+-#ifdef CHECK_END_RANKS
+-        /* Extra 13-bit permutation: both subtype bits, 64 origins,
+-         * 8 files, either end rank and either capture bit. */
+-        if (first & 0x80000000u || (first & 0x40000000u && j%3==1))
+-            m = (HMove)(0x80u | (k&127u) | ((k&0x780u)<<1)
+-                        | ((k&0x800u) ? 0x7000u : 0) | ((k&0x1000u)<<3));
+-#endif
+-        expected.m[1+j] = m;
++        unsigned k = (first + j*127u) & 16383u;
++        expected.m[1+j] = (HMove)((k&127u) + ((k>>7)<<8));
+     }
+     actual = expected;
+     uint32_t bounds = score_quiets_part_m68k(actual.m+1,actual.s+1,n,history_test);
+@@ -60,19 +52,11 @@
+         if (!check_list(128,k*127u)) return count;
+         ++count;
+     }
+-    unsigned mix = 0;
+-#ifdef CHECK_END_RANKS
+-    for (unsigned k=0; k<8192; k+=128) {
+-        if (!check_list(128,0x80000000u | (k*127u))) return count;
+-        ++count;
+-    }
+-    mix = 0x40000000u;
+-#endif
+     for (int mode=0; mode<4; ++mode) {
+         for (int i=0; i<4096; ++i)
+             history_test[i]=mode<3 ? edge[mode] : edge[(i^(i>>6))&7];
+         for (int n=0; n<=MAX_MOVES; ++n) {
+-            if (!check_list(n,mix+mode*1031u+n*11u)) return count;
++            if (!check_list(n,mode*1031u+n*11u)) return count;
+             ++count;
+         }
+     }
+--- partition_check.py
++++ partition_check.py
+@@ -33,13 +33,11 @@
+             assert int.from_bytes(body[i:i+4],"big")==int(val,16)+int(delta,16)
+             refs.append((i,symbol,int(delta,16)))
+             body[i:i+4] = bytes(4)
+-    assert {s for _,s,_ in refs} in ({"SQ64_HI_OFF","SQ64_LO_OFF"},
+-                                     {"SQ64_HI_OFF","SQ64_LO_OFF","quiet_mid"},
+-                                     {"raw_from","raw_to"})
++    assert {s for _,s,_ in refs} >= {"SQ64_HI_OFF","SQ64_LO_OFF"}
+     return dict(bytes=length,refs=refs,normalized=hashlib.sha256(body+repr(refs).encode()).hexdigest())
+ 
+ 
+-def diagnostic(name,extended):
++def diagnostic(name):
+     src = OUT/name
+     large = any(s=="quiet_mid" for _,s,_ in routine(name)["refs"])
+     with tempfile.TemporaryDirectory(dir=OUT) as tmp:
+@@ -48,9 +46,8 @@
+             shutil.copytree(src/"heracles"/sub,tree/sub)
+         shutil.copyfile(HERE/"partition_check.h",tree/"mac/partition_check.h")
+         main = tree/"mac/main_mac.c"
+-        define = "#define CHECK_END_RANKS\n" if extended else ""
+         text = edit(main.read_text(),'#include "mailbox.h"',
+-                    '#include "mailbox.h"\n'+define+'#include "partition_check.h"')
++                    '#include "mailbox.h"\n#include "partition_check.h"')
+         declare = """        extern uint16_t *quiet_mid;
+         uint16_t *original = quiet_mid;
+         if (g_mailbox.arg_depth==2) quiet_mid = NULL;
+@@ -66,15 +63,14 @@
+         original = build.HOME
+         build.HOME = tree
+         try:
+-            build.build(name+("-end" if extended else "-lab"),manifest(src)["flags"],True)
++            build.build(name+"-lab",manifest(src)["flags"],True)
+         finally:
+             build.HOME = original
+ 
+ 
+-def check(name,extended=False):
+-    subprocess.run([sys.executable,__file__,"build",name,str(int(extended))],check=True)
+-    lab = name+("-end" if extended else "-lab")
+-    keys = 24576 if extended else 16384
++def check(name):
++    subprocess.run([sys.executable,__file__,"build",name],check=True)
++    lab = name+"-lab"
+     kernel = routine(name)
+     assert kernel==routine(lab)
+     large = any(s=="quiet_mid" for _,s,_ in kernel["refs"])
+@@ -84,26 +80,23 @@
+         cases = []
+         for mode in ([1,2] if large else [1]):
+             n,pointer,_ = mac.perft(mode)
+-            assert n==keys//128+4*219 and bool(pointer)==large and not pointer&1,(name,mode,n,pointer)
++            assert n==128+4*219 and bool(pointer)==large and not pointer&1,(name,mode,n,pointer)
+             cases.append(n)
+     finally:
+         mac.close()
+     print(name,cases,flush=True)
+     return dict(application=identity(name)["application"],lab=identity(lab)["application"],
+-                kernel=kernel,raw_keys=keys,normal=cases[0],fallback=cases[1] if large else None)
++                kernel=kernel,raw_keys=16384,normal=cases[0],fallback=cases[1] if large else None)
+ 
+ 
+ if __name__=="__main__":
+     if not __debug__:
+         raise RuntimeError("enable assertions")
+     if sys.argv[1]=="build":
+-        diagnostic(sys.argv[2],bool(int(sys.argv[3])))
++        diagnostic(sys.argv[2])
+     else:
+-        extended = "--end-ranks" in sys.argv
+-        if extended:
+-            sys.argv.remove("--end-ranks")
+         names = sys.argv[2:] or ["d03-ref"]+["d15-"+k for k in "WCHJ"]
+         with ThreadPoolExecutor(max_workers=4) as pool:
+-            results = dict(zip(names,pool.map(lambda n:check(n,extended),names),strict=True))
++            results = dict(zip(names,pool.map(check,names),strict=True))
+         save(Path(sys.argv[1]),dict(results=results,files={f:digest(HERE/f)
+                                   for f in ["partition_check.h","partition_check.py"]}))

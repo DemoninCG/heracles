@@ -1,0 +1,244 @@
+{
+  "inputs": {
+    "discovery/threshold_check.py": "71c3c6dac2c71d203693e963687e4408bf6d1f77c6f85d55ad513f673db2a379",
+    "discovery/parcel_check.py": "6c795126e4eb6daf2d53e6a9903cab3adf08bbab3a35d4e03d80c3d744630ce1",
+    "discovery/spool_check.py": "d1af6a3128a0aced8e31271adbd40f578a25e8b752fc0356ba35e6cbba6c0b87",
+    "discovery/pilot/spool/audit.json": "62057f40496f33d939a764ad17fc993941c28c9a955f1c10ed532bcc62c3f4f9",
+    "discovery/pilot/threshold/G.json": "cb2689cd26f6b165294ec89b6bbd47f44edfe98c7e4d178185c3a4b64bb66053",
+    "discovery/pilot/threshold/G-trace.json": "939a7091870c5172eeff08a6de58f09612bc83e4049e37e1e070943cc8f23220"
+  },
+  "application": "9f52b06320ce5abe1970e70fdf64538041fe93fd51300bb8f2fc0c43d7456e21",
+  "link": {
+    "refs": [
+      [
+        "q_entry",
+        61680,
+        "q_entry",
+        "4eb9",
+        "4440"
+      ],
+      [
+        "q_entry",
+        62950,
+        "q_entry",
+        "4eb9",
+        "3800"
+      ],
+      [
+        "q_entry",
+        63884,
+        "q_entry",
+        "4eb9",
+        "4440"
+      ],
+      [
+        "q_entry",
+        64046,
+        "q_entry",
+        "4eb9",
+        "3c00"
+      ],
+      [
+        "ab_entry",
+        67610,
+        "via_gate",
+        "45f9",
+        "4e92"
+      ],
+      [
+        "ab_entry",
+        69110,
+        "via_gate",
+        "45f9",
+        "4e92"
+      ],
+      [
+        "ab_entry",
+        69930,
+        "via_gate",
+        "45f9",
+        "4e92"
+      ],
+      [
+        "ab_entry",
+        70324,
+        "via_gate",
+        "4eb9",
+        "3c00"
+      ],
+      [
+        "ab_entry",
+        71672,
+        "q_entry",
+        "4ef9",
+        "246e"
+      ],
+      [
+        "ab_entry",
+        72670,
+        "q_entry",
+        "4eb9",
+        "4fef"
+      ],
+      [
+        "ab_entry",
+        74134,
+        "via_gate",
+        "4eb9",
+        "396e"
+      ],
+      [
+        "search_go",
+        75524,
+        "via_gate",
+        "4eb9",
+        "2079"
+      ],
+      [
+        "search_go",
+        75608,
+        "via_gate",
+        "4eb9",
+        "2079"
+      ],
+      [
+        "via_gate",
+        86634,
+        "ab_entry",
+        "4ef9",
+        "4ef9"
+      ],
+      [
+        "via_gate",
+        86640,
+        "q_entry",
+        "4ef9",
+        "4e56"
+      ]
+    ],
+    "ab": {
+      "pc": 65068,
+      "bytes": 9564,
+      "start": "4e56fe1c48e71f382d6e0008fe4a3d6e000cfe94362e000e2d6e0010fe2e3d6e0014fe583d6e0016fe3a2d6e0018fe84"
+    },
+    "q": {
+      "pc": 60614,
+      "bytes": 4444,
+      "start": "4e56ffac48e71f302d6e0008ffae3d6e000cffbe3a2e000e262e0010282e0014"
+    },
+    "gate": {
+      "pc": 86626,
+      "body": "4aaf001067064ef90000fe2c4ef90000ecc6"
+    }
+  },
+  "physical": {
+    "body": {
+      "pc": 80636,
+      "bytes": 1694,
+      "sha": "3bcfa256060c4437bbf9e725701726748801ae7d350981dca751fdc575be4daa",
+      "programs": {
+        "2:84": "20186a0cb04363386f3ad6e901fc60344a406a0c4840b0436e20d6f100036024b0436e10d6f100004840b0436e0cd6f100026010d6e901fc60eed6e901fe6004d6f10000d2c4",
+        "6:163": "20186a2cb0436206d6f1000060346f32d6e901fc602c6e0c4840b0436e0cd6f10003601ed6e901fc600ed6e901fe6012b04362e2d6f100004840b0436eecd6f10002d2c4",
+        "6:72": "20186a0cb04363366f38d6e901fc6032b0436210d6f100004840b0436e1ad6f10002601e6e0c4840b0436e0cd6f100036010d6e901fc60e0d6e901fe6004d6f10000d2c4",
+        "6:216": "20186b36b0436218d6f100004840b0436e22d6f10002602a6f28d6e901fc60226e0c4840b0436e0cd6f100036014d6e901fc60d8d6e901fe6008b04362dad6f10000d2c4",
+        "6:84": "20186a0cb04363366f38d6e901fc6032b043630e6e1c4840b0436e1cd6f100036020d6f100004840b0436e0cd6f100026010d6e901fc60eed6e901fe6004d6f10000d2c4"
+      }
+    },
+    "raw": {
+      "center": 271086,
+      "entries": 24576,
+      "ordered_offsets": "db611cb902bad0e56b639b69be73945a1aaca824754217246139ee3b8f8660f7"
+    },
+    "make": {
+      "bytes": 1246,
+      "relocs": 21,
+      "normalized": "71dd6378e2796fa477ae8003ccb59884e56d24370d3ecf6e52932217d8ff37db"
+    },
+    "partition": {
+      "bytes": 228,
+      "refs": [
+        [
+          38,
+          "quiet_mid",
+          0
+        ],
+        [
+          124,
+          "SQ64_HI_OFF",
+          0
+        ],
+        [
+          130,
+          "SQ64_LO_OFF",
+          0
+        ]
+      ],
+      "normalized": "a422123fe15fa9b44df6cc8894ee690f56204f50396c4c07c7c6a978fb057906"
+    },
+    "ticks_to_tt": 1607,
+    "picker_pc": 83008,
+    "picker": "48e72030246f0010226f0014342f001a322f001e9441d241d2c1d4c155426b3c3011264941e90002b0585dcafffc6c0c3028fffe47e8fffe51caffeeb7c9671c3691328097c9220b34127000303210003480358210004cdf0c044e75700030124cdf0c044e75",
+    "cases": 33920,
+    "boot": {
+      "edge": {
+        "kernel": {
+          "bytes": 1828,
+          "refs": {
+            "edge_direct": 14,
+            "edge_bank": 30
+          },
+          "sha": "9f21deefcbc4afbc50d411166b2a3cad2b720144a3d47471bb43e42de6305f20"
+        },
+        "weights": "25d7a0ec520bdcc4b4189567c4df3762cd672ca8845f58d0e66e33d520c2f664",
+        "edges": "4c8a3532017f2f311ab79ed277f66b9786b5814d66422960211d1f5b93d0aa19",
+        "vectors": 3904,
+        "uses": {
+          "direct": 768,
+          "plus": 3904,
+          "promotion": 44,
+          "minus": 3668
+        },
+        "reserve": 131072
+      },
+      "bound": 6354,
+      "cells": 98304,
+      "lut": "54bf81ecbeab18c63b33fc9a13c415c8f4d08fc0d1328935bdfdaf0eb1fa72a0",
+      "bank": 790772,
+      "tables": {
+        "PCSQ_TBL": "3e5539de94ff321449bdce28f9d1ec3fe6a63418584cf8b92e38e2ba3dfce789"
+      }
+    },
+    "short": {
+      "base": 1876478,
+      "tail": 2309998,
+      "canary": "6184021f778aa954839d2513b0cfb7b0bb69e635a3fcaf63f2f15dd7bad9ae3d",
+      "ticks": [
+        1729,
+        2136,
+        1703,
+        1914,
+        1757,
+        1424,
+        1729,
+        1745,
+        1730
+      ]
+    },
+    "lab": "b3b8d1767c0caf16e3603c1087a54355cc5c3128fce6019b90d394a2a7130174",
+    "tests": {
+      "normal": [
+        15112,
+        15112,
+        15112,
+        15112
+      ],
+      "fallback": [
+        15112,
+        15112,
+        15112,
+        15112
+      ]
+    }
+  },
+  "seconds": 17.29
+}

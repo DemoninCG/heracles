@@ -1,0 +1,74 @@
+{
+  "name": "d16-all",
+  "pc": 78800,
+  "macro": "20186a104a406f2cb0436f023003d6f1000060204a406b0eb0436f023003d6f100004840600448405240b0436f023003d6f10002d2c4",
+  "application": "a13aa75849b86343eb719eb22baf99590c63992e5caca6045acb1852f7bd2331",
+  "disk": "7cd3d3cdd720b12a3a1d496c65e38db900d8f5f193edddb2f57ad128abc6720c",
+  "free": 9216,
+  "uci": "2353a2838097e8108621ab836629ff0e57b2331ef336f41f8c25e801c53544b4",
+  "elf": "583a045b28f91cf5def05306b85f3d964a9c5f8bed80d287867775a340e742a6",
+  "asm": "33bd233d18c4759085fc1aa13e122cdbefabb841bf3616275467bb383a25fade",
+  "board": "dfcfa2f287ade4ac3e4ce602da89893f2f683296ab5c2cb77316505f2d9d3243",
+  "tables": {
+    "PCSQ_TBL": "3e5539de94ff321449bdce28f9d1ec3fe6a63418584cf8b92e38e2ba3dfce789"
+  },
+  "tt": 1572864,
+  "ticks": [
+    1851,
+    2237,
+    1794,
+    2013,
+    1892,
+    1442,
+    1851,
+    1848,
+    1838
+  ],
+  "slot": "G3",
+  "picker_pc": 79960,
+  "picker": "48e72030246f0010226f0014342f001a322f001e9441d241d2c1d4c155426b3c3011264941e90002b0585dcafffc6c0c3028fffe47e8fffe51caffeeb7c9671c3691328097c9220b34127000303210003480358210004cdf0c044e75700030124cdf0c044e75",
+  "cases": 33920,
+  "make": {
+    "bytes": 1246,
+    "relocs": 21,
+    "normalized": "71dd6378e2796fa477ae8003ccb59884e56d24370d3ecf6e52932217d8ff37db"
+  },
+  "partition": {
+    "bytes": 228,
+    "refs": [
+      [
+        38,
+        "quiet_mid",
+        0
+      ],
+      [
+        124,
+        "SQ64_HI_OFF",
+        0
+      ],
+      [
+        130,
+        "SQ64_LO_OFF",
+        0
+      ]
+    ],
+    "normalized": "a422123fe15fa9b44df6cc8894ee690f56204f50396c4c07c7c6a978fb057906"
+  },
+  "raw": {
+    "center": 267130,
+    "entries": 24576,
+    "ordered_offsets": "db611cb902bad0e56b639b69be73945a1aaca824754217246139ee3b8f8660f7"
+  },
+  "ticks_to_tt": 1430,
+  "lock": "0d02a8840dbfb564142c3cdea5e779213bf05805d35e2fb230c056486214177e",
+  "files": {
+    "partition.py": "229f7b98076dfc4deb3203e23bb9697d4fd559245500daa2370b25e74756de75",
+    "domain.py": "31ef4cb6a386a489a99dddb85a0ac0a1ef05b95b499a3c30467e1b445fd66e25",
+    "combined.py": "48e631c7f0fa6e062038fb592279192ea1372e1fa513f3754fb50853ddef153c",
+    "hotpick.py": "af985b04f592dbea7e8177477e92b7c63ee730993a04010a45d78bde0de704f3",
+    "synthesis.py": "98111b69e58d19f30ea9af4a2de87cd67de20929837c3ff9a826c388d3c838bb",
+    "timing.py": "62b857a93a7c5a85920bc127d780ac876f40f3ba3e7ac71764a02c5d4a6fe624",
+    "field.py": "73cbf6a6442f2e70f5b6c7de5448e3c2359b5f1c4029265f1e54cbb7134f7169",
+    "partition_check.py": "1dc8a5ec4509712c91de8458f0fe66e9f09f3c6863bdb6c2d2bc46d75c2efa6e"
+  }
+}

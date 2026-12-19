@@ -1,0 +1,252 @@
+{
+  "ids": {
+    "p7": 0,
+    "p3": 2,
+    "p1": 1,
+    "p9": 3
+  },
+  "first": {
+    "state": "Shrink a 35,700 byte read-only opening book on disk. Preserve every one of 5,100 ordered (sorted u32 hash, u16 move, u8 metadata) records bit for bit, including duplicates. May expand in RAM at initialization.\nPossible plan choices:\np7: Encode repeated hashes specially, then bit-code positive gaps. Next compress moves by a fixed dictionary.\np3: Store keys as consecutive unsigned three-byte deltas. Keep moves and metadata raw.\np1: Keep keys and metadata. Replace each move by one byte indexing all distinct moves.\np9: Keep full keys but pack moves into exactly two six-bit square numbers. Rebuild by restoring zero flag bits.",
+    "legal": [
+      "p7",
+      "p3",
+      "p1",
+      "p9",
+      "STOP"
+    ],
+    "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+    "response": {
+      "arm": "D",
+      "request_sha": "c95b1bf811d0262aa7f9d44cf4a39cbb2f520c869324fd5a00541edb094e413c",
+      "input_bytes": 1052,
+      "started": "2026-12-17T00:53:02.992560+00:00",
+      "answer": {
+        "type": "choice",
+        "name": "pick",
+        "choice": "p7",
+        "probabilities": [
+          {
+            "value": "p7",
+            "probability": 0.44
+          },
+          {
+            "value": "p3",
+            "probability": 0.21
+          },
+          {
+            "value": "p1",
+            "probability": 0.1
+          },
+          {
+            "value": "p9",
+            "probability": 0.13
+          },
+          {
+            "value": "STOP",
+            "probability": 0.12
+          }
+        ],
+        "confidence": 0.3
+      },
+      "usd": 0,
+      "tokens": {
+        "input": 483,
+        "output": 57
+      },
+      "text": "p7",
+      "seconds": 0.447
+    }
+  },
+  "D+": {
+    "second": {
+      "state": "Shrink a 35,700 byte read-only opening book on disk. Preserve every one of 5,100 ordered (sorted u32 hash, u16 move, u8 metadata) records bit for bit, including duplicates. May expand in RAM at initialization.\nPossible plan choices:\np7: Encode repeated hashes specially, then bit-code positive gaps. Next compress moves by a fixed dictionary.\np3: Store keys as consecutive unsigned three-byte deltas. Keep moves and metadata raw.\np1: Keep keys and metadata. Replace each move by one byte indexing all distinct moves.\np9: Keep full keys but pack moves into exactly two six-bit square numbers. Rebuild by restoring zero flag bits.\nProbe p7: Rice k=19 plus repeat markers fits hashes in 12,112 bytes. 312 distinct moves need 9-bit indices + 624 bytes; 23,574 bytes total with raw metadata, before decoder code.",
+      "legal": [
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early. If one path is still viable, favor a different mechanism with a valuable follow-up. What would the best child achieve, even if its parent alone is costly? Check for an immediate contradiction before spending.",
+      "response": {
+        "arm": "D",
+        "request_sha": "70310bf1298ff369004adaa170c1f9597a8f300d6ad9f72dcebec0b67333b1f3",
+        "input_bytes": 1424,
+        "started": "2026-12-17T00:53:03.439244+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.36
+            },
+            {
+              "value": "p1",
+              "probability": 0.2
+            },
+            {
+              "value": "p9",
+              "probability": 0.29
+            },
+            {
+              "value": "STOP",
+              "probability": 0.15
+            }
+          ],
+          "confidence": 0.15
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 575,
+          "output": 49
+        },
+        "text": "p3",
+        "seconds": 0.434
+      }
+    },
+    "final": {
+      "state": "Shrink a 35,700 byte read-only opening book on disk. Preserve every one of 5,100 ordered (sorted u32 hash, u16 move, u8 metadata) records bit for bit, including duplicates. May expand in RAM at initialization.\nPossible plan choices:\np7: Encode repeated hashes specially, then bit-code positive gaps. Next compress moves by a fixed dictionary.\np3: Store keys as consecutive unsigned three-byte deltas. Keep moves and metadata raw.\np1: Keep keys and metadata. Replace each move by one byte indexing all distinct moves.\np9: Keep full keys but pack moves into exactly two six-bit square numbers. Rebuild by restoring zero flag bits.\nProbe p7: Rice k=19 plus repeat markers fits hashes in 12,112 bytes. 312 distinct moves need 9-bit indices + 624 bytes; 23,574 bytes total with raw metadata, before decoder code.\nProbe p3: Maximum gap is 8,837,604, below 2^24; 30,600 payload bytes. Need decoder size.",
+      "legal": [
+        "p7",
+        "p3",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "D",
+        "request_sha": "439fd310d7a8503f13467589300b4170f8c43ced4c624e683eeccd1f42874090",
+        "input_bytes": 1274,
+        "started": "2026-12-17T00:53:03.873814+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p7",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.83
+            },
+            {
+              "value": "p3",
+              "probability": 0.07
+            },
+            {
+              "value": "STOP",
+              "probability": 0.1
+            }
+          ],
+          "confidence": 0.74
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 565,
+          "output": 41
+        },
+        "text": "p7",
+        "seconds": 0.427
+      }
+    },
+    "seen": [
+      0,
+      2
+    ],
+    "nominee": 0
+  },
+  "D": {
+    "second": {
+      "state": "Shrink a 35,700 byte read-only opening book on disk. Preserve every one of 5,100 ordered (sorted u32 hash, u16 move, u8 metadata) records bit for bit, including duplicates. May expand in RAM at initialization.\nPossible plan choices:\np7: Encode repeated hashes specially, then bit-code positive gaps. Next compress moves by a fixed dictionary.\np3: Store keys as consecutive unsigned three-byte deltas. Keep moves and metadata raw.\np1: Keep keys and metadata. Replace each move by one byte indexing all distinct moves.\np9: Keep full keys but pack moves into exactly two six-bit square numbers. Rebuild by restoring zero flag bits.\nProbe p7: Rice k=19 plus repeat markers fits hashes in 12,112 bytes. 312 distinct moves need 9-bit indices + 624 bytes; 23,574 bytes total with raw metadata, before decoder code.",
+      "legal": [
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "D",
+        "request_sha": "010b389b7f668a5a7d0ba235b8d610c75e47d05e92a8450b1ef18473516b2074",
+        "input_bytes": 1215,
+        "started": "2026-12-17T00:53:04.300717+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.35
+            },
+            {
+              "value": "p1",
+              "probability": 0.2
+            },
+            {
+              "value": "p9",
+              "probability": 0.27
+            },
+            {
+              "value": "STOP",
+              "probability": 0.18
+            }
+          ],
+          "confidence": 0.13
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 535,
+          "output": 49
+        },
+        "text": "p3",
+        "seconds": 0.408
+      }
+    },
+    "final": {
+      "state": "Shrink a 35,700 byte read-only opening book on disk. Preserve every one of 5,100 ordered (sorted u32 hash, u16 move, u8 metadata) records bit for bit, including duplicates. May expand in RAM at initialization.\nPossible plan choices:\np7: Encode repeated hashes specially, then bit-code positive gaps. Next compress moves by a fixed dictionary.\np3: Store keys as consecutive unsigned three-byte deltas. Keep moves and metadata raw.\np1: Keep keys and metadata. Replace each move by one byte indexing all distinct moves.\np9: Keep full keys but pack moves into exactly two six-bit square numbers. Rebuild by restoring zero flag bits.\nProbe p7: Rice k=19 plus repeat markers fits hashes in 12,112 bytes. 312 distinct moves need 9-bit indices + 624 bytes; 23,574 bytes total with raw metadata, before decoder code.\nProbe p3: Maximum gap is 8,837,604, below 2^24; 30,600 payload bytes. Need decoder size.",
+      "legal": [
+        "p7",
+        "p3",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "D",
+        "request_sha": "439fd310d7a8503f13467589300b4170f8c43ced4c624e683eeccd1f42874090",
+        "input_bytes": 1274,
+        "started": "2026-12-17T00:53:04.708782+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p7",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.83
+            },
+            {
+              "value": "p3",
+              "probability": 0.08
+            },
+            {
+              "value": "STOP",
+              "probability": 0.09
+            }
+          ],
+          "confidence": 0.74
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 565,
+          "output": 41
+        },
+        "text": "p7",
+        "seconds": 0.487
+      }
+    },
+    "seen": [
+      0,
+      2
+    ],
+    "nominee": 0
+  }
+}

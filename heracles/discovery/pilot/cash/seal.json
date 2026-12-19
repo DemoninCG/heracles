@@ -1,0 +1,40 @@
+{
+  "picks": {
+    "H": "Ac",
+    "G": "Fi",
+    "S+": "Fi",
+    "L++": "Fi",
+    "S++": "Fi",
+    "L+": "Fi"
+  },
+  "slots": {
+    "S+": [
+      "Gi",
+      "Fi"
+    ],
+    "L++": [
+      "Fi",
+      "Gi"
+    ],
+    "S++": [
+      "Fi",
+      "Gi"
+    ],
+    "L+": [
+      "Fi",
+      "ij"
+    ]
+  },
+  "source": "G",
+  "primary": "Fi",
+  "files": {
+    "L++.json": "5a3e11ce7e494bbfb62d2aba4315e707c7f45649c8fcc91a40cbd2f05dcfc610",
+    "L+.json": "595792d91454e49b0cee0e3e6208010815e338b541c797a3e8215b67df9ac57c",
+    "S++.json": "ba3340695d8a0344c648adbaddc58f564b930d69cf4c2ea193af54d3b6ea18ae",
+    "S+.json": "28a3b018ca8842bf7d0d73a2ac2f99a648ac78c93af4243bdc14f0b5419415a3",
+    "manifest.json": "3516655009ed4acdb82abbd955260c6b3cd57fab0974c0725bf93bc8010bb9ab"
+  },
+  "design": "00f8fcc882a0c8fc0eb5f8af47f38694e89683119111dc8b8e9c52ca7ffaba44",
+  "script": "81c686ecc067d965a5ab85016acd9a9e29ec35843abb3ae21466b77519964339",
+  "lock": "ab33f304404ba87f06d5c5b71adc393358d7bf839bcc611a3c3bce6ab36f5d47"
+}

@@ -1,0 +1,102 @@
+{
+  "started": "2026-12-17T00:53:00.054457+00:00",
+  "note": "D02. See pilot/repair.md",
+  "files": {
+    "history.py": "5b489a3ee8aa36f8de49122e5939b2e19a019cc2fc17e227673f52b9d1834ddc",
+    "packets.py": "7f54ee7348e98ffff46c3bbb8194d153d1d7de26418a9a7e9d724e93e95da221",
+    "repair.py": "10c81e4a7d49d81b9fb7d0d5053f50215375bf7b5867d95db74f8518144bdebd",
+    "round.py": "6e0db8117257cb50ccadc35f8109dde0b65094dd7663df5498a8a587290b9e5d",
+    "score.py": "c7f310b31e7aaa9268ba8f5f4b9aed35248312e8b71f93e42770435b507311e4",
+    "slates.py": "407c170e8da45c1863d390e74861f98d6122279797380d01f8759fd58f4d9e8d"
+  },
+  "models": {
+    "S": {
+      "providerID": "openai",
+      "id": "gpt-6.2-sol",
+      "variant": "medium"
+    },
+    "L": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "D": {
+      "providerID": "opencode",
+      "id": "jev-1.13-free"
+    }
+  },
+  "inputs": {
+    "revisions": {
+      "C": "c62c4173dfa6c530df557acd89507bac16b1f5ca",
+      "D": "1f58064bd147a03f72bd9be60312280f5cfdb83a"
+    },
+    "goals": {
+      "C": "Exact faster accumulator synchronization. Two sums per position, each mirrored by its own king's file half. Ordinary moves defer deltas; either king crossing d/e invalidates both sums. A cache hit can skip evaluation. Undo pops one slot.",
+      "D": "Shrink a 35,700 byte read-only opening book on disk. Preserve every one of 5,100 ordered (sorted u32 hash, u16 move, u8 metadata) records bit for bit, including duplicates. May expand in RAM at initialization."
+    },
+    "plans": {
+      "C": [
+        [
+          "Keep one dirty bit, and patch king moves with just the king's source and destination rows.",
+          "After white Kd1-e1 a stationary a2 pawn maps from a2 to h2. The patch leaves its old term.",
+          "broken"
+        ],
+        [
+          "Unroll the two-view full refresh loop to reduce control traffic.",
+          "There are 16 packed longs per piece per view. Straight-line expansion is possible; inspect compiler output before claiming savings.",
+          "open"
+        ],
+        [
+          "On a late miss refresh only the current leaf. Mark preceding skipped slots clean using that same result.",
+          "After an unevaluated pawn push the leaf sum includes its new square. Undo must expose the old square, not the leaf sum.",
+          "broken"
+        ],
+        [
+          "Track invalidity per view. After a refresh, try reconstructing prior slots from inverse updates within each orientation.",
+          "Kd1-e1 with 16 pieces: 32 row contributions become 16 plus a two-row delta in the unchanged view. Do not invert across a mirror boundary.",
+          "witness"
+        ]
+      ],
+      "D": [
+        [
+          "Encode repeated hashes specially, then bit-code positive gaps. Next compress moves by a fixed dictionary.",
+          "Rice k=19 plus repeat markers fits hashes in 12,112 bytes. 312 distinct moves need 9-bit indices + 624 bytes; 23,574 bytes total with raw metadata, before decoder code.",
+          "witness"
+        ],
+        [
+          "Keep keys and metadata. Replace each move by one byte indexing all distinct moves.",
+          "There are 312 distinct 16-bit moves and just 256 codes, without escapes.",
+          "broken"
+        ],
+        [
+          "Store keys as consecutive unsigned three-byte deltas. Keep moves and metadata raw.",
+          "Maximum gap is 8,837,604, below 2^24; 30,600 payload bytes. Need decoder size.",
+          "open"
+        ],
+        [
+          "Keep full keys but pack moves into exactly two six-bit square numbers. Rebuild by restoring zero flag bits.",
+          "1,897 moves have a nonzero flag in the 0x8888 mask. Zero restoration changes those records.",
+          "broken"
+        ]
+      ]
+    },
+    "intervention": " If one path is still viable, favor a different mechanism with a valuable follow-up. What would the best child achieve, even if its parent alone is costly? Check for an immediate contradiction before spending.",
+    "rice_bytes": {
+      "12": 138389,
+      "13": 73388,
+      "14": 41155,
+      "15": 25309,
+      "16": 17656,
+      "17": 14097,
+      "18": 12585,
+      "19": 12112,
+      "20": 12156,
+      "21": 12479,
+      "22": 12943,
+      "23": 13469,
+      "24": 14004,
+      "25": 14538
+    }
+  },
+  "client": "opencode v2.2.6"
+}

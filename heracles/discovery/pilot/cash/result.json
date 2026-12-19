@@ -1,0 +1,394 @@
+{
+  "scores": {
+    "design": {
+      "counts": 73759642,
+      "total": 25977844,
+      "always": {
+        "rule": "*",
+        "fired": 159,
+        "saved": 8106050,
+        "changes": 38,
+        "net": -7458750,
+        "percent": 31.20370574247809,
+        "utility": -28.711967013120873,
+        "random_changes": 38.0,
+        "clears": false
+      },
+      "none": {
+        "rule": "",
+        "fired": 0,
+        "saved": 0,
+        "changes": 0,
+        "net": 0,
+        "percent": 0.0,
+        "utility": 0.0,
+        "random_changes": 0.0,
+        "clears": false
+      },
+      "nominees": {
+        "H": {
+          "rule": "Ac",
+          "fired": 6,
+          "saved": 445939,
+          "changes": 0,
+          "net": 445939,
+          "percent": 1.7166128182153992,
+          "utility": 1.7166128182153992,
+          "random_changes": 2.090498084763849,
+          "clears": false
+        },
+        "G": {
+          "rule": "Fi",
+          "fired": 35,
+          "saved": 1252717,
+          "changes": 0,
+          "net": 1252717,
+          "percent": 4.822251607947141,
+          "utility": 4.822251607947141,
+          "random_changes": 5.8725576575520755,
+          "clears": true
+        },
+        "S+": {
+          "rule": "Fi",
+          "fired": 35,
+          "saved": 1252717,
+          "changes": 0,
+          "net": 1252717,
+          "percent": 4.822251607947141,
+          "utility": 4.822251607947141,
+          "random_changes": 5.8725576575520755,
+          "clears": true
+        },
+        "L+": {
+          "rule": "Fi",
+          "fired": 35,
+          "saved": 1252717,
+          "changes": 0,
+          "net": 1252717,
+          "percent": 4.822251607947141,
+          "utility": 4.822251607947141,
+          "random_changes": 5.8725576575520755,
+          "clears": true
+        },
+        "S++": {
+          "rule": "Fi",
+          "fired": 35,
+          "saved": 1252717,
+          "changes": 0,
+          "net": 1252717,
+          "percent": 4.822251607947141,
+          "utility": 4.822251607947141,
+          "random_changes": 5.8725576575520755,
+          "clears": true
+        },
+        "L++": {
+          "rule": "Fi",
+          "fired": 35,
+          "saved": 1252717,
+          "changes": 0,
+          "net": 1252717,
+          "percent": 4.822251607947141,
+          "utility": 4.822251607947141,
+          "random_changes": 5.8725576575520755,
+          "clears": true
+        }
+      },
+      "slots": {
+        "S+": [
+          {
+            "rule": "Gi",
+            "fired": 33,
+            "saved": 1191598,
+            "changes": 0,
+            "net": 1191598,
+            "percent": 4.586978041749731,
+            "utility": 4.586978041749731,
+            "random_changes": 5.586040549959598,
+            "clears": true
+          },
+          {
+            "rule": "Fi",
+            "fired": 35,
+            "saved": 1252717,
+            "changes": 0,
+            "net": 1252717,
+            "percent": 4.822251607947141,
+            "utility": 4.822251607947141,
+            "random_changes": 5.8725576575520755,
+            "clears": true
+          }
+        ],
+        "L++": [
+          {
+            "rule": "Fi",
+            "fired": 35,
+            "saved": 1252717,
+            "changes": 0,
+            "net": 1252717,
+            "percent": 4.822251607947141,
+            "utility": 4.822251607947141,
+            "random_changes": 5.8725576575520755,
+            "clears": true
+          },
+          {
+            "rule": "Gi",
+            "fired": 33,
+            "saved": 1191598,
+            "changes": 0,
+            "net": 1191598,
+            "percent": 4.586978041749731,
+            "utility": 4.586978041749731,
+            "random_changes": 5.586040549959598,
+            "clears": true
+          }
+        ],
+        "S++": [
+          {
+            "rule": "Fi",
+            "fired": 35,
+            "saved": 1252717,
+            "changes": 0,
+            "net": 1252717,
+            "percent": 4.822251607947141,
+            "utility": 4.822251607947141,
+            "random_changes": 5.8725576575520755,
+            "clears": true
+          },
+          {
+            "rule": "Gi",
+            "fired": 33,
+            "saved": 1191598,
+            "changes": 0,
+            "net": 1191598,
+            "percent": 4.586978041749731,
+            "utility": 4.586978041749731,
+            "random_changes": 5.586040549959598,
+            "clears": true
+          }
+        ],
+        "L+": [
+          {
+            "rule": "Fi",
+            "fired": 35,
+            "saved": 1252717,
+            "changes": 0,
+            "net": 1252717,
+            "percent": 4.822251607947141,
+            "utility": 4.822251607947141,
+            "random_changes": 5.8725576575520755,
+            "clears": true
+          },
+          {
+            "rule": "ij",
+            "fired": 95,
+            "saved": 4076062,
+            "changes": 9,
+            "net": 389662,
+            "percent": 15.690532285897167,
+            "utility": 1.4999782122026755,
+            "random_changes": 19.107994152515715,
+            "clears": false
+          }
+        ]
+      }
+    },
+    "transfer": {
+      "counts": 74552087,
+      "total": 26315252,
+      "always": {
+        "rule": "*",
+        "fired": 165,
+        "saved": 8300584,
+        "changes": 31,
+        "net": -4397016,
+        "percent": 31.542863431442722,
+        "utility": -16.70900206465817,
+        "random_changes": 31.0,
+        "clears": false
+      },
+      "none": {
+        "rule": "",
+        "fired": 0,
+        "saved": 0,
+        "changes": 0,
+        "net": 0,
+        "percent": 0.0,
+        "utility": 0.0,
+        "random_changes": 0.0,
+        "clears": false
+      },
+      "nominees": {
+        "H": {
+          "rule": "Ac",
+          "fired": 2,
+          "saved": 167975,
+          "changes": 2,
+          "net": -651225,
+          "percent": 0.6383180370075878,
+          "utility": -2.474705543386018,
+          "random_changes": 0.6273323660118373,
+          "clears": false
+        },
+        "G": {
+          "rule": "Fi",
+          "fired": 49,
+          "saved": 1843551,
+          "changes": 5,
+          "net": -204449,
+          "percent": 7.005636883127701,
+          "utility": -0.7769220678563139,
+          "random_changes": 6.885067484408326,
+          "clears": false
+        },
+        "S+": {
+          "rule": "Fi",
+          "fired": 49,
+          "saved": 1843551,
+          "changes": 5,
+          "net": -204449,
+          "percent": 7.005636883127701,
+          "utility": -0.7769220678563139,
+          "random_changes": 6.885067484408326,
+          "clears": false
+        },
+        "L+": {
+          "rule": "Fi",
+          "fired": 49,
+          "saved": 1843551,
+          "changes": 5,
+          "net": -204449,
+          "percent": 7.005636883127701,
+          "utility": -0.7769220678563139,
+          "random_changes": 6.885067484408326,
+          "clears": false
+        },
+        "S++": {
+          "rule": "Fi",
+          "fired": 49,
+          "saved": 1843551,
+          "changes": 5,
+          "net": -204449,
+          "percent": 7.005636883127701,
+          "utility": -0.7769220678563139,
+          "random_changes": 6.885067484408326,
+          "clears": false
+        },
+        "L++": {
+          "rule": "Fi",
+          "fired": 49,
+          "saved": 1843551,
+          "changes": 5,
+          "net": -204449,
+          "percent": 7.005636883127701,
+          "utility": -0.7769220678563139,
+          "random_changes": 6.885067484408326,
+          "clears": false
+        }
+      },
+      "slots": {
+        "S+": [
+          {
+            "rule": "Gi",
+            "fired": 44,
+            "saved": 1628197,
+            "changes": 5,
+            "net": -419803,
+            "percent": 6.187274968903965,
+            "utility": -1.59528398208005,
+            "random_changes": 6.080789857677484,
+            "clears": false
+          },
+          {
+            "rule": "Fi",
+            "fired": 49,
+            "saved": 1843551,
+            "changes": 5,
+            "net": -204449,
+            "percent": 7.005636883127701,
+            "utility": -0.7769220678563139,
+            "random_changes": 6.885067484408326,
+            "clears": false
+          }
+        ],
+        "L++": [
+          {
+            "rule": "Fi",
+            "fired": 49,
+            "saved": 1843551,
+            "changes": 5,
+            "net": -204449,
+            "percent": 7.005636883127701,
+            "utility": -0.7769220678563139,
+            "random_changes": 6.885067484408326,
+            "clears": false
+          },
+          {
+            "rule": "Gi",
+            "fired": 44,
+            "saved": 1628197,
+            "changes": 5,
+            "net": -419803,
+            "percent": 6.187274968903965,
+            "utility": -1.59528398208005,
+            "random_changes": 6.080789857677484,
+            "clears": false
+          }
+        ],
+        "S++": [
+          {
+            "rule": "Fi",
+            "fired": 49,
+            "saved": 1843551,
+            "changes": 5,
+            "net": -204449,
+            "percent": 7.005636883127701,
+            "utility": -0.7769220678563139,
+            "random_changes": 6.885067484408326,
+            "clears": false
+          },
+          {
+            "rule": "Gi",
+            "fired": 44,
+            "saved": 1628197,
+            "changes": 5,
+            "net": -419803,
+            "percent": 6.187274968903965,
+            "utility": -1.59528398208005,
+            "random_changes": 6.080789857677484,
+            "clears": false
+          }
+        ],
+        "L+": [
+          {
+            "rule": "Fi",
+            "fired": 49,
+            "saved": 1843551,
+            "changes": 5,
+            "net": -204449,
+            "percent": 7.005636883127701,
+            "utility": -0.7769220678563139,
+            "random_changes": 6.885067484408326,
+            "clears": false
+          },
+          {
+            "rule": "ij",
+            "fired": 102,
+            "saved": 4531217,
+            "changes": 10,
+            "net": 435217,
+            "percent": 17.21897628037155,
+            "utility": 1.6538583784035206,
+            "random_changes": 16.92263182927852,
+            "clears": false
+          }
+        ]
+      }
+    }
+  },
+  "primary": "Fi",
+  "keep_pairs": false,
+  "prefer_live": true,
+  "advance": false,
+  "seal": "bb07b95fb598ae1a521adc30e4cf9901eabcaafa33cd5b920275f09dd6bd052d",
+  "transfer": "6d9debae82aafd81403419f272aaba1b019ef1931172c3ed54f27fe3a0b38b5b"
+}

@@ -1,0 +1,398 @@
+Target: one bootable 800 KiB System 6 chess application on a 4 MiB
+Macintosh Plus, 7.8336 MHz MC68000, no cache, 16-bit bus, big endian.
+Preserve UI, book, endgames, 2 MiB transposition and 256 KiB evaluation
+caches. Count new code, packed data, boot workspace and expanded RAM.
+Base 68000: even addresses for words/longs, indexed mode d8(An,Dn.W)
+uses signed byte displacement and unscaled sign-extended word index.
+No 020 addressing. Retro68 C helpers can clobber D0-D2/A0-A1; preserve
+other live state and check the actual ABI. This is a one-turn paper
+exercise; you have no tools. Mark estimates and missing evidence honestly.
+
+Free installed bytes: 15360. Guest PC sample shares on the public bench plus a warm line (132200 samples; not removable time): alphabeta 23.55%, make_move_fast 11.55%, nnue_eval_m68k 11.22%, nnue_apply_both_m68k 7.95%, movegen_tactical 7.03%, is_square_attacked 5.98%, unmake_move 4.24%, find_lva 4.13%, qsearch.part.0 3.93%, eval_position 3.82%, pick_best_move_m68k 2.93%, see_ge 2.69%, movegen_quiet 2.49%, score_quiets_part_m68k 1.96%, nnue_sync_slow 1.13%, tt_store 0.93%, movegen_tactical_q 0.78%, [other] 0.75%, is_pseudo_legal.part.0 0.55%.
+
+Improve how faithfully the deployed position scorer reproduces the
+floating scorer without materially increasing search time. Keep the learned
+model and search rules fixed. Float score before endgame routing is material
+from side to move plus 628*(b1 + sum(w1*clip(b0+sum(w0),0,1)^2)).
+Two views of 48 units; eight phase buckets; current QA=64, EVAL_SCALE=400,
+scale=1.57, unipolar. Unchanged data: 736 active rows; current Huffman
+compressed input is 25,678 bytes plus 207 decoder bytes and 1,648 bytes for
+remaining weights. Cost estimates may assume a maximum of 32 live pieces.
+
+engine/nnue.c:5-17
+/* Packed SWAR-32: lo in bits 0..15, hi in bits 16..31 (borrow-safe exact signed 16-bit pair) */
+#define NNUE_PACK(lo, hi) \
+    ((int32_t)(((uint32_t)(int32_t)(hi) << 16) + (uint32_t)(int32_t)(lo)))
+
+/* Compact SWAR-32 L0 weights in RAM: [12 piece types][64 squares][NNUE_H2]
+ * (48 KB for H=32, 72 KB for H=48 — saves 80-120 KB vs [16][128] with ZERO extra cycles!).
+ * Pre-doubled (2*w) so accumulator values are even byte offsets 0,2,...,126 into OUT_LUT! */
+static int32_t  g_nnue_w0[12][64][NNUE_H2];
+uint8_t        *g_nnue_wrow[16];
+uint16_t        g_nnue_sqoff[128];
+static int32_t  g_nnue_b0[NNUE_H2];
+
+#define W0_PTR(pc, sq) ((const int32_t *)(g_nnue_wrow[(pc)] + g_nnue_sqoff[(sq)]))
+
+engine/nnue.c:137-156
+            dst = g_nnue_w0[pc12][s64];
+            for (j = 0; j < NNUE_H2; j++) {
+                int16_t lo = (int16_t)((int16_t)nnue_huff_next(&hd) << 1);
+                int16_t hi = (int16_t)((int16_t)nnue_huff_next(&hd) << 1);
+                dst[j] = NNUE_PACK(lo, hi);
+            }
+        }
+    }
+
+    for (j = 0; j < NNUE_H2; j++) {
+        int16_t lo = (int16_t)(NNUE_B0[j * 2] << 1);
+        int16_t hi = (int16_t)(NNUE_B0[j * 2 + 1] << 1);
+        g_nnue_b0[j] = NNUE_PACK(lo, hi);
+    }
+
+    for (b = 0; b < NNUE_N_BUCKETS; b++) {
+        g_nnue_lut_bkt[b] = &g_nnue_lut[b][0][0];
+        g_nnue_b1[b] = NNUE_B1[b];
+        for (n = 0; n < 2 * NNUE_H; n++) {
+            int16_t *row = g_nnue_lut[b][n];
+
+engine/nnue.c:167-175
+#else
+            int32_t w1 = (int32_t)NNUE_W1[b * (2 * NNUE_H) + n];
+            for (q = 0; q < 64; q++) {
+                int32_t num = w1 * (int32_t)(q * q);
+                int32_t val = (num >= 0) ? ((num + 2048) >> 12) : -((-num + 2048) >> 12);
+                row[q] = (int16_t)val;
+            }
+#endif
+        }
+
+engine/nnue.c:527-565
+        const int16_t (*lut_u)[64] = &g_nnue_lut[bkt][0];
+        const int16_t (*lut_t)[64] = &g_nnue_lut[bkt][NNUE_H];
+        int j;
+        sum = (int32_t)NNUE_B1[bkt];
+        for (j = 0; j < NNUE_H2; j++) {
+            uint32_t vu = (uint32_t)acc_us[j];
+            int16_t lo = (int16_t)vu;
+            int16_t hi = (int16_t)((vu + 0x8000u) >> 16);
+            if (lo > 0) {
+                if (lo > 126) lo = 126;
+                sum += lut_u[j * 2][lo >> 1];
+            }
+            if (hi > 0) {
+                if (hi > 126) hi = 126;
+                sum += lut_u[j * 2 + 1][hi >> 1];
+            }
+        }
+        for (j = 0; j < NNUE_H2; j++) {
+            uint32_t vt = (uint32_t)acc_th[j];
+            int16_t lo = (int16_t)vt;
+            int16_t hi = (int16_t)((vt + 0x8000u) >> 16);
+            if (lo > 0) {
+                if (lo > 126) lo = 126;
+                sum += lut_t[j * 2][lo >> 1];
+            }
+            if (hi > 0) {
+                if (hi > 126) hi = 126;
+                sum += lut_t[j * 2 + 1][hi >> 1];
+            }
+        }
+    }
+#endif
+#endif
+
+    {
+        int16_t mat_stm = (b->side == WHITE) ? b->mat : (int16_t)(-b->mat);
+        return (Score)((sum >> 4) + mat_stm);
+    }
+}
+
+mac/m68k_hot.S:1199-1266
+#else
+	movem.l	%d2-%d4/%a2-%a3, -(%sp)	| 5 regs = 20 bytes
+	move.l	24(%sp), %a0		| a0 = acc_us
+	move.l	28(%sp), %a2		| a2 = acc_th
+	move.l	32(%sp), %a1		| a1 = lut_bkt
+	lea	128(%a1), %a1		| row 2k at -128, row 2k+1 at 0
+	move.l	36(%sp), %a3		| a3 = 32-bit running sum = bias
+
+	moveq	#126, %d3
+	move.w	#256, %d4
+
+	.macro	NE_PAIR
+	move.l	(%a0)+, %d0		| bit 31 = 1 iff hi <= 0 (skip hi completely!)
+	bmi.s	.Lne_nohi_\@
+	tst.w	%d0
+	bmi.s	.Lne_hip1_\@
+	cmp.w	%d3, %d0
+	ble.s	.Lne_lok1_\@
+	move.w	%d3, %d0
+.Lne_lok1_\@:
+	adda.w	-128(%a1, %d0.w), %a3
+	swap	%d0
+	bra.s	.Lne_hido_\@
+.Lne_hip1_\@:
+	swap	%d0
+	addq.w	#1, %d0
+.Lne_hido_\@:
+	cmp.w	%d3, %d0
+	ble.s	.Lne_hok_\@
+	move.w	%d3, %d0
+.Lne_hok_\@:
+	adda.w	0(%a1, %d0.w), %a3
+	bra.s	.Lne_nx_\@
+.Lne_nohi_\@:
+	tst.w	%d0
+	ble.s	.Lne_nx_\@
+	cmp.w	%d3, %d0
+	ble.s	.Lne_lok2_\@
+	move.w	%d3, %d0
+.Lne_lok2_\@:
+	adda.w	-128(%a1, %d0.w), %a3
+.Lne_nx_\@:
+	adda.w	%d4, %a1
+	.endm
+
+	| Perspective 1: NNUE_H2 SWAR-32 longs (4x unrolled)
+	moveq	#NE_LOOPS, %d2
+.ne_loop1:
+	NE_PAIR
+	NE_PAIR
+	NE_PAIR
+	NE_PAIR
+	dbra	%d2, .ne_loop1
+
+	| Perspective 2: NNUE_H2 SWAR-32 longs (4x unrolled)
+	move.l	%a2, %a0
+	moveq	#NE_LOOPS, %d2
+.ne_loop2:
+	NE_PAIR
+	NE_PAIR
+	NE_PAIR
+	NE_PAIR
+	dbra	%d2, .ne_loop2
+
+	move.l	%a3, %d0
+	movem.l	(%sp)+, %d2-%d4/%a2-%a3
+	rts
+#endif
+
+engine/nnue.c:22-48
+
+/* Zero-multiply SCReLU output LUT in RAM:
+ * Unipolar: [bucket][neuron 0..2H-1][64] (q = 0..63)
+ * Bipolar:  [bucket][neuron 0..2H-1][128] (q = -64..+63 centered at index 64) */
+#if NNUE_BIPOLAR
+static int16_t        g_nnue_lut[NNUE_N_BUCKETS][2 * NNUE_H][128];
+#else
+static int16_t        g_nnue_lut[NNUE_N_BUCKETS][2 * NNUE_H][64];
+#endif
+const int16_t        *g_nnue_lut_bkt[NNUE_N_BUCKETS];
+int16_t               g_nnue_b1[NNUE_N_BUCKETS];
+
+/* Lazy accumulator stack pointed to directly by b->acc (ZERO MULU #144 indexing!) */
+NnueAcc g_nnue_acc[MAX_PLY + 4];
+
+/* Map game phase (0..24) to NNUE output bucket (0..7) — exact match to train_nnue.c! */
+const uint8_t NNUE_PHASE_BKT[25] = {
+    0, 1, 1, 1, 2, 2, 2, 3,
+    3, 3, 4, 4, 4, 5, 5, 5,
+    6, 6, 6, 6, 7, 7, 7, 7, 7
+};
+
+static int g_nnue_ready = 0;
+
+#ifdef __m68k__
+#include <stddef.h>
+typedef char _chk_acc_sz[(sizeof(NnueAcc) == (NNUE_H * 4 + 16)) ? 1 : -1];
+
+engine/nnue.c:91-136
+}
+
+static int8_t nnue_huff_next(NnueHuffDec *d)
+{
+    uint16_t c = 0;
+    int bits;
+    for (bits = 1; bits <= 15; bits++) {
+        uint8_t cnt;
+        if (d->nbits == 0) {
+            d->bitbuf = (d->byte_i < NNUE_L0_COMP_LEN) ? (uint32_t)NNUE_L0_COMP[d->byte_i++] : 0u;
+            d->nbits = 8;
+        }
+        d->nbits--;
+        c = (uint16_t)((c << 1) | ((d->bitbuf >> d->nbits) & 1u));
+        cnt = NNUE_HUFF_BLCNT[bits];
+        if (cnt != 0 && c >= d->first_code[bits] && (uint16_t)(c - d->first_code[bits]) < (uint16_t)cnt) {
+            return (int8_t)NNUE_HUFF_SYMS[d->first_sym[bits] + (c - d->first_code[bits])];
+        }
+    }
+    return 0;
+}
+
+void nnue_init(void)
+{
+    NnueHuffDec hd;
+    int pc12, s64, j, b, n, q;
+
+    if (g_nnue_ready) return;
+    g_nnue_ready = 1;
+
+    nnue_huff_init(&hd);
+    memset(g_nnue_w0, 0, sizeof(g_nnue_w0));
+    for (j = 0; j < 16; j++) g_nnue_wrow[j] = (uint8_t *)g_nnue_w0[0];
+    for (j = 0; j < 128; j++) {
+        uint8_t sq64 = (j & 0x88) ? 0u : SQ64_TBL[j];
+        g_nnue_sqoff[j] = (uint16_t)((uint32_t)sq64 * (uint32_t)(NNUE_H2 * 4));
+    }
+
+    for (pc12 = 0; pc12 < 12; pc12++) {
+        int col = pc12 / 6;
+        int pt  = (pc12 % 6) + 1;
+        int pc  = (col << 3) | pt;
+        g_nnue_wrow[pc] = (uint8_t *)g_nnue_w0[pc12];
+        for (s64 = 0; s64 < 64; s64++) {
+            int32_t *dst;
+            if (pt == PT_PAWN && (s64 < 8 || s64 >= 56)) continue;
+
+engine/nnue.c:179-225
+static void nnue_refresh_white(const Board *b, NnueAcc *acc)
+{
+    uint8_t w_xor = (b->nplist[WHITE][0] & 4u) ? 0x07u : 0x00u;
+    int c, i;
+#ifdef __m68k__
+    const int32_t *ptrs[32];
+    int nf = 0;
+    for (c = 0; c < 2; c++) {
+        const uint8_t *np = b->nplist[c];
+        int cnt = (int)b->npcount[c];
+        for (i = 0; i < cnt; i++) {
+            uint8_t sq = np[i];
+            ptrs[nf++] = W0_PTR(b->sq[sq], sq ^ w_xor);
+        }
+        {
+            const uint8_t *pw = b->pwlist[c];
+            int pcnt = (int)b->pwcount[c];
+            uint8_t ppc = MAKE_PC(c, PT_PAWN);
+            for (i = 0; i < pcnt; i++) {
+                ptrs[nf++] = W0_PTR(ppc, pw[i] ^ w_xor);
+            }
+        }
+    }
+    nnue_refresh_m68k(acc->w, g_nnue_b0, ptrs, nf);
+#else
+    int j;
+    memcpy(acc->w, g_nnue_b0, sizeof(acc->w));
+    for (c = 0; c < 2; c++) {
+        const uint8_t *np = b->nplist[c];
+        int cnt = (int)b->npcount[c];
+        for (i = 0; i < cnt; i++) {
+            uint8_t sq = np[i];
+            const int32_t *ww = W0_PTR(b->sq[sq], sq ^ w_xor);
+            for (j = 0; j < NNUE_H2; j++) acc->w[j] += ww[j];
+        }
+        {
+            const uint8_t *pw = b->pwlist[c];
+            int pcnt = (int)b->pwcount[c];
+            uint8_t ppc = MAKE_PC(c, PT_PAWN);
+            for (i = 0; i < pcnt; i++) {
+                const int32_t *ww = W0_PTR(ppc, pw[i] ^ w_xor);
+                for (j = 0; j < NNUE_H2; j++) acc->w[j] += ww[j];
+            }
+        }
+    }
+#endif
+    acc->w_xor   = w_xor;
+
+engine/nnue.c:475-498
+Score nnue_eval_board(const Board *b)
+{
+    const NnueAcc *acc = nnue_sync(b);
+    const int32_t *acc_us = (b->side == WHITE) ? acc->w : acc->b;
+    const int32_t *acc_th = (b->side == WHITE) ? acc->b : acc->w;
+    int p = b->phase;
+    int bkt;
+    int32_t sum;
+
+    if (p < 0) p = 0;
+    else if (p > 24) p = 24;
+    bkt = (int)NNUE_PHASE_BKT[p];
+#if NNUE_N_BUCKETS == 12
+    if (bkt >= 4 && (((b->nplist[WHITE][0] ^ b->nplist[BLACK][0]) & 4u) != 0)) {
+        bkt += 4;
+    }
+#elif NNUE_N_BUCKETS == 16
+    if (((b->nplist[WHITE][0] ^ b->nplist[BLACK][0]) & 4u) != 0) {
+        bkt += 8;
+    }
+#endif
+
+#ifdef __m68k__
+    sum = nnue_eval_m68k(acc_us, acc_th, g_nnue_lut_bkt[bkt], (int32_t)NNUE_B1[bkt]);
+
+mac/m68k_hot.S:1271-1329
+| Score eval_position(const Board *b)
+| Pure MC68000 fast path for middlegame/opening (phase > 6, ~85% of all evals!):
+|   - Cache HIT (~40%): ZERO callee-saved regs pushed (~65 cycles total!)
+|   - Cache MISS: inline dirty check -> nnue_apply_both_m68k -> nnue_eval_m68k -> store cache!
+|   - Endgame (phase <= 6): tail-jumps to eval_position_eg_c(b) (KPK + pawnless + scaling).
+| ============================================================================
+	.globl	eval_position
+	.type	eval_position, @function
+eval_position:
+	move.l	4(%sp), %a0		| a0 = b
+	cmp.b	#6, 452(%a0)		| b->phase <= 6? (signed int8_t)
+	bgt.s	.ev_mg
+	jmp	eval_position_eg_c
+.ev_mg:
+	moveq	#0, %d0
+	move.w	444(%a0), %d0		| low 16 bits of big-endian b->hash
+	lsl.l	#2, %d0			| * 4 (sizeof(EvalEntry))
+	lea	g_eval_tt, %a1
+	adda.l	%d0, %a1		| a1 = ee
+	move.w	446(%a0), %d1		| b->hash_hi
+	or.w	#1, %d1			| k16 = hash_hi | 1
+	cmp.w	(%a1), %d1		| ee->key16 == k16?
+	bne.s	.ev_miss
+	move.w	2(%a1), %d0		| CACHE HIT: return ee->score!
+	ext.l	%d0
+	rts
+
+.ev_miss:
+	movem.l	%d3/%a2-%a4, -(%sp)	| 4 regs = 16 bytes
+	move.l	%a0, %a2		| a2 = b
+	move.l	%a1, %a4		| a4 = ee
+	move.w	%d1, %d3		| d3.w = k16
+
+	move.l	456(%a2), %d0		| cur = b->acc
+	beq.s	.ev_sync_slow
+	move.l	%d0, %a3
+	tst.w	ACC_DW_OFF(%a3)		| (dirty_w | dirty_b) == 0?
+	beq.s	.ev_synced
+	cmp.w	#0x0101, ACC_DW_OFF(%a3)
+	bne.s	.ev_sync_slow
+	lea	g_nnue_acc, %a0
+	cmpa.l	%a0, %a3		| cur > g_nnue_acc?
+	bls.s	.ev_sync_slow
+	tst.w	-14(%a3)		| (cur[-1].dirty_w | cur[-1].dirty_b) == 0?
+	bne.s	.ev_sync_slow
+	tst.b	ACC_RKPC_OFF(%a3)	| cur->rk_pc == 0?
+	bne.s	.ev_sync_slow
+	move.l	%a3, -(%sp)
+	pea	-ACC_SIZE(%a3)
+	jsr	nnue_apply_both_m68k
+	addq.l	#8, %sp
+	bra.s	.ev_synced
+
+.ev_sync_slow:
+	move.l	%a2, -(%sp)
+	jsr	nnue_sync_slow
+	addq.l	#4, %sp
+	move.l	%d0, %a3
+
+
+Return one design or PASS, under 550 words. Specify work removed or
+error reduced, old-to-new state relation, exact expressions and all affected
+sites, validity and restoration, overhead even on misses, a simpler rival,
+a counterexample to a partial edit, a prediction and a test that could
+kill the design. Give enough detail to implement without inventing a rule.

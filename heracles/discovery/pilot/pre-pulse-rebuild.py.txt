@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""D63. Repeat the nominated build in a new root through the D56 chain."""
+import argparse
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+import imprint_rebuild
+from pulse_build import DATA, HERE, HOME, PILOT, digest, load, save
+
+
+def pins(a):
+    files = [Path(__file__),HERE/"imprint_rebuild.py",HERE/"pulse_build.py",HERE/"pulse_check.py",
+             HERE/"pulse_trace.py",HERE/"pulse_link.py",DATA/"nomination.json",DATA/f"{a}.json",
+             DATA/f"{a}-trace.json",DATA/f"{a}-audit.json"]
+    return {str(p.relative_to(HOME)):digest(p) for p in files}
+
+
+def verify(r,a):
+    assert r["inputs"]==pins(a) and r["arm"]==a
+    b = load(DATA/f"{a}.json")
+    check = load(DATA/f"{a}-audit.json")
+    assert r["application"]==b["application"] and r["uci"]==b["uci"]
+    assert r["update"]==check["physical"]["lab"] and r["tables"]==check["physical"]["tables"]
+    assert r["counts"]==check["counts"] and r["branches"]==check["branches"]
+    assert r["free"]==b["free"] and r["size"]==819200 and len(bytes.fromhex(r["disk"]))==32
+    assert r["seconds"]>0
+    imprint_rebuild.verify(r["P"],"P")
+
+
+def run(dst,a):
+    t = time.monotonic()
+    p = imprint_rebuild.run(dst,"P")
+    lab = dst/"heracles/discovery"
+    out = lab/"pilot"
+    for f in ("pulse.md","pulse-asm.md","dial/result.json"):
+        (out/f).parent.mkdir(exist_ok=True)
+        shutil.copyfile(PILOT/f,out/f)
+    for step in ("build","trace","check"):
+        subprocess.run([sys.executable,lab/f"pulse_{step}.py",a],cwd=dst,check=True)
+    for suffix in ("","-trace","-audit"):
+        f = a+suffix+".json"
+        old,new = (load(d/f) for d in (DATA,out/"pulse"))
+        assert old.keys()==new.keys() and old["inputs"].keys()==new["inputs"].keys()
+        for k in old.keys()-{"inputs","seconds","disk","elf"}:
+            assert old[k]==new[k],(f,k)
+        for k in old["inputs"]:
+            if not k.startswith(("discovery/pilot/threshold/G","discovery/pilot/imprint/P",
+                                 "discovery/pilot/pulse/"+a)):
+                assert old["inputs"][k]==new["inputs"][k],k
+    img = dst/f"heracles/build/push/d63-{a}/mac.dsk"
+    b = load(out/f"pulse/{a}.json")
+    r = dict(inputs=pins(a),P=p,arm=a,application=b["application"],uci=b["uci"],
+             update=new["physical"]["lab"],tables=new["physical"]["tables"],
+             counts=new["counts"],branches=new["branches"],free=b["free"],disk=digest(img),
+             size=img.stat().st_size,seconds=round(time.monotonic()-t,3))
+    verify(r,a)
+    print("PASS D63 production, streams, counter and table checks",img,r["disk"],r["seconds"],"s")
+    return r
+
+
+if __name__=="__main__":
+    if not __debug__:
+        raise SystemExit("enable assertions")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("destination",type=Path)
+    parser.add_argument("--record",action="store_true")
+    args = parser.parse_args()
+    from pulse_result import nomination
+    n = nomination()
+    assert n==load(DATA/"nomination.json") and n["candidate"]
+    assert not args.record or not (DATA/"rebuild.json").exists()
+    record = run(args.destination.resolve(),n["candidate"])
+    if args.record:
+        save(DATA/"rebuild.json",record)

@@ -1,0 +1,25 @@
+{
+  "time": "2026-12-17T01:14:11.075840+00:00",
+  "protocol": "5a209513171d46881cea6ac7de218ac641c8220ebae5d8987c7aea1e52fa7811",
+  "draw": "secrets.randbelow(len(pool))",
+  "A": {
+    "pool": [
+      "A-near-L0",
+      "A-near-L1",
+      "A-near-S1",
+      "A-uses-L0",
+      "A-uses-L1"
+    ],
+    "index": 3,
+    "name": "A-uses-L0"
+  },
+  "B": {
+    "pool": [
+      "B-near-L0",
+      "B-near-L1",
+      "B-uses-S0"
+    ],
+    "index": 0,
+    "name": "B-near-L0"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "inputs": {
+    "discovery/pilot/inherit.md": "8854d2995ad29bf2cd84f31d1c1715e9e3bc2417b6a603486fd8417cfafbefc2",
+    "discovery/inherit.py": "51a6b13d3b9405464e23bdbdcdf79001ee590b50402b8d222f85c60965b64626",
+    "discovery/inherit.c": "c6e1c34937d55c40e7c2f85a555f27d6b324d3d807137175db6d12e8043d64ab",
+    "discovery/pilot/pace/result.json": "462377b65bc04b9db22eeee0645170c1015cbeda407cb0d2e1e0d1d454dd161a",
+    "discovery/pilot/pace/panel.json": "b0e2a9624eadbaa438c84c3efbc0aa6457aa20bc6b145a5188b2175dca99ba04",
+    "discovery/pilot/balance/Y.json": "da123d0824b67734b607becf4318670c955104aa19b012f18c25fc224f34cfcf",
+    "discovery/pace.py": "6cc4b2194b3c826aff1840a2c2ba021dc43290f33a7f3a0b063b3d7541902c12",
+    "discovery/split_score.py": "0590ca2f22603378a6ebaea76627de3e4a39d0fd65b589f7c4b324b1e7df3e1b",
+    "discovery/cash_data.py": "60d129a3e9c1de337e9267292b54fb44f5f73a461468bf55066a6c41ef25dca2",
+    "discovery/balance_build.py": "b06b48f2ef14120daf3763abe8ede9dda18e1d949a2996275f342896a1042600",
+    "discovery/threshold_trace.py": "6fe05f8e85d3a491903e781b03b09b20646ab91ddb525e24ce9dc2d925145e75",
+    "trials/parity.py": "92d8ca63ac8e308201f5ae037369b3397dcc49e99d88eb638a217de8f4435bbc",
+    "discovery/pilot/pace/R.bill": "3342e33e1c9b9e2b7c6ed5eb9bb7460a79593f4327089b3c11a1ade320a657e2",
+    "discovery/pilot/pace/R.json.gz": "9c73c5130d0f50477fdf732bd5005051145a8c5826283141b27af9f30e924050",
+    "discovery/pilot/pace/Y.bill": "bfc70cc2ef7a7fcb442f2409f94f00aed328e0e7a4892f66398f3dd3d0d5b3fb",
+    "discovery/pilot/pace/Y.json.gz": "6f1f2037d5c6f30bb390ea26338fbd7d8afb881fff8cbb6411e933f9c0f6f1fb"
+  },
+  "cc": [
+    "gcc",
+    "-O3",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-DTT_PROOF=2",
+    "-DFAST_PROOF"
+  ],
+  "binary": "911c2f2e5dddb69e5a1f8f25bd7fa59a15eaa0edb370821c548b7bbd2ce54d32",
+  "source": "{\n  \"flags\": [\n    \"-DTT_PROOF=2\",\n    \"-DFAST_PROOF\"\n  ],\n  \"source\": {\n    \"heracles/engine/Makefile\": \"e5173711ac5dd979895bcabd172d5ef86408151dce50b55e08520c8104455cac\",\n    \"heracles/engine/board.c\": \"fb43a1329980bd21bc38b21c49bc8f6940aca8f0959b1a8a757739333d5be668\",\n    \"heracles/engine/board.h\": \"5306e115979be3f0ea7af6dfa4272ff7673059b196cce1c00086d0b66913c229\",\n    \"heracles/engine/book.c\": \"31d090ba2655e4d8cae825f9b37a392d3dd1946bc9837656c167b5460dbe6662\",\n    \"heracles/engine/book.h\": \"e84c114eeb7fe79f8e7bac58791d3ef7b3138d740fb27b866028d21208cec16b\",\n    \"heracles/engine/book_data.h\": \"001aed295acaeef85061efbaca6e00a4d0563fed6697a86685e023c2bf32a980\",\n    \"heracles/engine/engine_unity.c\": \"058bc0c44a04f8e1e8dbcfa96d9a5c62e306e7878d4c6bb25839c5c4d01c6936\",\n    \"heracles/engine/eval.c\": \"ef5bc672dc030c288b1e6de4dfd923b6c73ab2767cdf69c7e90794506adb2c37\",\n    \"heracles/engine/eval.h\": \"c50fdc844c824bd5a9190d8739805f033dc172a9d87e7bc67c2c5c16bba0a3aa\",\n    \"heracles/engine/eval_weights.h\": \"936805f6e3fcc27243352943d6170168bc79a452ce9c88800fa488737ade7521\",\n    \"heracles/engine/kpk_data.h\": \"a1785a2c1238401ee0e30e7900b35954a285bdf21d647dbb49023b606b0f7442\",\n    \"heracles/engine/movegen.c\": \"dbc1e683b686e6956508ef8cb4923b3da9e68ad188b06e1c6cbc7404a0e85ba0\",\n    \"heracles/engine/movegen.h\": \"2f78796ff9145154e6a5dc11aaed413d84794f8ba2eca53edc7c6d01fb73c95e\",\n    \"heracles/engine/nnue.c\": \"09f24171f9f5aeb033ea1d4296704a1c44b8c3da88052ecea48861d72e6e3f16\",\n    \"heracles/engine/nnue.h\": \"6d2651741e0f7186a432d7ed7ebec22d4a95fc772d33977b877fd050c2b2d9f2\",\n    \"heracles/engine/nnue_config.h\": \"735f60cfd6f7b3fed32dc81685aa21cfc0eaab78b5ac3f77cff1054991985cc4\",\n    \"heracles/engine/nnue_data.h\": \"cdb596dbee08ee59b452f49c1a29a15f06468c5cb095c113318fc051a5515deb\",\n    \"heracles/engine/search.c\": \"f22f9e85da1c28d3b2fe8b46f5b8673d7c7d28d767219a1513cdc4e816db95b7\",\n    \"heracles/engine/search.h\": \"ca91f537ed41a186060530ace6682092fd919439024fd7805526457488313e9d\",\n    \"heracles/engine/tt.c\": \"035ddf7155fdb31103820e0cbd612fb5c13355279726af97f9f5f4dbf0f8a328\",\n    \"heracles/engine/tt.h\": \"6d80cd24a615381c4fdc048f2b871af280b000b6575edbe47272345d624fdffa\",\n    \"heracles/engine/types.h\": \"3c704bbe15c363f3ece074667ce0858c6277ea0a3c00b14d587642f25d784040\",\n    \"heracles/engine/uci.c\": \"afe2f019a9b5c82a9e2c13439427fc2edc1960e61b25131d22f8285894308650\",\n    \"heracles/engine/wdl_trial.h\": \"9023135aa5f5551e6ae09b9581fac531635bc6de425b4f6dc1c899068f5fde07\",\n    \"heracles/mac/CMakeLists.txt\": \"87e2d47cb58608c83795fe4688def0b30019f942669a3ec1ef615dcd5980fedc\",\n    \"heracles/mac/build_mac.sh\": \"8688b86a2767543a53e6568d30dc03d5c3a73d047c2d2b25227e1ac6be8dfb83\",\n    \"heracles/mac/heracles.r\": \"001b2ae86201c70fb44ca1cde9391e762f1b2dd6529df7a451dcd26f5389d737\",\n    \"heracles/mac/m68k_hot.S\": \"a9304821871a147e94bb88619e7b880b53f9968a3524c6b0a23dbb33550787ec\",\n    \"heracles/mac/mailbox.h\": \"9c0aa19ef243f1b17b4d1df581b12a0b96f00bcd868a8130d0713c5f3cddc3c3\",\n    \"heracles/mac/main_mac.c\": \"cf0c407bd08b4632356d9c300a1c15db7f8ab6afc88f1211915df621bcf627cd\",\n    \"heracles/mac/make_dc42.py\": \"cf9be041d2bdb2a6e9262f5bb363ba617d821a1d37f75933a710c9f368e8bb3f\"\n  },\n  \"uci\": \"970b4769ab435f82c58eb480d65a3a0cc9eb9f20feff57a4f1646ca7090cac5c\",\n  \"disk\": \"020d49d691216410ef5d6ee700ebdabeeaef6e5a27670ca50768c7b47ac837d9\",\n  \"free\": 5120\n}\n",
+  "commands": "46afd2255b63b2340e09b415dd4c3fdca6b7164d61ba26f56d85610f84a2de95",
+  "output": "70df38940f36ac5c5d992b847c4b89e10980c9cd193e8e2ff292f9ffd9352c4c",
+  "code": 0,
+  "error": "",
+  "seconds": 75.556
+}

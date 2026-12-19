@@ -1,0 +1,123 @@
+{
+  "inputs": {
+    "discovery/pulse_rebuild.py": "4c3b6790784e22d62f54fdd221a17c9dd2509d68d2e98c90268278e2a4976231",
+    "discovery/pilot/pre-pulse-rebuild.py.txt": "2b594ad3615a0b2657525db5c000d9e50d0a2e2aa10104d368bfa74a96d563ef",
+    "discovery/pilot/pulse-report.md": "7fb935bf80c855222b268523daf43d77bafc588f7f6aa76d46d56637fa7e24ba",
+    "discovery/pilot/pulse/nomination.json": "86b78f55e94277dc361c22ac7a4c6acc5ac7a4d41206e6e124501442b67eb4e9",
+    "discovery/imprint_rebuild.py": "e53bcbfdfba1d980ded2524585114264911def3ab5fe90f63c41908fd41a429d",
+    "trials/handoff.py": "f7a02fac62a5b8ad06e10e280d4c28148ab16efe1601a974b198af2a7110295c",
+    "discovery/pilot/combined.json": "ebcd5951203f02b2e063545cdd38aced13106dd54789968b0e1976500ee04f60",
+    "discovery/pilot/edges/Q.json": "ea5e79fab527dac498f764c25982b1898bdebc0253257c3d5a99fdfa222d236d",
+    "discovery/pilot/edges/Q-audit.json": "715fa5cfdf78cad21593722404fa237edf03164965568c6eb13fade764b98b15",
+    "discovery/pilot/joint/J.json": "dd69652ff34ceeb582c8b2b79e7f817dd30ad7eca846bfabe82744890a6fbe61",
+    "discovery/pilot/joint/J-audit.json": "22a415f6a58e56d247bd96cb2be96ca6a72db3d3b9f06c01ba5fc469a3219db9",
+    "discovery/pilot/spool/build.json": "4e3cb9610e2c9b92867bac6ce68269dc7706b97198d0cc5936a13c0409d09448",
+    "discovery/pilot/spool/audit.json": "62057f40496f33d939a764ad17fc993941c28c9a955f1c10ed532bcc62c3f4f9",
+    "discovery/pilot/threshold/G.json": "cb2689cd26f6b165294ec89b6bbd47f44edfe98c7e4d178185c3a4b64bb66053",
+    "discovery/pilot/threshold/G-trace.json": "939a7091870c5172eeff08a6de58f09612bc83e4049e37e1e070943cc8f23220",
+    "discovery/pilot/threshold/G-audit.json": "9c5068d54139b0ae6359a182dd50eb948396938f8349319665812eafb5096c38",
+    "discovery/pilot/balance/Y.json": "da123d0824b67734b607becf4318670c955104aa19b012f18c25fc224f34cfcf",
+    "discovery/pilot/balance/Y-audit.json": "d8196b1c98ecf7cc5f2d5a6dae8129f6bae9e95a706ee60d98160844960c416e",
+    "discovery/pilot/imprint/P.json": "0188e9fe80949e8d742774606e3aeb0da96bed6c07ef405e1f5ac6f08bfeef91",
+    "discovery/pilot/imprint/P-audit.json": "05c8761b7de6252b6dcb892105738da88823a8ef443937991ebdcb1a6a2de161",
+    "discovery/pilot/pulse/D.json": "26c37c7fc3535c93af4c784a0588beb759833f59636e6dd1278f4ef7c4984a30",
+    "discovery/pilot/pulse/D-trace.json": "45ba8ec3f2d58c0c21438dbb20d925560dfc5bd8f5a8ea6eb61a011810ec4e4d",
+    "discovery/pilot/pulse/D-audit.json": "d085163d2653ce9fb4144c5c504a3e96b99371b2dab32ac5ff86ab6d0f23289c"
+  },
+  "wrapper": "2b594ad3615a0b2657525db5c000d9e50d0a2e2aa10104d368bfa74a96d563ef",
+  "arm": "D",
+  "records": {
+    "combined.json": {
+      "sha": "d78f2c7a8edb8bf79068fb94b442c225265090d07f67459ead4e45f68d6a076d",
+      "application": "a13aa75849b86343eb719eb22baf99590c63992e5caca6045acb1852f7bd2331",
+      "size": 819200,
+      "disk": "f2cb7e5dc9bfe7a9cda26004993209c62903d19534417f6abcae971b3baf35e3"
+    },
+    "edges/Q.json": {
+      "sha": "7dea59a41355a30595262c2256727da44453258f518dab342b3e64c0cc9433c6",
+      "seconds": 11.703,
+      "application": "d9589d967a9b61119d76edf2c5df85e2d1f3af16d33a53e3da8c132fda96da41",
+      "size": 819200,
+      "disk": "d761145ba154e6c555cdfa6c05368f236c8ffc80c30c74cf49710e1231e4f251"
+    },
+    "edges/Q-audit.json": {
+      "sha": "108de869383c009e4a159d7ca60b3c95777e61e8d35ecf6fc08da9fc4611f317",
+      "seconds": 11.017
+    },
+    "joint/J.json": {
+      "sha": "6ce78f5309603227d1b20bf3fc0d346a6e92ba327d672256a85065309cfb613f",
+      "seconds": 6.283,
+      "application": "27706856e7d29600403d1921e9e6f6511a78d7bf030a3ce1771f163de497ad47",
+      "size": 819200,
+      "disk": "3af79b8908586c47e23c1d8604c5a75cac842d6dff7327f75498d691ba5891d8"
+    },
+    "joint/J-audit.json": {
+      "sha": "4c6831642d82e1d713b860c75a73e56c56cf8f0ac0f9005d31cca440ae9e14f1",
+      "seconds": 25.173
+    },
+    "spool/build.json": {
+      "sha": "942b8e4678b7b1ea8fd1a2417045dafc5617145749e1a24bf0d46e6dd449b14b",
+      "seconds": 6.503,
+      "application": "8ef83d71f17fcc190872723c68f748931125d1d2e83d47d768c0f81c91866ac8",
+      "size": 819200,
+      "disk": "316436dff566eb4198f26bbed02b6c1aa336784551e475c70d370fa6cabcac8e"
+    },
+    "spool/audit.json": {
+      "sha": "df3e3d97897341abef942c767b08e5a18eca875b4a4125eb5e737b74a99b94b7",
+      "seconds": 17.313
+    },
+    "threshold/G.json": {
+      "sha": "e9892f1e35201ff3c2081773acd522b11380c680fb8b23c08a8265a1f5a2c3ae",
+      "seconds": 6.035,
+      "application": "9f52b06320ce5abe1970e70fdf64538041fe93fd51300bb8f2fc0c43d7456e21",
+      "size": 819200,
+      "disk": "357faec34843c2597a8edc0fe7ba971567565d35033404adbfdbc90cd7d1709e"
+    },
+    "threshold/G-trace.json": {
+      "sha": "ea6f94c122a006f13c5bde445e7a80bf16b532fdae56740f154550b1bc994e89",
+      "seconds": 18.928
+    },
+    "threshold/G-audit.json": {
+      "sha": "758b57065f3484f97afd68ca9d68115086023d1ee330d9c56a7efa6d571b1656",
+      "seconds": 16.189
+    },
+    "balance/Y.json": {
+      "sha": "9757a240a0d19887fed93a3a58f228b0cc4e76646142670da8f7f1dbbd375817",
+      "seconds": 5.921,
+      "application": "e0dbf520c7d57567b4570178d57d9c1cc3ee1ec55f54394c869cca459c87044b",
+      "size": 819200,
+      "disk": "cbdaf78a6178984614a5002d19edf801ba6396121db9555bdaa8070e97b50410"
+    },
+    "balance/Y-audit.json": {
+      "sha": "40929a0eeb8dec8c2f078cf10c1ffc6ea6dfa63f44fd526431f295264e4d1526",
+      "seconds": 28.332
+    },
+    "imprint/P.json": {
+      "sha": "cee2d262ba2225068dffcd2be63fce04e52354c3e598948c43d2a10759694be0",
+      "seconds": 5.995,
+      "application": "85d07a6d349adaeb9e9c5fef73beddeb8e35c106cc4640134cd0b2b46cc81281",
+      "size": 819200,
+      "disk": "a3923a08ae9d3d55dd1708ffe3a2d0d538721ff492630d937adbe72f84fa443c"
+    },
+    "imprint/P-audit.json": {
+      "sha": "c4622ba4fccb948f4daaaa688f765e52c166664c6cdd85582fbce510a4a3d623",
+      "seconds": 31.46
+    },
+    "pulse/D.json": {
+      "sha": "a53518f7f55fa70c08a2e84916eea49e317ac3d6216f5d7780bfa43520805e13",
+      "seconds": 5.709,
+      "application": "6d50d004672a227286a553439be5893f3e5d2870f09871b7851913c6123e539e",
+      "size": 819200,
+      "disk": "d0110c63b29cd8aa204a7cc181cee737c6d5b49d04cf7ce989d74197ef603104"
+    },
+    "pulse/D-trace.json": {
+      "sha": "e4458b98e2f411bef30bc81a60ca609d4545424de66ce380d70d60effb97b194",
+      "seconds": 22.259
+    },
+    "pulse/D-audit.json": {
+      "sha": "0a6d8d76410e01f1fe27af88c866d1fe12be1d7df36d522332b903893fb8844b",
+      "seconds": 21.197
+    }
+  },
+  "seconds": null
+}

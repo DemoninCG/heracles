@@ -1,0 +1,151 @@
+{
+  "calls": [
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible plan choices:\np7: Return legality and child check together. Reuse decoded fields after the own-king filter and keep a boolean entry for other callers.\np3: Reorder the undo record, copying the same fields in fewer grouped moves.\np1: Place the running hash in D1:D2 through promotion and castling calls, write once on success.\np9: Drop capture-list restoration indices by appending the captured piece on rollback.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "D",
+        "request_sha": "c881d43243944a68c47156cea1016dcda8d19c3948088ee15d6ef8da6ccf3a57",
+        "input_bytes": 1046,
+        "started": "2026-12-17T00:50:29.668558+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p7",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.5
+            },
+            {
+              "value": "p3",
+              "probability": 0.05
+            },
+            {
+              "value": "p1",
+              "probability": 0.28
+            },
+            {
+              "value": "p9",
+              "probability": 0.06
+            },
+            {
+              "value": "STOP",
+              "probability": 0.11
+            }
+          ],
+          "confidence": 0.37
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 484,
+          "output": 57
+        },
+        "text": "p7",
+        "seconds": 0.408
+      }
+    },
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible plan choices:\np7: Return legality and child check together. Reuse decoded fields after the own-king filter and keep a boolean entry for other callers.\np3: Reorder the undo record, copying the same fields in fewer grouped moves.\np1: Place the running hash in D1:D2 through promotion and castling calls, write once on success.\np9: Drop capture-list restoration indices by appending the captured piece on rollback.\nProbe p7: The filter overwrites from and to on some paths. Recover from the preserved move, read the final piece, handle special moves and keep the full scan on possible hits.",
+      "legal": [
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "D",
+        "request_sha": "3680a88da21080b9a0966f6df62996a0fbd027a4f68dca577c410b353d7c22a3",
+        "input_bytes": 1206,
+        "started": "2026-12-17T00:50:30.076848+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p1",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.13
+            },
+            {
+              "value": "p1",
+              "probability": 0.51
+            },
+            {
+              "value": "p9",
+              "probability": 0.15
+            },
+            {
+              "value": "STOP",
+              "probability": 0.21
+            }
+          ],
+          "confidence": 0.35
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 515,
+          "output": 49
+        },
+        "text": "p1",
+        "seconds": 0.397
+      }
+    },
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible plan choices:\np7: Return legality and child check together. Reuse decoded fields after the own-king filter and keep a boolean entry for other callers.\np3: Reorder the undo record, copying the same fields in fewer grouped moves.\np1: Place the running hash in D1:D2 through promotion and castling calls, write once on success.\np9: Drop capture-list restoration indices by appending the captured piece on rollback.\nProbe p7: The filter overwrites from and to on some paths. Recover from the preserved move, read the final piece, handle special moves and keep the full scan on possible hits.\nProbe p1: Those C helpers modify the board key and can overwrite both registers. A quiet promotion loses a key delta.",
+      "legal": [
+        "p7",
+        "p1",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "D",
+        "request_sha": "b2788d212648af6c8496b36f8f1d72d695bc44ebe5f519629333d538ff8f3eba",
+        "input_bytes": 1294,
+        "started": "2026-12-17T00:50:30.473848+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p7",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.79
+            },
+            {
+              "value": "p1",
+              "probability": 0.01
+            },
+            {
+              "value": "STOP",
+              "probability": 0.2
+            }
+          ],
+          "confidence": 0.68
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 531,
+          "output": 41
+        },
+        "text": "p7",
+        "seconds": 0.479
+      }
+    }
+  ],
+  "seen": [
+    0,
+    1
+  ],
+  "nominee": 0,
+  "status": "ok"
+}

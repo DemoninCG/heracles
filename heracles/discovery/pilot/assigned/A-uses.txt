@@ -1,0 +1,401 @@
+Target: one bootable 800 KiB System 6 chess application on a 4 MiB
+Macintosh Plus, 7.8336 MHz MC68000, no cache, 16-bit bus, big endian.
+Preserve UI, book, endgames, 2 MiB transposition and 256 KiB evaluation
+caches. Count new code, packed data, boot workspace and expanded RAM.
+Base 68000: even addresses for words/longs, indexed mode d8(An,Dn.W)
+uses signed byte displacement and unscaled sign-extended word index.
+No 020 addressing. Retro68 C helpers can clobber D0-D2/A0-A1; preserve
+other live state and check the actual ABI. This is a one-turn paper
+exercise; you have no tools. Mark estimates and missing evidence honestly.
+
+Free installed bytes: 15360. Guest PC sample shares on the public bench plus a warm line (132200 samples; not removable time): alphabeta 23.55%, make_move_fast 11.55%, nnue_eval_m68k 11.22%, nnue_apply_both_m68k 7.95%, movegen_tactical 7.03%, is_square_attacked 5.98%, unmake_move 4.24%, find_lva 4.13%, qsearch.part.0 3.93%, eval_position 3.82%, pick_best_move_m68k 2.93%, see_ge 2.69%, movegen_quiet 2.49%, score_quiets_part_m68k 1.96%, nnue_sync_slow 1.13%, tt_store 0.93%, movegen_tactical_q 0.78%, [other] 0.75%, is_pseudo_legal.part.0 0.55%.
+
+Improve how faithfully the deployed position scorer reproduces the
+floating scorer without materially increasing search time. Keep the learned
+model and search rules fixed. Float score before endgame routing is material
+from side to move plus 628*(b1 + sum(w1*clip(b0+sum(w0),0,1)^2)).
+Two views of 48 units; eight phase buckets; current QA=64, EVAL_SCALE=400,
+scale=1.57, unipolar. Unchanged data: 736 active rows; current Huffman
+compressed input is 25,678 bytes plus 207 decoder bytes and 1,648 bytes for
+remaining weights. Cost estimates may assume a maximum of 32 live pieces.
+
+engine/nnue.c:5-17
+/* Packed SWAR-32: lo in bits 0..15, hi in bits 16..31 (borrow-safe exact signed 16-bit pair) */
+#define NNUE_PACK(lo, hi) \
+    ((int32_t)(((uint32_t)(int32_t)(hi) << 16) + (uint32_t)(int32_t)(lo)))
+
+/* Compact SWAR-32 L0 weights in RAM: [12 piece types][64 squares][NNUE_H2]
+ * (48 KB for H=32, 72 KB for H=48 — saves 80-120 KB vs [16][128] with ZERO extra cycles!).
+ * Pre-doubled (2*w) so accumulator values are even byte offsets 0,2,...,126 into OUT_LUT! */
+static int32_t  g_nnue_w0[12][64][NNUE_H2];
+uint8_t        *g_nnue_wrow[16];
+uint16_t        g_nnue_sqoff[128];
+static int32_t  g_nnue_b0[NNUE_H2];
+
+#define W0_PTR(pc, sq) ((const int32_t *)(g_nnue_wrow[(pc)] + g_nnue_sqoff[(sq)]))
+
+engine/nnue.c:137-156
+            dst = g_nnue_w0[pc12][s64];
+            for (j = 0; j < NNUE_H2; j++) {
+                int16_t lo = (int16_t)((int16_t)nnue_huff_next(&hd) << 1);
+                int16_t hi = (int16_t)((int16_t)nnue_huff_next(&hd) << 1);
+                dst[j] = NNUE_PACK(lo, hi);
+            }
+        }
+    }
+
+    for (j = 0; j < NNUE_H2; j++) {
+        int16_t lo = (int16_t)(NNUE_B0[j * 2] << 1);
+        int16_t hi = (int16_t)(NNUE_B0[j * 2 + 1] << 1);
+        g_nnue_b0[j] = NNUE_PACK(lo, hi);
+    }
+
+    for (b = 0; b < NNUE_N_BUCKETS; b++) {
+        g_nnue_lut_bkt[b] = &g_nnue_lut[b][0][0];
+        g_nnue_b1[b] = NNUE_B1[b];
+        for (n = 0; n < 2 * NNUE_H; n++) {
+            int16_t *row = g_nnue_lut[b][n];
+
+engine/nnue.c:167-175
+#else
+            int32_t w1 = (int32_t)NNUE_W1[b * (2 * NNUE_H) + n];
+            for (q = 0; q < 64; q++) {
+                int32_t num = w1 * (int32_t)(q * q);
+                int32_t val = (num >= 0) ? ((num + 2048) >> 12) : -((-num + 2048) >> 12);
+                row[q] = (int16_t)val;
+            }
+#endif
+        }
+
+engine/nnue.c:527-565
+        const int16_t (*lut_u)[64] = &g_nnue_lut[bkt][0];
+        const int16_t (*lut_t)[64] = &g_nnue_lut[bkt][NNUE_H];
+        int j;
+        sum = (int32_t)NNUE_B1[bkt];
+        for (j = 0; j < NNUE_H2; j++) {
+            uint32_t vu = (uint32_t)acc_us[j];
+            int16_t lo = (int16_t)vu;
+            int16_t hi = (int16_t)((vu + 0x8000u) >> 16);
+            if (lo > 0) {
+                if (lo > 126) lo = 126;
+                sum += lut_u[j * 2][lo >> 1];
+            }
+            if (hi > 0) {
+                if (hi > 126) hi = 126;
+                sum += lut_u[j * 2 + 1][hi >> 1];
+            }
+        }
+        for (j = 0; j < NNUE_H2; j++) {
+            uint32_t vt = (uint32_t)acc_th[j];
+            int16_t lo = (int16_t)vt;
+            int16_t hi = (int16_t)((vt + 0x8000u) >> 16);
+            if (lo > 0) {
+                if (lo > 126) lo = 126;
+                sum += lut_t[j * 2][lo >> 1];
+            }
+            if (hi > 0) {
+                if (hi > 126) hi = 126;
+                sum += lut_t[j * 2 + 1][hi >> 1];
+            }
+        }
+    }
+#endif
+#endif
+
+    {
+        int16_t mat_stm = (b->side == WHITE) ? b->mat : (int16_t)(-b->mat);
+        return (Score)((sum >> 4) + mat_stm);
+    }
+}
+
+mac/m68k_hot.S:1199-1266
+#else
+	movem.l	%d2-%d4/%a2-%a3, -(%sp)	| 5 regs = 20 bytes
+	move.l	24(%sp), %a0		| a0 = acc_us
+	move.l	28(%sp), %a2		| a2 = acc_th
+	move.l	32(%sp), %a1		| a1 = lut_bkt
+	lea	128(%a1), %a1		| row 2k at -128, row 2k+1 at 0
+	move.l	36(%sp), %a3		| a3 = 32-bit running sum = bias
+
+	moveq	#126, %d3
+	move.w	#256, %d4
+
+	.macro	NE_PAIR
+	move.l	(%a0)+, %d0		| bit 31 = 1 iff hi <= 0 (skip hi completely!)
+	bmi.s	.Lne_nohi_\@
+	tst.w	%d0
+	bmi.s	.Lne_hip1_\@
+	cmp.w	%d3, %d0
+	ble.s	.Lne_lok1_\@
+	move.w	%d3, %d0
+.Lne_lok1_\@:
+	adda.w	-128(%a1, %d0.w), %a3
+	swap	%d0
+	bra.s	.Lne_hido_\@
+.Lne_hip1_\@:
+	swap	%d0
+	addq.w	#1, %d0
+.Lne_hido_\@:
+	cmp.w	%d3, %d0
+	ble.s	.Lne_hok_\@
+	move.w	%d3, %d0
+.Lne_hok_\@:
+	adda.w	0(%a1, %d0.w), %a3
+	bra.s	.Lne_nx_\@
+.Lne_nohi_\@:
+	tst.w	%d0
+	ble.s	.Lne_nx_\@
+	cmp.w	%d3, %d0
+	ble.s	.Lne_lok2_\@
+	move.w	%d3, %d0
+.Lne_lok2_\@:
+	adda.w	-128(%a1, %d0.w), %a3
+.Lne_nx_\@:
+	adda.w	%d4, %a1
+	.endm
+
+	| Perspective 1: NNUE_H2 SWAR-32 longs (4x unrolled)
+	moveq	#NE_LOOPS, %d2
+.ne_loop1:
+	NE_PAIR
+	NE_PAIR
+	NE_PAIR
+	NE_PAIR
+	dbra	%d2, .ne_loop1
+
+	| Perspective 2: NNUE_H2 SWAR-32 longs (4x unrolled)
+	move.l	%a2, %a0
+	moveq	#NE_LOOPS, %d2
+.ne_loop2:
+	NE_PAIR
+	NE_PAIR
+	NE_PAIR
+	NE_PAIR
+	dbra	%d2, .ne_loop2
+
+	move.l	%a3, %d0
+	movem.l	(%sp)+, %d2-%d4/%a2-%a3
+	rts
+#endif
+
+tuner/export_nnue_kpk.py:311-338
+    qw0_bytes = bytearray()
+    feat_count = 0
+    for pc in range(12):
+        pt = pc % 6
+        for sq in range(64):
+            if pt == 0 and (sq < 8 or sq >= 56):
+                continue
+            feat_count += 1
+            base = (pc * 64 + sq) * H
+            for j in range(H):
+                q = int(round(w0[base + j] * QA))
+                q = max(-127, min(127, q))
+                qw0_bytes.append(q & 0xFF)
+    assert feat_count == 736
+
+    raw_l0 = bytes(qw0_bytes)
+    comp_l0, bl_count, sym_order = huff_compress(raw_l0)
+    check = huff_decompress(comp_l0, bl_count, sym_order, len(raw_l0))
+    assert check == raw_l0, "NNUE Huffman roundtrip mismatch!"
+
+    eff_scale = EVAL_SCALE * scale
+    qb0 = [max(-30000, min(30000, int(round(v * QA)))) for v in b0]
+    qw1 = [max(-30000, min(30000, int(round(v * eff_scale * 16.0)))) for v in w1]
+    qb1 = [max(-30000, min(30000, int(round(v * eff_scale * 16.0)))) for v in b1]
+
+    # Verify max |qw1| doesn't overflow int32 when multiplied by 63*63=3969
+    max_w1 = max(abs(x) for x in qw1)
+    assert max_w1 * 3969 < 2**31 - 4096
+
+engine/nnue.h:10-27
+typedef struct NnueAcc {
+    int32_t w[NNUE_H2];     /* White perspective SWAR-32 (pre-doubled: 2*acc) */
+    int32_t b[NNUE_H2];     /* Black perspective SWAR-32 (pre-doubled: 2*acc) */
+    uint8_t w_xor;          /* 0x00 or 0x07 (horizontal king mirror) */
+    uint8_t b_xor;          /* 0x70 or 0x77 (vertical flip + king mirror) */
+    uint8_t dirty_w;        /* 0=clean, 1=step from prev, 2=white king crossed d/e */
+    uint8_t dirty_b;        /* 0=clean, 1=step from prev, 2=black king crossed d/e */
+    uint8_t mv_pc;          /* moved piece at origin */
+    uint8_t mv_from;        /* origin 0x88 square */
+    uint8_t mv_to_pc;       /* piece placed at destination (differs on promo) */
+    uint8_t mv_to;          /* destination 0x88 square */
+    uint8_t cap_pc;         /* captured piece (or 0) */
+    uint8_t cap_sq;         /* captured 0x88 square */
+    uint8_t rk_pc;          /* castling rook piece (or 0) */
+    uint8_t rk_from;        /* castling rook origin 0x88 */
+    uint8_t rk_to;          /* castling rook dest 0x88 */
+    uint8_t pad[3];         /* 144 bytes (H=32) or 208 bytes (H=48), 4-byte aligned */
+} NnueAcc;
+
+engine/nnue.c:286-316
+{
+    uint8_t w_xor = prev->w_xor;
+    const int32_t *wf = W0_PTR(cur->mv_pc, cur->mv_from ^ w_xor);
+    const int32_t *wt = W0_PTR(cur->mv_to_pc, cur->mv_to ^ w_xor);
+    int j;
+
+    if (cur->cap_pc == PC_EMPTY) {
+#ifdef __m68k__
+        nnue_upd_quiet_m68k(cur->w, prev->w, wf, wt);
+#else
+        for (j = 0; j < NNUE_H2; j++) cur->w[j] = prev->w[j] - wf[j] + wt[j];
+#endif
+        if (cur->rk_pc != PC_EMPTY) {
+            const int32_t *wrf = W0_PTR(cur->rk_pc, cur->rk_from ^ w_xor);
+            const int32_t *wrt = W0_PTR(cur->rk_pc, cur->rk_to ^ w_xor);
+            for (j = 0; j < NNUE_H2; j++) cur->w[j] = cur->w[j] - wrf[j] + wrt[j];
+        }
+    } else {
+        const int32_t *wc = W0_PTR(cur->cap_pc, cur->cap_sq ^ w_xor);
+#ifdef __m68k__
+        nnue_upd_cap_m68k(cur->w, prev->w, wf, wt, wc);
+#else
+        for (j = 0; j < NNUE_H2; j++) cur->w[j] = prev->w[j] - wf[j] + wt[j] - wc[j];
+#endif
+    }
+    cur->w_xor   = w_xor;
+    cur->dirty_w = 0;
+}
+
+static inline void apply_step_b(const NnueAcc *prev, NnueAcc *cur)
+{
+
+engine/nnue.c:350-376
+    nnue_refresh_white(b, cur);
+    w_xor = cur->w_xor;
+    for (k = cur; k > p; k--) {
+        NnueAcc *prev = k - 1;
+        const int32_t *wf = W0_PTR(k->mv_pc, k->mv_from ^ w_xor);
+        const int32_t *wt = W0_PTR(k->mv_to_pc, k->mv_to ^ w_xor);
+        int j;
+        if (k->cap_pc == PC_EMPTY) {
+            for (j = 0; j < NNUE_H2; j++) prev->w[j] = k->w[j] - wt[j] + wf[j];
+            if (k->rk_pc != PC_EMPTY) {
+                const int32_t *wrf = W0_PTR(k->rk_pc, k->rk_from ^ w_xor);
+                const int32_t *wrt = W0_PTR(k->rk_pc, k->rk_to ^ w_xor);
+                for (j = 0; j < NNUE_H2; j++) prev->w[j] = prev->w[j] - wrt[j] + wrf[j];
+            }
+        } else {
+            const int32_t *wc = W0_PTR(k->cap_pc, k->cap_sq ^ w_xor);
+            for (j = 0; j < NNUE_H2; j++) prev->w[j] = k->w[j] - wt[j] + wf[j] + wc[j];
+        }
+        prev->w_xor   = w_xor;
+        prev->dirty_w = 0;
+    }
+}
+
+/* Cold path (~0.2%): inverse backfill Black perspective from cur back down to crossing slot p */
+static void backfill_black(const Board *b, NnueAcc *p, NnueAcc *cur)
+{
+    NnueAcc *k;
+
+engine/nnue.c:407-455
+NNUE_NOINLINE const NnueAcc *nnue_sync_slow(const Board *b)
+{
+    NnueAcc *cur = b->acc;
+
+    if (!cur) {
+        nnue_refresh_slot(b, &g_nnue_acc[0]);
+        return &g_nnue_acc[0];
+    }
+
+#ifdef __m68k__
+    if (cur->dirty_w == 1 && cur->dirty_b == 1) {
+        NnueAcc *p = cur;
+        while (p > g_nnue_acc && p->dirty_w == 1 && p->dirty_b == 1 && p->rk_pc == PC_EMPTY) {
+            p--;
+        }
+        if ((p->dirty_w | p->dirty_b) == 0) {
+            NnueAcc *k;
+            for (k = p + 1; k <= cur; k++) {
+                nnue_apply_both_m68k(k - 1, k);
+            }
+            return cur;
+        }
+    }
+#endif
+
+    if (cur->dirty_w) {
+        NnueAcc *p = cur;
+        while (p > g_nnue_acc && p->dirty_w == 1) p--;
+        if (p->dirty_w == 0) {
+            NnueAcc *k;
+            for (k = p + 1; k <= cur; k++) apply_step_w(k - 1, k);
+        } else {
+            backfill_white(b, p, cur);
+        }
+    }
+
+    if (cur->dirty_b) {
+        NnueAcc *p = cur;
+        while (p > g_nnue_acc && p->dirty_b == 1) p--;
+        if (p->dirty_b == 0) {
+            NnueAcc *k;
+            for (k = p + 1; k <= cur; k++) apply_step_b(k - 1, k);
+        } else {
+            backfill_black(b, p, cur);
+        }
+    }
+
+    return cur;
+}
+
+engine/board.c:785-801
+    if (b->acc) {
+        NnueAcc *acc = ++b->acc;
+        if (pt == PT_KING && ((from ^ to) & 4)) {
+            acc->dirty_w = (us == WHITE) ? 2u : 1u;
+            acc->dirty_b = (us == BLACK) ? 2u : 1u;
+        } else {
+            acc->dirty_w = 1u;
+            acc->dirty_b = 1u;
+        }
+        acc->mv_pc    = pc;
+        acc->mv_from  = (uint8_t)from;
+        acc->mv_to_pc = pc;
+        acc->mv_to    = (uint8_t)to;
+        acc->cap_pc   = PC_EMPTY;
+        acc->rk_pc    = PC_EMPTY;
+    }
+
+
+engine/board.c:938-940
+    b->ply--;
+    if (b->acc) b->acc--;
+    b->side      = us;
+
+engine/eval.c:319-338
+        uint16_t k16 = (uint16_t)(b->hash_hi | 1u);
+        ee = &g_eval_tt[b->hash & EVAL_TT_MASK];
+        if (ee->key16 == k16) {
+            return (Score)ee->score;
+        }
+
+        /* 2. 68K-NNUE evaluation (SWAR-32 lazy accumulator + zero-multiply SCReLU RAM-LUT) */
+        sc = nnue_eval_board(b);
+
+        /* 3. Cold-path endgame scaling (phase <= 6 only) */
+        if (b->phase <= 6) {
+            int32_t sc_w = (b->side == WHITE) ? (int32_t)sc : -(int32_t)sc;
+            sc_w = apply_endgame_scaling(b, sc_w, (int)b->phase);
+            sc = (b->side == WHITE) ? (Score)sc_w : (Score)(-sc_w);
+        }
+
+        ee->key16 = k16;
+        ee->score = (int16_t)sc;
+        return sc;
+    }
+
+mac/m68k_hot.S:1271-1275
+| Score eval_position(const Board *b)
+| Pure MC68000 fast path for middlegame/opening (phase > 6, ~85% of all evals!):
+|   - Cache HIT (~40%): ZERO callee-saved regs pushed (~65 cycles total!)
+|   - Cache MISS: inline dirty check -> nnue_apply_both_m68k -> nnue_eval_m68k -> store cache!
+|   - Endgame (phase <= 6): tail-jumps to eval_position_eg_c(b) (KPK + pawnless + scaling).
+
+Return one design or PASS, under 550 words. Specify work removed or
+error reduced, old-to-new state relation, exact expressions and all affected
+sites, validity and restoration, overhead even on misses, a simpler rival,
+a counterexample to a partial edit, a prediction and a test that could
+kill the design. Give enough detail to implement without inventing a rule.

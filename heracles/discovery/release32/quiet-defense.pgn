@@ -1,0 +1,16 @@
+[Event "Heracles 3.2 historical analysis, row 475"]
+[Site "Local analysis"]
+[Date "????.??.??"]
+[Round "-"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[SetUp "1"]
+[FEN "4rrk1/6p1/6P1/p1bP1p1R/PpPp4/1P1Pp1B1/6K1/4R3 b - - 0 1"]
+
+{Illustrative continuations only. White's g6 pawn controls f7.}
+1... Rf6 {Both reference engines preferred this quiet move.}
+(1... f4 {Heracles 3.2's choice, attacking the bishop.}
+2. Reh1 fxg3 {Taking the bishop here allows mate. The capture is optional.}
+3. Rh8#)
+2. Reh1 Rxg6 {Taking the pawn gives the king an escape.} 3. Rh8+ Kf7 *

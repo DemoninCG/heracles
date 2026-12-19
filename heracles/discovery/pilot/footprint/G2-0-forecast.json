@@ -1,0 +1,54 @@
+{
+  "input": "Predict net work saved by a chess search policy on 96 new middlegame\nhistories. Objective: total counts to deepest iteration BOTH original\nand new policy finished per target, after estimated extra instruction\ncost, relative to original, higher % saved better. Separate warm-up two\nplies earlier, force both supplied moves. Each policy has the same 128\nKiB directory indexed by physical transposition-table slot except the\ncost-free original. On an otherwise rejected direct score cutoff,\nrequire equal clock and matching histories at all distances relevant\nto a stored draw proof. Four exact predecessor keys fit. Filtering for\npossible blockers saves space but costs work. Same-turn plans can omit\nthe shared played prefix when anchored at the same ply. All plans pass\nthe safety audit. All charges below are included, 14,000 clocks/count.\n\n96 design targets sampled the same way. Forecast credits the union of\ncompleted subtrees skipped on the original tree, less all overhead.\nTaking a cached selective result can change later pruning, ordering,\ntable entries and moves. A contradiction means the fresh search and\ncached score are on different sides of the window. It need not be a\nmistake. Predict search work only, not game points.\nID: policy | original-tree offers, contradictions, overhead %, forecast net %\np7: all speculative predecessors, same turn only | 9538 1130 0.273 1.219\np3: only possible speculative blockers, same turn only | 15669 2044 0.365 1.401\np1: original, no new permission or cost | 0 0 0 0\np9: all known predecessors, can reuse from previous turn | 7651 896 0.255 0.850\np5: only possible blockers, can reuse from previous turn | 14865 1841 0.371 1.081",
+  "ids": {
+    "p7": "B",
+    "p3": "J",
+    "p1": "G",
+    "p9": "H",
+    "p5": "P"
+  },
+  "question": "Choose the ID with the largest expected realized net percentage saving on 96 new histories.",
+  "response": {
+    "arm": "G2",
+    "request_sha": "a3466b15e0b24edf8658d59af4f54516c19fcc1d26c0c96d3e8f9643b74ca1d4",
+    "input_bytes": 2077,
+    "started": "2026-12-17T06:54:55.479670+00:00",
+    "answer": {
+      "type": "choice",
+      "name": "pick",
+      "choice": "p3",
+      "probabilities": [
+        {
+          "value": "p7",
+          "probability": 0.3154703125752162
+        },
+        {
+          "value": "p3",
+          "probability": 0.42379249980297856
+        },
+        {
+          "value": "p1",
+          "probability": 0.031003413496791837
+        },
+        {
+          "value": "p9",
+          "probability": 0.10394617695578
+        },
+        {
+          "value": "p5",
+          "probability": 0.1257875971692334
+        }
+      ],
+      "confidence": 0.42379249980297856
+    },
+    "usd": 5.44e-05,
+    "tokens": {
+      "input": 544,
+      "output": 0
+    },
+    "served": "google/gemini-decision-2-20261215",
+    "provider": "Google AI Studio",
+    "text": "p3",
+    "seconds": 0.76
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "results": {
+    "d03-ref": {
+      "application": "0db31d8defe065e56cd9fecf4bd7772cf8882cdc25f83bd7c0e968f47ca296dc",
+      "lab": "81394d6c75af9e28614492c6078ef4a65b2a45d7a02bf95b656c4c0bd4c988b1",
+      "kernel": {
+        "bytes": 142,
+        "refs": [
+          [
+            38,
+            "SQ64_HI_OFF",
+            0
+          ],
+          [
+            44,
+            "SQ64_LO_OFF",
+            0
+          ]
+        ],
+        "normalized": "600f6274a0673eda2206d5edf5d47eb1f8efbee9c9179d14f205f388631b3194"
+      },
+      "raw_keys": 24576,
+      "normal": 1068,
+      "fallback": null
+    },
+    "d15-C": {
+      "application": "2a149906351bf2b90a84503e1ef4a24ac1fa0715675a91fcc653fc1bbab9973a",
+      "lab": "cf45bd65ebdeeae9535715c0faf84c0ee204aac0b5caa8e76081f602f9b8a319",
+      "kernel": {
+        "bytes": 152,
+        "refs": [
+          [
+            38,
+            "SQ64_HI_OFF",
+            0
+          ],
+          [
+            44,
+            "SQ64_LO_OFF",
+            0
+          ]
+        ],
+        "normalized": "44e46588ee456d765158fec457c272fc03e6a5a0adece50a9a259f7008a08858"
+      },
+      "raw_keys": 24576,
+      "normal": 1068,
+      "fallback": null
+    },
+    "d15-W2": {
+      "application": "3ee2b4b96e9fa8b8ed67c5264cf5b2a91a72dabdfe37f5b0e19337e3d5ec3190",
+      "lab": "eaca2764e6c29bf421cedb10f1f05bffcead994f82cb1eb5e0961f27bca1a1cf",
+      "kernel": {
+        "bytes": 228,
+        "refs": [
+          [
+            38,
+            "quiet_mid",
+            0
+          ],
+          [
+            124,
+            "SQ64_HI_OFF",
+            0
+          ],
+          [
+            130,
+            "SQ64_LO_OFF",
+            0
+          ]
+        ],
+        "normalized": "a422123fe15fa9b44df6cc8894ee690f56204f50396c4c07c7c6a978fb057906"
+      },
+      "raw_keys": 24576,
+      "normal": 1068,
+      "fallback": 1068
+    },
+    "d15-H2": {
+      "application": "954b01a83005d2f54fa13cb75d1f889db1764d3bdc9413a27f9a057b27917b5f",
+      "lab": "e51dbb10514a519675397da61a7ff689a45f77b3828778d54786d4de9bcebaad",
+      "kernel": {
+        "bytes": 152,
+        "refs": [
+          [
+            38,
+            "raw_from",
+            0
+          ],
+          [
+            44,
+            "raw_to",
+            0
+          ]
+        ],
+        "normalized": "c606690a9268e44d0a7e30f77816f5c13965a3e9e9bb771012bc9485f14bead6"
+      },
+      "raw_keys": 24576,
+      "normal": 1068,
+      "fallback": null
+    },
+    "d15-J2": {
+      "application": "0f00a01de1ecb374c47e485cdbfa1480c14c2d55096d2a2670f7d08c76b08cee",
+      "lab": "7066b49c76e51a87fe54978b2126e556f864ecc98e6bd2c2766de8a9950c1fbf",
+      "kernel": {
+        "bytes": 240,
+        "refs": [
+          [
+            38,
+            "quiet_mid",
+            0
+          ],
+          [
+            136,
+            "SQ64_HI_OFF",
+            0
+          ],
+          [
+            142,
+            "SQ64_LO_OFF",
+            0
+          ]
+        ],
+        "normalized": "703e47a89121943ca5300ae1ece8bb92bb860ff8e97b1e54f13972d9cf8398bf"
+      },
+      "raw_keys": 24576,
+      "normal": 1068,
+      "fallback": 1068
+    }
+  },
+  "files": {
+    "partition_check.h": "6b1a4b0c1108d6b8c893194c38b59b3636b31ae47f483e171dbe9485456b0ac7",
+    "partition_check.py": "1dc8a5ec4509712c91de8458f0fe66e9f09f3c6863bdb6c2d2bc46d75c2efa6e"
+  }
+}

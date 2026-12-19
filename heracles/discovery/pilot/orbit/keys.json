@@ -1,0 +1,33 @@
+{
+  "inputs": {
+    "discovery/pilot/orbit.md": "80871086ec1628b8aa0bd96692faf0bf438b0e45929ddd48212ebffc62beca3b",
+    "discovery/orbit_keys.py": "81994dde05cb8937a77c42eb9133e2043f096b992262f84585744e62a86dc79f",
+    "discovery/orbit_keys.h": "d73a1abf1a3b600367ac3f7beff2ebec4023ee9b195c15c93caf6df34302115c",
+    "discovery/pilot/threshold/result.json": "7c768ce6259f2e11d945350fc516e1946ca525c28aeca25d84847afb27f7e514",
+    "discovery/pilot/weft/result.json": "a4bce376eea23880b3e93c55ea24de9fdc368ebed91e08f72fcbcca52eee86b2",
+    "trials/golden/sources.sha256": "8a8c5c8d6a8d216e068c7c15b2a6ca5caa152ef776c23640da97b0c67b24274a"
+  },
+  "checked": {
+    "moves": 58720,
+    "ordered": "1de1cef493dccf856b5aed3856da5f02599065eec7879d5639a4c4dad6aeb100",
+    "bins": [
+      [
+        1816,
+        1811
+      ],
+      [
+        4318,
+        4303
+      ]
+    ],
+    "bytes": 40960,
+    "tables": "c2027b89293e38fae8f013f6d3ba8901bc982011c69b5b9cbac974b186efeb52",
+    "pairs": 3363556,
+    "collisions": 0,
+    "sorted_pairs": "815b377c3c2152c6af9b7ac51b8bf3da78463ef8c58c1361540042c7ed6d3ad7",
+    "masks": 4096
+  },
+  "exe": "c491b3d5b1990004ec9f07ffafcc3b8866c10da741072018dd72d290e4f10c89",
+  "chess": "1.11.2",
+  "seconds": 3.888
+}

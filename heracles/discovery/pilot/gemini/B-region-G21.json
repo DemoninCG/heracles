@@ -1,0 +1,157 @@
+{
+  "calls": [
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible region choices:\np7: Alpha-beta (23.79% PC): prune an extra late quiet when history is weak.\np3: Attack scan (6.00% PC): only test whether the moved piece attacks the opposing king.\np1: Neural readout (11.15% PC): reverse one hot branch and place a rare path out of line.\np9: Move application and undo (15.79% PC combined): inspect saved fields and downstream tests together.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "fde984804cf807d65efab9c1ed101e20e5c2f22c12eb2d450d104a91e528a3a3",
+        "input_bytes": 1022,
+        "started": "2026-12-17T00:54:52.050221+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p9",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.019495986952333424
+            },
+            {
+              "value": "p3",
+              "probability": 0.047134172035869296
+            },
+            {
+              "value": "p1",
+              "probability": 0.27427400862372503
+            },
+            {
+              "value": "p9",
+              "probability": 0.6124484618350301
+            },
+            {
+              "value": "STOP",
+              "probability": 0.04664737055304216
+            }
+          ],
+          "confidence": 0.6124484618350301
+        },
+        "usd": 2.79e-05,
+        "tokens": {
+          "input": 279,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p9",
+        "seconds": 0.643
+      }
+    },
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible region choices:\np7: Alpha-beta (23.79% PC): prune an extra late quiet when history is weak.\np3: Attack scan (6.00% PC): only test whether the moved piece attacks the opposing king.\np1: Neural readout (11.15% PC): reverse one hot branch and place a rare path out of line.\np9: Move application and undo (15.79% PC combined): inspect saved fields and downstream tests together.\nProbe p9: All three search paths recompute child check immediately on legal moves. The called routine already decodes the move and has the board.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "660aadc4c76b20330abbf0ce78c9a0a8cbe0dc7ee098907a7ff3c3b51be00799",
+        "input_bytes": 1152,
+        "started": "2026-12-17T00:54:52.693421+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.04066966776861315
+            },
+            {
+              "value": "p3",
+              "probability": 0.3765781702839972
+            },
+            {
+              "value": "p1",
+              "probability": 0.34048529041837383
+            },
+            {
+              "value": "STOP",
+              "probability": 0.24226687152901585
+            }
+          ],
+          "confidence": 0.3765781702839972
+        },
+        "usd": 3.04e-05,
+        "tokens": {
+          "input": 304,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google",
+        "text": "p3",
+        "seconds": 1.771
+      }
+    },
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible region choices:\np7: Alpha-beta (23.79% PC): prune an extra late quiet when history is weak.\np3: Attack scan (6.00% PC): only test whether the moved piece attacks the opposing king.\np1: Neural readout (11.15% PC): reverse one hot branch and place a rare path out of line.\np9: Move application and undo (15.79% PC combined): inspect saved fields and downstream tests together.\nProbe p9: All three search paths recompute child check immediately on legal moves. The called routine already decodes the move and has the board.\nProbe p3: Uncover a rook by moving a blocker. A discovered check would be reported as quiet.",
+      "legal": [
+        "p3",
+        "p9",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "51014c929db82aec5725974ac3409e096685e7af4f268f61e3a06dc6d1e79228",
+        "input_bytes": 1215,
+        "started": "2026-12-17T00:54:54.464032+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p9",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.01056361832551354
+            },
+            {
+              "value": "p9",
+              "probability": 0.8935361471960878
+            },
+            {
+              "value": "STOP",
+              "probability": 0.09590023447839857
+            }
+          ],
+          "confidence": 0.8935361471960878
+        },
+        "usd": 3.17e-05,
+        "tokens": {
+          "input": 317,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google",
+        "text": "p9",
+        "seconds": 1.204
+      }
+    }
+  ],
+  "seen": [
+    3,
+    2
+  ],
+  "nominee": 3,
+  "status": "ok"
+}

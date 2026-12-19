@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "discovery/stamp_write.py": "8ea3d70ae399e0fd78c81bd7956ae7caf8a5f8d77827288ccae1e85d7b309629",
+    "discovery/pilot/stamp.md": "25bdb42933beb91803dfdc57d7ccc2a616a39d01f7cac6fa2ef1f55801b2934a",
+    "discovery/pilot/relay/result.json": "635b90f5581f2caad589d5d4a83c2d94df91e69cfea3613ba8b31d322968e2b8",
+    "discovery/pilot/balance/Y.json": "da123d0824b67734b607becf4318670c955104aa19b012f18c25fc224f34cfcf",
+    "discovery/round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051",
+    "discovery/audit.py": "e956fec5edf1d800676e921e7111283100c6a4cf072998a944b0456bf994d5c7",
+    "discovery/edge_write.py": "39117fbf93f077ed6fec6df7975cc6f46f5b5b146a7588d4857936f4173fd1ac"
+  },
+  "files": {
+    "F.txt": "05d3d62696ef69ae6ed5a9aed4f51063556e906c8041a6e7b0925f7a9b11d9a6",
+    "LF.json": "97b00794c9723f7c891dc854b2ad82f534afaec132ac7558e605faae52a1ba16",
+    "Lplus.json": "644ecab9ca85f0b5fc17e08265d4646b2d4d5472f7a9202016717531945132c2",
+    "SF.json": "929806160416b1981188cadf0be1e572e663a9e8ae2e52ace0d9bebcc70b3def",
+    "Splus.json": "8e0c2ad27d51d8871ea065f07b1ba69d4d57989ee479eecbbaf9ab000c474958",
+    "manifest.json": "a4b8f418412f1a57071cd438e2232468c20c1f5410900dc568383f5e0d83ca6c",
+    "plus.txt": "ec62291385cde958b464bfc741d23ee719049d6de3729a45f979b1e4773322c3"
+  },
+  "bytes": 10572,
+  "seconds": 366.875,
+  "errors": []
+}

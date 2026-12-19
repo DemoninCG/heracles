@@ -1,0 +1,312 @@
+{
+  "suites": {
+    "ordinary": {
+      "stock": 711148,
+      "D16": 699318,
+      "P": {
+        "ticks": 693957,
+        "vs_stock": {
+          "saved": 17191,
+          "percent": 2.417358974503198,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "vs_D16": {
+          "saved": 5361,
+          "percent": 0.7666040342161935,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "vs_P": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            56,
+            0
+          ]
+        }
+      },
+      "G": {
+        "ticks": 684838,
+        "vs_stock": {
+          "saved": 26310,
+          "percent": 3.6996518305612898,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "vs_D16": {
+          "saved": 14480,
+          "percent": 2.0705887736337405,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "vs_P": {
+          "saved": 9119,
+          "percent": 1.3140583638467513,
+          "signs": [
+            55,
+            0,
+            1
+          ]
+        }
+      },
+      "Q": {
+        "ticks": 682113,
+        "vs_stock": {
+          "saved": 29035,
+          "percent": 4.082835077930333,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "vs_D16": {
+          "saved": 17205,
+          "percent": 2.4602541333127417,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "vs_P": {
+          "saved": 11844,
+          "percent": 1.706733990722768,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        }
+      },
+      "Q_over_G_pp": 0.38966535967900157
+    },
+    "late": {
+      "stock": 957173,
+      "D16": 941820,
+      "P": {
+        "ticks": 937229,
+        "vs_stock": {
+          "saved": 19944,
+          "percent": 2.0836358735568177,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        },
+        "vs_D16": {
+          "saved": 4591,
+          "percent": 0.4874604489180523,
+          "signs": [
+            81,
+            15,
+            0
+          ]
+        },
+        "vs_P": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            96,
+            0
+          ]
+        }
+      },
+      "G": {
+        "ticks": 931409,
+        "vs_stock": {
+          "saved": 25764,
+          "percent": 2.6916764263095594,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        },
+        "vs_D16": {
+          "saved": 10411,
+          "percent": 1.1054129239132744,
+          "signs": [
+            80,
+            15,
+            1
+          ]
+        },
+        "vs_P": {
+          "saved": 5820,
+          "percent": 0.620979504475427,
+          "signs": [
+            77,
+            14,
+            5
+          ]
+        }
+      },
+      "Q": {
+        "ticks": 926376,
+        "vs_stock": {
+          "saved": 30797,
+          "percent": 3.2174956878223684,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        },
+        "vs_D16": {
+          "saved": 15444,
+          "percent": 1.6398037841625788,
+          "signs": [
+            80,
+            15,
+            1
+          ]
+        },
+        "vs_P": {
+          "saved": 10853,
+          "percent": 1.1579880690845035,
+          "signs": [
+            80,
+            14,
+            2
+          ]
+        }
+      },
+      "Q_over_G_pp": 0.5343908602493045
+    },
+    "transfer": {
+      "stock": 757513,
+      "D16": 744615,
+      "P": {
+        "ticks": 738867,
+        "vs_stock": {
+          "saved": 18646,
+          "percent": 2.4614759086642737,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "vs_D16": {
+          "saved": 5748,
+          "percent": 0.7719425474909852,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        },
+        "vs_P": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            96,
+            0
+          ]
+        }
+      },
+      "G": {
+        "ticks": 729564,
+        "vs_stock": {
+          "saved": 27949,
+          "percent": 3.689573644280692,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "vs_D16": {
+          "saved": 15051,
+          "percent": 2.0213130275377207,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "vs_P": {
+          "saved": 9303,
+          "percent": 1.259089930934796,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        }
+      },
+      "Q": {
+        "ticks": 726134,
+        "vs_stock": {
+          "saved": 31379,
+          "percent": 4.142371154026399,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "vs_D16": {
+          "saved": 18481,
+          "percent": 2.481953761339753,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "vs_P": {
+          "saved": 12733,
+          "percent": 1.7233142094585359,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        }
+      },
+      "Q_over_G_pp": 0.4606407338020319
+    }
+  },
+  "keep_inverse": true,
+  "use_bank": true,
+  "candidate": "Q",
+  "evidence": {
+    "P.json": "c9e85d00ab51636f0710e2a01d8c75f0770e322dd9f23d46fcbfee8801e6dc95",
+    "P-audit.json": "0ee3992dc7dcb9f561c2cd1bd8dd0b32deb97c181cfad04975ba855fdaa5f324",
+    "P-jit.json": "c6ca19d28147483a0ecb20f35f8700c139741d2805d511170e79eb1700669d56",
+    "P-jit-second.json": "ca0f6a34c0d653255a9d3012e508557c316ca71d2929e180712aec8b554e8189",
+    "G.json": "1ad26941ae6b28109b003e6905768f13a7a1188f3f5347def7592854c89b5633",
+    "G-audit.json": "e0522c0aa26e3796bfc5f8cef483f035b1eac90021d546459816dc2151b01ee7",
+    "G-jit.json": "5179e195c95728e04832e3de72de47db0494b7a36edf8337ba370bf1b8e69773",
+    "G-jit-second.json": "e9764900d855a6ab994f6f46d09cc593d79e808879a29226a98452f48501f27a",
+    "Q.json": "ea5e79fab527dac498f764c25982b1898bdebc0253257c3d5a99fdfa222d236d",
+    "Q-audit.json": "715fa5cfdf78cad21593722404fa237edf03164965568c6eb13fade764b98b15",
+    "Q-jit.json": "d4adf2ada13b5f8d829beafb575c22b9ff403b0b4d017c9ee0cbcd7563acf463",
+    "Q-jit-second.json": "5884469253a38efd18a6ac898f77f3e24b4420bb4d494b9adca0039670c6c932",
+    "combined.json": "ebcd5951203f02b2e063545cdd38aced13106dd54789968b0e1976500ee04f60",
+    "combined-jit.json": "8667cc1e85de32c5b58267372a9ef8d4abaf2a9950b7e3797f10058c3b0af0a8",
+    "combined-transfer.json": "2a6186c8ffc10dffd8d7b161b7ae28e3b5eac57f0526f4a234c282dd8606ce90",
+    "ref-jit.json": "ada6990639faee0a03b47bc8b54cb1814a87222fb8af2a5ae0ff7b586eaaec1d",
+    "package-transfer.json": "7a7922b65be3dcbebbb2985ea73504b0ab48d20ab4cfce501149ba88e86aa21c",
+    "edge_result.py": "31d4ef8890347b6b58b407da6c4ff290865600d79b6bccfa431ea0892f1bc8bd"
+  }
+}

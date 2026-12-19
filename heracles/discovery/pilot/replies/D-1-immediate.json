@@ -1,0 +1,59 @@
+{
+  "input": "Predict the best chess search policy for a new block of 128 roots.\nAt a shallow zero-window node (depth 1 or 2) we are about to discard the\nremaining ordinary quiet moves. An earlier sibling was actually refuted\nby a capture. Its target still holds our knight, bishop, rook or queen\nafter undo. The attack might depend on the sibling. We may try one move\nfrom this suffix or do nothing. Targeted rules use highest history; attack\nshapes from the new square ignore blockers. No fallback. Require static\nexchange >= 0 and legality. Test the child at normal depth in isolation.\nCount only NEW cutoffs (stock parent finished below beta). Then verify\nthose moves two plies deeper, no transposition table and no pruning or\nreductions at the first opponent node. Each new cutoff worth +100 if it\nsurvives verification, -100 otherwise (including timeout). Subtract the\nnormal trial counts for all attempts. Do nothing = zero. Maximize this\nnet, not the number of cutoffs. Deeper verification cost is for research\nonly. Design block: 128 roots, 8792784 search counts, 21068 opportunities.\nID: rule | attempts legal checks normal_trial_counts new_cutoffs\np7: move the victim | 19829 11289 260 27835 700\np3: attack the capturer's origin | 19513 10677 424 26225 348\np1: threaten enemy king | 16706 8427 1229 26667 493\np9: cover the victim | 18504 13092 75 29814 268\np5: do nothing | 0 0 0 0 0\np4: first rejected quiet | 21068 14069 218 32487 331",
+  "ids": {
+    "p7": "E",
+    "p3": "X",
+    "p1": "K",
+    "p9": "D",
+    "p5": "",
+    "p4": "F"
+  },
+  "question": "Choose one ID for highest expected net on the new roots with two extra plies of verification.",
+  "response": {
+    "arm": "D",
+    "request_sha": "a6e73821dc84f38df2f5aa6b2be60c1f683036a6ba4848264703b427d7972a25",
+    "input_bytes": 1834,
+    "started": "2026-12-17T03:34:38.771073+00:00",
+    "answer": {
+      "type": "choice",
+      "name": "pick",
+      "choice": "p7",
+      "probabilities": [
+        {
+          "value": "p7",
+          "probability": 0.49
+        },
+        {
+          "value": "p3",
+          "probability": 0.03
+        },
+        {
+          "value": "p1",
+          "probability": 0.28
+        },
+        {
+          "value": "p9",
+          "probability": 0.07
+        },
+        {
+          "value": "p5",
+          "probability": 0.05
+        },
+        {
+          "value": "p4",
+          "probability": 0.08
+        }
+      ],
+      "confidence": 0.39
+    },
+    "usd": 0,
+    "tokens": {
+      "input": 803,
+      "output": 66
+    },
+    "served": "jev-1.13-free",
+    "provider": null,
+    "text": "p7",
+    "seconds": 0.399
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "started": "2026-12-17T03:00:39.908159+00:00",
+  "note": "D24. Price exception sets. See islands.md.",
+  "files": {
+    "attack_check.py": "73846c87690d4a13095075f53912f307d07fc83b8d5c48424a9405b8eb83d551",
+    "attack_route.py": "83adc9eccd7028127a49eb70d2a1f03cbf18d01ea8d2519bd9c02cafd93d2f02",
+    "attacks.py": "ad70973567b7b7eee8599df1b6c29ca10136aa51685bb317c333eb0d401eaf33",
+    "audit.py": "e956fec5edf1d800676e921e7111283100c6a4cf072998a944b0456bf994d5c7",
+    "calibrate.py": "6ed27d1b9f78d13eb81957eed8d8bc5b9b89f1d8c59f3668bbe413f2c69cbda2",
+    "capacity.py": "fceea821180e056f89c308664d9185eff52e42c02d556d19f9ce41ad8d36db43",
+    "capacity_data.py": "01c817eb3ef7ecd78d7d2113877e065bfeee93a6027d5d76fbf26c0d3aa1bc47",
+    "capacity_score.py": "41d139242d427796a9314ea6e3bfca2b169ac7af42a219e0d8701e9b71a89c34",
+    "census.py": "35251a41ff28e454b6fd4255ec436da57a05430c42c61ea9976b33232bcb6560",
+    "checklayouts.py": "6ee542a518e2100190cab8290eac48f897e433003634f0eec2346c093be9c309",
+    "choose.py": "a7a7e48b7ca1bfa7f987fd1c9e994ecc754b5a9602ecb5edc775b5388fc706ca",
+    "clock_score.py": "ce03c7cb1364633b0299f15c5f2a4311fbdc3e4e2cb99b92aa02453a248d3372",
+    "combined.py": "48e631c7f0fa6e062038fb592279192ea1372e1fa513f3754fb50853ddef153c",
+    "diversity.py": "32513ee5a5782ca9ab8ee6ad93eba6544680aa1cfeb536028fe948cb56d28c4c",
+    "domain.py": "31ef4cb6a386a489a99dddb85a0ac0a1ef05b95b499a3c30467e1b445fd66e25",
+    "fidelity.py": "adc7fab902cccc1a0cf20926b68ebc3416ffc0b7f8899dd3fb065b34d09eacbc",
+    "field.py": "73cbf6a6442f2e70f5b6c7de5448e3c2359b5f1c4029265f1e54cbb7134f7169",
+    "history.py": "970cff1a5e4e94b9957979103d82d6281f53e81ee1e82bafcba931f112f55569",
+    "hotpick.py": "af985b04f592dbea7e8177477e92b7c63ee730993a04010a45d78bde0de704f3",
+    "island_authors.py": "8824889998b748eb2dcfd14b5f86b0a6bd1bb62e09278c0a470f96e74920c904",
+    "islands.py": "61cbf0e0138f5e1107365d8872ece5e3c6bbf09d60876976b2a0e0650e66b74e",
+    "layouts.py": "66e8b173dd810657654766bf97aa2499b30fafaa773131b8b064ec37c81bf2af",
+    "longrun.py": "c8961b0265b93ba0a47865940679479031dd1e79974db768a01213e8fb59e841",
+    "mining.py": "aa5cde659bb2d186dc875b6cee046cdce3cbb2aac387a09788832be87cf38ce6",
+    "owner.py": "f23708162300534d83065f115c1a24f7969ced58f7b8c286c32103e900e9508d",
+    "package.py": "88613c8810041db1fc4ef3d07c5fe112a279946218237ea16365c8c16d047d30",
+    "packets.py": "7f54ee7348e98ffff46c3bbb8194d153d1d7de26418a9a7e9d724e93e95da221",
+    "partition.py": "229f7b98076dfc4deb3203e23bb9697d4fd559245500daa2370b25e74756de75",
+    "partition_check.py": "1dc8a5ec4509712c91de8458f0fe66e9f09f3c6863bdb6c2d2bc46d75c2efa6e",
+    "picker.py": "8f4f6b345d30ba539671428caf603f0b3d68cb7bcfe44f508b182385c51f3108",
+    "ports.py": "31660210a3d992f710ff507e2e7c137dcf3462291c299dc61527d6170e72693e",
+    "price.py": "08ed8be60e7d51502015ec2198cbc580b688c5ed4429e72e7b4ccd45371853f5",
+    "recheck.py": "6287eb2ea7ff926b07823566958a3662263c4ed2a58a0f43f052f8ff8d2fa16e",
+    "refusals.py": "6714ecd97808b53e3d799b9c2318045388483916fa916b1e0f621346eae4e140",
+    "repair.py": "2ae3e3bd0738bdab3854875885f19fa0c50dc510796f429cd2dfd5bbd98a7d55",
+    "replicate.py": "ddb535f0bf12a35bbbf0c06b624d6ff374e83290a4b85112b4958bfbb1ad9655",
+    "resume.py": "e10bc10582b5a39e007f5c0c2efbb4654b09876919c165a06f698a4ef1f468d3",
+    "review.py": "46c406af3f9e717014c97ea0e07b9970763d672863f9f73a1cddf78bb37eb969",
+    "round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051",
+    "score.py": "35d8d2d041c4d885ec3ed27846315c8e010bd40c2b661285e4326b90df61019e",
+    "slates.py": "407c170e8da45c1863d390e74861f98d6122279797380d01f8759fd58f4d9e8d",
+    "synthesis.py": "98111b69e58d19f30ea9af4a2de87cd67de20929837c3ff9a826c388d3c838bb",
+    "tail.py": "7365877046e2ef2affcdc5039d4ebea57a07ef90cd11a1c54d75f3900f103724",
+    "tail_check.py": "f20e1d917879fc8ba275e9fb4ec78eb63221efbc46e94e2a1132ec89a3994010",
+    "tickets.py": "38c7f4623388f4faca104de5a48597f50cc9d342b356f10ac410c60ba82cef3f",
+    "timed.py": "5b997a5a168ed2be6f98e0abc0447f51605b7194c5259f971206543f1426604f",
+    "timing.py": "62b857a93a7c5a85920bc127d780ac876f40f3ba3e7ac71764a02c5d4a6fe624",
+    "transaction.py": "36bc01fa438a2c09ee48d337a5d74917a82a01469ac189e0eea733f0ae575a43",
+    "transitions.py": "9a24874b87a8d28a1fe4c957e5cc9a0b09946308a1279d3dbb40674ab6c28fe7",
+    "visibility.py": "81af26f9b28bf267a915f7ccc8ce9ce78b3d4407dedfe9798854d73a63d42dbe"
+  },
+  "models": {
+    "S": {
+      "providerID": "openai",
+      "id": "gpt-6.2-sol",
+      "variant": "medium"
+    },
+    "L": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "D": {
+      "providerID": "opencode",
+      "id": "jev-1.13-free"
+    },
+    "G2": {
+      "providerID": "openrouter",
+      "id": "google/gemini-decision-2"
+    }
+  },
+  "inputs": {
+    "prompts": {
+      "base": "259c23f9b6486c5b6be67c790fa0aaf23f2abc2608fc833a98630f298b78256f",
+      "table": "4b2bfec5bd3c1adbe1f5c26b60ce7e369aac23adda97e1796ec163a395a32268"
+    },
+    "jobs": [
+      [
+        "S-base",
+        "S",
+        "base"
+      ],
+      [
+        "L-table",
+        "L",
+        "table"
+      ],
+      [
+        "S-table",
+        "S",
+        "table"
+      ],
+      [
+        "L-base",
+        "L",
+        "base"
+      ]
+    ]
+  },
+  "client": "opencode v2.2.6"
+}

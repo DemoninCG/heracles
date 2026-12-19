@@ -1,0 +1,62 @@
+{
+  "nomination": "7c1ba0d78e8aa23c947900de60266fd934a5c2744dc7c3afaa7e8fac65ac0824",
+  "interp": "6b429f885cc33a40fd28f1f3d198aee0acd3264e4bff1b34e05f7407afecec7b",
+  "suites": {
+    "ordinary": {
+      "ticks": 682115,
+      "vs_jit": {
+        "saved": -2,
+        "percent": -0.00029320655082075843,
+        "signs": [
+          0,
+          54,
+          2
+        ]
+      },
+      "vs_D16": {
+        "saved": 17201,
+        "percent": 2.4596891820006976,
+        "signs": [
+          56,
+          0,
+          0
+        ]
+      }
+    },
+    "late": {
+      "ticks": 926378,
+      "vs_jit": {
+        "saved": -2,
+        "percent": -0.00021589505773033843,
+        "signs": [
+          1,
+          92,
+          3
+        ]
+      },
+      "vs_D16": {
+        "saved": 15442,
+        "percent": 1.639591429360175,
+        "signs": [
+          80,
+          14,
+          2
+        ]
+      }
+    },
+    "transfer": {
+      "ticks": 726135,
+      "vs_jit": {
+        "saved": -1,
+        "percent": -0.00013771562824492449,
+        "signs": [
+          0,
+          95,
+          1
+        ]
+      }
+    }
+  },
+  "retain": true,
+  "development": "d28-Q"
+}

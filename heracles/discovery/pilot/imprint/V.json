@@ -1,0 +1,28 @@
+{
+  "name": "d56-V",
+  "uci": "970b4769ab435f82c58eb480d65a3a0cc9eb9f20feff57a4f1646ca7090cac5c",
+  "disk": "cbd0c4a7e1569d41385fac66503356fe9992c7a7e4f2af14d3754ee0fee3dd9e",
+  "free": 5120,
+  "application": "21565a9b03cbda0a116cb3f407fc4bec4c99e6c75beab5d69ca1f7853fbef4e0",
+  "elf": "5616e3259a0aaad789faea198a52ed25ea81b2f71b988d771982f8956baebdaa",
+  "asm": "1ecf84b5d0d0b0014c381ccb8eaf73a9b0e35fdb0c07ba2d83b1e028076e5aca",
+  "header": "cdb596dbee08ee59b452f49c1a29a15f06468c5cb095c113318fc051a5515deb",
+  "inputs": {
+    "discovery/pilot/imprint.md": "877f4564413bda25ee28d0f19b5ef064beeec37e6df8e66caf6d5c8570afcdca",
+    "discovery/pilot/stamp/result.json": "6b370a92502bedd652087fdd617cddb07017193f755fb5cbf9a88f36c99f1b29",
+    "discovery/imprint_build.py": "8f5e19062686cade6258011dadeba4f490d8050615f3c7daa082bbf02a0bf7e3",
+    "discovery/imprint.S": "ff01de5264990de275e174bb58d125aebbaca064b5b7654b5c10366068c161d1",
+    "discovery/balance_build.py": "b06b48f2ef14120daf3763abe8ede9dda18e1d949a2996275f342896a1042600",
+    "discovery/census.py": "35251a41ff28e454b6fd4255ec436da57a05430c42c61ea9976b33232bcb6560",
+    "discovery/pilot/balance/Y.json": "da123d0824b67734b607becf4318670c955104aa19b012f18c25fc224f34cfcf",
+    "trials/build.py": "c651723a9eeef1326699e8b5c6fb33f410e54b0874a432c74366c84c6598b95c"
+  },
+  "slot": "V",
+  "changes": {
+    "heracles/engine/search.c": "fd5c3934d8e256326acd2ff91406ab8855d81f2669d8c3907d7b550d438b3602",
+    "heracles/engine/tt.c": "6f406d5d0c30d48f08b32427097fd9c4fd3c4e8dbd72b83a8df1cfcb26653402",
+    "heracles/mac/m68k_hot.S": "1ecf84b5d0d0b0014c381ccb8eaf73a9b0e35fdb0c07ba2d83b1e028076e5aca"
+  },
+  "parent": "e0dbf520c7d57567b4570178d57d9c1cc3ee1ec55f54394c869cca459c87044b",
+  "seconds": 6.557
+}

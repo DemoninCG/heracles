@@ -1,0 +1,151 @@
+{
+  "calls": [
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible region choices:\np7: Neural readout (11.15% PC): reverse one hot branch and place a rare path out of line.\np3: Move application and undo (15.79% PC combined): inspect saved fields and downstream tests together.\np1: Alpha-beta (23.79% PC): prune an extra late quiet when history is weak.\np9: Attack scan (6.00% PC): only test whether the moved piece attacks the opposing king.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "D",
+        "request_sha": "65e4ca946de6ae877930367d2dd372773ed9d7151e6c8c814bb73d23282dbbd7",
+        "input_bytes": 1009,
+        "started": "2026-12-17T00:50:05.593489+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.06
+            },
+            {
+              "value": "p3",
+              "probability": 0.51
+            },
+            {
+              "value": "p1",
+              "probability": 0.29
+            },
+            {
+              "value": "p9",
+              "probability": 0.08
+            },
+            {
+              "value": "STOP",
+              "probability": 0.06
+            }
+          ],
+          "confidence": 0.39
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 495,
+          "output": 57
+        },
+        "text": "p3",
+        "seconds": 0.515
+      }
+    },
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible region choices:\np7: Neural readout (11.15% PC): reverse one hot branch and place a rare path out of line.\np3: Move application and undo (15.79% PC combined): inspect saved fields and downstream tests together.\np1: Alpha-beta (23.79% PC): prune an extra late quiet when history is weak.\np9: Attack scan (6.00% PC): only test whether the moved piece attacks the opposing king.\nProbe p3: All three search paths recompute child check immediately on legal moves. The called routine already decodes the move and has the board.",
+      "legal": [
+        "p7",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "D",
+        "request_sha": "5a74a088bbaac5f3ddb34f8b0e82c153997459c8ffd6ad959beb59718528b044",
+        "input_bytes": 1139,
+        "started": "2026-12-17T00:50:06.108114+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p1",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.18
+            },
+            {
+              "value": "p1",
+              "probability": 0.43
+            },
+            {
+              "value": "p9",
+              "probability": 0.22
+            },
+            {
+              "value": "STOP",
+              "probability": 0.17
+            }
+          ],
+          "confidence": 0.24
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 519,
+          "output": 49
+        },
+        "text": "p1",
+        "seconds": 0.385
+      }
+    },
+    {
+      "state": "Reduce total search time at identical decisions and counts on a base 68000. Move application must preserve legality, check, list order, history and undo. 68000 helper calls can clobber D0-D2 and A0-A1.\nPossible region choices:\np7: Neural readout (11.15% PC): reverse one hot branch and place a rare path out of line.\np3: Move application and undo (15.79% PC combined): inspect saved fields and downstream tests together.\np1: Alpha-beta (23.79% PC): prune an extra late quiet when history is weak.\np9: Attack scan (6.00% PC): only test whether the moved piece attacks the opposing king.\nProbe p3: All three search paths recompute child check immediately on legal moves. The called routine already decodes the move and has the board.\nProbe p1: This deletes a legal child and changes counted work. No certificate of equivalence.",
+      "legal": [
+        "p3",
+        "p1",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "D",
+        "request_sha": "243b508da9bf5b78f6d974067b3f319848ee6e4466b4e9bc21603676e811a2e0",
+        "input_bytes": 1203,
+        "started": "2026-12-17T00:50:06.493410+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.85
+            },
+            {
+              "value": "p1",
+              "probability": 0
+            },
+            {
+              "value": "STOP",
+              "probability": 0.15
+            }
+          ],
+          "confidence": 0.77
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 531,
+          "output": 41
+        },
+        "text": "p3",
+        "seconds": 0.413
+      }
+    }
+  ],
+  "seen": [
+    3,
+    0
+  ],
+  "nominee": 3,
+  "status": "ok"
+}

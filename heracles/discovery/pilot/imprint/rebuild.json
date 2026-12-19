@@ -1,0 +1,75 @@
+{
+  "inputs": {
+    "discovery/imprint_rebuild.py": "e53bcbfdfba1d980ded2524585114264911def3ab5fe90f63c41908fd41a429d",
+    "discovery/balance_rebuild.py": "f2544b22f5eb9579dcb7c0b99b6aeb9d5d2f732cc3b9bf1a7cc665e3159966c1",
+    "discovery/imprint_build.py": "8f5e19062686cade6258011dadeba4f490d8050615f3c7daa082bbf02a0bf7e3",
+    "discovery/imprint_check.py": "02ab74cf76a09e160bedc80e0b6a13a5d2107096fec977acfab5e70ebe305a55",
+    "discovery/pilot/imprint/nomination.json": "5ac42b30882a35f3f00640670d333512fb8b394f3a80ded392f6fb119eea4a8d",
+    "discovery/pilot/imprint/P.json": "0188e9fe80949e8d742774606e3aeb0da96bed6c07ef405e1f5ac6f08bfeef91",
+    "discovery/pilot/imprint/P-audit.json": "05c8761b7de6252b6dcb892105738da88823a8ef443937991ebdcb1a6a2de161"
+  },
+  "Y": {
+    "inputs": {
+      "discovery/balance_rebuild.py": "f2544b22f5eb9579dcb7c0b99b6aeb9d5d2f732cc3b9bf1a7cc665e3159966c1",
+      "discovery/threshold_rebuild.py": "c82d1b405addd33bf00ebbb7e77492b9d9fc9cbfd42bf3dd9e4616de3413b36b",
+      "discovery/spool_rebuild.py": "f6f4fc826e57ff79eaff43cb82da05b1c25a618e53bf00b0fc592bc3ecf382d6",
+      "discovery/joint_rebuild.py": "addbbde07080026c2dfa517b3506055e9548e6eaa16db522e431ffeefb4e266c",
+      "discovery/edge_rebuild.py": "c5a2110624815f67301d06313806670d0055bf3483f546140fced8fde7bce90f",
+      "discovery/replicate.py": "ddb535f0bf12a35bbbf0c06b624d6ff374e83290a4b85112b4958bfbb1ad9655",
+      "discovery/pilot/balance/nomination.json": "c4814cb0a2d8ed743e1cb437ac0875396ad29c4dba068f082d7d8fe62c684934",
+      "discovery/pilot/balance/Y.json": "da123d0824b67734b607becf4318670c955104aa19b012f18c25fc224f34cfcf",
+      "discovery/pilot/balance/Y-audit.json": "d8196b1c98ecf7cc5f2d5a6dae8129f6bae9e95a706ee60d98160844960c416e"
+    },
+    "G": {
+      "inputs": {
+        "discovery/threshold_rebuild.py": "c82d1b405addd33bf00ebbb7e77492b9d9fc9cbfd42bf3dd9e4616de3413b36b",
+        "discovery/spool_rebuild.py": "f6f4fc826e57ff79eaff43cb82da05b1c25a618e53bf00b0fc592bc3ecf382d6",
+        "discovery/joint_rebuild.py": "addbbde07080026c2dfa517b3506055e9548e6eaa16db522e431ffeefb4e266c",
+        "discovery/edge_rebuild.py": "c5a2110624815f67301d06313806670d0055bf3483f546140fced8fde7bce90f",
+        "discovery/replicate.py": "ddb535f0bf12a35bbbf0c06b624d6ff374e83290a4b85112b4958bfbb1ad9655",
+        "discovery/pilot/threshold/nomination.json": "da5d1566d5a7473608c64bbd1f0bc694f47e64a3615a0902e09ddc3cd8832e10",
+        "discovery/pilot/threshold/wires.json": "346b66488bbe1d5a8bb8247c7448580ad25f326fb9d736aff0d9ba946ec4b340",
+        "discovery/pilot/threshold/G.json": "cb2689cd26f6b165294ec89b6bbd47f44edfe98c7e4d178185c3a4b64bb66053",
+        "discovery/pilot/threshold/G-trace.json": "939a7091870c5172eeff08a6de58f09612bc83e4049e37e1e070943cc8f23220",
+        "discovery/pilot/threshold/G-audit.json": "9c5068d54139b0ae6359a182dd50eb948396938f8349319665812eafb5096c38"
+      },
+      "arm": "G",
+      "application": "9f52b06320ce5abe1970e70fdf64538041fe93fd51300bb8f2fc0c43d7456e21",
+      "uci": "970b4769ab435f82c58eb480d65a3a0cc9eb9f20feff57a4f1646ca7090cac5c",
+      "lab": "b3b8d1767c0caf16e3603c1087a54355cc5c3128fce6019b90d394a2a7130174",
+      "disk": "a003dd95b8f6a62ee03bb43da7fef0db8c379cfe7ac62014041af3653a687fad",
+      "size": 819200,
+      "free": 4608,
+      "seconds": 136.97
+    },
+    "arm": "Y",
+    "application": "e0dbf520c7d57567b4570178d57d9c1cc3ee1ec55f54394c869cca459c87044b",
+    "uci": "970b4769ab435f82c58eb480d65a3a0cc9eb9f20feff57a4f1646ca7090cac5c",
+    "exchange": "54775923b03c6880df89b9a5eb7091b15d0c41d99d0479e4fc64a0c9c402c9e9",
+    "update": "3eb4c74d00a5cfd6fdc219f7ac4390a83f4caf649b2703a2db3e991dcb348379",
+    "free": 5120,
+    "disk": "a5f5a52818cda3c8228dec6db7846fb1d6be8aa4795d437c8520cee1a60c7c04",
+    "size": 819200,
+    "seconds": 172.118
+  },
+  "arm": "P",
+  "application": "85d07a6d349adaeb9e9c5fef73beddeb8e35c106cc4640134cd0b2b46cc81281",
+  "uci": "970b4769ab435f82c58eb480d65a3a0cc9eb9f20feff57a4f1646ca7090cac5c",
+  "writer": "023539ec49445458bd154840798c5cc27d29b6d00aad11623f7b233e561d7436",
+  "update": "45e59e42ab435a0b14d0cbb5b7de54b1784567b3bffc5d7462e94e149d185e99",
+  "tables": [
+    "485022ecb4745dd6b654853c8e2b7b4c392113c055f3a22667b35cc68d00c9e2",
+    "ec110fe57013ef7fdbf1794d1d22e80d4788f900c68a7e7ad81a600d06857af9",
+    "7559a8054d8b517504380b1a6f93a330d064a479492d35d3b626f011390cb400",
+    "c86ac710dff64e7cf81a82d94e3d9bf57f796a69c50b086fcc99a57eefab14cd",
+    "032d869bf0b31ad17f90bdf3d48f93af18c03c7683b985bb73881e7d33b73554",
+    "940930a5ef3c1f04fa2d11e85ab59ac5e15b5204e69242afb1abd31101c51c5d",
+    "b6a90e733786cfd28ca007a61253ae8c3af7abb8347ce76364ad880e4aab3650",
+    "a0b76e4b2772f554dc2e8ef078ee582ec997d569f2e08a2423df58fccc4e94be",
+    "25eafe899e41a0d4a61407113840942721e6076368da77581513325b03c8e817"
+  ],
+  "free": 5120,
+  "disk": "3b6f1a30ea0dd3ee7d8c340eea70f62c037e9bb53a9f39ab333316b87916dfc6",
+  "size": 819200,
+  "seconds": 209.987
+}

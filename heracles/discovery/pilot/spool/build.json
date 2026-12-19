@@ -1,0 +1,32 @@
+{
+  "name": "d37-P",
+  "uci": "d33ad2773cab58bf194446ff967f579c6dde8987b4de5d3327b0b17707637c33",
+  "disk": "f48856dc5ad65b5e6dbbc0d54df6ff36d54ee61956a080fe62874368050971d2",
+  "free": 5120,
+  "application": "8ef83d71f17fcc190872723c68f748931125d1d2e83d47d768c0f81c91866ac8",
+  "elf": "016ea1cefe44fa0475bdc6296321133309d29b3ec1e4c0a798e165ffe7fee411",
+  "asm": "6f4e55a93853ba49005b12dd0e26dcfdb3ac5632f96b9fafd26d53a6f58c1d8d",
+  "header": "cdb596dbee08ee59b452f49c1a29a15f06468c5cb095c113318fc051a5515deb",
+  "inputs": {
+    "discovery/pilot/spool.md": "72a6a7a46285fd367b07b4c69ea3b03f06e89420cff2f112aae17490a53ecbe1",
+    "discovery/pilot/loom/result.json": "dd9373fce4a698963201eb56a438b448e9f05a4f41bbec24002f87aacf4fdfed",
+    "discovery/spool_build.py": "95b83bd1eb894c50038280b63abb7c94c09ca0e6f2e499368929b82fb6f86b4a",
+    "discovery/spool.h": "4512494c70d670c8d75bf727cfc184f11427286468d26cad4026134cfbc07e7c",
+    "discovery/loom_check.py": "06d0998dd041a1dc208aa1a0c9ea34b0f04fed68d998b95d6b65c8abe59ef805",
+    "discovery/edge_boot.h": "7ea8e6eee1dbf072d736ab32136732e49ca006d39713b2ef30c7e6b9256d6bdc",
+    "discovery/joint_build.py": "ae331438bf8e8dc7384ac29c037c0e1ade3acd0e1ebae79418a5a31fb9363ba2",
+    "trials/build.py": "c651723a9eeef1326699e8b5c6fb33f410e54b0874a432c74366c84c6598b95c",
+    "discovery/pilot/joint/J.json": "dd69652ff34ceeb582c8b2b79e7f817dd30ad7eca846bfabe82744890a6fbe61"
+  },
+  "parent": "27706856e7d29600403d1921e9e6f6511a78d7bf030a3ce1771f163de497ad47",
+  "size": {
+    "width": 5230,
+    "directory": 14684,
+    "words": 108380,
+    "bytes": 564592,
+    "spare": 131072
+  },
+  "nnue": "09f24171f9f5aeb033ea1d4296704a1c44b8c3da88052ecea48861d72e6e3f16",
+  "slot": "P",
+  "seconds": 6.58
+}

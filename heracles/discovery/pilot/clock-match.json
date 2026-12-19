@@ -1,0 +1,209 @@
+{
+  "pairs": 64,
+  "white": [
+    25,
+    28,
+    11
+  ],
+  "black": [
+    11,
+    34,
+    19
+  ],
+  "counts": [
+    3,
+    8,
+    38,
+    10,
+    5
+  ],
+  "ends": {
+    "THREEFOLD_REPETITION": 46,
+    "INSUFFICIENT_MATERIAL": 7,
+    "CHECKMATE": 66,
+    "CAP": 2,
+    "FIFTY_MOVES": 6,
+    "STALEMATE": 1
+  },
+  "margin": 2.34375,
+  "se": 2.768267138732982,
+  "ci": [
+    -3.188190455858008,
+    7.875690455858006
+  ],
+  "bootstrap": [
+    -3.125,
+    7.812
+  ],
+  "caps_as_losses": 1.5625,
+  "clock": [
+    {
+      "n": 9829,
+      "nodes": 941642817,
+      "ticks": 104914993,
+      "counts_per_second": 538.5175884251357,
+      "depth": 12.509614406348561,
+      "hard_stops": 798,
+      "max_over_hard": 12,
+      "max_delivery": 5,
+      "min_before_credit": 2585
+    },
+    {
+      "n": 9826,
+      "nodes": 930221915,
+      "ticks": 105209755,
+      "counts_per_second": 530.4956265699886,
+      "depth": 12.446875636067576,
+      "hard_stops": 800,
+      "max_over_hard": 13,
+      "max_delivery": 5,
+      "min_before_credit": 3010
+    }
+  ],
+  "symmetric": false,
+  "first_white": {
+    "clock": [
+      {
+        "n": 64,
+        "nodes": 4905998,
+        "ticks": 614609,
+        "counts_per_second": 478.9384470451946,
+        "depth": 11.40625,
+        "hard_stops": 1,
+        "max_over_hard": 4,
+        "max_delivery": 2,
+        "min_before_credit": 408651
+      },
+      {
+        "n": 64,
+        "nodes": 4839958,
+        "ticks": 616484,
+        "counts_per_second": 471.054366374472,
+        "depth": 11.359375,
+        "hard_stops": 1,
+        "max_over_hard": 1,
+        "max_delivery": 2,
+        "min_before_credit": 408654
+      }
+    ],
+    "differences": {
+      "move": 0,
+      "depth": 3,
+      "nodes": 4,
+      "deeper": 3,
+      "more_counts": 4
+    }
+  },
+  "first_different_ply": [
+    34,
+    22,
+    22,
+    19,
+    30,
+    28,
+    20,
+    19,
+    23,
+    28,
+    19,
+    49,
+    21,
+    40,
+    27,
+    53,
+    28,
+    23,
+    36,
+    34,
+    20,
+    20,
+    17,
+    21,
+    32,
+    18,
+    23,
+    22,
+    17,
+    31,
+    25,
+    40,
+    38,
+    22,
+    26,
+    22,
+    35,
+    17,
+    30,
+    33,
+    29,
+    23,
+    16,
+    14,
+    29,
+    36,
+    20,
+    26,
+    23,
+    31,
+    26,
+    26,
+    43,
+    38,
+    18,
+    17,
+    24,
+    17,
+    25,
+    22,
+    29,
+    15,
+    29,
+    20
+  ],
+  "boundary": {
+    "38": {
+      "n": 422,
+      "nodes": 42907741,
+      "ticks": 4605259,
+      "counts_per_second": 559.027073178729,
+      "depth": 13.149289099526067,
+      "hard_stops": 31,
+      "max_over_hard": 9,
+      "max_delivery": 4,
+      "min_before_credit": 7952
+    },
+    "39": {
+      "n": 414,
+      "nodes": 44016077,
+      "ticks": 4761459,
+      "counts_per_second": 554.6544914069406,
+      "depth": 12.823671497584542,
+      "hard_stops": 42,
+      "max_over_hard": 8,
+      "max_delivery": 4,
+      "min_before_credit": 6089
+    },
+    "40": {
+      "n": 408,
+      "nodes": 43372768,
+      "ticks": 4606903,
+      "counts_per_second": 564.8840620260509,
+      "depth": 12.906862745098039,
+      "hard_stops": 48,
+      "max_over_hard": 10,
+      "max_delivery": 4,
+      "min_before_credit": 2585
+    },
+    "41": {
+      "n": 398,
+      "nodes": 36040276,
+      "ticks": 3943320,
+      "counts_per_second": 548.3746081981681,
+      "depth": 12.72361809045226,
+      "hard_stops": 28,
+      "max_over_hard": 7,
+      "max_delivery": 4,
+      "min_before_credit": 413896
+    }
+  }
+}

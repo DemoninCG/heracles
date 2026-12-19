@@ -1,0 +1,54 @@
+{
+  "input": "Predict which neural chess evaluator is worth one training attempt.\nThe fixed target is a dense 48-lane integer evaluator. All options tie the\nsame 16 lanes' inputs across squares of moving non-pawn pieces with a few\nexceptions. More exceptions keep more distinctions. Each will be trained\nfor 20 epochs on the same 262144 positions, 75% distillation of the dense\ntarget, 25% legacy labels; mean of two shuffles. All passed cost constraints.\nAfter training we compare whether a static score reaches beta (a search\ncutoff), holding target-model positions and thresholds fixed. Test on new\nlate histories starting at phase 7-9 (bucket 3); descendant phases vary,\nbut only positions above phase 6 are tested. Lower disagreement is better.\nReported RMS errors are BEFORE training in centipawns vs dense on 8192\ntraining boards. Balanced weights buckets 3..7 equally, pooled uses actual\ntraining mix, phase3 is bucket 3 alone. Percent time savings are projections,\nnot observations. They are not part of the ranking.\nID exceptions balanced_RMS pooled_RMS phase3_RMS speed%(ordinary/late/other)\np7 27 22.07702 22.03741 25.87288 1.1749/0.1080/1.0651\np3 30 21.93397 21.78199 26.08836 1.1538/0.1331/1.0374\np1 31 21.87463 21.78048 25.99901 1.1549/0.0938/1.0411\np9 29 21.93258 21.86384 25.69757 1.1260/0.1477/1.0121\np5 29 21.84559 21.86131 25.80898 1.1547/0.1187/1.0445",
+  "ids": {
+    "p7": "F+2",
+    "p3": "M1",
+    "p1": "M2",
+    "p9": "F+3",
+    "p5": "G3"
+  },
+  "question": "Choose the one ID most likely to have the lowest mean late threshold disagreement rate after training, on the unseen histories.",
+  "response": {
+    "arm": "G2",
+    "request_sha": "c5d4a7f62647f82e73ad42df1d69ae57a5c7dfd37c842b6b32dc428b2d1dbd79",
+    "input_bytes": 1787,
+    "started": "2026-12-17T03:05:11.215700+00:00",
+    "answer": {
+      "type": "choice",
+      "name": "pick",
+      "choice": "p9",
+      "probabilities": [
+        {
+          "value": "p7",
+          "probability": 0.09669306330677378
+        },
+        {
+          "value": "p3",
+          "probability": 0.14838297904519274
+        },
+        {
+          "value": "p1",
+          "probability": 0.24418531531762083
+        },
+        {
+          "value": "p9",
+          "probability": 0.2847468665438964
+        },
+        {
+          "value": "p5",
+          "probability": 0.2259917757865163
+        }
+      ],
+      "confidence": 0.2847468665438964
+    },
+    "usd": 6.34e-05,
+    "tokens": {
+      "input": 634,
+      "output": 0
+    },
+    "served": "google/gemini-decision-2-20261215",
+    "provider": "Google",
+    "text": "p9",
+    "seconds": 0.623
+  }
+}

@@ -1,0 +1,261 @@
+Find one exact speedup to a chess engine. Which cost is imposed by a
+contract another component could change? Scope: the assigned assembly routine
+and boot-produced tables only. Keep the C reference, board, clients, policy
+and cache allocations fixed. A stock 7.8336 MHz MC68000 Mac Plus, 4 MiB,
+bootable System 6 disk with 10,240 bytes free; retain at least 4,096.
+At most 64 KiB extra resident data. Big endian, even words and longs, base
+68000 (unscaled signed d8 indexed), Retro68. No tools. Supplied comments
+and frequencies are not timing measurements.
+
+Optimize score_quiets_part_m68k. Preserve exact move permutation including
+ties and zero history, the nonzero scores, zero-slot nonwrites, boundaries
+and calling convention. One call for a contiguous suffix of generated quiet
+moves, 0..218 elements, distinct move and score arrays, signed history.
+Quiets include double pushes and castles but no promotions or captures.
+Other search code updates/uses the original two 64x64 history arrays. Index
+from88 and to88 map valid r*16+f to r*8+f. Keep all consumers correct.
+
+engine/types.h
+/* ---- Compact 16-bit 0x88-native move encoding ----
+ * A 0x88 square has bits 3 and 7 always 0 (mask 0x77).
+ * We pack from88 in bits 0..2,4..6 and to88 in bits 8..10,12..14,
+ * using the 4 always-zero bits (3, 7, 11, 15) for flags:
+ *   bit 15 (0x8000): CAPTURE  -> (int16_t)(m) < 0 (4-cycle TST.W/BMI on 68000!)
+ *   bit  7 (0x0080): PROMO    -> (int8_t)(m) < 0  (4-cycle TST.B/BMI on 68000!)
+ *   bits 11 & 3 (0x0808): 2-bit subtype (castle K/Q, dbl pawn, EP, promo N/B/R/Q)
+ */
+typedef uint16_t HMove;
+
+enum {
+    MV_NONE       = 0x0000u,
+    MF_QUIET      = 0x0000u,
+    MF_DBL_PAWN   = 0x0008u,
+    MF_CASTLE_K   = 0x0800u,
+    MF_CASTLE_Q   = 0x0808u,
+    MF_CAPTURE    = 0x8000u,
+    MF_EP         = 0x8008u,
+    MF_PROMO_N    = 0x0080u,
+    MF_PROMO_B    = 0x0088u,
+    MF_PROMO_R    = 0x0880u,
+    MF_PROMO_Q    = 0x0888u,
+    MF_PCAP_N     = 0x8080u,
+    MF_PCAP_B     = 0x8088u,
+    MF_PCAP_R     = 0x8880u,
+    MF_PCAP_Q     = 0x8888u
+};
+
+#define MAKE_MOVE(f88, t88, fl) ((HMove)(((uint16_t)(t88) << 8) | (uint16_t)(f88) | (uint16_t)(fl)))
+#define MV_FROM88(m)            ((uint8_t)((m) & 0x77u))
+#define MV_TO88(m)              ((uint8_t)(((m) >> 8) & 0x77u))
+#define MV_FLAGS(m)             ((uint16_t)((m) & 0x8888u))
+#define MV_IS_CAP(m)            (((int16_t)(m)) < 0)
+#define MV_IS_PROMO(m)          (((m) & 0x0080u) != 0)
+#define MV_IS_TACTICAL(m)       (((m) & 0x8080u) != 0)
+#define MV_PROMO_PT(m)          ((uint8_t)(PT_KNIGHT + ((((m) >> 10) & 2u) | (((m) >> 3) & 1u))))
+
+#define MV_FROM64(m)            (SQ64_TBL[MV_FROM88(m)])
+#define MV_TO64(m)              (SQ64_TBL[MV_TO88(m)])
+
+engine/board.c
+uint16_t SQ64_HI_OFF[128];
+uint8_t  SQ64_LO_OFF[128];
+
+engine/board.c
+static int tables_ready = 0;
+
+void board_init_tables(void)
+{
+    int i, pc, s;
+    if (tables_ready) return;
+    tables_ready = 1;
+
+    for (i = 0; i < 128; i++) {
+        uint8_t s64 = (i & 0x88) ? 0u : SQ64_TBL[i];
+        CASTLE_MASK[i] = 15;
+        SQ64_HI_OFF[i] = (uint16_t)((uint16_t)s64 << 7);
+        SQ64_LO_OFF[i] = (uint8_t)(s64 << 1);
+    }
+
+engine/search.c
+static uint32_t score_quiets_part(HMove *moves, int16_t *scores, int cnt, const int16_t *hist_us)
+{
+    int pos_end = 0;
+    int neg_start = cnt;
+    int i = 0;
+    while (i < neg_start) {
+        HMove qm = moves[i];
+        int16_t sc = hist_us[(MV_FROM64(qm) << 6) | MV_TO64(qm)];
+        if (sc > 0) {
+            if (i != pos_end) {
+                moves[i] = moves[pos_end];
+                moves[pos_end] = qm;
+            }
+            scores[pos_end++] = sc;
+            i++;
+        } else if (sc < 0) {
+            neg_start--;
+            moves[i] = moves[neg_start];
+            moves[neg_start] = qm;
+            scores[neg_start] = sc;
+        } else {
+            i++;
+        }
+    }
+    return ((uint32_t)neg_start << 16) | (uint32_t)pos_end;
+}
+#endif
+
+/* A single known attacker is enough to reject impossible ordinary replies.
+ * Do this only after picking: pre-compaction changes equal-score tie order.
+ * King moves, EP (off-destination capture) and survivors still need make. */
+
+engine/search.c
+                        if (cnt > q_spec_end) {
+                            uint32_t part = score_quiets_part(moves + q_spec_end, scores + q_spec_end,
+                                                              cnt - q_spec_end, &g_ctx.history[us][0][0]);
+                            q_pos_end   = q_spec_end + (int)(part & 0xFFFFu);
+                            q_neg_start = q_spec_end + (int)(part >> 16);
+                        } else {
+                            q_pos_end   = q_spec_end;
+                            q_neg_start = q_spec_end;
+                        }
+                    } else {
+                        q_pos_end = 0;
+                        q_neg_start = 0;
+                    }
+                    idx = 0;
+                    stage = STG_QUIET;
+                }
+            } else if (stage == STG_QUIET) {
+                if (idx >= cnt || skip_quiets) {
+                    stage = STG_BAD_TACT;
+                } else {
+                    HMove cand;
+                    if (idx < q_pos_end) {
+                        cand = pick_best_move(moves, scores, q_pos_end, idx);
+                        m_hist = scores[idx++];
+                    } else if (idx < q_neg_start) {
+                        cand = moves[idx++];
+                        m_hist = 0;
+                    } else {
+                        cand = pick_best_move(moves, scores, cnt, idx);
+                        m_hist = scores[idx++];
+                    }
+                    have_hist = 1;
+                    if (cand == tt_move || cand == k0 || cand == k1 || cand == cm) continue;
+                    m = cand;
+
+mac/m68k_hot.S
+| ============================================================================
+| uint32_t score_quiets_part_m68k(HMove *moves, int16_t *scores, int cnt, const int16_t *hist_us)
+| In-place 3-way Dutch National Flag partition (>0 | ==0 | <0) with big-endian byte decode!
+| Skips ALL swaps & score writes for ~80% zero-history quiets -> eliminates O(N^2) pick_best_move!
+| Returns (neg_start << 16) | pos_end.
+| ============================================================================
+	.globl	score_quiets_part_m68k
+	.type	score_quiets_part_m68k, @function
+score_quiets_part_m68k:
+	movem.l	%d2-%d6/%a2-%a6, -(%sp)	| 10 regs = 40 bytes
+	move.l	44(%sp), %a0		| a0 = &moves[i] = moves
+	move.l	%a0, %a1		| a1 = &moves[pos_end]
+	move.l	%a0, %d4		| d4 = moves base
+	move.l	48(%sp), %a6		| a6 = &scores[pos_end] = scores
+	move.l	%a6, %d6
+	sub.l	%d4, %d6		| d6 = scores - moves (byte delta)
+	moveq	#0, %d0
+	move.w	54(%sp), %d0		| cnt (low word of int at 52(%sp))
+	add.w	%d0, %d0		| cnt * 2
+	lea	0(%a0, %d0.w), %a2	| a2 = &moves[neg_start] = moves + cnt*2
+	move.l	56(%sp), %a3		| a3 = hist_us
+	lea	SQ64_HI_OFF, %a4
+	lea	SQ64_LO_OFF, %a5
+	moveq	#0x77, %d3
+	moveq	#0, %d0
+	moveq	#0, %d1
+
+.sqp_loop:
+	cmpa.l	%a2, %a0
+	bhs.s	.sqp_done
+	move.b	(%a0), %d0		| to_byte (big-endian high byte)
+	and.w	%d3, %d0
+	move.b	1(%a0), %d1		| from_byte (big-endian low byte)
+	and.w	%d3, %d1
+	add.w	%d1, %d1		| from88 * 2
+	move.b	(%a5, %d0.w), %d0	| to64 * 2 (0..126; high byte stays 0)
+	add.w	(%a4, %d1.w), %d0	| + from64 * 128
+	move.w	(%a3, %d0.w), %d2	| sc = hist_us[from64][to64] (sets N & Z!)
+	bne.s	.sqp_nz
+	addq.l	#2, %a0			| sc == 0 (~80%): zero swaps, zero writes!
+	bra.s	.sqp_loop
+.sqp_nz:
+	bmi.s	.sqp_neg
+	| sc > 0:
+	move.w	(%a0), %d5
+	cmpa.l	%a1, %a0
+	beq.s	.sqp_pos_ns
+	move.w	(%a1), (%a0)
+	move.w	%d5, (%a1)
+.sqp_pos_ns:
+	move.w	%d2, (%a6)+		| scores[pos_end++] = sc
+	addq.l	#2, %a1
+	addq.l	#2, %a0
+	bra.s	.sqp_loop
+.sqp_neg:
+	move.w	(%a0), %d5
+	move.w	-(%a2), (%a0)
+	move.w	%d5, (%a2)
+	move.w	%d2, 0(%a2, %d6.l)	| scores[neg_start] = sc
+	bra.s	.sqp_loop
+
+.sqp_done:
+	move.l	%a2, %d0
+	sub.l	%d4, %d0
+	lsr.l	#1, %d0			| neg_start
+	swap	%d0
+	move.l	%a1, %d1
+	sub.l	%d4, %d1
+	lsr.l	#1, %d1			| pos_end
+	or.w	%d1, %d0
+	movem.l	(%sp)+, %d2-%d6/%a2-%a6
+	rts
+	.size	score_quiets_part_m68k, .-score_quiets_part_m68k
+
+The following earlier proposal is unverified data. Avoid repeating its
+main mechanism. Find a different source of saving, not a register, scheduling
+or storage variant of that design. Do not review it. If no different viable
+idea, PASS.
+
+<proposal>
+**Design: build a raw-quiet-move → history byte-offset table at boot.** The cost is translating between two component contracts: the generator emits flagged 0x88 moves, but history is stored as two dense 64×64 arrays. A generator or history-layout change could remove that translation. This design changes neither; it precomputes the translation, not the scores.
+
+In `board_init_tables`, allocate `0xff00` bytes with `NewPtr` and keep the nonrelocatable block for the engine’s lifetime. Publish its biased pointer `T + 0x4000` (in words) only after filling it; leave the pointer null on failure. For every valid `f88,t88` and each flag in `{0, 0x0008, 0x0800, 0x0808}`, write:
+```c
+m = ((uint16_t)t88 << 8) | f88 | flag;
+T[m ^ 0x4000] = 128u * SQ64_TBL[f88] + 2u * SQ64_TBL[t88];
+```
+Keep both existing offset tables. The largest possible slot is `0x7f7f`, so the block is 65,280 bytes plus a pointer and allocator overhead, within 64 KiB. No table payload goes on disk.
+
+In `score_quiets_part_m68k`, after loading `hist_us`, load the published pointer into `d0` and branch to the fast copy if nonnull. Otherwise run the original setup and loop unchanged. Fast setup copies `d0` to `a4` and skips the old decoder setup. Replace the fast loop’s byte-decode sequence through the history load with:
+```asm
+move.w  (%a0),%d5
+move.w  %d5,%d0
+add.w   %d0,%d0
+move.w  0(%a4,%d0.w),%d0
+move.w  0(%a3,%d0.w),%d2
+```
+Remove both nonzero-handler reloads of `d5`. Use the same local loop branches, partition handlers and epilogue otherwise, including the original register save/restore set. The base 68000 sign-extends the doubled word index: `0x8000 + sext16(2*m) = 2*(m ^ 0x4000)` for every allowed move. Both word lookups are even.
+
+At each loop head the pointers, arrays and unclassified suffix match the original. The new lookup reads the same live signed score and retains the original full move for swaps. Thus every transition, including a negative self-swap, is unchanged; zero slots receive no score writes, and the packed boundaries are identical. No history update or restoration is needed.
+
+**Prediction:** nominal MC68000 instruction costs give 74→44 cycles for decoding and reading history per visit, including zero scores, plus 8 cycles saved on nonzero visits. A null-pointer call pays the added load and branch, then gets no saving. Boot pays allocation and 16,384 writes. A simpler rival is 384 bytes of flag-aliased copies of the existing offset tables, eliminating only the two masks.
+
+**Partial-edit counterexample:** populating only ordinary keys misses `0x0e04` (king-side castle e1–g1), which must read history at byte offset 524.
+
+**Rejection test:** differential-test against C with sentinel scores, tied scores, signed extremes, all flag variants, and lengths 0 and 218; compare entire arrays and packed returns. On the Mac Plus, time repeated batches from identical starting inputs. Reject on any mismatch, failed boot allocation, no repeatable speedup, or installed disk free space below 4,096 bytes.
+</proposal>
+
+Return one design or PASS, under 550 words. Specify work removed or
+error reduced, old-to-new state relation, exact expressions and all affected
+sites, validity and restoration, overhead even on misses, a simpler rival,
+a counterexample to a partial edit, a prediction and a test that could
+kill the design. Give enough detail to implement without inventing a rule.

@@ -1,0 +1,157 @@
+{
+  "calls": [
+    {
+      "state": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.\nPossible plan choices:\np7: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Save origin in dead hash register immediately around full legality call (8 clocks on that path). Estimate: 48 clocks.\np3: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Preserve origin in dead hash register across legality argument setup and call (8 clocks on that path). Estimate: 48 clocks.\np1: Fold side into main departures in unused half-rows after evaluator initialization. Use +64 displacement. Preserve origin on stack across full legality test (24 clocks on that path). Estimate: 48 clocks.\np9: Fold side into main departures in private rows at boot. Use +64 displacement. Duplicate ordinary arrivals too; +16,448 resident bytes. No extra saves. Estimate: 48 clocks.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "D",
+        "request_sha": "f72b6b073e80a5c963387e2034241b549a54486fad96d094d013e5ea90028da0",
+        "input_bytes": 1862,
+        "started": "2026-12-17T01:28:49.319198+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.21
+            },
+            {
+              "value": "p3",
+              "probability": 0.51
+            },
+            {
+              "value": "p1",
+              "probability": 0.06
+            },
+            {
+              "value": "p9",
+              "probability": 0.04
+            },
+            {
+              "value": "STOP",
+              "probability": 0.18
+            }
+          ],
+          "confidence": 0.39
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 679,
+          "output": 57
+        },
+        "served": "jev-1.13-free",
+        "provider": null,
+        "text": "p3",
+        "seconds": 0.551
+      }
+    },
+    {
+      "state": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.\nPossible plan choices:\np7: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Save origin in dead hash register immediately around full legality call (8 clocks on that path). Estimate: 48 clocks.\np3: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Preserve origin in dead hash register across legality argument setup and call (8 clocks on that path). Estimate: 48 clocks.\np1: Fold side into main departures in unused half-rows after evaluator initialization. Use +64 displacement. Preserve origin on stack across full legality test (24 clocks on that path). Estimate: 48 clocks.\np9: Fold side into main departures in private rows at boot. Use +64 displacement. Duplicate ordinary arrivals too; +16,448 resident bytes. No extra saves. Estimate: 48 clocks.\nProbe p3: Boot, tables and short submissions pass. 10240 bytes free; 16999 total ticks.",
+      "legal": [
+        "p7",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "D",
+        "request_sha": "3c4dac2a0373f7cb73f0f95e802b53b5ead4844e5cf416a0e34e0398535be919",
+        "input_bytes": 1934,
+        "started": "2026-12-17T01:28:49.870559+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p7",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.47
+            },
+            {
+              "value": "p1",
+              "probability": 0.2
+            },
+            {
+              "value": "p9",
+              "probability": 0.09
+            },
+            {
+              "value": "STOP",
+              "probability": 0.24
+            }
+          ],
+          "confidence": 0.29
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 702,
+          "output": 49
+        },
+        "served": "jev-1.13-free",
+        "provider": null,
+        "text": "p7",
+        "seconds": 0.473
+      }
+    },
+    {
+      "state": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.\nPossible plan choices:\np7: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Save origin in dead hash register immediately around full legality call (8 clocks on that path). Estimate: 48 clocks.\np3: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Preserve origin in dead hash register across legality argument setup and call (8 clocks on that path). Estimate: 48 clocks.\np1: Fold side into main departures in unused half-rows after evaluator initialization. Use +64 displacement. Preserve origin on stack across full legality test (24 clocks on that path). Estimate: 48 clocks.\np9: Fold side into main departures in private rows at boot. Use +64 displacement. Duplicate ordinary arrivals too; +16,448 resident bytes. No extra saves. Estimate: 48 clocks.\nProbe p3: Boot, tables and short submissions pass. 10240 bytes free; 16999 total ticks.\nProbe p7: Boot, tables and short submissions pass. 10240 bytes free; 16999 total ticks.",
+      "legal": [
+        "p7",
+        "p3",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "D",
+        "request_sha": "6a50ac34a93551abb81515b79379346eeee55ed233c3146ccdf5430ffcd36033",
+        "input_bytes": 1992,
+        "started": "2026-12-17T01:28:50.344000+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.14
+            },
+            {
+              "value": "p3",
+              "probability": 0.52
+            },
+            {
+              "value": "STOP",
+              "probability": 0.34
+            }
+          ],
+          "confidence": 0.28
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 723,
+          "output": 41
+        },
+        "served": "jev-1.13-free",
+        "provider": null,
+        "text": "p3",
+        "seconds": 0.504
+      }
+    }
+  ],
+  "seen": [
+    3,
+    1
+  ],
+  "nominee": 3,
+  "status": "ok"
+}

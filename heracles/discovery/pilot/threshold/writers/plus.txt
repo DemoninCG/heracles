@@ -1,0 +1,40 @@
+Design the exact argument formats for two C search functions on a
+cacheless big-endian 7.83MHz MC68000 (Retro68 -O3). A 4-byte return
+address is followed in memory by the parameters in declared order
+with NO padding. Caller cleans up. AB entered 14595375 times and Q 6100600
+times. At some AB calls we can avoid an entire extra frame. AB callers
+place only AB arguments on the stack, then call a tiny assembly stub:
+TST.L offset(SP); if zero jump to Q, otherwise jump to AB. No rewriting
+the stack, moving arguments, pushing a tag, second test or extra return.
+At the jump Q reads its parameters directly. Leftover bytes at the end
+are fine. Offset even, in bytes from the initial SP. Only test in bounds.
+
+Each signature is a string of field letters, exactly once per field.
+AB fields: B board pointer (4 bytes), A alpha and Z beta (signed scores
+2 bytes each), P ply 0..63, D depth 0..127, I in_check 0..1, N allow_null
+0..1. Q fields: B A Z P as in AB, and M (4-byte mode). P D I N uppercase
+means signed 32 bits, lowercase 16 bits. No other fields or encodings.
+Use the same width for ply in both. All fields independent; any legal
+pointer or scores. The test must select Q iff depth is zero AND the side
+is not in check, regardless of the rest. Q then needs B A Z P unchanged
+and a constant mode distinguishing that special horizon entrance from its
+two ordinary recursive entrances. On recursive Q calls the mode must be
+the raw successful return of make_move: 1 if unchecked, 2 if checked.
+
+Minimize expected elapsed time. AB: many (ply+1) calls, pointers to
+move buffers at base + 512*ply, depth-1 and depth-1-reduction (int
+math), depth/ply range comparisons, 16-bit negated score comparisons,
+N tested once, I tested repeatedly. Q uses the same indexing and scores,
+does not need remaining depth or N. 32-bit intermediates may cost extra,
+but narrower parameters can cost extension to index. Both functions push
+their children's arguments right to left. No cached argument registers.
+Try falsifying your format on these mistakes before you answer:
+* D=0, I=1, N=0: a claimed test returned zero, losing a check extension.
+* D=1, I=0, P=0: a test saw only the zero half of a positive integer.
+* D=I=0, N=1, A=-30000, Z=29999, P=63: changing one field width
+  shifted a later Q load by two bytes, silently changing a score.
+* A mode that varies with N on the special jump can be mistaken for
+  the ordinary recursive result 1, and skip the first accounting step.
+Return exactly one JSON object, no markdown, explanation or extra keys.
+Keys: "ab" and "q" (case-sensitive signatures), "offset" (integer),
+"modes" (array of 3 integers in order horizon, unchecked, checked).

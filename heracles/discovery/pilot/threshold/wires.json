@@ -1,0 +1,66 @@
+{
+  "inputs": "80b0ad5ab19ad738333b0ab65439de8598d9ee70ca27b9f302d5aec4a7768fdc",
+  "checker": "33e63f14b106e2718b95673cbd988641d5cd9112cd9d76b5925c675e576306b5",
+  "options": {
+    "C": {
+      "ab": "BDAZPNI",
+      "q": "BAZPM",
+      "modes": [
+        0,
+        1,
+        2
+      ]
+    },
+    "W": {
+      "ab": "BAZPdiN",
+      "q": "BAZPM",
+      "offset": 16,
+      "modes": [
+        0,
+        1,
+        2
+      ]
+    },
+    "G": {
+      "ab": "BAZPdiN",
+      "q": "BAZPM",
+      "offset": 16,
+      "modes": [
+        0,
+        1,
+        2
+      ]
+    },
+    "SF": {
+      "ab": "BAZpdin",
+      "q": "BAZpM",
+      "offset": 14,
+      "modes": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "wires": {
+    "SF": "SF",
+    "LF": "SF",
+    "Splus": "SF",
+    "Lplus": "SF"
+  },
+  "errors": {},
+  "tests": {
+    "G": {
+      "count": 65536,
+      "hits": 256,
+      "ab": 20,
+      "q": 16
+    },
+    "SF": {
+      "count": 65536,
+      "hits": 256,
+      "ab": 16,
+      "q": 14
+    }
+  }
+}

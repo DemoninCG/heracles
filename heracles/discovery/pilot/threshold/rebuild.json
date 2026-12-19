@@ -1,0 +1,22 @@
+{
+  "inputs": {
+    "discovery/threshold_rebuild.py": "c82d1b405addd33bf00ebbb7e77492b9d9fc9cbfd42bf3dd9e4616de3413b36b",
+    "discovery/spool_rebuild.py": "f6f4fc826e57ff79eaff43cb82da05b1c25a618e53bf00b0fc592bc3ecf382d6",
+    "discovery/joint_rebuild.py": "addbbde07080026c2dfa517b3506055e9548e6eaa16db522e431ffeefb4e266c",
+    "discovery/edge_rebuild.py": "c5a2110624815f67301d06313806670d0055bf3483f546140fced8fde7bce90f",
+    "discovery/replicate.py": "ddb535f0bf12a35bbbf0c06b624d6ff374e83290a4b85112b4958bfbb1ad9655",
+    "discovery/pilot/threshold/nomination.json": "da5d1566d5a7473608c64bbd1f0bc694f47e64a3615a0902e09ddc3cd8832e10",
+    "discovery/pilot/threshold/wires.json": "346b66488bbe1d5a8bb8247c7448580ad25f326fb9d736aff0d9ba946ec4b340",
+    "discovery/pilot/threshold/G.json": "cb2689cd26f6b165294ec89b6bbd47f44edfe98c7e4d178185c3a4b64bb66053",
+    "discovery/pilot/threshold/G-trace.json": "939a7091870c5172eeff08a6de58f09612bc83e4049e37e1e070943cc8f23220",
+    "discovery/pilot/threshold/G-audit.json": "9c5068d54139b0ae6359a182dd50eb948396938f8349319665812eafb5096c38"
+  },
+  "arm": "G",
+  "application": "9f52b06320ce5abe1970e70fdf64538041fe93fd51300bb8f2fc0c43d7456e21",
+  "uci": "970b4769ab435f82c58eb480d65a3a0cc9eb9f20feff57a4f1646ca7090cac5c",
+  "lab": "b3b8d1767c0caf16e3603c1087a54355cc5c3128fce6019b90d394a2a7130174",
+  "disk": "bace1cb52a4ce150e71565aa6756dba80bac2ed86c48a9466250d6111cc6124b",
+  "size": 819200,
+  "free": 4608,
+  "seconds": 136.406
+}

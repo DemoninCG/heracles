@@ -1,0 +1,426 @@
+{
+  "parent": {
+    "uniform": [
+      {
+        "seen": [
+          "T",
+          "U"
+        ],
+        "nominee": "T",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "T",
+          "R"
+        ],
+        "nominee": "T",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "T",
+          "M"
+        ],
+        "nominee": "M",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "U",
+          "T"
+        ],
+        "nominee": "T",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "U",
+          "R"
+        ],
+        "nominee": "U",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "U",
+          "M"
+        ],
+        "nominee": "M",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "R",
+          "T"
+        ],
+        "nominee": "T",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "R",
+          "U"
+        ],
+        "nominee": "U",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "R",
+          "M"
+        ],
+        "nominee": "M",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "M",
+          "T"
+        ],
+        "nominee": "M",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "M",
+          "U"
+        ],
+        "nominee": "M",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "M",
+          "R"
+        ],
+        "nominee": "M",
+        "weight": 0.08333333333333333
+      }
+    ],
+    "H": [
+      {
+        "seen": [
+          "U",
+          "T"
+        ],
+        "nominee": "T",
+        "weight": 0.5
+      },
+      {
+        "seen": [
+          "T",
+          "U"
+        ],
+        "nominee": "T",
+        "weight": 0.5
+      }
+    ],
+    "D": [
+      {
+        "seen": [
+          "T",
+          "R"
+        ],
+        "nominee": "T",
+        "calls": [
+          0,
+          1,
+          2
+        ],
+        "failed": false,
+        "weight": 0.5,
+        "seconds": 1.678,
+        "usd": 0
+      },
+      {
+        "seen": [
+          "T",
+          "R"
+        ],
+        "nominee": "T",
+        "calls": [
+          0,
+          3,
+          4
+        ],
+        "failed": false,
+        "weight": 0.5,
+        "seconds": 1.48,
+        "usd": 0
+      }
+    ],
+    "G2": [
+      {
+        "seen": [
+          "T",
+          "M"
+        ],
+        "nominee": "M",
+        "calls": [
+          0,
+          1,
+          2
+        ],
+        "failed": false,
+        "weight": 0.5,
+        "seconds": 1.707,
+        "usd": 0.0001511
+      },
+      {
+        "seen": [
+          "T",
+          "M"
+        ],
+        "nominee": "M",
+        "calls": [
+          0,
+          3,
+          4
+        ],
+        "failed": false,
+        "weight": 0.5,
+        "seconds": 1.858,
+        "usd": 0.0001511
+      }
+    ],
+    "L": [
+      {
+        "seen": [
+          "M",
+          "T"
+        ],
+        "nominee": "M",
+        "calls": [
+          0,
+          1,
+          2
+        ],
+        "failed": false,
+        "weight": 0.5,
+        "seconds": 35.728,
+        "usd": null
+      },
+      {
+        "seen": [
+          "M",
+          "T"
+        ],
+        "nominee": "M",
+        "calls": [
+          0,
+          1,
+          2
+        ],
+        "failed": false,
+        "weight": 0.5,
+        "seconds": 28.828,
+        "usd": null
+      }
+    ]
+  },
+  "restrict": {
+    "uniform": [
+      {
+        "seen": [
+          "T",
+          "R"
+        ],
+        "nominee": "T",
+        "weight": 0.125
+      },
+      {
+        "seen": [
+          "T",
+          "M"
+        ],
+        "nominee": "M",
+        "weight": 0.125
+      },
+      {
+        "seen": [
+          "U",
+          "R"
+        ],
+        "nominee": "U",
+        "weight": 0.125
+      },
+      {
+        "seen": [
+          "U",
+          "M"
+        ],
+        "nominee": "M",
+        "weight": 0.125
+      },
+      {
+        "seen": [
+          "R",
+          "T"
+        ],
+        "nominee": "T",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "R",
+          "U"
+        ],
+        "nominee": "U",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "R",
+          "M"
+        ],
+        "nominee": "M",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "M",
+          "T"
+        ],
+        "nominee": "M",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "M",
+          "U"
+        ],
+        "nominee": "M",
+        "weight": 0.08333333333333333
+      },
+      {
+        "seen": [
+          "M",
+          "R"
+        ],
+        "nominee": "M",
+        "weight": 0.08333333333333333
+      }
+    ],
+    "H": [
+      {
+        "seen": [
+          "U",
+          "M"
+        ],
+        "nominee": "M",
+        "weight": 0.5
+      },
+      {
+        "seen": [
+          "T",
+          "M"
+        ],
+        "nominee": "M",
+        "weight": 0.5
+      }
+    ],
+    "D": [
+      {
+        "seen": [
+          "T",
+          "R"
+        ],
+        "nominee": "T",
+        "calls": [
+          0,
+          3,
+          4
+        ],
+        "failed": false,
+        "weight": 0.5,
+        "seconds": 1.473,
+        "usd": 0
+      },
+      {
+        "seen": [
+          "T",
+          "R"
+        ],
+        "nominee": "T",
+        "calls": [
+          0,
+          1,
+          2
+        ],
+        "failed": false,
+        "weight": 0.5,
+        "seconds": 1.585,
+        "usd": 0
+      }
+    ],
+    "G2": [
+      {
+        "seen": [
+          "T",
+          "M"
+        ],
+        "nominee": "M",
+        "calls": [
+          0,
+          3,
+          4
+        ],
+        "failed": false,
+        "weight": 0.5,
+        "seconds": 2.125,
+        "usd": 0.0001505
+      },
+      {
+        "seen": [
+          "T",
+          "M"
+        ],
+        "nominee": "M",
+        "calls": [
+          0,
+          1,
+          2
+        ],
+        "failed": false,
+        "weight": 0.5,
+        "seconds": 1.514,
+        "usd": 0.0001505
+      }
+    ],
+    "L": [
+      {
+        "seen": [
+          "M",
+          "T"
+        ],
+        "nominee": "M",
+        "calls": [
+          0,
+          1,
+          2
+        ],
+        "failed": false,
+        "weight": 0.5,
+        "seconds": 35.728,
+        "usd": null
+      },
+      {
+        "seen": [
+          "M",
+          "T"
+        ],
+        "nominee": "M",
+        "calls": [
+          0,
+          1,
+          2
+        ],
+        "failed": false,
+        "weight": 0.5,
+        "seconds": 28.828,
+        "usd": null
+      }
+    ]
+  }
+}

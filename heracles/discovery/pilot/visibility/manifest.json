@@ -1,0 +1,89 @@
+{
+  "started": "2026-12-17T01:11:02.119571+00:00",
+  "note": "D07. Free choice by snapshot and inventory. See followups.md.",
+  "files": {
+    "census.py": "35251a41ff28e454b6fd4255ec436da57a05430c42c61ea9976b33232bcb6560",
+    "fidelity.py": "adc7fab902cccc1a0cf20926b68ebc3416ffc0b7f8899dd3fb065b34d09eacbc",
+    "history.py": "970cff1a5e4e94b9957979103d82d6281f53e81ee1e82bafcba931f112f55569",
+    "layouts.py": "03fc79fec14d991ffea670109431ce5af23f735e13c57c9ecdb37c03860376a1",
+    "packets.py": "7f54ee7348e98ffff46c3bbb8194d153d1d7de26418a9a7e9d724e93e95da221",
+    "repair.py": "2ae3e3bd0738bdab3854875885f19fa0c50dc510796f429cd2dfd5bbd98a7d55",
+    "review.py": "46c406af3f9e717014c97ea0e07b9970763d672863f9f73a1cddf78bb37eb969",
+    "round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051",
+    "score.py": "35d8d2d041c4d885ec3ed27846315c8e010bd40c2b661285e4326b90df61019e",
+    "slates.py": "407c170e8da45c1863d390e74861f98d6122279797380d01f8759fd58f4d9e8d",
+    "timing.py": "62b857a93a7c5a85920bc127d780ac876f40f3ba3e7ac71764a02c5d4a6fe624",
+    "visibility.py": "81af26f9b28bf267a915f7ccc8ce9ce78b3d4407dedfe9798854d73a63d42dbe"
+  },
+  "models": {
+    "S": {
+      "providerID": "openai",
+      "id": "gpt-6.2-sol",
+      "variant": "medium"
+    },
+    "L": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "D": {
+      "providerID": "opencode",
+      "id": "jev-1.13-free"
+    },
+    "G2": {
+      "providerID": "openrouter",
+      "id": "google/gemini-decision-2"
+    }
+  },
+  "inputs": {
+    "prompts": {
+      "E-survey": "ec44a4a500b87bbde6c7dca37a1239f9769886f85d361f1290432be29737c8b8",
+      "E-inventory": "3f4716d83dc6214947aa4c2b2072d084f258956e447d01fa0cc6475783165b51",
+      "F-inventory": "818e5409918342a98dee6cc0eb0e36034273715ed9fb638b3d768d81d1b4a71d",
+      "F-survey": "0182d38721f3eec9e14e375c20382dc0e6985d6af3b34b691c7ba2242dce1b5b"
+    },
+    "jobs": [
+      [
+        "E-survey-S",
+        "S",
+        "E-survey"
+      ],
+      [
+        "E-inventory-L",
+        "L",
+        "E-inventory"
+      ],
+      [
+        "F-inventory-S",
+        "S",
+        "F-inventory"
+      ],
+      [
+        "F-survey-L",
+        "L",
+        "F-survey"
+      ],
+      [
+        "E-inventory-S",
+        "S",
+        "E-inventory"
+      ],
+      [
+        "E-survey-L",
+        "L",
+        "E-survey"
+      ],
+      [
+        "F-survey-S",
+        "S",
+        "F-survey"
+      ],
+      [
+        "F-inventory-L",
+        "L",
+        "F-inventory"
+      ]
+    ]
+  },
+  "client": "opencode v2.2.6"
+}

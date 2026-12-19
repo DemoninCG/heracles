@@ -1,0 +1,158 @@
+{
+  "pairs": 16,
+  "white": [
+    3,
+    12,
+    1
+  ],
+  "black": [
+    1,
+    12,
+    3
+  ],
+  "counts": [
+    0,
+    0,
+    16,
+    0,
+    0
+  ],
+  "ends": {
+    "CHECKMATE": 8,
+    "THREEFOLD_REPETITION": 22,
+    "FIFTY_MOVES": 2
+  },
+  "margin": 0.0,
+  "se": 0.0,
+  "ci": [
+    0.0,
+    0.0
+  ],
+  "bootstrap": [
+    0.0,
+    0.0
+  ],
+  "caps_as_losses": 0.0,
+  "clock": [
+    {
+      "n": 2305,
+      "nodes": 219467201,
+      "ticks": 24967041,
+      "counts_per_second": 527.4166073584771,
+      "depth": 12.773101952277658,
+      "hard_stops": 192,
+      "max_over_hard": 11,
+      "max_delivery": 5,
+      "min_before_credit": 4841
+    },
+    {
+      "n": 2305,
+      "nodes": 219467201,
+      "ticks": 24967041,
+      "counts_per_second": 527.4166073584771,
+      "depth": 12.773101952277658,
+      "hard_stops": 192,
+      "max_over_hard": 11,
+      "max_delivery": 5,
+      "min_before_credit": 4841
+    }
+  ],
+  "symmetric": true,
+  "first_white": {
+    "clock": [
+      {
+        "n": 16,
+        "nodes": 1308472,
+        "ticks": 165379,
+        "counts_per_second": 474.7175880855489,
+        "depth": 11.5625,
+        "hard_stops": 0,
+        "max_over_hard": -4610,
+        "max_delivery": 2,
+        "min_before_credit": 413265
+      },
+      {
+        "n": 16,
+        "nodes": 1308472,
+        "ticks": 165379,
+        "counts_per_second": 474.7175880855489,
+        "depth": 11.5625,
+        "hard_stops": 0,
+        "max_over_hard": -4610,
+        "max_delivery": 2,
+        "min_before_credit": 413265
+      }
+    ],
+    "differences": {
+      "move": 0,
+      "depth": 0,
+      "nodes": 0,
+      "deeper": 0,
+      "more_counts": 0
+    }
+  },
+  "first_different_ply": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "boundary": {
+    "38": {
+      "n": 88,
+      "nodes": 9523434,
+      "ticks": 1055254,
+      "counts_per_second": 541.4867321043085,
+      "depth": 14.181818181818182,
+      "hard_stops": 6,
+      "max_over_hard": 7,
+      "max_delivery": 2,
+      "min_before_credit": 18092
+    },
+    "39": {
+      "n": 86,
+      "nodes": 8898060,
+      "ticks": 968050,
+      "counts_per_second": 551.5041578430867,
+      "depth": 13.790697674418604,
+      "hard_stops": 8,
+      "max_over_hard": 11,
+      "max_delivery": 2,
+      "min_before_credit": 9953
+    },
+    "40": {
+      "n": 84,
+      "nodes": 7891138,
+      "ticks": 867926,
+      "counts_per_second": 545.5168758626887,
+      "depth": 12.952380952380953,
+      "hard_stops": 8,
+      "max_over_hard": 7,
+      "max_delivery": 1,
+      "min_before_credit": 4841
+    },
+    "41": {
+      "n": 84,
+      "nodes": 9219518,
+      "ticks": 1043482,
+      "counts_per_second": 530.1203854019523,
+      "depth": 12.833333333333334,
+      "hard_stops": 16,
+      "max_over_hard": 7,
+      "max_delivery": 2,
+      "min_before_credit": 416041
+    }
+  }
+}

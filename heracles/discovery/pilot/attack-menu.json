@@ -1,0 +1,6 @@
+{
+  "T": "Tag a private geometry mask with a distant-ray bit. Test piece type in a register. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.",
+  "U": "Tag a private geometry mask with an immediate-hit bit. Test the raw piece modulo 8 in memory, rereading the mask. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.",
+  "R": "Share the mask base with reverse steps. Reuse the target bias, add 256 to the source index and advance the source as the ray cursor. Avoid step rebasing and blocked-path restoration. 512 resident bytes.",
+  "M": "Combine register-tested distant-ray tags with co-oriented reverse steps at +256 and a DBNE scan of zero geometry. Remove the piece-bit lookup and both base changes. Skip adjacent walks. Cheaper zero skips but extra exit work on every candidate. 512 resident bytes."
+}

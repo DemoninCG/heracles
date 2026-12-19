@@ -1,0 +1,55 @@
+{
+  "incumbent": {
+    "program": "QRBNKP -N +T",
+    "width": 5616,
+    "bytes": 151680
+  },
+  "groups": {
+    "P": {
+      "rows": 40,
+      "live": 118,
+      "removed_width": 5616,
+      "marginal": 0
+    },
+    "N": {
+      "rows": 64,
+      "live": 336,
+      "removed_width": 5616,
+      "marginal": 0
+    },
+    "B": {
+      "rows": 64,
+      "live": 560,
+      "removed_width": 5616,
+      "marginal": 0
+    },
+    "R": {
+      "rows": 64,
+      "live": 896,
+      "removed_width": 3856,
+      "marginal": 1760
+    },
+    "Q": {
+      "rows": 64,
+      "live": 1456,
+      "removed_width": 2868,
+      "marginal": 2748
+    },
+    "K": {
+      "rows": 64,
+      "live": 420,
+      "removed_width": 5616,
+      "marginal": 0
+    }
+  },
+  "files": {
+    "pilot/loom.md": "2f92814b7c280f09dff2c7dabdc2d841f81dcb0fdfbd52a2488fac3aedbe40ad",
+    "loom.py": "32c99452f399eb1328c6c87b37344d0002b4350669ccef4ba6928f97e1d60b98",
+    "edge_data.py": "9ed83f594c80f69c3c6708b46e54d0604843901294d33c9e1423ef415bb4e26b",
+    "edge_write.py": "39117fbf93f077ed6fec6df7975cc6f46f5b5b146a7588d4857936f4173fd1ac",
+    "round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051",
+    "audit.py": "e956fec5edf1d800676e921e7111283100c6a4cf072998a944b0456bf994d5c7",
+    "pilot/bridge/result.json": "66d3bee23c9e504962d6cbba65425d16f2d9585d3f5d78735e0b2457c15c9a55",
+    "pilot/joint/result.json": "0b83464b5fb1db990d6a9f9ce482cdcc71def2839a3efdbe2b1ae7d28f761a0a"
+  }
+}

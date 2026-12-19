@@ -1,0 +1,250 @@
+{
+  "ids": {
+    "p7": 0,
+    "p3": 2,
+    "p1": 1,
+    "p9": 3
+  },
+  "first": {
+    "state": "Exact faster accumulator synchronization. Two sums per position, each mirrored by its own king's file half. Ordinary moves defer deltas; either king crossing d/e invalidates both sums. A cache hit can skip evaluation. Undo pops one slot.\nPossible plan choices:\np7: Keep one dirty bit, and patch king moves with just the king's source and destination rows.\np3: On a late miss refresh only the current leaf. Mark preceding skipped slots clean using that same result.\np1: Unroll the two-view full refresh loop to reduce control traffic.\np9: Track invalidity per view. After a refresh, try reconstructing prior slots from inverse updates within each orientation.",
+    "legal": [
+      "p7",
+      "p3",
+      "p1",
+      "p9",
+      "STOP"
+    ],
+    "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+    "response": {
+      "arm": "G2",
+      "request_sha": "1a74412ab691d56b2ce8db7941d88c76a84996a645ca2cc7bcfa174dc0e5c2c0",
+      "input_bytes": 1095,
+      "started": "2026-12-17T00:54:53.782553+00:00",
+      "answer": {
+        "type": "choice",
+        "name": "pick",
+        "choice": "p9",
+        "probabilities": [
+          {
+            "value": "p7",
+            "probability": 0.09696272341956506
+          },
+          {
+            "value": "p3",
+            "probability": 0.31103381540226954
+          },
+          {
+            "value": "p1",
+            "probability": 0.1492120319371999
+          },
+          {
+            "value": "p9",
+            "probability": 0.3529877092779265
+          },
+          {
+            "value": "STOP",
+            "probability": 0.08980371996303892
+          }
+        ],
+        "confidence": 0.3529877092779265
+      },
+      "usd": 2.55e-05,
+      "tokens": {
+        "input": 255,
+        "output": 0
+      },
+      "served": "google/gemini-decision-2-20261215",
+      "provider": "Google AI Studio",
+      "text": "p9",
+      "seconds": 0.351
+    }
+  },
+  "D+": {
+    "second": {
+      "state": "Exact faster accumulator synchronization. Two sums per position, each mirrored by its own king's file half. Ordinary moves defer deltas; either king crossing d/e invalidates both sums. A cache hit can skip evaluation. Undo pops one slot.\nPossible plan choices:\np7: Keep one dirty bit, and patch king moves with just the king's source and destination rows.\np3: On a late miss refresh only the current leaf. Mark preceding skipped slots clean using that same result.\np1: Unroll the two-view full refresh loop to reduce control traffic.\np9: Track invalidity per view. After a refresh, try reconstructing prior slots from inverse updates within each orientation.\nProbe p9: Kd1-e1 with 16 pieces: 32 row contributions become 16 plus a two-row delta in the unchanged view. Do not invert across a mirror boundary.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early. If one path is still viable, favor a different mechanism with a valuable follow-up. What would the best child achieve, even if its parent alone is costly? Check for an immediate contradiction before spending.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "5334735d293244beeace2194e33c5bce673b6188945e09c9556c656428d0bf25",
+        "input_bytes": 1436,
+        "started": "2026-12-17T00:54:54.133199+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "STOP",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.08298993514178395
+            },
+            {
+              "value": "p3",
+              "probability": 0.2734866883899694
+            },
+            {
+              "value": "p1",
+              "probability": 0.2895539980181225
+            },
+            {
+              "value": "STOP",
+              "probability": 0.3539693784501242
+            }
+          ],
+          "confidence": 0.3539693784501242
+        },
+        "usd": 3.34e-05,
+        "tokens": {
+          "input": 334,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google",
+        "text": "STOP",
+        "seconds": 0.487
+      }
+    },
+    "final": {
+      "state": "Exact faster accumulator synchronization. Two sums per position, each mirrored by its own king's file half. Ordinary moves defer deltas; either king crossing d/e invalidates both sums. A cache hit can skip evaluation. Undo pops one slot.\nPossible plan choices:\np7: Keep one dirty bit, and patch king moves with just the king's source and destination rows.\np3: On a late miss refresh only the current leaf. Mark preceding skipped slots clean using that same result.\np1: Unroll the two-view full refresh loop to reduce control traffic.\np9: Track invalidity per view. After a refresh, try reconstructing prior slots from inverse updates within each orientation.\nProbe p9: Kd1-e1 with 16 pieces: 32 row contributions become 16 plus a two-row delta in the unchanged view. Do not invert across a mirror boundary.",
+      "legal": [
+        "p9",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "badf3a3df09e8949a9886544c0159d4abfd8eff54518db95fff085df50be23fe",
+        "input_bytes": 1179,
+        "started": "2026-12-17T00:54:54.620232+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p9",
+          "probabilities": [
+            {
+              "value": "p9",
+              "probability": 0.6580407582169009
+            },
+            {
+              "value": "STOP",
+              "probability": 0.3419592417830992
+            }
+          ],
+          "confidence": 0.6580407582169009
+        },
+        "usd": 2.77e-05,
+        "tokens": {
+          "input": 277,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p9",
+        "seconds": 1.059
+      }
+    },
+    "seen": [
+      3
+    ],
+    "nominee": 3
+  },
+  "D": {
+    "second": {
+      "state": "Exact faster accumulator synchronization. Two sums per position, each mirrored by its own king's file half. Ordinary moves defer deltas; either king crossing d/e invalidates both sums. A cache hit can skip evaluation. Undo pops one slot.\nPossible plan choices:\np7: Keep one dirty bit, and patch king moves with just the king's source and destination rows.\np3: On a late miss refresh only the current leaf. Mark preceding skipped slots clean using that same result.\np1: Unroll the two-view full refresh loop to reduce control traffic.\np9: Track invalidity per view. After a refresh, try reconstructing prior slots from inverse updates within each orientation.\nProbe p9: Kd1-e1 with 16 pieces: 32 row contributions become 16 plus a two-row delta in the unchanged view. Do not invert across a mirror boundary.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "5caa6623d640bbfaeb7606475e4059c71ccd58ce2e05ec824d73390430ef78e0",
+        "input_bytes": 1227,
+        "started": "2026-12-17T00:54:55.679788+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "STOP",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.210991699185611
+            },
+            {
+              "value": "p3",
+              "probability": 0.2904300137810626
+            },
+            {
+              "value": "p1",
+              "probability": 0.19687305866753943
+            },
+            {
+              "value": "STOP",
+              "probability": 0.3017052283657869
+            }
+          ],
+          "confidence": 0.3017052283657869
+        },
+        "usd": 2.93e-05,
+        "tokens": {
+          "input": 293,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "STOP",
+        "seconds": 0.37
+      }
+    },
+    "final": {
+      "state": "Exact faster accumulator synchronization. Two sums per position, each mirrored by its own king's file half. Ordinary moves defer deltas; either king crossing d/e invalidates both sums. A cache hit can skip evaluation. Undo pops one slot.\nPossible plan choices:\np7: Keep one dirty bit, and patch king moves with just the king's source and destination rows.\np3: On a late miss refresh only the current leaf. Mark preceding skipped slots clean using that same result.\np1: Unroll the two-view full refresh loop to reduce control traffic.\np9: Track invalidity per view. After a refresh, try reconstructing prior slots from inverse updates within each orientation.\nProbe p9: Kd1-e1 with 16 pieces: 32 row contributions become 16 plus a two-row delta in the unchanged view. Do not invert across a mirror boundary.",
+      "legal": [
+        "p9",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "badf3a3df09e8949a9886544c0159d4abfd8eff54518db95fff085df50be23fe",
+        "input_bytes": 1179,
+        "started": "2026-12-17T00:54:56.050040+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p9",
+          "probabilities": [
+            {
+              "value": "p9",
+              "probability": 0.6580407582169009
+            },
+            {
+              "value": "STOP",
+              "probability": 0.3419592417830992
+            }
+          ],
+          "confidence": 0.6580407582169009
+        },
+        "usd": 2.77e-05,
+        "tokens": {
+          "input": 277,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p9",
+        "seconds": 0.933
+      }
+    },
+    "seen": [
+      3
+    ],
+    "nominee": 3
+  }
+}

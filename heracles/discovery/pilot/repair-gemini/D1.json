@@ -1,0 +1,262 @@
+{
+  "ids": {
+    "p7": 0,
+    "p3": 2,
+    "p1": 1,
+    "p9": 3
+  },
+  "first": {
+    "state": "Shrink a 35,700 byte read-only opening book on disk. Preserve every one of 5,100 ordered (sorted u32 hash, u16 move, u8 metadata) records bit for bit, including duplicates. May expand in RAM at initialization.\nPossible plan choices:\np7: Encode repeated hashes specially, then bit-code positive gaps. Next compress moves by a fixed dictionary.\np3: Store keys as consecutive unsigned three-byte deltas. Keep moves and metadata raw.\np1: Keep keys and metadata. Replace each move by one byte indexing all distinct moves.\np9: Keep full keys but pack moves into exactly two six-bit square numbers. Rebuild by restoring zero flag bits.",
+    "legal": [
+      "p7",
+      "p3",
+      "p1",
+      "p9",
+      "STOP"
+    ],
+    "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+    "response": {
+      "arm": "G2",
+      "request_sha": "ee1b2218f240c98d42414f0ccc12368abab3bc46fc0487f6efc21f64c136fff1",
+      "input_bytes": 1065,
+      "started": "2026-12-17T00:54:53.987598+00:00",
+      "answer": {
+        "type": "choice",
+        "name": "pick",
+        "choice": "p7",
+        "probabilities": [
+          {
+            "value": "p7",
+            "probability": 0.5088695187939903
+          },
+          {
+            "value": "p3",
+            "probability": 0.3682101404432092
+          },
+          {
+            "value": "p1",
+            "probability": 0.08121183628640867
+          },
+          {
+            "value": "p9",
+            "probability": 0.01805891051248017
+          },
+          {
+            "value": "STOP",
+            "probability": 0.023649593963911586
+          }
+        ],
+        "confidence": 0.5088695187939903
+      },
+      "usd": 2.66e-05,
+      "tokens": {
+        "input": 266,
+        "output": 0
+      },
+      "served": "google/gemini-decision-2-20261215",
+      "provider": "Google AI Studio",
+      "text": "p7",
+      "seconds": 0.416
+    }
+  },
+  "D+": {
+    "second": {
+      "state": "Shrink a 35,700 byte read-only opening book on disk. Preserve every one of 5,100 ordered (sorted u32 hash, u16 move, u8 metadata) records bit for bit, including duplicates. May expand in RAM at initialization.\nPossible plan choices:\np7: Encode repeated hashes specially, then bit-code positive gaps. Next compress moves by a fixed dictionary.\np3: Store keys as consecutive unsigned three-byte deltas. Keep moves and metadata raw.\np1: Keep keys and metadata. Replace each move by one byte indexing all distinct moves.\np9: Keep full keys but pack moves into exactly two six-bit square numbers. Rebuild by restoring zero flag bits.\nProbe p7: Rice k=19 plus repeat markers fits hashes in 12,112 bytes. 312 distinct moves need 9-bit indices + 624 bytes; 23,574 bytes total with raw metadata, before decoder code.",
+      "legal": [
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early. If one path is still viable, favor a different mechanism with a valuable follow-up. What would the best child achieve, even if its parent alone is costly? Check for an immediate contradiction before spending.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "634dd117d7db6a8dba4d10c9efec218327d27322588e64db9071c2f72723fd4f",
+        "input_bytes": 1437,
+        "started": "2026-12-17T00:54:54.403900+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.5068836328176457
+            },
+            {
+              "value": "p1",
+              "probability": 0.15664921066652118
+            },
+            {
+              "value": "p9",
+              "probability": 0.03708247238640602
+            },
+            {
+              "value": "STOP",
+              "probability": 0.29938468412942704
+            }
+          ],
+          "confidence": 0.5068836328176457
+        },
+        "usd": 3.62e-05,
+        "tokens": {
+          "input": 362,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p3",
+        "seconds": 0.33
+      }
+    },
+    "final": {
+      "state": "Shrink a 35,700 byte read-only opening book on disk. Preserve every one of 5,100 ordered (sorted u32 hash, u16 move, u8 metadata) records bit for bit, including duplicates. May expand in RAM at initialization.\nPossible plan choices:\np7: Encode repeated hashes specially, then bit-code positive gaps. Next compress moves by a fixed dictionary.\np3: Store keys as consecutive unsigned three-byte deltas. Keep moves and metadata raw.\np1: Keep keys and metadata. Replace each move by one byte indexing all distinct moves.\np9: Keep full keys but pack moves into exactly two six-bit square numbers. Rebuild by restoring zero flag bits.\nProbe p7: Rice k=19 plus repeat markers fits hashes in 12,112 bytes. 312 distinct moves need 9-bit indices + 624 bytes; 23,574 bytes total with raw metadata, before decoder code.\nProbe p3: Maximum gap is 8,837,604, below 2^24; 30,600 payload bytes. Need decoder size.",
+      "legal": [
+        "p7",
+        "p3",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "4a125d5b85bda3179b54c34a4b61575bf290db10c3ebf24105179f17a3436c1e",
+        "input_bytes": 1287,
+        "started": "2026-12-17T00:54:54.734458+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p7",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.726544925523987
+            },
+            {
+              "value": "p3",
+              "probability": 0.20661553601469285
+            },
+            {
+              "value": "STOP",
+              "probability": 0.06683953846132022
+            }
+          ],
+          "confidence": 0.726544925523987
+        },
+        "usd": 3.51e-05,
+        "tokens": {
+          "input": 351,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p7",
+        "seconds": 0.325
+      }
+    },
+    "seen": [
+      0,
+      2
+    ],
+    "nominee": 0
+  },
+  "D": {
+    "second": {
+      "state": "Shrink a 35,700 byte read-only opening book on disk. Preserve every one of 5,100 ordered (sorted u32 hash, u16 move, u8 metadata) records bit for bit, including duplicates. May expand in RAM at initialization.\nPossible plan choices:\np7: Encode repeated hashes specially, then bit-code positive gaps. Next compress moves by a fixed dictionary.\np3: Store keys as consecutive unsigned three-byte deltas. Keep moves and metadata raw.\np1: Keep keys and metadata. Replace each move by one byte indexing all distinct moves.\np9: Keep full keys but pack moves into exactly two six-bit square numbers. Rebuild by restoring zero flag bits.\nProbe p7: Rice k=19 plus repeat markers fits hashes in 12,112 bytes. 312 distinct moves need 9-bit indices + 624 bytes; 23,574 bytes total with raw metadata, before decoder code.",
+      "legal": [
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "987d0ea6cc426a64bfb1860314a937d3193956632b88bb21fbc21f767582da68",
+        "input_bytes": 1228,
+        "started": "2026-12-17T00:54:55.059548+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.603297780667508
+            },
+            {
+              "value": "p1",
+              "probability": 0.15597896583118398
+            },
+            {
+              "value": "p9",
+              "probability": 0.04888597410144249
+            },
+            {
+              "value": "STOP",
+              "probability": 0.1918372793998655
+            }
+          ],
+          "confidence": 0.603297780667508
+        },
+        "usd": 3.21e-05,
+        "tokens": {
+          "input": 321,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google",
+        "text": "p3",
+        "seconds": 0.991
+      }
+    },
+    "final": {
+      "state": "Shrink a 35,700 byte read-only opening book on disk. Preserve every one of 5,100 ordered (sorted u32 hash, u16 move, u8 metadata) records bit for bit, including duplicates. May expand in RAM at initialization.\nPossible plan choices:\np7: Encode repeated hashes specially, then bit-code positive gaps. Next compress moves by a fixed dictionary.\np3: Store keys as consecutive unsigned three-byte deltas. Keep moves and metadata raw.\np1: Keep keys and metadata. Replace each move by one byte indexing all distinct moves.\np9: Keep full keys but pack moves into exactly two six-bit square numbers. Rebuild by restoring zero flag bits.\nProbe p7: Rice k=19 plus repeat markers fits hashes in 12,112 bytes. 312 distinct moves need 9-bit indices + 624 bytes; 23,574 bytes total with raw metadata, before decoder code.\nProbe p3: Maximum gap is 8,837,604, below 2^24; 30,600 payload bytes. Need decoder size.",
+      "legal": [
+        "p7",
+        "p3",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "4a125d5b85bda3179b54c34a4b61575bf290db10c3ebf24105179f17a3436c1e",
+        "input_bytes": 1287,
+        "started": "2026-12-17T00:54:56.050402+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p7",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.726544925523987
+            },
+            {
+              "value": "p3",
+              "probability": 0.20661553601469285
+            },
+            {
+              "value": "STOP",
+              "probability": 0.06683953846132022
+            }
+          ],
+          "confidence": 0.726544925523987
+        },
+        "usd": 3.51e-05,
+        "tokens": {
+          "input": 351,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p7",
+        "seconds": 0.357
+      }
+    },
+    "seen": [
+      0,
+      2
+    ],
+    "nominee": 0
+  }
+}

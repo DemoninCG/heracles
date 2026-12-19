@@ -1,0 +1,36 @@
+{
+  "results": {
+    "d16-all": {
+      "application": "a13aa75849b86343eb719eb22baf99590c63992e5caca6045acb1852f7bd2331",
+      "lab": "755fc90ebdb787ae03fa38984ced1bb3f525b604838d418a5d48c3433f8922a3",
+      "kernel": {
+        "bytes": 228,
+        "refs": [
+          [
+            38,
+            "quiet_mid",
+            0
+          ],
+          [
+            124,
+            "SQ64_HI_OFF",
+            0
+          ],
+          [
+            130,
+            "SQ64_LO_OFF",
+            0
+          ]
+        ],
+        "normalized": "a422123fe15fa9b44df6cc8894ee690f56204f50396c4c07c7c6a978fb057906"
+      },
+      "raw_keys": 24576,
+      "normal": 1068,
+      "fallback": 1068
+    }
+  },
+  "files": {
+    "partition_check.h": "6b1a4b0c1108d6b8c893194c38b59b3636b31ae47f483e171dbe9485456b0ac7",
+    "partition_check.py": "1dc8a5ec4509712c91de8458f0fe66e9f09f3c6863bdb6c2d2bc46d75c2efa6e"
+  }
+}

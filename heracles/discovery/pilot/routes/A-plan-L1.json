@@ -1,0 +1,70 @@
+{
+  "calls": [
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible plan choices:\np7: Double the 64 levels in consecutive rows of signed words; adjust just the cap, step and shared base.\np3: Use a 128-level grid, four-byte index units for weights, and reuse existing doubled biases.\np1: Wider rows with a separate pointer advance per lane; next let both lanes share a level stride, changing producers too.\np9: Keep 64 levels and optimize input rounding per feature via offline reconstruction error.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "L",
+        "request_sha": "31495839cf3e8d48ac21280590ff48fe5fd17fd614589be828d4aa28b152fd82",
+        "input_bytes": 934,
+        "started": "2026-12-17T00:50:22.262142+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p9",
+        "seconds": 9.306
+      }
+    },
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible plan choices:\np7: Double the 64 levels in consecutive rows of signed words; adjust just the cap, step and shared base.\np3: Use a 128-level grid, four-byte index units for weights, and reuse existing doubled biases.\np1: Wider rows with a separate pointer advance per lane; next let both lanes share a level stride, changing producers too.\np9: Keep 64 levels and optimize input rounding per feature via offline reconstruction error.\nProbe p9: No extra runtime lookup required; aggregate error under correlations between features is unmeasured.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "L",
+        "request_sha": "bc0f1aa27a1b03be5f1f10c6a18111391659e270760f8572ec68cd94c9525def",
+        "input_bytes": 1042,
+        "started": "2026-12-17T00:50:31.568521+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p7",
+        "seconds": 12.405
+      }
+    },
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible plan choices:\np7: Double the 64 levels in consecutive rows of signed words; adjust just the cap, step and shared base.\np3: Use a 128-level grid, four-byte index units for weights, and reuse existing doubled biases.\np1: Wider rows with a separate pointer advance per lane; next let both lanes share a level stride, changing producers too.\np9: Keep 64 levels and optimize input rounding per feature via offline reconstruction error.\nProbe p9: No extra runtime lookup required; aggregate error under correlations between features is unmeasured.\nProbe p7: Origins 256 bytes apart cannot share a signed d8 base with the same unscaled index convention.",
+      "legal": [
+        "p7",
+        "p9",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "L",
+        "request_sha": "d5f5648771004182ed15add51ec5e697e33e139f1355467c4ed8a2b2269ab0f1",
+        "input_bytes": 1130,
+        "started": "2026-12-17T00:50:43.973911+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p9",
+        "seconds": 7.925
+      }
+    }
+  ],
+  "seen": [
+    3,
+    0
+  ],
+  "nominee": 3,
+  "status": "ok"
+}

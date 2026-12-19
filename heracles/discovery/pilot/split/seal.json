@@ -1,0 +1,434 @@
+{
+  "script": "0590ca2f22603378a6ebaea76627de3e4a39d0fd65b589f7c4b324b1e7df3e1b",
+  "panel": "1ad7503e73898b8a434202ba1ce0de517bef96af72bc43f7283f1571e71e268d",
+  "design": {
+    "record": "a289c01024a8b02b1230fb8bd12daac3b38575d92db2ae1a4fcb77e6458ad3e7",
+    "roots": 63,
+    "openings": 32,
+    "forced_warm": [
+      [
+        11,
+        0
+      ]
+    ],
+    "counts": 113911685,
+    "work": {
+      "G": 10355672,
+      "A": 10355573,
+      "Q": 10355669,
+      "AQ": 10355573,
+      "E": 10355493,
+      "AE": 10355430,
+      "QE": 10355493,
+      "F": 10355430,
+      "plain": 10355672,
+      "open": 10355430,
+      "S": 10356250
+    },
+    "traffic": {
+      "G": [
+        {
+          "denied_ab": 79561,
+          "denied_q": 38785,
+          "extra_ab": 0,
+          "extra_q": 0,
+          "estimates": 0,
+          "changed": 0,
+          "raised_rfp": 0,
+          "lost_rfp": 0
+        },
+        {
+          "denied_ab": 180325,
+          "denied_q": 87094,
+          "extra_ab": 0,
+          "extra_q": 0,
+          "estimates": 0,
+          "changed": 0,
+          "raised_rfp": 0,
+          "lost_rfp": 0
+        }
+      ],
+      "A": [
+        {
+          "denied_ab": 67347,
+          "denied_q": 26986,
+          "extra_ab": 28455,
+          "extra_q": 0,
+          "estimates": 0,
+          "changed": 0,
+          "raised_rfp": 0,
+          "lost_rfp": 0
+        },
+        {
+          "denied_ab": 146589,
+          "denied_q": 58993,
+          "extra_ab": 68342,
+          "extra_q": 0,
+          "estimates": 0,
+          "changed": 0,
+          "raised_rfp": 0,
+          "lost_rfp": 0
+        }
+      ],
+      "Q": [
+        {
+          "denied_ab": 80592,
+          "denied_q": 38959,
+          "extra_ab": 0,
+          "extra_q": 35105,
+          "estimates": 0,
+          "changed": 0,
+          "raised_rfp": 0,
+          "lost_rfp": 0
+        },
+        {
+          "denied_ab": 191625,
+          "denied_q": 91490,
+          "extra_ab": 0,
+          "extra_q": 82048,
+          "estimates": 0,
+          "changed": 0,
+          "raised_rfp": 0,
+          "lost_rfp": 0
+        }
+      ],
+      "AQ": [
+        {
+          "denied_ab": 64098,
+          "denied_q": 25157,
+          "extra_ab": 26545,
+          "extra_q": 21648,
+          "estimates": 0,
+          "changed": 0,
+          "raised_rfp": 0,
+          "lost_rfp": 0
+        },
+        {
+          "denied_ab": 148771,
+          "denied_q": 57966,
+          "extra_ab": 70224,
+          "extra_q": 49344,
+          "estimates": 0,
+          "changed": 0,
+          "raised_rfp": 0,
+          "lost_rfp": 0
+        }
+      ],
+      "E": [
+        {
+          "denied_ab": 83423,
+          "denied_q": 37521,
+          "extra_ab": 0,
+          "extra_q": 0,
+          "estimates": 49073,
+          "changed": 48986,
+          "raised_rfp": 4159,
+          "lost_rfp": 1168
+        },
+        {
+          "denied_ab": 188603,
+          "denied_q": 85655,
+          "extra_ab": 0,
+          "extra_q": 0,
+          "estimates": 99613,
+          "changed": 99505,
+          "raised_rfp": 10899,
+          "lost_rfp": 2506
+        }
+      ],
+      "AE": [
+        {
+          "denied_ab": 67531,
+          "denied_q": 25961,
+          "extra_ab": 28286,
+          "extra_q": 0,
+          "estimates": 23916,
+          "changed": 23857,
+          "raised_rfp": 1032,
+          "lost_rfp": 351
+        },
+        {
+          "denied_ab": 153875,
+          "denied_q": 60335,
+          "extra_ab": 72429,
+          "extra_q": 0,
+          "estimates": 44307,
+          "changed": 44208,
+          "raised_rfp": 2187,
+          "lost_rfp": 686
+        }
+      ],
+      "QE": [
+        {
+          "denied_ab": 83652,
+          "denied_q": 38125,
+          "extra_ab": 0,
+          "extra_q": 34113,
+          "estimates": 46406,
+          "changed": 46330,
+          "raised_rfp": 3460,
+          "lost_rfp": 1019
+        },
+        {
+          "denied_ab": 191990,
+          "denied_q": 95234,
+          "extra_ab": 0,
+          "extra_q": 84117,
+          "estimates": 102589,
+          "changed": 102493,
+          "raised_rfp": 9911,
+          "lost_rfp": 3187
+        }
+      ],
+      "F": [
+        {
+          "denied_ab": 66097,
+          "denied_q": 25281,
+          "extra_ab": 27146,
+          "extra_q": 21612,
+          "estimates": 23323,
+          "changed": 23273,
+          "raised_rfp": 640,
+          "lost_rfp": 394
+        },
+        {
+          "denied_ab": 159739,
+          "denied_q": 60489,
+          "extra_ab": 76152,
+          "extra_q": 50629,
+          "estimates": 45767,
+          "changed": 45663,
+          "raised_rfp": 1499,
+          "lost_rfp": 959
+        }
+      ]
+    },
+    "details": {
+      "G": {
+        "depth": 12.390625,
+        "changes": [
+          0,
+          0,
+          0
+        ],
+        "deeper": 0,
+        "short": 1
+      },
+      "A": {
+        "depth": 12.859375,
+        "changes": [
+          14,
+          59,
+          40
+        ],
+        "deeper": 28,
+        "short": 1
+      },
+      "Q": {
+        "depth": 12.953125,
+        "changes": [
+          17,
+          57,
+          45
+        ],
+        "deeper": 33,
+        "short": 1
+      },
+      "AQ": {
+        "depth": 13.109375,
+        "changes": [
+          17,
+          56,
+          43
+        ],
+        "deeper": 35,
+        "short": 1
+      },
+      "E": {
+        "depth": 12.4375,
+        "changes": [
+          12,
+          55,
+          37
+        ],
+        "deeper": 21,
+        "short": 1
+      },
+      "AE": {
+        "depth": 13.140625,
+        "changes": [
+          15,
+          55,
+          33
+        ],
+        "deeper": 30,
+        "short": 1
+      },
+      "QE": {
+        "depth": 12.6875,
+        "changes": [
+          22,
+          58,
+          36
+        ],
+        "deeper": 24,
+        "short": 1
+      },
+      "F": {
+        "depth": 13.09375,
+        "changes": [
+          14,
+          59,
+          43
+        ],
+        "deeper": 32,
+        "short": 1
+      },
+      "S": {
+        "depth": 12.984375,
+        "changes": [
+          14,
+          58,
+          44
+        ],
+        "deeper": 32,
+        "short": 1
+      }
+    },
+    "effects": {
+      "A": {
+        "mean": 0.46875,
+        "ci": [
+          0.15625,
+          0.796875
+        ]
+      },
+      "Q": {
+        "mean": 0.5625,
+        "ci": [
+          0.25,
+          0.875
+        ]
+      },
+      "AQ": {
+        "mean": 0.71875,
+        "ci": [
+          0.34375,
+          1.109375
+        ]
+      },
+      "E": {
+        "mean": 0.046875,
+        "ci": [
+          -0.328125,
+          0.421875
+        ]
+      },
+      "AE": {
+        "mean": 0.75,
+        "ci": [
+          0.453125,
+          1.0625
+        ]
+      },
+      "QE": {
+        "mean": 0.296875,
+        "ci": [
+          0.03125,
+          0.5625
+        ]
+      },
+      "F": {
+        "mean": 0.703125,
+        "ci": [
+          0.296875,
+          1.125
+        ]
+      },
+      "S": {
+        "mean": 0.59375,
+        "ci": [
+          0.25,
+          0.953125
+        ]
+      },
+      "omit_A": {
+        "mean": 0.40625,
+        "ci": [
+          0.03125,
+          0.78125
+        ]
+      },
+      "omit_Q": {
+        "mean": -0.046875,
+        "ci": [
+          -0.40625,
+          0.328125
+        ]
+      },
+      "omit_E": {
+        "mean": -0.015625,
+        "ci": [
+          -0.234375,
+          0.203125
+        ]
+      },
+      "interaction_AQ": {
+        "mean": -0.3125,
+        "ci": [
+          -0.671875,
+          0.03125
+        ]
+      },
+      "interaction_AE": {
+        "mean": 0.234375,
+        "ci": [
+          -0.234375,
+          0.71875
+        ]
+      },
+      "interaction_QE": {
+        "mean": -0.3125,
+        "ci": [
+          -0.8125,
+          0.171875
+        ]
+      },
+      "interaction_AQE": {
+        "mean": 0.015625,
+        "ci": [
+          -0.671875,
+          0.6875
+        ]
+      },
+      "share_A": {
+        "mean": 0.43489583333333337,
+        "ci": [
+          0.20052083333333331,
+          0.6692708333333333
+        ]
+      },
+      "share_Q": {
+        "mean": 0.25520833333333326,
+        "ci": [
+          0.062499999999999986,
+          0.45833333333333326
+        ]
+      },
+      "share_E": {
+        "mean": 0.013020833333333336,
+        "ci": [
+          -0.11458333333333334,
+          0.14322916666666666
+        ]
+      }
+    },
+    "isolated": "Q",
+    "omission": "A",
+    "top": "A"
+  },
+  "picks": {
+    "isolated": "Q",
+    "omission": "A"
+  }
+}

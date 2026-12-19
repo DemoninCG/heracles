@@ -1,0 +1,157 @@
+{
+  "calls": [
+    {
+      "state": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.\nPossible plan choices:\np7: Fold side into main departures using unused half-rows at boot. Read them with a +64 displacement. No extra storage. Estimate: 48 clocks.\np3: Build signed list biases in destination padding and side-adjusted departures in unused half-rows. Add for slot and dispatch sign; delayed clock reset; +64 departure displacement. No extra storage. Estimate: 112 clocks.\np1: Use immediate side keys and piece color bits to form list addresses. Delay clock reset to pawn and promotion branches. No new table. Estimate: 56 clocks.\np9: Put a signed list bias in each destination record's spare word. One add computes slot and dispatch sign. Delay clock reset to pawn and promotion branches. No extra storage. Estimate: 64 clocks.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "725da0dfaed1a634bce24c9da4cfb4db186b3f4f05394451386dca91d5b4b68c",
+        "input_bytes": 1798,
+        "started": "2026-12-17T01:28:47.841013+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.11806232781482859
+            },
+            {
+              "value": "p3",
+              "probability": 0.4917631226929113
+            },
+            {
+              "value": "p1",
+              "probability": 0.14909937525959172
+            },
+            {
+              "value": "p9",
+              "probability": 0.19931352126041918
+            },
+            {
+              "value": "STOP",
+              "probability": 0.04176165297224926
+            }
+          ],
+          "confidence": 0.4917631226929113
+        },
+        "usd": 4.32e-05,
+        "tokens": {
+          "input": 432,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google",
+        "text": "p3",
+        "seconds": 0.787
+      }
+    },
+    {
+      "state": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.\nPossible plan choices:\np7: Fold side into main departures using unused half-rows at boot. Read them with a +64 displacement. No extra storage. Estimate: 48 clocks.\np3: Build signed list biases in destination padding and side-adjusted departures in unused half-rows. Add for slot and dispatch sign; delayed clock reset; +64 departure displacement. No extra storage. Estimate: 112 clocks.\np1: Use immediate side keys and piece color bits to form list addresses. Delay clock reset to pawn and promotion branches. No new table. Estimate: 56 clocks.\np9: Put a signed list bias in each destination record's spare word. One add computes slot and dispatch sign. Delay clock reset to pawn and promotion branches. No extra storage. Estimate: 64 clocks.\nProbe p3: Boot, tables and short submissions pass. 9728 bytes free; 16936 total ticks.",
+      "legal": [
+        "p7",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "9116d684a091b7df78657aee005fb453af2cc884ef12ad45fd0f29ded341e450",
+        "input_bytes": 1869,
+        "started": "2026-12-17T01:28:48.628534+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p9",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.11251035032741602
+            },
+            {
+              "value": "p1",
+              "probability": 0.1845710742273317
+            },
+            {
+              "value": "p9",
+              "probability": 0.4592517562969944
+            },
+            {
+              "value": "STOP",
+              "probability": 0.24366681914825788
+            }
+          ],
+          "confidence": 0.4592517562969944
+        },
+        "usd": 4.56e-05,
+        "tokens": {
+          "input": 456,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google",
+        "text": "p9",
+        "seconds": 0.691
+      }
+    },
+    {
+      "state": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.\nPossible plan choices:\np7: Fold side into main departures using unused half-rows at boot. Read them with a +64 displacement. No extra storage. Estimate: 48 clocks.\np3: Build signed list biases in destination padding and side-adjusted departures in unused half-rows. Add for slot and dispatch sign; delayed clock reset; +64 departure displacement. No extra storage. Estimate: 112 clocks.\np1: Use immediate side keys and piece color bits to form list addresses. Delay clock reset to pawn and promotion branches. No new table. Estimate: 56 clocks.\np9: Put a signed list bias in each destination record's spare word. One add computes slot and dispatch sign. Delay clock reset to pawn and promotion branches. No extra storage. Estimate: 64 clocks.\nProbe p3: Boot, tables and short submissions pass. 9728 bytes free; 16936 total ticks.\nProbe p9: Boot, tables and short submissions pass. 10240 bytes free; 16979 total ticks.",
+      "legal": [
+        "p3",
+        "p9",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "241a03c80ffa433989a45e5c1c9930ccb2a368a3b76f634f1b90ab64c7fbbee1",
+        "input_bytes": 1927,
+        "started": "2026-12-17T01:28:49.319561+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.868190422925524
+            },
+            {
+              "value": "p9",
+              "probability": 0.10103022719659209
+            },
+            {
+              "value": "STOP",
+              "probability": 0.03077934987788407
+            }
+          ],
+          "confidence": 0.868190422925524
+        },
+        "usd": 4.77e-05,
+        "tokens": {
+          "input": 477,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p3",
+        "seconds": 0.341
+      }
+    }
+  ],
+  "seen": [
+    3,
+    2
+  ],
+  "nominee": 3,
+  "status": "ok"
+}

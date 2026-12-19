@@ -1,0 +1,70 @@
+{
+  "calls": [
+    {
+      "state": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.\nPossible plan choices:\np7: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Save origin in dead hash register immediately around full legality call (8 clocks on that path). Estimate: 48 clocks.\np3: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Preserve origin in dead hash register across legality argument setup and call (8 clocks on that path). Estimate: 48 clocks.\np1: Fold side into main departures in unused half-rows after evaluator initialization. Use +64 displacement. Preserve origin on stack across full legality test (24 clocks on that path). Estimate: 48 clocks.\np9: Fold side into main departures in private rows at boot. Use +64 displacement. Duplicate ordinary arrivals too; +16,448 resident bytes. No extra saves. Estimate: 48 clocks.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "L",
+        "request_sha": "91d18f6b0c3cdbd8c179c4279a16573a9eeeee42a69cc6efdb7d8128bfb8a0d1",
+        "input_bytes": 1727,
+        "started": "2026-12-17T01:28:50.848587+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p3",
+        "seconds": 8.366
+      }
+    },
+    {
+      "state": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.\nPossible plan choices:\np7: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Save origin in dead hash register immediately around full legality call (8 clocks on that path). Estimate: 48 clocks.\np3: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Preserve origin in dead hash register across legality argument setup and call (8 clocks on that path). Estimate: 48 clocks.\np1: Fold side into main departures in unused half-rows after evaluator initialization. Use +64 displacement. Preserve origin on stack across full legality test (24 clocks on that path). Estimate: 48 clocks.\np9: Fold side into main departures in private rows at boot. Use +64 displacement. Duplicate ordinary arrivals too; +16,448 resident bytes. No extra saves. Estimate: 48 clocks.\nProbe p3: Boot, tables and short submissions pass. 10240 bytes free; 16999 total ticks.",
+      "legal": [
+        "p7",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "L",
+        "request_sha": "846e214bc5ecc02c0ea30af27c8ffac2ebb6232515f49037be6ccb2edda993fe",
+        "input_bytes": 1812,
+        "started": "2026-12-17T01:28:59.214424+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p7",
+        "seconds": 8.894
+      }
+    },
+    {
+      "state": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.\nPossible plan choices:\np7: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Save origin in dead hash register immediately around full legality call (8 clocks on that path). Estimate: 48 clocks.\np3: Fold side into main departures in unused half-rows at boot. Use +64 displacement. Preserve origin in dead hash register across legality argument setup and call (8 clocks on that path). Estimate: 48 clocks.\np1: Fold side into main departures in unused half-rows after evaluator initialization. Use +64 displacement. Preserve origin on stack across full legality test (24 clocks on that path). Estimate: 48 clocks.\np9: Fold side into main departures in private rows at boot. Use +64 displacement. Duplicate ordinary arrivals too; +16,448 resident bytes. No extra saves. Estimate: 48 clocks.\nProbe p3: Boot, tables and short submissions pass. 10240 bytes free; 16999 total ticks.\nProbe p7: Boot, tables and short submissions pass. 10240 bytes free; 16999 total ticks.",
+      "legal": [
+        "p7",
+        "p3",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "L",
+        "request_sha": "1b2d7a2d42770518154f708c1c16f5754079b78f3082869806684ecc1f65c6ba",
+        "input_bytes": 1883,
+        "started": "2026-12-17T01:29:08.108616+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p3",
+        "seconds": 7.657
+      }
+    }
+  ],
+  "seen": [
+    3,
+    1
+  ],
+  "nominee": 3,
+  "status": "ok"
+}

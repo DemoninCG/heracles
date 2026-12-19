@@ -1,0 +1,341 @@
+{
+  "G": {
+    "H": [
+      {
+        "seen": [
+          "G3",
+          "G2"
+        ],
+        "nominee": "G3"
+      },
+      {
+        "seen": [
+          "G3",
+          "G2"
+        ],
+        "nominee": "G3"
+      }
+    ],
+    "uniform": [
+      {
+        "seen": [
+          "G0",
+          "G1"
+        ],
+        "nominee": "G0"
+      },
+      {
+        "seen": [
+          "G0",
+          "G2"
+        ],
+        "nominee": "G2"
+      },
+      {
+        "seen": [
+          "G0",
+          "G3"
+        ],
+        "nominee": "G3"
+      },
+      {
+        "seen": [
+          "G1",
+          "G0"
+        ],
+        "nominee": "G0"
+      },
+      {
+        "seen": [
+          "G1",
+          "G2"
+        ],
+        "nominee": "G2"
+      },
+      {
+        "seen": [
+          "G1",
+          "G3"
+        ],
+        "nominee": "G3"
+      },
+      {
+        "seen": [
+          "G2",
+          "G0"
+        ],
+        "nominee": "G2"
+      },
+      {
+        "seen": [
+          "G2",
+          "G1"
+        ],
+        "nominee": "G2"
+      },
+      {
+        "seen": [
+          "G2",
+          "G3"
+        ],
+        "nominee": "G3"
+      },
+      {
+        "seen": [
+          "G3",
+          "G0"
+        ],
+        "nominee": "G3"
+      },
+      {
+        "seen": [
+          "G3",
+          "G1"
+        ],
+        "nominee": "G3"
+      },
+      {
+        "seen": [
+          "G3",
+          "G2"
+        ],
+        "nominee": "G3"
+      }
+    ],
+    "D": [
+      {
+        "seen": [
+          "G1",
+          "G0"
+        ],
+        "nominee": "G0",
+        "calls": 3,
+        "seconds": 1.478,
+        "usd": 0
+      },
+      {
+        "seen": [
+          "G1",
+          "G0"
+        ],
+        "nominee": "G0",
+        "calls": 3,
+        "seconds": 1.771,
+        "usd": 0
+      }
+    ],
+    "G2": [
+      {
+        "seen": [
+          "G3",
+          "G2"
+        ],
+        "nominee": "G3",
+        "calls": 3,
+        "seconds": 1.819,
+        "usd": 0.0001365
+      },
+      {
+        "seen": [
+          "G3"
+        ],
+        "nominee": "G3",
+        "calls": 3,
+        "seconds": 1.494,
+        "usd": 0.0001328
+      }
+    ],
+    "L": [
+      {
+        "seen": [
+          "G3",
+          "G0"
+        ],
+        "nominee": "G3",
+        "calls": 3,
+        "seconds": 17.493,
+        "usd": null
+      },
+      {
+        "seen": [
+          "G3",
+          "G2"
+        ],
+        "nominee": "G3",
+        "calls": 3,
+        "seconds": 15.872,
+        "usd": null
+      }
+    ]
+  },
+  "F": {
+    "H": [
+      {
+        "seen": [
+          "L0",
+          "L1"
+        ],
+        "nominee": "L0"
+      },
+      {
+        "seen": [
+          "S0",
+          "S1"
+        ],
+        "nominee": "S1"
+      }
+    ],
+    "uniform": [
+      {
+        "seen": [
+          "S0",
+          "L0"
+        ],
+        "nominee": "L0"
+      },
+      {
+        "seen": [
+          "S0",
+          "S1"
+        ],
+        "nominee": "S1"
+      },
+      {
+        "seen": [
+          "S0",
+          "L1"
+        ],
+        "nominee": "L1"
+      },
+      {
+        "seen": [
+          "L0",
+          "S0"
+        ],
+        "nominee": "L0"
+      },
+      {
+        "seen": [
+          "L0",
+          "S1"
+        ],
+        "nominee": "S1"
+      },
+      {
+        "seen": [
+          "L0",
+          "L1"
+        ],
+        "nominee": "L0"
+      },
+      {
+        "seen": [
+          "S1",
+          "S0"
+        ],
+        "nominee": "S1"
+      },
+      {
+        "seen": [
+          "S1",
+          "L0"
+        ],
+        "nominee": "S1"
+      },
+      {
+        "seen": [
+          "S1",
+          "L1"
+        ],
+        "nominee": "S1"
+      },
+      {
+        "seen": [
+          "L1",
+          "S0"
+        ],
+        "nominee": "L1"
+      },
+      {
+        "seen": [
+          "L1",
+          "L0"
+        ],
+        "nominee": "L1"
+      },
+      {
+        "seen": [
+          "L1",
+          "S1"
+        ],
+        "nominee": "S1"
+      }
+    ],
+    "D": [
+      {
+        "seen": [
+          "L1",
+          "L0"
+        ],
+        "nominee": "L1",
+        "calls": 3,
+        "seconds": 1.528,
+        "usd": 0
+      },
+      {
+        "seen": [
+          "L1",
+          "L0"
+        ],
+        "nominee": "L1",
+        "calls": 3,
+        "seconds": 1.153,
+        "usd": 0
+      }
+    ],
+    "G2": [
+      {
+        "seen": [
+          "L0",
+          "L1"
+        ],
+        "nominee": "L1",
+        "calls": 3,
+        "seconds": 1.628,
+        "usd": 0.0001427
+      },
+      {
+        "seen": [
+          "L0",
+          "L1"
+        ],
+        "nominee": "L1",
+        "calls": 3,
+        "seconds": 1.188,
+        "usd": 0.0001427
+      }
+    ],
+    "L": [
+      {
+        "seen": [
+          "L1",
+          "L0"
+        ],
+        "nominee": "L1",
+        "calls": 3,
+        "seconds": 24.917,
+        "usd": null
+      },
+      {
+        "seen": [
+          "L0",
+          "L1"
+        ],
+        "nominee": "L0",
+        "calls": 3,
+        "seconds": 29.077,
+        "usd": null
+      }
+    ]
+  }
+}

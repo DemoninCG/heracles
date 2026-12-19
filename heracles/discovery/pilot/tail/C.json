@@ -1,0 +1,22 @@
+{
+  "name": "d21-C",
+  "slot": "C",
+  "uci": "ba78b5a1980cc2686d35bc64a49189a0a628dc4f4892b6c5d9a59fa775287c6d",
+  "application": "4d7b87db5b850d5f91a45e38958a51d3f79e4d2e0eeeb025596ffdad73ed6894",
+  "disk": "70c5a7869b4f1029b3b44f4785388e446de22096a6b073f3da8e8e04540df512",
+  "free": 9728,
+  "asm": "494e2fc4911c8bd7131f2692f0d0ce43d15e4e73425a94f658f5b7a4ff4bf4ed",
+  "sizes": {
+    "nnue_eval_m68k": 482,
+    "nnue_apply_both_m68k": 1030,
+    "make_move_fast": 1262
+  },
+  "files": {
+    "tail.py": "7365877046e2ef2affcdc5039d4ebea57a07ef90cd11a1c54d75f3900f103724",
+    "tail.S": "2775444f0ad02402c884a9068c9142ae772d6d0a2cc506d838bb5446632811c8"
+  },
+  "lock": "6c47ae631369c5f803421bc82838f619c65271d1252e0952f57a683928b1bbc6",
+  "header": "0fe58c5e0508388c01d38145a932efe7b365bd543627e44a428dff4594790771",
+  "ticks_to_tt": 1428,
+  "seconds": 7.07
+}

@@ -1,0 +1,64 @@
+{
+  "plan": {
+    "inputs": {
+      "discovery/forecast.py": "3216d7a3677ae26e6f54202f94358a90dfab6d81665fe53a22b0587fc0854688",
+      "discovery/forecast_write.py": "c1e6f14abe488e8008e31e71fcc7bc7bc18256ff93c24d8a0c20cf51cdd6c661",
+      "discovery/pilot/forecast.md": "3301a5d18c2849b2783c599ae8caa7176bea8ca1d8f856c566ac87a9e175a0aa",
+      "discovery/pilot/dividend/result.json": "79b9f5d4f6dad6b95eab6b1a2e41752013d41981d5c0f03aac6d65baa23ce134",
+      "discovery/pilot/dividend/capture.json": "55ee3ad35aca8843a8dd7b8a9f9d8b4353a575ca1a9d63991d4ffd5ae7a3f599",
+      "discovery/pilot/dividend/lines.gz": "809cd6ef83168689730ca72f2bcadac5f91bf397f3104f56cfe1e7522accbb18",
+      "discovery/edge_write.py": "39117fbf93f077ed6fec6df7975cc6f46f5b5b146a7588d4857936f4173fd1ac",
+      "discovery/audit.py": "e956fec5edf1d800676e921e7111283100c6a4cf072998a944b0456bf994d5c7",
+      "discovery/round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051",
+      "discovery/dividend_score.py": "df398e06510d836ad6703b031331a2c485eb632ec20e33b39728301f816b741c"
+    },
+    "models": {
+      "S": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "medium"
+      },
+      "L": {
+        "providerID": "openai",
+        "id": "gpt-6.3-astra",
+        "variant": "medium"
+      },
+      "D": {
+        "providerID": "opencode",
+        "id": "jev-1.13-free"
+      },
+      "G2": {
+        "providerID": "openrouter",
+        "id": "google/gemini-decision-2"
+      }
+    },
+    "jobs": [
+      [
+        "SF",
+        "S",
+        "F"
+      ],
+      [
+        "Lplus",
+        "L",
+        "plus"
+      ],
+      [
+        "Splus",
+        "S",
+        "plus"
+      ],
+      [
+        "LF",
+        "L",
+        "F"
+      ]
+    ],
+    "prompts": {
+      "F": "92dc039865023b6f9b4b5902009acb5c3fc1ec53a6bc025909f7f4cc837b379d",
+      "plus": "b1c3cfdef04a64a3ee0818ad212c6154fabaf41e7baeabbae3e690b9a2dcc06e"
+    }
+  },
+  "started": "2026-12-17T09:01:52.847571+00:00",
+  "client": "opencode v2.2.6"
+}

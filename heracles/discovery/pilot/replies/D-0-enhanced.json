@@ -1,0 +1,59 @@
+{
+  "input": "Predict the best chess search policy for a new block of 128 roots.\nAt a shallow zero-window node (depth 1 or 2) we are about to discard the\nremaining ordinary quiet moves. An earlier sibling was actually refuted\nby a capture. Its target still holds our knight, bishop, rook or queen\nafter undo. The attack might depend on the sibling. We may try one move\nfrom this suffix or do nothing. Targeted rules use highest history; attack\nshapes from the new square ignore blockers. No fallback. Require static\nexchange >= 0 and legality. Test the child at normal depth in isolation.\nCount only NEW cutoffs (stock parent finished below beta). Then verify\nthose moves two plies deeper, no transposition table and no pruning or\nreductions at the first opponent node. Each new cutoff worth +100 if it\nsurvives verification, -100 otherwise (including timeout). Subtract the\nnormal trial counts for all attempts. Do nothing = zero. Maximize this\nnet, not the number of cutoffs. Deeper verification cost is for research\nonly. Design block: 128 roots, 8792784 search counts, 21068 opportunities.\nID: rule | attempts legal checks normal_trial_counts new_cutoffs survived_1_extra_ply failed_1_extra_ply (same verification but only ONE extra ply)\np7: cover the victim | 18504 13092 75 29814 268 104 164\np3: threaten enemy king | 16706 8427 1229 26667 493 298 195\np1: do nothing | 0 0 0 0 0 0 0\np9: first rejected quiet | 21068 14069 218 32487 331 153 178\np5: attack the capturer's origin | 19513 10677 424 26225 348 176 172\np4: move the victim | 19829 11289 260 27835 700 297 403",
+  "ids": {
+    "p7": "D",
+    "p3": "K",
+    "p1": "",
+    "p9": "F",
+    "p5": "X",
+    "p4": "E"
+  },
+  "question": "Choose one ID for highest expected net on the new roots with two extra plies of verification.",
+  "response": {
+    "arm": "D",
+    "request_sha": "af77837d5fdf29df0a14985236a4ed6402744eac0173a747b277a8af60bf37c1",
+    "input_bytes": 1961,
+    "started": "2026-12-17T03:34:37.237054+00:00",
+    "answer": {
+      "type": "choice",
+      "name": "pick",
+      "choice": "p4",
+      "probabilities": [
+        {
+          "value": "p7",
+          "probability": 0.07
+        },
+        {
+          "value": "p3",
+          "probability": 0.18
+        },
+        {
+          "value": "p1",
+          "probability": 0.1
+        },
+        {
+          "value": "p9",
+          "probability": 0.1
+        },
+        {
+          "value": "p5",
+          "probability": 0.11
+        },
+        {
+          "value": "p4",
+          "probability": 0.44
+        }
+      ],
+      "confidence": 0.33
+    },
+    "usd": 0,
+    "tokens": {
+      "input": 867,
+      "output": 66
+    },
+    "served": "jev-1.13-free",
+    "provider": null,
+    "text": "p4",
+    "seconds": 0.449
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "calls": [
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible region choices:\np7: Accumulator update (7.95% PC): replace sums by clipped running totals.\np3: Input export and boot representation: change the grid used before addition, then adapt the readout.\np1: Final bias and rounding (11.22% readout): tune the last rounding rule.\np9: Endgame scaling: change the factor applied after scoring.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "L",
+        "request_sha": "a80b9667db1b7fe78834e9be858518895209b89e8fc7b4ec863efcd86f4647d8",
+        "input_bytes": 835,
+        "started": "2026-12-17T00:50:18.465344+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p3",
+        "seconds": 1.836
+      }
+    },
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible region choices:\np7: Accumulator update (7.95% PC): replace sums by clipped running totals.\np3: Input export and boot representation: change the grid used before addition, then adapt the readout.\np1: Final bias and rounding (11.22% readout): tune the last rounding rule.\np9: Endgame scaling: change the factor applied after scoring.\nProbe p3: 736x48 active weights occupy 25,678 compressed bytes. A finer grid with byte codes can fit; check the indexed loads.",
+      "legal": [
+        "p7",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "L",
+        "request_sha": "ff65004430578960e636d98d7bf8be0f19f6893bc12743a8e60f6831cfc4a9f6",
+        "input_bytes": 959,
+        "started": "2026-12-17T00:50:20.301887+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "STOP",
+        "seconds": 7.731
+      }
+    },
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible region choices:\np7: Accumulator update (7.95% PC): replace sums by clipped running totals.\np3: Input export and boot representation: change the grid used before addition, then adapt the readout.\np1: Final bias and rounding (11.22% readout): tune the last rounding rule.\np9: Endgame scaling: change the factor applied after scoring.\nProbe p3: 736x48 active weights occupy 25,678 compressed bytes. A finer grid with byte codes can fit; check the indexed loads.",
+      "legal": [
+        "p3",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "L",
+        "request_sha": "43ce883216761cd378446a322a0f078338f24d2b23ed97828a89e400d8644406",
+        "input_bytes": 937,
+        "started": "2026-12-17T00:50:28.033016+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p3",
+        "seconds": 7.519
+      }
+    }
+  ],
+  "seen": [
+    2
+  ],
+  "nominee": 2,
+  "status": "ok"
+}

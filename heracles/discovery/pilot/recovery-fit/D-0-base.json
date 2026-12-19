@@ -1,0 +1,54 @@
+{
+  "input": "Predict which neural chess evaluator is worth one training attempt.\nThe fixed target is a dense 48-lane integer evaluator. All options tie the\nsame 16 lanes' inputs across squares of moving non-pawn pieces with a few\nexceptions. More exceptions keep more distinctions. Each will be trained\nfor 20 epochs on the same 262144 positions, 75% distillation of the dense\ntarget, 25% legacy labels; mean of two shuffles. All passed cost constraints.\nAfter training we compare whether a static score reaches beta (a search\ncutoff), holding target-model positions and thresholds fixed. Test on new\nlate histories starting at phase 7-9 (bucket 3); descendant phases vary,\nbut only positions above phase 6 are tested. Lower disagreement is better.\nReported RMS errors are BEFORE training in centipawns vs dense on 8192\ntraining boards. Balanced weights buckets 3..7 equally, pooled uses actual\ntraining mix, phase3 is bucket 3 alone. Percent time savings are projections,\nnot observations. They are not part of the ranking.\nID exceptions balanced_RMS pooled_RMS phase3_RMS speed%(ordinary/late/other)\np7 29 21.93258 21.86384 25.69757 1.1260/0.1477/1.0121\np3 31 21.87463 21.78048 25.99901 1.1549/0.0938/1.0411\np1 29 21.84559 21.86131 25.80898 1.1547/0.1187/1.0445\np9 30 21.93397 21.78199 26.08836 1.1538/0.1331/1.0374\np5 27 22.07702 22.03741 25.87288 1.1749/0.1080/1.0651",
+  "ids": {
+    "p7": "F+3",
+    "p3": "M2",
+    "p1": "G3",
+    "p9": "M1",
+    "p5": "F+2"
+  },
+  "question": "Choose the one ID most likely to have the lowest mean late threshold disagreement rate after training, on the unseen histories.",
+  "response": {
+    "arm": "D",
+    "request_sha": "e5eb377537c961d8f6d1ca802db8cb3ffde046264bd55832da0915f5b171232d",
+    "input_bytes": 1774,
+    "started": "2026-12-17T03:05:09.218018+00:00",
+    "answer": {
+      "type": "choice",
+      "name": "pick",
+      "choice": "p3",
+      "probabilities": [
+        {
+          "value": "p7",
+          "probability": 0.03
+        },
+        {
+          "value": "p3",
+          "probability": 0.66
+        },
+        {
+          "value": "p1",
+          "probability": 0.23
+        },
+        {
+          "value": "p9",
+          "probability": 0.01
+        },
+        {
+          "value": "p5",
+          "probability": 0.07
+        }
+      ],
+      "confidence": 0.57
+    },
+    "usd": 0,
+    "tokens": {
+      "input": 855,
+      "output": 58
+    },
+    "served": "jev-1.13-free",
+    "provider": null,
+    "text": "p3",
+    "seconds": 0.476
+  }
+}

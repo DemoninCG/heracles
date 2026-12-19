@@ -1,0 +1,3290 @@
+{
+  "inputs": {
+    "discovery/pilot/stride.md": "39ad04ade474b507433333389650e0e61f9f468c07f77859b469ed48e73d1b63",
+    "discovery/stride.py": "1b4dc331ec93594d380b75ebd1c285f75ef8dd10dc870bfe125f8731e1f0d952",
+    "discovery/pilot/footprint/result.json": "cc4a70b9932d57e67bdeb42c6c2070f8bc337014206fedaca3878ce6c609dada",
+    "discovery/pilot/footprint/transfer-builds.json": "48d38721a0712215f4744ba592ccb923bde8bbf29d66c7cb0ea7e6a4ac228857",
+    "discovery/footprint_resume.py": "aec0f5cca759f89024c783e6ffb6cfdd5441e65ba9c7d030dd8e47ce15d8ed23",
+    "discovery/pilot/parcel/B-trace.json": "dda329fb1a8432c380be701edb08d5b88f5cb44eee07e3fd44bd7862414f4dac",
+    "discovery/pilot/threshold/G-jit.json": "57e711b26c1f205b457860bf52e618d7eb0d52a94a570f6345c1f31c262f447a",
+    "discovery/owner.py": "f23708162300534d83065f115c1a24f7969ced58f7b8c286c32103e900e9508d",
+    "discovery/short_roots.py": "63441e41de4c7bf3cfae572c78a3a2259dd5c1e256cee7da1560cc567ac3d89a",
+    "trials/reference.py": "75cee3dabd86dd8a05b1a3f01d3a226a7816992651974bfc515cd180c94075ca",
+    "trials/golden/SprintAD.json": "b46e71ec3195fc2d11ce964731fffa42ef5ea12e54b22111bdc06d4febd81426",
+    "trials/golden/late.json": "1eceb72999d965c5829442222bb722b01825a5a00894e3748e5deee8d9280830",
+    "discovery/pilot/package-transfer.json": "7a7922b65be3dcbebbb2985ea73504b0ab48d20ab4cfce501149ba88e86aa21c"
+  },
+  "baseline": "a8841df47182c2f5fbb37e249a2182c5be3e99e86952a934eae846f9811379a5",
+  "blocks": {
+    "ordinary": {
+      "forecast": {
+        "work": 5734400,
+        "gross": 0.9464808872767857,
+        "toll": 0.3197723563058036,
+        "net": 0.6267085309709821,
+        "traffic": {
+          "clear": 0,
+          "writes": 1131874,
+          "deep": 548275,
+          "tries": 309660,
+          "scan": 797575,
+          "keys": 424575,
+          "done": 276769,
+          "denied": 80210,
+          "direct": 45898,
+          "compare": 21573,
+          "grants": 6420
+        },
+        "interrupted": 0,
+        "roots": 56,
+        "covered": 54275,
+        "scores": 2874,
+        "contradictions": 679
+      },
+      "ranks": {
+        "volume": [
+          39,
+          9,
+          49,
+          20,
+          25,
+          48,
+          43,
+          40,
+          15,
+          0,
+          5,
+          47,
+          1,
+          18
+        ],
+        "contradictions": [
+          9,
+          8,
+          15,
+          29,
+          43,
+          5,
+          20,
+          21,
+          11,
+          25,
+          39,
+          48,
+          40,
+          4
+        ],
+        "weighted": [
+          9,
+          29,
+          21,
+          11,
+          49,
+          8,
+          15,
+          43,
+          19,
+          14,
+          5,
+          20,
+          25,
+          39
+        ]
+      },
+      "rows": [
+        {
+          "ages": [
+            65,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1741,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            499,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1456,
+          "contradictions": 1,
+          "weighted": 1,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            87,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 593,
+          "contradictions": 10,
+          "weighted": 20,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            98,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 806,
+          "contradictions": 4,
+          "weighted": 4,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            177,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1068,
+          "contradictions": 18,
+          "weighted": 18,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            178,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1705,
+          "contradictions": 30,
+          "weighted": 30,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            207,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1303,
+          "contradictions": 15,
+          "weighted": 15,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            113,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 726,
+          "contradictions": 7,
+          "weighted": 7,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            182,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1269,
+          "contradictions": 44,
+          "weighted": 44,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            358,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 2969,
+          "contradictions": 49,
+          "weighted": 98,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            143,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1343,
+          "contradictions": 14,
+          "weighted": 14,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            168,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 1365,
+          "contradictions": 28,
+          "weighted": 56,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            23,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 364,
+          "contradictions": 3,
+          "weighted": 3,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            95,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 865,
+          "contradictions": 9,
+          "weighted": 9,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            101,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 1258,
+          "contradictions": 16,
+          "weighted": 32,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            195,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1804,
+          "contradictions": 38,
+          "weighted": 38,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            56,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 636,
+          "contradictions": 11,
+          "weighted": 11,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            71,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 962,
+          "contradictions": 12,
+          "weighted": 12,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            83,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1383,
+          "contradictions": 13,
+          "weighted": 13,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            98,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 659,
+          "contradictions": 17,
+          "weighted": 34,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            205,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 2570,
+          "contradictions": 29,
+          "weighted": 29,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            114,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 856,
+          "contradictions": 29,
+          "weighted": 58,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            30,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 743,
+          "contradictions": 4,
+          "weighted": 4,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            10,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 87,
+          "contradictions": 1,
+          "weighted": 1,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            51,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 251,
+          "contradictions": 3,
+          "weighted": 3,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            153,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 2243,
+          "contradictions": 27,
+          "weighted": 27,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            16,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 93,
+          "contradictions": 1,
+          "weighted": 1,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            65,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 447,
+          "contradictions": 6,
+          "weighted": 6,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            14,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 49,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            149,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 977,
+          "contradictions": 37,
+          "weighted": 74,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            46,
+            0,
+            0
+          ],
+          "distinct": 3,
+          "volume": 544,
+          "contradictions": 8,
+          "weighted": 24,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            83,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 566,
+          "contradictions": 12,
+          "weighted": 24,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            13,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 166,
+          "contradictions": 1,
+          "weighted": 1,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            16,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 268,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            10,
+            1,
+            0
+          ],
+          "distinct": 1,
+          "volume": 50,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            66,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 364,
+          "contradictions": 3,
+          "weighted": 3,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            26,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 163,
+          "contradictions": 1,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            56,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 259,
+          "contradictions": 3,
+          "weighted": 3,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            70,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 367,
+          "contradictions": 2,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            241,
+            39,
+            0
+          ],
+          "distinct": 1,
+          "volume": 3858,
+          "contradictions": 26,
+          "weighted": 26,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            237,
+            48,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1834,
+          "contradictions": 20,
+          "weighted": 20,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            106,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 660,
+          "contradictions": 9,
+          "weighted": 9,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            75,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 475,
+          "contradictions": 7,
+          "weighted": 7,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            236,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1838,
+          "contradictions": 34,
+          "weighted": 34,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            14,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 60,
+          "contradictions": 1,
+          "weighted": 1,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            23,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 133,
+          "contradictions": 2,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            29,
+            5,
+            0
+          ],
+          "distinct": 1,
+          "volume": 442,
+          "contradictions": 1,
+          "weighted": 1,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            301,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1527,
+          "contradictions": 14,
+          "weighted": 14,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            184,
+            5,
+            0
+          ],
+          "distinct": 1,
+          "volume": 2121,
+          "contradictions": 20,
+          "weighted": 20,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            403,
+            0,
+            0
+          ],
+          "distinct": 3,
+          "volume": 2884,
+          "contradictions": 17,
+          "weighted": 51,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            30,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 297,
+          "contradictions": 2,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            13,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 538,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            90,
+            2,
+            0
+          ],
+          "distinct": 1,
+          "volume": 985,
+          "contradictions": 7,
+          "weighted": 7,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            61,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 453,
+          "contradictions": 4,
+          "weighted": 4,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            37,
+            3,
+            0
+          ],
+          "distinct": 1,
+          "volume": 421,
+          "contradictions": 1,
+          "weighted": 1,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            40,
+            7,
+            0
+          ],
+          "distinct": 1,
+          "volume": 411,
+          "contradictions": 8,
+          "weighted": 8,
+          "interrupted": 0
+        }
+      ]
+    },
+    "late": {
+      "forecast": {
+        "work": 8799516,
+        "gross": 1.5348344158928742,
+        "toll": 0.7028217655867176,
+        "net": 0.8320126503061566,
+        "traffic": {
+          "clear": 0,
+          "writes": 1884411,
+          "deep": 1045269,
+          "tries": 877638,
+          "scan": 3722723,
+          "keys": 1535782,
+          "done": 511628,
+          "denied": 623316,
+          "direct": 346282,
+          "compare": 60295,
+          "grants": 19942
+        },
+        "interrupted": 1,
+        "roots": 90,
+        "covered": 135058,
+        "scores": 6726,
+        "contradictions": 2043
+      },
+      "ranks": {
+        "volume": [
+          80,
+          67,
+          31,
+          10,
+          90,
+          92,
+          68,
+          78,
+          89,
+          14,
+          12,
+          1,
+          13,
+          62,
+          18,
+          47,
+          6,
+          11,
+          71,
+          91,
+          66,
+          2,
+          49,
+          20
+        ],
+        "contradictions": [
+          80,
+          67,
+          54,
+          89,
+          55,
+          68,
+          91,
+          56,
+          31,
+          13,
+          18,
+          27,
+          78,
+          14,
+          12,
+          90,
+          1,
+          63,
+          42,
+          47,
+          71,
+          92,
+          88,
+          83
+        ],
+        "weighted": [
+          80,
+          67,
+          55,
+          56,
+          87,
+          45,
+          14,
+          54,
+          89,
+          68,
+          71,
+          88,
+          20,
+          91,
+          69,
+          31,
+          13,
+          18,
+          27,
+          44,
+          78,
+          12,
+          90,
+          1
+        ]
+      },
+      "rows": [
+        {
+          "ages": [
+            176,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 1598,
+          "contradictions": 16,
+          "weighted": 32,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            290,
+            3,
+            0
+          ],
+          "distinct": 1,
+          "volume": 2876,
+          "contradictions": 37,
+          "weighted": 37,
+          "interrupted": 1
+        },
+        {
+          "ages": [
+            194,
+            32,
+            0
+          ],
+          "distinct": 2,
+          "volume": 1919,
+          "contradictions": 12,
+          "weighted": 24,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            9,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 21,
+          "contradictions": 2,
+          "weighted": 4,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            5,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 7,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            0,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 0,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            102,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 2461,
+          "contradictions": 21,
+          "weighted": 21,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            0,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 0,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            0,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 0,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            331,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1842,
+          "contradictions": 15,
+          "weighted": 15,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            853,
+            23,
+            0
+          ],
+          "distinct": 1,
+          "volume": 3933,
+          "contradictions": 4,
+          "weighted": 4,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            320,
+            37,
+            5
+          ],
+          "distinct": 1,
+          "volume": 2424,
+          "contradictions": 24,
+          "weighted": 24,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            548,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 3111,
+          "contradictions": 40,
+          "weighted": 40,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            365,
+            15,
+            0
+          ],
+          "distinct": 1,
+          "volume": 2864,
+          "contradictions": 45,
+          "weighted": 45,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            406,
+            11,
+            0
+          ],
+          "distinct": 2,
+          "volume": 3123,
+          "contradictions": 41,
+          "weighted": 82,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            97,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 610,
+          "contradictions": 17,
+          "weighted": 17,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            66,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 284,
+          "contradictions": 6,
+          "weighted": 6,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            64,
+            3,
+            0
+          ],
+          "distinct": 1,
+          "volume": 345,
+          "contradictions": 4,
+          "weighted": 4,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            461,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 2753,
+          "contradictions": 44,
+          "weighted": 44,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            225,
+            2,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1498,
+          "contradictions": 22,
+          "weighted": 22,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            286,
+            19,
+            0
+          ],
+          "distinct": 2,
+          "volume": 1881,
+          "contradictions": 29,
+          "weighted": 58,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            230,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1379,
+          "contradictions": 14,
+          "weighted": 14,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            224,
+            64,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1417,
+          "contradictions": 14,
+          "weighted": 14,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            249,
+            21,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1706,
+          "contradictions": 18,
+          "weighted": 18,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            201,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1119,
+          "contradictions": 22,
+          "weighted": 22,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            89,
+            3,
+            0
+          ],
+          "distinct": 1,
+          "volume": 705,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            52,
+            10,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1131,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            178,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1185,
+          "contradictions": 43,
+          "weighted": 43,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            86,
+            4,
+            0
+          ],
+          "distinct": 1,
+          "volume": 571,
+          "contradictions": 13,
+          "weighted": 13,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            64,
+            15,
+            2
+          ],
+          "distinct": 1,
+          "volume": 487,
+          "contradictions": 15,
+          "weighted": 15,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            107,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 493,
+          "contradictions": 12,
+          "weighted": 24,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            221,
+            21,
+            0
+          ],
+          "distinct": 1,
+          "volume": 5789,
+          "contradictions": 47,
+          "weighted": 47,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            98,
+            1,
+            0
+          ],
+          "distinct": 2,
+          "volume": 534,
+          "contradictions": 5,
+          "weighted": 10,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            23,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 43,
+          "contradictions": 1,
+          "weighted": 1,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            44,
+            7,
+            0
+          ],
+          "distinct": 2,
+          "volume": 317,
+          "contradictions": 5,
+          "weighted": 10,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            5,
+            1,
+            0
+          ],
+          "distinct": 1,
+          "volume": 12,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            54,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 321,
+          "contradictions": 6,
+          "weighted": 6,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            71,
+            17,
+            0
+          ],
+          "distinct": 1,
+          "volume": 385,
+          "contradictions": 6,
+          "weighted": 6,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            183,
+            72,
+            2
+          ],
+          "distinct": 1,
+          "volume": 1141,
+          "contradictions": 1,
+          "weighted": 1,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            103,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 685,
+          "contradictions": 26,
+          "weighted": 26,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            0,
+            3,
+            0
+          ],
+          "distinct": 1,
+          "volume": 5,
+          "contradictions": 1,
+          "weighted": 1,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            0,
+            0,
+            1
+          ],
+          "distinct": 1,
+          "volume": 2,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            200,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 796,
+          "contradictions": 35,
+          "weighted": 35,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            162,
+            6,
+            0
+          ],
+          "distinct": 1,
+          "volume": 962,
+          "contradictions": 27,
+          "weighted": 27,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            198,
+            19,
+            0
+          ],
+          "distinct": 2,
+          "volume": 984,
+          "contradictions": 21,
+          "weighted": 42,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            298,
+            0,
+            0
+          ],
+          "distinct": 3,
+          "volume": 1693,
+          "contradictions": 29,
+          "weighted": 87,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            86,
+            29,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1067,
+          "contradictions": 8,
+          "weighted": 8,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            249,
+            12,
+            0
+          ],
+          "distinct": 1,
+          "volume": 2547,
+          "contradictions": 34,
+          "weighted": 34,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            112,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1124,
+          "contradictions": 8,
+          "weighted": 8,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            254,
+            22,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1917,
+          "contradictions": 29,
+          "weighted": 29,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            176,
+            27,
+            0
+          ],
+          "distinct": 2,
+          "volume": 1494,
+          "contradictions": 18,
+          "weighted": 36,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            1,
+            0,
+            0
+          ],
+          "distinct": 3,
+          "volume": 6,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            2,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 12,
+          "contradictions": 1,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            17,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 76,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            269,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1741,
+          "contradictions": 81,
+          "weighted": 81,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            195,
+            34,
+            0
+          ],
+          "distinct": 2,
+          "volume": 1706,
+          "contradictions": 72,
+          "weighted": 144,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            155,
+            3,
+            0
+          ],
+          "distinct": 2,
+          "volume": 1096,
+          "contradictions": 48,
+          "weighted": 96,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            48,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 191,
+          "contradictions": 2,
+          "weighted": 4,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            77,
+            4,
+            0
+          ],
+          "distinct": 1,
+          "volume": 487,
+          "contradictions": 7,
+          "weighted": 7,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            195,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1509,
+          "contradictions": 1,
+          "weighted": 1,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            162,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 934,
+          "contradictions": 12,
+          "weighted": 12,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            116,
+            10,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1099,
+          "contradictions": 12,
+          "weighted": 12,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            246,
+            19,
+            0
+          ],
+          "distinct": 1,
+          "volume": 2864,
+          "contradictions": 16,
+          "weighted": 16,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            223,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1225,
+          "contradictions": 37,
+          "weighted": 37,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            193,
+            14,
+            0
+          ],
+          "distinct": 1,
+          "volume": 979,
+          "contradictions": 25,
+          "weighted": 25,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            127,
+            3,
+            3
+          ],
+          "distinct": 1,
+          "volume": 918,
+          "contradictions": 6,
+          "weighted": 6,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            396,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 2046,
+          "contradictions": 9,
+          "weighted": 9,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            1085,
+            61,
+            0
+          ],
+          "distinct": 1,
+          "volume": 6351,
+          "contradictions": 145,
+          "weighted": 145,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            617,
+            13,
+            0
+          ],
+          "distinct": 1,
+          "volume": 3453,
+          "contradictions": 71,
+          "weighted": 71,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            337,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 1757,
+          "contradictions": 24,
+          "weighted": 48,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            218,
+            33,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1781,
+          "contradictions": 26,
+          "weighted": 26,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            252,
+            77,
+            0
+          ],
+          "distinct": 2,
+          "volume": 2149,
+          "contradictions": 34,
+          "weighted": 68,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            77,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 803,
+          "contradictions": 6,
+          "weighted": 6,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            56,
+            4,
+            0
+          ],
+          "distinct": 1,
+          "volume": 252,
+          "contradictions": 6,
+          "weighted": 6,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            71,
+            1,
+            0
+          ],
+          "distinct": 1,
+          "volume": 406,
+          "contradictions": 8,
+          "weighted": 8,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            0,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 0,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            0,
+            1,
+            0
+          ],
+          "distinct": 2,
+          "volume": 2,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            0,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 0,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            206,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 3310,
+          "contradictions": 41,
+          "weighted": 41,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            0,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 0,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            1145,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 8196,
+          "contradictions": 145,
+          "weighted": 145,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            225,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1421,
+          "contradictions": 26,
+          "weighted": 26,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            161,
+            18,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1031,
+          "contradictions": 25,
+          "weighted": 25,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            215,
+            27,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1563,
+          "contradictions": 30,
+          "weighted": 30,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            72,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 243,
+          "contradictions": 2,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            29,
+            16,
+            0
+          ],
+          "distinct": 1,
+          "volume": 263,
+          "contradictions": 2,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            162,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1086,
+          "contradictions": 9,
+          "weighted": 9,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            319,
+            0,
+            0
+          ],
+          "distinct": 3,
+          "volume": 1813,
+          "contradictions": 29,
+          "weighted": 87,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            292,
+            35,
+            0
+          ],
+          "distinct": 2,
+          "volume": 1801,
+          "contradictions": 30,
+          "weighted": 60,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            636,
+            3,
+            0
+          ],
+          "distinct": 1,
+          "volume": 3270,
+          "contradictions": 78,
+          "weighted": 78,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            430,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 3794,
+          "contradictions": 39,
+          "weighted": 39,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            328,
+            73,
+            0
+          ],
+          "distinct": 1,
+          "volume": 2120,
+          "contradictions": 49,
+          "weighted": 49,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            540,
+            29,
+            0
+          ],
+          "distinct": 1,
+          "volume": 3673,
+          "contradictions": 32,
+          "weighted": 32,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            59,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 878,
+          "contradictions": 5,
+          "weighted": 10,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            66,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 342,
+          "contradictions": 2,
+          "weighted": 4,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            117,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 850,
+          "contradictions": 13,
+          "weighted": 13,
+          "interrupted": 0
+        }
+      ]
+    },
+    "transfer": {
+      "forecast": {
+        "work": 6162060,
+        "gross": 0.9808570510511095,
+        "toll": 0.27616671790185193,
+        "net": 0.7046903331492576,
+        "traffic": {
+          "clear": 0,
+          "writes": 1180827,
+          "deep": 579122,
+          "tries": 303680,
+          "scan": 676973,
+          "keys": 382399,
+          "done": 279197,
+          "denied": 49517,
+          "direct": 20609,
+          "compare": 10312,
+          "grants": 6265
+        },
+        "interrupted": 0,
+        "roots": 93,
+        "covered": 60441,
+        "scores": 2910,
+        "contradictions": 721
+      },
+      "ranks": {
+        "volume": [
+          56,
+          90,
+          49,
+          71,
+          77,
+          82,
+          79,
+          14,
+          35,
+          94,
+          60,
+          51,
+          85,
+          27,
+          54,
+          58,
+          29,
+          41,
+          11,
+          47,
+          37,
+          23,
+          32,
+          0
+        ],
+        "contradictions": [
+          82,
+          77,
+          85,
+          14,
+          49,
+          19,
+          90,
+          94,
+          11,
+          60,
+          57,
+          79,
+          52,
+          83,
+          27,
+          58,
+          47,
+          44,
+          32,
+          35,
+          0,
+          6,
+          75,
+          10
+        ],
+        "weighted": [
+          77,
+          49,
+          82,
+          90,
+          57,
+          52,
+          83,
+          85,
+          47,
+          14,
+          19,
+          94,
+          11,
+          40,
+          60,
+          79,
+          27,
+          58,
+          44,
+          29,
+          32,
+          35,
+          50,
+          74
+        ]
+      },
+      "rows": [
+        {
+          "ages": [
+            122,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 893,
+          "contradictions": 11,
+          "weighted": 11,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            29,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 310,
+          "contradictions": 4,
+          "weighted": 4,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            0,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 0,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            32,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 187,
+          "contradictions": 9,
+          "weighted": 9,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            34,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 256,
+          "contradictions": 2,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            38,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 241,
+          "contradictions": 5,
+          "weighted": 5,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            109,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 875,
+          "contradictions": 11,
+          "weighted": 11,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            15,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 172,
+          "contradictions": 1,
+          "weighted": 1,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            57,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 380,
+          "contradictions": 9,
+          "weighted": 9,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            59,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 665,
+          "contradictions": 6,
+          "weighted": 6,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            69,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 491,
+          "contradictions": 11,
+          "weighted": 11,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            142,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1211,
+          "contradictions": 23,
+          "weighted": 23,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            0,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 0,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            18,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 108,
+          "contradictions": 3,
+          "weighted": 3,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            157,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1713,
+          "contradictions": 27,
+          "weighted": 27,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            12,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 244,
+          "contradictions": 2,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            49,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 565,
+          "contradictions": 5,
+          "weighted": 10,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            27,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 129,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            28,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 425,
+          "contradictions": 1,
+          "weighted": 1,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            154,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 811,
+          "contradictions": 26,
+          "weighted": 26,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            22,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 268,
+          "contradictions": 2,
+          "weighted": 4,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            1,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 7,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            4,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 28,
+          "contradictions": 2,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            73,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 975,
+          "contradictions": 4,
+          "weighted": 4,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            34,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 367,
+          "contradictions": 1,
+          "weighted": 1,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            22,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 171,
+          "contradictions": 3,
+          "weighted": 3,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            37,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 209,
+          "contradictions": 6,
+          "weighted": 6,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            169,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1427,
+          "contradictions": 16,
+          "weighted": 16,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            32,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 271,
+          "contradictions": 4,
+          "weighted": 4,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            60,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 1275,
+          "contradictions": 7,
+          "weighted": 14,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            26,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 179,
+          "contradictions": 2,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            16,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 202,
+          "contradictions": 4,
+          "weighted": 8,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            143,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 904,
+          "contradictions": 13,
+          "weighted": 13,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            12,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 128,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            17,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 133,
+          "contradictions": 4,
+          "weighted": 8,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            65,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1634,
+          "contradictions": 12,
+          "weighted": 12,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            34,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 254,
+          "contradictions": 2,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            30,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 989,
+          "contradictions": 7,
+          "weighted": 7,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            6,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 33,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            16,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 76,
+          "contradictions": 3,
+          "weighted": 3,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            42,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 380,
+          "contradictions": 11,
+          "weighted": 22,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            122,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1241,
+          "contradictions": 10,
+          "weighted": 10,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            9,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 44,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            28,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 132,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            87,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 669,
+          "contradictions": 14,
+          "weighted": 14,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            18,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 96,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            18,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 81,
+          "contradictions": 2,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            106,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 999,
+          "contradictions": 14,
+          "weighted": 28,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            136,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 566,
+          "contradictions": 6,
+          "weighted": 6,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            151,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 2330,
+          "contradictions": 26,
+          "weighted": 52,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            29,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 472,
+          "contradictions": 6,
+          "weighted": 12,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            128,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1584,
+          "contradictions": 9,
+          "weighted": 9,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            100,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 803,
+          "contradictions": 18,
+          "weighted": 36,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            10,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 92,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            118,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1399,
+          "contradictions": 5,
+          "weighted": 5,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            61,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 576,
+          "contradictions": 7,
+          "weighted": 7,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            130,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 2602,
+          "contradictions": 5,
+          "weighted": 5,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            78,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 777,
+          "contradictions": 21,
+          "weighted": 42,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            117,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1390,
+          "contradictions": 16,
+          "weighted": 16,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            4,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 3,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            128,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1596,
+          "contradictions": 21,
+          "weighted": 21,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            70,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 362,
+          "contradictions": 2,
+          "weighted": 4,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            7,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 234,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            34,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 484,
+          "contradictions": 6,
+          "weighted": 6,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            37,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 124,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            63,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 761,
+          "contradictions": 8,
+          "weighted": 8,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            65,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 390,
+          "contradictions": 8,
+          "weighted": 8,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            47,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 469,
+          "contradictions": 1,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            39,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 251,
+          "contradictions": 2,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            28,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 332,
+          "contradictions": 2,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            49,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 593,
+          "contradictions": 1,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            178,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 2205,
+          "contradictions": 4,
+          "weighted": 4,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            8,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 26,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            41,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 315,
+          "contradictions": 2,
+          "weighted": 2,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            68,
+            0,
+            0
+          ],
+          "distinct": 3,
+          "volume": 702,
+          "contradictions": 4,
+          "weighted": 12,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            161,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 566,
+          "contradictions": 11,
+          "weighted": 11,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            0,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 0,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            141,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 2117,
+          "contradictions": 35,
+          "weighted": 70,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            30,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 119,
+          "contradictions": 4,
+          "weighted": 4,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            140,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1761,
+          "contradictions": 18,
+          "weighted": 18,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            49,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 206,
+          "contradictions": 3,
+          "weighted": 3,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            47,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 277,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            178,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1774,
+          "contradictions": 46,
+          "weighted": 46,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            105,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 807,
+          "contradictions": 17,
+          "weighted": 34,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            52,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 298,
+          "contradictions": 5,
+          "weighted": 10,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            178,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1483,
+          "contradictions": 29,
+          "weighted": 29,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            50,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 570,
+          "contradictions": 7,
+          "weighted": 7,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            4,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 16,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            40,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 307,
+          "contradictions": 3,
+          "weighted": 3,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            27,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 151,
+          "contradictions": 3,
+          "weighted": 3,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            285,
+            0,
+            0
+          ],
+          "distinct": 2,
+          "volume": 2404,
+          "contradictions": 23,
+          "weighted": 46,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            57,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 429,
+          "contradictions": 6,
+          "weighted": 6,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            18,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 96,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            22,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 370,
+          "contradictions": 0,
+          "weighted": 0,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            204,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 1631,
+          "contradictions": 23,
+          "weighted": 23,
+          "interrupted": 0
+        },
+        {
+          "ages": [
+            153,
+            0,
+            0
+          ],
+          "distinct": 1,
+          "volume": 773,
+          "contradictions": 9,
+          "weighted": 9,
+          "interrupted": 0
+        }
+      ]
+    }
+  }
+}

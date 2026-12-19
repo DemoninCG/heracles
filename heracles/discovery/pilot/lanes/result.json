@@ -1,0 +1,333 @@
+{
+  "nomination": "5447b56dd14fa72debe459b699e7eef482eafae96c4089b0f1994ecfcf2e7969",
+  "checks": "d4ec071ce0292a6c5ff958a6f4686f06ee34c82472b1f5b57228429e199319f6",
+  "reference": "7c1ba0d78e8aa23c947900de60266fd934a5c2744dc7c3afaa7e8fac65ac0824",
+  "suites": {
+    "ordinary": {
+      "Q": {
+        "clocks": 9809634714,
+        "per_eval": 4075.9368725638515,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 0,
+        "percent": 0.0
+      },
+      "random": {
+        "clocks": 9772749284,
+        "per_eval": 4060.6108498748713,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 36885430,
+        "percent": 0.043704940295812296
+      },
+      "active": {
+        "clocks": 9761910488,
+        "per_eval": 4056.107292957757,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 47724226,
+        "percent": 0.05654765168777626
+      },
+      "orient": {
+        "clocks": 9750649250,
+        "per_eval": 4051.4282099405873,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 58985464,
+        "percent": 0.06989090766844214
+      },
+      "greedy": {
+        "clocks": 9738902982,
+        "per_eval": 4046.547595294673,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 70731732,
+        "percent": 0.08380886773122602
+      },
+      "match": {
+        "clocks": 9721928964,
+        "per_eval": 4039.4948325915902,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 87705750,
+        "percent": 0.10392110292192444
+      },
+      "unroll": {
+        "clocks": 9568962814,
+        "per_eval": 3975.9368725638515,
+        "fixed": 240,
+        "pair_bytes": 1296,
+        "saved": 240671900,
+        "percent": 0.285168182135323
+      },
+      "G_shared": {
+        "clocks": 8768823020,
+        "per_eval": 3643.4760435264775,
+        "fixed": 240,
+        "pair_bytes": 1728,
+        "saved": 1040811694,
+        "percent": 1.233240684613227
+      },
+      "G_same": {
+        "clocks": 8921420874,
+        "per_eval": 3706.880975302892,
+        "fixed": 240,
+        "pair_bytes": 1728,
+        "saved": 888213840,
+        "percent": 1.0524299932822845
+      },
+      "G": {
+        "clocks": 8732649306,
+        "per_eval": 3628.445741276817,
+        "fixed": 240,
+        "pair_bytes": 1728,
+        "saved": 1076985408,
+        "percent": 1.2761023243080276
+      },
+      "plus_shared": {
+        "clocks": 8022651458,
+        "per_eval": 3333.439200006316,
+        "fixed": 240,
+        "pair_bytes": 1632,
+        "saved": 1786983256,
+        "percent": 2.117367115229408
+      },
+      "plus_same": {
+        "clocks": 8545656524,
+        "per_eval": 3550.749598935314,
+        "fixed": 252,
+        "pair_bytes": 1654,
+        "saved": 1263978190,
+        "percent": 1.497667001012565
+      },
+      "plus": {
+        "clocks": 7997209510,
+        "per_eval": 3322.8679833416363,
+        "fixed": 240,
+        "pair_bytes": 1650,
+        "saved": 1812425204,
+        "percent": 2.14751286162166
+      }
+    },
+    "late": {
+      "Q": {
+        "clocks": 8177415716,
+        "per_eval": 3961.8801506184036,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 0,
+        "percent": 0.0
+      },
+      "random": {
+        "clocks": 8164012638,
+        "per_eval": 3955.3864867850375,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 13403078,
+        "percent": 0.011693627548227682
+      },
+      "active": {
+        "clocks": 8154855762,
+        "per_eval": 3950.950067441076,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 22559954,
+        "percent": 0.01968262063245094
+      },
+      "orient": {
+        "clocks": 8153868326,
+        "per_eval": 3950.4716640891775,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 23547390,
+        "percent": 0.02054411743279126
+      },
+      "greedy": {
+        "clocks": 8165688028,
+        "per_eval": 3956.198197307783,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 11727688,
+        "percent": 0.010231919524292792
+      },
+      "match": {
+        "clocks": 8132296922,
+        "per_eval": 3940.0205239861552,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 45118794,
+        "percent": 0.03936426934628074
+      },
+      "unroll": {
+        "clocks": 7971013316,
+        "per_eval": 3861.8801506184036,
+        "fixed": 240,
+        "pair_bytes": 1296,
+        "saved": 206402400,
+        "percent": 0.1800775009039199
+      },
+      "G_shared": {
+        "clocks": 7558898250,
+        "per_eval": 3662.2143201823233,
+        "fixed": 240,
+        "pair_bytes": 1728,
+        "saved": 618517466,
+        "percent": 0.5396307385122714
+      },
+      "G_same": {
+        "clocks": 7614008332,
+        "per_eval": 3688.9146308376257,
+        "fixed": 240,
+        "pair_bytes": 1728,
+        "saved": 563407384,
+        "percent": 0.49154948635061974
+      },
+      "G": {
+        "clocks": 7545174296,
+        "per_eval": 3655.565194978353,
+        "fixed": 240,
+        "pair_bytes": 1728,
+        "saved": 632241420,
+        "percent": 0.5516043170115542
+      },
+      "plus_shared": {
+        "clocks": 7301814468,
+        "per_eval": 3537.659672561947,
+        "fixed": 240,
+        "pair_bytes": 1632,
+        "saved": 875601248,
+        "percent": 0.7639256352067292
+      },
+      "plus_same": {
+        "clocks": 7603785326,
+        "per_eval": 3683.9616816471125,
+        "fixed": 252,
+        "pair_bytes": 1654,
+        "saved": 573630390,
+        "percent": 0.500468633473937
+      },
+      "plus": {
+        "clocks": 7270390024,
+        "per_eval": 3522.4348282771907,
+        "fixed": 240,
+        "pair_bytes": 1650,
+        "saved": 907025692,
+        "percent": 0.7913421543112318
+      }
+    },
+    "transfer": {
+      "Q": {
+        "clocks": 10366050830,
+        "per_eval": 4071.339937936525,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 0,
+        "percent": 0.0
+      },
+      "random": {
+        "clocks": 10332960788,
+        "per_eval": 4058.343589399172,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 33090042,
+        "percent": 0.03683091881127099
+      },
+      "active": {
+        "clocks": 10320043392,
+        "per_eval": 4053.2701905618114,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 46007438,
+        "percent": 0.05120864499635824
+      },
+      "orient": {
+        "clocks": 10309712810,
+        "per_eval": 4049.2127812582603,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 56338020,
+        "percent": 0.06270711414049464
+      },
+      "greedy": {
+        "clocks": 10302289052,
+        "per_eval": 4046.297047684245,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 63761778,
+        "percent": 0.07097013865320223
+      },
+      "match": {
+        "clocks": 10284124216,
+        "per_eval": 4039.162679593088,
+        "fixed": 340,
+        "pair_bytes": 432,
+        "saved": 81926614,
+        "percent": 0.09118853547288751
+      },
+      "unroll": {
+        "clocks": 10111440530,
+        "per_eval": 3971.339937936525,
+        "fixed": 240,
+        "pair_bytes": 1296,
+        "saved": 254610300,
+        "percent": 0.28339436038834137
+      },
+      "G_shared": {
+        "clocks": 9309083482,
+        "per_eval": 3656.2085202366125,
+        "fixed": 240,
+        "pair_bytes": 1728,
+        "saved": 1056967348,
+        "percent": 1.1764590259617203
+      },
+      "G_same": {
+        "clocks": 9458980852,
+        "per_eval": 3715.081774775019,
+        "fixed": 240,
+        "pair_bytes": 1728,
+        "saved": 907069978,
+        "percent": 1.0096155428228035
+      },
+      "G": {
+        "clocks": 9275151690,
+        "per_eval": 3642.881568420445,
+        "fixed": 240,
+        "pair_bytes": 1728,
+        "saved": 1090899140,
+        "percent": 1.2142268558204112
+      },
+      "plus_shared": {
+        "clocks": 8569374240,
+        "per_eval": 3365.6824723901586,
+        "fixed": 240,
+        "pair_bytes": 1632,
+        "saved": 1796676590,
+        "percent": 1.999793461017705
+      },
+      "plus_same": {
+        "clocks": 9096761654,
+        "per_eval": 3572.817617354836,
+        "fixed": 252,
+        "pair_bytes": 1654,
+        "saved": 1269289176,
+        "percent": 1.412784141805594
+      },
+      "plus": {
+        "clocks": 8540036152,
+        "per_eval": 3354.159730380114,
+        "fixed": 240,
+        "pair_bytes": 1650,
+        "saved": 1826014678,
+        "percent": 2.032448262036269
+      }
+    }
+  },
+  "delta": {
+    "ordinary": 0.8714105373136325,
+    "late": 0.23973783729967757,
+    "transfer": 0.8182214062158579
+  },
+  "keep_flags": true,
+  "choice": "plus",
+  "build": true
+}

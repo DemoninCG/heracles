@@ -1,0 +1,175 @@
+You are designing a small neural chess evaluator for a 7.83 MHz Macintosh Plus.
+Return TWO distinct plans to improve the same baseline, not prose. The target is
+small representation error at a hard execution price; no changes to search.
+
+There are 48 lanes per view (one canonicalized view per side). For 16 of them
+input weights intentionally forget moving piece squares so a quiet N, B, R or
+Q move can leave BOTH views' last 16 lanes unchanged. Pawns and kings keep
+full square information. Bishops keep square color. Roles are tied as exact
+negatives so an unshifted subtotal can be shared on a chain of qualifying moves,
+even between siblings, first full evaluation paying for later ones. Copying
+the 16 lanes instead of recomputing on a synchronized update also saves time.
+
+You may restore some square information by listing EXCEPTION CELLS per piece
+type. For each piece, number ranks from its own back rank, r=0..7. File f=0
+means a/h, 1 b/g, 2 c/f, 3 d/e. Cell index 4*r+f (0..31). Each listed cell
+gets its own input weight per lane, shared between the two reflected squares.
+Unlisted cells continue to share one weight. Bishops additionally separate
+square color in each class. White and Black share the lists but not weights.
+All class weights are re-averaged from the original square-specific integers
+and quantized. A link/copy is lost only if a quiet move crosses classes,
+i.e. changes cell and one or both cells are listed. A lost link can cost
+reuse on later evaluations too. Interactions need not add.
+
+Goal: minimize initial projection RMS vs the original dense evaluator on
+8192 boards, equal weighting for each of the five eligible phase buckets
+(fewest pieces first). Before exceptions: 23.32218 cp RMS;
+per-bucket RMS 27.716, 25.106, 22.292, 22.555, 17.761 cp.
+Pooled RMS over all boards including lower phases must not rise above
+23.65175 cp. A reduction of at least 5% in the primary RMS earns
+a training trial if feasible. Even the best initial proxy is not game strength.
+
+Required modeled whole-search savings vs dense: at least 1% on ordinary
+and transfer and no loss late. A plan outside this gets no credit. Initial
+traffic with the exception test already paid, no cells yet listed:
+workload: eligible quiet pushes / copied perspectives / reused subtotals / saving
+ordinary: 1876702 / 2388734 / 930044 / 1.3013%
+late: 2723093 / 2128154 / 223258 / 0.3540%
+transfer: 1997907 / 2525082 / 912257 / 1.2479%
+A hit is worth about 1250 clocks and a copied perspective 224. The
+three workloads cost about 86.5 / 116.5 / 92.1 billion clocks respectively.
+The price is determined by replay. A plan must list at least one exception.
+Submit two plans, both judged. Each plan must be an object with exactly the
+four keys "N","B","R","Q". Values are lists of distinct integer cell IDs
+0..31 for that piece, [] if none. Return ONLY a JSON array of two such objects.
+
+Additional measured data for single exceptions on this baseline:
+piece cell   RMS reduction in thousandths of cp (larger is better)   ordinary links broken
+N 0 5.635 977
+N 1 112.414 121113
+N 2 29.367 12661
+N 3 -6.096 18887
+N 4 24.969 15896
+N 5 10.052 2569
+N 6 9.773 12756
+N 7 147.107 121484
+N 8 5.033 37673
+N 9 26.780 26294
+N 10 245.771 239148
+N 11 10.393 23150
+N 12 19.352 38506
+N 13 32.492 16808
+N 14 41.866 34960
+N 15 45.456 54503
+N 16 1.459 2999
+N 17 -24.484 62993
+N 18 -4.491 12247
+N 19 -80.468 44736
+N 20 -0.472 3499
+N 21 70.524 5866
+N 22 2.317 11545
+N 23 34.975 18274
+N 24 22.550 1801
+N 25 70.086 1674
+N 26 108.555 6778
+N 27 12.429 6605
+N 28 96.488 548
+N 29 3.626 1455
+N 30 49.617 2006
+N 31 57.747 5411
+B 0 -63.243 16074
+B 1 -20.729 3857
+B 2 272.022 160509
+B 3 -3.701 13008
+B 4 44.997 2489
+B 5 6.834 92905
+B 6 -4.076 11105
+B 7 212.406 114677
+B 8 83.729 33035
+B 9 -12.139 15896
+B 10 66.716 47990
+B 11 44.665 91132
+B 12 3.441 6200
+B 13 22.366 17796
+B 14 59.790 66929
+B 15 -11.572 30245
+B 16 -33.275 9254
+B 17 -35.613 53710
+B 18 8.908 5091
+B 19 80.742 24266
+B 20 -59.436 18208
+B 21 11.398 7585
+B 22 -1.666 6821
+B 23 27.689 10011
+B 24 -9.160 2258
+B 25 23.931 3361
+B 26 -11.893 5772
+B 27 58.632 4083
+B 28 26.871 1885
+B 29 16.483 3151
+B 30 1.276 1430
+B 31 8.858 3161
+R 0 286.826 166415
+R 1 107.074 99057
+R 2 285.308 175009
+R 3 84.849 182382
+R 4 -35.542 17222
+R 5 -125.979 5490
+R 6 -20.464 28589
+R 7 -134.949 32745
+R 8 -41.573 10871
+R 9 1.695 4893
+R 10 -36.988 9261
+R 11 0.810 20607
+R 12 -44.307 7661
+R 13 -11.585 11318
+R 14 -64.230 15856
+R 15 -70.527 14634
+R 16 22.326 5456
+R 17 -55.278 3708
+R 18 23.435 7467
+R 19 -20.489 7477
+R 20 -9.834 10148
+R 21 40.806 5361
+R 22 39.870 9071
+R 23 -76.732 14466
+R 24 32.265 8277
+R 25 -17.543 11655
+R 26 -21.187 12284
+R 27 58.079 11826
+R 28 -31.127 2870
+R 29 -66.946 3517
+R 30 -16.353 3621
+R 31 40.690 5062
+Q 0 -16.065 4301
+Q 1 -26.541 21892
+Q 2 53.984 30456
+Q 3 230.800 160449
+Q 4 92.797 7483
+Q 5 4.528 9718
+Q 6 -19.522 78953
+Q 7 -67.079 111041
+Q 8 20.677 7763
+Q 9 2.170 51225
+Q 10 100.348 33816
+Q 11 4.304 58316
+Q 12 12.202 37697
+Q 13 -3.462 21859
+Q 14 41.837 25907
+Q 15 49.804 26388
+Q 16 44.366 22277
+Q 17 -30.793 14252
+Q 18 101.616 12660
+Q 19 69.091 21030
+Q 20 47.014 5906
+Q 21 -45.327 8242
+Q 22 -20.683 8933
+Q 23 47.028 11884
+Q 24 7.185 5361
+Q 25 64.755 6416
+Q 26 46.904 10512
+Q 27 74.697 13529
+Q 28 1.977 6965
+Q 29 88.332 10513
+Q 30 -54.088 4701
+Q 31 -41.288 12133

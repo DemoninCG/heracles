@@ -1,0 +1,16 @@
+{
+  "lock": "04afd21f28c4213c1969f8487ee12653987c3f57e1f5bb07d63cacaaa80c10ea",
+  "solve": "a4bf907726b1d76f449aeb944f729852ec3636db6aac73adde66e62024452c21",
+  "calls": {
+    "F.txt": "3168885b1b8dadff42c48938decb544ae3a5f8bbc2d9839d4251c032d138aeaa",
+    "LF.json": "6241d2afdbf07f24dbb395f740a4c5db43275e53aee056ae194c79fe93797178",
+    "Lplus.json": "1db1061d20c253973c6cfbcb98478ddf0c5660760b56922d93d1035a3158b00e",
+    "SF.json": "ba00bfab7fc91bc78f668d080f40e02c613ee80225b8fca73b3daad06f85751b",
+    "Splus.json": "c9d1b31f05ebde28a978a268c1495e1dfcad35f8d7fc10cc4affe1a3749bdea6",
+    "manifest.json": "4a1ac14db3efddede8681fc2f3513d8102c7a3d7fe7350141a47d4983ca878ba",
+    "plus.txt": "997682c7dccac0387d8206981fb5f872b96fd9146dfa5061637732e466842af0"
+  },
+  "bytes": 11162,
+  "seconds": 326.327,
+  "errors": []
+}

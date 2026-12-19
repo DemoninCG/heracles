@@ -1,0 +1,98 @@
+{
+  "ids": {
+    "p7": "U",
+    "p3": "M",
+    "p1": "T",
+    "p9": "R"
+  },
+  "calls": [
+    {
+      "state": "Optimize the square attack query in a chess search on a 7.83 MHz 68000.\nMaximize total ticks saved in the long ordinary workload. Keep exact behavior,\n1.5 MiB TT and at least 4096 installed bytes free. Pawn checks precede a\nscan of nonpawns. Each list entry first tests its geometry mask for zero;\na candidate (nonzero mask) still has to match the actual piece and a ray\ncan be blocked. A probe buys a completed implementation including any\nfollow-up, with nine short searches, 17037 stock ticks; smaller is better.\nNo revision. The scoring histories are hidden. Possible plan choices:\np7: Tag a private geometry mask with an immediate-hit bit. Test the raw piece modulo 8 in memory, rereading the mask. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np3: Combine register-tested distant-ray tags with co-oriented reverse steps at +256 and a DBNE scan of zero geometry. Remove the piece-bit lookup and both base changes. Skip adjacent walks. Cheaper zero skips but extra exit work on every candidate. 512 resident bytes.\np1: Tag a private geometry mask with a distant-ray bit. Test piece type in a register. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np9: Share the mask base with reverse steps. Reuse the target bias, add 256 to the source index and advance the source as the ray cursor. Avoid step rebasing and blocked-path restoration. 512 resident bytes.",
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "response": {
+        "arm": "L",
+        "request_sha": "87ff7456a700f97700e46ea6048e8d9cae957dad99217282b5f18047de001856",
+        "input_bytes": 1765,
+        "started": "2026-12-17T02:14:55.248261+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p3",
+        "seconds": 11.015
+      }
+    },
+    {
+      "state": "Optimize the square attack query in a chess search on a 7.83 MHz 68000.\nMaximize total ticks saved in the long ordinary workload. Keep exact behavior,\n1.5 MiB TT and at least 4096 installed bytes free. Pawn checks precede a\nscan of nonpawns. Each list entry first tests its geometry mask for zero;\na candidate (nonzero mask) still has to match the actual piece and a ray\ncan be blocked. A probe buys a completed implementation including any\nfollow-up, with nine short searches, 17037 stock ticks; smaller is better.\nNo revision. The scoring histories are hidden. Possible plan choices:\np7: Tag a private geometry mask with an immediate-hit bit. Test the raw piece modulo 8 in memory, rereading the mask. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np3: Combine register-tested distant-ray tags with co-oriented reverse steps at +256 and a DBNE scan of zero geometry. Remove the piece-bit lookup and both base changes. Skip adjacent walks. Cheaper zero skips but extra exit work on every candidate. 512 resident bytes.\np1: Tag a private geometry mask with a distant-ray bit. Test piece type in a register. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np9: Share the mask base with reverse steps. Reuse the target bias, add 256 to the source index and advance the source as the ray cursor. Avoid step rebasing and blocked-path restoration. 512 resident bytes.\nProbe p3: Boot, table and short submissions pass. 10240 installed bytes free; 17004 total ticks.",
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "legal": [
+        "p7",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "response": {
+        "arm": "L",
+        "request_sha": "8073a0c298ba09cc4bf08636655b6972d4d7a51d56478de11136ffc5bbc337f0",
+        "input_bytes": 1859,
+        "started": "2026-12-17T02:15:06.263713+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p1",
+        "seconds": 10.641
+      }
+    },
+    {
+      "state": "Optimize the square attack query in a chess search on a 7.83 MHz 68000.\nMaximize total ticks saved in the long ordinary workload. Keep exact behavior,\n1.5 MiB TT and at least 4096 installed bytes free. Pawn checks precede a\nscan of nonpawns. Each list entry first tests its geometry mask for zero;\na candidate (nonzero mask) still has to match the actual piece and a ray\ncan be blocked. A probe buys a completed implementation including any\nfollow-up, with nine short searches, 17037 stock ticks; smaller is better.\nNo revision. The scoring histories are hidden. Possible plan choices:\np7: Tag a private geometry mask with an immediate-hit bit. Test the raw piece modulo 8 in memory, rereading the mask. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np3: Combine register-tested distant-ray tags with co-oriented reverse steps at +256 and a DBNE scan of zero geometry. Remove the piece-bit lookup and both base changes. Skip adjacent walks. Cheaper zero skips but extra exit work on every candidate. 512 resident bytes.\np1: Tag a private geometry mask with a distant-ray bit. Test piece type in a register. Remove the piece-bit base setup, lookup and restoration, and skip adjacent walks. 256 resident bytes.\np9: Share the mask base with reverse steps. Reuse the target bias, add 256 to the source index and advance the source as the ray cursor. Avoid step rebasing and blocked-path restoration. 512 resident bytes.\nProbe p3: Boot, table and short submissions pass. 10240 installed bytes free; 17004 total ticks.\nProbe p1: Boot, table and short submissions pass. 10240 installed bytes free; 17017 total ticks.",
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "legal": [
+        "p3",
+        "p1",
+        "STOP"
+      ],
+      "response": {
+        "arm": "L",
+        "request_sha": "146599320f76ebdea55602ae160447fd25265e3ea27cd01e1926adf1ec393154",
+        "input_bytes": 1939,
+        "started": "2026-12-17T02:15:16.905252+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p3",
+        "seconds": 14.072
+      }
+    }
+  ],
+  "branches": {
+    "parent": {
+      "seen": [
+        "M",
+        "T"
+      ],
+      "nominee": "M",
+      "calls": [
+        0,
+        1,
+        2
+      ],
+      "failed": false
+    },
+    "restrict": {
+      "seen": [
+        "M",
+        "T"
+      ],
+      "nominee": "M",
+      "calls": [
+        0,
+        1,
+        2
+      ],
+      "failed": false
+    }
+  }
+}

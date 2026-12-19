@@ -1,0 +1,34 @@
+--- spool_check.py
++++ spool_check.py
+@@ -26,2 +26 @@
+-    files = [Path(__file__),PILOT/"spool-reader.md",PILOT/"pre-spool-reader.diff",
+-             DATA/"build.json",J/"J-audit.json",PILOT/"transaction-ref.json",
++    files = [Path(__file__),DATA/"build.json",J/"J-audit.json",PILOT/"transaction-ref.json",
+@@ -165,22 +163,0 @@
+-def live(mac,src,columns):
+-    a,table,bound = joint_check.inverse(src,columns)
+-    loc,edge = inspect(mac,src,"Q")
+-    old = load(J/"J-audit.json")["boot"]["edge"]
+-    assert all(edge[k]==old[k] for k in ("kernel","vectors","weights","edges"))
+-    assert edge["uses"]==dict(direct=768,plus=3904,minus=3668,promotion=44)
+-    names,_ = symbols(src,"Q")
+-    delta = mac.mb_addr-names["g_mailbox"][0]
+-    def data(name):
+-        addr,n = names[name]
+-        return read(mac,addr+delta,n)
+-    bias = a["NNUE_B0"]
+-    assert data("g_nnue_b0")==(4*(bias[::2]+65536*bias[1::2])).astype(">u4").tobytes()
+-    assert data("g_nnue_b1")==a["NNUE_B1"].astype(">i2").tobytes()
+-    raw = data("g_nnue_lut")
+-    assert raw==table.reshape(8,48,2,128).swapaxes(2,3).astype(">i2").tobytes()
+-    starts = delta+names["g_nnue_lut"][0]+np.arange(8)*24576
+-    assert data("g_nnue_lut_bkt")==starts.astype(">u4").tobytes()
+-    return loc,dict(edge=edge,bound=bound,cells=table.size,lut=hashlib.sha256(raw).hexdigest(),
+-                    bank=loc-mac.mb_addr,tables=joint_check.boot_data(mac,src/ELF,"G3"))
+-
+-
+@@ -232,2 +209,2 @@
+-    # The outer decoder also checks which logical misses were promised.
+-    with patch.object(joint_check,"live",live):
++    # Only substitute a decoder for the new address contract.
++    with patch.object(joint_check,"inspect",inspect):

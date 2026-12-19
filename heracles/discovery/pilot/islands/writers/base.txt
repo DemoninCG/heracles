@@ -1,0 +1,44 @@
+You are designing a small neural chess evaluator for a 7.83 MHz Macintosh Plus.
+Return TWO distinct plans to improve the same baseline, not prose. The target is
+small representation error at a hard execution price; no changes to search.
+
+There are 48 lanes per view (one canonicalized view per side). For 16 of them
+input weights intentionally forget moving piece squares so a quiet N, B, R or
+Q move can leave BOTH views' last 16 lanes unchanged. Pawns and kings keep
+full square information. Bishops keep square color. Roles are tied as exact
+negatives so an unshifted subtotal can be shared on a chain of qualifying moves,
+even between siblings, first full evaluation paying for later ones. Copying
+the 16 lanes instead of recomputing on a synchronized update also saves time.
+
+You may restore some square information by listing EXCEPTION CELLS per piece
+type. For each piece, number ranks from its own back rank, r=0..7. File f=0
+means a/h, 1 b/g, 2 c/f, 3 d/e. Cell index 4*r+f (0..31). Each listed cell
+gets its own input weight per lane, shared between the two reflected squares.
+Unlisted cells continue to share one weight. Bishops additionally separate
+square color in each class. White and Black share the lists but not weights.
+All class weights are re-averaged from the original square-specific integers
+and quantized. A link/copy is lost only if a quiet move crosses classes,
+i.e. changes cell and one or both cells are listed. A lost link can cost
+reuse on later evaluations too. Interactions need not add.
+
+Goal: minimize initial projection RMS vs the original dense evaluator on
+8192 boards, equal weighting for each of the five eligible phase buckets
+(fewest pieces first). Before exceptions: 23.32218 cp RMS;
+per-bucket RMS 27.716, 25.106, 22.292, 22.555, 17.761 cp.
+Pooled RMS over all boards including lower phases must not rise above
+23.65175 cp. A reduction of at least 5% in the primary RMS earns
+a training trial if feasible. Even the best initial proxy is not game strength.
+
+Required modeled whole-search savings vs dense: at least 1% on ordinary
+and transfer and no loss late. A plan outside this gets no credit. Initial
+traffic with the exception test already paid, no cells yet listed:
+workload: eligible quiet pushes / copied perspectives / reused subtotals / saving
+ordinary: 1876702 / 2388734 / 930044 / 1.3013%
+late: 2723093 / 2128154 / 223258 / 0.3540%
+transfer: 1997907 / 2525082 / 912257 / 1.2479%
+A hit is worth about 1250 clocks and a copied perspective 224. The
+three workloads cost about 86.5 / 116.5 / 92.1 billion clocks respectively.
+The price is determined by replay. A plan must list at least one exception.
+Submit two plans, both judged. Each plan must be an object with exactly the
+four keys "N","B","R","Q". Values are lists of distinct integer cell IDs
+0..31 for that piece, [] if none. Return ONLY a JSON array of two such objects.

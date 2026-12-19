@@ -1,0 +1,541 @@
+{
+  "evidence": {
+    "discovery/pilot/joint/P.json": "ec6a056e26c9af828470b305b250e1c6d340d472cfe51e577fcafae199f97c40",
+    "discovery/pilot/joint/P-audit.json": "fa0811f9352f34578a9b3896e1193cbfbda61473d1bdae1d9c864f210db26cd9",
+    "discovery/pilot/joint/P-handoff.json": "135d5b997c116bb9b1718bdb7f161247552504af80542df982b347857042e115",
+    "discovery/pilot/joint/P-jit.json": "0a1897aa4055184fa97a6c825c5f4b846bbc7e19b12ad1da87d2836d0d3bbad1",
+    "discovery/pilot/joint/B.json": "3c9276b84fbbb676d527ea4bebe1d5e7461ddbea267521a2c04a3866e0d0b0e4",
+    "discovery/pilot/joint/B-audit.json": "ef256ea4d283eff1df3db2a85b70fe3258a1bf53d59b4d34a3718a3efeaa91f8",
+    "discovery/pilot/joint/B-handoff.json": "3d9c828e1e672277af3b8b1f3cb2d52f78cb92ac5265eda3e35ebfe4dffcfa96",
+    "discovery/pilot/joint/B-jit.json": "2502ec71bc7d57170478627f6f486c3e4ff85ec8f6af5a22f4b1857eb2d396ab",
+    "discovery/pilot/joint/J.json": "dd69652ff34ceeb582c8b2b79e7f817dd30ad7eca846bfabe82744890a6fbe61",
+    "discovery/pilot/joint/J-audit.json": "22a415f6a58e56d247bd96cb2be96ca6a72db3d3b9f06c01ba5fc469a3219db9",
+    "discovery/pilot/joint/J-handoff.json": "ff0d470d65b90fff53e18b4e0383d7aa5b7a8fd21c199c105b1376786ca57479",
+    "discovery/pilot/joint/J-jit.json": "c0c060c5079596b9002ce5c4fa387b5f0c33828dc4c8905c73dc05c256f912da",
+    "discovery/pilot/joint/G.json": "5d6f311bac23944f2cab182742d34720458846ef341aa0b7ec01513cc78672e7",
+    "discovery/pilot/joint/G-audit.json": "80d65ecfc8a8f4e9f9cbc74929e317d46924426bcf94fc1619d6f238c43dc4e5",
+    "discovery/pilot/joint/G-handoff.json": "c4c97a0f498fa5412268a62b150811ae2cbf1a74944992bc923965ea4e3808a1",
+    "discovery/pilot/joint/G-jit.json": "1b84b038ed02864b200c01129217743aea6bb6131014609e810db113144a4e71",
+    "discovery/pilot/joint/J-interp.json": "005924fbb72cc9b59dd839a03ae3d73c06fb643c0da74dfce99798296fb0c019",
+    "discovery/pilot/joint/J-strict.json": "eed7a7d8bcd57db68e7e02557c87e773da882b23fa0b0d4daaf32a1bc46bd5c8",
+    "discovery/pilot/joint/J-mame.json": "3d278acccf96e42f39e6679b9becc7d57fb7928e41fea44d24eec99bf5edabba",
+    "discovery/joint_result.py": "14a72605957bec9729311441ed436c1936791d9275c3d366abfb73284464ba02",
+    "discovery/pilot/cross/result.json": "f67484adf75be29770bb8691dbfdb166e26029bd05636c719dc418753f7876a8",
+    "discovery/pilot/edges/result.json": "fb89aaaa2754c68f0ce78ffdff7cd3cee4c515aba02d62680a02e9211eb5ba46"
+  },
+  "suites": {
+    "ordinary": {
+      "Q": 682113,
+      "SprintAD": 711148,
+      "P": {
+        "ticks": 681633,
+        "vs_Q": {
+          "saved": 480,
+          "percent": 0.07036957219698202,
+          "signs": [
+            55,
+            1,
+            0
+          ]
+        },
+        "vs_stock": {
+          "saved": 29515,
+          "percent": 4.150331576549466,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "predicted": 0.07032795908570234,
+        "error_pp": 4.161311127967582e-05
+      },
+      "B": {
+        "ticks": 679358,
+        "vs_Q": {
+          "saved": 2755,
+          "percent": 0.40389202375559474,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "vs_stock": {
+          "saved": 31790,
+          "percent": 4.470236856463071,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "predicted": 0.4000875616452199,
+        "error_pp": 0.003804462110374829
+      },
+      "J": {
+        "ticks": 667308,
+        "vs_Q": {
+          "saved": 14805,
+          "percent": 2.170461492450664,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "vs_stock": {
+          "saved": 43840,
+          "percent": 6.164680207214251,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "predicted": 2.14751286162166,
+        "error_pp": 0.022948630829004113
+      },
+      "G": {
+        "ticks": 673323,
+        "vs_Q": {
+          "saved": 8790,
+          "percent": 1.2886427908572333,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "vs_stock": {
+          "saved": 37825,
+          "percent": 5.318864708893226,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "predicted": 1.2761023243080276,
+        "error_pp": 0.012540466549205709
+      },
+      "interaction_ticks": 11570,
+      "interaction_pp": 1.6961998964980876,
+      "flags_pp": 0.881818701593431,
+      "interp": {
+        "Q": 682115,
+        "J": 667309,
+        "vs_Q": {
+          "saved": 14806,
+          "percent": 2.170601731379606,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "vs_jit": {
+          "saved": -1,
+          "percent": -0.00014985583868318676,
+          "signs": [
+            1,
+            53,
+            2
+          ]
+        }
+      }
+    },
+    "late": {
+      "Q": 926376,
+      "SprintAD": 957173,
+      "P": {
+        "ticks": 926168,
+        "vs_Q": {
+          "saved": 208,
+          "percent": 0.022453086003955198,
+          "signs": [
+            66,
+            27,
+            3
+          ]
+        },
+        "vs_stock": {
+          "saved": 31005,
+          "percent": 3.2392263467523636,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        },
+        "predicted": 0.022013602550611962,
+        "error_pp": 0.0004394834533432354
+      },
+      "B": {
+        "ticks": 923297,
+        "vs_Q": {
+          "saved": 3079,
+          "percent": 0.33237044137585603,
+          "signs": [
+            80,
+            16,
+            0
+          ]
+        },
+        "vs_stock": {
+          "saved": 33876,
+          "percent": 3.5391721245793604,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        },
+        "predicted": 0.3253439705361524,
+        "error_pp": 0.007026470839703647
+      },
+      "J": {
+        "ticks": 918891,
+        "vs_Q": {
+          "saved": 7485,
+          "percent": 0.8079872535557916,
+          "signs": [
+            80,
+            16,
+            0
+          ]
+        },
+        "vs_stock": {
+          "saved": 38282,
+          "percent": 3.999485986336848,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        },
+        "predicted": 0.7913421543112318,
+        "error_pp": 0.016645099244559813
+      },
+      "G": {
+        "ticks": 921208,
+        "vs_Q": {
+          "saved": 5168,
+          "percent": 0.5578728291751945,
+          "signs": [
+            80,
+            16,
+            0
+          ]
+        },
+        "vs_stock": {
+          "saved": 35965,
+          "percent": 3.7574189827753184,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        },
+        "predicted": 0.5516043170115542,
+        "error_pp": 0.006268512163640327
+      },
+      "interaction_ticks": 4198,
+      "interaction_pp": 0.4531637261759804,
+      "flags_pp": 0.25011442438059706,
+      "interp": {
+        "Q": 926378,
+        "J": 918891,
+        "vs_Q": {
+          "saved": 7487,
+          "percent": 0.8082014037466347,
+          "signs": [
+            80,
+            16,
+            0
+          ]
+        },
+        "vs_jit": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            96,
+            0
+          ]
+        }
+      }
+    },
+    "transfer": {
+      "Q": 726134,
+      "SprintAD": 757513,
+      "P": {
+        "ticks": 725686,
+        "vs_Q": {
+          "saved": 448,
+          "percent": 0.06169660145372617,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        },
+        "vs_stock": {
+          "saved": 31827,
+          "percent": 4.201512053258492,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "predicted": 0.06069749531808804,
+        "error_pp": 0.0009991061356381323
+      },
+      "B": {
+        "ticks": 723055,
+        "vs_Q": {
+          "saved": 3079,
+          "percent": 0.4240264193661225,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "vs_stock": {
+          "saved": 34458,
+          "percent": 4.548832825311249,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "predicted": 0.4189007284528439,
+        "error_pp": 0.0051256909132786355
+      },
+      "J": {
+        "ticks": 711201,
+        "vs_Q": {
+          "saved": 14933,
+          "percent": 2.0565074765814573,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "vs_stock": {
+          "saved": 46312,
+          "percent": 6.11369045811755,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "predicted": 2.032448262036269,
+        "error_pp": 0.024059214545188112
+      },
+      "G": {
+        "ticks": 717226,
+        "vs_Q": {
+          "saved": 8908,
+          "percent": 1.2267708164057873,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "vs_stock": {
+          "saved": 40287,
+          "percent": 5.31832457000738,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "predicted": 1.2142268558204112,
+        "error_pp": 0.012543960585376102
+      },
+      "interaction_ticks": 11406,
+      "interaction_pp": 1.5707844557616086,
+      "flags_pp": 0.82973666017567,
+      "interp": {
+        "Q": 726135,
+        "J": 711202,
+        "vs_Q": {
+          "saved": 14933,
+          "percent": 2.0565046444531663,
+          "signs": [
+            95,
+            1,
+            0
+          ]
+        },
+        "vs_jit": {
+          "saved": -1,
+          "percent": -0.00014060722636779195,
+          "signs": [
+            0,
+            95,
+            1
+          ]
+        }
+      }
+    }
+  },
+  "speed": true,
+  "coordination": true,
+  "keep_flags": true,
+  "external": {
+    "suites": {
+      "ordinary": {
+        "production": {
+          "Q": 682113,
+          "J": 667308,
+          "saved": 14805,
+          "percent": 2.170461492450664,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "strict": {
+          "Q": 682115,
+          "J": 667309,
+          "saved": 14806,
+          "percent": 2.170601731379606,
+          "signs": [
+            56,
+            0,
+            0
+          ]
+        },
+        "subset_production": {
+          "Q": 82572,
+          "J": 80775,
+          "saved": 1797,
+          "percent": 2.1762825170760065,
+          "signs": [
+            7,
+            0,
+            0
+          ]
+        },
+        "mame": {
+          "Q": 78393,
+          "J": 76685,
+          "saved": 1708,
+          "percent": 2.17876596124654,
+          "signs": [
+            7,
+            0,
+            0
+          ]
+        },
+        "strict_pp": 0.00014023892894199363,
+        "external_pp": 0.0024834441705334775,
+        "errors": [
+          4090,
+          51.24999999999454,
+          4.918043324546488
+        ],
+        "passed": true
+      },
+      "late": {
+        "production": {
+          "Q": 926376,
+          "J": 918891,
+          "saved": 7485,
+          "percent": 0.8079872535557916,
+          "signs": [
+            80,
+            16,
+            0
+          ]
+        },
+        "strict": {
+          "Q": 926378,
+          "J": 918891,
+          "saved": 7487,
+          "percent": 0.8082014037466347,
+          "signs": [
+            80,
+            16,
+            0
+          ]
+        },
+        "subset_production": {
+          "Q": 68636,
+          "J": 67846,
+          "saved": 790,
+          "percent": 1.15099947549391,
+          "signs": [
+            6,
+            0,
+            0
+          ]
+        },
+        "mame": {
+          "Q": 65163,
+          "J": 64418,
+          "saved": 745,
+          "percent": 1.143286834553351,
+          "signs": [
+            6,
+            0,
+            0
+          ]
+        },
+        "strict_pp": 0.00021415019084314313,
+        "external_pp": -0.007712640940559012,
+        "errors": [
+          3428,
+          35.69999999999527,
+          8.565404640996348
+        ],
+        "passed": true
+      }
+    },
+    "fit": 0.9493475605836601,
+    "passed": true,
+    "keep_factor": true,
+    "delivery": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      1
+    ],
+    "frame_minus_ticks": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "retain": true,
+  "development": "d32-J"
+}

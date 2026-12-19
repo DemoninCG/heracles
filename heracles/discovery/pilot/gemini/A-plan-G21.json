@@ -1,0 +1,157 @@
+{
+  "calls": [
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible plan choices:\np7: Double the 64 levels in consecutive rows of signed words; adjust just the cap, step and shared base.\np3: Use a 128-level grid, four-byte index units for weights, and reuse existing doubled biases.\np1: Wider rows with a separate pointer advance per lane; next let both lanes share a level stride, changing producers too.\np9: Keep 64 levels and optimize input rounding per feature via offline reconstruction error.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "1ce6e7b5cf2408db8ef81f1d10e4ef205a4adb81e465a25d1a341de339208b11",
+        "input_bytes": 1082,
+        "started": "2026-12-17T00:54:51.866390+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p7",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.4768707924120539
+            },
+            {
+              "value": "p3",
+              "probability": 0.16056040318292628
+            },
+            {
+              "value": "p1",
+              "probability": 0.12356559823100875
+            },
+            {
+              "value": "p9",
+              "probability": 0.18855776248436745
+            },
+            {
+              "value": "STOP",
+              "probability": 0.05044544368964362
+            }
+          ],
+          "confidence": 0.4768707924120539
+        },
+        "usd": 2.74e-05,
+        "tokens": {
+          "input": 274,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google",
+        "text": "p7",
+        "seconds": 1.224
+      }
+    },
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible plan choices:\np7: Double the 64 levels in consecutive rows of signed words; adjust just the cap, step and shared base.\np3: Use a 128-level grid, four-byte index units for weights, and reuse existing doubled biases.\np1: Wider rows with a separate pointer advance per lane; next let both lanes share a level stride, changing producers too.\np9: Keep 64 levels and optimize input rounding per feature via offline reconstruction error.\nProbe p7: Origins 256 bytes apart cannot share a signed d8 base with the same unscaled index convention.",
+      "legal": [
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "d859694876dc3f9f6a86b4313af646494d2deeb7ded88b7a892c2366ffb74554",
+        "input_bytes": 1171,
+        "started": "2026-12-17T00:54:53.090256+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.36208285984597943
+            },
+            {
+              "value": "p1",
+              "probability": 0.28534817058936773
+            },
+            {
+              "value": "p9",
+              "probability": 0.29323929611983096
+            },
+            {
+              "value": "STOP",
+              "probability": 0.05932967344482188
+            }
+          ],
+          "confidence": 0.36208285984597943
+        },
+        "usd": 2.95e-05,
+        "tokens": {
+          "input": 295,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google",
+        "text": "p3",
+        "seconds": 0.52
+      }
+    },
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible plan choices:\np7: Double the 64 levels in consecutive rows of signed words; adjust just the cap, step and shared base.\np3: Use a 128-level grid, four-byte index units for weights, and reuse existing doubled biases.\np1: Wider rows with a separate pointer advance per lane; next let both lanes share a level stride, changing producers too.\np9: Keep 64 levels and optimize input rounding per feature via offline reconstruction error.\nProbe p7: Origins 256 bytes apart cannot share a signed d8 base with the same unscaled index convention.\nProbe p3: A bias of one and zero active feature sum gives byte offset two rather than four. No correction in this plan.",
+      "legal": [
+        "p7",
+        "p3",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "bca861bb1187c42529218d54fed0e8c8066bc86b5414e32e82a2d6d8f5d57222",
+        "input_bytes": 1261,
+        "started": "2026-12-17T00:54:53.610824+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "STOP",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.05089654000843986
+            },
+            {
+              "value": "p3",
+              "probability": 0.09035606207690751
+            },
+            {
+              "value": "STOP",
+              "probability": 0.8587473979146527
+            }
+          ],
+          "confidence": 0.8587473979146527
+        },
+        "usd": 3.13e-05,
+        "tokens": {
+          "input": 313,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google",
+        "text": "STOP",
+        "seconds": 0.538
+      }
+    }
+  ],
+  "seen": [
+    0,
+    2
+  ],
+  "nominee": null,
+  "status": "ok"
+}

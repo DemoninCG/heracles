@@ -1,0 +1,162 @@
+{
+  "files": {
+    "build": "4e3cb9610e2c9b92867bac6ce68269dc7706b97198d0cc5936a13c0409d09448",
+    "audit": "62057f40496f33d939a764ad17fc993941c28c9a955f1c10ed532bcc62c3f4f9",
+    "handoff": "fb0a4658d2920d06d135f1f8330d661026bac5279daf8629c01cf2374d7bef27",
+    "jit": "32ceaf72c87b6561579b58f208224bfce1314d8e3f371a08f4248ad9db4f3363",
+    "interp": "73996dd3d1d21a10ca36999eb9f7e2cbb1007874f9226f286ca666f1aae94613"
+  },
+  "resources": {
+    "tt": 1572864,
+    "min_heap_free": 300872,
+    "stack": 57344,
+    "deepest_changed_byte": 15200,
+    "slack": 42144,
+    "depth": 16
+  },
+  "free": 5120,
+  "reservation": 131072,
+  "boot": 1607,
+  "suites": {
+    "jit": {
+      "ordinary": {
+        "before": 667308,
+        "after": 667307,
+        "saved": 1,
+        "percent": 0.00014985583868318676,
+        "signs": [
+          1,
+          55,
+          0
+        ]
+      },
+      "64": {
+        "before": 122,
+        "after": 122,
+        "saved": 0,
+        "percent": 0.0,
+        "signs": [
+          0,
+          17,
+          0
+        ]
+      },
+      "1024": {
+        "before": 1339,
+        "after": 1339,
+        "saved": 0,
+        "percent": 0.0,
+        "signs": [
+          0,
+          17,
+          0
+        ]
+      },
+      "16384": {
+        "before": 22905,
+        "after": 22905,
+        "saved": 0,
+        "percent": 0.0,
+        "signs": [
+          0,
+          17,
+          0
+        ]
+      },
+      "late": {
+        "before": 918891,
+        "after": 918891,
+        "saved": 0,
+        "percent": 0.0,
+        "signs": [
+          0,
+          96,
+          0
+        ]
+      },
+      "transfer": {
+        "before": 711201,
+        "after": 711201,
+        "saved": 0,
+        "percent": 0.0,
+        "signs": [
+          0,
+          96,
+          0
+        ]
+      }
+    },
+    "interp": {
+      "ordinary": {
+        "before": 667309,
+        "after": 667310,
+        "saved": -1,
+        "percent": -0.00014985561411579943,
+        "signs": [
+          0,
+          55,
+          1
+        ]
+      },
+      "64": {
+        "before": 122,
+        "after": 122,
+        "saved": 0,
+        "percent": 0.0,
+        "signs": [
+          0,
+          17,
+          0
+        ]
+      },
+      "1024": {
+        "before": 1339,
+        "after": 1339,
+        "saved": 0,
+        "percent": 0.0,
+        "signs": [
+          0,
+          17,
+          0
+        ]
+      },
+      "16384": {
+        "before": 22905,
+        "after": 22905,
+        "saved": 0,
+        "percent": 0.0,
+        "signs": [
+          0,
+          17,
+          0
+        ]
+      },
+      "late": {
+        "before": 918891,
+        "after": 918891,
+        "saved": 0,
+        "percent": 0.0,
+        "signs": [
+          0,
+          96,
+          0
+        ]
+      },
+      "transfer": {
+        "before": 711202,
+        "after": 711200,
+        "saved": 2,
+        "percent": 0.0002812140573282977,
+        "signs": [
+          2,
+          94,
+          0
+        ]
+      }
+    }
+  },
+  "keep_exhaustive": true,
+  "resources_pass": true,
+  "neutral": true,
+  "retain": true
+}

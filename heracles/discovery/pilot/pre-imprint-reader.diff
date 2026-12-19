@@ -1,0 +1,21 @@
+--- imprint_check.py
++++ imprint_check.py
+@@ -31,2 +31 @@
+-    paths = [Path(__file__),PILOT/"imprint-reader.md",PILOT/"pre-imprint-reader.diff",
+-             REF,WIRE,Y,DATA/f"{arm}.json",HOME/"trials/probe.c",
++    paths = [Path(__file__),REF,WIRE,Y,DATA/f"{arm}.json",HOME/"trials/probe.c",
+@@ -74,6 +73 @@
+-                tail = data[j+4:j+30]
+-                if not calls:
+-                    assert fn=="q_entry" and tail[-8:-4].hex()=="4e752039"
+-                    assert int.from_bytes(tail[-4:],"big")==names["g_ctx"][0]+36
+-                    tail = tail[:-4]+bytes(4)
+-                calls.append([fn,at-names[fn][0],data[j-42:j].hex(),tail.hex()])
++                calls.append([fn,at-names[fn][0],data[j-42:j].hex(),data[j+4:j+30].hex()])
+@@ -160,6 +153,0 @@
+-    if lab.exists():
+-        assert src.name=="d56-C"
+-        assert digest(lab/"manifest.json")=="967a6750150d1d4db234682bfeff4b1ca4d6eb6223f6069ff414044e9b056941"
+-        assert digest(lab/"mac.dsk")==manifest(lab)["disk"]
+-        assert application(lab)=="05001bfc8ad475733fa3d45da0125ea79099c6082b21e7d1c913cd82d79d41da"
+-        return lab

@@ -1,0 +1,27 @@
+{
+  "name": "d49-X",
+  "uci": "970b4769ab435f82c58eb480d65a3a0cc9eb9f20feff57a4f1646ca7090cac5c",
+  "disk": "e71ada0dab43bd7e098d6efe2b748baa073772345071ddccd4ae3799c802f217",
+  "free": 5120,
+  "application": "1a176eb7fe993ee68d93b67a83b99354885ba60a6a3265869c11528c6cfaafb7",
+  "elf": "a400b358fefe1f178cc82df6357a5d33a04dba8c47cc75c88377e2e00c825f18",
+  "asm": "c19eff261b49ab64426fef79d7119d8f0c843c5480f2d1088b7f02b4fcc9ddee",
+  "header": "cdb596dbee08ee59b452f49c1a29a15f06468c5cb095c113318fc051a5515deb",
+  "inputs": {
+    "discovery/pilot/balance.md": "34f2910e1c7a2999dea9e8306da9d514da047b90002002ee248f6a0981b882b3",
+    "discovery/pilot/bargain/result.json": "71550a52bd02f384607aa56aa608e73f17cf29907e6ecdb4ec50f8586f238307",
+    "discovery/pilot/threshold/G.json": "cb2689cd26f6b165294ec89b6bbd47f44edfe98c7e4d178185c3a4b64bb66053",
+    "discovery/balance_build.py": "b06b48f2ef14120daf3763abe8ede9dda18e1d949a2996275f342896a1042600",
+    "discovery/balance.S": "003e12b16b4fb2f1a461849609c3eff02a9169b88933d08c902de73b581ee078",
+    "discovery/threshold_build.py": "0c6ec25f27c2c80ba4bf84351fa5a9458da1a75dd4bb4e0f5910ab32587b2eb8",
+    "discovery/census.py": "35251a41ff28e454b6fd4255ec436da57a05430c42c61ea9976b33232bcb6560",
+    "trials/build.py": "c651723a9eeef1326699e8b5c6fb33f410e54b0874a432c74366c84c6598b95c"
+  },
+  "slot": "X",
+  "changes": {
+    "heracles/engine/board.c": "fb43a1329980bd21bc38b21c49bc8f6940aca8f0959b1a8a757739333d5be668",
+    "heracles/mac/m68k_hot.S": "c19eff261b49ab64426fef79d7119d8f0c843c5480f2d1088b7f02b4fcc9ddee"
+  },
+  "parent": "9f52b06320ce5abe1970e70fdf64538041fe93fd51300bb8f2fc0c43d7456e21",
+  "seconds": 6.427
+}

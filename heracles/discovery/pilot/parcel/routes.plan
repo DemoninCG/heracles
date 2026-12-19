@@ -1,0 +1,159 @@
+{
+  "jobs": [
+    [
+      "D",
+      0,
+      "linked"
+    ],
+    [
+      "D",
+      0,
+      "short"
+    ],
+    [
+      "G2",
+      0,
+      "short"
+    ],
+    [
+      "G2",
+      0,
+      "linked"
+    ],
+    [
+      "L",
+      0,
+      "linked"
+    ],
+    [
+      "L",
+      0,
+      "short"
+    ],
+    [
+      "D",
+      1,
+      "short"
+    ],
+    [
+      "D",
+      1,
+      "linked"
+    ],
+    [
+      "G2",
+      1,
+      "linked"
+    ],
+    [
+      "G2",
+      1,
+      "short"
+    ],
+    [
+      "L",
+      1,
+      "short"
+    ],
+    [
+      "L",
+      1,
+      "linked"
+    ]
+  ],
+  "design": {
+    "picks": {
+      "linked": "B",
+      "short": "P"
+    },
+    "rows": {
+      "B": {
+        "linked": 13658,
+        "components": {
+          "ab": 9598,
+          "q": 3802,
+          "join": 258
+        },
+        "short": 16046
+      },
+      "M": {
+        "linked": 13916,
+        "components": {
+          "ab": 9628,
+          "q": 4052,
+          "join": 236
+        },
+        "short": 16064
+      },
+      "L": {
+        "linked": 13726,
+        "components": {
+          "ab": 9506,
+          "q": 3984,
+          "join": 236
+        },
+        "short": 16039
+      },
+      "P": {
+        "linked": 13672,
+        "components": {
+          "ab": 9410,
+          "q": 4026,
+          "join": 236
+        },
+        "short": 16005
+      },
+      "H": {
+        "linked": 13700,
+        "components": {
+          "ab": 9398,
+          "q": 4066,
+          "join": 236
+        },
+        "short": 16019
+      }
+    },
+    "inputs": {
+      "discovery/parcel_route.py": "15b11450f86af3dec9214080bc6843f4ab23f6ce763fc72a9f6e468b26cc9b82",
+      "discovery/round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051",
+      "discovery/audit.py": "e956fec5edf1d800676e921e7111283100c6a4cf072998a944b0456bf994d5c7",
+      "discovery/pilot/parcel/B.json": "5b8e4492651c4bc86c8f157aed98806838dbd42dced07113221b1429cee56924",
+      "discovery/pilot/parcel/B-audit.json": "523ac276fa4973cb0903e21dcfb5a2238508b0bd630add7f4959106a072be754",
+      "discovery/pilot/parcel/B-trace.json": "dda329fb1a8432c380be701edb08d5b88f5cb44eee07e3fd44bd7862414f4dac",
+      "discovery/pilot/parcel/M.json": "057421c83a184d616c9016e6d552c3811dafc90024eddcea9bbc7659277bf848",
+      "discovery/pilot/parcel/M-audit.json": "a03b7bf38cf87cdc13077253c365fb26c524a8239ab33cdb02afabadc36a0257",
+      "discovery/pilot/parcel/M-trace.json": "c61a7884cb2f246c9fb8421173451f9141ff4c8e503856499510ed93c9bafdcc",
+      "discovery/pilot/parcel/L.json": "386c10a7aae5836bceaadb5971a5bef085153d2937bb12eaad9e5453b4376b70",
+      "discovery/pilot/parcel/L-audit.json": "ce634a6f2a8824bf456bbbe64b3653e835fd91a8e00832f73cd6392337a033aa",
+      "discovery/pilot/parcel/L-trace.json": "67b09aad2a1cf67e7d77b691116a53aed5f1b3b19fa82e61ce0cb35ea2ef5795",
+      "discovery/pilot/parcel/P.json": "cda168eb0b73b61861fa929a1750ed9cd3676eca9be28931bb33eebc9955d8fc",
+      "discovery/pilot/parcel/P-audit.json": "f81bfd6dcd9a09da856b2062ae5ca9d0d8ad70b618bf9648c0b915f6e28c48b2",
+      "discovery/pilot/parcel/P-trace.json": "fbf3cd48a7553bca58b20093a7ea3801cc48e869a55f258a4fc595085a7c8b27",
+      "discovery/pilot/parcel/H.json": "b343ff4a31e36426b812e34ddb7c4b78885835c040135c2b66d1ba886d4f5364",
+      "discovery/pilot/parcel/H-audit.json": "8be9f2c408322a5549e7f78206799c85c1cc731cd03caf8d4d0b2bae3adec2da",
+      "discovery/pilot/parcel/H-trace.json": "2550822c351b0de7d62c05c8bae319909c64e772d0e424d8f76e81537ab3685d"
+    }
+  },
+  "models": {
+    "S": {
+      "providerID": "openai",
+      "id": "gpt-6.2-sol",
+      "variant": "medium"
+    },
+    "L": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "D": {
+      "providerID": "opencode",
+      "id": "jev-1.13-free"
+    },
+    "G2": {
+      "providerID": "openrouter",
+      "id": "google/gemini-decision-2"
+    }
+  },
+  "started": "2026-12-17T05:37:08.267592+00:00",
+  "client": "opencode v2.2.6"
+}

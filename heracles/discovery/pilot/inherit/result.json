@@ -1,0 +1,4657 @@
+{
+  "script": "f99a3c9bd9df6df69df53802c74eaba50db90c4c78f8d336aa35714c1831a5e7",
+  "capture": "fb4426f482f1f4aed16efa70cd5fb017a6997b4e4229317320d4d12d7257ac16",
+  "lines": "70df38940f36ac5c5d992b847c4b89e10980c9cd193e8e2ff292f9ffd9352c4c",
+  "rows": [
+    {
+      "idx": 0,
+      "black": 1,
+      "ply": 22,
+      "states": [
+        5,
+        36874,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "c6c5",
+        "e7e5",
+        "c6c5",
+        "f8g8",
+        "c6c5",
+        "e7e5",
+        "c6c5",
+        "f8g8"
+      ],
+      "controls": {
+        "full": [
+          "c6c5",
+          "f8g8"
+        ],
+        "cold": [
+          "f8g8",
+          "f8g8"
+        ],
+        "last": [
+          "f8g8",
+          "f8g8"
+        ]
+      },
+      "work": {
+        "full": 1265081,
+        "cold": 294910,
+        "last": 814126,
+        "cross": 1348952
+      },
+      "searches": {
+        "full": 12,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        9,
+        3,
+        0
+      ],
+      "edges": [
+        4,
+        2,
+        0
+      ],
+      "identity": "R?RYR?RY"
+    },
+    {
+      "idx": 0,
+      "black": 0,
+      "ply": 19,
+      "states": [
+        4,
+        10073,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "e3e4",
+        "e1g1",
+        "e1g1",
+        "e1g1",
+        "c2c3",
+        "e1g1",
+        "e1g1",
+        "e1g1"
+      ],
+      "controls": {
+        "full": [
+          "e3e4",
+          "e1g1"
+        ],
+        "cold": [
+          "c2c4",
+          "c2c4"
+        ],
+        "last": [
+          "e1g1",
+          "e1g1"
+        ]
+      },
+      "work": {
+        "full": 1137028,
+        "cold": 185471,
+        "last": 571142,
+        "cross": 836508
+      },
+      "searches": {
+        "full": 10,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        5,
+        5,
+        2
+      ],
+      "edges": [
+        2,
+        2,
+        1
+      ],
+      "identity": "RYYY?YYY"
+    },
+    {
+      "idx": 1,
+      "black": 1,
+      "ply": 22,
+      "states": [
+        5,
+        9335,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "e4e3",
+        "e8g8",
+        "e8g8",
+        "e8g8",
+        "e8g8",
+        "e8g8",
+        "e8g8",
+        "e8g8"
+      ],
+      "controls": {
+        "full": [
+          "e4e3",
+          "e8g8"
+        ],
+        "cold": [
+          "e8g8",
+          "e8g8"
+        ],
+        "last": [
+          "e8g8",
+          "e8g8"
+        ]
+      },
+      "work": {
+        "full": 1124935,
+        "cold": 251854,
+        "last": 625454,
+        "cross": 578484
+      },
+      "searches": {
+        "full": 12,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        4,
+        4,
+        4
+      ],
+      "edges": [
+        1,
+        1,
+        1
+      ],
+      "identity": "RYYYYYYY"
+    },
+    {
+      "idx": 1,
+      "black": 0,
+      "ply": 21,
+      "states": [
+        5,
+        3961,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "e5d7",
+        "b5c6",
+        "e5d7",
+        "b5c6",
+        "e5d7",
+        "b5c6",
+        "e5d7",
+        "b5c6"
+      ],
+      "controls": {
+        "full": [
+          "e5d7",
+          "b5c6"
+        ],
+        "cold": [
+          "b5c6",
+          "b5c6"
+        ],
+        "last": [
+          "e5d7",
+          "e5d7"
+        ]
+      },
+      "work": {
+        "full": 1441952,
+        "cold": 272174,
+        "last": 541685,
+        "cross": 883764
+      },
+      "searches": {
+        "full": 12,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        12,
+        0,
+        0
+      ],
+      "edges": [
+        4,
+        0,
+        0
+      ],
+      "identity": "RYRYRYRY"
+    },
+    {
+      "idx": 2,
+      "black": 1,
+      "ply": 14,
+      "states": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "cells": [
+        "d7d5",
+        "d7d5",
+        "d7d5",
+        "d7d5",
+        "g8f6",
+        "g8f6",
+        "g8f6",
+        "g8f6"
+      ],
+      "controls": {
+        "full": [
+          "d7d5",
+          "g8f6"
+        ],
+        "cold": [
+          "g8f6",
+          "g8f6"
+        ],
+        "last": [
+          "d7d5",
+          "g8f6"
+        ]
+      },
+      "work": {
+        "full": 404001,
+        "cold": 128529,
+        "last": 404001,
+        "cross": 734276
+      },
+      "searches": {
+        "full": 4,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        0,
+        0,
+        12
+      ],
+      "edges": [
+        0,
+        0,
+        4
+      ],
+      "identity": "RRRRYYYY"
+    },
+    {
+      "idx": 2,
+      "black": 0,
+      "ply": 17,
+      "states": [
+        3,
+        23435,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "cells": [
+        "d2e3",
+        "d2e3",
+        "e4d5",
+        "e4d5",
+        "d2e3",
+        "d2e3",
+        "e4d5",
+        "e4d5"
+      ],
+      "controls": {
+        "full": [
+          "d2e3",
+          "e4d5"
+        ],
+        "cold": [
+          "d2e3",
+          "d2e3"
+        ],
+        "last": [
+          "e4d5",
+          "e4d5"
+        ]
+      },
+      "work": {
+        "full": 927098,
+        "cold": 220506,
+        "last": 406577,
+        "cross": 775532
+      },
+      "searches": {
+        "full": 8,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        0,
+        12,
+        0
+      ],
+      "edges": [
+        0,
+        4,
+        0
+      ],
+      "identity": "RRYYRRYY"
+    },
+    {
+      "idx": 3,
+      "black": 0,
+      "ply": 33,
+      "states": [
+        11,
+        44102,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "e2c4",
+        "e2c4",
+        "d2b2",
+        "d2c2",
+        "e2c4",
+        "e2c4",
+        "d2b2",
+        "d2c2"
+      ],
+      "controls": {
+        "full": [
+          "e2c4",
+          "d2c2"
+        ],
+        "cold": [
+          "e2c4",
+          "e2c4"
+        ],
+        "last": [
+          "e2c4",
+          "e2c4"
+        ]
+      },
+      "work": {
+        "full": 2320576,
+        "cold": 400954,
+        "last": 469606,
+        "cross": 916084
+      },
+      "searches": {
+        "full": 24,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        3,
+        9,
+        0
+      ],
+      "edges": [
+        2,
+        4,
+        0
+      ],
+      "identity": "RR?YRR?Y"
+    },
+    {
+      "idx": 3,
+      "black": 1,
+      "ply": 26,
+      "states": [
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stops": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "cells": [
+        "a8b8",
+        "a8b8",
+        "a8b8",
+        "a8b8",
+        "a8c8",
+        "a8c8",
+        "a8c8",
+        "a8c8"
+      ],
+      "controls": {
+        "full": [
+          "a8b8",
+          "a8c8"
+        ],
+        "cold": [
+          "d8c7",
+          "f6d7"
+        ],
+        "last": [
+          "a8b8",
+          "f6d7"
+        ]
+      },
+      "work": {
+        "full": 1576853,
+        "cold": 259335,
+        "last": 715505,
+        "cross": 657436
+      },
+      "searches": {
+        "full": 16,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        0,
+        0,
+        12
+      ],
+      "edges": [
+        0,
+        0,
+        4
+      ],
+      "identity": "RRRRYYYY"
+    },
+    {
+      "idx": 4,
+      "black": 1,
+      "ply": 42,
+      "states": [
+        15,
+        63829,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "cells": [
+        "h6h5",
+        "h6h5",
+        "h6h5",
+        "b6a6",
+        "b6a6",
+        "h6h5",
+        "h6h5",
+        "b6a6"
+      ],
+      "controls": {
+        "full": [
+          "h6h5",
+          "b6a6"
+        ],
+        "cold": [
+          "h6h5",
+          "h6h5"
+        ],
+        "last": [
+          "h6h5",
+          "g8g7"
+        ]
+      },
+      "work": {
+        "full": 3470714,
+        "cold": 269620,
+        "last": 467266,
+        "cross": 661323
+      },
+      "searches": {
+        "full": 32,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        4,
+        4,
+        4
+      ],
+      "edges": [
+        3,
+        3,
+        1
+      ],
+      "identity": "RRRYYRRY"
+    },
+    {
+      "idx": 4,
+      "black": 0,
+      "ply": 17,
+      "states": [
+        3,
+        20530,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "d2d3",
+        "d2d3",
+        "d2d3",
+        "d1e2",
+        "d2d3",
+        "d2d3",
+        "d2d3",
+        "d1e2"
+      ],
+      "controls": {
+        "full": [
+          "d2d3",
+          "d1e2"
+        ],
+        "cold": [
+          "d2d3",
+          "d2d3"
+        ],
+        "last": [
+          "d2d3",
+          "d2d3"
+        ]
+      },
+      "work": {
+        "full": 794873,
+        "cold": 403698,
+        "last": 567754,
+        "cross": 1089880
+      },
+      "searches": {
+        "full": 8,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        6,
+        0
+      ],
+      "edges": [
+        2,
+        2,
+        0
+      ],
+      "identity": "RRRYRRRY"
+    },
+    {
+      "idx": 5,
+      "black": 1,
+      "ply": 28,
+      "states": [
+        8,
+        10668,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "cells": [
+        "e8f7",
+        "e8f8",
+        "e8f7",
+        "e8f8",
+        "d5d4",
+        "e8f7",
+        "e8f7",
+        "e8f8"
+      ],
+      "controls": {
+        "full": [
+          "e8f7",
+          "e8f8"
+        ],
+        "cold": [
+          "e8f7",
+          "e8f7"
+        ],
+        "last": [
+          "e8f8",
+          "e8f8"
+        ]
+      },
+      "work": {
+        "full": 2108199,
+        "cold": 241054,
+        "last": 641712,
+        "cross": 502773
+      },
+      "searches": {
+        "full": 18,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        9,
+        3,
+        0
+      ],
+      "edges": [
+        4,
+        2,
+        2
+      ],
+      "identity": "RYRY?RRY"
+    },
+    {
+      "idx": 5,
+      "black": 0,
+      "ply": 17,
+      "states": [
+        3,
+        9423,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "cells": [
+        "g5h6",
+        "e1c1",
+        "g5h6",
+        "h2h4",
+        "g5h6",
+        "e1c1",
+        "g5h6",
+        "h2h4"
+      ],
+      "controls": {
+        "full": [
+          "g5h6",
+          "h2h4"
+        ],
+        "cold": [
+          "g5h6",
+          "g5h6"
+        ],
+        "last": [
+          "h2h4",
+          "h2h4"
+        ]
+      },
+      "work": {
+        "full": 926609,
+        "cold": 265546,
+        "last": 594988,
+        "cross": 941190
+      },
+      "searches": {
+        "full": 8,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        9,
+        3,
+        0
+      ],
+      "edges": [
+        4,
+        2,
+        0
+      ],
+      "identity": "R?RYR?RY"
+    },
+    {
+      "idx": 6,
+      "black": 0,
+      "ply": 31,
+      "states": [
+        10,
+        51726,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          215296,
+          0
+        ]
+      ],
+      "cells": [
+        "f3h4",
+        "f3h4",
+        "f3h4",
+        "f3h4",
+        "f3h4",
+        "f3h4",
+        "f3h4",
+        "a3a4"
+      ],
+      "controls": {
+        "full": [
+          "f3h4",
+          "a3a4"
+        ],
+        "cold": [
+          "f3h4",
+          "f3h4"
+        ],
+        "last": [
+          "f3h4",
+          "f3h4"
+        ]
+      },
+      "work": {
+        "full": 2203317,
+        "cold": 397361,
+        "last": 546355,
+        "cross": 1403439
+      },
+      "searches": {
+        "full": 22,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        4,
+        4,
+        4
+      ],
+      "edges": [
+        1,
+        1,
+        1
+      ],
+      "identity": "RRRRRRRY"
+    },
+    {
+      "idx": 6,
+      "black": 1,
+      "ply": 24,
+      "states": [
+        6,
+        10331,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "a8d8",
+        "a8d8",
+        "a8d8",
+        "a8d8",
+        "a8d8",
+        "h7h6",
+        "a8d8",
+        "h7h6"
+      ],
+      "controls": {
+        "full": [
+          "a8d8",
+          "h7h6"
+        ],
+        "cold": [
+          "a8d8",
+          "a8d8"
+        ],
+        "last": [
+          "a8d8",
+          "a8d8"
+        ]
+      },
+      "work": {
+        "full": 992164,
+        "cold": 164606,
+        "last": 353067,
+        "cross": 409805
+      },
+      "searches": {
+        "full": 14,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        0,
+        6
+      ],
+      "edges": [
+        2,
+        0,
+        2
+      ],
+      "identity": "RRRRRYRY"
+    },
+    {
+      "idx": 7,
+      "black": 1,
+      "ply": 34,
+      "states": [
+        11,
+        17715,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "c5d6",
+        "c5d6",
+        "c5d6",
+        "c5b4",
+        "c5d6",
+        "c5d6",
+        "c5d6",
+        "c5b4"
+      ],
+      "controls": {
+        "full": [
+          "c5d6",
+          "c5b4"
+        ],
+        "cold": [
+          "c5d6",
+          "c5d6"
+        ],
+        "last": [
+          "c5d6",
+          "c5d6"
+        ]
+      },
+      "work": {
+        "full": 2611815,
+        "cold": 208092,
+        "last": 394366,
+        "cross": 799080
+      },
+      "searches": {
+        "full": 24,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        6,
+        0
+      ],
+      "edges": [
+        2,
+        2,
+        0
+      ],
+      "identity": "RRRYRRRY"
+    },
+    {
+      "idx": 7,
+      "black": 0,
+      "ply": 15,
+      "states": [
+        2,
+        22823,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "b1d2",
+        "c2c4",
+        "b1d2",
+        "b1c3",
+        "b1d2",
+        "c2c4",
+        "b1d2",
+        "b1c3"
+      ],
+      "controls": {
+        "full": [
+          "b1d2",
+          "b1c3"
+        ],
+        "cold": [
+          "b1d2",
+          "b1d2"
+        ],
+        "last": [
+          "c2c4",
+          "c2c4"
+        ]
+      },
+      "work": {
+        "full": 515792,
+        "cold": 309402,
+        "last": 473000,
+        "cross": 666890
+      },
+      "searches": {
+        "full": 6,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        9,
+        3,
+        0
+      ],
+      "edges": [
+        4,
+        2,
+        0
+      ],
+      "identity": "R?RYR?RY"
+    },
+    {
+      "idx": 8,
+      "black": 1,
+      "ply": 28,
+      "states": [
+        8,
+        5176,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "f8d8",
+        "b7b5",
+        "b7b5",
+        "b7b5",
+        "f8d8",
+        "b7b5",
+        "b7b5",
+        "b7b5"
+      ],
+      "controls": {
+        "full": [
+          "f8d8",
+          "b7b5"
+        ],
+        "cold": [
+          "c8d8",
+          "c8d8"
+        ],
+        "last": [
+          "b7b5",
+          "b7b5"
+        ]
+      },
+      "work": {
+        "full": 1946590,
+        "cold": 584618,
+        "last": 792850,
+        "cross": 788122
+      },
+      "searches": {
+        "full": 18,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        6,
+        0
+      ],
+      "edges": [
+        2,
+        2,
+        0
+      ],
+      "identity": "RYYYRYYY"
+    },
+    {
+      "idx": 8,
+      "black": 0,
+      "ply": 23,
+      "states": [
+        6,
+        49559,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "cells": [
+        "b2c3",
+        "a2a4",
+        "a2a4",
+        "a2a4",
+        "b2c3",
+        "a2a4",
+        "b2c3",
+        "a2a4"
+      ],
+      "controls": {
+        "full": [
+          "b2c3",
+          "a2a4"
+        ],
+        "cold": [
+          "h2h3",
+          "h2h3"
+        ],
+        "last": [
+          "a2a4",
+          "d2c4"
+        ]
+      },
+      "work": {
+        "full": 1103624,
+        "cold": 234818,
+        "last": 362950,
+        "cross": 796818
+      },
+      "searches": {
+        "full": 14,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        10,
+        4,
+        -2
+      ],
+      "edges": [
+        3,
+        1,
+        1
+      ],
+      "identity": "RYYYRYRY"
+    },
+    {
+      "idx": 9,
+      "black": 1,
+      "ply": 22,
+      "states": [
+        5,
+        3490,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          14
+        ]
+      ],
+      "cells": [
+        "e8g8",
+        "e8g8",
+        "e8g8",
+        "b8d7",
+        "e8g8",
+        "e8g8",
+        "e8g8",
+        "b8d7"
+      ],
+      "controls": {
+        "full": [
+          "e8g8",
+          "b8d7"
+        ],
+        "cold": [
+          "b8d7",
+          "b8d7"
+        ],
+        "last": [
+          "e8g8",
+          "d6c7"
+        ]
+      },
+      "work": {
+        "full": 1065981,
+        "cold": 274814,
+        "last": 366622,
+        "cross": 1090778
+      },
+      "searches": {
+        "full": 12,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        6,
+        0
+      ],
+      "edges": [
+        2,
+        2,
+        0
+      ],
+      "identity": "RRRYRRRY"
+    },
+    {
+      "idx": 9,
+      "black": 0,
+      "ply": 27,
+      "states": [
+        8,
+        21335,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          201280,
+          0
+        ]
+      ],
+      "cells": [
+        "h2h3",
+        "e3d4",
+        "e3d4",
+        "e3e4",
+        "h2h3",
+        "e3d4",
+        "e3d4",
+        "e3d4"
+      ],
+      "controls": {
+        "full": [
+          "h2h3",
+          "e3d4"
+        ],
+        "cold": [
+          "e3d4",
+          "e3d4"
+        ],
+        "last": [
+          "h2h3",
+          "e3d4"
+        ]
+      },
+      "work": {
+        "full": 1669299,
+        "cold": 404713,
+        "last": 688964,
+        "cross": 1188085
+      },
+      "searches": {
+        "full": 18,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        5,
+        5,
+        2
+      ],
+      "edges": [
+        3,
+        3,
+        1
+      ],
+      "identity": "RYY?RYYY"
+    },
+    {
+      "idx": 10,
+      "black": 1,
+      "ply": 36,
+      "states": [
+        12,
+        57326,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "d8e7",
+        "c6b5",
+        "d8e7",
+        "c6b5",
+        "h6f7",
+        "h6f7",
+        "h6f7",
+        "c6b5"
+      ],
+      "controls": {
+        "full": [
+          "d8e7",
+          "c6b5"
+        ],
+        "cold": [
+          "h6f7",
+          "d8e7"
+        ],
+        "last": [
+          "h6f7",
+          "d8e7"
+        ]
+      },
+      "work": {
+        "full": 2950052,
+        "cold": 414716,
+        "last": 799486,
+        "cross": 668550
+      },
+      "searches": {
+        "full": 26,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        8,
+        2,
+        2
+      ],
+      "edges": [
+        3,
+        1,
+        3
+      ],
+      "identity": "RYRY???Y"
+    },
+    {
+      "idx": 10,
+      "black": 0,
+      "ply": 23,
+      "states": [
+        6,
+        54052,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "cells": [
+        "a1b1",
+        "g1h1",
+        "a1b1",
+        "g1h1",
+        "a1b1",
+        "g1h1",
+        "a1b1",
+        "g1h1"
+      ],
+      "controls": {
+        "full": [
+          "a1b1",
+          "g1h1"
+        ],
+        "cold": [
+          "a1b1",
+          "a1b1"
+        ],
+        "last": [
+          "a1b1",
+          "a1b1"
+        ]
+      },
+      "work": {
+        "full": 1375508,
+        "cold": 173532,
+        "last": 297525,
+        "cross": 505336
+      },
+      "searches": {
+        "full": 14,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        12,
+        0,
+        0
+      ],
+      "edges": [
+        4,
+        0,
+        0
+      ],
+      "identity": "RYRYRYRY"
+    },
+    {
+      "idx": 11,
+      "black": 0,
+      "ply": 23,
+      "states": [
+        6,
+        40540,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "h2h3",
+        "d5c6",
+        "h2h3",
+        "h2h3",
+        "d5c6",
+        "d5c6",
+        "d5c6",
+        "b1d2"
+      ],
+      "controls": {
+        "full": [
+          "h2h3",
+          "b1d2"
+        ],
+        "cold": [
+          "b1d2",
+          "b1d2"
+        ],
+        "last": [
+          "d5c6",
+          "d5c6"
+        ]
+      },
+      "work": {
+        "full": 1378729,
+        "cold": 199093,
+        "last": 448304,
+        "cross": 940030
+      },
+      "searches": {
+        "full": 14,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        4,
+        1,
+        7
+      ],
+      "edges": [
+        2,
+        2,
+        3
+      ],
+      "identity": "R?RR???Y"
+    },
+    {
+      "idx": 11,
+      "black": 1,
+      "ply": 22,
+      "states": [
+        5,
+        29210,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "cells": [
+        "e7e2",
+        "e7e2",
+        "c8g4",
+        "e7e2",
+        "c8f5",
+        "e7e2",
+        "c8g4",
+        "c8f5"
+      ],
+      "controls": {
+        "full": [
+          "e7e2",
+          "c8f5"
+        ],
+        "cold": [
+          "e7e2",
+          "e7e2"
+        ],
+        "last": [
+          "e7e2",
+          "e7e2"
+        ]
+      },
+      "work": {
+        "full": 804289,
+        "cold": 168706,
+        "last": 396885,
+        "cross": 691561
+      },
+      "searches": {
+        "full": 12,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        -1,
+        5,
+        8
+      ],
+      "edges": [
+        3,
+        3,
+        2
+      ],
+      "identity": "RR?RYR?Y"
+    },
+    {
+      "idx": 12,
+      "black": 1,
+      "ply": 24,
+      "states": [
+        6,
+        49690,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "c7c8",
+        "a8b8",
+        "c7c8",
+        "a8d8",
+        "c7c8",
+        "b7b6",
+        "a8b8",
+        "a8d8"
+      ],
+      "controls": {
+        "full": [
+          "c7c8",
+          "a8d8"
+        ],
+        "cold": [
+          "a8b8",
+          "a8b8"
+        ],
+        "last": [
+          "c7c8",
+          "a8b8"
+        ]
+      },
+      "work": {
+        "full": 1370921,
+        "cold": 143561,
+        "last": 381158,
+        "cross": 734696
+      },
+      "searches": {
+        "full": 14,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        7,
+        4,
+        1
+      ],
+      "edges": [
+        4,
+        3,
+        2
+      ],
+      "identity": "R?RYR??Y"
+    },
+    {
+      "idx": 12,
+      "black": 0,
+      "ply": 19,
+      "states": [
+        4,
+        10119,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "cells": [
+        "c3c4",
+        "b1a3",
+        "c3c4",
+        "c1f4",
+        "f1d1",
+        "b1a3",
+        "c3c4",
+        "f1d1"
+      ],
+      "controls": {
+        "full": [
+          "c3c4",
+          "f1d1"
+        ],
+        "cold": [
+          "c1g5",
+          "c1g5"
+        ],
+        "last": [
+          "f1d1",
+          "c3c4"
+        ]
+      },
+      "work": {
+        "full": 911915,
+        "cold": 162244,
+        "last": 411678,
+        "cross": 889612
+      },
+      "searches": {
+        "full": 10,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        0,
+        6
+      ],
+      "edges": [
+        4,
+        3,
+        2
+      ],
+      "identity": "R?R?Y?RY"
+    },
+    {
+      "idx": 13,
+      "black": 0,
+      "ply": 17,
+      "states": [
+        3,
+        9531,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          14
+        ]
+      ],
+      "cells": [
+        "d4c5",
+        "c2c3",
+        "d4c5",
+        "c2c3",
+        "c2c3",
+        "c2c3",
+        "c2c3",
+        "c2c3"
+      ],
+      "controls": {
+        "full": [
+          "d4c5",
+          "c2c3"
+        ],
+        "cold": [
+          "c2c3",
+          "c2c3"
+        ],
+        "last": [
+          "c2c3",
+          "c2c3"
+        ]
+      },
+      "work": {
+        "full": 725090,
+        "cold": 507267,
+        "last": 492966,
+        "cross": 1323605
+      },
+      "searches": {
+        "full": 8,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        0,
+        6
+      ],
+      "edges": [
+        2,
+        0,
+        2
+      ],
+      "identity": "RYRYYYYY"
+    },
+    {
+      "idx": 13,
+      "black": 1,
+      "ply": 30,
+      "states": [
+        9,
+        19951,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          161472,
+          0
+        ],
+        [
+          180736,
+          0
+        ]
+      ],
+      "cells": [
+        "h7h5",
+        "d8h4",
+        "c6e7",
+        "c5d4",
+        "h7h5",
+        "d8h4",
+        "c6e7",
+        "c5d4"
+      ],
+      "controls": {
+        "full": [
+          "h7h5",
+          "c5d4"
+        ],
+        "cold": [
+          "d8h4",
+          "d8h4"
+        ],
+        "last": [
+          "h7h5",
+          "h7h5"
+        ]
+      },
+      "work": {
+        "full": 2199322,
+        "cold": 342208,
+        "last": 574315,
+        "cross": 1368832
+      },
+      "searches": {
+        "full": 20,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        6,
+        0
+      ],
+      "edges": [
+        4,
+        4,
+        0
+      ],
+      "identity": "R??YR??Y"
+    },
+    {
+      "idx": 14,
+      "black": 1,
+      "ply": 22,
+      "states": [
+        5,
+        7663,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "cells": [
+        "e8g8",
+        "e8g8",
+        "e8g8",
+        "e8g8",
+        "f6e4",
+        "e8g8",
+        "a7a6",
+        "f6e4"
+      ],
+      "controls": {
+        "full": [
+          "e8g8",
+          "f6e4"
+        ],
+        "cold": [
+          "e8g8",
+          "e8g8"
+        ],
+        "last": [
+          "a7a6",
+          "a7a5"
+        ]
+      },
+      "work": {
+        "full": 992121,
+        "cold": 396189,
+        "last": 301008,
+        "cross": 1114754
+      },
+      "searches": {
+        "full": 12,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        0,
+        3,
+        9
+      ],
+      "edges": [
+        2,
+        2,
+        3
+      ],
+      "identity": "RRRRYR?Y"
+    },
+    {
+      "idx": 14,
+      "black": 0,
+      "ply": 43,
+      "states": [
+        16,
+        62450,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "e3e4",
+        "e3e4",
+        "e3e4",
+        "a3a4",
+        "e3e4",
+        "a3a4",
+        "e3e4",
+        "a3a4"
+      ],
+      "controls": {
+        "full": [
+          "e3e4",
+          "a3a4"
+        ],
+        "cold": [
+          "e3e4",
+          "e3e4"
+        ],
+        "last": [
+          "e3e4",
+          "a3a4"
+        ]
+      },
+      "work": {
+        "full": 3160841,
+        "cold": 424493,
+        "last": 649838,
+        "cross": 2294210
+      },
+      "searches": {
+        "full": 34,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        8,
+        2,
+        2
+      ],
+      "edges": [
+        3,
+        1,
+        1
+      ],
+      "identity": "RRRYRYRY"
+    },
+    {
+      "idx": 15,
+      "black": 0,
+      "ply": 25,
+      "states": [
+        7,
+        15536,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "cells": [
+        "a2a4",
+        "d2c4",
+        "a2a4",
+        "d2c4",
+        "a2a4",
+        "d2c4",
+        "a2a4",
+        "d2c4"
+      ],
+      "controls": {
+        "full": [
+          "a2a4",
+          "d2c4"
+        ],
+        "cold": [
+          "d2c4",
+          "d2c4"
+        ],
+        "last": [
+          "a2a4",
+          "d2c4"
+        ]
+      },
+      "work": {
+        "full": 1694814,
+        "cold": 133224,
+        "last": 420640,
+        "cross": 638742
+      },
+      "searches": {
+        "full": 16,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        12,
+        0,
+        0
+      ],
+      "edges": [
+        4,
+        0,
+        0
+      ],
+      "identity": "RYRYRYRY"
+    },
+    {
+      "idx": 15,
+      "black": 1,
+      "ply": 20,
+      "states": [
+        4,
+        13231,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "f6d7",
+        "a6a5",
+        "a6a5",
+        "a6a5",
+        "f6d7",
+        "a6a5",
+        "a6a5",
+        "a6a5"
+      ],
+      "controls": {
+        "full": [
+          "f6d7",
+          "a6a5"
+        ],
+        "cold": [
+          "a6a5",
+          "a6a5"
+        ],
+        "last": [
+          "f6d7",
+          "f6d7"
+        ]
+      },
+      "work": {
+        "full": 797957,
+        "cold": 258106,
+        "last": 700262,
+        "cross": 831408
+      },
+      "searches": {
+        "full": 10,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        6,
+        0
+      ],
+      "edges": [
+        2,
+        2,
+        0
+      ],
+      "identity": "RYYYRYYY"
+    },
+    {
+      "idx": 16,
+      "black": 0,
+      "ply": 31,
+      "states": [
+        10,
+        34504,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "cells": [
+        "f2f3",
+        "c1b1",
+        "f2f3",
+        "d3b5",
+        "f2f3",
+        "h1e1",
+        "f2f3",
+        "d3b5"
+      ],
+      "controls": {
+        "full": [
+          "f2f3",
+          "d3b5"
+        ],
+        "cold": [
+          "f2f3",
+          "c1b1"
+        ],
+        "last": [
+          "c1b1",
+          "d3b5"
+        ]
+      },
+      "work": {
+        "full": 2088802,
+        "cold": 414523,
+        "last": 472076,
+        "cross": 885029
+      },
+      "searches": {
+        "full": 22,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        9,
+        3,
+        0
+      ],
+      "edges": [
+        4,
+        2,
+        1
+      ],
+      "identity": "R?RYR?RY"
+    },
+    {
+      "idx": 16,
+      "black": 1,
+      "ply": 36,
+      "states": [
+        12,
+        31331,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          138176,
+          0
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "cells": [
+        "f8e8",
+        "f8e8",
+        "a8d8",
+        "a8e8",
+        "a8e8",
+        "a8c8",
+        "a8d8",
+        "a8e8"
+      ],
+      "controls": {
+        "full": [
+          "f8e8",
+          "a8e8"
+        ],
+        "cold": [
+          "f8d8",
+          "a8e8"
+        ],
+        "last": [
+          "f8d8",
+          "h7h6"
+        ]
+      },
+      "work": {
+        "full": 3206165,
+        "cold": 315337,
+        "last": 687214,
+        "cross": 1114371
+      },
+      "searches": {
+        "full": 26,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        2,
+        5,
+        5
+      ],
+      "edges": [
+        3,
+        4,
+        2
+      ],
+      "identity": "RR?YY??Y"
+    },
+    {
+      "idx": 17,
+      "black": 0,
+      "ply": 39,
+      "states": [
+        14,
+        28226,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "cells": [
+        "h5f3",
+        "b7g2",
+        "a1d1",
+        "a1d1",
+        "h5f3",
+        "a1d1",
+        "h5f3",
+        "a1d1"
+      ],
+      "controls": {
+        "full": [
+          "h5f3",
+          "a1d1"
+        ],
+        "cold": [
+          "a1d1",
+          "a1d1"
+        ],
+        "last": [
+          "h5f3",
+          "b7g2"
+        ]
+      },
+      "work": {
+        "full": 2655718,
+        "cold": 260897,
+        "last": 488408,
+        "cross": 835468
+      },
+      "searches": {
+        "full": 30,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        8,
+        5,
+        -1
+      ],
+      "edges": [
+        3,
+        2,
+        2
+      ],
+      "identity": "R?YYRYRY"
+    },
+    {
+      "idx": 17,
+      "black": 1,
+      "ply": 20,
+      "states": [
+        4,
+        43415,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "cells": [
+        "h7h6",
+        "h7h6",
+        "d6e7",
+        "d6e7",
+        "h7h6",
+        "h7h6",
+        "d6e7",
+        "d6e7"
+      ],
+      "controls": {
+        "full": [
+          "h7h6",
+          "d6e7"
+        ],
+        "cold": [
+          "d6e7",
+          "d6e7"
+        ],
+        "last": [
+          "h7h6",
+          "h7h6"
+        ]
+      },
+      "work": {
+        "full": 1151398,
+        "cold": 586648,
+        "last": 516594,
+        "cross": 1002315
+      },
+      "searches": {
+        "full": 10,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        0,
+        12,
+        0
+      ],
+      "edges": [
+        0,
+        4,
+        0
+      ],
+      "identity": "RRYYRRYY"
+    },
+    {
+      "idx": 18,
+      "black": 1,
+      "ply": 32,
+      "states": [
+        10,
+        51928,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "cells": [
+        "g8h8",
+        "e5e4",
+        "g8h8",
+        "f5f4",
+        "g7g5",
+        "g7g5",
+        "g8h8",
+        "e5e4"
+      ],
+      "controls": {
+        "full": [
+          "g8h8",
+          "e5e4"
+        ],
+        "cold": [
+          "g7g5",
+          "g7g5"
+        ],
+        "last": [
+          "g7g5",
+          "g8h8"
+        ]
+      },
+      "work": {
+        "full": 1835003,
+        "cold": 242614,
+        "last": 248939,
+        "cross": 566887
+      },
+      "searches": {
+        "full": 22,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        9,
+        0,
+        3
+      ],
+      "edges": [
+        3,
+        3,
+        3
+      ],
+      "identity": "RYR???RY"
+    },
+    {
+      "idx": 18,
+      "black": 0,
+      "ply": 15,
+      "states": [
+        2,
+        20749,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "cells": [
+        "a2a3",
+        "d2d3",
+        "d2d3",
+        "d2d3",
+        "a2a3",
+        "d2d3",
+        "d2d3",
+        "d2d3"
+      ],
+      "controls": {
+        "full": [
+          "a2a3",
+          "d2d3"
+        ],
+        "cold": [
+          "a2a3",
+          "a2a3"
+        ],
+        "last": [
+          "d2d3",
+          "a2a3"
+        ]
+      },
+      "work": {
+        "full": 483307,
+        "cold": 240625,
+        "last": 351917,
+        "cross": 1225389
+      },
+      "searches": {
+        "full": 6,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        6,
+        0
+      ],
+      "edges": [
+        2,
+        2,
+        0
+      ],
+      "identity": "RYYYRYYY"
+    },
+    {
+      "idx": 19,
+      "black": 1,
+      "ply": 46,
+      "states": [
+        17,
+        64407,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "cells": [
+        "d3b4",
+        "d3f4",
+        "d3f4",
+        "d3f4",
+        "d3f4",
+        "d3b4",
+        "d3f4",
+        "d3f4"
+      ],
+      "controls": {
+        "full": [
+          "d3b4",
+          "d3f4"
+        ],
+        "cold": [
+          "d5c3",
+          "d3f4"
+        ],
+        "last": [
+          "d3f4",
+          "d3f4"
+        ]
+      },
+      "work": {
+        "full": 3413049,
+        "cold": 340886,
+        "last": 439972,
+        "cross": 1393052
+      },
+      "searches": {
+        "full": 36,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        2,
+        8,
+        2
+      ],
+      "edges": [
+        2,
+        2,
+        2
+      ],
+      "identity": "RYYYYRYY"
+    },
+    {
+      "idx": 19,
+      "black": 0,
+      "ply": 21,
+      "states": [
+        5,
+        52998,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          165312,
+          0
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "cells": [
+        "f1h2",
+        "f1e3",
+        "f1h2",
+        "f1e3",
+        "f1h2",
+        "f1e3",
+        "f1h2",
+        "f1e3"
+      ],
+      "controls": {
+        "full": [
+          "f1h2",
+          "f1e3"
+        ],
+        "cold": [
+          "f1h2",
+          "f1h2"
+        ],
+        "last": [
+          "f1h2",
+          "f1h2"
+        ]
+      },
+      "work": {
+        "full": 1478534,
+        "cold": 318156,
+        "last": 608246,
+        "cross": 1083468
+      },
+      "searches": {
+        "full": 12,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        12,
+        0,
+        0
+      ],
+      "edges": [
+        4,
+        0,
+        0
+      ],
+      "identity": "RYRYRYRY"
+    },
+    {
+      "idx": 20,
+      "black": 0,
+      "ply": 19,
+      "states": [
+        4,
+        32635,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "f3e5",
+        "f3e5",
+        "b1a3",
+        "f1e1",
+        "f3e5",
+        "f3e5",
+        "b1a3",
+        "f1e1"
+      ],
+      "controls": {
+        "full": [
+          "f3e5",
+          "f1e1"
+        ],
+        "cold": [
+          "b1d2",
+          "b1d2"
+        ],
+        "last": [
+          "f3e5",
+          "f3e5"
+        ]
+      },
+      "work": {
+        "full": 839379,
+        "cold": 277446,
+        "last": 228766,
+        "cross": 990486
+      },
+      "searches": {
+        "full": 10,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        3,
+        9,
+        0
+      ],
+      "edges": [
+        2,
+        4,
+        0
+      ],
+      "identity": "RR?YRR?Y"
+    },
+    {
+      "idx": 20,
+      "black": 1,
+      "ply": 20,
+      "states": [
+        4,
+        36912,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          218048,
+          0
+        ]
+      ],
+      "cells": [
+        "c8c7",
+        "b8c6",
+        "b8c6",
+        "b8c6",
+        "c8c7",
+        "b8c6",
+        "b8c6",
+        "b8c6"
+      ],
+      "controls": {
+        "full": [
+          "c8c7",
+          "b8c6"
+        ],
+        "cold": [
+          "b8c6",
+          "b8c6"
+        ],
+        "last": [
+          "b8c6",
+          "b8c6"
+        ]
+      },
+      "work": {
+        "full": 901033,
+        "cold": 402872,
+        "last": 500397,
+        "cross": 1536683
+      },
+      "searches": {
+        "full": 10,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        6,
+        0
+      ],
+      "edges": [
+        2,
+        2,
+        0
+      ],
+      "identity": "RYYYRYYY"
+    },
+    {
+      "idx": 21,
+      "black": 1,
+      "ply": 48,
+      "states": [
+        18,
+        64468,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "b4a3",
+        "b4a3",
+        "a8d8",
+        "a8d8",
+        "b4a3",
+        "b4a3",
+        "a8d8",
+        "a8d8"
+      ],
+      "controls": {
+        "full": [
+          "b4a3",
+          "a8d8"
+        ],
+        "cold": [
+          "b4a3",
+          "e6b3"
+        ],
+        "last": [
+          "a8d8",
+          "b4a3"
+        ]
+      },
+      "work": {
+        "full": 3702234,
+        "cold": 526373,
+        "last": 889876,
+        "cross": 1014943
+      },
+      "searches": {
+        "full": 38,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        0,
+        12,
+        0
+      ],
+      "edges": [
+        0,
+        4,
+        0
+      ],
+      "identity": "RRYYRRYY"
+    },
+    {
+      "idx": 21,
+      "black": 0,
+      "ply": 15,
+      "states": [
+        2,
+        27838,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "e1g1",
+        "e1g1",
+        "b1d2",
+        "c2c3",
+        "e1g1",
+        "e1g1",
+        "b1d2",
+        "c2c3"
+      ],
+      "controls": {
+        "full": [
+          "e1g1",
+          "c2c3"
+        ],
+        "cold": [
+          "e1g1",
+          "e1g1"
+        ],
+        "last": [
+          "e1g1",
+          "c1e3"
+        ]
+      },
+      "work": {
+        "full": 733254,
+        "cold": 208936,
+        "last": 567176,
+        "cross": 1043246
+      },
+      "searches": {
+        "full": 6,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        3,
+        9,
+        0
+      ],
+      "edges": [
+        2,
+        4,
+        0
+      ],
+      "identity": "RR?YRR?Y"
+    },
+    {
+      "idx": 22,
+      "black": 1,
+      "ply": 22,
+      "states": [
+        5,
+        25578,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "e8g8",
+        "c7c6",
+        "e7f5",
+        "c7c6",
+        "e8g8",
+        "c7c6",
+        "c7c6",
+        "c7c6"
+      ],
+      "controls": {
+        "full": [
+          "e8g8",
+          "c7c6"
+        ],
+        "cold": [
+          "c7c6",
+          "c7c6"
+        ],
+        "last": [
+          "c7c6",
+          "e8g8"
+        ]
+      },
+      "work": {
+        "full": 1035782,
+        "cold": 601982,
+        "last": 457612,
+        "cross": 1066683
+      },
+      "searches": {
+        "full": 12,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        7,
+        4,
+        1
+      ],
+      "edges": [
+        3,
+        2,
+        1
+      ],
+      "identity": "RY?YRYYY"
+    },
+    {
+      "idx": 22,
+      "black": 0,
+      "ply": 23,
+      "states": [
+        6,
+        4496,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "d2f3",
+        "d2f3",
+        "d2f3",
+        "d2f3",
+        "d2f3",
+        "d2f3",
+        "d2b3",
+        "d2b3"
+      ],
+      "controls": {
+        "full": [
+          "d2f3",
+          "d2b3"
+        ],
+        "cold": [
+          "d2b3",
+          "d2b3"
+        ],
+        "last": [
+          "d2b3",
+          "d2f3"
+        ]
+      },
+      "work": {
+        "full": 1566089,
+        "cold": 270190,
+        "last": 574089,
+        "cross": 783531
+      },
+      "searches": {
+        "full": 14,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        0,
+        6,
+        6
+      ],
+      "edges": [
+        0,
+        2,
+        2
+      ],
+      "identity": "RRRRRRYY"
+    },
+    {
+      "idx": 23,
+      "black": 1,
+      "ply": 34,
+      "states": [
+        11,
+        19565,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          221248,
+          0
+        ]
+      ],
+      "cells": [
+        "h7f8",
+        "f7f6",
+        "h7f8",
+        "h7g5",
+        "h7f8",
+        "f7f6",
+        "h7f8",
+        "h7g5"
+      ],
+      "controls": {
+        "full": [
+          "h7f8",
+          "h7g5"
+        ],
+        "cold": [
+          "h7f8",
+          "h7f8"
+        ],
+        "last": [
+          "f7f6",
+          "f7f6"
+        ]
+      },
+      "work": {
+        "full": 2395437,
+        "cold": 340144,
+        "last": 504040,
+        "cross": 1303491
+      },
+      "searches": {
+        "full": 24,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        9,
+        3,
+        0
+      ],
+      "edges": [
+        4,
+        2,
+        0
+      ],
+      "identity": "R?RYR?RY"
+    },
+    {
+      "idx": 23,
+      "black": 0,
+      "ply": 23,
+      "states": [
+        6,
+        20985,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "g5e4",
+        "e3c5",
+        "g5e4",
+        "e3c5",
+        "c3b5",
+        "e3c5",
+        "f1e2",
+        "c3b5"
+      ],
+      "controls": {
+        "full": [
+          "g5e4",
+          "c3b5"
+        ],
+        "cold": [
+          "c3b5",
+          "g5e4"
+        ],
+        "last": [
+          "c3b5",
+          "e3c5"
+        ]
+      },
+      "work": {
+        "full": 1509889,
+        "cold": 512583,
+        "last": 435814,
+        "cross": 1177353
+      },
+      "searches": {
+        "full": 14,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        4,
+        1,
+        7
+      ],
+      "edges": [
+        4,
+        2,
+        3
+      ],
+      "identity": "R?R?Y??Y"
+    },
+    {
+      "idx": 24,
+      "black": 0,
+      "ply": 21,
+      "states": [
+        5,
+        45217,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "e2e4",
+        "e2e4",
+        "e2e4",
+        "c3d5",
+        "e2e4",
+        "e2e4",
+        "e2e4",
+        "c3d5"
+      ],
+      "controls": {
+        "full": [
+          "e2e4",
+          "c3d5"
+        ],
+        "cold": [
+          "f1d1",
+          "f1d1"
+        ],
+        "last": [
+          "f1d1",
+          "e2e4"
+        ]
+      },
+      "work": {
+        "full": 1442823,
+        "cold": 214482,
+        "last": 576908,
+        "cross": 1221068
+      },
+      "searches": {
+        "full": 12,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        6,
+        0
+      ],
+      "edges": [
+        2,
+        2,
+        0
+      ],
+      "identity": "RRRYRRRY"
+    },
+    {
+      "idx": 24,
+      "black": 1,
+      "ply": 16,
+      "states": [
+        2,
+        33305,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "e5d4",
+        "e5d4",
+        "e5d4",
+        "e5d4",
+        "e5d4",
+        "e5d4",
+        "b8d7",
+        "b8d7"
+      ],
+      "controls": {
+        "full": [
+          "e5d4",
+          "b8d7"
+        ],
+        "cold": [
+          "b8d7",
+          "b8d7"
+        ],
+        "last": [
+          "e5d4",
+          "e5d4"
+        ]
+      },
+      "work": {
+        "full": 939763,
+        "cold": 199723,
+        "last": 565044,
+        "cross": 1049494
+      },
+      "searches": {
+        "full": 6,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        0,
+        6,
+        6
+      ],
+      "edges": [
+        0,
+        2,
+        2
+      ],
+      "identity": "RRRRRRYY"
+    },
+    {
+      "idx": 25,
+      "black": 1,
+      "ply": 16,
+      "states": [
+        2,
+        4944,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "c7c5",
+        "c7c6",
+        "c7c6",
+        "a7a5",
+        "c7c5",
+        "d6d5",
+        "d6d5",
+        "a7a5"
+      ],
+      "controls": {
+        "full": [
+          "c7c5",
+          "a7a5"
+        ],
+        "cold": [
+          "d6d5",
+          "d6d5"
+        ],
+        "last": [
+          "a7a6",
+          "a7a5"
+        ]
+      },
+      "work": {
+        "full": 699851,
+        "cold": 257929,
+        "last": 779660,
+        "cross": 1155753
+      },
+      "searches": {
+        "full": 6,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        6,
+        0
+      ],
+      "edges": [
+        4,
+        4,
+        2
+      ],
+      "identity": "R??YR??Y"
+    },
+    {
+      "idx": 25,
+      "black": 0,
+      "ply": 29,
+      "states": [
+        9,
+        40987,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "cells": [
+        "g2g3",
+        "a1d1",
+        "a1d1",
+        "h2h3",
+        "g2g3",
+        "a1d1",
+        "a1d1",
+        "h2h3"
+      ],
+      "controls": {
+        "full": [
+          "g2g3",
+          "h2h3"
+        ],
+        "cold": [
+          "d2d1",
+          "d2d1"
+        ],
+        "last": [
+          "f1g3",
+          "d2d1"
+        ]
+      },
+      "work": {
+        "full": 1978143,
+        "cold": 220352,
+        "last": 415781,
+        "cross": 699806
+      },
+      "searches": {
+        "full": 20,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        6,
+        0
+      ],
+      "edges": [
+        4,
+        4,
+        0
+      ],
+      "identity": "R??YR??Y"
+    },
+    {
+      "idx": 26,
+      "black": 0,
+      "ply": 31,
+      "states": [
+        10,
+        24580,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "e4e5",
+        "e4d5",
+        "e4e5",
+        "f4g5",
+        "e4e5",
+        "f3e5",
+        "e4e5",
+        "f4g5"
+      ],
+      "controls": {
+        "full": [
+          "e4e5",
+          "f4g5"
+        ],
+        "cold": [
+          "e4e5",
+          "e4e5"
+        ],
+        "last": [
+          "f4g5",
+          "e4e5"
+        ]
+      },
+      "work": {
+        "full": 1770214,
+        "cold": 106786,
+        "last": 637638,
+        "cross": 668130
+      },
+      "searches": {
+        "full": 22,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        9,
+        3,
+        0
+      ],
+      "edges": [
+        4,
+        2,
+        1
+      ],
+      "identity": "R?RYR?RY"
+    },
+    {
+      "idx": 26,
+      "black": 1,
+      "ply": 16,
+      "states": [
+        2,
+        9142,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "b6b3",
+        "b6b3",
+        "e7e6",
+        "e7e6",
+        "b6b3",
+        "b6b3",
+        "e7e6",
+        "e7e6"
+      ],
+      "controls": {
+        "full": [
+          "b6b3",
+          "e7e6"
+        ],
+        "cold": [
+          "e7e6",
+          "e7e6"
+        ],
+        "last": [
+          "e7e6",
+          "e7e6"
+        ]
+      },
+      "work": {
+        "full": 598511,
+        "cold": 151998,
+        "last": 562272,
+        "cross": 678598
+      },
+      "searches": {
+        "full": 6,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        0,
+        12,
+        0
+      ],
+      "edges": [
+        0,
+        4,
+        0
+      ],
+      "identity": "RRYYRRYY"
+    },
+    {
+      "idx": 27,
+      "black": 1,
+      "ply": 26,
+      "states": [
+        7,
+        43342,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "cells": [
+        "a5a4",
+        "a5a4",
+        "a5a4",
+        "g4h5",
+        "a5a4",
+        "a5a4",
+        "a5a4",
+        "g4h5"
+      ],
+      "controls": {
+        "full": [
+          "a5a4",
+          "g4h5"
+        ],
+        "cold": [
+          "a5a4",
+          "a5a4"
+        ],
+        "last": [
+          "a5a4",
+          "a5a4"
+        ]
+      },
+      "work": {
+        "full": 1734305,
+        "cold": 144634,
+        "last": 646086,
+        "cross": 804803
+      },
+      "searches": {
+        "full": 16,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        6,
+        0
+      ],
+      "edges": [
+        2,
+        2,
+        0
+      ],
+      "identity": "RRRYRRRY"
+    },
+    {
+      "idx": 27,
+      "black": 0,
+      "ply": 25,
+      "states": [
+        7,
+        38870,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "f1e1",
+        "e4e5",
+        "f1e1",
+        "e4e5",
+        "f1e1",
+        "e4e5",
+        "f1e1",
+        "e4e5"
+      ],
+      "controls": {
+        "full": [
+          "f1e1",
+          "e4e5"
+        ],
+        "cold": [
+          "f1e1",
+          "f1e1"
+        ],
+        "last": [
+          "f1e1",
+          "e4e5"
+        ]
+      },
+      "work": {
+        "full": 1928775,
+        "cold": 412240,
+        "last": 513216,
+        "cross": 791894
+      },
+      "searches": {
+        "full": 16,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        12,
+        0,
+        0
+      ],
+      "edges": [
+        4,
+        0,
+        0
+      ],
+      "identity": "RYRYRYRY"
+    },
+    {
+      "idx": 28,
+      "black": 0,
+      "ply": 15,
+      "states": [
+        2,
+        34793,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "cells": [
+        "d2d4",
+        "d2d4",
+        "d2d4",
+        "e2e3",
+        "d2d4",
+        "d2d4",
+        "d2d4",
+        "e2e3"
+      ],
+      "controls": {
+        "full": [
+          "d2d4",
+          "e2e3"
+        ],
+        "cold": [
+          "d2d4",
+          "d2d4"
+        ],
+        "last": [
+          "d2d4",
+          "d2d4"
+        ]
+      },
+      "work": {
+        "full": 650323,
+        "cold": 280636,
+        "last": 522318,
+        "cross": 762426
+      },
+      "searches": {
+        "full": 6,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        6,
+        0
+      ],
+      "edges": [
+        2,
+        2,
+        0
+      ],
+      "identity": "RRRYRRRY"
+    },
+    {
+      "idx": 28,
+      "black": 1,
+      "ply": 46,
+      "states": [
+        17,
+        51368,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          182976,
+          0
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "cells": [
+        "d8a8",
+        "b4b3",
+        "b4b6",
+        "e7d6",
+        "d8a8",
+        "b4b3",
+        "b4b6",
+        "b4b3"
+      ],
+      "controls": {
+        "full": [
+          "d8a8",
+          "b4b3"
+        ],
+        "cold": [
+          "b4b3",
+          "b4b3"
+        ],
+        "last": [
+          "d8c7",
+          "b4b3"
+        ]
+      },
+      "work": {
+        "full": 3414035,
+        "cold": 299711,
+        "last": 727213,
+        "cross": 1008368
+      },
+      "searches": {
+        "full": 36,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        8,
+        2,
+        2
+      ],
+      "edges": [
+        4,
+        3,
+        1
+      ],
+      "identity": "RY??RY?Y"
+    },
+    {
+      "idx": 29,
+      "black": 0,
+      "ply": 23,
+      "states": [
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stops": [
+        [
+          0,
+          10
+        ],
+        [
+          205312,
+          0
+        ]
+      ],
+      "cells": [
+        "f1e1",
+        "f1e1",
+        "f1e1",
+        "f1e1",
+        "g2g3",
+        "g2g3",
+        "g2g3",
+        "g2g3"
+      ],
+      "controls": {
+        "full": [
+          "f1e1",
+          "g2g3"
+        ],
+        "cold": [
+          "f1e1",
+          "f1e1"
+        ],
+        "last": [
+          "f1e1",
+          "f1e1"
+        ]
+      },
+      "work": {
+        "full": 1283010,
+        "cold": 251926,
+        "last": 399130,
+        "cross": 1044008
+      },
+      "searches": {
+        "full": 14,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        0,
+        0,
+        12
+      ],
+      "edges": [
+        0,
+        0,
+        4
+      ],
+      "identity": "RRRRYYYY"
+    },
+    {
+      "idx": 29,
+      "black": 1,
+      "ply": 42,
+      "states": [
+        15,
+        46949,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "cells": [
+        "d4f4",
+        "c7c5",
+        "c7c5",
+        "c7c5",
+        "d4f4",
+        "c7c5",
+        "d4f4",
+        "c7c5"
+      ],
+      "controls": {
+        "full": [
+          "d4f4",
+          "c7c5"
+        ],
+        "cold": [
+          "c7c5",
+          "c7c5"
+        ],
+        "last": [
+          "c7c5",
+          "c7c5"
+        ]
+      },
+      "work": {
+        "full": 3072805,
+        "cold": 255851,
+        "last": 279920,
+        "cross": 721298
+      },
+      "searches": {
+        "full": 32,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        10,
+        4,
+        -2
+      ],
+      "edges": [
+        3,
+        1,
+        1
+      ],
+      "identity": "RYYYRYRY"
+    },
+    {
+      "idx": 30,
+      "black": 1,
+      "ply": 24,
+      "states": [
+        6,
+        25027,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "cells": [
+        "h7h6",
+        "e8g8",
+        "h7h6",
+        "f5g6",
+        "h7h5",
+        "e8g8",
+        "h7h6",
+        "e8g8"
+      ],
+      "controls": {
+        "full": [
+          "h7h6",
+          "e8g8"
+        ],
+        "cold": [
+          "a8c8",
+          "e8g8"
+        ],
+        "last": [
+          "h7h5",
+          "e8g8"
+        ]
+      },
+      "work": {
+        "full": 1483743,
+        "cold": 346230,
+        "last": 498639,
+        "cross": 766530
+      },
+      "searches": {
+        "full": 14,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        10,
+        -2,
+        4
+      ],
+      "edges": [
+        4,
+        2,
+        2
+      ],
+      "identity": "RYR??YRY"
+    },
+    {
+      "idx": 30,
+      "black": 0,
+      "ply": 23,
+      "states": [
+        6,
+        45083,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "cells": [
+        "b1c3",
+        "b1c3",
+        "b1c3",
+        "c1d2",
+        "b1c3",
+        "b1c3",
+        "b1c3",
+        "c1d2"
+      ],
+      "controls": {
+        "full": [
+          "b1c3",
+          "c1d2"
+        ],
+        "cold": [
+          "c1e3",
+          "c1e3"
+        ],
+        "last": [
+          "f1f2",
+          "c1e3"
+        ]
+      },
+      "work": {
+        "full": 1567317,
+        "cold": 304629,
+        "last": 431299,
+        "cross": 1057526
+      },
+      "searches": {
+        "full": 14,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        6,
+        0
+      ],
+      "edges": [
+        2,
+        2,
+        0
+      ],
+      "identity": "RRRYRRRY"
+    },
+    {
+      "idx": 31,
+      "black": 0,
+      "ply": 13,
+      "states": [
+        1,
+        8672,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cells": [
+        "c2c3",
+        "c2c4",
+        "c2c4",
+        "c1a3",
+        "c2c3",
+        "c2c4",
+        "c2c4",
+        "c1a3"
+      ],
+      "controls": {
+        "full": [
+          "c2c3",
+          "c1a3"
+        ],
+        "cold": [
+          "c2c4",
+          "c2c4"
+        ],
+        "last": [
+          "c2c3",
+          "c1a3"
+        ]
+      },
+      "work": {
+        "full": 260834,
+        "cold": 243116,
+        "last": 260834,
+        "cross": 643444
+      },
+      "searches": {
+        "full": 4,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        6,
+        6,
+        0
+      ],
+      "edges": [
+        4,
+        4,
+        0
+      ],
+      "identity": "R??YR??Y"
+    },
+    {
+      "idx": 31,
+      "black": 1,
+      "ply": 16,
+      "states": [
+        2,
+        15733,
+        1,
+        1,
+        1
+      ],
+      "stops": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "cells": [
+        "b8d7",
+        "f8d6",
+        "f8e7",
+        "f8e7",
+        "b8d7",
+        "f8d6",
+        "f8e7",
+        "f8e7"
+      ],
+      "controls": {
+        "full": [
+          "b8d7",
+          "f8e7"
+        ],
+        "cold": [
+          "b8d7",
+          "f8e7"
+        ],
+        "last": [
+          "f8e7",
+          "f8e7"
+        ]
+      },
+      "work": {
+        "full": 637766,
+        "cold": 309911,
+        "last": 378882,
+        "cross": 611827
+      },
+      "searches": {
+        "full": 6,
+        "cold": 2,
+        "last": 4,
+        "cross": 8
+      },
+      "twelfths": [
+        3,
+        9,
+        0
+      ],
+      "edges": [
+        2,
+        4,
+        0
+      ],
+      "identity": "R?YYR?YY"
+    }
+  ],
+  "halves": [
+    {
+      "legs": 32,
+      "work": {
+        "full": 47968060,
+        "cold": 9095414,
+        "last": 16672055,
+        "cross": 29070555
+      },
+      "searches": {
+        "full": 482,
+        "cold": 64,
+        "last": 128,
+        "cross": 256
+      },
+      "effects": {
+        "T": {
+          "share": 0.4869791666666667,
+          "negative": 1,
+          "changed": 82,
+          "rate": 0.640625,
+          "any": 29
+        },
+        "H": {
+          "share": 0.2916666666666667,
+          "negative": 0,
+          "changed": 56,
+          "rate": 0.4375,
+          "any": 25
+        },
+        "S": {
+          "share": 0.22135416666666666,
+          "negative": 1,
+          "changed": 36,
+          "rate": 0.28125,
+          "any": 18
+        }
+      },
+      "third": 31,
+      "third_legs": 14,
+      "fixed": {
+        "R": {
+          "RY": 23,
+          "RR": 7,
+          "R?": 2
+        },
+        "Y": {
+          "RY": 20,
+          "?Y": 4,
+          "YY": 8
+        }
+      },
+      "same_stop": 13,
+      "same_tt": 2,
+      "same_history": 2,
+      "cold": {
+        "both": 0,
+        "individual": 24,
+        "different": 2,
+        "different_but_wrong": 2,
+        "cost": 0.1896139639585174
+      },
+      "last": {
+        "both": 4,
+        "individual": 30,
+        "different": 12,
+        "different_but_wrong": 8,
+        "cost": 0.34756575521294797
+      },
+      "lead": 4
+    },
+    {
+      "legs": 32,
+      "work": {
+        "full": 52457291,
+        "cold": 9860366,
+        "last": 16165976,
+        "cross": 30707368
+      },
+      "searches": {
+        "full": 522,
+        "cold": 64,
+        "last": 128,
+        "cross": 256
+      },
+      "effects": {
+        "T": {
+          "share": 0.453125,
+          "negative": 0,
+          "changed": 79,
+          "rate": 0.6171875,
+          "any": 26
+        },
+        "H": {
+          "share": 0.4296875,
+          "negative": 1,
+          "changed": 79,
+          "rate": 0.6171875,
+          "any": 29
+        },
+        "S": {
+          "share": 0.1171875,
+          "negative": 2,
+          "changed": 29,
+          "rate": 0.2265625,
+          "any": 15
+        }
+      },
+      "third": 41,
+      "third_legs": 16,
+      "fixed": {
+        "R": {
+          "RY": 25,
+          "R?": 4,
+          "RR": 3
+        },
+        "Y": {
+          "RY": 26,
+          "YY": 4,
+          "?Y": 2
+        }
+      },
+      "same_stop": 8,
+      "same_tt": 1,
+      "same_history": 1,
+      "cold": {
+        "both": 1,
+        "individual": 25,
+        "different": 7,
+        "different_but_wrong": 6,
+        "cost": 0.1879694092476106
+      },
+      "last": {
+        "both": 2,
+        "individual": 22,
+        "different": 19,
+        "different_but_wrong": 17,
+        "cost": 0.3081740534409221
+      },
+      "lead": 1
+    }
+  ],
+  "pooled": {
+    "legs": 64,
+    "work": {
+      "full": 100425351,
+      "cold": 18955780,
+      "last": 32838031,
+      "cross": 59777923
+    },
+    "searches": {
+      "full": 1004,
+      "cold": 128,
+      "last": 256,
+      "cross": 512
+    },
+    "effects": {
+      "T": {
+        "share": 0.4700520833333333,
+        "negative": 1,
+        "changed": 161,
+        "rate": 0.62890625,
+        "any": 55
+      },
+      "H": {
+        "share": 0.3606770833333333,
+        "negative": 1,
+        "changed": 135,
+        "rate": 0.52734375,
+        "any": 54
+      },
+      "S": {
+        "share": 0.16927083333333334,
+        "negative": 3,
+        "changed": 65,
+        "rate": 0.25390625,
+        "any": 33
+      }
+    },
+    "third": 72,
+    "third_legs": 30,
+    "fixed": {
+      "R": {
+        "RY": 48,
+        "RR": 10,
+        "R?": 6
+      },
+      "Y": {
+        "RY": 46,
+        "?Y": 6,
+        "YY": 12
+      }
+    },
+    "same_stop": 21,
+    "same_tt": 3,
+    "same_history": 3,
+    "cold": {
+      "both": 1,
+      "individual": 49,
+      "different": 9,
+      "different_but_wrong": 8,
+      "cost": 0.18875492902185625
+    },
+    "last": {
+      "both": 6,
+      "individual": 52,
+      "different": 31,
+      "different_but_wrong": 25,
+      "cost": 0.3269894570744393
+    },
+    "lead": 5
+  },
+  "bootstrap": {
+    "T": [
+      0.3984375,
+      0.5403645833333334
+    ],
+    "H": [
+      0.2994791666666667,
+      0.4270833333333333
+    ],
+    "S": [
+      0.10677083333333333,
+      0.234375
+    ]
+  },
+  "eligible": [
+    "T",
+    "H"
+  ],
+  "study": "T",
+  "keep_last": false,
+  "require_full": true,
+  "counts": 211997085
+}

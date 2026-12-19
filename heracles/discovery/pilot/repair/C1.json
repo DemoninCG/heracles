@@ -1,0 +1,252 @@
+{
+  "ids": {
+    "p7": 0,
+    "p3": 2,
+    "p1": 1,
+    "p9": 3
+  },
+  "first": {
+    "state": "Exact faster accumulator synchronization. Two sums per position, each mirrored by its own king's file half. Ordinary moves defer deltas; either king crossing d/e invalidates both sums. A cache hit can skip evaluation. Undo pops one slot.\nPossible plan choices:\np7: Keep one dirty bit, and patch king moves with just the king's source and destination rows.\np3: On a late miss refresh only the current leaf. Mark preceding skipped slots clean using that same result.\np1: Unroll the two-view full refresh loop to reduce control traffic.\np9: Track invalidity per view. After a refresh, try reconstructing prior slots from inverse updates within each orientation.",
+    "legal": [
+      "p7",
+      "p3",
+      "p1",
+      "p9",
+      "STOP"
+    ],
+    "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+    "response": {
+      "arm": "D",
+      "request_sha": "8b2c8f9701d2811db5903c31ec1a5cae9447e8f01c48b6b9d41cdac06c8f601c",
+      "input_bytes": 1082,
+      "started": "2026-12-17T00:53:02.242861+00:00",
+      "answer": {
+        "type": "choice",
+        "name": "pick",
+        "choice": "p7",
+        "probabilities": [
+          {
+            "value": "p7",
+            "probability": 0.44
+          },
+          {
+            "value": "p3",
+            "probability": 0.24
+          },
+          {
+            "value": "p1",
+            "probability": 0.05
+          },
+          {
+            "value": "p9",
+            "probability": 0.18
+          },
+          {
+            "value": "STOP",
+            "probability": 0.09
+          }
+        ],
+        "confidence": 0.3
+      },
+      "usd": 0,
+      "tokens": {
+        "input": 479,
+        "output": 57
+      },
+      "text": "p7",
+      "seconds": 0.4
+    }
+  },
+  "D+": {
+    "second": {
+      "state": "Exact faster accumulator synchronization. Two sums per position, each mirrored by its own king's file half. Ordinary moves defer deltas; either king crossing d/e invalidates both sums. A cache hit can skip evaluation. Undo pops one slot.\nPossible plan choices:\np7: Keep one dirty bit, and patch king moves with just the king's source and destination rows.\np3: On a late miss refresh only the current leaf. Mark preceding skipped slots clean using that same result.\np1: Unroll the two-view full refresh loop to reduce control traffic.\np9: Track invalidity per view. After a refresh, try reconstructing prior slots from inverse updates within each orientation.\nProbe p7: After white Kd1-e1 a stationary a2 pawn maps from a2 to h2. The patch leaves its old term.",
+      "legal": [
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early. If one path is still viable, favor a different mechanism with a valuable follow-up. What would the best child achieve, even if its parent alone is costly? Check for an immediate contradiction before spending.",
+      "response": {
+        "arm": "D",
+        "request_sha": "2c28129d1d7f7290b15c31d3e4ae7c061626ddaeee959aa15dcbb27f1088eb71",
+        "input_bytes": 1376,
+        "started": "2026-12-17T00:53:02.642614+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p9",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.34
+            },
+            {
+              "value": "p1",
+              "probability": 0.11
+            },
+            {
+              "value": "p9",
+              "probability": 0.48
+            },
+            {
+              "value": "STOP",
+              "probability": 0.07
+            }
+          ],
+          "confidence": 0.31
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 543,
+          "output": 49
+        },
+        "text": "p9",
+        "seconds": 0.402
+      }
+    },
+    "final": {
+      "state": "Exact faster accumulator synchronization. Two sums per position, each mirrored by its own king's file half. Ordinary moves defer deltas; either king crossing d/e invalidates both sums. A cache hit can skip evaluation. Undo pops one slot.\nPossible plan choices:\np7: Keep one dirty bit, and patch king moves with just the king's source and destination rows.\np3: On a late miss refresh only the current leaf. Mark preceding skipped slots clean using that same result.\np1: Unroll the two-view full refresh loop to reduce control traffic.\np9: Track invalidity per view. After a refresh, try reconstructing prior slots from inverse updates within each orientation.\nProbe p7: After white Kd1-e1 a stationary a2 pawn maps from a2 to h2. The patch leaves its old term.\nProbe p9: Kd1-e1 with 16 pieces: 32 row contributions become 16 plus a two-row delta in the unchanged view. Do not invert across a mirror boundary.",
+      "legal": [
+        "p7",
+        "p9",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "D",
+        "request_sha": "d925559f279b9c6f40a9708e4ff3f852f88a329a1f149f053ae8da8569471945",
+        "input_bytes": 1285,
+        "started": "2026-12-17T00:53:03.044780+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p9",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.01
+            },
+            {
+              "value": "p9",
+              "probability": 0.9
+            },
+            {
+              "value": "STOP",
+              "probability": 0.09
+            }
+          ],
+          "confidence": 0.85
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 536,
+          "output": 41
+        },
+        "text": "p9",
+        "seconds": 0.41
+      }
+    },
+    "seen": [
+      0,
+      3
+    ],
+    "nominee": 3
+  },
+  "D": {
+    "second": {
+      "state": "Exact faster accumulator synchronization. Two sums per position, each mirrored by its own king's file half. Ordinary moves defer deltas; either king crossing d/e invalidates both sums. A cache hit can skip evaluation. Undo pops one slot.\nPossible plan choices:\np7: Keep one dirty bit, and patch king moves with just the king's source and destination rows.\np3: On a late miss refresh only the current leaf. Mark preceding skipped slots clean using that same result.\np1: Unroll the two-view full refresh loop to reduce control traffic.\np9: Track invalidity per view. After a refresh, try reconstructing prior slots from inverse updates within each orientation.\nProbe p7: After white Kd1-e1 a stationary a2 pawn maps from a2 to h2. The patch leaves its old term.",
+      "legal": [
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "D",
+        "request_sha": "11036d94b5d655f09bade057b8621b1328378c921e05cc329d1ef3ce1847210f",
+        "input_bytes": 1167,
+        "started": "2026-12-17T00:53:03.454445+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.44
+            },
+            {
+              "value": "p1",
+              "probability": 0.14
+            },
+            {
+              "value": "p9",
+              "probability": 0.33
+            },
+            {
+              "value": "STOP",
+              "probability": 0.09
+            }
+          ],
+          "confidence": 0.25
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 503,
+          "output": 49
+        },
+        "text": "p3",
+        "seconds": 0.385
+      }
+    },
+    "final": {
+      "state": "Exact faster accumulator synchronization. Two sums per position, each mirrored by its own king's file half. Ordinary moves defer deltas; either king crossing d/e invalidates both sums. A cache hit can skip evaluation. Undo pops one slot.\nPossible plan choices:\np7: Keep one dirty bit, and patch king moves with just the king's source and destination rows.\np3: On a late miss refresh only the current leaf. Mark preceding skipped slots clean using that same result.\np1: Unroll the two-view full refresh loop to reduce control traffic.\np9: Track invalidity per view. After a refresh, try reconstructing prior slots from inverse updates within each orientation.\nProbe p7: After white Kd1-e1 a stationary a2 pawn maps from a2 to h2. The patch leaves its old term.\nProbe p3: After an unevaluated pawn push the leaf sum includes its new square. Undo must expose the old square, not the leaf sum.",
+      "legal": [
+        "p7",
+        "p3",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "D",
+        "request_sha": "a9efc4d975a5931af094ee0e1650735e26ae5f85733879a252c2f4e0667c21e9",
+        "input_bytes": 1267,
+        "started": "2026-12-17T00:53:03.839716+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "STOP",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.04
+            },
+            {
+              "value": "p3",
+              "probability": 0.22
+            },
+            {
+              "value": "STOP",
+              "probability": 0.74
+            }
+          ],
+          "confidence": 0.61
+        },
+        "usd": 0,
+        "tokens": {
+          "input": 525,
+          "output": 40
+        },
+        "text": "STOP",
+        "seconds": 0.38
+      }
+    },
+    "seen": [
+      0,
+      2
+    ],
+    "nominee": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "d21-base",
+  "slot": "base",
+  "uci": "ba78b5a1980cc2686d35bc64a49189a0a628dc4f4892b6c5d9a59fa775287c6d",
+  "application": "b4e715585b3a6214d3f63003ebcdf81f90a0c6cf2de4fa41d197c902d9736155",
+  "disk": "2af64b42ce969fca074cce7d9a16c0d7e0281e5c839d345614bcad4d5130174b",
+  "free": 9728,
+  "asm": "33bd233d18c4759085fc1aa13e122cdbefabb841bf3616275467bb383a25fade",
+  "sizes": {
+    "nnue_eval_m68k": 482,
+    "nnue_apply_both_m68k": 990,
+    "make_move_fast": 1238
+  },
+  "files": {
+    "tail.py": "7365877046e2ef2affcdc5039d4ebea57a07ef90cd11a1c54d75f3900f103724",
+    "tail.S": "2775444f0ad02402c884a9068c9142ae772d6d0a2cc506d838bb5446632811c8"
+  },
+  "lock": "6c47ae631369c5f803421bc82838f619c65271d1252e0952f57a683928b1bbc6",
+  "header": "0fe58c5e0508388c01d38145a932efe7b365bd543627e44a428dff4594790771",
+  "ticks_to_tt": 1428,
+  "seconds": 7.006
+}

@@ -1,0 +1,109 @@
+{
+  "build": "3c9276b84fbbb676d527ea4bebe1d5e7461ddbea267521a2c04a3866e0d0b0e4",
+  "files": {
+    "discovery/joint_check.py": "29a317ecac032b2a57838592cf97b56a453b7feeb79d3fb752676651939df568",
+    "trials/golden/AD.json": "55f6627a1416f31e0a53634010009b189dc2c8c861a240c8930b232713fc363e",
+    "engine/nnue_data.h": "ae3fb5ccca2e55d68efcb43e93936dfcdd493399429b5359540e30456fd86982",
+    "trials/integer.py": "7a366d5530921ea854088fc6bfe3ee5f65d0c7602e9cec24ea496bb80516bf58",
+    "discovery/pilot/transaction-ref.json": "2a9421774770f50101f90a633c5ef5a700a4617cebcf9b458257118a310aae53",
+    "discovery/pilot/edges/Q.json": "ea5e79fab527dac498f764c25982b1898bdebc0253257c3d5a99fdfa222d236d",
+    "discovery/pilot/edges/Q-audit.json": "715fa5cfdf78cad21593722404fa237edf03164965568c6eb13fade764b98b15",
+    "discovery/joint_pair.c": "fbe98e1b4e236e4b3a3f0fdfa26dd35f2d5de5f3f7a2596ffb09b5abd7e9227d",
+    "discovery/edge_check.h": "b1ebcd834b93dbb216b487891568682e7a87a259fc94321f17887d8d239c0d6e",
+    "discovery/edge_check.py": "8fcd75c86ea9309490d2d22de3daedb84f817796dbce459ed4ff658b0d7f952d",
+    "discovery/field.py": "73cbf6a6442f2e70f5b6c7de5448e3c2359b5f1c4029265f1e54cbb7134f7169",
+    "discovery/timing.py": "62b857a93a7c5a85920bc127d780ac876f40f3ba3e7ac71764a02c5d4a6fe624",
+    "discovery/transitions.py": "9a24874b87a8d28a1fe4c957e5cc9a0b09946308a1279d3dbb40674ab6c28fe7",
+    "discovery/hotpick.py": "af985b04f592dbea7e8177477e92b7c63ee730993a04010a45d78bde0de704f3",
+    "discovery/combined.py": "48e631c7f0fa6e062038fb592279192ea1372e1fa513f3754fb50853ddef153c",
+    "discovery/partition_check.py": "1dc8a5ec4509712c91de8458f0fe66e9f09f3c6863bdb6c2d2bc46d75c2efa6e"
+  },
+  "body": {
+    "pc": 79840,
+    "bytes": 1694,
+    "sha": "3bcfa256060c4437bbf9e725701726748801ae7d350981dca751fdc575be4daa",
+    "programs": {
+      "2:84": "20186a0cb04363386f3ad6e901fc60344a406a0c4840b0436e20d6f100036024b0436e10d6f100004840b0436e0cd6f100026010d6e901fc60eed6e901fe6004d6f10000d2c4",
+      "6:163": "20186a2cb0436206d6f1000060346f32d6e901fc602c6e0c4840b0436e0cd6f10003601ed6e901fc600ed6e901fe6012b04362e2d6f100004840b0436eecd6f10002d2c4",
+      "6:72": "20186a0cb04363366f38d6e901fc6032b0436210d6f100004840b0436e1ad6f10002601e6e0c4840b0436e0cd6f100036010d6e901fc60e0d6e901fe6004d6f10000d2c4",
+      "6:216": "20186b36b0436218d6f100004840b0436e22d6f10002602a6f28d6e901fc60226e0c4840b0436e0cd6f100036014d6e901fc60d8d6e901fe6008b04362dad6f10000d2c4",
+      "6:84": "20186a0cb04363366f38d6e901fc6032b043630e6e1c4840b0436e1cd6f100036020d6f100004840b0436e0cd6f100026010d6e901fc60eed6e901fe6004d6f10000d2c4"
+    }
+  },
+  "board": "dfcfa2f287ade4ac3e4ce602da89893f2f683296ab5c2cb77316505f2d9d3243",
+  "make": {
+    "bytes": 1246,
+    "relocs": 21,
+    "normalized": "71dd6378e2796fa477ae8003ccb59884e56d24370d3ecf6e52932217d8ff37db"
+  },
+  "partition": {
+    "bytes": 228,
+    "refs": [
+      [
+        38,
+        "quiet_mid",
+        0
+      ],
+      [
+        124,
+        "SQ64_HI_OFF",
+        0
+      ],
+      [
+        130,
+        "SQ64_LO_OFF",
+        0
+      ]
+    ],
+    "normalized": "a422123fe15fa9b44df6cc8894ee690f56204f50396c4c07c7c6a978fb057906"
+  },
+  "raw": {
+    "center": 270270,
+    "entries": 24576,
+    "ordered_offsets": "db611cb902bad0e56b639b69be73945a1aaca824754217246139ee3b8f8660f7"
+  },
+  "ticks_to_tt": 1609,
+  "picker_pc": 82212,
+  "picker": "48e72030246f0010226f0014342f001a322f001e9441d241d2c1d4c155426b3c3011264941e90002b0585dcafffc6c0c3028fffe47e8fffe51caffeeb7c9671c3691328097c9220b34127000303210003480358210004cdf0c044e75700030124cdf0c044e75",
+  "cases": 33920,
+  "boot": {
+    "edge": {
+      "kernel": {
+        "bytes": 1828,
+        "refs": {
+          "edge_direct": 14,
+          "edge_bank": 30
+        },
+        "sha": "9f21deefcbc4afbc50d411166b2a3cad2b720144a3d47471bb43e42de6305f20"
+      },
+      "weights": "cf7e7f22e073b85def1d2d1edad8c5cf07dafc8193c2230bd37c7bd44ae8f2c7",
+      "edges": "0a822ffd945b4db3e8394eb83fb1fb1417e63d20ab71f8fb620b757dce16b5cb",
+      "vectors": 3904,
+      "uses": {
+        "direct": 768,
+        "miss": 41580,
+        "plus": 3904,
+        "minus": 3668
+      }
+    },
+    "bound": 6354,
+    "cells": 98304,
+    "lut": "f0644e7be29286fbe11a2bd4c64e0c3b6a5f0fe41c3d99f7feab4946623397aa",
+    "bank": 790772,
+    "tables": {
+      "PCSQ_TBL": "3e5539de94ff321449bdce28f9d1ec3fe6a63418584cf8b92e38e2ba3dfce789"
+    }
+  },
+  "ticks": [
+    1791,
+    2184,
+    1741,
+    1957,
+    1823,
+    1442,
+    1791,
+    1796,
+    1784
+  ],
+  "seconds": 6.835
+}

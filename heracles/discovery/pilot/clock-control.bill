@@ -1,0 +1,51 @@
+{
+  "manifest": {
+    "args": {
+      "run": "d17-control",
+      "engines": [
+        "d03-ref",
+        "d03-ref"
+      ],
+      "period": 432000,
+      "workers": 6,
+      "nodes": null
+    },
+    "seed": 321217,
+    "order": [
+      13,
+      7,
+      6,
+      3,
+      14,
+      2,
+      12,
+      1,
+      4,
+      10,
+      9,
+      5,
+      11,
+      15,
+      8,
+      0
+    ],
+    "chess": "1.11.2",
+    "files": {
+      "/home/corban/heracles/heracles/discovery/pilot/clock-panel.json": "c2f5054c767e9eb2a00dc6c2091f50921844a4e3df19f80280e21a9584037750",
+      "/home/corban/heracles/heracles/discovery/timed.py": "5b997a5a168ed2be6f98e0abc0447f51605b7194c5259f971206543f1426604f",
+      "/home/corban/minivmac-work/bin/vMac.ROM": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "/home/corban/heracles/maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "/home/corban/heracles/heracles/match/mac_driver.py": "0154e575b95e72c82453bec42500b3383ac75cab3d1d5715f5defb8b91232f7f",
+      "/home/corban/heracles/heracles/trials/pairs.py": "725a12d62da2a6e32cacf3f7358c5d4b7cd102c3ef23f9b5b80c960304bb51ce",
+      "/home/corban/heracles/heracles/trials/analyze.py": "f652634befbdc54a40a832b31804a3ebc1ae1e57820e56876bb987b7d988f06c",
+      "/home/corban/heracles/heracles/trials/measure.py": "aeb9e13ed9da9e6f8a0df7fa6632690f3fc9bad964a606119f68aedf67ffff77",
+      "/home/corban/heracles/heracles/trials/probe.c": "ee3c3a97ddce77c27d6b76e6f0d605ef7b34cd0535f4a2004ab0f51a16aa6e3a",
+      "/home/corban/heracles/heracles/trials/parity.py": "92d8ca63ac8e308201f5ae037369b3397dcc49e99d88eb638a217de8f4435bbc",
+      "/home/corban/heracles/heracles/build/push/d03-ref/mac.dsk": "88bdef1b92727c851b7043fc0abfcd90be4893524f3b8d19c54c4f0059359f25"
+    }
+  },
+  "ledger": "abe9d864e0587fe4b98e256601c191986006014e75abb66dc18a3b90161f92d8",
+  "game_seconds": 99.987,
+  "replay_seconds": 32.681,
+  "host_replayed": 4610
+}

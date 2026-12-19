@@ -1,0 +1,729 @@
+{
+  "times": {
+    "B": {
+      "ordinary": {
+        "ticks": 667307,
+        "B": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            56,
+            0
+          ]
+        },
+        "J": {
+          "saved": 1,
+          "percent": 0.00014985583868318676,
+          "signs": [
+            1,
+            55,
+            0
+          ]
+        }
+      },
+      "64": {
+        "ticks": 122,
+        "B": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        },
+        "J": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        }
+      },
+      "1024": {
+        "ticks": 1339,
+        "B": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        },
+        "J": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        }
+      },
+      "16384": {
+        "ticks": 22905,
+        "B": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        },
+        "J": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        }
+      },
+      "late": {
+        "ticks": 918891,
+        "B": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            96,
+            0
+          ]
+        },
+        "J": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            96,
+            0
+          ]
+        }
+      },
+      "transfer": {
+        "ticks": 711201,
+        "B": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            96,
+            0
+          ]
+        },
+        "J": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            96,
+            0
+          ]
+        }
+      }
+    },
+    "M": {
+      "ordinary": {
+        "ticks": 667900,
+        "B": {
+          "saved": -593,
+          "percent": -0.08886464550798957,
+          "signs": [
+            8,
+            1,
+            47
+          ]
+        },
+        "J": {
+          "saved": -592,
+          "percent": -0.08871465650044658,
+          "signs": [
+            8,
+            1,
+            47
+          ]
+        }
+      },
+      "64": {
+        "ticks": 122,
+        "B": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        },
+        "J": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        }
+      },
+      "1024": {
+        "ticks": 1339,
+        "B": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            1,
+            15,
+            1
+          ]
+        },
+        "J": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            1,
+            15,
+            1
+          ]
+        }
+      },
+      "16384": {
+        "ticks": 22899,
+        "B": {
+          "saved": 6,
+          "percent": 0.02619515389652914,
+          "signs": [
+            8,
+            5,
+            4
+          ]
+        },
+        "J": {
+          "saved": 6,
+          "percent": 0.02619515389652914,
+          "signs": [
+            8,
+            5,
+            4
+          ]
+        }
+      },
+      "late": {
+        "ticks": 918045,
+        "B": {
+          "saved": 846,
+          "percent": 0.09206750310972683,
+          "signs": [
+            79,
+            10,
+            7
+          ]
+        },
+        "J": {
+          "saved": 846,
+          "percent": 0.09206750310972683,
+          "signs": [
+            79,
+            10,
+            7
+          ]
+        }
+      },
+      "transfer": {
+        "ticks": 711716,
+        "B": {
+          "saved": -515,
+          "percent": -0.07241272157941285,
+          "signs": [
+            14,
+            3,
+            79
+          ]
+        },
+        "J": {
+          "saved": -515,
+          "percent": -0.07241272157941285,
+          "signs": [
+            14,
+            3,
+            79
+          ]
+        }
+      }
+    },
+    "L": {
+      "ordinary": {
+        "ticks": 667001,
+        "B": {
+          "saved": 306,
+          "percent": 0.045855955354881635,
+          "signs": [
+            40,
+            3,
+            13
+          ]
+        },
+        "J": {
+          "saved": 307,
+          "percent": 0.04600574247573834,
+          "signs": [
+            40,
+            3,
+            13
+          ]
+        }
+      },
+      "64": {
+        "ticks": 122,
+        "B": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        },
+        "J": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        }
+      },
+      "1024": {
+        "ticks": 1337,
+        "B": {
+          "saved": 2,
+          "percent": 0.14936519790888722,
+          "signs": [
+            3,
+            13,
+            1
+          ]
+        },
+        "J": {
+          "saved": 2,
+          "percent": 0.14936519790888722,
+          "signs": [
+            3,
+            13,
+            1
+          ]
+        }
+      },
+      "16384": {
+        "ticks": 22884,
+        "B": {
+          "saved": 21,
+          "percent": 0.091683038637852,
+          "signs": [
+            11,
+            5,
+            1
+          ]
+        },
+        "J": {
+          "saved": 21,
+          "percent": 0.091683038637852,
+          "signs": [
+            11,
+            5,
+            1
+          ]
+        }
+      },
+      "late": {
+        "ticks": 917623,
+        "B": {
+          "saved": 1268,
+          "percent": 0.13799242782876314,
+          "signs": [
+            76,
+            8,
+            12
+          ]
+        },
+        "J": {
+          "saved": 1268,
+          "percent": 0.13799242782876314,
+          "signs": [
+            76,
+            8,
+            12
+          ]
+        }
+      },
+      "transfer": {
+        "ticks": 710673,
+        "B": {
+          "saved": 528,
+          "percent": 0.07424061552219414,
+          "signs": [
+            80,
+            5,
+            11
+          ]
+        },
+        "J": {
+          "saved": 528,
+          "percent": 0.07424061552219414,
+          "signs": [
+            80,
+            5,
+            11
+          ]
+        }
+      }
+    },
+    "P": {
+      "ordinary": {
+        "ticks": 665659,
+        "B": {
+          "saved": 1648,
+          "percent": 0.24696279223805534,
+          "signs": [
+            55,
+            1,
+            0
+          ]
+        },
+        "J": {
+          "saved": 1649,
+          "percent": 0.247112277988575,
+          "signs": [
+            55,
+            1,
+            0
+          ]
+        }
+      },
+      "64": {
+        "ticks": 122,
+        "B": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        },
+        "J": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        }
+      },
+      "1024": {
+        "ticks": 1331,
+        "B": {
+          "saved": 8,
+          "percent": 0.5974607916355489,
+          "signs": [
+            9,
+            7,
+            1
+          ]
+        },
+        "J": {
+          "saved": 8,
+          "percent": 0.5974607916355489,
+          "signs": [
+            9,
+            7,
+            1
+          ]
+        }
+      },
+      "16384": {
+        "ticks": 22836,
+        "B": {
+          "saved": 69,
+          "percent": 0.3012442698100851,
+          "signs": [
+            14,
+            2,
+            1
+          ]
+        },
+        "J": {
+          "saved": 69,
+          "percent": 0.3012442698100851,
+          "signs": [
+            14,
+            2,
+            1
+          ]
+        }
+      },
+      "late": {
+        "ticks": 915537,
+        "B": {
+          "saved": 3354,
+          "percent": 0.3650052073640943,
+          "signs": [
+            90,
+            6,
+            0
+          ]
+        },
+        "J": {
+          "saved": 3354,
+          "percent": 0.3650052073640943,
+          "signs": [
+            90,
+            6,
+            0
+          ]
+        }
+      },
+      "transfer": {
+        "ticks": 709229,
+        "B": {
+          "saved": 1972,
+          "percent": 0.27727745039728574,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        },
+        "J": {
+          "saved": 1972,
+          "percent": 0.27727745039728574,
+          "signs": [
+            94,
+            2,
+            0
+          ]
+        }
+      }
+    },
+    "H": {
+      "ordinary": {
+        "ticks": 666234,
+        "B": {
+          "saved": 1073,
+          "percent": 0.1607955558685882,
+          "signs": [
+            55,
+            0,
+            1
+          ]
+        },
+        "J": {
+          "saved": 1074,
+          "percent": 0.1609451707457426,
+          "signs": [
+            55,
+            0,
+            1
+          ]
+        }
+      },
+      "64": {
+        "ticks": 122,
+        "B": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        },
+        "J": {
+          "saved": 0,
+          "percent": 0.0,
+          "signs": [
+            0,
+            17,
+            0
+          ]
+        }
+      },
+      "1024": {
+        "ticks": 1335,
+        "B": {
+          "saved": 4,
+          "percent": 0.29873039581777444,
+          "signs": [
+            5,
+            11,
+            1
+          ]
+        },
+        "J": {
+          "saved": 4,
+          "percent": 0.29873039581777444,
+          "signs": [
+            5,
+            11,
+            1
+          ]
+        }
+      },
+      "16384": {
+        "ticks": 22860,
+        "B": {
+          "saved": 45,
+          "percent": 0.19646365422396855,
+          "signs": [
+            14,
+            2,
+            1
+          ]
+        },
+        "J": {
+          "saved": 45,
+          "percent": 0.19646365422396855,
+          "signs": [
+            14,
+            2,
+            1
+          ]
+        }
+      },
+      "late": {
+        "ticks": 916411,
+        "B": {
+          "saved": 2480,
+          "percent": 0.26989055285120866,
+          "signs": [
+            87,
+            7,
+            2
+          ]
+        },
+        "J": {
+          "saved": 2480,
+          "percent": 0.26989055285120866,
+          "signs": [
+            87,
+            7,
+            2
+          ]
+        }
+      },
+      "transfer": {
+        "ticks": 709850,
+        "B": {
+          "saved": 1351,
+          "percent": 0.18996036282288692,
+          "signs": [
+            93,
+            2,
+            1
+          ]
+        },
+        "J": {
+          "saved": 1351,
+          "percent": 0.18996036282288692,
+          "signs": [
+            93,
+            2,
+            1
+          ]
+        }
+      }
+    }
+  },
+  "control": {
+    "ordinary": "L",
+    "late": "L",
+    "transfer": "L"
+  },
+  "leads": {
+    "P": {
+      "ordinary": 0.2011068368831737,
+      "late": 0.22701277953533117,
+      "transfer": 0.2030368348750916
+    },
+    "H": {
+      "ordinary": 0.11493960051370658,
+      "late": 0.13189812502244552,
+      "transfer": 0.11571974730069277
+    }
+  },
+  "packed": {
+    "P": true,
+    "H": true
+  },
+  "speed": {
+    "B": false,
+    "M": false,
+    "L": false,
+    "P": false,
+    "H": false
+  },
+  "routes": {
+    "best": "P",
+    "uniform": 0.18346430896469496,
+    "regret": {
+      "B": 0.27727745039728574,
+      "M": 0.3496901719766986,
+      "L": 0.2030368348750916,
+      "P": 0.0,
+      "H": 0.08731708757439882
+    },
+    "picks": {
+      "linked": "B",
+      "short": "P"
+    },
+    "improvement": 0.27727745039728574,
+    "keep_short": true,
+    "models": {
+      "linked": {
+        "D": 0.27727745039728574,
+        "G2": 0.13863872519864287,
+        "L": 0.0
+      },
+      "short": {
+        "D": 0.0,
+        "G2": 0.0,
+        "L": 0.0
+      }
+    },
+    "flips": {
+      "linked": {
+        "D": false,
+        "G2": true,
+        "L": false
+      },
+      "short": {
+        "D": false,
+        "G2": false,
+        "L": false
+      }
+    },
+    "mean_improvement": 0.13863872519864287,
+    "keep_menu": true
+  },
+  "candidate": null,
+  "evidence": {
+    "discovery/parcel_result.py": "36c7066f678f4001a11d2e2495bdec2661a3d6ccdbf3bcdd366543891044caf1",
+    "discovery/pilot/parcel/seal.json": "1b16f029afc5887bdebb02a705b503f1eedea3060970ee17be88bb5738756f61",
+    "discovery/pilot/spool/result.json": "b8edd4b46d3b82181441e90cab61564154d643fbce17ef576d94d79ac1d1baa9",
+    "discovery/pilot/parcel/M-jit.json": "ead5a52b48f72530088a1556574e5a0adc39079636adba926dd3e86c7fe54bae",
+    "discovery/pilot/parcel/M-handoff.json": "ee8555885b77e3cea3f964424a9919bc1043762c10020ae93580c799bd5be255",
+    "discovery/pilot/parcel/L-jit.json": "129d5a33616f8aeefc015e3a975bcb5e3faffeb43dd6867ebf1364077839163f",
+    "discovery/pilot/parcel/L-handoff.json": "7857d06e5f540e2f543af8fc92d0d5f7d1c35986b759cfa40cb2070195fec046",
+    "discovery/pilot/parcel/P-jit.json": "32796c8b44310ea72a46f2a16188c92ef886b84d6a76c98f206ee85348cc212a",
+    "discovery/pilot/parcel/P-handoff.json": "fe94808460d128aa7ff94dfd6d271c982b7783bbf9f43593ccbb861185fb5388",
+    "discovery/pilot/parcel/H-jit.json": "f2577e4a3cc66a01c26bc7b74fca997826ed54851d08548c10597f831918ec0c",
+    "discovery/pilot/parcel/H-handoff.json": "4ba438b073234d4fc0b3b3472618e83d6c3203162993298772820cebf3c2ea23"
+  }
+}

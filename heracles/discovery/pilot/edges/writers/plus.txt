@@ -1,0 +1,44 @@
+Design one exact faster chess NNUE update for a stock 7.8336 MHz
+MC68000, big endian, unscaled signed 8-bit displacement and word/long
+index. No tools. We can add 614400 bytes of boot-derived RAM, about 5 KiB
+code on disk. We already use a direct row-pointer table. Improve on
+the strongest affordable whole-type directed precomputation below.
+One demand updates 2 views. In each, 24 packed longs, independently:
+A' = A - W[pc,from] + W[placed,to] - (capture ? W[victim,at] : 0)
+modulo 2^32. Rows are arbitrary, immutable, 96 bytes each. No change to
+make, search, hash, cache, dirty slots, mathematical model, or cold paths.
+Lazy slot bytes 196..201: pc,from,placed,to,victim,at. pc=type 1..6
+(P N B R Q K) plus 8 for Black. Square=16*rank+file, zero based 0..7.
+Transform for White by XOR all squares with 0 or 7, for Black XOR all
+squares with 112 or 119 AND XOR each piece code with 8. The king mirrors
+are independent. No castles or mirror crossings here. Promotions (any
+piece choice, including captures) change placed; use the direct path.
+Otherwise pc=placed. Keep separate victim subtraction (EP at != to).
+Direct table 4*4096 bytes indexes by transformed pc:0x88 word. On any miss
+including allocation failure use direct. In addition the directed design
+looks up a precomputed difference through 4 bytes for bank root, 4*4096
+for origin pointers indexed by transformed pc:from, 512 shared zero bytes,
+and per enabled type 32768 bytes for target pointers (two colors times
+64 starts times 64 destinations, interleave two starts in the 0x88 holes)
+plus one 96-byte row per directed geometry. A zero entry means miss.
+Whole type includes both colors and all ordinary empty-board geometries,
+even if unobserved. Pawns include pushes, doubles, diagonals ranks 2..7.
+Type | directed geometries (both colors) | observed two-view steps excluding promos
+P 236 743774
+N 672 456955
+B 1120 441513
+R 1792 408391
+Q 2912 406485
+K 840 224904
+2685280 steps total including 3258 promotions. Nominal incremental
+saving vs direct: 672 clocks per covered two-view step (48 memory ALUs
+removed, 14 each) minus 128 clocks per step hit or miss for all indexing
+and dispatch. Price additional work above that separately. No other work
+to spend; maximize net clocks saved. Assume no memory cache.
+Solved rival: best directed subset is PNBR, 531076 bytes,
+83324 bytes left. Omitted: Q costs 312320 bytes, K costs 113408 bytes. Covers 2050633
+steps; net 1034309536 clocks vs direct.
+Give ONE implementable improvement or PASS in <=450 words. New formulas
+allowed. Specify exact representation, construction, address and dispatch,
+both views, exceptions, RAM including indexing, clock arithmetic, and a
+counterexample to a partial change. No essay or alternative list.

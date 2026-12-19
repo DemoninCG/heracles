@@ -1,0 +1,65 @@
+{
+  "started": "2026-12-17T00:57:41.772507+00:00",
+  "note": "Two independent model reviews; calibration and duplicate.",
+  "files": {
+    "history.py": "5b489a3ee8aa36f8de49122e5939b2e19a019cc2fc17e227673f52b9d1834ddc",
+    "packets.py": "7f54ee7348e98ffff46c3bbb8194d153d1d7de26418a9a7e9d724e93e95da221",
+    "repair.py": "2ae3e3bd0738bdab3854875885f19fa0c50dc510796f429cd2dfd5bbd98a7d55",
+    "review.py": "46c406af3f9e717014c97ea0e07b9970763d672863f9f73a1cddf78bb37eb969",
+    "round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051",
+    "score.py": "35d8d2d041c4d885ec3ed27846315c8e010bd40c2b661285e4326b90df61019e",
+    "slates.py": "407c170e8da45c1863d390e74861f98d6122279797380d01f8759fd58f4d9e8d",
+    "timing.py": "62b857a93a7c5a85920bc127d780ac876f40f3ba3e7ac71764a02c5d4a6fe624"
+  },
+  "models": {
+    "S": {
+      "providerID": "openai",
+      "id": "gpt-6.2-sol",
+      "variant": "medium"
+    },
+    "L": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "D": {
+      "providerID": "opencode",
+      "id": "jev-1.13-free"
+    },
+    "G2": {
+      "providerID": "openrouter",
+      "id": "google/gemini-decision-2"
+    }
+  },
+  "inputs": {
+    "prompts": {
+      "A-S": "9e8b25e926f5f31b033a9e13e0b479aa73cbc3ce762706ed362756f2d49c3814",
+      "A-L": "7c411953e4da0c6205668049a89729d870cd83cdb3e618107f8bcefaa0eae888",
+      "B-S": "83cfa49a8bd7715a7886d941582a24d6511f3e2883ccedf8b465e44b3841f490",
+      "B-L": "b57add16d0ae9e8c984b66033d534d383638a25280b7094f65662f59278e6947"
+    },
+    "jobs": [
+      [
+        "A-S",
+        "S",
+        "A-S"
+      ],
+      [
+        "A-L",
+        "L",
+        "A-L"
+      ],
+      [
+        "B-S",
+        "S",
+        "B-S"
+      ],
+      [
+        "B-L",
+        "L",
+        "B-L"
+      ]
+    ]
+  },
+  "client": "opencode v2.2.6"
+}

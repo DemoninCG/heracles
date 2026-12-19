@@ -1,0 +1,8 @@
+--- history.py
++++ history.py
+@@ -57,1 +57,1 @@
+-def control(case, dst, checkpoint, mac, probe=None):
++def control(case, dst, checkpoint, mac):
+@@ -83,1 +83,1 @@
+-            probe or ROOT / "heracles/trials/probe.c", "-o", dst / "probe")
++            ROOT / "heracles/trials/probe.c", "-o", dst / "probe")

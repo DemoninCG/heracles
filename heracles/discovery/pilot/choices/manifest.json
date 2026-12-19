@@ -1,0 +1,381 @@
+{
+  "started": "2026-12-17T01:28:47.713116+00:00",
+  "note": "D10. Short probes only, hidden long outcomes. See transaction.md.",
+  "files": {
+    "census.py": "35251a41ff28e454b6fd4255ec436da57a05430c42c61ea9976b33232bcb6560",
+    "checklayouts.py": "6ee542a518e2100190cab8290eac48f897e433003634f0eec2346c093be9c309",
+    "choose.py": "a7a7e48b7ca1bfa7f987fd1c9e994ecc754b5a9602ecb5edc775b5388fc706ca",
+    "fidelity.py": "adc7fab902cccc1a0cf20926b68ebc3416ffc0b7f8899dd3fb065b34d09eacbc",
+    "field.py": "73cbf6a6442f2e70f5b6c7de5448e3c2359b5f1c4029265f1e54cbb7134f7169",
+    "history.py": "970cff1a5e4e94b9957979103d82d6281f53e81ee1e82bafcba931f112f55569",
+    "hotpick.py": "af985b04f592dbea7e8177477e92b7c63ee730993a04010a45d78bde0de704f3",
+    "layouts.py": "66e8b173dd810657654766bf97aa2499b30fafaa773131b8b064ec37c81bf2af",
+    "packets.py": "7f54ee7348e98ffff46c3bbb8194d153d1d7de26418a9a7e9d724e93e95da221",
+    "picker.py": "8f4f6b345d30ba539671428caf603f0b3d68cb7bcfe44f508b182385c51f3108",
+    "ports.py": "31660210a3d992f710ff507e2e7c137dcf3462291c299dc61527d6170e72693e",
+    "repair.py": "2ae3e3bd0738bdab3854875885f19fa0c50dc510796f429cd2dfd5bbd98a7d55",
+    "review.py": "46c406af3f9e717014c97ea0e07b9970763d672863f9f73a1cddf78bb37eb969",
+    "round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051",
+    "score.py": "35d8d2d041c4d885ec3ed27846315c8e010bd40c2b661285e4326b90df61019e",
+    "slates.py": "407c170e8da45c1863d390e74861f98d6122279797380d01f8759fd58f4d9e8d",
+    "synthesis.py": "98111b69e58d19f30ea9af4a2de87cd67de20929837c3ff9a826c388d3c838bb",
+    "timing.py": "62b857a93a7c5a85920bc127d780ac876f40f3ba3e7ac71764a02c5d4a6fe624",
+    "transaction.py": "36bc01fa438a2c09ee48d337a5d74917a82a01469ac189e0eea733f0ae575a43",
+    "visibility.py": "81af26f9b28bf267a915f7ccc8ce9ce78b3d4407dedfe9798854d73a63d42dbe"
+  },
+  "models": {
+    "S": {
+      "providerID": "openai",
+      "id": "gpt-6.2-sol",
+      "variant": "medium"
+    },
+    "L": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "D": {
+      "providerID": "opencode",
+      "id": "jev-1.13-free"
+    },
+    "G2": {
+      "providerID": "openrouter",
+      "id": "google/gemini-decision-2"
+    }
+  },
+  "inputs": {
+    "menus": {
+      "G-plan": [
+        [
+          "Use immediate side keys and piece color bits to form list addresses. Delay clock reset to pawn and promotion branches. No new table. Estimate: 56 clocks.",
+          "Boot, tables and short submissions pass. 10240 bytes free; 16987 total ticks.",
+          "open"
+        ],
+        [
+          "Fold side into main departures using unused half-rows at boot. Read them with a +64 displacement. No extra storage. Estimate: 48 clocks.",
+          "Boot, tables and short submissions pass. 10240 bytes free; 16995 total ticks.",
+          "open"
+        ],
+        [
+          "Put a signed list bias in each destination record's spare word. One add computes slot and dispatch sign. Delay clock reset to pawn and promotion branches. No extra storage. Estimate: 64 clocks.",
+          "Boot, tables and short submissions pass. 10240 bytes free; 16979 total ticks.",
+          "open"
+        ],
+        [
+          "Build signed list biases in destination padding and side-adjusted departures in unused half-rows. Add for slot and dispatch sign; delayed clock reset; +64 departure displacement. No extra storage. Estimate: 112 clocks.",
+          "Boot, tables and short submissions pass. 9728 bytes free; 16936 total ticks.",
+          "open"
+        ]
+      ],
+      "F-plan": [
+        [
+          "Fold side into main departures in unused half-rows after evaluator initialization. Use +64 displacement. Preserve origin on stack across full legality test (24 clocks on that path). Estimate: 48 clocks.",
+          "Boot, tables and short submissions pass. 10240 bytes free; 17009 total ticks.",
+          "open"
+        ],
+        [
+          "Fold side into main departures in unused half-rows at boot. Use +64 displacement. Save origin in dead hash register immediately around full legality call (8 clocks on that path). Estimate: 48 clocks.",
+          "Boot, tables and short submissions pass. 10240 bytes free; 16999 total ticks.",
+          "open"
+        ],
+        [
+          "Fold side into main departures in private rows at boot. Use +64 displacement. Duplicate ordinary arrivals too; +16,448 resident bytes. No extra saves. Estimate: 48 clocks.",
+          "Boot, tables and short submissions pass. 9728 bytes free; 16996 total ticks.",
+          "open"
+        ],
+        [
+          "Fold side into main departures in unused half-rows at boot. Use +64 displacement. Preserve origin in dead hash register across legality argument setup and call (8 clocks on that path). Estimate: 48 clocks.",
+          "Boot, tables and short submissions pass. 10240 bytes free; 16999 total ticks.",
+          "open"
+        ]
+      ]
+    },
+    "goal": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.",
+    "arms": [
+      "D",
+      "G2",
+      "L"
+    ],
+    "orders": [
+      [
+        1,
+        3,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        3
+      ]
+    ],
+    "fields": {
+      "G": [
+        [
+          "G0",
+          56,
+          "Use immediate side keys and piece color bits to form list addresses. Delay clock reset to pawn and promotion branches. No new table."
+        ],
+        [
+          "G1",
+          48,
+          "Fold side into main departures using unused half-rows at boot. Read them with a +64 displacement. No extra storage."
+        ],
+        [
+          "G2",
+          64,
+          "Put a signed list bias in each destination record's spare word. One add computes slot and dispatch sign. Delay clock reset to pawn and promotion branches. No extra storage."
+        ],
+        [
+          "G3",
+          112,
+          "Build signed list biases in destination padding and side-adjusted departures in unused half-rows. Add for slot and dispatch sign; delayed clock reset; +64 departure displacement. No extra storage."
+        ]
+      ],
+      "F": [
+        [
+          "S0",
+          48,
+          "Fold side into main departures in unused half-rows after evaluator initialization. Use +64 displacement. Preserve origin on stack across full legality test (24 clocks on that path)."
+        ],
+        [
+          "L0",
+          48,
+          "Fold side into main departures in unused half-rows at boot. Use +64 displacement. Save origin in dead hash register immediately around full legality call (8 clocks on that path)."
+        ],
+        [
+          "S1",
+          48,
+          "Fold side into main departures in private rows at boot. Use +64 displacement. Duplicate ordinary arrivals too; +16,448 resident bytes. No extra saves."
+        ],
+        [
+          "L1",
+          48,
+          "Fold side into main departures in unused half-rows at boot. Use +64 displacement. Preserve origin in dead hash register across legality argument setup and call (8 clocks on that path)."
+        ]
+      ]
+    },
+    "controls": {
+      "G": {
+        "H": [
+          {
+            "seen": [
+              "G3",
+              "G2"
+            ],
+            "nominee": "G3"
+          },
+          {
+            "seen": [
+              "G3",
+              "G2"
+            ],
+            "nominee": "G3"
+          }
+        ],
+        "uniform": [
+          {
+            "seen": [
+              "G0",
+              "G1"
+            ],
+            "nominee": "G0"
+          },
+          {
+            "seen": [
+              "G0",
+              "G2"
+            ],
+            "nominee": "G2"
+          },
+          {
+            "seen": [
+              "G0",
+              "G3"
+            ],
+            "nominee": "G3"
+          },
+          {
+            "seen": [
+              "G1",
+              "G0"
+            ],
+            "nominee": "G0"
+          },
+          {
+            "seen": [
+              "G1",
+              "G2"
+            ],
+            "nominee": "G2"
+          },
+          {
+            "seen": [
+              "G1",
+              "G3"
+            ],
+            "nominee": "G3"
+          },
+          {
+            "seen": [
+              "G2",
+              "G0"
+            ],
+            "nominee": "G2"
+          },
+          {
+            "seen": [
+              "G2",
+              "G1"
+            ],
+            "nominee": "G2"
+          },
+          {
+            "seen": [
+              "G2",
+              "G3"
+            ],
+            "nominee": "G3"
+          },
+          {
+            "seen": [
+              "G3",
+              "G0"
+            ],
+            "nominee": "G3"
+          },
+          {
+            "seen": [
+              "G3",
+              "G1"
+            ],
+            "nominee": "G3"
+          },
+          {
+            "seen": [
+              "G3",
+              "G2"
+            ],
+            "nominee": "G3"
+          }
+        ]
+      },
+      "F": {
+        "H": [
+          {
+            "seen": [
+              "L0",
+              "L1"
+            ],
+            "nominee": "L0"
+          },
+          {
+            "seen": [
+              "S0",
+              "S1"
+            ],
+            "nominee": "S1"
+          }
+        ],
+        "uniform": [
+          {
+            "seen": [
+              "S0",
+              "L0"
+            ],
+            "nominee": "L0"
+          },
+          {
+            "seen": [
+              "S0",
+              "S1"
+            ],
+            "nominee": "S1"
+          },
+          {
+            "seen": [
+              "S0",
+              "L1"
+            ],
+            "nominee": "L1"
+          },
+          {
+            "seen": [
+              "L0",
+              "S0"
+            ],
+            "nominee": "L0"
+          },
+          {
+            "seen": [
+              "L0",
+              "S1"
+            ],
+            "nominee": "S1"
+          },
+          {
+            "seen": [
+              "L0",
+              "L1"
+            ],
+            "nominee": "L0"
+          },
+          {
+            "seen": [
+              "S1",
+              "S0"
+            ],
+            "nominee": "S1"
+          },
+          {
+            "seen": [
+              "S1",
+              "L0"
+            ],
+            "nominee": "S1"
+          },
+          {
+            "seen": [
+              "S1",
+              "L1"
+            ],
+            "nominee": "S1"
+          },
+          {
+            "seen": [
+              "L1",
+              "S0"
+            ],
+            "nominee": "L1"
+          },
+          {
+            "seen": [
+              "L1",
+              "L0"
+            ],
+            "nominee": "L1"
+          },
+          {
+            "seen": [
+              "L1",
+              "S1"
+            ],
+            "nominee": "S1"
+          }
+        ]
+      }
+    },
+    "evidence": {
+      "G0": "b7ea729e8ee3906b343ce00cc74eabd40885d2ab4b5279d5833e0f4ab50f41ee",
+      "G1": "f4a4eaf320ee4afd1bc2e7f8139c350beab7e2c8f30c000f96157685464bc6aa",
+      "G2": "62524f580fe4cd255270a0a767a1580a90a3dd3f4c86f5c621031abc019efa07",
+      "G3": "c5a37b8d83e37f211643e002c75fcdb234a42c7cae168003d4cf8287f6bbe35f",
+      "S0": "a28dbaaef7d35fb524d130fec9200a19fb38237f6fee1cb7278383ae0f6e487f",
+      "L0": "55c8453a7fc9764b545d38de099b2f95b2377dc5050692fdd9dbd12bdd11f58b",
+      "S1": "e4458b1cad2ea9e10b78cbc72344c6e531b1b0b3cb8c19127a4a4cbb2ddcc8e4",
+      "L1": "447e7d1b5a3108cd2d63a0aaaac3d0bfab4466cc725450962623e56d3ece178f"
+    }
+  },
+  "client": "opencode v2.2.6"
+}

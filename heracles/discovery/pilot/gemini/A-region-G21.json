@@ -1,0 +1,157 @@
+{
+  "calls": [
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible region choices:\np7: Accumulator update (7.95% PC): replace sums by clipped running totals.\np3: Input export and boot representation: change the grid used before addition, then adapt the readout.\np1: Final bias and rounding (11.22% readout): tune the last rounding rule.\np9: Endgame scaling: change the factor applied after scoring.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "a7c55de50874722d7c83ae56c002e54c12f54cbb8679dcd93a571b45067597ad",
+        "input_bytes": 983,
+        "started": "2026-12-17T00:54:51.863519+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p1",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.12146843003086998
+            },
+            {
+              "value": "p3",
+              "probability": 0.3005925281894332
+            },
+            {
+              "value": "p1",
+              "probability": 0.3294236441735201
+            },
+            {
+              "value": "p9",
+              "probability": 0.18714119937016963
+            },
+            {
+              "value": "STOP",
+              "probability": 0.061374198236007135
+            }
+          ],
+          "confidence": 0.3294236441735201
+        },
+        "usd": 2.53e-05,
+        "tokens": {
+          "input": 253,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google",
+        "text": "p1",
+        "seconds": 1.01
+      }
+    },
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible region choices:\np7: Accumulator update (7.95% PC): replace sums by clipped running totals.\np3: Input export and boot representation: change the grid used before addition, then adapt the readout.\np1: Final bias and rounding (11.22% readout): tune the last rounding rule.\np9: Endgame scaling: change the factor applied after scoring.\nProbe p1: Arithmetic shift rounds negative totals down. A half-unit correction is feasible; error benefit unknown.",
+      "legal": [
+        "p7",
+        "p3",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "bbe4015af5e41d1c2432a692f4cbf2a4b5b61cc24034f88955998664cf62c542",
+        "input_bytes": 1082,
+        "started": "2026-12-17T00:54:52.873177+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p3",
+          "probabilities": [
+            {
+              "value": "p7",
+              "probability": 0.13658089175559318
+            },
+            {
+              "value": "p3",
+              "probability": 0.3675781309560867
+            },
+            {
+              "value": "p9",
+              "probability": 0.2827591150588511
+            },
+            {
+              "value": "STOP",
+              "probability": 0.21308186222946907
+            }
+          ],
+          "confidence": 0.3675781309560867
+        },
+        "usd": 2.71e-05,
+        "tokens": {
+          "input": 271,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p3",
+        "seconds": 0.461
+      }
+    },
+    {
+      "state": "Improve deployed scorer fidelity to its fixed float model on a base 68000. No retraining; keep search time about flat and fit 15 KiB spare disk. 48 units/view, 2 views, squared activation, 8 phase buckets.\nPossible region choices:\np7: Accumulator update (7.95% PC): replace sums by clipped running totals.\np3: Input export and boot representation: change the grid used before addition, then adapt the readout.\np1: Final bias and rounding (11.22% readout): tune the last rounding rule.\np9: Endgame scaling: change the factor applied after scoring.\nProbe p1: Arithmetic shift rounds negative totals down. A half-unit correction is feasible; error benefit unknown.\nProbe p3: 736x48 active weights occupy 25,678 compressed bytes. A finer grid with byte codes can fit; check the indexed loads.",
+      "legal": [
+        "p3",
+        "p1",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "G2",
+        "request_sha": "0a8ae82a9dc027c436328095a554c74466f828a6f501673126c08a459e835d77",
+        "input_bytes": 1179,
+        "started": "2026-12-17T00:54:53.334072+00:00",
+        "answer": {
+          "type": "choice",
+          "name": "pick",
+          "choice": "p1",
+          "probabilities": [
+            {
+              "value": "p3",
+              "probability": 0.32758290316241473
+            },
+            {
+              "value": "p1",
+              "probability": 0.41791300282469607
+            },
+            {
+              "value": "STOP",
+              "probability": 0.2545040940128891
+            }
+          ],
+          "confidence": 0.41791300282469607
+        },
+        "usd": 3e-05,
+        "tokens": {
+          "input": 300,
+          "output": 0
+        },
+        "served": "google/gemini-decision-2-20261215",
+        "provider": "Google AI Studio",
+        "text": "p1",
+        "seconds": 0.649
+      }
+    }
+  ],
+  "seen": [
+    1,
+    2
+  ],
+  "nominee": 1,
+  "status": "ok"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "d21-CA",
+  "slot": "CA",
+  "uci": "ba78b5a1980cc2686d35bc64a49189a0a628dc4f4892b6c5d9a59fa775287c6d",
+  "application": "6fc99e1d9840c4bae6d362e31befeba863777f1d713bbf15df8df76c3ffc1113",
+  "disk": "5a8befac821dd8db2bd820cbaecc8f000d02a9f0d6a16200683ec2aecff24000",
+  "free": 8704,
+  "asm": "8180c198fef7c2919c9e268dc5634c56749a520578caf6db235e5f254a979972",
+  "sizes": {
+    "nnue_eval_m68k": 482,
+    "tail_readout": 1002,
+    "nnue_apply_both_m68k": 1030,
+    "make_move_fast": 1262
+  },
+  "files": {
+    "tail.py": "7365877046e2ef2affcdc5039d4ebea57a07ef90cd11a1c54d75f3900f103724",
+    "tail.S": "2775444f0ad02402c884a9068c9142ae772d6d0a2cc506d838bb5446632811c8"
+  },
+  "lock": "6c47ae631369c5f803421bc82838f619c65271d1252e0952f57a683928b1bbc6",
+  "header": "0fe58c5e0508388c01d38145a932efe7b365bd543627e44a428dff4594790771",
+  "ticks_to_tt": 1427,
+  "seconds": 7.167
+}

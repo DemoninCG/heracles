@@ -1,0 +1,31 @@
+{
+  "inputs": {
+    "discovery/pulse_time.py": "675d01b8782d5d6731cedf906cef53bdca3c46d37e6fee55a40fc0c15db60ff0",
+    "discovery/pilot/imprint/result.json": "f882476abc00370f24d8de7c9d6e8488cf05b234c2a3c14a4e7ef22a03e6bd39",
+    "discovery/pilot/imprint/P.json": "0188e9fe80949e8d742774606e3aeb0da96bed6c07ef405e1f5ac6f08bfeef91",
+    "discovery/pilot/imprint/P-audit.json": "05c8761b7de6252b6dcb892105738da88823a8ef443937991ebdcb1a6a2de161",
+    "discovery/pulse_check.py": "75bd0d98432cc7d93230eea0361030598b24ccb695a3554bf66b066e53992397",
+    "discovery/imprint_time.py": "b51d1e381d1e57ae8d6a03e2cb25004b2c0ba588f38c8e2c26233d43a414bb0d",
+    "discovery/pilot/pulse/G.json": "2968977690cc0973413b8b4d00fea8c2a42ba567c37561b49df122f78c06d8f8",
+    "discovery/pilot/pulse/G-trace.json": "0806e0ef2999513462d894b7ee87fac6927bd6306cf9a1eb52d902d1ad4b2b59",
+    "discovery/pilot/pulse/G-audit.json": "b946441b69346c779a03873f1d9e2eb1f169eb16f3a8c1748053d1418f988263",
+    "discovery/pilot/pulse/B.json": "9ccdf002eca9f7431975869905c7f009ef0ee9dee2936880f79a32dfaa1f042c",
+    "discovery/pilot/pulse/B-trace.json": "a9688c685f237b603db4542da19edef7f9248acebd9326ba17d1abe8b0c7a6de",
+    "discovery/pilot/pulse/B-audit.json": "78d1235cd4e98a403412dc43faf096d5ce8e4b235537e5de5ac13ac526b8188b",
+    "discovery/pilot/pulse/D.json": "26c37c7fc3535c93af4c784a0588beb759833f59636e6dd1278f4ef7c4984a30",
+    "discovery/pilot/pulse/D-trace.json": "45ba8ec3f2d58c0c21438dbb20d925560dfc5bd8f5a8ea6eb61a011810ec4e4d",
+    "discovery/pilot/pulse/D-audit.json": "d085163d2653ce9fb4144c5c504a3e96b99371b2dab32ac5ff86ab6d0f23289c",
+    "discovery/pilot/pulse/Z.json": "14711cf39dff33760e9853101d37ebc39a6cd75f195a252daf0ca3833f2fc539",
+    "discovery/pilot/pulse/Z-trace.json": "8852a47bf4b23a58da6a9b8c69eae41d1032a9cccb04da6c7b71481decf7725d",
+    "discovery/pilot/pulse/Z-audit.json": "7a08dd2a07f77b4fc5eb8fa5d19c6dc320028306f52ee264c8f370bc7e9d2ed9"
+  },
+  "short": {
+    "P": 15251,
+    "G": 15211,
+    "B": 15180,
+    "D": 15152,
+    "Z": 15177
+  },
+  "pair": "D",
+  "pick": "D"
+}

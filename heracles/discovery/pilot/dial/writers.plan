@@ -1,0 +1,60 @@
+{
+  "plan": {
+    "inputs": {
+      "discovery/dial_write.py": "ee6d685a8569e37d009df674d4991fc84586bd7ad59a9f6d87b22d40f58e3fc2",
+      "discovery/pilot/dial.md": "72adcf8ddb478815db10f7baab463f509e564b50a8b452f2de2c9428d6a8bc5e",
+      "discovery/pilot/residue/result.json": "1f17252a8395f499f72a46651df105c142d828ab9e3251b892e0ade202daa2da",
+      "discovery/round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051",
+      "discovery/audit.py": "e956fec5edf1d800676e921e7111283100c6a4cf072998a944b0456bf994d5c7",
+      "discovery/edge_write.py": "39117fbf93f077ed6fec6df7975cc6f46f5b5b146a7588d4857936f4173fd1ac"
+    },
+    "models": {
+      "S": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "medium"
+      },
+      "L": {
+        "providerID": "openai",
+        "id": "gpt-6.3-astra",
+        "variant": "medium"
+      },
+      "D": {
+        "providerID": "opencode",
+        "id": "jev-1.13-free"
+      },
+      "G2": {
+        "providerID": "openrouter",
+        "id": "google/gemini-decision-2"
+      }
+    },
+    "jobs": [
+      [
+        "SF",
+        "S",
+        "F"
+      ],
+      [
+        "Lplus",
+        "L",
+        "plus"
+      ],
+      [
+        "Splus",
+        "S",
+        "plus"
+      ],
+      [
+        "LF",
+        "L",
+        "F"
+      ]
+    ],
+    "prompts": {
+      "F": "3d9e4ac4b9ab66058ab110681080bd26806b99b8358497c3791eebf5b5a24b5f",
+      "plus": "389b9e101b9806b89d0f00eae5ba68188db71bc1c4920ff6cdb91013a4ebeac8"
+    }
+  },
+  "started": "2026-12-17T09:21:34.123559+00:00",
+  "client": "opencode v2.2.6"
+}

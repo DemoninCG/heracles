@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "tag": "R",
+    "arm": "d03-ref",
+    "disk": "88bdef1b92727c851b7043fc0abfcd90be4893524f3b8d19c54c4f0059359f25",
+    "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "executable": "f9a7b566ec6c146ff20f8f79140d99bb30bff4a14890170092a208e568f27267",
+    "args": [
+      "macplus",
+      "-noreadconfig",
+      "-video",
+      "none",
+      "-sound",
+      "none",
+      "-skip_gameinfo",
+      "-nothrottle",
+      "-rompath",
+      ".",
+      "-ram",
+      "4M",
+      "-bios",
+      "v3",
+      "-kbd",
+      "",
+      "-flop1",
+      "mac.dsk",
+      "-autoboot_script",
+      "cross.lua",
+      "-seconds_to_run",
+      "5000"
+    ],
+    "settle": 120,
+    "bank": 0,
+    "files": {
+      "cross.md": "fa4fe8f0c0c89c9076de657488066525c4d68ed63008f13d9fc06372a9381b25",
+      "cross.py": "14f5c2c819f1749c09ac167eb8f5e198aeb8bdc15021e796180d9f2909176f43",
+      "cross.lua": "f8b3ef61b7ad38458a2f8605794065d60540801a60a9e5d0f689ace3c0202946",
+      "ref-jit.json": "ada6990639faee0a03b47bc8b54cb1814a87222fb8af2a5ae0ff7b586eaaec1d",
+      "result.json": "fb89aaaa2754c68f0ce78ffdff7cd3cee4c515aba02d62680a02e9211eb5ba46",
+      "SprintAD.json": "b46e71ec3195fc2d11ce964731fffa42ef5ea12e54b22111bdc06d4febd81426",
+      "late.json": "1eceb72999d965c5829442222bb722b01825a5a00894e3748e5deee8d9280830",
+      "reference.py": "75cee3dabd86dd8a05b1a3f01d3a226a7816992651974bfc515cd180c94075ca",
+      "mac_driver.py": "0154e575b95e72c82453bec42500b3383ac75cab3d1d5715f5defb8b91232f7f",
+      "edge_result.py": "31d4ef8890347b6b58b407da6c4ff290865600d79b6bccfa431ea0892f1bc8bd"
+    }
+  },
+  "raw": {
+    "code": 0,
+    "stdout": "BOOT\t3600\t2017\t2882424\t1572864\t0\nSEARCH\t3\tb4c6\t0\t17\t102400\t8264\t2241\t10507\t3825\t12091\t0\nSEARCH\t6\tf5d5\t-17\t9\t102400\t12154\t10612\t22766\t12196\t24350\t0\nSEARCH\t9\tf1f7\t386\t13\t102400\t11864\t22871\t34736\t24455\t36320\t0\nSEARCH\t12\tf4f5\t35\t12\t102400\t12025\t34841\t46866\t36425\t48450\t0\nSEARCH\t15\tg1f3\t35\t13\t102400\t12200\t46971\t59172\t48555\t60756\t0\nSEARCH\t18\tg1e2\t30\t13\t102400\t12397\t59174\t71571\t60758\t73155\t0\nSEARCH\t21\te1g1\t22\t11\t102400\t12750\t71574\t84324\t73158\t85908\t0\nSEARCH\t152\ta1g1\t-74\t9\t102400\t12342\t84587\t96929\t86171\t98513\t0\nSEARCH\t155\td2d3\t-100\t10\t102400\t12134\t96931\t109066\t98515\t110650\t0\nSEARCH\t158\tg1d1\t-69\t11\t102400\t11841\t109068\t120909\t110652\t122493\t0\nSEARCH\t293\tc7b7\t-306\t12\t102400\t10840\t121168\t132008\t122752\t133592\t0\nSEARCH\t296\tb7b8\t-333\t13\t102400\t10469\t132010\t142479\t133594\t144063\t0\nSEARCH\t299\tf5e3\t-335\t13\t102400\t10181\t142481\t152662\t144065\t154246\t0\nDONE\t299\nAverage speed: 920.45% (2564 seconds)\n",
+    "stderr": ""
+  },
+  "seconds": 279.397
+}

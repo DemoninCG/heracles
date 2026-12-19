@@ -1,0 +1,38 @@
+Invent ONE exact coupled speedup for search scheduling in a chess
+engine. Stock big-endian MC68000. C plus hand assembly. No tools. Do
+not change search or when it checks time. We can change the private
+representation of the count, readers and control flow. No dedicated
+register, up to 8 extra bytes of global state, no change to public
+callbacks or the other data. Single-threaded, no reentrant callbacks.
+
+Logical state: nodes unsigned 32-bit (wraps), stopped initially false.
+Each search starts at zero. A counted entry, ~21 million in the sample:
+  nodes++;
+  initialize current proof (keep this, may move before count);
+  if ((nodes & 63)==0) slow();
+  if (stopped) return 0;
+slow: on reaching a nonzero count limit set stopped and return;
+else check hard time if enabled and set stopped and return if reached;
+else at (nodes & 511)==0 only, call abort hook if any, set stopped on
+abort. Nothing else sets stopped. Time and abort hooks can observe
+the logical count. No interrupt writes to these globals.
+
+Two mutually recursive functions. Each enters like this; a combined
+frame can charge twice with possible exit in between. After a child
+returns, recursive re-searches are gated on !stopped, and normal
+unwinding and stopped checks propagate to the outer loop before any
+new counted entry. Keep those post-child checks. Root reads nodes at
+arbitrary times before and after moves to track effort, at iteration
+boundaries, for info callbacks, stop policy, and reports. No other
+observers. Recursive non-root siblings never need a count between
+polls. Forced, terminal and book moves that bypass search keep their
+original handling.
+
+Current common path loads a long from absolute memory, increments,
+stores, masks and tests, conditionally branches, then tests stopped
+in memory and branches. Work backward from what each consumer can
+observe. Minimize ordinary non-poll cost, then extra work per poll.
+
+Give the representation, actual fast instructions, initialization,
+poll and other reads, exactness argument (including boundary cases),
+and a discriminating test. Up to 400 words, no tuning list.

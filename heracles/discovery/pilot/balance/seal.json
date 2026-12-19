@@ -1,0 +1,34 @@
+{
+  "inputs": {
+    "discovery/balance_time.py": "b4dfba247cd076813ac23169cc24bbb283b8607c2dd7e85d0acba1e0e5282ff3",
+    "discovery/pilot/threshold/result.json": "7c768ce6259f2e11d945350fc516e1946ca525c28aeca25d84847afb27f7e514",
+    "discovery/pilot/threshold/G.json": "cb2689cd26f6b165294ec89b6bbd47f44edfe98c7e4d178185c3a4b64bb66053",
+    "discovery/pilot/threshold/G-audit.json": "9c5068d54139b0ae6359a182dd50eb948396938f8349319665812eafb5096c38",
+    "discovery/balance_check.py": "2bb1767ce2440ceb8dbf2d6eb41ad4bb39d1fe300a183385478771cc38f11aaa",
+    "discovery/pilot/balance/F.json": "55fc482f786d57292f6832fa609eb785167d0054ba08ac4745727be3bbbfacad",
+    "discovery/pilot/balance/F-audit.json": "b813ab8ebe4769de53e5b94465a5f1d0fa4ccd7e7558addc1c87593793a258e8",
+    "discovery/pilot/balance/X.json": "398693b671e855f95978632e0a86775141183a2a9cc3bf3a988c81b6b78e770e",
+    "discovery/pilot/balance/X-audit.json": "e943fa4299549dcc408c6b80e47076f034928298a7d3f04e943afe6d427bcd91",
+    "discovery/pilot/balance/D.json": "6f0511b4954c5b2dc742e35734b0942f615b51a19b07e288a928550870b3f9dd",
+    "discovery/pilot/balance/D-audit.json": "80a5eac7ebf09fc18ebe7d28176e82dd846bb100c73865a47a9b1e803a0a5211",
+    "discovery/pilot/balance/Y.json": "da123d0824b67734b607becf4318670c955104aa19b012f18c25fc224f34cfcf",
+    "discovery/pilot/balance/Y-audit.json": "d8196b1c98ecf7cc5f2d5a6dae8129f6bae9e95a706ee60d98160844960c416e"
+  },
+  "short": {
+    "G": 15867,
+    "F": 15352,
+    "X": 15351,
+    "D": 15329,
+    "Y": 15327
+  },
+  "sizes": {
+    "G": 676,
+    "F": 394,
+    "X": 406,
+    "D": 406,
+    "Y": 418
+  },
+  "control": "X",
+  "pick": "Y",
+  "small": "F"
+}

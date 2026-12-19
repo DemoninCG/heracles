@@ -1,0 +1,21 @@
+{
+  "input": "Predict search speed for a chess engine on an emulated cacheless\n7.83 MHz Motorola 68000, compiler -O3, 32-bit integer and stack arguments.\nSame search tree and counters. Alpha-beta (AB) and quiescence (Q) return\na signed 16-bit score and an unsigned 16-bit history proof. Every node\nstarts a proof. Parents may try several searches, but need only the last\nchild proof for a move. Only checked Q merges proofs. The merge is a\nhandwritten assembly call. With local accumulation the caller supplies\nthe parent word (zero on cutoff) and child word and gets back a word.\nAll layouts still use the original array interface to publish to the\ntransposition table. No cache or speed benefit from small binaries alone.\nThe compiler can spill locals and change branch layouts. All fit on disk.\nID: layout | linked bytes AB Q merge total\np7: local accumulation; return proof in a single global latch | 9506 3984 236 13726\np3: local accumulation; return one 32-bit value, score high and proof low | 9398 4066 236 13700\np1: per-ply array throughout; edge reads and updates array directly | 9598 3802 258 13658\np9: local accumulation; return one 32-bit value, proof high and score low | 9410 4026 236 13672\np5: local accumulation; return proof in per-ply array | 9628 4052 236 13916",
+  "ids": {
+    "p7": "L",
+    "p3": "H",
+    "p1": "B",
+    "p9": "P",
+    "p5": "M"
+  },
+  "question": "Choose one ID for the lowest sum of ticks on 96 new roots at fixed work.",
+  "response": {
+    "arm": "L",
+    "request_sha": "c84648bdb1bef231af130cfb517bb54137cca1ed9102666010e4cd140cfa21ca",
+    "input_bytes": 1491,
+    "started": "2026-12-17T05:37:08.853503+00:00",
+    "usd": null,
+    "tokens": null,
+    "text": "p9",
+    "seconds": 9.964
+  }
+}

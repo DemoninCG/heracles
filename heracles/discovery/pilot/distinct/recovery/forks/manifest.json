@@ -1,0 +1,109 @@
+{
+  "started": "2026-12-17T01:50:57.951251+00:00",
+  "note": "D14 independent vs exclusion, see diversity.md.",
+  "files": {
+    "census.py": "35251a41ff28e454b6fd4255ec436da57a05430c42c61ea9976b33232bcb6560",
+    "checklayouts.py": "6ee542a518e2100190cab8290eac48f897e433003634f0eec2346c093be9c309",
+    "choose.py": "a7a7e48b7ca1bfa7f987fd1c9e994ecc754b5a9602ecb5edc775b5388fc706ca",
+    "diversity.py": "32513ee5a5782ca9ab8ee6ad93eba6544680aa1cfeb536028fe948cb56d28c4c",
+    "fidelity.py": "adc7fab902cccc1a0cf20926b68ebc3416ffc0b7f8899dd3fb065b34d09eacbc",
+    "field.py": "73cbf6a6442f2e70f5b6c7de5448e3c2359b5f1c4029265f1e54cbb7134f7169",
+    "history.py": "970cff1a5e4e94b9957979103d82d6281f53e81ee1e82bafcba931f112f55569",
+    "hotpick.py": "af985b04f592dbea7e8177477e92b7c63ee730993a04010a45d78bde0de704f3",
+    "layouts.py": "66e8b173dd810657654766bf97aa2499b30fafaa773131b8b064ec37c81bf2af",
+    "longrun.py": "c8961b0265b93ba0a47865940679479031dd1e79974db768a01213e8fb59e841",
+    "mining.py": "aa5cde659bb2d186dc875b6cee046cdce3cbb2aac387a09788832be87cf38ce6",
+    "package.py": "88613c8810041db1fc4ef3d07c5fe112a279946218237ea16365c8c16d047d30",
+    "packets.py": "7f54ee7348e98ffff46c3bbb8194d153d1d7de26418a9a7e9d724e93e95da221",
+    "picker.py": "8f4f6b345d30ba539671428caf603f0b3d68cb7bcfe44f508b182385c51f3108",
+    "ports.py": "31660210a3d992f710ff507e2e7c137dcf3462291c299dc61527d6170e72693e",
+    "price.py": "08ed8be60e7d51502015ec2198cbc580b688c5ed4429e72e7b4ccd45371853f5",
+    "recheck.py": "6287eb2ea7ff926b07823566958a3662263c4ed2a58a0f43f052f8ff8d2fa16e",
+    "refusals.py": "6714ecd97808b53e3d799b9c2318045388483916fa916b1e0f621346eae4e140",
+    "repair.py": "2ae3e3bd0738bdab3854875885f19fa0c50dc510796f429cd2dfd5bbd98a7d55",
+    "resume.py": "e10bc10582b5a39e007f5c0c2efbb4654b09876919c165a06f698a4ef1f468d3",
+    "review.py": "46c406af3f9e717014c97ea0e07b9970763d672863f9f73a1cddf78bb37eb969",
+    "round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051",
+    "score.py": "35d8d2d041c4d885ec3ed27846315c8e010bd40c2b661285e4326b90df61019e",
+    "slates.py": "407c170e8da45c1863d390e74861f98d6122279797380d01f8759fd58f4d9e8d",
+    "synthesis.py": "98111b69e58d19f30ea9af4a2de87cd67de20929837c3ff9a826c388d3c838bb",
+    "tickets.py": "38c7f4623388f4faca104de5a48597f50cc9d342b356f10ac410c60ba82cef3f",
+    "timing.py": "62b857a93a7c5a85920bc127d780ac876f40f3ba3e7ac71764a02c5d4a6fe624",
+    "transaction.py": "36bc01fa438a2c09ee48d337a5d74917a82a01469ac189e0eea733f0ae575a43",
+    "transitions.py": "9a24874b87a8d28a1fe4c957e5cc9a0b09946308a1279d3dbb40674ab6c28fe7",
+    "visibility.py": "81af26f9b28bf267a915f7ccc8ce9ce78b3d4407dedfe9798854d73a63d42dbe"
+  },
+  "models": {
+    "S": {
+      "providerID": "openai",
+      "id": "gpt-6.2-sol",
+      "variant": "medium"
+    },
+    "L": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "D": {
+      "providerID": "opencode",
+      "id": "jev-1.13-free"
+    },
+    "G2": {
+      "providerID": "openrouter",
+      "id": "google/gemini-decision-2"
+    }
+  },
+  "inputs": {
+    "prompts": {
+      "A": "2a9af588ab252eb6e37d83d01575a2f6af5deb00b355468571b134237b929a47",
+      "Q": "091c31a259523eccb9eb9cf925be94a4032a66652b9465ce61d0113096250002",
+      "QL": "ea797deab347b0847f19509ffcf728da4ff0b03c8b10254997799f2fcdc60128",
+      "AL": "115737e02536835d64649622636540d47d7558fd48f1b330c46b3957c4374dd0",
+      "AS": "41240cdc37edc300c0eed0f92ec53b7f76662ea89b00e6919f7f9a0e13dafeeb",
+      "QS": "7cefc0ea072fd2a3d534e3fe0ced36a56a28c15a39b6dfb7729eaa24b0beb281"
+    },
+    "jobs": [
+      [
+        "AS-restart",
+        "S",
+        "A"
+      ],
+      [
+        "QL-exclude",
+        "L",
+        "QL"
+      ],
+      [
+        "AL-exclude",
+        "L",
+        "AL"
+      ],
+      [
+        "QS-restart",
+        "S",
+        "Q"
+      ],
+      [
+        "AS-exclude",
+        "S",
+        "AS"
+      ],
+      [
+        "QL-restart",
+        "L",
+        "Q"
+      ],
+      [
+        "AL-restart",
+        "L",
+        "A"
+      ],
+      [
+        "QS-exclude",
+        "S",
+        "QS"
+      ]
+    ]
+  },
+  "client": "opencode v2.2.6"
+}

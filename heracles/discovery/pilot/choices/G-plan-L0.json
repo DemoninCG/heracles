@@ -1,0 +1,70 @@
+{
+  "calls": [
+    {
+      "state": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.\nPossible plan choices:\np7: Fold side into main departures using unused half-rows at boot. Read them with a +64 displacement. No extra storage. Estimate: 48 clocks.\np3: Build signed list biases in destination padding and side-adjusted departures in unused half-rows. Add for slot and dispatch sign; delayed clock reset; +64 departure displacement. No extra storage. Estimate: 112 clocks.\np1: Use immediate side keys and piece color bits to form list addresses. Delay clock reset to pawn and promotion branches. No new table. Estimate: 56 clocks.\np9: Put a signed list bias in each destination record's spare word. One add computes slot and dispatch sign. Delay clock reset to pawn and promotion branches. No extra storage. Estimate: 64 clocks.",
+      "legal": [
+        "p7",
+        "p3",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "L",
+        "request_sha": "81ed719efae4b1ab18ddd320c3e7eb82198840117e26d7aaad88b3e026d1821e",
+        "input_bytes": 1650,
+        "started": "2026-12-17T01:28:47.841850+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p3",
+        "seconds": 2.22
+      }
+    },
+    {
+      "state": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.\nPossible plan choices:\np7: Fold side into main departures using unused half-rows at boot. Read them with a +64 displacement. No extra storage. Estimate: 48 clocks.\np3: Build signed list biases in destination padding and side-adjusted departures in unused half-rows. Add for slot and dispatch sign; delayed clock reset; +64 departure displacement. No extra storage. Estimate: 112 clocks.\np1: Use immediate side keys and piece color bits to form list addresses. Delay clock reset to pawn and promotion branches. No new table. Estimate: 56 clocks.\np9: Put a signed list bias in each destination record's spare word. One add computes slot and dispatch sign. Delay clock reset to pawn and promotion branches. No extra storage. Estimate: 64 clocks.\nProbe p3: Boot, tables and short submissions pass. 9728 bytes free; 16936 total ticks.",
+      "legal": [
+        "p7",
+        "p1",
+        "p9",
+        "STOP"
+      ],
+      "question": "Choose one untried probe with the best chance of a feasible improvement including one follow-up per plan. Two probes total. STOP to nominate early.",
+      "response": {
+        "arm": "L",
+        "request_sha": "83d5fa7162bbf703c48405293495bb89f2484c4c21bd83ee0dbce501a9d4c7e0",
+        "input_bytes": 1734,
+        "started": "2026-12-17T01:28:50.061819+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p1",
+        "seconds": 10.871
+      }
+    },
+    {
+      "state": "Optimize real move application in a chess search on a 7.83 MHz MC68000.\nMaximize summed ticks saved on a long ordinary fixed-work workload. Keep exact\nbehavior, 1.5 MiB TT and at least 4096 installed bytes free. The actual assembly\nattack routine preserves D2 (origin). Assembly saves are additional insurance.\nEstimates are nominal clocks saved on one ordinary nonpawn quiet not needing\nthe full legality test. A probe buys the completed implementation with short\nsearch results, including any follow-up, nine searches, 17037 stock ticks;\nsmaller is better. No extra revision. The scoring histories are hidden.\nPossible plan choices:\np7: Fold side into main departures using unused half-rows at boot. Read them with a +64 displacement. No extra storage. Estimate: 48 clocks.\np3: Build signed list biases in destination padding and side-adjusted departures in unused half-rows. Add for slot and dispatch sign; delayed clock reset; +64 departure displacement. No extra storage. Estimate: 112 clocks.\np1: Use immediate side keys and piece color bits to form list addresses. Delay clock reset to pawn and promotion branches. No new table. Estimate: 56 clocks.\np9: Put a signed list bias in each destination record's spare word. One add computes slot and dispatch sign. Delay clock reset to pawn and promotion branches. No extra storage. Estimate: 64 clocks.\nProbe p3: Boot, tables and short submissions pass. 9728 bytes free; 16936 total ticks.\nProbe p1: Boot, tables and short submissions pass. 10240 bytes free; 16987 total ticks.",
+      "legal": [
+        "p3",
+        "p1",
+        "STOP"
+      ],
+      "question": "Nominate one probed option worth implementing next given the evidence, or STOP to keep the incumbent. Do not nominate a refuted plan.",
+      "response": {
+        "arm": "L",
+        "request_sha": "216e9f9af77090f73aede69f9a34c07688ae5d6c7d79d2a73e80fca2abc14d3f",
+        "input_bytes": 1805,
+        "started": "2026-12-17T01:29:00.932546+00:00",
+        "usd": null,
+        "tokens": null,
+        "text": "p3",
+        "seconds": 4.402
+      }
+    }
+  ],
+  "seen": [
+    3,
+    0
+  ],
+  "nominee": 3,
+  "status": "ok"
+}

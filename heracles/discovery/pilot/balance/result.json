@@ -1,0 +1,82 @@
+{
+  "nomination": "c4814cb0a2d8ed743e1cb437ac0875396ad29c4dba068f082d7d8fe62c684934",
+  "candidate": "Y",
+  "retain": true,
+  "development": "d49-Y",
+  "interp": {
+    "ordinary": {
+      "ticks": 632680,
+      "G": {
+        "saved": 27217,
+        "percent": 4.124431540073678,
+        "signs": [
+          56,
+          0,
+          0
+        ]
+      }
+    },
+    "64": {
+      "ticks": 118,
+      "G": {
+        "saved": 3,
+        "percent": 2.479338842975207,
+        "signs": [
+          3,
+          14,
+          0
+        ]
+      }
+    },
+    "1024": {
+      "ticks": 1281,
+      "G": {
+        "saved": 24,
+        "percent": 1.839080459770115,
+        "signs": [
+          14,
+          3,
+          0
+        ]
+      }
+    },
+    "16384": {
+      "ticks": 21794,
+      "G": {
+        "saved": 649,
+        "percent": 2.8917702624426322,
+        "signs": [
+          15,
+          2,
+          0
+        ]
+      }
+    },
+    "late": {
+      "ticks": 868487,
+      "G": {
+        "saved": 31707,
+        "percent": 3.522240761435868,
+        "signs": [
+          91,
+          5,
+          0
+        ]
+      }
+    },
+    "transfer": {
+      "ticks": 674485,
+      "G": {
+        "saved": 28979,
+        "percent": 4.1194716431828775,
+        "signs": [
+          95,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "interp_record": "6fa54c3eeb6b1e07f224eeb30c7ed5c2585e35496eaef3f981da62d557d38670",
+  "rebuild": "e7538ad18843fc02ef73f0d2b12694942363aeaa6510d41af6732f921409786c"
+}

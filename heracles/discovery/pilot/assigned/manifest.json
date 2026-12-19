@@ -1,0 +1,118 @@
+{
+  "started": "2026-12-17T00:52:02.085206+00:00",
+  "note": "Assigned objective; independent restarts",
+  "files": {
+    "history.py": "5b489a3ee8aa36f8de49122e5939b2e19a019cc2fc17e227673f52b9d1834ddc",
+    "packets.py": "7f54ee7348e98ffff46c3bbb8194d153d1d7de26418a9a7e9d724e93e95da221",
+    "round.py": "6e0db8117257cb50ccadc35f8109dde0b65094dd7663df5498a8a587290b9e5d",
+    "score.py": "c7f310b31e7aaa9268ba8f5f4b9aed35248312e8b71f93e42770435b507311e4",
+    "slates.py": "407c170e8da45c1863d390e74861f98d6122279797380d01f8759fd58f4d9e8d"
+  },
+  "models": {
+    "S": {
+      "providerID": "openai",
+      "id": "gpt-6.2-sol",
+      "variant": "medium"
+    },
+    "L": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "D": {
+      "providerID": "opencode",
+      "id": "jev-1.13-free"
+    }
+  },
+  "inputs": {
+    "prompts": {
+      "A-near": "1f132b5760e038a8f3948811d67fca08b4eb854ac59168086bcdf698646fa961",
+      "A-uses": "1debe2718016bf8cedb8630c2011f0989d075c78f90b36808131c7552359662a",
+      "B-near": "2e2dc8268e8f602adec5b276edb367fd3a3884a6b495981d3973c784f5678f75",
+      "B-uses": "594449790a70035553c55fbbdcb5193b1afb99d975dde88c940983bfb8afda17"
+    },
+    "jobs": [
+      [
+        "A-near-S0",
+        "S",
+        "A-near"
+      ],
+      [
+        "A-near-L0",
+        "L",
+        "A-near"
+      ],
+      [
+        "A-uses-S0",
+        "S",
+        "A-uses"
+      ],
+      [
+        "A-uses-L0",
+        "L",
+        "A-uses"
+      ],
+      [
+        "B-near-S0",
+        "S",
+        "B-near"
+      ],
+      [
+        "B-near-L0",
+        "L",
+        "B-near"
+      ],
+      [
+        "B-uses-S0",
+        "S",
+        "B-uses"
+      ],
+      [
+        "B-uses-L0",
+        "L",
+        "B-uses"
+      ],
+      [
+        "A-near-S1",
+        "S",
+        "A-near"
+      ],
+      [
+        "A-near-L1",
+        "L",
+        "A-near"
+      ],
+      [
+        "A-uses-S1",
+        "S",
+        "A-uses"
+      ],
+      [
+        "A-uses-L1",
+        "L",
+        "A-uses"
+      ],
+      [
+        "B-near-S1",
+        "S",
+        "B-near"
+      ],
+      [
+        "B-near-L1",
+        "L",
+        "B-near"
+      ],
+      [
+        "B-uses-S1",
+        "S",
+        "B-uses"
+      ],
+      [
+        "B-uses-L1",
+        "L",
+        "B-uses"
+      ]
+    ]
+  },
+  "client": "opencode v2.2.6"
+}

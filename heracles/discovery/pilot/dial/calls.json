@@ -1,0 +1,14 @@
+{
+  "files": {
+    "writers.plan": "d2958e5d503ac3f5295958a327f57d09cc6416ee0d99c7686c2613098b0fcf99",
+    "F.txt": "3d9e4ac4b9ab66058ab110681080bd26806b99b8358497c3791eebf5b5a24b5f",
+    "plus.txt": "389b9e101b9806b89d0f00eae5ba68188db71bc1c4920ff6cdb91013a4ebeac8",
+    "SF.json": "765538c10edc125e12a9a801c887bb2116704af93c4024f4cea9fb695928f34e",
+    "Lplus.json": "c126f911eb8f9da35cadff55322e0514fe357fca5698665c009d35aeec78fec3",
+    "Splus.json": "1b757a6f1e66437445072f4877be061e8260481a01f0311c37ebf856112abf85",
+    "LF.json": "53c1a05e4bda7bc23b95f2d377bbb8914a4d788834673d121f1b3b284b2a99b8"
+  },
+  "errors": [],
+  "bytes": 9302,
+  "seconds": 235.75
+}

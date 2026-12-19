@@ -1,0 +1,43 @@
+{
+  "oracle": {
+    "cases": 178,
+    "attempts": 3847,
+    "sha256": "addd886b2ef58b3857aca4339ed281c07d3b2c242e0ed45308af95f23f38b9fb",
+    "counts": {
+      "return_1": 3338,
+      "flags_0000": 3242,
+      "flags_0008": 187,
+      "flags_0800": 16,
+      "flags_0808": 13,
+      "flags_8000": 175,
+      "return_2": 127,
+      "return_0": 382,
+      "flags_8008": 18,
+      "flags_0888": 25,
+      "flags_0880": 25,
+      "flags_0088": 25,
+      "flags_0080": 25,
+      "pinned_ep_history": 10,
+      "flags_8888": 24,
+      "flags_8880": 24,
+      "flags_8088": 24,
+      "flags_8080": 24
+    }
+  },
+  "files": {
+    "transitions.h": "f03716528e6dc1dc83c20133411363c959bc734d93a4ee7306b70f8f9fe65322",
+    "transitions.py": "9a24874b87a8d28a1fe4c957e5cc9a0b09946308a1279d3dbb40674ab6c28fe7"
+  },
+  "results": {
+    "d16-all": {
+      "kernel": {
+        "bytes": 1246,
+        "relocs": 21,
+        "normalized": "71dd6378e2796fa477ae8003ccb59884e56d24370d3ecf6e52932217d8ff37db"
+      },
+      "application": "a13aa75849b86343eb719eb22baf99590c63992e5caca6045acb1852f7bd2331",
+      "lab": "30cfbed0aa022a54ca0ea21b7224c073dc55b922b49fc105458de91c6df6b364",
+      "ticks_to_tt": 1430
+    }
+  }
+}

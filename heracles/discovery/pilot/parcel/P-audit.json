@@ -1,0 +1,151 @@
+{
+  "inputs": {
+    "discovery/parcel_check.py": "6c795126e4eb6daf2d53e6a9903cab3adf08bbab3a35d4e03d80c3d744630ce1",
+    "discovery/spool_check.py": "d1af6a3128a0aced8e31271adbd40f578a25e8b752fc0356ba35e6cbba6c0b87",
+    "discovery/pilot/spool/audit.json": "62057f40496f33d939a764ad17fc993941c28c9a955f1c10ed532bcc62c3f4f9",
+    "discovery/pilot/parcel/P.json": "cda168eb0b73b61861fa929a1750ed9cd3676eca9be28931bb33eebc9955d8fc",
+    "discovery/pilot/parcel/P-trace.json": "fbf3cd48a7553bca58b20093a7ea3801cc48e869a55f258a4fc595085a7c8b27",
+    "discovery/pilot/parcel/B-trace.json": "dda329fb1a8432c380be701edb08d5b88f5cb44eee07e3fd44bd7862414f4dac"
+  },
+  "application": "a0083aa0264ee0030664ff04857aa52ef5be37b7fb5c3fa9ab1dc74da68f8bdf",
+  "link": {
+    "lengths": {
+      "ab": 9410,
+      "q": 4026,
+      "join": 236
+    },
+    "total": 13672,
+    "calls": [
+      [
+        "parcel_q",
+        58838,
+        "3d40"
+      ],
+      [
+        "parcel_q",
+        60490,
+        "3a00"
+      ],
+      [
+        "alphabeta",
+        64620,
+        "3d40"
+      ]
+    ],
+    "refs": [],
+    "pc": 77556,
+    "body": "226f0004302f000a4a2901b7671a322f000e342901ba4a4066104a41660c300202400fff004010004e750c40f000620000860c41f0006200007e0c41e00064700c40f000676a43faff980c40200064184a4067140c401000650a0240000fd04030310000004010000c41200064184a4167140c411000650a0241000fd241323110000041100006411000b0416402c14102410fff80410242000fd442807120000c4020006400ff8202400fff6000ff7a303cf0004e750c40f200642a0c41f20064240c40f001671e0c41f00167180c41f10063025341b041640230010c40f10067ce6000ff44303cffff4e75",
+    "table": "0001000200040008001000200040008001000200040008000001000200040008",
+    "stack": 151540
+  },
+  "physical": {
+    "body": {
+      "pc": 80194,
+      "bytes": 1694,
+      "sha": "3bcfa256060c4437bbf9e725701726748801ae7d350981dca751fdc575be4daa",
+      "programs": {
+        "2:84": "20186a0cb04363386f3ad6e901fc60344a406a0c4840b0436e20d6f100036024b0436e10d6f100004840b0436e0cd6f100026010d6e901fc60eed6e901fe6004d6f10000d2c4",
+        "6:163": "20186a2cb0436206d6f1000060346f32d6e901fc602c6e0c4840b0436e0cd6f10003601ed6e901fc600ed6e901fe6012b04362e2d6f100004840b0436eecd6f10002d2c4",
+        "6:72": "20186a0cb04363366f38d6e901fc6032b0436210d6f100004840b0436e1ad6f10002601e6e0c4840b0436e0cd6f100036010d6e901fc60e0d6e901fe6004d6f10000d2c4",
+        "6:216": "20186b36b0436218d6f100004840b0436e22d6f10002602a6f28d6e901fc60226e0c4840b0436e0cd6f100036014d6e901fc60d8d6e901fe6008b04362dad6f10000d2c4",
+        "6:84": "20186a0cb04363366f38d6e901fc6032b043630e6e1c4840b0436e1cd6f100036020d6f100004840b0436e0cd6f100026010d6e901fc60eed6e901fe6004d6f10000d2c4"
+      }
+    },
+    "raw": {
+      "center": 270626,
+      "entries": 24576,
+      "ordered_offsets": "db611cb902bad0e56b639b69be73945a1aaca824754217246139ee3b8f8660f7"
+    },
+    "make": {
+      "bytes": 1246,
+      "relocs": 21,
+      "normalized": "71dd6378e2796fa477ae8003ccb59884e56d24370d3ecf6e52932217d8ff37db"
+    },
+    "partition": {
+      "bytes": 228,
+      "refs": [
+        [
+          38,
+          "quiet_mid",
+          0
+        ],
+        [
+          124,
+          "SQ64_HI_OFF",
+          0
+        ],
+        [
+          130,
+          "SQ64_LO_OFF",
+          0
+        ]
+      ],
+      "normalized": "a422123fe15fa9b44df6cc8894ee690f56204f50396c4c07c7c6a978fb057906"
+    },
+    "ticks_to_tt": 1607,
+    "picker_pc": 82566,
+    "picker": "48e72030246f0010226f0014342f001a322f001e9441d241d2c1d4c155426b3c3011264941e90002b0585dcafffc6c0c3028fffe47e8fffe51caffeeb7c9671c3691328097c9220b34127000303210003480358210004cdf0c044e75700030124cdf0c044e75",
+    "cases": 33920,
+    "boot": {
+      "edge": {
+        "kernel": {
+          "bytes": 1828,
+          "refs": {
+            "edge_direct": 14,
+            "edge_bank": 30
+          },
+          "sha": "9f21deefcbc4afbc50d411166b2a3cad2b720144a3d47471bb43e42de6305f20"
+        },
+        "weights": "25d7a0ec520bdcc4b4189567c4df3762cd672ca8845f58d0e66e33d520c2f664",
+        "edges": "4c8a3532017f2f311ab79ed277f66b9786b5814d66422960211d1f5b93d0aa19",
+        "vectors": 3904,
+        "uses": {
+          "direct": 768,
+          "plus": 3904,
+          "promotion": 44,
+          "minus": 3668
+        },
+        "reserve": 131072
+      },
+      "bound": 6354,
+      "cells": 98304,
+      "lut": "54bf81ecbeab18c63b33fc9a13c415c8f4d08fc0d1328935bdfdaf0eb1fa72a0",
+      "bank": 790772,
+      "tables": {
+        "PCSQ_TBL": "3e5539de94ff321449bdce28f9d1ec3fe6a63418584cf8b92e38e2ba3dfce789"
+      }
+    },
+    "short": {
+      "base": 1876018,
+      "tail": 2309538,
+      "canary": "6184021f778aa954839d2513b0cfb7b0bb69e635a3fcaf63f2f15dd7bad9ae3d",
+      "ticks": [
+        1748,
+        2143,
+        1725,
+        1924,
+        1775,
+        1439,
+        1748,
+        1759,
+        1744
+      ]
+    },
+    "lab": "e23c9a52d4f89645a4b293a23b6aaa5ad1ab6ebab3ef05461fdfcb438be180c3",
+    "tests": {
+      "normal": [
+        15112,
+        15112,
+        15112,
+        15112
+      ],
+      "fallback": [
+        15112,
+        15112,
+        15112,
+        15112
+      ]
+    }
+  },
+  "seconds": 18.141
+}

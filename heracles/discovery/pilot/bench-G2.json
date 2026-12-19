@@ -1,0 +1,39 @@
+{
+  "name": "d10-G2",
+  "pc": 78244,
+  "macro": "20186b224a406b0eb0436f023003d6f100004840600448405240b0436f023003d6f10002600e4a406f0ab0436f023003d6f10000d2c4",
+  "application": "4f9f61a43d4c554d0938d86821f88708cf188f81bc470b3c91039f7083405212",
+  "disk": "ac3d08c69996abe3ca7164e4de1175ffd555821a2127b03aac0522eef7faafff",
+  "free": 10240,
+  "uci": "2353a2838097e8108621ab836629ff0e57b2331ef336f41f8c25e801c53544b4",
+  "elf": "ee4ce145d91a9170ad37ae9f21dc774ee74c2281a8bebf0f5c8f9b00b1fb298c",
+  "asm": "0854db1400118cc2a0aaa96481147cca90675411cdef355a023852beddf6a9aa",
+  "board": "22b90ee1c3e820b9a10a61822216576389581c41210771f3ca848a12dc4f03f3",
+  "tables": {
+    "PCSQ_TBL": "c25fbf4204ab2990021db086a6b2f1432246fdcc4f169f8193ae5fbc03d84861"
+  },
+  "tt": 1572864,
+  "ticks": [
+    1876,
+    2268,
+    1815,
+    2038,
+    1914,
+    1454,
+    1876,
+    1874,
+    1864
+  ],
+  "slot": "G2",
+  "started": "2026-12-17T01:27:57.576817+00:00",
+  "seconds": 15.281,
+  "lock": {
+    "transaction.md": "1bba543988e33d1b832b5f907a0571752d04733d6399fead597278aa2e47b2b7",
+    "field.md": "2749342cdf105d042a22c7ae34de52a5b1150dcace7b4988aadc3e984ace5dcd",
+    "field.json": "c5c38c5fc26c841aea7cfc3b9af73f4ebe0cd7ce28a147fd8bebb2f3cb2c5831"
+  },
+  "files": {
+    "field.py": "73cbf6a6442f2e70f5b6c7de5448e3c2359b5f1c4029265f1e54cbb7134f7169",
+    "synthesis.py": "98111b69e58d19f30ea9af4a2de87cd67de20929837c3ff9a826c388d3c838bb"
+  }
+}
