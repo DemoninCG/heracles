@@ -51,7 +51,8 @@ def sprt_llr_trinomial(w, d, l, elo0, elo1):
     return (n * (s1 - s0) * (2.0 * mu - s0 - s1)) / (2.0 * var)
 
 
-def play_one_game(w_white, w_black, start_fen, base_ticks, inc_ticks, fixed_movetime_ticks=0, max_depth=0):
+def play_one_game(w_white, w_black, start_fen, base_ticks, inc_ticks,
+                  fixed_movetime_ticks=0, max_depth=0, adjudicate=True):
     board = chess.Board(start_fen)
     w_white.new_game()
     w_black.new_game()
@@ -70,7 +71,8 @@ def play_one_game(w_white, w_black, start_fen, base_ticks, inc_ticks, fixed_move
     draw_streak = 0
     plies = 0
 
-    while not board.is_game_over(claim_draw=True) and plies < 220:
+    ply_cap = 220 if adjudicate else 400
+    while not board.is_game_over(claim_draw=True) and plies < ply_cap:
         is_white = (board.turn == chess.WHITE)
         eng = w_white if is_white else w_black
         opp = w_black if is_white else w_white
@@ -128,6 +130,8 @@ def play_one_game(w_white, w_black, start_fen, base_ticks, inc_ticks, fixed_move
         opp.play_move(mv_str)
         plies += 1
 
+        if not adjudicate:
+            continue
         # Score from White's perspective
         w_sc = sc if is_white else -sc
         if plies >= 16:
@@ -154,7 +158,9 @@ def play_one_game(w_white, w_black, start_fen, base_ticks, inc_ticks, fixed_move
             draw_streak = 0
 
     outcome = board.outcome(claim_draw=True)
-    if outcome is None or outcome.winner is None:
+    if outcome is None:
+        return 0.5, "draw" if adjudicate else "ply_cap", plies, stats
+    if outcome.winner is None:
         return 0.5, "draw", plies, stats
     return (1.0 if outcome.winner == chess.WHITE else 0.0), "mate", plies, stats
 
@@ -173,6 +179,8 @@ def main():
     ap.add_argument("--elo1", type=float, default=20.0)
     ap.add_argument("--clock-scale", type=float, default=0.95)
     ap.add_argument("--no-sprt", action="store_true", help="Run all max-games without early SPRT stop")
+    ap.add_argument("--no-adjudication", action="store_true",
+                    help="Play out endgames without evaluation-based decisions (400-ply cap)")
     args = ap.parse_args()
 
     with open(args.openings) as f:
@@ -194,6 +202,7 @@ def main():
 
     stop_evt = threading.Event()
     lock = threading.Lock()
+    game_scores = {}
     agg = {
         "w": 0, "d": 0, "l": 0, "plies": 0,
         "base_nodes": 0, "base_ticks": 0, "base_depth": 0, "base_moves": 0,
@@ -216,17 +225,22 @@ def main():
                 except queue.Empty:
                     break
                 if test_is_white:
-                    res, reason, plies, st = play_one_game(wt, wb, fen, base_ticks, inc_ticks, fixed_mt_ticks, args.depth)
+                    res, reason, plies, st = play_one_game(
+                        wt, wb, fen, base_ticks, inc_ticks, fixed_mt_ticks, args.depth,
+                        adjudicate=not args.no_adjudication)
                     test_score = res
                     tn, tt, td, tm = st["w_nodes"], st["w_ticks"], st["w_depth"], st["w_moves"]
                     bn, bt, bd, bm = st["b_nodes"], st["b_ticks"], st["b_depth"], st["b_moves"]
                 else:
-                    res, reason, plies, st = play_one_game(wb, wt, fen, base_ticks, inc_ticks, fixed_mt_ticks, args.depth)
+                    res, reason, plies, st = play_one_game(
+                        wb, wt, fen, base_ticks, inc_ticks, fixed_mt_ticks, args.depth,
+                        adjudicate=not args.no_adjudication)
                     test_score = 1.0 - res
                     bn, bt, bd, bm = st["w_nodes"], st["w_ticks"], st["w_depth"], st["w_moves"]
                     tn, tt, td, tm = st["b_nodes"], st["b_ticks"], st["b_depth"], st["b_moves"]
 
                 with lock:
+                    game_scores[gid] = test_score
                     if test_score == 1.0: agg["w"] += 1
                     elif test_score == 0.0: agg["l"] += 1
                     else: agg["d"] += 1
@@ -281,6 +295,14 @@ def main():
     emu_tot = (agg["base_ticks"] + agg["test_ticks"]) / 60.15
     print(f"\nRESULT: {verdict} | {n} games (+{agg['w']} ={agg['d']} -{agg['l']}) | "
           f"Elo {elo:+.1f} +/- {err:.1f} | LLR {llr:+.2f}")
+    pair_scores = [(s + game_scores[gid + 1]) / 2
+                   for gid, s in game_scores.items() if gid % 2 == 0 and gid + 1 in game_scores]
+    if 1 < len(pair_scores) <= len(openings):
+        mean = sum(pair_scores) / len(pair_scores)
+        se = math.sqrt(sum((value - mean) ** 2 for value in pair_scores)
+                       / (len(pair_scores) * (len(pair_scores) - 1)))
+        print(f"Paired: {len(pair_scores)} openings | Elo {elo_diff(mean):+.1f} "
+              f"[{elo_diff(mean - 1.96 * se):+.1f}, {elo_diff(mean + 1.96 * se):+.1f}] (95%)")
     print(f"Wall: {dt:.2f}s ({n/max(dt,1e-6):.1f} games/s) | Total 68k time: {emu_tot:.0f}s ({emu_tot/max(dt,1e-6):.0f}x aggregate)")
     print(f"Endings: {agg['reasons']}")
 

@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "engine": "/tmp/opencode/heracles-v32/heracles/engine/heracles_uci",
+    "engine_name": "Heracles 3.2",
+    "sf": "/home/corban/engines/stockfish/stockfish/stockfish-linux-x86-64-universal",
+    "sf_name": "Stockfish 19",
+    "pat_name": "Patricia 5.1",
+    "nodes": 100000,
+    "depth": 14,
+    "workers": 3,
+    "seed": 20261216,
+    "n_positions": 240
+  },
+  "categories": {
+    "supp:in_check": {
+      "n": 120,
+      "sf_mean_cpl": 28.925,
+      "sf_mean_cpl_ci": [
+        9.326458333333335,
+        50.57395833333328
+      ],
+      "sf_median_cpl": 0.0,
+      "sf_p90_cpl": 32.90000000000008,
+      "sf_blunder100_pct": 7.5,
+      "sf_blunder300_pct": 3.3333333333333335,
+      "sf_match_pct": 63.33333333333333,
+      "sf_wdl_loss_pp": 0.5316666666666666,
+      "pat_mean_cpl": 4.408333333333333,
+      "pat_mean_cpl_ci": [
+        1.2825000000000002,
+        10.012708333333329
+      ],
+      "pat_median_cpl": 0.0,
+      "pat_blunder100_pct": 0.8333333333333334,
+      "pat_match_pct": 71.66666666666667
+    },
+    "supp:winning_capture": {
+      "n": 120,
+      "sf_mean_cpl": 38.233333333333334,
+      "sf_mean_cpl_ci": [
+        16.297083333333333,
+        63.87979166666666
+      ],
+      "sf_median_cpl": 0.0,
+      "sf_p90_cpl": 106.0,
+      "sf_blunder100_pct": 11.666666666666666,
+      "sf_blunder300_pct": 3.3333333333333335,
+      "sf_match_pct": 73.33333333333333,
+      "sf_wdl_loss_pp": 1.855,
+      "pat_mean_cpl": 34.40833333333333,
+      "pat_mean_cpl_ci": [
+        12.551875,
+        62.55208333333333
+      ],
+      "pat_median_cpl": 0.0,
+      "pat_blunder100_pct": 4.166666666666666,
+      "pat_match_pct": 76.66666666666667
+    }
+  },
+  "overall": {
+    "n": 240,
+    "sf_mean_cpl": 33.579166666666666,
+    "sf_mean_cpl_ci": [
+      18.575520833333332,
+      52.776041666666664
+    ],
+    "sf_median_cpl": 0.0,
+    "sf_p90_cpl": 71.89999999999984,
+    "sf_blunder100_pct": 9.583333333333334,
+    "sf_blunder300_pct": 3.3333333333333335,
+    "sf_match_pct": 68.33333333333333,
+    "sf_wdl_loss_pp": 1.1933333333333331,
+    "pat_mean_cpl": 19.408333333333335,
+    "pat_mean_cpl_ci": [
+      6.438541666666667,
+      35.38260416666665
+    ],
+    "pat_median_cpl": 0.0,
+    "pat_blunder100_pct": 2.5,
+    "pat_match_pct": 74.16666666666667
+  }
+}
