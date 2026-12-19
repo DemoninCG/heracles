@@ -1,0 +1,55 @@
+{
+  "arm": "G2",
+  "request_sha": "96d896704d6c1c6020309c2efed6e153364263151f31069dd82b9007ad8e3e67",
+  "input_bytes": 3452,
+  "started": "2026-12-17T17:31:25.844177+00:00",
+  "answer": {
+    "type": "choice",
+    "name": "pick",
+    "choice": "M7",
+    "probabilities": [
+      {
+        "value": "M7",
+        "probability": 0.18423212358911234
+      },
+      {
+        "value": "C9",
+        "probability": 0.1451894195235768
+      },
+      {
+        "value": "N2",
+        "probability": 0.08826430671316116
+      },
+      {
+        "value": "A4",
+        "probability": 0.1331103780133466
+      },
+      {
+        "value": "S5",
+        "probability": 0.12754403964402586
+      },
+      {
+        "value": "B8",
+        "probability": 0.09907482266667757
+      },
+      {
+        "value": "Y3",
+        "probability": 0.10360756040233088
+      },
+      {
+        "value": "U6",
+        "probability": 0.11897734944776875
+      }
+    ],
+    "confidence": 0.18423212358911234
+  },
+  "usd": 0.000121,
+  "tokens": {
+    "input": 1210,
+    "output": 0
+  },
+  "served": "google/gemini-decision-2-20261215",
+  "provider": "Google AI Studio",
+  "text": "M7",
+  "seconds": 0.902
+}

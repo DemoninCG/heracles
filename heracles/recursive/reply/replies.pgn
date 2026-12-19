@@ -1,0 +1,35 @@
+[Event "R11 recovered cutoff"]
+[Site "?"]
+[Date "2026.12.18"]
+[Round "784/1/31/3"]
+[White "X01 analysis"]
+[Black "X01 analysis"]
+[Result "*"]
+[FEN "2kr3r/1p3ppp/p7/2b2P2/P1P1nBP1/8/2P1N2P/R4R1K b - - 0 21"]
+[SetUp "1"]
+
+{ X01 e4f2, this swap alone e4d2, all swaps e4f2, learned order e4f2. The line leads to an internal search decision. } 21... Nf2+ 22. Kg2 Nxg4 23. Kf3 { Search depth 4, cutoff at 41 cp. Fuller tails cut in both orders at d, d+1, d+2: True, True, True. } 23... Nf2 { Original priority. H=0, C=0. Tail return 30 cp in 82 counts. This move was searched. } ( 23... Rde8 { Swapped priority. H=-17, C=160. Tail return 50 cp in 117 counts. This move was searched. } ) *
+
+[Event "R11 suppressed cutoff"]
+[Site "?"]
+[Date "2026.12.18"]
+[Round "885/1/17/5"]
+[White "X01 analysis"]
+[Black "X01 analysis"]
+[Result "*"]
+[FEN "r1b2rk1/pp4bp/3Bpnp1/P4p2/4p3/2N3P1/1PP1PPBP/R4RK1 b - - 0 14"]
+[SetUp "1"]
+
+{ X01 f8d8, this swap alone f8e8, all swaps f8f7, learned order f8d8. The line leads to an internal search decision. } 14... Re8 15. Nb5 Rd8 { Search depth 3, cutoff at 75 cp. Fuller tails cut in both orders at d, d+1, d+2: True, True, True. } 16. Be5 { Original priority. H=52, C=1. Tail return 151 cp in 12 counts. This move was searched. } ( 16. Rad1 { Swapped priority. H=-16, C=301. Tail return 74 cp in 140 counts. This move was searched. } ) *
+
+[Event "R11 reversed cutoff"]
+[Site "?"]
+[Date "2026.12.18"]
+[Round "977/0/31/0"]
+[White "X01 analysis"]
+[Black "X01 analysis"]
+[Result "*"]
+[FEN "r5k1/pp2qpb1/2p1rp2/5RpQ/3P3p/1P2P2P/PB1P2P1/5R1K b - - 3 21"]
+[SetUp "1"]
+
+{ X01 a8e8, this swap alone a8d8, all swaps a8d8, learned order a8d8. The line leads to an internal search decision. } 21... Re8 22. a3 Qd6 23. a4 { Search depth 1, cutoff at 0 cp. Fuller tails cut in both orders at d, d+1, d+2: True, True, False. } 23... a6 { Original priority. H=31, C=0. Tail return -151 cp in 6 counts. This move was searched. } ( 23... Qd7 { Swapped priority. H=0, C=64. Tail return 2 cp in 2 counts. This move was searched. } ) *

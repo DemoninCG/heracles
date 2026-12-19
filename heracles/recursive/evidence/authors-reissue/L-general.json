@@ -1,0 +1,10 @@
+{
+  "arm": "L",
+  "request_sha": "e1f7705973039739d433daf16e9b16188d87a441cc9a7250880d2c21ad8feb1e",
+  "input_bytes": 2179,
+  "started": "2026-12-17T11:37:57.137584+00:00",
+  "usd": null,
+  "tokens": null,
+  "text": "{\"features\":[\"q12\",\"q60\",\"mat\"],\"why\":\"The evaluator may misprice positional compensation for material imbalances, so learn a joint code from the most active paired projections and condition its correction on material advantage.\"}",
+  "seconds": 6.872
+}

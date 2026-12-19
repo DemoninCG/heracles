@@ -1,0 +1,258 @@
+{
+  "X": {
+    "1536": {
+      "n": 256,
+      "used": 0,
+      "changed": 0,
+      "calls": 0,
+      "actions": 0,
+      "depth": 3.9765625,
+      "reached8": 0,
+      "work8": 386522
+    },
+    "16384": {
+      "n": 256,
+      "used": 0,
+      "changed": 0,
+      "calls": 0,
+      "actions": 0,
+      "depth": 8.1328125,
+      "reached8": 186,
+      "work8": 2807377
+    },
+    "98304": {
+      "n": 256,
+      "used": 0,
+      "changed": 0,
+      "calls": 0,
+      "actions": 0,
+      "depth": 11.703125,
+      "reached8": 251,
+      "work8": 3271790
+    }
+  },
+  "alpha": {
+    "1536": {
+      "n": 256,
+      "used": 110,
+      "changed": 1,
+      "calls": 237,
+      "actions": 237,
+      "depth": 4.02734375,
+      "reached8": 0,
+      "work8": 386522
+    },
+    "16384": {
+      "n": 256,
+      "used": 252,
+      "changed": 65,
+      "calls": 6658,
+      "actions": 6658,
+      "depth": 8.60546875,
+      "reached8": 218,
+      "work8": 2464464
+    },
+    "98304": {
+      "n": 256,
+      "used": 252,
+      "changed": 61,
+      "calls": 24094,
+      "actions": 24094,
+      "depth": 12.328125,
+      "reached8": 251,
+      "work8": 2662105
+    }
+  },
+  "retry": {
+    "1536": {
+      "n": 256,
+      "used": 166,
+      "changed": 14,
+      "calls": 1564,
+      "actions": 453,
+      "depth": 3.90625,
+      "reached8": 0,
+      "work8": 386522
+    },
+    "16384": {
+      "n": 256,
+      "used": 252,
+      "changed": 66,
+      "calls": 24940,
+      "actions": 9151,
+      "depth": 8.07421875,
+      "reached8": 182,
+      "work8": 2879722
+    },
+    "98304": {
+      "n": 256,
+      "used": 252,
+      "changed": 59,
+      "calls": 148714,
+      "actions": 58084,
+      "depth": 11.75390625,
+      "reached8": 251,
+      "work8": 3401976
+    }
+  },
+  "single": {
+    "1536": {
+      "n": 256,
+      "used": 6,
+      "changed": 0,
+      "calls": 663,
+      "actions": 9,
+      "depth": 3.98046875,
+      "reached8": 0,
+      "work8": 386522
+    },
+    "16384": {
+      "n": 256,
+      "used": 248,
+      "changed": 35,
+      "calls": 9343,
+      "actions": 2066,
+      "depth": 8.4140625,
+      "reached8": 203,
+      "work8": 2622005
+    },
+    "98304": {
+      "n": 256,
+      "used": 251,
+      "changed": 65,
+      "calls": 32201,
+      "actions": 10527,
+      "depth": 12.27734375,
+      "reached8": 251,
+      "work8": 2913681
+    }
+  },
+  "pair": {
+    "1536": {
+      "n": 256,
+      "used": 103,
+      "changed": 1,
+      "calls": 683,
+      "actions": 188,
+      "depth": 4.0234375,
+      "reached8": 0,
+      "work8": 386522
+    },
+    "16384": {
+      "n": 256,
+      "used": 252,
+      "changed": 62,
+      "calls": 9184,
+      "actions": 4529,
+      "depth": 8.5078125,
+      "reached8": 211,
+      "work8": 2515352
+    },
+    "98304": {
+      "n": 256,
+      "used": 252,
+      "changed": 59,
+      "calls": 31692,
+      "actions": 17137,
+      "depth": 12.28515625,
+      "reached8": 251,
+      "work8": 2677848
+    }
+  },
+  "synth": {
+    "1536": {
+      "n": 256,
+      "used": 101,
+      "changed": 1,
+      "calls": 683,
+      "actions": 184,
+      "depth": 4.0234375,
+      "reached8": 0,
+      "work8": 386522
+    },
+    "16384": {
+      "n": 256,
+      "used": 251,
+      "changed": 55,
+      "calls": 9255,
+      "actions": 4387,
+      "depth": 8.50390625,
+      "reached8": 210,
+      "work8": 2505572
+    },
+    "98304": {
+      "n": 256,
+      "used": 251,
+      "changed": 64,
+      "calls": 32175,
+      "actions": 17090,
+      "depth": 12.3515625,
+      "reached8": 251,
+      "work8": 2702651
+    }
+  },
+  "S": {
+    "1536": {
+      "n": 256,
+      "used": 110,
+      "changed": 1,
+      "calls": 683,
+      "actions": 201,
+      "depth": 4.01171875,
+      "reached8": 0,
+      "work8": 386522
+    },
+    "16384": {
+      "n": 256,
+      "used": 252,
+      "changed": 58,
+      "calls": 9525,
+      "actions": 4722,
+      "depth": 8.59375,
+      "reached8": 222,
+      "work8": 2535606
+    },
+    "98304": {
+      "n": 256,
+      "used": 252,
+      "changed": 59,
+      "calls": 32246,
+      "actions": 17792,
+      "depth": 12.3828125,
+      "reached8": 251,
+      "work8": 2708047
+    }
+  },
+  "L": {
+    "1536": {
+      "n": 256,
+      "used": 103,
+      "changed": 1,
+      "calls": 690,
+      "actions": 212,
+      "depth": 4.01953125,
+      "reached8": 0,
+      "work8": 386522
+    },
+    "16384": {
+      "n": 256,
+      "used": 252,
+      "changed": 61,
+      "calls": 9440,
+      "actions": 4930,
+      "depth": 8.46484375,
+      "reached8": 205,
+      "work8": 2526076
+    },
+    "98304": {
+      "n": 256,
+      "used": 252,
+      "changed": 63,
+      "calls": 31633,
+      "actions": 17593,
+      "depth": 12.36328125,
+      "reached8": 251,
+      "work8": 2726667
+    }
+  }
+}

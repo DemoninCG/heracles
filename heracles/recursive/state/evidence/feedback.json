@@ -1,0 +1,85 @@
+{
+  "source": "11caebaf409acafadbddae011f595768c5259b0278e8da5f75412f6d469c02d5",
+  "effects": {
+    "dense-X": {
+      "diverged": 128,
+      "record": 115,
+      "move": 27,
+      "score": 113,
+      "depth": 68,
+      "changed": 5619,
+      "unchanged": 7760
+    },
+    "byte-X": {
+      "diverged": 128,
+      "record": 111,
+      "move": 27,
+      "score": 111,
+      "depth": 64,
+      "changed": 6943,
+      "unchanged": 6851
+    },
+    "byte-dense": {
+      "diverged": 128,
+      "record": 105,
+      "move": 23,
+      "score": 104,
+      "depth": 60,
+      "changed": 6553,
+      "unchanged": 8859
+    }
+  },
+  "totals": {
+    "X": {
+      "queries": 1942987,
+      "shifts": [
+        [
+          18901,
+          12498
+        ],
+        [
+          12317,
+          9858
+        ],
+        [
+          7779,
+          12902
+        ]
+      ]
+    },
+    "dense": {
+      "queries": 1949779,
+      "shifts": [
+        [
+          19496,
+          12552
+        ],
+        [
+          12968,
+          9923
+        ],
+        [
+          7776,
+          12858
+        ]
+      ]
+    },
+    "byte": {
+      "queries": 1953114,
+      "shifts": [
+        [
+          19033,
+          12535
+        ],
+        [
+          12650,
+          10196
+        ],
+        [
+          7756,
+          12995
+        ]
+      ]
+    }
+  }
+}

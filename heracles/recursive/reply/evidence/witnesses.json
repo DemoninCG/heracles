@@ -1,0 +1,310 @@
+{
+  "recovered": {
+    "candidates": 198,
+    "key": [
+      784,
+      1,
+      31
+    ],
+    "index": 3,
+    "history": "e2e4 c7c5 f1c4 e7e6 d1f3 a7a6 a2a4 b8c6 d2d3 c6e5 f3g3 e5c4 d3c4 g8f6 b1c3 d7d6 g1e2 e6e5 e1g1 c8e6 f2f4 e6c4 f4e5 d6e5 g3e5 d8e7 e5f5 e7e6 c1f4 e6f5 e4f5 e8c8 b2b3 c4e2 c3e2 c5c4 b3c4 f8c5 g1h1 f6e4 g2g4",
+    "path": [
+      "e4f2",
+      "h1g2",
+      "f2g4",
+      "g2f3"
+    ],
+    "fen": "2kr3r/1p3ppp/p7/2b2P2/P1P2Bn1/5K2/2P1N2P/R4R2 b - - 0 1",
+    "moves": [
+      "g4f2",
+      "d8e8"
+    ],
+    "normal": [
+      29815,
+      30,
+      82,
+      19,
+      1,
+      0
+    ],
+    "swap": [
+      29811,
+      50,
+      117,
+      1,
+      0,
+      1
+    ],
+    "verdicts": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "base": [
+      "e4f2",
+      54,
+      8,
+      16384
+    ],
+    "isolated": [
+      "e4d2",
+      51,
+      8,
+      16384
+    ],
+    "always": [
+      "e4f2",
+      97,
+      7,
+      16384
+    ],
+    "joint": [
+      "e4f2",
+      97,
+      7,
+      16384
+    ],
+    "event": [
+      24,
+      178128370,
+      3442,
+      2794075334,
+      7471,
+      7,
+      4,
+      4,
+      41,
+      109,
+      109,
+      12,
+      1,
+      1,
+      1,
+      29815,
+      9494,
+      5430,
+      29811,
+      0,
+      -17,
+      0,
+      160,
+      10,
+      12,
+      96,
+      37
+    ],
+    "line": "21...Nf2+ 22. Kg2 Nxg4 23. Kf3",
+    "san": [
+      "Nf2",
+      "Rde8"
+    ]
+  },
+  "suppressed": {
+    "candidates": 100,
+    "key": [
+      885,
+      1,
+      17
+    ],
+    "index": 5,
+    "history": "g1f3 f7f5 g2g3 g8f6 f1g2 b8c6 d2d4 d7d6 e1g1 g7g6 d4d5 c6e5 f3e5 d6e5 b1c3 f8g7 a2a4 e5e4 c1f4 e8g8 a4a5 e7e6 d5d6 c7d6 d1d6 d8d6 f4d6",
+    "path": [
+      "f8e8",
+      "c3b5",
+      "e8d8"
+    ],
+    "fen": "r1br2k1/pp4bp/3Bpnp1/PN3p2/4p3/6P1/1PP1PPBP/R4RK1 w - - 0 1",
+    "moves": [
+      "d6e5",
+      "a1d1"
+    ],
+    "normal": [
+      17491,
+      151,
+      12,
+      1,
+      1,
+      0
+    ],
+    "swap": [
+      16979,
+      74,
+      140,
+      12,
+      0,
+      1
+    ],
+    "verdicts": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "base": [
+      "f8d8",
+      -98,
+      8,
+      16384
+    ],
+    "isolated": [
+      "f8e8",
+      -77,
+      7,
+      16384
+    ],
+    "always": [
+      "f8f7",
+      -72,
+      8,
+      16384
+    ],
+    "joint": [
+      "f8d8",
+      -98,
+      8,
+      16384
+    ],
+    "event": [
+      8,
+      203933283,
+      2659,
+      2427560801,
+      61679,
+      6,
+      3,
+      3,
+      75,
+      149,
+      149,
+      14,
+      1,
+      2,
+      2,
+      773,
+      29556,
+      17491,
+      768,
+      52,
+      -16,
+      1,
+      301,
+      3,
+      4,
+      192,
+      36
+    ],
+    "line": "14...Re8 15. Nb5 Rd8",
+    "san": [
+      "Be5",
+      "Rad1"
+    ]
+  },
+  "reversed": {
+    "candidates": 65,
+    "key": [
+      977,
+      0,
+      31
+    ],
+    "index": 0,
+    "history": "g1f3 d7d5 b1c3 d5d4 c3e4 b8c6 e2e3 d4e3 f2e3 g8f6 f1d3 c6b4 e1g1 b4d3 c2d3 h7h6 d1e2 g7g5 e4f6 e7f6 b2b3 h6h5 c1b2 f8h6 a1e1 h5h4 h2h3 e8g8 f3d4 h6g7 d4f5 c8f5 f1f5 f8e8 e1f1 e8e6 d3d4 c7c6 e2h5 d8e7 g1h1",
+    "path": [
+      "a8e8",
+      "a2a3",
+      "e7d6",
+      "a3a4"
+    ],
+    "fen": "4r1k1/pp3pb1/2pqrp2/5RpQ/P2P3p/1P2P2P/1B1P2P1/5R1K b - - 0 1",
+    "moves": [
+      "a7a6",
+      "d6d7"
+    ],
+    "normal": [
+      20576,
+      -151,
+      6,
+      3,
+      1,
+      0
+    ],
+    "swap": [
+      25427,
+      2,
+      2,
+      1,
+      0,
+      1
+    ],
+    "verdicts": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    "base": [
+      "a8e8",
+      -48,
+      7,
+      16384
+    ],
+    "isolated": [
+      "a8d8",
+      -87,
+      7,
+      16384
+    ],
+    "always": [
+      "a8d8",
+      -60,
+      8,
+      16384
+    ],
+    "joint": [
+      "a8d8",
+      -33,
+      6,
+      16384
+    ],
+    "event": [
+      7,
+      57757891,
+      1833,
+      2667641726,
+      4713,
+      5,
+      4,
+      1,
+      0,
+      -16,
+      -16,
+      18,
+      0,
+      0,
+      0,
+      0,
+      12320,
+      20576,
+      25427,
+      31,
+      0,
+      0,
+      64,
+      9,
+      13,
+      16,
+      34
+    ],
+    "line": "21...Re8 22. a3 Qd6 23. a4",
+    "san": [
+      "a6",
+      "Qd7"
+    ]
+  }
+}

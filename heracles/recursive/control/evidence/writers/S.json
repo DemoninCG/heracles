@@ -1,0 +1,10 @@
+{
+  "arm": "S",
+  "request_sha": "a50abe17614e4422c621f0c00f12fd23b89917bd904c5b491da97fee9610c8e2",
+  "input_bytes": 2159,
+  "started": "2026-12-17T12:31:37.127053+00:00",
+  "usd": null,
+  "tokens": null,
+  "text": "{\n  \"features\": [\"depth\", \"order\", \"state\"],\n  \"why\": \"Reducing after an early alpha raise at a deeper node can save work on many remaining siblings, while the check flag helps guard against missing a stronger tactical reply.\"\n}",
+  "seconds": 7.482
+}

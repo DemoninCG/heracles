@@ -1,0 +1,28 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -492,6 +492,7 @@
+ Score ab_entry(Board *b, Score alpha, Score beta, int ply, int16_t depth, int16_t in_chk, int allow_null)
+ {
+     int pv_node = (beta - alpha > 1);
++    int raised = 0;
+     int improving, mate_threat = 0;
+     Score orig_alpha = alpha;
+     Score static_eval, eval;
+@@ -939,6 +940,17 @@
+                             }
+                             break;
+                         }
++                        if (!raised && ply>0 && depth>=3 && depth<12 && sc<SCORE_MATE_IN_MAX && sc>-SCORE_MATE_IN_MAX) {
++                            #define MAG(x) ((x)<0 ? -(x) : (x))
++                            #define BIN(x,a,b,c) (((x)>=(a))+((x)>=(b))+((x)>=(c)))
++                            static const uint8_t lower[]={0,0,0,0,0,1,1,0,0,0,0,1,0,1,1,1};
++                            static const uint8_t offset[]={0,0,8,0,4,12,8,0,12,12,12,8,12,12,12,8};
++                            int reduce=lower[offset[4*(BIN(sc-orig_alpha,8,24,64))+(BIN(beta-sc,8,24,64))]+(depth<6 ? depth-3 : 3)];
++                            #undef BIN
++                            #undef MAG
++                            raised = 1;
++                            depth -= reduce;
++                        }
+                     }
+                 }
+ 

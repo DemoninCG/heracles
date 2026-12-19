@@ -1,0 +1,55 @@
+{
+  "arm": "D",
+  "request_sha": "f499ffd2ccdc42d3dfe9210c21ef52203f9ff245e226464059601ea6fe024b4b",
+  "input_bytes": 1965,
+  "started": "2026-12-17T11:39:28.070995+00:00",
+  "answer": {
+    "type": "choice",
+    "name": "pick",
+    "choice": "r6",
+    "probabilities": [
+      {
+        "value": "r7",
+        "probability": 0.01
+      },
+      {
+        "value": "r2",
+        "probability": 0.01
+      },
+      {
+        "value": "r9",
+        "probability": 0.03
+      },
+      {
+        "value": "r5",
+        "probability": 0.01
+      },
+      {
+        "value": "r4",
+        "probability": 0.18
+      },
+      {
+        "value": "r1",
+        "probability": 0.02
+      },
+      {
+        "value": "r6",
+        "probability": 0.7
+      },
+      {
+        "value": "r8",
+        "probability": 0.04
+      }
+    ],
+    "confidence": 0.66
+  },
+  "usd": 0,
+  "tokens": {
+    "input": 963,
+    "output": 82
+  },
+  "served": "jev-1.13-free",
+  "provider": null,
+  "text": "r6",
+  "seconds": 0.423
+}

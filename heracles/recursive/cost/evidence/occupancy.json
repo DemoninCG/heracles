@@ -1,0 +1,67 @@
+{
+  "script": "c5caa418a3038e1514ce6a371b49e2959e9c262b55a3b7f753ce93d9e2bc53c2",
+  "arms": {
+    "bounded-always": {
+      "source": "8e3f76ee6b13f66338df2818cb694eab2fa6ab86e332c905a55317469f50773e",
+      "totals": {
+        "16384": {
+          "snapshots": 64,
+          "positive_bound": 5589,
+          "stale_positive": 960,
+          "live": 4629,
+          "exact": 3654,
+          "singleton": 2262,
+          "one_or_two": 3294,
+          "cells": 9754,
+          "one": 1171490,
+          "two": 1473060,
+          "sum": 1643417
+        },
+        "98304": {
+          "snapshots": 32,
+          "positive_bound": 5981,
+          "stale_positive": 1191,
+          "live": 4790,
+          "exact": 2954,
+          "singleton": 1830,
+          "one_or_two": 2699,
+          "cells": 15178,
+          "one": 2236280,
+          "two": 2989079,
+          "sum": 3777320
+        }
+      }
+    },
+    "bounded-joint": {
+      "source": "f13a318514dfa45b38c14f42763b3bc2fe57dc36ab25d553e38672a1f2848298",
+      "totals": {
+        "16384": {
+          "snapshots": 64,
+          "positive_bound": 5570,
+          "stale_positive": 959,
+          "live": 4611,
+          "exact": 3673,
+          "singleton": 2282,
+          "one_or_two": 3275,
+          "cells": 9707,
+          "one": 1173942,
+          "two": 1480388,
+          "sum": 1652267
+        },
+        "98304": {
+          "snapshots": 32,
+          "positive_bound": 5921,
+          "stale_positive": 1219,
+          "live": 4702,
+          "exact": 3002,
+          "singleton": 1787,
+          "one_or_two": 2626,
+          "cells": 14693,
+          "one": 2209737,
+          "two": 2965064,
+          "sum": 3712991
+        }
+      }
+    }
+  }
+}

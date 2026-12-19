@@ -1,0 +1,8 @@
+{
+  "plan": "5c44910c7ab8e3096eaf126bc46f669d6941771ec7f0736a374765db72d783ea",
+  "symmetry": "3db9c8b739cef02ca408e0071c13490bf94c0033c8b90f458579bfcc0fbe178d",
+  "ledger": "8789ff76f8945cf4165c080ff1ef79a73d6cea5dd708c7d7b03e98f5530b5156",
+  "workers": 7,
+  "dispatched": 512,
+  "seconds": 140.891
+}

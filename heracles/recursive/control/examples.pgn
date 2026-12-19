@@ -1,0 +1,40 @@
+[Event "R05 tune: preserving a defensive try"]
+[Site "X01 warm search"]
+[Date "2026.12.18"]
+[Round "758.1.50"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/pp3r1k/6p1/3q1bBp/3p3P/2r1P3/P5P1/Q2BR1K1 w - - 1 32"]
+
+{After 31.fxe3 Rc3 inside the tree. At count 8818 of 16384, Bf3
+has raised alpha by 25 cp to -334, with 190 cp still to beta.
+Pair reduces at depth 4. Synth uses the gap to beta and keeps depth.
+Variations after each bishop move are Stockfish d19, not game moves.}
+32. Bb3! {Full search: 257 more counts. Stockfish -163, Patricia d12 -95.}
+(32. Bf3 {Reduced: 27 more counts. Stockfish -610, Patricia d12 -177.}
+32... Be4 33. Bxe4 Qxe4 34. exd4 Qxd4+ 35. Kh1 Rd3 36. Qxd4 Rxd4)
+32... Rxb3 33. axb3 d3 34. Qc3 {Trading the bishop for the rook
+leaves White better chances. Even so, the isolated cut and both full
+programs still submit 31.fxe3 at the root.} *
+
+[Event "R05 tune: the cheaper choice can be better"]
+[Site "X01 warm search"]
+[Date "2026.12.18"]
+[Round "666.1.53"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "6r1/2Q1bk2/p3p1qp/1b6/1P2PB2/6NP/P4PP1/4R1K1 b - - 0 33"]
+
+{After 32...Rxc7 33.Qxc7 inside the tree. At count 7887 of 16384,
+Rf8 has raised alpha by 26 cp, leaving 111 cp to beta. Depth 5.
+Scores from Black's viewpoint; continuations are Stockfish d19.}
+33... Rf8 {Full search: 1064 more counts. Stockfish -793, Patricia d12 -332.}
+(33... Rg7 {Reduced: 209 more counts. Stockfish -733, Patricia d12 -330.}
+34. Be5 Rh7 35. Bd6 Kg8 36. Bxe7 Qe8 37. Qc1 Qxe7 38. e5 Rg7)
+34. Bd6 Re8 35. Re3 Qg5 36. e5 Kg8 37. Ne4 Qh4 38. Rg3+ Kh8
+{Both deeper judges slightly prefer the reduction's choice, although
+Black is in trouble in both lines. The root move remains 32...Rxc7.} *

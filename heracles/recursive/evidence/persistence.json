@@ -1,0 +1,58 @@
+{
+  "archive": "d694e6e73b2de621a10015abeb303e3eb242b1264201a30831410c0fbb1ecb68",
+  "multiple": 24,
+  "traceable": 8596,
+  "local": 624,
+  "arms": {
+    "base": {
+      "retained": 0,
+      "unpredicted": 0,
+      "present": 624,
+      "retained_present": 0,
+      "retained_missing": 0,
+      "median_prior": 0.0,
+      "median_edits": 0.0,
+      "missing_all": 0
+    },
+    "first": {
+      "retained": 624,
+      "unpredicted": 0,
+      "present": 624,
+      "retained_present": 624,
+      "retained_missing": 0,
+      "median_prior": 0.0,
+      "median_edits": 1.0,
+      "missing_all": 0
+    },
+    "cell": {
+      "retained": 492,
+      "unpredicted": 243,
+      "present": 577,
+      "retained_present": 464,
+      "retained_missing": 28,
+      "median_prior": 6.0,
+      "median_edits": 18.0,
+      "missing_all": 359
+    },
+    "code": {
+      "retained": 407,
+      "unpredicted": 537,
+      "present": 541,
+      "retained_present": 360,
+      "retained_missing": 47,
+      "median_prior": 29.0,
+      "median_edits": 95.5,
+      "missing_all": 705
+    },
+    "all": {
+      "retained": 283,
+      "unpredicted": 1541,
+      "present": 453,
+      "retained_present": 204,
+      "retained_missing": 79,
+      "median_prior": 129.0,
+      "median_edits": 410.0,
+      "missing_all": 2048
+    }
+  }
+}

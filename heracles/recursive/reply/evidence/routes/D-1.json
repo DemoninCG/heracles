@@ -1,0 +1,55 @@
+{
+  "arm": "D",
+  "request_sha": "23b7e1fd5ad3ab680fe9387c9b550b2a9d046e6a953a15a47abe5d11de1d1e32",
+  "input_bytes": 3439,
+  "started": "2026-12-17T17:31:34.645715+00:00",
+  "answer": {
+    "type": "choice",
+    "name": "pick",
+    "choice": "Y3",
+    "probabilities": [
+      {
+        "value": "M7",
+        "probability": 0.09
+      },
+      {
+        "value": "C9",
+        "probability": 0
+      },
+      {
+        "value": "N2",
+        "probability": 0.01
+      },
+      {
+        "value": "A4",
+        "probability": 0.1
+      },
+      {
+        "value": "S5",
+        "probability": 0
+      },
+      {
+        "value": "B8",
+        "probability": 0
+      },
+      {
+        "value": "Y3",
+        "probability": 0.66
+      },
+      {
+        "value": "U6",
+        "probability": 0.14
+      }
+    ],
+    "confidence": 0.61
+  },
+  "usd": 0,
+  "tokens": {
+    "input": 1406,
+    "output": 82
+  },
+  "served": "jev-1.13-free",
+  "provider": null,
+  "text": "Y3",
+  "seconds": 0.527
+}

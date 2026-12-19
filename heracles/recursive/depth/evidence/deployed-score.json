@@ -1,0 +1,72 @@
+{
+  "source": "a8d16e332fe8462e38ec8621fd7a5f23af68b2749bf8c923331c5b06f557a116",
+  "policies": "d33bc28881360b3a5d925c22fb58b4b5d84cee4c4216f81614b8c20e67254aa4",
+  "group": "0::/user.slice/user-1000.slice/user@1000.service/heracles.slice/heracles-recursive.slice/heracles-recursive-job-749069.scope",
+  "queries": 142837,
+  "pairs": 256,
+  "forks": 512,
+  "disputes": 2556,
+  "split_vote": 606,
+  "table": {
+    "X": {
+      "smaller": 0,
+      "larger": 0,
+      "work": 811920,
+      "retries": 7149,
+      "found": 0,
+      "lost": 0,
+      "net": 0,
+      "judges": [
+        {
+          "miss": 942,
+          "false": 160,
+          "fixed": 0,
+          "broken": 0
+        },
+        {
+          "miss": 761,
+          "false": 299,
+          "fixed": 0,
+          "broken": 0
+        }
+      ]
+    },
+    "joint": {
+      "smaller": 35969,
+      "larger": 17981,
+      "work": 800299,
+      "retries": 3687,
+      "found": 418,
+      "lost": 273,
+      "net": 90,
+      "judges": [
+        {
+          "miss": 811,
+          "false": 174,
+          "fixed": 404,
+          "broken": 287
+        },
+        {
+          "miss": 657,
+          "false": 340,
+          "fixed": 377,
+          "broken": 314
+        }
+      ]
+    }
+  },
+  "contrasts": {
+    "X": {
+      "net": [
+        6.300888425267963,
+        2.918258927537446,
+        9.68351792299848
+      ],
+      "work": [
+        -1.4312986501133118,
+        -3.1877588902030656,
+        0.32516158997644184
+      ]
+    }
+  }
+}

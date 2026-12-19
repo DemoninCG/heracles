@@ -1,0 +1,10 @@
+{
+  "arm": "L",
+  "request_sha": "37b9b9d64957a60b3c93df5c8be7e23a821611791e03f7cf147003033a8c097a",
+  "input_bytes": 2161,
+  "started": "2026-12-17T12:31:37.132293+00:00",
+  "usd": null,
+  "tokens": null,
+  "text": "{\"features\":[\"source\",\"surprise\",\"depth\"],\"why\":\"Reducing siblings after a cached winner confirms expectations should save substantial work at greater depths, but may miss a stronger tactical alternative that only becomes apparent at full depth.\"}",
+  "seconds": 6.4
+}

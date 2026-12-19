@@ -1,0 +1,43 @@
+{
+  "arm": "D",
+  "request_sha": "e43515bbd98d9b750959accfe63f1574c358e3de0d83de698aa57d1fdd5c1a03",
+  "input_bytes": 2721,
+  "started": "2026-12-17T12:45:26.831290+00:00",
+  "answer": {
+    "type": "choice",
+    "name": "pick",
+    "choice": "D7",
+    "probabilities": [
+      {
+        "value": "D7",
+        "probability": 0.25
+      },
+      {
+        "value": "P4",
+        "probability": 0.09
+      },
+      {
+        "value": "T8",
+        "probability": 0.23
+      },
+      {
+        "value": "Y2",
+        "probability": 0.19
+      },
+      {
+        "value": "H5",
+        "probability": 0.24
+      }
+    ],
+    "confidence": 0.06
+  },
+  "usd": 0,
+  "tokens": {
+    "input": 1160,
+    "output": 58
+  },
+  "served": "jev-1.13-free",
+  "provider": null,
+  "text": "D7",
+  "seconds": 1.342
+}

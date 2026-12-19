@@ -1,0 +1,40 @@
+--- a/heracles/engine/eval.c
++++ b/heracles/engine/eval.c
+@@ -8,6 +8,13 @@
+ #else
+ #define H_NOINLINE
+ #endif
++
++static inline int bin8(int x) {return x<0 ? 0 : x>7 ? 7 : x;}
++ int r02_eval(const Board *b, const NnueAcc *a, int score) {
++    static const int8_t out[]={-48,0,0,0,0,0,0,0,-16,0,0,0,0,0,0,0,-4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,16,0,-48,0,0,0,0,0,48,0,0,0,0,0,0,48,0,0,0,0,0,0,0,0};
++    static const uint8_t inner[]={16,48,32,8,8,8,16,24,8,32,8,16,24,8,0,8,0,16,16,24,8,16,32,16,16,48,0,24,24,24,40,8,16,16,32,40,16,40,40,8,40,16,32,48,24,8,40,16,32,16,8,48,32,32,24,16,40,16,32,40,32,0,16,8};
++    return score+out[inner[8*bin8(((int16_t)((uint32_t)(b->side ? a->b : a->w)[12]))>>5)+bin8(((int16_t)((uint32_t)(b->side ? a->w : a->b)[16]))>>5)]+bin8(((int16_t)((((uint32_t)(b->side ? a->b : a->w)[2])+32768u)>>16))>>5)];
++}
+ 
+ /* Reference piece values for delta pruning / MVV-LVA */
+ const Score PIECE_VAL_MG[8] = { 0,  95, 380, 400, 500, 1020, 0, 0 };
+@@ -328,6 +335,8 @@
+ 
+         /* 2. 68K-NNUE evaluation (SWAR-32 lazy accumulator + zero-multiply SCReLU RAM-LUT) */
+         sc = nnue_eval_board(b);
++        if (b->phase > 6)
++            sc = (Score)r02_eval(b, b->acc ? b->acc : g_nnue_acc, sc);
+ 
+         /* 3. Cold-path endgame scaling (phase <= 6 only) */
+         if (b->phase <= 6) {
+--- a/heracles/mac/m68k_hot.S
++++ b/heracles/mac/m68k_hot.S
+@@ -2292,6 +2292,12 @@
+ 	asr.l	#4, %d0
+ 	sub.w	448(%a2), %d0		| - b->mat
+ .ev_store:
++	ext.l	%d0
++	move.l	%d0, -(%sp)
++	move.l	%a3, -(%sp)
++	move.l	%a2, -(%sp)
++	jsr	r02_eval
++	lea	12(%sp), %sp
+ 	move.w	%d3, (%a4)		| ee->key16 = k16
+ 	move.w	%d0, 2(%a4)		| ee->score = sc
+ 	ext.l	%d0

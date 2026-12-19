@@ -1,0 +1,40 @@
+{
+  "jobs": {
+    "S": {
+      "arm": "S",
+      "text": "Chess engine on a slow 68000. At a non-check null-window search\nnode, after earlier stages (cached move, captures, killers, countermove,\nspecial quiets), A is the first ordinary quiet by butterfly history H.\nC is history conditioned on previous piece/destination and reply piece/\ndestination. Quiet cutoffs earn positive history and tried losers earn\nnegative history. Unseen C=0. A different quiet B wins strictly by H+4*C.\nSwapping A and B's slots leaves H unchanged for pruning and reductions.\nOrder still matters for late reductions, pruning, cutoffs and future state.\nDecide whether to exchange. Training rewards fewer counts and agreement\non whether a cutoff exists with a replay disabling local move-loop\npruning and reductions. Root move and game strength are not the labels.\nLearn rank[x,y] > threshold[u,v]; both tables 4x4 with entries 0..3.\nRank nondecreasing on each axis, thresholds arbitrary. Four distinct\ninputs. Boundaries inclusive in higher bin. Names:\npush: C(B), boundaries 0,1,64\npull: -C(A), boundaries 0,1,64\ngain: C(B)-C(A), boundaries 8,32,128\nnear: minus (H(A)-H(B)), boundaries -127,-15,0\nedge: 4*(C(B)-C(A))-(H(A)-H(B)), boundaries 16,64,256\nweight: how easily B beats A: count strict wins with weights 2,1,1/2 instead of 4\nold: H(A), boundaries 0,16,128\nnew: H(B), boundaries 0,16,128\ndepth: effective remaining depth 1/2/3/4-6\ntried: number legal already searched 0/1/2/3+\nlack: beta minus static estimate, boundaries -24,24,96 centipawns\ntrend: 2*(improving static estimate from two plies ago) + (cached move exists)\npawns: 2*(A moves a pawn) + (B moves a pawn)\nphase: nonpawn material phase 0..24, boundaries 6,12,18\nChoose one evidence pair x,y from this list in its stated order:\n[[\"push\", \"pull\"], [\"gain\", \"near\"], [\"push\", \"near\"], [\"pull\", \"near\"], [\"edge\", \"weight\"]]\nChoose two other distinct names u,v to set the context threshold.\nReturn ONLY a JSON object with \"features\" (array of four names x,y,u,v)\nand \"why\" (one sentence predicting a benefit and a risk). Select only\nthe wiring. Both tables will be optimized automatically."
+    },
+    "L": {
+      "arm": "L",
+      "text": "Chess engine on a slow 68000. At a non-check null-window search\nnode, after earlier stages (cached move, captures, killers, countermove,\nspecial quiets), A is the first ordinary quiet by butterfly history H.\nC is history conditioned on previous piece/destination and reply piece/\ndestination. Quiet cutoffs earn positive history and tried losers earn\nnegative history. Unseen C=0. A different quiet B wins strictly by H+4*C.\nSwapping A and B's slots leaves H unchanged for pruning and reductions.\nOrder still matters for late reductions, pruning, cutoffs and future state.\nDecide whether to exchange. Training rewards fewer counts and agreement\non whether a cutoff exists with a replay disabling local move-loop\npruning and reductions. Root move and game strength are not the labels.\nLearn rank[x,y] > threshold[u,v]; both tables 4x4 with entries 0..3.\nRank nondecreasing on each axis, thresholds arbitrary. Four distinct\ninputs. Boundaries inclusive in higher bin. Names:\npush: C(B), boundaries 0,1,64\npull: -C(A), boundaries 0,1,64\ngain: C(B)-C(A), boundaries 8,32,128\nnear: minus (H(A)-H(B)), boundaries -127,-15,0\nedge: 4*(C(B)-C(A))-(H(A)-H(B)), boundaries 16,64,256\nweight: how easily B beats A: count strict wins with weights 2,1,1/2 instead of 4\nold: H(A), boundaries 0,16,128\nnew: H(B), boundaries 0,16,128\ndepth: effective remaining depth 1/2/3/4-6\ntried: number legal already searched 0/1/2/3+\nlack: beta minus static estimate, boundaries -24,24,96 centipawns\ntrend: 2*(improving static estimate from two plies ago) + (cached move exists)\npawns: 2*(A moves a pawn) + (B moves a pawn)\nphase: nonpawn material phase 0..24, boundaries 6,12,18\nChoose one evidence pair x,y from this list in its stated order:\n[[\"push\", \"pull\"], [\"gain\", \"near\"], [\"push\", \"near\"], [\"pull\", \"near\"], [\"edge\", \"weight\"]]\nChoose two other distinct names u,v to set the context threshold.\nReturn ONLY a JSON object with \"features\" (array of four names x,y,u,v)\nand \"why\" (one sentence predicting a benefit and a risk). Select only\nthe wiring. Both tables will be optimized automatically."
+    }
+  },
+  "models": {
+    "S": {
+      "providerID": "openai",
+      "id": "gpt-6.2-sol",
+      "variant": "medium"
+    },
+    "L": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "D": {
+      "providerID": "opencode",
+      "id": "jev-1.13-free"
+    },
+    "G2": {
+      "providerID": "openrouter",
+      "id": "google/gemini-decision-2"
+    }
+  },
+  "time": "2026-12-17T17:22:52.589742+00:00",
+  "client": "opencode v2.2.6",
+  "files": {
+    "R10.md": "39197394a2b1ad385cfdec9541892acaaa844f89a159a82e6ba4fe05e17c14ca",
+    "fit.md": "f02da3341aaf8df7da4b550d66927a844ede4e394512f1a8a9adeab781277286",
+    "ask.py": "49b406c9d66247945948123805be8067a1c2a2e58b4b052be21a0c5aacd738ae",
+    "round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051"
+  }
+}

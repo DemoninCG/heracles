@@ -1,0 +1,181 @@
+{
+  "time": "2026-12-17T11:39:27.544852+00:00",
+  "jobs": {
+    "D-0": {
+      "arm": "D",
+      "ids": {
+        "r7": "raw",
+        "r2": "mixed",
+        "r9": "random",
+        "r5": "S-general",
+        "r4": "L-general",
+        "r1": "S-latent",
+        "r6": "L-latent",
+        "r8": "hand"
+      },
+      "prompt": "A small chess engine fits 2-table neural corrections to warm search\nreplays on 640 training openings. Features choose a cell of an inner 8x8 table;\nthat code and the third feature index the outer 8x8 correction table. Root\nutility is expected game score estimated by cleared Stockfish depth-10 on each\nsubmitted child. We have one-site interventions on individual neural writes\nthat backed up to a submitted score. Most are quiescence leaves. Only a quarter\nof them affect the move. Real deployment applies corrections at EVERY fresh\nneural write. Search is 1536 counts in both arms. 'ours' is leaf side to\nmove. q are unnamed pretrained neural lanes. Eval is score, pos subtracts\nmaterial, abs is magnitude. Training gains in percentage points averaged over\nall traceable cases for single-site use, with raw WDL prices. Fold is the\nsame on four held-out parts of training, refitting numerical parameters but\nnot structure. Also shown: percentage of sites edited, mean absolute shift\nin cp. No speed term in this test. Beware overfit and correlated edits.\nID inputs train fold edit% meanAbsCp\nr7 q24,q80,q5 0.30298 0.16449 84.26956 11.71857\nr2 q24,q80,q5 0.30298 0.16449 84.26956 11.71857\nr9 q4,theirsRank,q44 0.27904 0.02323 93.03959 10.02545\nr5 q12,q60,eval 0.35063 -0.06032 88.20924 12.45693\nr4 q12,q60,mat 0.33188 -0.00686 85.62677 13.68803\nr1 q32,q80,pos 0.40159 -0.00606 90.97078 13.49538\nr6 q18,q66,pos 0.40516 0.01830 86.82375 12.03751\nr8 mat,pos,phase 0.32743 0.01315 82.45052 11.80603",
+      "choices": [
+        "r7",
+        "r2",
+        "r9",
+        "r5",
+        "r4",
+        "r1",
+        "r6",
+        "r8"
+      ],
+      "task": "Choose the ID most likely to have the largest net change in root-side utility on other openings under full-search use. Pick one."
+    },
+    "G2-0": {
+      "arm": "G2",
+      "ids": {
+        "r7": "raw",
+        "r2": "mixed",
+        "r9": "random",
+        "r5": "S-general",
+        "r4": "L-general",
+        "r1": "S-latent",
+        "r6": "L-latent",
+        "r8": "hand"
+      },
+      "prompt": "A small chess engine fits 2-table neural corrections to warm search\nreplays on 640 training openings. Features choose a cell of an inner 8x8 table;\nthat code and the third feature index the outer 8x8 correction table. Root\nutility is expected game score estimated by cleared Stockfish depth-10 on each\nsubmitted child. We have one-site interventions on individual neural writes\nthat backed up to a submitted score. Most are quiescence leaves. Only a quarter\nof them affect the move. Real deployment applies corrections at EVERY fresh\nneural write. Search is 1536 counts in both arms. 'ours' is leaf side to\nmove. q are unnamed pretrained neural lanes. Eval is score, pos subtracts\nmaterial, abs is magnitude. Training gains in percentage points averaged over\nall traceable cases for single-site use, with raw WDL prices. Fold is the\nsame on four held-out parts of training, refitting numerical parameters but\nnot structure. Also shown: percentage of sites edited, mean absolute shift\nin cp. No speed term in this test. Beware overfit and correlated edits.\nID inputs train fold edit% meanAbsCp\nr7 q24,q80,q5 0.30298 0.16449 84.26956 11.71857\nr2 q24,q80,q5 0.30298 0.16449 84.26956 11.71857\nr9 q4,theirsRank,q44 0.27904 0.02323 93.03959 10.02545\nr5 q12,q60,eval 0.35063 -0.06032 88.20924 12.45693\nr4 q12,q60,mat 0.33188 -0.00686 85.62677 13.68803\nr1 q32,q80,pos 0.40159 -0.00606 90.97078 13.49538\nr6 q18,q66,pos 0.40516 0.01830 86.82375 12.03751\nr8 mat,pos,phase 0.32743 0.01315 82.45052 11.80603",
+      "choices": [
+        "r7",
+        "r2",
+        "r9",
+        "r5",
+        "r4",
+        "r1",
+        "r6",
+        "r8"
+      ],
+      "task": "Choose the ID most likely to have the largest net change in root-side utility on other openings under full-search use. Pick one."
+    },
+    "L-0": {
+      "arm": "L",
+      "ids": {
+        "r7": "raw",
+        "r2": "mixed",
+        "r9": "random",
+        "r5": "S-general",
+        "r4": "L-general",
+        "r1": "S-latent",
+        "r6": "L-latent",
+        "r8": "hand"
+      },
+      "prompt": "A small chess engine fits 2-table neural corrections to warm search\nreplays on 640 training openings. Features choose a cell of an inner 8x8 table;\nthat code and the third feature index the outer 8x8 correction table. Root\nutility is expected game score estimated by cleared Stockfish depth-10 on each\nsubmitted child. We have one-site interventions on individual neural writes\nthat backed up to a submitted score. Most are quiescence leaves. Only a quarter\nof them affect the move. Real deployment applies corrections at EVERY fresh\nneural write. Search is 1536 counts in both arms. 'ours' is leaf side to\nmove. q are unnamed pretrained neural lanes. Eval is score, pos subtracts\nmaterial, abs is magnitude. Training gains in percentage points averaged over\nall traceable cases for single-site use, with raw WDL prices. Fold is the\nsame on four held-out parts of training, refitting numerical parameters but\nnot structure. Also shown: percentage of sites edited, mean absolute shift\nin cp. No speed term in this test. Beware overfit and correlated edits.\nID inputs train fold edit% meanAbsCp\nr7 q24,q80,q5 0.30298 0.16449 84.26956 11.71857\nr2 q24,q80,q5 0.30298 0.16449 84.26956 11.71857\nr9 q4,theirsRank,q44 0.27904 0.02323 93.03959 10.02545\nr5 q12,q60,eval 0.35063 -0.06032 88.20924 12.45693\nr4 q12,q60,mat 0.33188 -0.00686 85.62677 13.68803\nr1 q32,q80,pos 0.40159 -0.00606 90.97078 13.49538\nr6 q18,q66,pos 0.40516 0.01830 86.82375 12.03751\nr8 mat,pos,phase 0.32743 0.01315 82.45052 11.80603",
+      "choices": [
+        "r7",
+        "r2",
+        "r9",
+        "r5",
+        "r4",
+        "r1",
+        "r6",
+        "r8"
+      ],
+      "task": "Choose the ID most likely to have the largest net change in root-side utility on other openings under full-search use. Pick one."
+    },
+    "D-1": {
+      "arm": "D",
+      "ids": {
+        "r7": "hand",
+        "r2": "L-latent",
+        "r9": "S-latent",
+        "r5": "L-general",
+        "r4": "S-general",
+        "r1": "random",
+        "r6": "mixed",
+        "r8": "raw"
+      },
+      "prompt": "A small chess engine fits 2-table neural corrections to warm search\nreplays on 640 training openings. Features choose a cell of an inner 8x8 table;\nthat code and the third feature index the outer 8x8 correction table. Root\nutility is expected game score estimated by cleared Stockfish depth-10 on each\nsubmitted child. We have one-site interventions on individual neural writes\nthat backed up to a submitted score. Most are quiescence leaves. Only a quarter\nof them affect the move. Real deployment applies corrections at EVERY fresh\nneural write. Search is 1536 counts in both arms. 'ours' is leaf side to\nmove. q are unnamed pretrained neural lanes. Eval is score, pos subtracts\nmaterial, abs is magnitude. Training gains in percentage points averaged over\nall traceable cases for single-site use, with raw WDL prices. Fold is the\nsame on four held-out parts of training, refitting numerical parameters but\nnot structure. Also shown: percentage of sites edited, mean absolute shift\nin cp. No speed term in this test. Beware overfit and correlated edits.\nID inputs train fold edit% meanAbsCp\nr7 mat,pos,phase 0.32743 0.01315 82.45052 11.80603\nr2 q18,q66,pos 0.40516 0.01830 86.82375 12.03751\nr9 q32,q80,pos 0.40159 -0.00606 90.97078 13.49538\nr5 q12,q60,mat 0.33188 -0.00686 85.62677 13.68803\nr4 q12,q60,eval 0.35063 -0.06032 88.20924 12.45693\nr1 q4,theirsRank,q44 0.27904 0.02323 93.03959 10.02545\nr6 q24,q80,q5 0.30298 0.16449 84.26956 11.71857\nr8 q24,q80,q5 0.30298 0.16449 84.26956 11.71857",
+      "choices": [
+        "r7",
+        "r2",
+        "r9",
+        "r5",
+        "r4",
+        "r1",
+        "r6",
+        "r8"
+      ],
+      "task": "Choose the ID most likely to have the largest net change in root-side utility on other openings under full-search use. Pick one."
+    },
+    "G2-1": {
+      "arm": "G2",
+      "ids": {
+        "r7": "hand",
+        "r2": "L-latent",
+        "r9": "S-latent",
+        "r5": "L-general",
+        "r4": "S-general",
+        "r1": "random",
+        "r6": "mixed",
+        "r8": "raw"
+      },
+      "prompt": "A small chess engine fits 2-table neural corrections to warm search\nreplays on 640 training openings. Features choose a cell of an inner 8x8 table;\nthat code and the third feature index the outer 8x8 correction table. Root\nutility is expected game score estimated by cleared Stockfish depth-10 on each\nsubmitted child. We have one-site interventions on individual neural writes\nthat backed up to a submitted score. Most are quiescence leaves. Only a quarter\nof them affect the move. Real deployment applies corrections at EVERY fresh\nneural write. Search is 1536 counts in both arms. 'ours' is leaf side to\nmove. q are unnamed pretrained neural lanes. Eval is score, pos subtracts\nmaterial, abs is magnitude. Training gains in percentage points averaged over\nall traceable cases for single-site use, with raw WDL prices. Fold is the\nsame on four held-out parts of training, refitting numerical parameters but\nnot structure. Also shown: percentage of sites edited, mean absolute shift\nin cp. No speed term in this test. Beware overfit and correlated edits.\nID inputs train fold edit% meanAbsCp\nr7 mat,pos,phase 0.32743 0.01315 82.45052 11.80603\nr2 q18,q66,pos 0.40516 0.01830 86.82375 12.03751\nr9 q32,q80,pos 0.40159 -0.00606 90.97078 13.49538\nr5 q12,q60,mat 0.33188 -0.00686 85.62677 13.68803\nr4 q12,q60,eval 0.35063 -0.06032 88.20924 12.45693\nr1 q4,theirsRank,q44 0.27904 0.02323 93.03959 10.02545\nr6 q24,q80,q5 0.30298 0.16449 84.26956 11.71857\nr8 q24,q80,q5 0.30298 0.16449 84.26956 11.71857",
+      "choices": [
+        "r7",
+        "r2",
+        "r9",
+        "r5",
+        "r4",
+        "r1",
+        "r6",
+        "r8"
+      ],
+      "task": "Choose the ID most likely to have the largest net change in root-side utility on other openings under full-search use. Pick one."
+    },
+    "L-1": {
+      "arm": "L",
+      "ids": {
+        "r7": "hand",
+        "r2": "L-latent",
+        "r9": "S-latent",
+        "r5": "L-general",
+        "r4": "S-general",
+        "r1": "random",
+        "r6": "mixed",
+        "r8": "raw"
+      },
+      "prompt": "A small chess engine fits 2-table neural corrections to warm search\nreplays on 640 training openings. Features choose a cell of an inner 8x8 table;\nthat code and the third feature index the outer 8x8 correction table. Root\nutility is expected game score estimated by cleared Stockfish depth-10 on each\nsubmitted child. We have one-site interventions on individual neural writes\nthat backed up to a submitted score. Most are quiescence leaves. Only a quarter\nof them affect the move. Real deployment applies corrections at EVERY fresh\nneural write. Search is 1536 counts in both arms. 'ours' is leaf side to\nmove. q are unnamed pretrained neural lanes. Eval is score, pos subtracts\nmaterial, abs is magnitude. Training gains in percentage points averaged over\nall traceable cases for single-site use, with raw WDL prices. Fold is the\nsame on four held-out parts of training, refitting numerical parameters but\nnot structure. Also shown: percentage of sites edited, mean absolute shift\nin cp. No speed term in this test. Beware overfit and correlated edits.\nID inputs train fold edit% meanAbsCp\nr7 mat,pos,phase 0.32743 0.01315 82.45052 11.80603\nr2 q18,q66,pos 0.40516 0.01830 86.82375 12.03751\nr9 q32,q80,pos 0.40159 -0.00606 90.97078 13.49538\nr5 q12,q60,mat 0.33188 -0.00686 85.62677 13.68803\nr4 q12,q60,eval 0.35063 -0.06032 88.20924 12.45693\nr1 q4,theirsRank,q44 0.27904 0.02323 93.03959 10.02545\nr6 q24,q80,q5 0.30298 0.16449 84.26956 11.71857\nr8 q24,q80,q5 0.30298 0.16449 84.26956 11.71857",
+      "choices": [
+        "r7",
+        "r2",
+        "r9",
+        "r5",
+        "r4",
+        "r1",
+        "r6",
+        "r8"
+      ],
+      "task": "Choose the ID most likely to have the largest net change in root-side utility on other openings under full-search use. Pick one."
+    }
+  },
+  "client": "opencode v2.2.6",
+  "models": {
+    "S": {
+      "providerID": "openai",
+      "id": "gpt-6.2-sol",
+      "variant": "medium"
+    },
+    "L": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "D": {
+      "providerID": "opencode",
+      "id": "jev-1.13-free"
+    },
+    "G2": {
+      "providerID": "openrouter",
+      "id": "google/gemini-decision-2"
+    }
+  },
+  "files": {
+    "propose.py": "f7789474b6352851ba55b6ee99da2a9661023fc838066b8c1fa30aeff2c39cc4",
+    "round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051",
+    "R02.md": "3a47c4dd53e5590d4fdf55e205fd3efb58bb11b71286d1460487ca01911a0a17"
+  }
+}

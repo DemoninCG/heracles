@@ -1,0 +1,39 @@
+{
+  "jobs": {
+    "S": {
+      "arm": "S",
+      "text": "Choose inputs to a small learned chess search controller. Return ONLY JSON:\n{\"features\":[\"a\",\"b\",\"c\"],\"why\":\"one sentence predicting both a saving and a risk\"}\nReplace a,b,c with three different allowed names. The first two 2-bit signals\nindex a learned 16-byte table producing another 2-bit symbol. The symbol and\nthird signal index a second learned 16-byte table choosing normal or reduced.\nOnly select wiring; both tables fitted automatically. No free parameters.\n\nAt a non-root principal variation node of depth 3-11, a fully searched move\nhas just raised alpha without cutting. At the first such event in this node\nchoose: search all remaining siblings as usual, or reduce the local depth by\none ply for the rest of this node (also changes late move reductions and\nstored transposition depth). Original winner fully searched either way.\nInputs refer to the just-validated incumbent and parent. This is iterative\ndeepening with narrow aspiration windows. No null-window-only nodes.\nTraining contrasts matched reruns, rewarding saved work, penalizing different\nscores and move choices relative to unreduced siblings. Deployment is at\nevery eligible node. Actual goal: win games on a slow 68000.\nAllowed names, each 0..3:\ndepth: effective remaining search depth, 3/4/5/6+\nply: distance from root, 1/2/3/4+\norder: this is legal move number 1/2/3/4+\nsource: 2*(move equals cached best move) + (capture or promotion)\nstate: in check=3, else 1 if static eval improving from two plies ago, else 0\nreply: 2*(node in check) + (capture or promotion)\nphase: nonpawn material phase 0..24, bins 0-5/6-11/12-17/18+\nraise: score minus incoming alpha, cut at 8,24,64 cp\nroom: beta minus score, cut at 8,24,64 cp\nabs: absolute score, cut at 32,96,256 cp\nswing: score minus static eval, cut at -48,48; in check=3\nsurprise: absolute gap between score and TT-adjusted eval, cut at 24,80; in check=3\nahead: score minus TT-adjusted eval, cut at -24,24; in check=3\ncache: 2*(move equals cached best) + (static eval improving from two plies ago)"
+    },
+    "L": {
+      "arm": "L",
+      "text": "Choose inputs to a small learned chess search controller. Return ONLY JSON:\n{\"features\":[\"a\",\"b\",\"c\"],\"why\":\"one sentence predicting both a saving and a risk\"}\nReplace a,b,c with three different allowed names. The first two 2-bit signals\nindex a learned 16-byte table producing another 2-bit symbol. The symbol and\nthird signal index a second learned 16-byte table choosing normal or reduced.\nOnly select wiring; both tables fitted automatically. No free parameters.\n\nAt a non-root principal variation node of depth 3-11, a fully searched move\nhas just raised alpha without cutting. At the first such event in this node\nchoose: search all remaining siblings as usual, or reduce the local depth by\none ply for the rest of this node (also changes late move reductions and\nstored transposition depth). Original winner fully searched either way.\nInputs refer to the just-validated incumbent and parent. This is iterative\ndeepening with narrow aspiration windows. No null-window-only nodes.\nTraining contrasts matched reruns, rewarding saved work, penalizing different\nscores and move choices relative to unreduced siblings. Deployment is at\nevery eligible node. Actual goal: win games on a slow 68000.\nAllowed names, each 0..3:\ndepth: effective remaining search depth, 3/4/5/6+\nply: distance from root, 1/2/3/4+\norder: this is legal move number 1/2/3/4+\nsource: 2*(move equals cached best move) + (capture or promotion)\nstate: in check=3, else 1 if static eval improving from two plies ago, else 0\nreply: 2*(node in check) + (capture or promotion)\nphase: nonpawn material phase 0..24, bins 0-5/6-11/12-17/18+\nraise: score minus incoming alpha, cut at 8,24,64 cp\nroom: beta minus score, cut at 8,24,64 cp\nabs: absolute score, cut at 32,96,256 cp\nswing: score minus static eval, cut at -48,48; in check=3\nsurprise: absolute gap between score and TT-adjusted eval, cut at 24,80; in check=3\nahead: score minus TT-adjusted eval, cut at -24,24; in check=3\ncache: 2*(move equals cached best) + (static eval improving from two plies ago)"
+    }
+  },
+  "models": {
+    "S": {
+      "providerID": "openai",
+      "id": "gpt-6.2-sol",
+      "variant": "medium"
+    },
+    "L": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "D": {
+      "providerID": "opencode",
+      "id": "jev-1.13-free"
+    },
+    "G2": {
+      "providerID": "openrouter",
+      "id": "google/gemini-decision-2"
+    }
+  },
+  "time": "2026-12-17T12:31:36.656113+00:00",
+  "client": "opencode v2.2.6",
+  "files": {
+    "proposals.py": "8c9407e5e5b7a663b6f899386e7176c7e1cceb37d8f28e1600bd45229f09981d",
+    "R05.md": "9f5a7f0bff0d97505e210aeaf51538cfc4f1a75fb408a0d2f561f8ddcb92483e",
+    "round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051"
+  }
+}

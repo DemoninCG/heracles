@@ -1,0 +1,1668 @@
+{
+  "source": "b67deade3fc921b297eb58fcc70560fb82670891bc86b59e2cadc8ff982bf044",
+  "script": "604403d391bea83670b9343a427878236c0ab465f45855d48ebef578bf5e245b",
+  "budgets": {
+    "16384": {
+      "X": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 0,
+            "moved": 0,
+            "changed": 0,
+            "depth": 8.0625,
+            "reached": 93,
+            "work8": 1539903,
+            "vsX": {
+              "percent": 0.0,
+              "ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 966463,
+            "reads": 0,
+            "duels": 0,
+            "swaps": 0,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 1339198,
+            "stale": 2876,
+            "writes": 91232
+          },
+          {
+            "n": 128,
+            "used": 0,
+            "moved": 0,
+            "changed": 0,
+            "depth": 8.3828125,
+            "reached": 103,
+            "work8": 1260411,
+            "vsX": {
+              "percent": 0.0,
+              "ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 850811,
+            "reads": 0,
+            "duels": 0,
+            "swaps": 0,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 1428815,
+            "stale": 2796,
+            "writes": 85493
+          },
+          {
+            "n": 128,
+            "used": 0,
+            "moved": 0,
+            "changed": 0,
+            "depth": 8.4453125,
+            "reached": 104,
+            "work8": 1240527,
+            "vsX": {
+              "percent": 0.0,
+              "ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 847311,
+            "reads": 0,
+            "duels": 0,
+            "swaps": 0,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 1458659,
+            "stale": 3298,
+            "writes": 85179
+          }
+        ]
+      },
+      "always": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 18,
+            "changed": 70,
+            "depth": 7.9609375,
+            "reached": 84,
+            "work8": 1542969,
+            "vsX": {
+              "percent": 0.19910345002249752,
+              "ci": [
+                -3.492925206807407,
+                3.891132106852413
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 822073,
+            "reads": 2804627,
+            "duels": 9521,
+            "swaps": 9521,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 1346713,
+            "stale": 2835,
+            "writes": 90273
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 35,
+            "changed": 100,
+            "depth": 8.421875,
+            "reached": 104,
+            "work8": 1237893,
+            "vsX": {
+              "percent": -1.7865600982536645,
+              "ci": [
+                -7.870518268942616,
+                4.297398072435277
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 844677,
+            "reads": 2839234,
+            "duels": 11511,
+            "swaps": 11511,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 1426838,
+            "stale": 2816,
+            "writes": 85797
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 34,
+            "changed": 106,
+            "depth": 8.3203125,
+            "reached": 101,
+            "work8": 1221348,
+            "vsX": {
+              "percent": -1.546036482881874,
+              "ci": [
+                -9.578644121111424,
+                6.486571155347676
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 778980,
+            "reads": 2838965,
+            "duels": 12330,
+            "swaps": 12330,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 1476703,
+            "stale": 2907,
+            "writes": 87436
+          }
+        ],
+        "carry": {
+          "moves": 34,
+          "past": 25,
+          "now": 9,
+          "both": 7,
+          "neither": 7,
+          "third_past": 3,
+          "third_now": 4,
+          "hidden": 12
+        }
+      },
+      "reduce": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 122,
+            "moved": 3,
+            "changed": 16,
+            "depth": 8.0546875,
+            "reached": 94,
+            "work8": 1542846,
+            "vsX": {
+              "percent": 0.1911159339257118,
+              "ci": [
+                -0.7605772503940678,
+                1.1428091182454914
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 985790,
+            "reads": 187191,
+            "duels": 0,
+            "swaps": 0,
+            "tested": 187191,
+            "less": 642,
+            "more": 590,
+            "checked": 1335169,
+            "stale": 2817,
+            "writes": 91922
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 20,
+            "changed": 63,
+            "depth": 8.421875,
+            "reached": 105,
+            "work8": 1253665,
+            "vsX": {
+              "percent": -0.5352222409991669,
+              "ci": [
+                -4.4096155942775495,
+                3.3391711122792156
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 876833,
+            "reads": 223936,
+            "duels": 0,
+            "swaps": 0,
+            "tested": 223936,
+            "less": 1011,
+            "more": 816,
+            "checked": 1418540,
+            "stale": 2823,
+            "writes": 83844
+          },
+          {
+            "n": 128,
+            "used": 127,
+            "moved": 29,
+            "changed": 96,
+            "depth": 8.4453125,
+            "reached": 106,
+            "work8": 1210655,
+            "vsX": {
+              "percent": -2.4080088543014355,
+              "ci": [
+                -8.999615183676546,
+                4.183597475073686
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 850207,
+            "reads": 225770,
+            "duels": 0,
+            "swaps": 0,
+            "tested": 225770,
+            "less": 1272,
+            "more": 924,
+            "checked": 1456977,
+            "stale": 2973,
+            "writes": 85793
+          }
+        ],
+        "carry": {
+          "moves": 29,
+          "past": 24,
+          "now": 5,
+          "both": 2,
+          "neither": 2,
+          "third_past": 1,
+          "third_now": 1,
+          "hidden": 2
+        }
+      },
+      "both": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 20,
+            "changed": 77,
+            "depth": 7.9296875,
+            "reached": 83,
+            "work8": 1557003,
+            "vsX": {
+              "percent": 1.110459554920018,
+              "ci": [
+                -2.403008483514779,
+                4.623927593354815
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 819723,
+            "reads": 3004803,
+            "duels": 9569,
+            "swaps": 9569,
+            "tested": 186093,
+            "less": 582,
+            "more": 602,
+            "checked": 1341985,
+            "stale": 2735,
+            "writes": 90980
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 37,
+            "changed": 105,
+            "depth": 8.4921875,
+            "reached": 109,
+            "work8": 1222548,
+            "vsX": {
+              "percent": -3.0040201172474745,
+              "ci": [
+                -7.76862153291985,
+                1.7605812984249125
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 911252,
+            "reads": 3067995,
+            "duels": 11414,
+            "swaps": 11414,
+            "tested": 242436,
+            "less": 1056,
+            "more": 999,
+            "checked": 1432082,
+            "stale": 2587,
+            "writes": 82288
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 38,
+            "changed": 109,
+            "depth": 8.3984375,
+            "reached": 105,
+            "work8": 1204777,
+            "vsX": {
+              "percent": -2.8818397342419755,
+              "ci": [
+                -8.900761671505709,
+                3.137082203021757
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 827945,
+            "reads": 3023040,
+            "duels": 11948,
+            "swaps": 11948,
+            "tested": 222225,
+            "less": 1057,
+            "more": 928,
+            "checked": 1475345,
+            "stale": 2860,
+            "writes": 85702
+          }
+        ],
+        "carry": {
+          "hidden": 7,
+          "moves": 38,
+          "past": 27,
+          "now": 9,
+          "both": 7,
+          "neither": 9,
+          "third_past": 4,
+          "third_now": 5
+        },
+        "joint": [
+          {
+            "moves": 20,
+            "order": 16,
+            "reduce": 0,
+            "both": 0,
+            "neither": 4,
+            "hidden": 3
+          },
+          {
+            "moves": 37,
+            "order": 22,
+            "reduce": 8,
+            "both": 8,
+            "neither": 15,
+            "hidden": 12
+          },
+          {
+            "moves": 38,
+            "order": 14,
+            "reduce": 15,
+            "both": 9,
+            "neither": 18,
+            "hidden": 15
+          }
+        ]
+      },
+      "joint": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 15,
+            "changed": 67,
+            "depth": 8.015625,
+            "reached": 90,
+            "work8": 1539815,
+            "vsX": {
+              "percent": -0.005714645662746598,
+              "ci": [
+                -3.0337479897266317,
+                3.0223186984011496
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 917223,
+            "reads": 2804009,
+            "duels": 9550,
+            "swaps": 8302,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 1329557,
+            "stale": 2944,
+            "writes": 90452
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 41,
+            "changed": 104,
+            "depth": 8.328125,
+            "reached": 97,
+            "work8": 1286017,
+            "vsX": {
+              "percent": 2.0315595468462178,
+              "ci": [
+                -3.3673335538765725,
+                7.430452647569008
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 778113,
+            "reads": 2843571,
+            "duels": 11982,
+            "swaps": 10251,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 1426513,
+            "stale": 2742,
+            "writes": 86361
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 32,
+            "changed": 110,
+            "depth": 8.3671875,
+            "reached": 100,
+            "work8": 1219581,
+            "vsX": {
+              "percent": -1.6884759461100018,
+              "ci": [
+                -8.821129848708098,
+                5.444177956488083
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 760829,
+            "reads": 2830226,
+            "duels": 12053,
+            "swaps": 10170,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 1475899,
+            "stale": 3209,
+            "writes": 87015
+          }
+        ],
+        "carry": {
+          "hidden": 10,
+          "moves": 32,
+          "past": 23,
+          "now": 8,
+          "both": 7,
+          "neither": 8,
+          "third_past": 3,
+          "third_now": 4
+        }
+      },
+      "joint_both": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 21,
+            "changed": 72,
+            "depth": 8.03125,
+            "reached": 92,
+            "work8": 1531922,
+            "vsX": {
+              "percent": -0.5182793981179379,
+              "ci": [
+                -3.41169069395012,
+                2.3751318977142333
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 942098,
+            "reads": 2997265,
+            "duels": 9780,
+            "swaps": 8458,
+            "tested": 185317,
+            "less": 593,
+            "more": 579,
+            "checked": 1322011,
+            "stale": 2850,
+            "writes": 90221
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 36,
+            "changed": 106,
+            "depth": 8.3984375,
+            "reached": 103,
+            "work8": 1267927,
+            "vsX": {
+              "percent": 0.5963134247479518,
+              "ci": [
+                -4.753276652597704,
+                5.945903502093608
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 858327,
+            "reads": 3105209,
+            "duels": 11990,
+            "swaps": 10128,
+            "tested": 239488,
+            "less": 1073,
+            "more": 968,
+            "checked": 1434396,
+            "stale": 2836,
+            "writes": 83465
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 42,
+            "changed": 115,
+            "depth": 8.4296875,
+            "reached": 109,
+            "work8": 1248073,
+            "vsX": {
+              "percent": 0.6082898639046208,
+              "ci": [
+                -6.584489650108038,
+                7.801069377917269
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 936777,
+            "reads": 3063869,
+            "duels": 12655,
+            "swaps": 10586,
+            "tested": 217357,
+            "less": 1073,
+            "more": 942,
+            "checked": 1464334,
+            "stale": 3372,
+            "writes": 87135
+          }
+        ],
+        "carry": {
+          "moves": 42,
+          "past": 26,
+          "now": 10,
+          "both": 7,
+          "neither": 13,
+          "third_past": 8,
+          "third_now": 4,
+          "hidden": 4
+        },
+        "joint": [
+          {
+            "moves": 21,
+            "order": 14,
+            "reduce": 1,
+            "both": 0,
+            "neither": 6,
+            "hidden": 1
+          },
+          {
+            "moves": 36,
+            "order": 18,
+            "reduce": 6,
+            "both": 5,
+            "neither": 17,
+            "hidden": 13
+          },
+          {
+            "moves": 42,
+            "order": 14,
+            "reduce": 15,
+            "both": 7,
+            "neither": 20,
+            "hidden": 14
+          }
+        ]
+      },
+      "scale": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 126,
+            "moved": 2,
+            "changed": 17,
+            "depth": 8.046875,
+            "reached": 93,
+            "work8": 1536154,
+            "vsX": {
+              "percent": -0.2434568930640424,
+              "ci": [
+                -0.8973023134199565,
+                0.4103885272918717
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 962714,
+            "reads": 0,
+            "duels": 0,
+            "swaps": 0,
+            "tested": 184233,
+            "less": 2732,
+            "more": 4,
+            "checked": 1340126,
+            "stale": 2888,
+            "writes": 91691
+          }
+        ]
+      },
+      "pair": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 17,
+            "changed": 70,
+            "depth": 7.984375,
+            "reached": 88,
+            "work8": 1538979,
+            "vsX": {
+              "percent": -0.06000377945883928,
+              "ci": [
+                -3.3881465110413678,
+                3.268138952123678
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 883619,
+            "reads": 2800850,
+            "duels": 9452,
+            "swaps": 8784,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 1337405,
+            "stale": 2874,
+            "writes": 90474
+          }
+        ]
+      },
+      "general": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 12,
+            "changed": 69,
+            "depth": 8.03125,
+            "reached": 90,
+            "work8": 1522462,
+            "vsX": {
+              "percent": -1.1326038068631639,
+              "ci": [
+                -4.911087830081273,
+                2.6458802163549455
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 899870,
+            "reads": 2797372,
+            "duels": 9505,
+            "swaps": 7632,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 1341816,
+            "stale": 2786,
+            "writes": 89894
+          }
+        ]
+      },
+      "grow": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 12,
+            "changed": 68,
+            "depth": 8.0625,
+            "reached": 93,
+            "work8": 1508561,
+            "vsX": {
+              "percent": -2.0353230041113,
+              "ci": [
+                -5.615586673284756,
+                1.5449406650621444
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 935121,
+            "reads": 2806859,
+            "duels": 9526,
+            "swaps": 7383,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 1339442,
+            "stale": 2890,
+            "writes": 90382
+          }
+        ]
+      },
+      "refit": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 12,
+            "changed": 67,
+            "depth": 8.0234375,
+            "reached": 90,
+            "work8": 1524623,
+            "vsX": {
+              "percent": -0.9922702923495841,
+              "ci": [
+                -4.1886049434385,
+                2.204064358739344
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 902031,
+            "reads": 2798262,
+            "duels": 9539,
+            "swaps": 7421,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 1336760,
+            "stale": 2886,
+            "writes": 90630
+          }
+        ]
+      },
+      "S": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 18,
+            "changed": 66,
+            "depth": 7.96875,
+            "reached": 88,
+            "work8": 1541018,
+            "vsX": {
+              "percent": 0.07240715811320797,
+              "ci": [
+                -3.320546455786977,
+                3.4653607720133817
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 885658,
+            "reads": 2799857,
+            "duels": 9535,
+            "swaps": 8825,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 1344764,
+            "stale": 2960,
+            "writes": 90110
+          }
+        ]
+      },
+      "L": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 18,
+            "changed": 66,
+            "depth": 7.96875,
+            "reached": 88,
+            "work8": 1541018,
+            "vsX": {
+              "percent": 0.07240715811320797,
+              "ci": [
+                -3.320546455786977,
+                3.4653607720133817
+              ]
+            },
+            "nodes": 2097152,
+            "d8": 885658,
+            "reads": 2799857,
+            "duels": 9535,
+            "swaps": 8825,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 1344764,
+            "stale": 2960,
+            "writes": 90110
+          }
+        ]
+      }
+    },
+    "98304": {
+      "X": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 0,
+            "moved": 0,
+            "changed": 0,
+            "depth": 11.6953125,
+            "reached": 128,
+            "work8": 1847893,
+            "vsX": {
+              "percent": 0.0,
+              "ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1847893,
+            "reads": 0,
+            "duels": 0,
+            "swaps": 0,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 8629599,
+            "stale": 21351,
+            "writes": 562657
+          },
+          {
+            "n": 128,
+            "used": 0,
+            "moved": 0,
+            "changed": 0,
+            "depth": 12.0,
+            "reached": 128,
+            "work8": 1145061,
+            "vsX": {
+              "percent": 0.0,
+              "ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1145061,
+            "reads": 0,
+            "duels": 0,
+            "swaps": 0,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 9135966,
+            "stale": 19893,
+            "writes": 531563
+          },
+          {
+            "n": 128,
+            "used": 0,
+            "moved": 0,
+            "changed": 0,
+            "depth": 11.8828125,
+            "reached": 128,
+            "work8": 1215771,
+            "vsX": {
+              "percent": 0.0,
+              "ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1215771,
+            "reads": 0,
+            "duels": 0,
+            "swaps": 0,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 9252606,
+            "stale": 21433,
+            "writes": 545347
+          }
+        ]
+      },
+      "always": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 31,
+            "changed": 122,
+            "depth": 11.578125,
+            "reached": 128,
+            "work8": 1864503,
+            "vsX": {
+              "percent": 0.8988615682834489,
+              "ci": [
+                -6.928939985905491,
+                8.726663122472388
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1864503,
+            "reads": 20064871,
+            "duels": 97176,
+            "swaps": 97176,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 8608156,
+            "stale": 21575,
+            "writes": 551875
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 27,
+            "changed": 126,
+            "depth": 11.9375,
+            "reached": 128,
+            "work8": 1142813,
+            "vsX": {
+              "percent": -0.19632141868424213,
+              "ci": [
+                -10.148630676044501,
+                9.755987838676017
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1142813,
+            "reads": 19894272,
+            "duels": 108207,
+            "swaps": 108207,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 9034903,
+            "stale": 20904,
+            "writes": 539619
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 31,
+            "changed": 123,
+            "depth": 11.9765625,
+            "reached": 128,
+            "work8": 1145589,
+            "vsX": {
+              "percent": -5.772633168581908,
+              "ci": [
+                -16.171195053026054,
+                4.625928715862226
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1145589,
+            "reads": 19720645,
+            "duels": 111705,
+            "swaps": 111705,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 9141581,
+            "stale": 21435,
+            "writes": 542837
+          }
+        ],
+        "carry": {
+          "hidden": 19,
+          "moves": 31,
+          "past": 14,
+          "now": 9,
+          "both": 8,
+          "neither": 16,
+          "third_past": 9,
+          "third_now": 4
+        }
+      },
+      "reduce": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 27,
+            "changed": 115,
+            "depth": 11.6171875,
+            "reached": 128,
+            "work8": 1837214,
+            "vsX": {
+              "percent": -0.5779014261107163,
+              "ci": [
+                -3.68880957660076,
+                2.5330067243793275
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1837214,
+            "reads": 1949779,
+            "duels": 0,
+            "swaps": 0,
+            "tested": 1949779,
+            "less": 19496,
+            "more": 12552,
+            "checked": 8624357,
+            "stale": 21447,
+            "writes": 562564
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 29,
+            "changed": 122,
+            "depth": 11.9609375,
+            "reached": 128,
+            "work8": 1086045,
+            "vsX": {
+              "percent": -5.153961230013071,
+              "ci": [
+                -17.184566182581705,
+                6.876643722555564
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1086045,
+            "reads": 2085371,
+            "duels": 0,
+            "swaps": 0,
+            "tested": 2085371,
+            "less": 23641,
+            "more": 15287,
+            "checked": 9128145,
+            "stale": 20540,
+            "writes": 539470
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 32,
+            "changed": 123,
+            "depth": 11.9609375,
+            "reached": 128,
+            "work8": 1083646,
+            "vsX": {
+              "percent": -10.867589373327702,
+              "ci": [
+                -22.183115272826893,
+                0.4479365261714774
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1083646,
+            "reads": 2062540,
+            "duels": 0,
+            "swaps": 0,
+            "tested": 2062540,
+            "less": 25014,
+            "more": 15502,
+            "checked": 9285142,
+            "stale": 21952,
+            "writes": 551503
+          }
+        ],
+        "carry": {
+          "moves": 32,
+          "past": 20,
+          "now": 7,
+          "both": 4,
+          "neither": 9,
+          "third_past": 4,
+          "third_now": 8,
+          "hidden": 14
+        }
+      },
+      "both": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 31,
+            "changed": 118,
+            "depth": 11.59375,
+            "reached": 128,
+            "work8": 1862137,
+            "vsX": {
+              "percent": 0.7708238518139288,
+              "ci": [
+                -5.900510563641936,
+                7.442158267269794
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1862137,
+            "reads": 21905946,
+            "duels": 98064,
+            "swaps": 98064,
+            "tested": 1905414,
+            "less": 16270,
+            "more": 12364,
+            "checked": 8633199,
+            "stale": 21971,
+            "writes": 555187
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 32,
+            "changed": 128,
+            "depth": 11.984375,
+            "reached": 128,
+            "work8": 1159717,
+            "vsX": {
+              "percent": 1.279931811493018,
+              "ci": [
+                -12.402549933420048,
+                14.962413556406084
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1159717,
+            "reads": 21869322,
+            "duels": 108696,
+            "swaps": 108696,
+            "tested": 2104915,
+            "less": 21511,
+            "more": 15756,
+            "checked": 9061276,
+            "stale": 20695,
+            "writes": 537954
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 29,
+            "changed": 122,
+            "depth": 11.90625,
+            "reached": 128,
+            "work8": 1142501,
+            "vsX": {
+              "percent": -6.026628369980857,
+              "ci": [
+                -16.075470252301493,
+                4.022213512339778
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1142501,
+            "reads": 21850068,
+            "duels": 111805,
+            "swaps": 111805,
+            "tested": 2077450,
+            "less": 21892,
+            "more": 15589,
+            "checked": 9278992,
+            "stale": 21146,
+            "writes": 543368
+          }
+        ],
+        "carry": {
+          "moves": 29,
+          "past": 17,
+          "now": 7,
+          "both": 6,
+          "neither": 11,
+          "third_past": 6,
+          "third_now": 5,
+          "hidden": 15
+        },
+        "joint": [
+          {
+            "moves": 31,
+            "order": 15,
+            "reduce": 11,
+            "both": 8,
+            "neither": 13,
+            "hidden": 16
+          },
+          {
+            "moves": 32,
+            "order": 12,
+            "reduce": 12,
+            "both": 8,
+            "neither": 16,
+            "hidden": 14
+          },
+          {
+            "moves": 29,
+            "order": 11,
+            "reduce": 12,
+            "both": 5,
+            "neither": 11,
+            "hidden": 19
+          }
+        ]
+      },
+      "joint": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 29,
+            "changed": 122,
+            "depth": 11.5546875,
+            "reached": 128,
+            "work8": 1822938,
+            "vsX": {
+              "percent": -1.350456979922543,
+              "ci": [
+                -7.700433046371469,
+                4.999519086526383
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1822938,
+            "reads": 19981041,
+            "duels": 95934,
+            "swaps": 77274,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 8563471,
+            "stale": 21344,
+            "writes": 554137
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 32,
+            "changed": 121,
+            "depth": 11.953125,
+            "reached": 128,
+            "work8": 1091961,
+            "vsX": {
+              "percent": -4.637307532087808,
+              "ci": [
+                -14.015553732795116,
+                4.74093866861951
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1091961,
+            "reads": 19705004,
+            "duels": 111097,
+            "swaps": 89035,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 9020550,
+            "stale": 21709,
+            "writes": 534330
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 34,
+            "changed": 121,
+            "depth": 12.0234375,
+            "reached": 128,
+            "work8": 1127001,
+            "vsX": {
+              "percent": -7.301539516899158,
+              "ci": [
+                -18.32410343580444,
+                3.7210244020061234
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1127001,
+            "reads": 19698109,
+            "duels": 110147,
+            "swaps": 87851,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 9328532,
+            "stale": 21553,
+            "writes": 537741
+          }
+        ],
+        "carry": {
+          "moves": 34,
+          "past": 24,
+          "now": 5,
+          "both": 4,
+          "neither": 9,
+          "third_past": 0,
+          "third_now": 6,
+          "hidden": 16
+        }
+      },
+      "joint_both": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 30,
+            "changed": 123,
+            "depth": 11.5234375,
+            "reached": 128,
+            "work8": 1826905,
+            "vsX": {
+              "percent": -1.135780047870738,
+              "ci": [
+                -7.519395319886146,
+                5.24783522414467
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1826905,
+            "reads": 21893858,
+            "duels": 97800,
+            "swaps": 79047,
+            "tested": 1895909,
+            "less": 16796,
+            "more": 12465,
+            "checked": 8571755,
+            "stale": 21113,
+            "writes": 547866
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 31,
+            "changed": 123,
+            "depth": 11.8671875,
+            "reached": 128,
+            "work8": 1133025,
+            "vsX": {
+              "percent": -1.051123040606572,
+              "ci": [
+                -15.074801502810619,
+                12.972555421597477
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1133025,
+            "reads": 22074310,
+            "duels": 112278,
+            "swaps": 89081,
+            "tested": 2042455,
+            "less": 22129,
+            "more": 14838,
+            "checked": 9025984,
+            "stale": 21572,
+            "writes": 547842
+          },
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 28,
+            "changed": 119,
+            "depth": 11.9765625,
+            "reached": 128,
+            "work8": 1224975,
+            "vsX": {
+              "percent": 0.7570504642732789,
+              "ci": [
+                -12.730601846291146,
+                14.244702774837691
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1224975,
+            "reads": 21884009,
+            "duels": 114233,
+            "swaps": 91593,
+            "tested": 2096775,
+            "less": 23608,
+            "more": 17159,
+            "checked": 9293869,
+            "stale": 20921,
+            "writes": 548493
+          }
+        ],
+        "carry": {
+          "moves": 28,
+          "past": 11,
+          "now": 10,
+          "both": 6,
+          "neither": 13,
+          "third_past": 4,
+          "third_now": 6,
+          "hidden": 16
+        },
+        "joint": [
+          {
+            "moves": 30,
+            "order": 11,
+            "reduce": 14,
+            "both": 7,
+            "neither": 12,
+            "hidden": 19
+          },
+          {
+            "moves": 31,
+            "order": 10,
+            "reduce": 11,
+            "both": 7,
+            "neither": 17,
+            "hidden": 19
+          },
+          {
+            "hidden": 23,
+            "moves": 28,
+            "order": 11,
+            "reduce": 10,
+            "both": 6,
+            "neither": 13
+          }
+        ]
+      },
+      "scale": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 28,
+            "changed": 113,
+            "depth": 11.5078125,
+            "reached": 128,
+            "work8": 1839286,
+            "vsX": {
+              "percent": -0.46577372174687603,
+              "ci": [
+                -4.152692789372581,
+                3.2211453458788286
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1839286,
+            "reads": 0,
+            "duels": 0,
+            "swaps": 0,
+            "tested": 1884355,
+            "less": 66581,
+            "more": 2468,
+            "checked": 8567525,
+            "stale": 21819,
+            "writes": 560588
+          }
+        ]
+      },
+      "pair": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 25,
+            "changed": 120,
+            "depth": 11.6875,
+            "reached": 128,
+            "work8": 1831159,
+            "vsX": {
+              "percent": -0.9055719135252938,
+              "ci": [
+                -7.035602285720099,
+                5.224458458669501
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1831159,
+            "reads": 19986277,
+            "duels": 96584,
+            "swaps": 85082,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 8570464,
+            "stale": 21783,
+            "writes": 554300
+          }
+        ]
+      },
+      "general": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 35,
+            "changed": 124,
+            "depth": 11.6328125,
+            "reached": 128,
+            "work8": 1770823,
+            "vsX": {
+              "percent": -4.170696030560206,
+              "ci": [
+                -10.124212653256738,
+                1.782820592136325
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1770823,
+            "reads": 20081975,
+            "duels": 97664,
+            "swaps": 71357,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 8632998,
+            "stale": 21063,
+            "writes": 550095
+          }
+        ]
+      },
+      "grow": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 35,
+            "changed": 121,
+            "depth": 11.640625,
+            "reached": 128,
+            "work8": 1773347,
+            "vsX": {
+              "percent": -4.0341080354760805,
+              "ci": [
+                -10.442992371913784,
+                2.374776300961612
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1773347,
+            "reads": 20170834,
+            "duels": 98886,
+            "swaps": 71335,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 8638357,
+            "stale": 21135,
+            "writes": 556009
+          }
+        ]
+      },
+      "refit": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 34,
+            "changed": 118,
+            "depth": 11.6640625,
+            "reached": 128,
+            "work8": 1809611,
+            "vsX": {
+              "percent": -2.0716567463592295,
+              "ci": [
+                -8.743554955138755,
+                4.600241462420307
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1809611,
+            "reads": 20124730,
+            "duels": 99039,
+            "swaps": 72384,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 8669487,
+            "stale": 21056,
+            "writes": 552895
+          }
+        ]
+      },
+      "S": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 27,
+            "changed": 117,
+            "depth": 11.5625,
+            "reached": 128,
+            "work8": 1817688,
+            "vsX": {
+              "percent": -1.6345643389525266,
+              "ci": [
+                -8.538451292934745,
+                5.2693226150297034
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1817688,
+            "reads": 19959489,
+            "duels": 96964,
+            "swaps": 90277,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 8554656,
+            "stale": 22572,
+            "writes": 558851
+          }
+        ]
+      },
+      "L": {
+        "turns": [
+          {
+            "n": 128,
+            "used": 128,
+            "moved": 27,
+            "changed": 117,
+            "depth": 11.5625,
+            "reached": 128,
+            "work8": 1817688,
+            "vsX": {
+              "percent": -1.6345643389525266,
+              "ci": [
+                -8.538451292934745,
+                5.2693226150297034
+              ]
+            },
+            "nodes": 12582912,
+            "d8": 1817688,
+            "reads": 19959489,
+            "duels": 96964,
+            "swaps": 90277,
+            "tested": 0,
+            "less": 0,
+            "more": 0,
+            "checked": 8554656,
+            "stale": 22572,
+            "writes": 558851
+          }
+        ]
+      }
+    }
+  }
+}

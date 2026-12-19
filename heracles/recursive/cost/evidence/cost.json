@@ -1,0 +1,468 @@
+{
+  "inputs": {
+    "prefixes.json": "a2c1a6e9388cbf134f66a91ca5cb25cdadd12388afd927433b89a4b55a6e1f8b",
+    "price_guest.py": "60b4a558bb995af9684436c40877805006589f2e253c4b01590becc1e6510e3f",
+    "X-disk.json": "7ca29a281ae3e71934637970643f3764d30e4ea26cae144159c53ced9152b1a1",
+    "X.json.gz": "1aea65fcd45699b0a5e2b9e0554eec177af2bc7cdbf460438aaf0e5acf08fcf1",
+    "shadow-disk.json": "a9ed92bd08653143c1641f88592f3addbbd40834616db285290d0fd83664b00e",
+    "shadow.json.gz": "82d6bbb9b2628f255f755e0e2a15cd731cf60b61ec21abe8ea70b2116b4736d6",
+    "always-disk.json": "1d2326e115018e8334ffb4f5b4bf91d9984c4e38bea5cfba6613fd62878eeacb",
+    "always.json.gz": "a3ef379290d5355125192242a80feb2a46d16cca284f0808abcf231b797bfc2e",
+    "bounded-always-disk.json": "f0cda6a5802fa033686f68d6b6fd60e88b83cab37d13abadba58d725e039394f",
+    "bounded-always.json.gz": "8e3f76ee6b13f66338df2818cb694eab2fa6ab86e332c905a55317469f50773e",
+    "joint-disk.json": "d3341173734c2e8ad1fab5434ba3209b10d578750c49008454fd832601a901c2",
+    "joint.json.gz": "15a16937ef0dd30d9949194f0070a17dbbee86bc4600de3555c2f880d55865a7",
+    "bounded-joint-disk.json": "8bad9ab52e888ec909c1fc4834ae2a7fa55f9903949850488b5acd3e24a37384",
+    "bounded-joint.json.gz": "f13a318514dfa45b38c14f42763b3bc2fe57dc36ab25d553e38672a1f2848298",
+    "reduce-disk.json": "c251003492a5eb1ab9051929943cae64e4f23f074f95d8a1197c2556def21951",
+    "reduce.json.gz": "f3d87a2df67a3cab7fe096884697deb979f8bd4cc1f9fcbcdc81e9b2e7ecd011",
+    "scale-disk.json": "b311f4d89e28e3ffefc0f560cab068075e9b90197ace9b4071ed55f8168705be",
+    "scale.json.gz": "9552acdd548180fb681ae39537e71074aa7594b7ed45242f3899cfa0eaabdc9b"
+  },
+  "resources": {
+    "X": {
+      "arms": {},
+      "app": 143154,
+      "free": 13824,
+      "ram": 0,
+      "heap": 440646,
+      "slack": 44524,
+      "interp_tick_delta": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "shadow": {
+      "arms": {
+        "shadow.patch": "758b189ec479f2ea204611f59cae7ca7276f94218252589dfa5c160f032574ac"
+      },
+      "app": 143772,
+      "free": 13312,
+      "ram": 12288,
+      "heap": 427740,
+      "slack": 44356,
+      "interp_tick_delta": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "always": {
+      "arms": {
+        "always.patch": "1b4d6c894172a560594a88fd822fce4385eee13d0b05df8fbc9acfe049d8062f"
+      },
+      "app": 144607,
+      "free": 12288,
+      "ram": 12288,
+      "heap": 426904,
+      "slack": 43536,
+      "interp_tick_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bounded-always": {
+      "arms": {
+        "always.patch": "1b4d6c894172a560594a88fd822fce4385eee13d0b05df8fbc9acfe049d8062f",
+        "bounded-always.patch": "61fff86b9be372ca7772b4ac306117a691a0c362a874b3ab0ef0bc52a6847348"
+      },
+      "app": 144930,
+      "free": 11776,
+      "ram": 14336,
+      "heap": 424534,
+      "slack": 43624,
+      "interp_tick_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "joint": {
+      "arms": {
+        "joint.patch": "db85e587b127b76d4cf2c48d653a047c051d039aa47a8989d8939a421518fc5f"
+      },
+      "app": 144802,
+      "free": 12288,
+      "ram": 12288,
+      "heap": 426710,
+      "slack": 44096,
+      "interp_tick_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bounded-joint": {
+      "arms": {
+        "joint.patch": "db85e587b127b76d4cf2c48d653a047c051d039aa47a8989d8939a421518fc5f",
+        "bounded-joint.patch": "8e222a418a9131ae6e12f94a6cd89c649baf55c21461299484702d1e80e3d102"
+      },
+      "app": 145110,
+      "free": 11776,
+      "ram": 14336,
+      "heap": 424354,
+      "slack": 44096,
+      "interp_tick_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "reduce": {
+      "arms": {
+        "reduce.patch": "6f5eba360ebd4ad61196795efa0edf434e08bb8e2707a579d2a4a0b08e5229ac"
+      },
+      "app": 144031,
+      "free": 12800,
+      "ram": 12288,
+      "heap": 427480,
+      "slack": 44432,
+      "interp_tick_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "scale": {
+      "arms": {
+        "scale.patch": "adcf689cee80908da3e45f7db9ca0d18afef26ed751615990fb102633e19256b"
+      },
+      "app": 143217,
+      "free": 13824,
+      "ram": 0,
+      "heap": 440582,
+      "slack": 44424,
+      "interp_tick_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "budgets": {
+    "16384": {
+      "X": {
+        "n": 64,
+        "counts": 1048576,
+        "ticks": 106397,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 0,
+          "percent": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "shadow": {
+        "n": 64,
+        "counts": 1048576,
+        "ticks": 106771,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 0,
+          "percent": 0.351513670498238,
+          "ci": [
+            0.3283041514270607,
+            0.3747231895694153
+          ]
+        },
+        "matched": {
+          "groups": 16,
+          "moved": 0,
+          "percent": 0.351513670498238,
+          "ci": [
+            0.3283041514270607,
+            0.3747231895694153
+          ]
+        }
+      },
+      "always": {
+        "n": 64,
+        "counts": 1048576,
+        "ticks": 112104,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 11,
+          "percent": 5.363873041533118,
+          "ci": [
+            3.979898530304466,
+            6.747847552761771
+          ]
+        }
+      },
+      "bounded-always": {
+        "n": 64,
+        "counts": 1048576,
+        "ticks": 109975,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 11,
+          "percent": 3.36287677284135,
+          "ci": [
+            1.9374639939046985,
+            4.788289551778002
+          ]
+        },
+        "matched": {
+          "groups": 16,
+          "moved": 0,
+          "percent": -1.8991293798615527,
+          "ci": [
+            -2.0745583743163354,
+            -1.7237003854067698
+          ]
+        }
+      },
+      "joint": {
+        "n": 64,
+        "counts": 1048576,
+        "ticks": 112515,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 13,
+          "percent": 5.750162128631442,
+          "ci": [
+            4.801126127951265,
+            6.699198129311619
+          ]
+        }
+      },
+      "bounded-joint": {
+        "n": 64,
+        "counts": 1048576,
+        "ticks": 110343,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 13,
+          "percent": 3.7087511865936174,
+          "ci": [
+            2.714835971962543,
+            4.702666401224692
+          ]
+        },
+        "matched": {
+          "groups": 16,
+          "moved": 0,
+          "percent": -1.9304092787628346,
+          "ci": [
+            -2.1045239017777266,
+            -1.7562946557479426
+          ]
+        }
+      },
+      "reduce": {
+        "n": 64,
+        "counts": 1048576,
+        "ticks": 107036,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 7,
+          "percent": 0.6005808434448312,
+          "ci": [
+            0.1688389342835629,
+            1.0323227526060994
+          ]
+        }
+      },
+      "scale": {
+        "n": 64,
+        "counts": 1048576,
+        "ticks": 107103,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 10,
+          "percent": 0.6635525437747258,
+          "ci": [
+            -0.28355445361428355,
+            1.610659541163735
+          ]
+        }
+      }
+    },
+    "98304": {
+      "X": {
+        "n": 32,
+        "counts": 3145728,
+        "ticks": 345712,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 0,
+          "percent": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "shadow": {
+        "n": 32,
+        "counts": 3145728,
+        "ticks": 346601,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 0,
+          "percent": 0.25715046049892276,
+          "ci": [
+            0.24002719879100284,
+            0.2742737222068427
+          ]
+        },
+        "matched": {
+          "groups": 16,
+          "moved": 0,
+          "percent": 0.25715046049892276,
+          "ci": [
+            0.24002719879100284,
+            0.2742737222068427
+          ]
+        }
+      },
+      "always": {
+        "n": 32,
+        "counts": 3145728,
+        "ticks": 366189,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 11,
+          "percent": 5.923138334798916,
+          "ci": [
+            4.254212513835463,
+            7.59206415576237
+          ]
+        }
+      },
+      "bounded-always": {
+        "n": 32,
+        "counts": 3145728,
+        "ticks": 360311,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 11,
+          "percent": 4.222879159531634,
+          "ci": [
+            2.613555061541619,
+            5.832203257521648
+          ]
+        },
+        "matched": {
+          "groups": 16,
+          "moved": 0,
+          "percent": -1.6051820234906033,
+          "ci": [
+            -1.7185526390297912,
+            -1.4918114079514155
+          ]
+        }
+      },
+      "joint": {
+        "n": 32,
+        "counts": 3145728,
+        "ticks": 368595,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 10,
+          "percent": 6.619093349377514,
+          "ci": [
+            4.942633125463421,
+            8.295553573291608
+          ]
+        }
+      },
+      "bounded-joint": {
+        "n": 32,
+        "counts": 3145728,
+        "ticks": 361803,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 10,
+          "percent": 4.654452260841402,
+          "ci": [
+            3.087864795755407,
+            6.221039725927397
+          ]
+        },
+        "matched": {
+          "groups": 16,
+          "moved": 0,
+          "percent": -1.842672852317584,
+          "ci": [
+            -2.0520164509686136,
+            -1.633329253666554
+          ]
+        }
+      },
+      "reduce": {
+        "n": 32,
+        "counts": 3145728,
+        "ticks": 347764,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 9,
+          "percent": 0.5935576433563128,
+          "ci": [
+            -1.0438980774035354,
+            2.231013364116161
+          ]
+        }
+      },
+      "scale": {
+        "n": 32,
+        "counts": 3145728,
+        "ticks": 350488,
+        "early": 0,
+        "vsX": {
+          "groups": 16,
+          "moved": 6,
+          "percent": 1.3814967371685194,
+          "ci": [
+            0.06271313775315507,
+            2.7002803365838837
+          ]
+        }
+      }
+    }
+  }
+}

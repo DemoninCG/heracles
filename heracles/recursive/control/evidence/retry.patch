@@ -1,0 +1,13 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -889,7 +889,9 @@
+                         sc = (Score)(-via_gate(b, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, depth - 1 - R, child_chk, 1));
+ 
+                         if (R > 0 && sc > alpha && !g_ctx.stopped) {
+-                            sc = (Score)(-via_gate(b, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, depth - 1, child_chk, 1));
++                            int nd = depth - 1 + (sc > best_score + 40) - (sc < best_score + 5);
++                            if (nd > depth - 1 - R)
++                                sc = (Score)(-via_gate(b, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, nd, child_chk, 1));
+                         }
+                         if (sc > alpha && sc < beta && !g_ctx.stopped) {
+                             sc = (Score)(-via_gate(b, (Score)(-beta), (Score)(-alpha), ply + 1, depth - 1, child_chk, 1));

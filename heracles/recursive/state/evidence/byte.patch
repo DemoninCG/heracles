@@ -1,0 +1,117 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -13,6 +13,35 @@
+ #endif
+ 
+ #define MV_STRIDE 256
++
++typedef uint8_t Cell;
++static const uint8_t rc_first[] = {0, 0, 18, 36, 54, 72, 90, 0, 0, 108, 126, 144, 162, 180, 198, 0};
++static const uint8_t rc_second[] = {0, 0, 3, 6, 9, 12, 15, 0, 0, 0, 3, 6, 9, 12, 15, 0};
++static const int16_t rc_number[] = {0, -144, 64, 400};
++static const uint8_t rc_next[] = {1, 1, 0, 3, 1, 1, 1, 2, 2, 1, 2, 3, 3, 2, 3, 3};
++
++static inline int16_t rc_read(uint8_t cell,uint8_t first,uint8_t second)
++{
++    uint8_t delta=(uint8_t)(cell-(rc_first[first]+rc_second[second]));
++    return delta<4 ? rc_number[delta] : 0;
++}
++
++static inline void rc_write(uint8_t *cell,uint8_t first,uint8_t second,int16_t bonus)
++{
++    uint8_t key=rc_first[first]+rc_second[second];
++    uint8_t delta=(uint8_t)(*cell-key);
++    int op=(bonus>0 ? 8 : 0) + ((bonus>=144 || bonus<=-144) ? 4 : 0);
++    uint8_t off=rc_next[op+(delta<4 ? delta : 0)];
++    *cell=off ? key+off : 0;
++}
++static const uint8_t rc_aged[] = {0, 0, 0, 2, 0, 0, 5, 0, 0, 8, 0, 0, 11, 0, 0, 14, 0, 0, 17, 0, 0, 20, 0, 0, 23, 0, 0, 26, 0, 0, 29, 0, 0, 32, 0, 0, 35, 0, 0, 38, 0, 0, 41, 0, 0, 44, 0, 0, 47, 0, 0, 50, 0, 0, 53, 0, 0, 56, 0, 0, 59, 0, 0, 62, 0, 0, 65, 0, 0, 68, 0, 0, 71, 0, 0, 74, 0, 0, 77, 0, 0, 80, 0, 0, 83, 0, 0, 86, 0, 0, 89, 0, 0, 92, 0, 0, 95, 0, 0, 98, 0, 0, 101, 0, 0, 104, 0, 0, 107, 0, 0, 110, 0, 0, 113, 0, 0, 116, 0, 0, 119, 0, 0, 122, 0, 0, 125, 0, 0, 128, 0, 0, 131, 0, 0, 134, 0, 0, 137, 0, 0, 140, 0, 0, 143, 0, 0, 146, 0, 0, 149, 0, 0, 152, 0, 0, 155, 0, 0, 158, 0, 0, 161, 0, 0, 164, 0, 0, 167, 0, 0, 170, 0, 0, 173, 0, 0, 176, 0, 0, 179, 0, 0, 182, 0, 0, 185, 0, 0, 188, 0, 0, 191, 0, 0, 194, 0, 0, 197, 0, 0, 200, 0, 0, 203, 0, 0, 206, 0, 0, 209, 0, 0, 212, 0, 0, 215};
++
++static void rc_age(uint8_t *cells)
++{
++    int j;
++    for (j=0;j<4096;j++) cells[j]=rc_aged[cells[j]];
++}
++
+ 
+ typedef struct {
+     SearchLimits lim;
+@@ -35,6 +64,7 @@
+     int          root_depth;
+     HMove        mv_buf[MAX_PLY][MV_STRIDE];
+     int16_t      sc_buf[MAX_PLY][MV_STRIDE];
++    Cell         reply[4096];
+ } SearchCtx;
+ 
+ /* Zero-MUL lookup tables for hot search margins on Motorola 68000 (70-cyc MULS -> 14-cyc LUT!) */
+@@ -103,6 +133,7 @@
+     memset(g_ctx.killers, 0, sizeof(g_ctx.killers));
+     memset(g_ctx.countermove, 0, sizeof(g_ctx.countermove));
+     memset(g_ctx.history, 0, sizeof(g_ctx.history));
++    memset(g_ctx.reply, 0, sizeof(g_ctx.reply));
+     memset(g_ctx.cap_hist, 0, sizeof(g_ctx.cap_hist));
+     g_ctx.last_move_score = SCORE_NONE;
+ }
+@@ -212,6 +243,7 @@
+     *h = (int16_t)val;
+ }
+ 
++
+ static int is_insufficient_material(const Board *b)
+ {
+     if (b->pwcount[WHITE] || b->pwcount[BLACK]) return 0;
+@@ -510,6 +542,9 @@
+     uint8_t tacts_att[32];
+     uint8_t tacts_vic[32];
+     int n_tacts = 0;
++    Cell *row = NULL;
++    uint8_t prior = 0;
++    int eligible;
+     int stage = STG_TT;
+     int idx = 0, cnt = 0;
+     int q_pos_end = 0, q_neg_start = 0, q_spec_end = 0;
+@@ -645,7 +680,11 @@
+     if (ply > 0 && g_ctx.move_stack[ply - 1] != MV_NONE) {
+         HMove pm = g_ctx.move_stack[ply - 1];
+         cm = g_ctx.countermove[b->side ^ 1u][MV_FROM64(pm)][MV_TO64(pm)];
+-    }
++        row = g_ctx.reply + (MV_TO64(pm) << 6);
++        prior = b->sq[MV_TO88(pm)];
++    }
++    eligible = row && !pv_node && !in_chk && depth <= 6 &&
++                 beta < SCORE_MATE_IN_MAX && beta > -SCORE_MATE_IN_MAX;
+ 
+     /* Staged move loop */
+     for (;;) {
+@@ -879,7 +918,10 @@
+                             /* History-modulated LMR (shift by 11 = /2048, zero division!) */
+                             {
+                                 int16_t hval = have_hist ? m_hist : g_ctx.history[b->side ^ 1u][MV_FROM64(m)][MV_TO64(m)];
+-                                R -= (int)(hval >> 11);
++                                if (eligible) {
++                                    int16_t c = rc_read(row[MV_TO64(m)], prior, moved_pc);
++                                    R -= (int)(((int32_t)hval + 4L*c) >> 11);
++                                } else R -= (int)(hval >> 11);
+                             }
+                             if (child_chk) R--;
+                             if (R < 0) R = 0;
+@@ -927,9 +969,11 @@
+                                     g_ctx.countermove[b->side ^ 1u][MV_FROM64(pm)][MV_TO64(pm)] = m;
+                                 }
+                                 update_history(&g_ctx.history[b->side][MV_FROM64(m)][MV_TO64(m)], bonus);
++                                if (row) rc_write(&row[MV_TO64(m)], prior, b->sq[MV_FROM88(m)], bonus);
+                                 for (q = 0; q < n_quiets; q++) {
+                                     HMove qm = quiets_tried[q];
+                                     update_history(&g_ctx.history[b->side][MV_FROM64(qm)][MV_TO64(qm)], (int16_t)(-bonus));
++                                    if (row) rc_write(&row[MV_TO64(qm)], prior, b->sq[MV_FROM88(qm)], (int16_t)(-bonus));
+                                 }
+                             } else if (cap_vic >= PT_PAWN && cap_vic <= PT_KING) {
+                                 update_history(&g_ctx.cap_hist[moved_pc][MV_TO64(m)][cap_vic], bonus);
+@@ -1012,6 +1056,7 @@
+             for (f = 0; f < 64; f++)
+                 for (t = 0; t < 64; t++)
+                     g_ctx.history[c][f][t] >>= 2;
++        rc_age(g_ctx.reply);
+     }
+     memset(g_ctx.killers, 0, sizeof(g_ctx.killers));
+ 

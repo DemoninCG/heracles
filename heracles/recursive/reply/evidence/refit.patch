@@ -1,0 +1,152 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -13,6 +13,14 @@
+ #endif
+ 
+ #define MV_STRIDE 256
++
++/* A context is a colored piece on the previous destination. A response
++ * is a colored piece headed to the next destination, not its origin. */
++typedef struct {
++    int16_t value[64];
++    uint8_t tag[64];
++} ReplyRow;
++
+ 
+ typedef struct {
+     SearchLimits lim;
+@@ -35,6 +43,7 @@
+     int          root_depth;
+     HMove        mv_buf[MAX_PLY][MV_STRIDE];
+     int16_t      sc_buf[MAX_PLY][MV_STRIDE];
++    ReplyRow     reply[64];
+ } SearchCtx;
+ 
+ /* Zero-MUL lookup tables for hot search margins on Motorola 68000 (70-cyc MULS -> 14-cyc LUT!) */
+@@ -103,6 +112,7 @@
+     memset(g_ctx.killers, 0, sizeof(g_ctx.killers));
+     memset(g_ctx.countermove, 0, sizeof(g_ctx.countermove));
+     memset(g_ctx.history, 0, sizeof(g_ctx.history));
++    memset(g_ctx.reply, 0, sizeof(g_ctx.reply));
+     memset(g_ctx.cap_hist, 0, sizeof(g_ctx.cap_hist));
+     g_ctx.last_move_score = SCORE_NONE;
+ }
+@@ -212,6 +222,24 @@
+     *h = (int16_t)val;
+ }
+ 
++
++static inline int16_t reply_value(const ReplyRow *row, uint8_t prior, uint8_t pc, HMove m)
++{
++    int t = MV_TO64(m);
++    return row->tag[t] == (prior | pc) ? row->value[t] : 0;
++}
++
++static inline void learn_reply(ReplyRow *row, uint8_t prior, const Board *b, HMove m, int16_t bonus)
++{
++    int t = MV_TO64(m);
++    uint8_t tag = prior | b->sq[MV_FROM88(m)];
++    if (row->tag[t] != tag) {
++        row->tag[t] = tag;
++        row->value[t] = 0;
++    }
++    update_history(&row->value[t], bonus);
++}
++
+ static int is_insufficient_material(const Board *b)
+ {
+     if (b->pwcount[WHITE] || b->pwcount[BLACK]) return 0;
+@@ -510,6 +538,12 @@
+     uint8_t tacts_att[32];
+     uint8_t tacts_vic[32];
+     int n_tacts = 0;
++    ReplyRow *row = NULL;
++    uint8_t prior = 0;
++    int eligible;
++    int offered = 0;
++    HMove delayed = MV_NONE;
++    int16_t delayed_h = 0;
+     int stage = STG_TT;
+     int idx = 0, cnt = 0;
+     int q_pos_end = 0, q_neg_start = 0, q_spec_end = 0;
+@@ -645,7 +679,11 @@
+     if (ply > 0 && g_ctx.move_stack[ply - 1] != MV_NONE) {
+         HMove pm = g_ctx.move_stack[ply - 1];
+         cm = g_ctx.countermove[b->side ^ 1u][MV_FROM64(pm)][MV_TO64(pm)];
+-    }
++        row = &g_ctx.reply[MV_TO64(pm)];
++        prior = (uint8_t)(b->sq[MV_TO88(pm)] << 4);
++    }
++    eligible = row && !pv_node && !in_chk && depth <= 6 &&
++                 beta < SCORE_MATE_IN_MAX && beta > -SCORE_MATE_IN_MAX;
+ 
+     /* Staged move loop */
+     for (;;) {
+@@ -804,6 +842,45 @@
+                     }
+                     have_hist = 1;
+                     if (cand == tt_move || cand == k0 || cand == k1 || cand == cm) continue;
++                    if (cand == delayed) m_hist = delayed_h;
++                    if (!offered && idx > q_spec_end && eligible && (1)) {
++                        int j, pick = -1;
++                        HMove a = cand, alt = MV_NONE;
++                        int16_t ha = m_hist, hb = 0, cb = 0;
++                        int16_t ca = reply_value(row, prior, b->sq[MV_FROM88(a)], a);
++                        int32_t best = (int32_t)ha + 4L*ca;
++                        offered = 1;
++                        for (j = idx; j < cnt; j++) {
++                            HMove q = moves[j];
++                            int16_t h, c;
++                            int32_t value;
++                            if (q == tt_move || q == k0 || q == k1 || q == cm) continue;
++                            /* X01 does not write scores in the zero partition. */
++                            h = j >= q_pos_end && j < q_neg_start ? 0 : scores[j];
++                            c = reply_value(row, prior, b->sq[MV_FROM88(q)], q);
++                            value = (int32_t)h + 4L*c;
++                            if (value <= best) continue;
++                            best = value;
++                            pick = j; alt = q; hb = h; cb = c;
++                        }
++                        if (pick >= 0) {
++                            int exchange = 0;
++                            #define BIN(x,a,b,c) (((x)>=(a))+((x)>=(b))+((x)>=(c)))
++                            static const uint8_t rank[] = {0, 0, 0, 0, 0, 0, 1, 2, 1, 3, 3, 3, 1, 3, 3, 3};
++                            static const uint8_t threshold[] = {2, 2, 3, 3, 0, 0, 2, 0, 2, 1, 0, 1, 2, 2, 2, 1};
++                            exchange = rank[1*(BIN(-ca,0,1,64)) + 4*(BIN(cb,0,1,64))] > threshold[1*(legal<3 ? legal : 3) + 4*(BIN(cb-ca,8,32,128))];
++                            #undef BIN
++                            (void)cb;
++                            if (exchange) {
++                                /* Slot priorities stay put. Pruning and LMR see
++                                 * each move's own H, even after child updates. */
++                                delayed = moves[pick] = a;
++                                delayed_h = ha;
++                                cand = moves[idx - 1] = alt;
++                                m_hist = hb;
++                            }
++                        }
++                    }
+                     m = cand;
+                 }
+             } else if (stage == STG_BAD_TACT) {
+@@ -927,9 +1004,11 @@
+                                     g_ctx.countermove[b->side ^ 1u][MV_FROM64(pm)][MV_TO64(pm)] = m;
+                                 }
+                                 update_history(&g_ctx.history[b->side][MV_FROM64(m)][MV_TO64(m)], bonus);
++                                if (row) learn_reply(row, prior, b, m, bonus);
+                                 for (q = 0; q < n_quiets; q++) {
+                                     HMove qm = quiets_tried[q];
+                                     update_history(&g_ctx.history[b->side][MV_FROM64(qm)][MV_TO64(qm)], (int16_t)(-bonus));
++                                    if (row) learn_reply(row, prior, b, qm, (int16_t)(-bonus));
+                                 }
+                             } else if (cap_vic >= PT_PAWN && cap_vic <= PT_KING) {
+                                 update_history(&g_ctx.cap_hist[moved_pc][MV_TO64(m)][cap_vic], bonus);
+@@ -1012,6 +1091,9 @@
+             for (f = 0; f < 64; f++)
+                 for (t = 0; t < 64; t++)
+                     g_ctx.history[c][f][t] >>= 2;
++        for (f = 0; f < 64; f++)
++            for (t = 0; t < 64; t++)
++                g_ctx.reply[f].value[t] /= 4;
+     }
+     memset(g_ctx.killers, 0, sizeof(g_ctx.killers));
+ 

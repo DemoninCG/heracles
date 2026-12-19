@@ -1,0 +1,410 @@
+{
+  "script": "8d4a60ef174369594b98da6aad50ea634a476cfc909f2ad01632975f2fafcaa5",
+  "grade": "6caf1c1f35c0305dbdc051857b0988981fd67355f30bdc885f8a26ac70ab7481",
+  "engines": {
+    "sf": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "pat": "3378f3c5712c5c2080fd6c095fd75a451d8be9326d187daedd3e9397f2ee941a"
+  },
+  "rows": [
+    {
+      "category": "suppressed",
+      "candidates": 13,
+      "record": [
+        758,
+        1,
+        50,
+        [
+          "f2e3",
+          -143,
+          7,
+          16384
+        ],
+        27,
+        27,
+        [
+          16,
+          148201313,
+          8818,
+          3499697055,
+          33962,
+          4,
+          2,
+          1,
+          6,
+          0,
+          1,
+          0,
+          1,
+          17,
+          -334,
+          -359,
+          -144,
+          -334,
+          -314,
+          9475
+        ],
+        [
+          8451,
+          -142,
+          257
+        ],
+        [
+          9475,
+          -334,
+          27
+        ],
+        0
+      ],
+      "history": "d2d4 g8f6 g1f3 c7c5 c2c3 c5d4 c3d4 g7g6 b1c3 d7d5 e2e3 b8c6 f1e2 f8g7 e1g1 e8g8 h2h3 c8f5 c1d2 a8c8 a1c1 e7e6 c3a4 f6e4 a4c5 e4c5 d4c5 g7b2 d2c3 b2c1 d1c1 f7f6 c1b2 f8f7 f3d4 c6d4 e3d4 f5e4 f1c1 h7h5 h3h4 g8h7 c3d2 d8c7 c1e1 e4f5 b2c1 e6e5 d4e5 f6e5 d2e3 d5d4 e3g5 c7c5 c1a1 c5d5 e2f3 e5e4 f3d1 e4e3",
+      "line": [
+        "f2e3",
+        "c8c3"
+      ],
+      "path": "31. fxe3 Rc3",
+      "fen": "8/pp3r1k/6p1/3q1bBp/3p3P/2r1P3/P5P1/Q2BR1K1 w - - 1 32",
+      "moves": [
+        "d1b3",
+        "d1f3"
+      ],
+      "san": [
+        "Bb3",
+        "Bf3"
+      ],
+      "reviews": {
+        "sf15": [
+          {
+            "depth": 15,
+            "nodes": 41961,
+            "score": "-164",
+            "pv": [
+              "c3b3",
+              "a2b3",
+              "d4d3",
+              "a1c3",
+              "d5e4",
+              "e1d1",
+              "b7b6",
+              "g5f4",
+              "f7d7",
+              "d1d2",
+              "e4e7",
+              "f4g5",
+              "e7c5",
+              "c3c5",
+              "b6c5",
+              "g5f6"
+            ],
+            "san": "32...Rxb3 33. axb3 d3 34. Qc3 Qe4 35. Rd1 b6 36. Bf4 Rd7 37. Rd2 Qe7 38. Bg5 Qc5 39. Qxc5 bxc5 40. Bf6"
+          },
+          {
+            "depth": 15,
+            "nodes": 73938,
+            "score": "-477",
+            "pv": [
+              "d5c5",
+              "e3d4",
+              "c5d4",
+              "g1h1",
+              "c3c4",
+              "a1d4",
+              "c4d4",
+              "e1e8",
+              "h7g7",
+              "e8a8",
+              "b7b6",
+              "a8e8",
+              "f7c7",
+              "e8h8"
+            ],
+            "san": "32...Qc5 33. exd4 Qxd4+ 34. Kh1 Rc4 35. Qxd4 Rxd4 36. Re8 Kg7 37. Ra8 b6 38. Re8 Rc7 39. Rh8"
+          }
+        ],
+        "sf19": [
+          {
+            "depth": 19,
+            "nodes": 522327,
+            "score": "-163",
+            "pv": [
+              "c3b3",
+              "a2b3",
+              "d4d3",
+              "a1c3",
+              "b7b6",
+              "e3e4",
+              "f5e4",
+              "e1f1",
+              "f7f1",
+              "g1f1",
+              "e4g2",
+              "f1e1",
+              "d5d7",
+              "e1d2",
+              "g2e4",
+              "c3e5"
+            ],
+            "san": "32...Rxb3 33. axb3 d3 34. Qc3 b6 35. e4 Bxe4 36. Rf1 Rxf1+ 37. Kxf1 Bxg2+ 38. Ke1 Qd7 39. Kd2 Be4 40. Qe5"
+          },
+          {
+            "depth": 19,
+            "nodes": 687812,
+            "score": "-610",
+            "pv": [
+              "f5e4",
+              "f3e4",
+              "d5e4",
+              "e3d4",
+              "e4d4",
+              "g1h1",
+              "c3d3",
+              "a1d4",
+              "d3d4",
+              "e1e5",
+              "d4d1",
+              "h1h2",
+              "h7g7",
+              "a2a4",
+              "b7b6",
+              "e5e6",
+              "d1d5"
+            ],
+            "san": "32...Be4 33. Bxe4 Qxe4 34. exd4 Qxd4+ 35. Kh1 Rd3 36. Qxd4 Rxd4 37. Re5 Rd1+ 38. Kh2 Kg7 39. a4 b6 40. Re6 Rd5"
+          }
+        ],
+        "pat12": [
+          {
+            "depth": 12,
+            "nodes": 58044,
+            "score": "-95",
+            "pv": [
+              "c3b3",
+              "a2b3",
+              "d4d3",
+              "a1d4",
+              "f5e4",
+              "d4d5",
+              "e4d5",
+              "e1d1",
+              "d5e4",
+              "g5f4",
+              "f7f5",
+              "b3b4",
+              "f5b5",
+              "f4d6"
+            ],
+            "san": "32...Rxb3 33. axb3 d3 34. Qd4 Be4 35. Qxd5 Bxd5 36. Rd1 Be4 37. Bf4 Rf5 38. b4 Rb5 39. Bd6"
+          },
+          {
+            "depth": 12,
+            "nodes": 53682,
+            "score": "-177",
+            "pv": [
+              "f5e4",
+              "f3e4",
+              "d5e4",
+              "e3d4",
+              "e4d4",
+              "g1h1",
+              "c3d3",
+              "a1b1",
+              "f7d7",
+              "h1h2",
+              "d4d6",
+              "h2h1",
+              "d3d1"
+            ],
+            "san": "32...Be4 33. Bxe4 Qxe4 34. exd4 Qxd4+ 35. Kh1 Rd3 36. Qb1 Rd7 37. Kh2 Qd6+ 38. Kh1 Rd1"
+          }
+        ]
+      }
+    },
+    {
+      "category": "introduced",
+      "candidates": 13,
+      "record": [
+        666,
+        1,
+        53,
+        [
+          "c8c7",
+          -343,
+          8,
+          16384
+        ],
+        27,
+        27,
+        [
+          13,
+          99291451,
+          7887,
+          3413989017,
+          36750,
+          5,
+          2,
+          1,
+          7,
+          0,
+          1,
+          0,
+          1,
+          16,
+          -453,
+          -479,
+          -342,
+          -423,
+          -328,
+          30070
+        ],
+        [
+          30070,
+          -453,
+          1064
+        ],
+        [
+          26230,
+          -367,
+          209
+        ],
+        0
+      ],
+      "history": "b2b3 d7d5 c1b2 c7c5 e2e3 a7a6 c2c4 g8f6 c4d5 f6d5 g1f3 b8c6 f1e2 e7e6 e1g1 b7b6 b1c3 c8b7 c3e4 h7h6 d2d4 f7f5 e4g3 d5f6 a1c1 c5d4 f3d4 c6d4 e2h5 f6h5 d1h5 e8d7 b2d4 d8e8 h5e2 f8a3 c1d1 d7c7 d4g7 h8g8 g7e5 c7c8 f1e1 e8g6 e2c4 a3c5 h2h3 b7c6 b3b4 c6b5 c4f4 c5e7 d1c1 c8d8 c1c7 d8e8 f4d4 e8f7 e3e4 f5f4 e5f4 a8c8 d4b6",
+      "line": [
+        "c8c7",
+        "b6c7"
+      ],
+      "path": "32...Rxc7 33. Qxc7",
+      "fen": "6r1/2Q1bk2/p3p1qp/1b6/1P2PB2/6NP/P4PP1/4R1K1 b - - 0 33",
+      "moves": [
+        "g8f8",
+        "g8g7"
+      ],
+      "san": [
+        "Rf8",
+        "Rg7"
+      ],
+      "reviews": {
+        "sf15": [
+          {
+            "depth": 15,
+            "nodes": 24951,
+            "score": "-768",
+            "pv": [
+              "f4d6",
+              "g6g5",
+              "e4e5",
+              "f7g8",
+              "c7e7",
+              "g5e7",
+              "d6e7",
+              "f8f4",
+              "e7d6",
+              "f4c4",
+              "e1a1",
+              "c4c3",
+              "h3h4",
+              "c3g3",
+              "f2g3"
+            ],
+            "san": "34. Bd6 Qg5 35. e5 Kg8 36. Qxe7 Qxe7 37. Bxe7 Rf4 38. Bd6 Rc4 39. Ra1 Rc3 40. h4 Rxg3 41. fxg3"
+          },
+          {
+            "depth": 15,
+            "nodes": 43952,
+            "score": "-695",
+            "pv": [
+              "f4e5",
+              "g7h7",
+              "e5d6",
+              "g6g5",
+              "d6e7",
+              "g5e7",
+              "c7c3",
+              "h6h5",
+              "e1e3"
+            ],
+            "san": "34. Be5 Rh7 35. Bd6 Qg5 36. Bxe7 Qxe7 37. Qc3 h5 38. Re3"
+          }
+        ],
+        "sf19": [
+          {
+            "depth": 19,
+            "nodes": 90182,
+            "score": "-793",
+            "pv": [
+              "f4d6",
+              "f8e8",
+              "e1e3",
+              "g6g5",
+              "e4e5",
+              "f7g8",
+              "g3e4",
+              "g5h4",
+              "e3g3",
+              "g8h8",
+              "g3g4",
+              "h4g4",
+              "h3g4",
+              "e7d6",
+              "e4d6"
+            ],
+            "san": "34. Bd6 Re8 35. Re3 Qg5 36. e5 Kg8 37. Ne4 Qh4 38. Rg3+ Kh8 39. Rg4 Qxg4 40. hxg4 Bxd6 41. Nxd6"
+          },
+          {
+            "depth": 19,
+            "nodes": 104647,
+            "score": "-733",
+            "pv": [
+              "f4e5",
+              "g7h7",
+              "e5d6",
+              "f7g8",
+              "d6e7",
+              "g6e8",
+              "c7c1",
+              "e8e7",
+              "e4e5",
+              "h7g7"
+            ],
+            "san": "34. Be5 Rh7 35. Bd6 Kg8 36. Bxe7 Qe8 37. Qc1 Qxe7 38. e5 Rg7"
+          }
+        ],
+        "pat12": [
+          {
+            "depth": 12,
+            "nodes": 83661,
+            "score": "-332",
+            "pv": [
+              "a2a4",
+              "b5a4",
+              "f4d6",
+              "f7g8",
+              "d6e7",
+              "f8f7",
+              "e1e3",
+              "a4b5",
+              "c7d8",
+              "g8h7",
+              "g1h2"
+            ],
+            "san": "34. a4 Bxa4 35. Bd6 Kg8 36. Bxe7 Rf7 37. Re3 Bb5 38. Qd8+ Kh7 39. Kh2"
+          },
+          {
+            "depth": 12,
+            "nodes": 69684,
+            "score": "-330",
+            "pv": [
+              "f4e5",
+              "g7g8",
+              "e5d6",
+              "g6f6",
+              "e1c1",
+              "h6h5",
+              "e4e5",
+              "f6g5"
+            ],
+            "san": "34. Be5 Rg8 35. Bd6 Qf6 36. Rc1 h5 37. e5 Qg5"
+          }
+        ]
+      }
+    }
+  ]
+}

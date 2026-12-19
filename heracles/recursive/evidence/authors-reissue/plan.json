@@ -1,0 +1,46 @@
+{
+  "time": "2026-12-17T11:37:56.820454+00:00",
+  "jobs": {
+    "S-general": {
+      "arm": "S",
+      "prompt": "Propose one tiny learned chess computation on the 7.83 MHz Macintosh Plus.\nThis is an executable architecture search. Output ONLY JSON:\n{\"features\":[\"a\",\"b\",\"c\"],\"why\":\"one sentence predicting a failure and remedy\"}\nReplace a,b,c with THREE DISTINCT allowed signal names. A 64-byte inner\ntable combines the first two three-bit inputs into a learned 3-bit code.\nA second 64-byte table combines this code and the third input to change\nthe side-to-move evaluation by one of -48,-16,-4,0,4,16,48 cp. Both tables\nare fitted automatically; choose the wiring, not the parameters.\n\nTraining: 21220 neural computations responsible for a submitted search\nscore (usually quiescent leaves). Each possible single-site intervention\nwas actually replayed in a warm 1536-count search. 5830 moves could be\nchanged. Fit by consequences for root move utility (symmetric Stockfish\nd10 child WDL change), regularized toward no edit. Deploy on ALL fresh\nevaluations with phase >6 and test on other openings. Aim for recurring\nactionable errors, not best fit. No search-only context at inference.\n\nAll inputs clipped to 0..7. Names are case sensitive. Allowed:\nphase = material phase bucket (3..7), eval = 4+floor(score/64),\nabs = floor(abs(score)/32), mat = 4+floor(material advantage/64),\npos = 4+floor((score-material)/32). Score and material in centipawns.\noursPawns, theirsPawns, oursPieces, theirsPieces = counts (Pieces excludes\nking and pawns). oursFile, theirsFile = king file folded to 0..3 from edge.\noursRank, theirsRank = king rank relative to own back rank (0 there).\noursShield, theirsShield = 3-bit mask of friendly pawns one rank ahead of\nking on same and adjacent files, expensive. 'ours' = leaf side to move.\nq0 through q47 and q48 through q95 = 48 pretrained piece-square projections\nfrom our and their perspective respectively, divided by 8 and clipped.\nThe same lane in the two views is offset by 48. Most active lane pairs\ninclude 12/60,32/80,18/66,42/90,28/76. No individual lane semantics known.\nChoose the strongest plausible general design.",
+      "focus": "general"
+    },
+    "S-latent": {
+      "arm": "S",
+      "prompt": "Propose one tiny learned chess computation on the 7.83 MHz Macintosh Plus.\nThis is an executable architecture search. Output ONLY JSON:\n{\"features\":[\"a\",\"b\",\"c\"],\"why\":\"one sentence predicting a failure and remedy\"}\nReplace a,b,c with THREE DISTINCT allowed signal names. A 64-byte inner\ntable combines the first two three-bit inputs into a learned 3-bit code.\nA second 64-byte table combines this code and the third input to change\nthe side-to-move evaluation by one of -48,-16,-4,0,4,16,48 cp. Both tables\nare fitted automatically; choose the wiring, not the parameters.\n\nTraining: 21220 neural computations responsible for a submitted search\nscore (usually quiescent leaves). Each possible single-site intervention\nwas actually replayed in a warm 1536-count search. 5830 moves could be\nchanged. Fit by consequences for root move utility (symmetric Stockfish\nd10 child WDL change), regularized toward no edit. Deploy on ALL fresh\nevaluations with phase >6 and test on other openings. Aim for recurring\nactionable errors, not best fit. No search-only context at inference.\n\nAll inputs clipped to 0..7. Names are case sensitive. Allowed:\nphase = material phase bucket (3..7), eval = 4+floor(score/64),\nabs = floor(abs(score)/32), mat = 4+floor(material advantage/64),\npos = 4+floor((score-material)/32). Score and material in centipawns.\noursPawns, theirsPawns, oursPieces, theirsPieces = counts (Pieces excludes\nking and pawns). oursFile, theirsFile = king file folded to 0..3 from edge.\noursRank, theirsRank = king rank relative to own back rank (0 there).\noursShield, theirsShield = 3-bit mask of friendly pawns one rank ahead of\nking on same and adjacent files, expensive. 'ours' = leaf side to move.\nq0 through q47 and q48 through q95 = 48 pretrained piece-square projections\nfrom our and their perspective respectively, divided by 8 and clipped.\nThe same lane in the two views is offset by 48. Most active lane pairs\ninclude 12/60,32/80,18/66,42/90,28/76. No individual lane semantics known.\nAt least one feature MUST be a q lane. Seek a non-obvious interaction.",
+      "focus": "latent"
+    },
+    "L-general": {
+      "arm": "L",
+      "prompt": "Propose one tiny learned chess computation on the 7.83 MHz Macintosh Plus.\nThis is an executable architecture search. Output ONLY JSON:\n{\"features\":[\"a\",\"b\",\"c\"],\"why\":\"one sentence predicting a failure and remedy\"}\nReplace a,b,c with THREE DISTINCT allowed signal names. A 64-byte inner\ntable combines the first two three-bit inputs into a learned 3-bit code.\nA second 64-byte table combines this code and the third input to change\nthe side-to-move evaluation by one of -48,-16,-4,0,4,16,48 cp. Both tables\nare fitted automatically; choose the wiring, not the parameters.\n\nTraining: 21220 neural computations responsible for a submitted search\nscore (usually quiescent leaves). Each possible single-site intervention\nwas actually replayed in a warm 1536-count search. 5830 moves could be\nchanged. Fit by consequences for root move utility (symmetric Stockfish\nd10 child WDL change), regularized toward no edit. Deploy on ALL fresh\nevaluations with phase >6 and test on other openings. Aim for recurring\nactionable errors, not best fit. No search-only context at inference.\n\nAll inputs clipped to 0..7. Names are case sensitive. Allowed:\nphase = material phase bucket (3..7), eval = 4+floor(score/64),\nabs = floor(abs(score)/32), mat = 4+floor(material advantage/64),\npos = 4+floor((score-material)/32). Score and material in centipawns.\noursPawns, theirsPawns, oursPieces, theirsPieces = counts (Pieces excludes\nking and pawns). oursFile, theirsFile = king file folded to 0..3 from edge.\noursRank, theirsRank = king rank relative to own back rank (0 there).\noursShield, theirsShield = 3-bit mask of friendly pawns one rank ahead of\nking on same and adjacent files, expensive. 'ours' = leaf side to move.\nq0 through q47 and q48 through q95 = 48 pretrained piece-square projections\nfrom our and their perspective respectively, divided by 8 and clipped.\nThe same lane in the two views is offset by 48. Most active lane pairs\ninclude 12/60,32/80,18/66,42/90,28/76. No individual lane semantics known.\nChoose the strongest plausible general design.",
+      "focus": "general"
+    }
+  },
+  "client": "opencode v2.2.6",
+  "models": {
+    "S": {
+      "providerID": "openai",
+      "id": "gpt-6.2-sol",
+      "variant": "medium"
+    },
+    "L": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "D": {
+      "providerID": "opencode",
+      "id": "jev-1.13-free"
+    },
+    "G2": {
+      "providerID": "openrouter",
+      "id": "google/gemini-decision-2"
+    }
+  },
+  "files": {
+    "propose.py": "f7789474b6352851ba55b6ee99da2a9661023fc838066b8c1fa30aeff2c39cc4",
+    "round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051",
+    "R02.md": "3a47c4dd53e5590d4fdf55e205fd3efb58bb11b71286d1460487ca01911a0a17"
+  }
+}

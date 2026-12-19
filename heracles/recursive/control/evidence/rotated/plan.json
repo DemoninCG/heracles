@@ -1,0 +1,67 @@
+{
+  "jobs": {
+    "D-2": {
+      "arm": "D",
+      "text": "Pick the learned chess search program most likely to beat the original\nengine in games at a short fixed count, without knowing who proposed it.\nEach may reduce remaining depth by 1 for all remaining siblings after the\nfirst qualifying non-cutting alpha raise at a non-root principal variation\nnode (depth 3 to 11). It also lowers depth stored in TT. One or two\nfeatures use a single table; in triples the first two feed a 2-bit latent\ncode then combined with third to choose. Each selected entry must save work\nafter a penalty for changing what original search would return. Signals:\ndepth: effective remaining search depth, 3/4/5/6+\nply: distance from root, 1/2/3/4+\norder: this is legal move number 1/2/3/4+\nsource: 2*(move equals cached best move) + (capture or promotion)\nstate: in check=3, else 1 if static eval improving from two plies ago, else 0\nreply: 2*(node in check) + (capture or promotion)\nphase: nonpawn material phase 0..24, bins 0-5/6-11/12-17/18+\nraise: score minus incoming alpha, cut at 8,24,64 cp\nroom: beta minus score, cut at 8,24,64 cp\nabs: absolute score, cut at 32,96,256 cp\nswing: score minus static eval, cut at -48,48; in check=3\nsurprise: absolute gap between score and TT-adjusted eval, cut at 24,80; in check=3\nahead: score minus TT-adjusted eval, cut at -24,24; in check=3\ncache: 2*(move equals cached best) + (static eval improving from two plies ago)\nOn one completed node per training search (16k counts), individually\nreduced versus full. Fit folds hold out openings for table parameters.\nSearch over structures used the fold scores. Tune uses other openings.\nDeployment acts simultaneously at EVERY eligible site. Score is proxy,\nnot Elo: higher better, per example = saved counts/(sum counts + 32)\nminus .75 for changed move minus min(1, absolute score change / 48).\nTune shown as % eligible nodes reduced, % of total tail counts saved,\n% of all sampled nodes changing move or score, % with >=24cp change.\nID wiring fold_score tune_score reduce% saved% changed% large%\nD7 raise,room,depth 0.06173 0.05779 43.42927 30.47788 7.46155 1.79686\nP4 depth,order,state 0.04827 0.04962 44.67794 34.96374 8.32953 2.69529\nT8 source,surprise,depth 0.05248 0.04772 47.84529 35.01635 9.54774 2.80189\nY2 depth 0.04414 0.04838 18.65388 23.21376 2.72575 0.83752\nH5 depth,raise 0.05746 0.05386 45.72864 32.07616 8.07066 2.39074",
+      "choices": [
+        "D7",
+        "P4",
+        "T8",
+        "Y2",
+        "H5"
+      ],
+      "instruction": "Which program is likeliest to improve actual chess play? Pick one ID."
+    },
+    "G2-2": {
+      "arm": "G2",
+      "text": "Pick the learned chess search program most likely to beat the original\nengine in games at a short fixed count, without knowing who proposed it.\nEach may reduce remaining depth by 1 for all remaining siblings after the\nfirst qualifying non-cutting alpha raise at a non-root principal variation\nnode (depth 3 to 11). It also lowers depth stored in TT. One or two\nfeatures use a single table; in triples the first two feed a 2-bit latent\ncode then combined with third to choose. Each selected entry must save work\nafter a penalty for changing what original search would return. Signals:\ndepth: effective remaining search depth, 3/4/5/6+\nply: distance from root, 1/2/3/4+\norder: this is legal move number 1/2/3/4+\nsource: 2*(move equals cached best move) + (capture or promotion)\nstate: in check=3, else 1 if static eval improving from two plies ago, else 0\nreply: 2*(node in check) + (capture or promotion)\nphase: nonpawn material phase 0..24, bins 0-5/6-11/12-17/18+\nraise: score minus incoming alpha, cut at 8,24,64 cp\nroom: beta minus score, cut at 8,24,64 cp\nabs: absolute score, cut at 32,96,256 cp\nswing: score minus static eval, cut at -48,48; in check=3\nsurprise: absolute gap between score and TT-adjusted eval, cut at 24,80; in check=3\nahead: score minus TT-adjusted eval, cut at -24,24; in check=3\ncache: 2*(move equals cached best) + (static eval improving from two plies ago)\nOn one completed node per training search (16k counts), individually\nreduced versus full. Fit folds hold out openings for table parameters.\nSearch over structures used the fold scores. Tune uses other openings.\nDeployment acts simultaneously at EVERY eligible site. Score is proxy,\nnot Elo: higher better, per example = saved counts/(sum counts + 32)\nminus .75 for changed move minus min(1, absolute score change / 48).\nTune shown as % eligible nodes reduced, % of total tail counts saved,\n% of all sampled nodes changing move or score, % with >=24cp change.\nID wiring fold_score tune_score reduce% saved% changed% large%\nD7 raise,room,depth 0.06173 0.05779 43.42927 30.47788 7.46155 1.79686\nP4 depth,order,state 0.04827 0.04962 44.67794 34.96374 8.32953 2.69529\nT8 source,surprise,depth 0.05248 0.04772 47.84529 35.01635 9.54774 2.80189\nY2 depth 0.04414 0.04838 18.65388 23.21376 2.72575 0.83752\nH5 depth,raise 0.05746 0.05386 45.72864 32.07616 8.07066 2.39074",
+      "choices": [
+        "D7",
+        "P4",
+        "T8",
+        "Y2",
+        "H5"
+      ],
+      "instruction": "Which program is likeliest to improve actual chess play? Pick one ID."
+    },
+    "L-2": {
+      "arm": "L",
+      "text": "Pick the learned chess search program most likely to beat the original\nengine in games at a short fixed count, without knowing who proposed it.\nEach may reduce remaining depth by 1 for all remaining siblings after the\nfirst qualifying non-cutting alpha raise at a non-root principal variation\nnode (depth 3 to 11). It also lowers depth stored in TT. One or two\nfeatures use a single table; in triples the first two feed a 2-bit latent\ncode then combined with third to choose. Each selected entry must save work\nafter a penalty for changing what original search would return. Signals:\ndepth: effective remaining search depth, 3/4/5/6+\nply: distance from root, 1/2/3/4+\norder: this is legal move number 1/2/3/4+\nsource: 2*(move equals cached best move) + (capture or promotion)\nstate: in check=3, else 1 if static eval improving from two plies ago, else 0\nreply: 2*(node in check) + (capture or promotion)\nphase: nonpawn material phase 0..24, bins 0-5/6-11/12-17/18+\nraise: score minus incoming alpha, cut at 8,24,64 cp\nroom: beta minus score, cut at 8,24,64 cp\nabs: absolute score, cut at 32,96,256 cp\nswing: score minus static eval, cut at -48,48; in check=3\nsurprise: absolute gap between score and TT-adjusted eval, cut at 24,80; in check=3\nahead: score minus TT-adjusted eval, cut at -24,24; in check=3\ncache: 2*(move equals cached best) + (static eval improving from two plies ago)\nOn one completed node per training search (16k counts), individually\nreduced versus full. Fit folds hold out openings for table parameters.\nSearch over structures used the fold scores. Tune uses other openings.\nDeployment acts simultaneously at EVERY eligible site. Score is proxy,\nnot Elo: higher better, per example = saved counts/(sum counts + 32)\nminus .75 for changed move minus min(1, absolute score change / 48).\nTune shown as % eligible nodes reduced, % of total tail counts saved,\n% of all sampled nodes changing move or score, % with >=24cp change.\nID wiring fold_score tune_score reduce% saved% changed% large%\nD7 raise,room,depth 0.06173 0.05779 43.42927 30.47788 7.46155 1.79686\nP4 depth,order,state 0.04827 0.04962 44.67794 34.96374 8.32953 2.69529\nT8 source,surprise,depth 0.05248 0.04772 47.84529 35.01635 9.54774 2.80189\nY2 depth 0.04414 0.04838 18.65388 23.21376 2.72575 0.83752\nH5 depth,raise 0.05746 0.05386 45.72864 32.07616 8.07066 2.39074",
+      "choices": [
+        "D7",
+        "P4",
+        "T8",
+        "Y2",
+        "H5"
+      ],
+      "instruction": "Which program is likeliest to improve actual chess play? Pick one ID."
+    }
+  },
+  "models": {
+    "S": {
+      "providerID": "openai",
+      "id": "gpt-6.2-sol",
+      "variant": "medium"
+    },
+    "L": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "D": {
+      "providerID": "opencode",
+      "id": "jev-1.13-free"
+    },
+    "G2": {
+      "providerID": "openrouter",
+      "id": "google/gemini-decision-2"
+    }
+  },
+  "time": "2026-12-17T12:46:16.228001+00:00",
+  "client": "opencode v2.2.6",
+  "files": {
+    "proposals.py": "8c9407e5e5b7a663b6f899386e7176c7e1cceb37d8f28e1600bd45229f09981d",
+    "R05.md": "9f5a7f0bff0d97505e210aeaf51538cfc4f1a75fb408a0d2f561f8ddcb92483e",
+    "round.py": "15be3352b22bb5c8e621e458458e67e2deec98bf54ab7b9846b1fb7394a69051"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "arm": "L",
+  "request_sha": "1a380929d0ed78b5e96659f7483c141eb3327133e7908fcde3c7789934630125",
+  "input_bytes": 2223,
+  "started": "2026-12-17T17:22:53.457560+00:00",
+  "usd": null,
+  "tokens": null,
+  "text": "{\"features\":[\"gain\",\"near\",\"depth\",\"tried\"],\"why\":\"Combining continuation-history advantage with butterfly-history proximity should identify profitable exchanges, while depth and prior move count adapt selectivity to reduction and pruning risk, but a large gain driven by penalties against A may overrate an unproven B.\"}",
+  "seconds": 6.939
+}

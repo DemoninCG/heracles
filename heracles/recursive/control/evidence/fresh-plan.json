@@ -1,0 +1,19 @@
+{
+  "stage": "fresh",
+  "nodes": 1536,
+  "seed": 321919,
+  "keys": [
+    "L"
+  ],
+  "chess": "1.11.2",
+  "files": {
+    "/home/corban/heracles/heracles/recursive/control/evidence/build.json": "2514c1308e8b6c38f3001a7fe858a3065a37c67fb7aba7b70ea810ebd118faf1",
+    "/home/corban/heracles/heracles/trials/probe.c": "ee3c3a97ddce77c27d6b76e6f0d605ef7b34cd0535f4a2004ab0f51a16aa6e3a",
+    "/home/corban/heracles/heracles/recursive/control/play.md": "8c6481f864e141967a0e1d275633b4b9a32928692cf2d0158dfc07f23a70bf7f",
+    "/home/corban/heracles/heracles/recursive/control/play.py": "b078b1c7dd81f4e95a1fa28edd56d4ccd1ef359165ffe3aa36abde295e9f9368",
+    "/home/corban/heracles-exact/heracles/exact32/score.py": "706a34f0fa57ee8ae15c7072b804a607154dc0fe5d13d8be660515214a8853a0",
+    "/home/corban/heracles/heracles/recursive/evidence/openings.json.gz": "874ae86ef78b481e5a366643af5ee32c4c4639eff0974786a0fb2e9678f4728d",
+    "/home/corban/heracles/heracles/recursive/control/evidence/nomination.json": "e5b5b8ae049a2388f20f7639b4ff60feb1c576b6a20a07e9487cb02a5d250f1f",
+    "/home/corban/heracles/heracles/recursive/control/evidence/openings.json.gz": "b2cf479380d0bd3b402158c8c25658957a60c8bb502fb469eeea04bae74ad6dc"
+  }
+}

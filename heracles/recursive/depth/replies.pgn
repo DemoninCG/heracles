@@ -1,0 +1,118 @@
+[Event "R19 correction"]
+[Site "?"]
+[Date "2026.12.18"]
+[Round "773/0/17/307"]
+[White "X01 analysis"]
+[Black "X01 analysis"]
+[Result "*"]
+[FEN "rn2q1nr/pp1kbR1p/4p3/8/4pQ2/8/PPPP2PP/RNB3K1 b - - 1 14"]
+[SetUp "1"]
+
+{ At 98,304 counts: X01 g8h6; only this reduction changed h7h5; all sites h7h5. The line is a search path, not a game continuation. }
+14... h5 15. Nc3
+{ Depth 3, beta 112, after 14054 counts. All scores below are from this side's perspective. }
+15... Nh6
+{ Reduction 1: 6 in 1 counts; parent 30 via h5h4 after 4 more moves, 5 counts from here. Reduction 0: 123 in 38 counts; parent 123 via g8h6 after 0 more moves, 38 counts from here. Extra plies +1 and +2: 123 and 123. }
+*
+
+[Event "R19 regression"]
+[Site "?"]
+[Date "2026.12.18"]
+[Round "843/0/16/357"]
+[White "X01 analysis"]
+[Black "X01 analysis"]
+[Result "*"]
+[FEN "3rk2r/pp1n1p1p/2p2np1/2b1p3/2P1P2P/2N1BP1B/PP3P2/2KR2R1 w - - 3 14"]
+[SetUp "1"]
+
+{ At 98,304 counts: X01 h3d7; only this reduction changed d1d2; all sites h3d7. The line is a search path, not a game continuation. }
+14. Rd2 Ke7 15. Rgd1 Rhg8
+{ Depth 5, beta -1, after 27829 counts. All scores below are from this side's perspective. }
+16. Kc2
+{ Reduction 1: 23 then 3 in 142 counts; parent 3 via c1c2 after 0 more moves, 142 counts from here. Reduction 2: -21 in 6 counts; parent 0 via e3g5 after 12 more moves, 157 counts from here. Extra plies +1 and +2: 2 and 0. }
+( 16. Bg5 { A later move reached beta. } ) *
+
+[Event "R19 split"]
+[Site "?"]
+[Date "2026.12.18"]
+[Round "777/0/17/150"]
+[White "X01 analysis"]
+[Black "X01 analysis"]
+[Result "*"]
+[FEN "2rq1rk1/p3ppbp/p5p1/3p1b2/3P1B2/P1P2N2/2PQ1PPP/R3R1K1 b - - 4 14"]
+[SetUp "1"]
+
+{ At 98,304 counts: X01 f8e8; only this reduction changed f5e4; all sites e7e6. The line is a search path, not a game continuation. }
+14... Re8 15. h3 Qa5 16. Re3 e6
+{ Depth 4, beta 5, after 24274 counts. All scores below are from this side's perspective. } 17.
+Rb1
+{ Reduction 1: -12 in 10 counts; parent -9 via a1e1 after 6 more moves, 19 counts from here. Reduction 0: 10 in 130 counts; parent 10 via a1b1 after 0 more moves, 130 counts from here. Extra plies +1 and +2: 10 and -1. }
+*
+
+[Event "R19 later cutoff"]
+[Site "?"]
+[Date "2026.12.18"]
+[Round "783/0/16/1381"]
+[White "X01 analysis"]
+[Black "X01 analysis"]
+[Result "*"]
+[FEN "r3kb1r/p3ppp1/8/3p4/3N2bB/6P1/PPP2P1P/R3K2R w KQkq - 0 14"]
+[SetUp "1"]
+
+{ At 98,304 counts: X01 h2h3; only this reduction changed f2f3; all sites h2h3. The line is a search path, not a game continuation. }
+14. h3 Bd7 15. O-O-O Rc8 16. Nf3 Rh5
+{ Depth 4, beta 49, after 58818 counts. All scores below are from this side's perspective. }
+17. Rde1
+{ Reduction 1: 22 in 8 counts; parent 54 via a2a3 after 10 more moves, 148 counts from here. Reduction 0: 50 in 115 counts; parent 50 via d1e1 after 0 more moves, 115 counts from here. Extra plies +1 and +2: 50 and 5. }
+( 17. a3 { A later move reached beta. } ) *
+
+[Event "R19 gained"]
+[Site "?"]
+[Date "2026.12.18"]
+[Round "791/0/16/413"]
+[White "X01 analysis"]
+[Black "X01 analysis"]
+[Result "*"]
+[FEN "r2qr1k1/1p1n1pbp/2p1p1p1/p2pN3/P1PPb3/1P2P3/1B2BPPP/2RQ1RK1 w - - 2 14"]
+[SetUp "1"]
+
+{ At 98,304 counts: X01 e5d7; only this reduction changed f2f4; all sites e5d7. The line is a search path, not a game continuation. }
+14. f4 Bf5 15. Ba3 Nf6
+{ Depth 6, beta 2, after 36491 counts. All scores below are from this side's perspective. } 16.
+Bd3
+{ Reduction 0: -25 in 79 counts; parent 4 via g1h1 after 1 more moves, 335 counts from here. Reduction 2: 24 then 15 in 293 counts; parent 15 via e2d3 after 0 more moves, 293 counts from here. Extra plies +1 and +2: -25 and 15. }
+( 16. Kh1 { A later move reached beta. } ) *
+
+[Event "R19 lost"]
+[Site "?"]
+[Date "2026.12.18"]
+[Round "797/0/17/590"]
+[White "X01 analysis"]
+[Black "X01 analysis"]
+[Result "*"]
+[FEN "r3k2r/pppq2pp/2n2n2/5p2/Q1BPp3/2N1P1P1/PP4PP/R4RK1 b kq - 2 14"]
+[SetUp "1"]
+
+{ At 98,304 counts: X01 c6e7; only this reduction changed a7a6; all sites a7a6. The line is a search path, not a game continuation. }
+14... a6 15. h3 Ne7 16. Qa5 c6 17. Qc5
+{ Depth 4, beta -52, after 37707 counts. All scores below are from this side's perspective. }
+17... Qc7
+{ Reduction 1: -21 then -32 in 61 counts; parent -32 via d7c7 after 0 more moves, 61 counts from here. Reduction 2: -144 in 1 counts; parent -75 via h7h5 after 16 more moves, 21 counts from here. Extra plies +1 and +2: -32 and -79. }
+*
+
+[Event "R19 control"]
+[Site "?"]
+[Date "2026.12.18"]
+[Round "805/0/16/745"]
+[White "X01 analysis"]
+[Black "X01 analysis"]
+[Result "*"]
+[FEN "r3r1k1/p4ppp/2pb1q2/2pp1b2/8/1PN1PN1P/P2P1PP1/R2QR1K1 w - - 3 14"]
+[SetUp "1"]
+
+{ At 98,304 counts: X01 a1c1; only this reduction changed d2d4; all sites d2d4. The line is a search path, not a game continuation. }
+14. d4 Rad8 15. Qd2 a5
+{ Depth 3, beta -84, after 51464 counts. All scores below are from this side's perspective. }
+16. Na4
+{ Reduction 1: -161 in 7 counts; parent -110 via d4c5 after 6 more moves, 45 counts from here. Reduction 0: -161 in 16 counts; parent -110 via d4c5 after 6 more moves, 54 counts from here. }
+*

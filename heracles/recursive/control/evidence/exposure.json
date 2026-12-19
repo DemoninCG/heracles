@@ -1,0 +1,117 @@
+{
+  "script": "ca8f8ff3eb848a2cd1d3a36e7815f274a618409715f351a967a9b4b0c5d11590",
+  "exposure": {
+    "alpha": {
+      "same": 5,
+      "within": {
+        "1": 1,
+        "10": 136,
+        "20": 307,
+        "40": 446
+      },
+      "earlier_score_or_depth": 417,
+      "before_switch": 413
+    },
+    "retry": {
+      "same": 0,
+      "within": {
+        "1": 21,
+        "10": 298,
+        "20": 461,
+        "40": 511
+      },
+      "earlier_score_or_depth": 340,
+      "before_switch": 340
+    },
+    "single": {
+      "same": 186,
+      "within": {
+        "1": 0,
+        "10": 0,
+        "20": 2,
+        "40": 6
+      },
+      "earlier_score_or_depth": 295,
+      "before_switch": 265
+    },
+    "pair": {
+      "same": 9,
+      "within": {
+        "1": 1,
+        "10": 121,
+        "20": 286,
+        "40": 427
+      },
+      "earlier_score_or_depth": 407,
+      "before_switch": 400
+    },
+    "synth": {
+      "same": 9,
+      "within": {
+        "1": 1,
+        "10": 121,
+        "20": 284,
+        "40": 426
+      },
+      "earlier_score_or_depth": 407,
+      "before_switch": 400
+    },
+    "S": {
+      "same": 5,
+      "within": {
+        "1": 1,
+        "10": 130,
+        "20": 300,
+        "40": 442
+      },
+      "earlier_score_or_depth": 411,
+      "before_switch": 407
+    },
+    "L": {
+      "same": 4,
+      "within": {
+        "1": 1,
+        "10": 132,
+        "20": 301,
+        "40": 443
+      },
+      "earlier_score_or_depth": 420,
+      "before_switch": 417
+    },
+    "deep": {
+      "same": 0,
+      "within": {
+        "1": 154,
+        "10": 503,
+        "20": 512,
+        "40": 512
+      },
+      "earlier_score_or_depth": 341,
+      "before_switch": 341
+    }
+  },
+  "interaction": {
+    "pp": -1.171875,
+    "se_pp": 1.7258618817283966,
+    "ci": [
+      -4.562532976207166,
+      2.2187829762071654
+    ],
+    "simultaneous": [
+      -4.562532976207166,
+      2.2187829762071654
+    ]
+  },
+  "within20": {
+    "pp": 44.53125,
+    "se_pp": 2.1985997916649134,
+    "ci": [
+      40.211842984283074,
+      48.850657015716926
+    ],
+    "simultaneous": [
+      40.211842984283074,
+      48.850657015716926
+    ]
+  }
+}

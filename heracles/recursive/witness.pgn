@@ -1,0 +1,36 @@
+[Event "R02 tune: a four-centipawn intervention"]
+[Site "X01 warm replay"]
+[Date "2026.12.18"]
+[Round "683.1.15"]
+[White "White"]
+[Black "X01"]
+[Result "*"]
+[SetUp "1"]
+[FEN "r1bq1rk1/pp2np2/2p3p1/3pb2p/7P/1PN1PP2/PBPQ2P1/1K1R1B1R b - - 1 13"]
+
+{This is a line actually searched, not the played continuation.}
+13... Bf5 (13... Nf5 {Both the local edit and the deployed program
+chose the knight instead. The separate 16,384-count X01 search and
+all three deeper child reviews also prefer the knight.})
+14. Be2 {Count 294. Black stand pat -28 cp, window [-21,-20].
+Changing this one production to -32 cp in the 1,536-count replay
+changed the move. The table address (7,5,0) chose -48 cp of correction.
+The new search was allowed to pursue a different tree.} *
+
+[Event "R02 tune: the same address, a disputed grade"]
+[Site "X01 warm replay"]
+[Date "2026.12.18"]
+[Round "734.1.35"]
+[White "White"]
+[Black "X01"]
+[Result "*"]
+[SetUp "1"]
+[FEN "1k1r3r/1pp2pp1/p1nqp3/8/2PP4/3QB3/PP2B2b/1K1R3R b - - 2 23"]
+
+{This is a line actually searched, not the played continuation.}
+23... Bg3 (23... Bf4 {The local edit and deployed program both chose
+this instead. Stockfish d10 strongly preferred Bg3 but d15 and d19
+preferred Bf4. Patricia d12 and deeper X01 preferred Bg3.})
+24. Bf3 Rxh1 25. Bxh1 {Count 1,088. Black stand pat +149 cp,
+window [145,146]. Same address (7,5,0). Only the -48 cp edit in
+the seven-action grid changed the move.} *

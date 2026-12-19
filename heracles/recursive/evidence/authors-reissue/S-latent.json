@@ -1,0 +1,10 @@
+{
+  "arm": "S",
+  "request_sha": "32238c48d69f8ff172cc05e48a5b7862c61f74ccd0e28435638c2752f99be940",
+  "input_bytes": 2201,
+  "started": "2026-12-17T11:37:57.136491+00:00",
+  "usd": null,
+  "tokens": null,
+  "text": "{\n  \"features\": [\"q32\", \"q80\", \"pos\"],\n  \"why\": \"A same-lane imbalance between the two perspectives may expose recurring positional overestimates, while conditioning the correction on pos can keep it near zero when the static evaluation already reflects the imbalance.\"\n}",
+  "seconds": 3.107
+}

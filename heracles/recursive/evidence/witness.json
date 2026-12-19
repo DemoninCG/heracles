@@ -1,0 +1,438 @@
+{
+  "script": "6caf1c1f35c0305dbdc051857b0988981fd67355f30bdc885f8a26ac70ab7481",
+  "rows": [
+    {
+      "id": [
+        683,
+        1,
+        15
+      ],
+      "root": "r1bq1rk1/pp2np2/2p3p1/3pb2p/7P/1PN1PP2/PBPQ2P1/1K1R1B1R b - - 1 13",
+      "line": [
+        "c8f5",
+        "f1e2"
+      ],
+      "san": "13...Bf5 14. Be2",
+      "leaf": "r2q1rk1/pp2np2/2p3p1/3pbb1p/7P/1PN1PP2/PBPQB1P1/1K1R3R b - - 0 1",
+      "site": [
+        94,
+        294,
+        2,
+        2,
+        0,
+        -21,
+        -20,
+        -28,
+        1,
+        3152221155,
+        64172
+      ],
+      "raw": [
+        65,
+        44,
+        0
+      ],
+      "moves": [
+        "c8f5",
+        "e7f5"
+      ],
+      "d10": [
+        0.02749999999999997,
+        0.4625
+      ],
+      "response": [
+        "e7f5",
+        "e7f5",
+        "e7f5",
+        "c8f5",
+        "c8f5",
+        "c8f5",
+        "c8f5"
+      ],
+      "review": {
+        "sf15": [
+          {
+            "depth": 15,
+            "nodes": 131488,
+            "score": "-127",
+            "pv": [
+              "f1e2",
+              "d8c7",
+              "g2g4",
+              "h5g4",
+              "f3g4",
+              "f5e6",
+              "h4h5",
+              "g6g5",
+              "e3e4",
+              "f7f6",
+              "e4d5",
+              "a8d8",
+              "d5e6",
+              "d8d2",
+              "d1d2",
+              "f8d8",
+              "h1d1",
+              "d8d2",
+              "d1d2",
+              "c7a5",
+              "d2d7",
+              "e5c3",
+              "d7e7"
+            ],
+            "san": "14. Be2 Qc7 15. g4 hxg4 16. fxg4 Be6 17. h5 g5 18. e4 f6 19. exd5 Rad8 20. dxe6 Rxd2 21. Rxd2 Rd8 22. Rhd1 Rxd2 23. Rxd2 Qa5 24. Rd7 Bxc3 25. Rxe7"
+          },
+          {
+            "depth": 15,
+            "nodes": 107855,
+            "score": "-28",
+            "pv": [
+              "e3e4",
+              "f5g3",
+              "h1g1",
+              "d5d4",
+              "c3e2",
+              "d8h4",
+              "d2e1",
+              "c6c5",
+              "f3f4",
+              "e5f4",
+              "d1d3",
+              "f4e5"
+            ],
+            "san": "14. e4 Ng3 15. Rg1 d4 16. Ne2 Qxh4 17. Qe1 c5 18. f4 Bxf4 19. Rd3 Be5"
+          }
+        ],
+        "sf19": [
+          {
+            "depth": 19,
+            "nodes": 942611,
+            "score": "-114",
+            "pv": [
+              "f1e2",
+              "d8c7",
+              "g2g4",
+              "h5g4",
+              "f3g4",
+              "f5e4",
+              "c3e4",
+              "d5e4",
+              "h4h5",
+              "e5b2",
+              "b1b2",
+              "c7e5",
+              "d2d4",
+              "e5d4",
+              "d1d4",
+              "a8e8",
+              "d4d7",
+              "b7b5",
+              "d7a7",
+              "e7d5",
+              "h5g6",
+              "f7g6",
+              "h1h6"
+            ],
+            "san": "14. Be2 Qc7 15. g4 hxg4 16. fxg4 Be4 17. Nxe4 dxe4 18. h5 Bxb2 19. Kxb2 Qe5+ 20. Qd4 Qxd4+ 21. Rxd4 Rae8 22. Rd7 b5 23. Rxa7 Nd5 24. hxg6 fxg6 25. Rh6"
+          },
+          {
+            "depth": 19,
+            "nodes": 325041,
+            "score": "-58",
+            "pv": [
+              "g2g4",
+              "f5g3",
+              "h1g1",
+              "h5g4",
+              "f3f4",
+              "g3f1",
+              "g1f1",
+              "e5g7",
+              "e3e4",
+              "f8e8",
+              "f4f5",
+              "d5d4",
+              "c3e2",
+              "c6c5",
+              "d2f4",
+              "d8h4"
+            ],
+            "san": "14. g4 Ng3 15. Rg1 hxg4 16. f4 Nxf1 17. Rgxf1 Bg7 18. e4 Re8 19. f5 d4 20. Ne2 c5 21. Qf4 Qxh4"
+          }
+        ],
+        "pat12": [
+          {
+            "depth": 12,
+            "nodes": 95252,
+            "score": "-81",
+            "pv": [
+              "f1e2",
+              "a7a5",
+              "a2a4",
+              "d8b6",
+              "g2g4",
+              "h5g4",
+              "f3g4",
+              "f5e4",
+              "c3e4",
+              "e5b2"
+            ],
+            "san": "14. Be2 a5 15. a4 Qb6 16. g4 hxg4 17. fxg4 Be4 18. Nxe4 Bxb2"
+          },
+          {
+            "depth": 12,
+            "nodes": 61628,
+            "score": "-1",
+            "pv": [
+              "e3e4",
+              "f5g3",
+              "h1g1",
+              "f8e8",
+              "e4d5",
+              "d8h4",
+              "d5c6",
+              "b7c6",
+              "f1c4",
+              "c8f5",
+              "g1e1",
+              "e8d8",
+              "d2e3",
+              "e5f6",
+              "e3h6"
+            ],
+            "san": "14. e4 Ng3 15. Rg1 Re8 16. exd5 Qxh4 17. dxc6 bxc6 18. Bc4 Bf5 19. Rge1 Red8 20. Qe3 Bf6 21. Qh6"
+          }
+        ]
+      }
+    },
+    {
+      "id": [
+        734,
+        1,
+        35
+      ],
+      "root": "1k1r3r/1pp2pp1/p1nqp3/8/2PP4/3QB3/PP2B2b/1K1R3R b - - 2 23",
+      "line": [
+        "h2g3",
+        "e2f3",
+        "h8h1",
+        "f3h1"
+      ],
+      "san": "23...Bg3 24. Bf3 Rxh1 25. Bxh1",
+      "leaf": "1k1r4/1pp2pp1/p1nqp3/8/2PP4/3QB1b1/PP6/1K1R3B b - - 0 1",
+      "site": [
+        382,
+        1088,
+        4,
+        4,
+        0,
+        145,
+        146,
+        149,
+        1,
+        1764944725,
+        32345
+      ],
+      "raw": [
+        82,
+        41,
+        0
+      ],
+      "moves": [
+        "h2g3",
+        "h2f4"
+      ],
+      "d10": [
+        0.9665,
+        0.17700000000000005
+      ],
+      "response": [
+        "h2f4",
+        "h2g3",
+        "h2g3",
+        "h2g3",
+        "h2g3",
+        "h2g3",
+        "h2g3"
+      ],
+      "review": {
+        "sf15": [
+          {
+            "depth": 15,
+            "nodes": 158851,
+            "score": "+160",
+            "pv": [
+              "h1f1",
+              "g3h4",
+              "f1f7",
+              "h4f6",
+              "e2f3",
+              "f6d4",
+              "e3g5",
+              "d6b4",
+              "d3c2",
+              "d4f6",
+              "g5f6",
+              "g7f6",
+              "f3c6",
+              "b7c6",
+              "f7f6",
+              "d8d1",
+              "c2d1",
+              "h8h2"
+            ],
+            "san": "24. Rhf1 Bh4 25. Rxf7 Bf6 26. Bf3 Bxd4 27. Bg5 Qb4 28. Qc2 Bf6 29. Bxf6 gxf6 30. Bxc6 bxc6 31. Rxf6 Rxd1+ 32. Qxd1 Rh2"
+          },
+          {
+            "depth": 15,
+            "nodes": 111774,
+            "score": "+193",
+            "pv": [
+              "h1h8",
+              "d8h8",
+              "c4c5",
+              "d6d5",
+              "e3f4",
+              "c6b4",
+              "d3f3",
+              "d5a2",
+              "b1c1",
+              "a2a1",
+              "c1d2",
+              "a1b2",
+              "d2e1",
+              "b4d5",
+              "e1f2",
+              "a6a5",
+              "c5c6",
+              "b7b6",
+              "f4e5",
+              "f7f6",
+              "e5g3",
+              "d5c3"
+            ],
+            "san": "24. Rxh8 Rxh8 25. c5 Qd5 26. Bxf4 Nb4 27. Qf3 Qxa2+ 28. Kc1 Qa1+ 29. Kd2 Qxb2+ 30. Ke1 Nd5 31. Kf2 a5 32. c6 b6 33. Be5 f6 34. Bg3 Nc3"
+          }
+        ],
+        "sf19": [
+          {
+            "depth": 19,
+            "nodes": 641437,
+            "score": "+181",
+            "pv": [
+              "h1h8",
+              "d8h8",
+              "a2a3",
+              "c6e7",
+              "e3g5",
+              "f7f6",
+              "g5d2",
+              "e7f5",
+              "d2b4",
+              "d6f4",
+              "d4d5",
+              "h8d8",
+              "b4c5",
+              "f4e5",
+              "e2g4",
+              "g7g6",
+              "d1f1",
+              "g3h4",
+              "g4f5",
+              "e6f5",
+              "c5d4"
+            ],
+            "san": "24. Rxh8 Rxh8 25. a3 Ne7 26. Bg5 f6 27. Bd2 Nf5 28. Bb4 Qf4 29. d5 Rd8 30. Bc5 Qe5 31. Bg4 g6 32. Rf1 Bh4 33. Bxf5 exf5 34. Bd4"
+          },
+          {
+            "depth": 19,
+            "nodes": 402420,
+            "score": "+260",
+            "pv": [
+              "c4c5",
+              "d6d5",
+              "h1h8",
+              "d8h8",
+              "e3f4",
+              "c6b4",
+              "d3f3",
+              "d5a2",
+              "b1c1",
+              "a2a1",
+              "c1d2",
+              "a1b2",
+              "d2e1",
+              "b4d5",
+              "e1f2",
+              "d5f4",
+              "f3f4",
+              "g7g5",
+              "f4d2",
+              "h8h2",
+              "f2f1",
+              "b2b3",
+              "d2d3",
+              "b3d5",
+              "d3f3",
+              "d5a2",
+              "d1e1",
+              "a2b2",
+              "f1g1",
+              "h2h4"
+            ],
+            "san": "24. c5 Qd5 25. Rxh8 Rxh8 26. Bxf4 Nb4 27. Qf3 Qxa2+ 28. Kc1 Qa1+ 29. Kd2 Qxb2+ 30. Ke1 Nd5 31. Kf2 Nxf4 32. Qxf4 g5 33. Qd2 Rh2+ 34. Kf1 Qb3 35. Qd3 Qd5 36. Qf3 Qa2 37. Re1 Qb2 38. Kg1 Rh4"
+          }
+        ],
+        "pat12": [
+          {
+            "depth": 12,
+            "nodes": 82224,
+            "score": "+81",
+            "pv": [
+              "h1f1",
+              "f7f5",
+              "c4c5",
+              "d6e7",
+              "d3b3",
+              "f5f4",
+              "e2a6",
+              "c6a5",
+              "b3a4",
+              "f4e3"
+            ],
+            "san": "24. Rhf1 f5 25. c5 Qe7 26. Qb3 f4 27. Bxa6 Na5 28. Qa4 fxe3"
+          },
+          {
+            "depth": 12,
+            "nodes": 27298,
+            "score": "+47",
+            "pv": [
+              "c4c5",
+              "d6d5",
+              "h1h8",
+              "d8h8",
+              "e3f4",
+              "c6b4",
+              "d3g3",
+              "d5a2",
+              "b1c1",
+              "a2a1",
+              "c1d2",
+              "a1b2",
+              "d2e3",
+              "b4d5",
+              "e3f2",
+              "d5c3",
+              "f4c7"
+            ],
+            "san": "24. c5 Qd5 25. Rxh8 Rxh8 26. Bxf4 Nb4 27. Qg3 Qxa2+ 28. Kc1 Qa1+ 29. Kd2 Qxb2+ 30. Ke3 Nd5+ 31. Kf2 Nc3 32. Bxc7+"
+          }
+        ]
+      }
+    }
+  ],
+  "engines": {
+    "sf": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "pat": "3378f3c5712c5c2080fd6c095fd75a451d8be9326d187daedd3e9397f2ee941a"
+  }
+}

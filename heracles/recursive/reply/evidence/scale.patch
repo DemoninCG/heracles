@@ -1,0 +1,12 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -879,7 +879,8 @@
+                             /* History-modulated LMR (shift by 11 = /2048, zero division!) */
+                             {
+                                 int16_t hval = have_hist ? m_hist : g_ctx.history[b->side ^ 1u][MV_FROM64(m)][MV_TO64(m)];
+-                                R -= (int)(hval >> 11);
++                                R -= (int)((ply>0 && g_ctx.move_stack[ply-1]!=MV_NONE && !pv_node && !in_chk && depth <= 6 &&
++                 beta < SCORE_MATE_IN_MAX && beta > -SCORE_MATE_IN_MAX) ? ((2L*hval) >> 11) : (hval >> 11));
+                             }
+                             if (child_chk) R--;
+                             if (R < 0) R = 0;

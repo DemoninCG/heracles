@@ -1,0 +1,402 @@
+{
+  "locks": {
+    "ORIGIN.md": "6050ac27448456da0122117da40c70c6e4540f8f348fec48f985761a1249f6f9",
+    "R01.md": "8a09b0957293c8cecc2bf6f830aaa4caf60d39464e78e7b97014a6eab1873aa8",
+    "games.jsonl.gz": "1b76b72b0f1f2262db3df77b90a42256b27306b8626a2b3ecb6d9bdbf2798b41",
+    "stops.json": "5c259cb4b2a4c9cfbff8f9fd00f2b909046e7bf98b267fac1cf2f4ab688fc2b2",
+    "manifest.json": "b3184697c16948766783e76e2230b2788f4c3d9d1bd7bb20e6298b2823f303e2",
+    "RECURSIVE_REVIEW.md": "f81936916bfbaaaba98b391208a83ac4491a3a450b90ad9165d8be37f0e64c9c",
+    "SHA256SUMS": "abefd40892eea9dd07d4772d664ec7df83f3f22375286f2a61cdc2416ffa45b5",
+    "R04.md": "aee81abe32729c4b4f0da8707dd67946e3d7e39ec76996bcf9a2e153c9783c85",
+    "common.py": "334a0918a6159f844e8d4b936fc4dbead6e082c228692ffd3ec32a3cdfcac53d",
+    "R05.md": "9f5a7f0bff0d97505e210aeaf51538cfc4f1a75fb408a0d2f561f8ddcb92483e",
+    "learn.py": "d601cec81d715ea98df50223d5779c66a1e1b8e53c323b1038876f8e96ad90ad",
+    "enumeration.json.gz": "0eb10ac8d2e06ba25d51f4f25649dc4a1fbd0281ec345b3524248cb4f0964b98",
+    "fit-tail.json.gz": "84db12b2e5205fca64569b7b654625ddfd37489dd346c69cc4664573e23c1225",
+    "tune-tail.json.gz": "25d20d75090ca47f5e4fb3237afbfde4f03c5f24c9d8ad84701a33f9f687a4cc"
+  },
+  "minimum": 24,
+  "prior": 1.5,
+  "seconds": 12.987,
+  "tested": 1197,
+  "menu": {
+    "single": {
+      "features": [
+        "depth"
+      ],
+      "outer": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fit": {
+        "n": 32832,
+        "reduce": 5854,
+        "pay": 0.045123708047926724,
+        "changed": 835,
+        "miss": 406,
+        "false": 156,
+        "big": 270,
+        "work": 7335337,
+        "saved": 1560219
+      },
+      "fold": {
+        "n": 32832,
+        "reduce": 8022,
+        "pay": 0.04414053100524224,
+        "changed": 1403,
+        "miss": 752,
+        "false": 182,
+        "big": 418,
+        "work": 7335337,
+        "saved": 1790598
+      },
+      "tune": {
+        "n": 6567,
+        "reduce": 1225,
+        "pay": 0.04838460962420688,
+        "changed": 179,
+        "miss": 95,
+        "false": 26,
+        "big": 55,
+        "work": 1484598,
+        "saved": 344631
+      }
+    },
+    "pair": {
+      "features": [
+        "depth",
+        "raise"
+      ],
+      "outer": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "fit": {
+        "n": 32832,
+        "reduce": 14982,
+        "pay": 0.05746466409835108,
+        "changed": 2604,
+        "miss": 1458,
+        "false": 326,
+        "big": 705,
+        "work": 7335337,
+        "saved": 2378759
+      },
+      "fold": {
+        "n": 32832,
+        "reduce": 14982,
+        "pay": 0.05746466409835108,
+        "changed": 2604,
+        "miss": 1458,
+        "false": 326,
+        "big": 705,
+        "work": 7335337,
+        "saved": 2378759
+      },
+      "tune": {
+        "n": 6567,
+        "reduce": 3003,
+        "pay": 0.0538601863669953,
+        "changed": 530,
+        "miss": 307,
+        "false": 62,
+        "big": 157,
+        "work": 1484598,
+        "saved": 476202
+      }
+    },
+    "synth": {
+      "features": [
+        "raise",
+        "room",
+        "depth"
+      ],
+      "inner": [
+        0,
+        0,
+        2,
+        0,
+        1,
+        3,
+        2,
+        0,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2
+      ],
+      "outer": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "fit": {
+        "n": 32832,
+        "reduce": 14159,
+        "pay": 0.06276485274410745,
+        "changed": 2366,
+        "miss": 1449,
+        "false": 261,
+        "big": 520,
+        "work": 7335337,
+        "saved": 2262613
+      },
+      "fold": {
+        "n": 32832,
+        "reduce": 13310,
+        "pay": 0.06172752753648789,
+        "changed": 2198,
+        "miss": 1345,
+        "false": 254,
+        "big": 449,
+        "work": 7335337,
+        "saved": 2184992
+      },
+      "tune": {
+        "n": 6567,
+        "reduce": 2852,
+        "pay": 0.057791925695021534,
+        "changed": 490,
+        "miss": 303,
+        "false": 51,
+        "big": 118,
+        "work": 1484598,
+        "saved": 452474
+      }
+    },
+    "S": {
+      "features": [
+        "depth",
+        "order",
+        "state"
+      ],
+      "inner": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        3,
+        1,
+        1,
+        1
+      ],
+      "outer": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "fit": {
+        "n": 32832,
+        "reduce": 14712,
+        "pay": 0.04925220000665827,
+        "changed": 2711,
+        "miss": 1128,
+        "false": 578,
+        "big": 815,
+        "work": 7335337,
+        "saved": 2440262
+      },
+      "fold": {
+        "n": 32832,
+        "reduce": 13649,
+        "pay": 0.04827322811396925,
+        "changed": 2473,
+        "miss": 1080,
+        "false": 488,
+        "big": 749,
+        "work": 7335337,
+        "saved": 2304895
+      },
+      "tune": {
+        "n": 6567,
+        "reduce": 2934,
+        "pay": 0.04962018979044681,
+        "changed": 547,
+        "miss": 232,
+        "false": 111,
+        "big": 177,
+        "work": 1484598,
+        "saved": 519071
+      }
+    },
+    "L": {
+      "features": [
+        "source",
+        "surprise",
+        "depth"
+      ],
+      "inner": [
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0,
+        3,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "outer": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "fit": {
+        "n": 32832,
+        "reduce": 15600,
+        "pay": 0.05403054497656326,
+        "changed": 2951,
+        "miss": 1527,
+        "false": 519,
+        "big": 781,
+        "work": 7335337,
+        "saved": 2496404
+      },
+      "fold": {
+        "n": 32832,
+        "reduce": 14826,
+        "pay": 0.052475608421596494,
+        "changed": 2800,
+        "miss": 1493,
+        "false": 463,
+        "big": 747,
+        "work": 7335337,
+        "saved": 2410485
+      },
+      "tune": {
+        "n": 6567,
+        "reduce": 3142,
+        "pay": 0.04772027995736837,
+        "changed": 627,
+        "miss": 319,
+        "false": 109,
+        "big": 184,
+        "work": 1484598,
+        "saved": 519852
+      }
+    }
+  },
+  "aliases": {},
+  "fit": {
+    "always": {
+      "n": 32832,
+      "reduce": 32832,
+      "pay": -0.06699800956873858,
+      "changed": 9677,
+      "miss": 2113,
+      "false": 3438,
+      "big": 2776,
+      "work": 7335337,
+      "saved": 3676065
+    },
+    "d4": {
+      "n": 32832,
+      "reduce": 19882,
+      "pay": 0.04182982211332041,
+      "changed": 4227,
+      "miss": 1849,
+      "false": 803,
+      "big": 1190,
+      "work": 7335337,
+      "saved": 3005478
+    }
+  },
+  "tune": {
+    "always": {
+      "n": 6567,
+      "reduce": 6567,
+      "pay": -0.07593995693251233,
+      "changed": 1962,
+      "miss": 438,
+      "false": 704,
+      "big": 575,
+      "work": 1484598,
+      "saved": 745847
+    },
+    "d4": {
+      "n": 6567,
+      "reduce": 3955,
+      "pay": 0.03840993886096935,
+      "changed": 866,
+      "miss": 382,
+      "false": 163,
+      "big": 251,
+      "work": 1484598,
+      "saved": 620932
+    }
+  }
+}

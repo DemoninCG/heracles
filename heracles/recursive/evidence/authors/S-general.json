@@ -1,0 +1,8 @@
+{
+  "arm": "S",
+  "request_sha": "229c1ab1eaaf8409b5e220a62c486f25c0ba20a97817b4878b03c994d09ba0a5",
+  "input_bytes": 2177,
+  "started": "2026-12-17T11:37:29.070589+00:00",
+  "error": "client status 1: {\"_tag\":\"ModelNotFoundError\",\"providerID\":\"openai\",\"modelID\":\"gpt-6.2-sol\",\"message\":\"Model not found: openai/gpt-6.2-sol\"}\n",
+  "seconds": 0.729
+}

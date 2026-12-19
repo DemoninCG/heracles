@@ -1,0 +1,67 @@
+[Event "R20 transmitted"]
+[Site "?"]
+[Date "2026.12.18"]
+[Round "769/1/17/89049/0"]
+[White "X01 analysis"]
+[Black "X01 analysis"]
+[Result "*"]
+[FEN "rn2q1k1/pp3ppp/1bpp4/8/2PP4/2PQ1N2/P4PPP/R1B3K1 b - - 0 14"]
+[SetUp "1"]
+
+{ X01 search path. The alternative changes one reduction, not a game continuation. }
+14... Bc7 15. Rb1 Qc8 16. Nh4 g6
+{ Caller after 89049 counts. At depth 5, beta 93; the tested move starts after 89125 counts. Scores for the mover. }
+17. Bh6
+{ X01 reduction 3: 121 then 56 in 35 counts; caller 92 via Bf4, 20 more moves, 76 counts from the test. Alternative reduction 0: 130 in 32 counts; caller 130 via Bh6, 0 more moves, 32 counts from the test. Child at +1 and +2: 56, 56. Caller at +1 and +2: 91, 128. }
+*
+
+[Event "R20 indirect"]
+[Site "?"]
+[Date "2026.12.18"]
+[Round "777/0/17/41075/1"]
+[White "X01 analysis"]
+[Black "X01 analysis"]
+[Result "*"]
+[FEN "2rq1rk1/p3ppbp/p5p1/3p1b2/3P1B2/P1P2N2/2PQ1PPP/R3R1K1 b - - 4 14"]
+[SetUp "1"]
+
+{ X01 search path. The alternative changes one reduction, not a game continuation. }
+14... e6 15. a4 Qa5 16. Ra3
+{ Caller after 41075 counts. At depth 5, beta 45; the tested move starts after 41341 counts. Scores for the mover. }
+16... Qd8
+{ X01 reduction 3: 21 in 1 counts; caller 63 via Be4, 6 more moves, 267 counts from the test. Alternative reduction 1: 39 in 47 counts; caller 44 via Qb6, 15 more moves, 192 counts from the test. Caller at +1 and +2: 48, 44. }
+( 16... Be4 { This later move cut off. } ) *
+
+[Event "R20 reversal"]
+[Site "?"]
+[Date "2026.12.18"]
+[Round "813/0/17/84617/0"]
+[White "X01 analysis"]
+[Black "X01 analysis"]
+[Result "*"]
+[FEN "r1b1k2b/pp3p2/3p2p1/n1pB4/5B2/2P2N2/PPP2PP1/R3K3 b Qq - 3 14"]
+[SetUp "1"]
+
+{ X01 search path. The alternative changes one reduction, not a game continuation. }
+14... Be6 15. Bxe6 fxe6 16. Bxd6 Nc4 17. Bxc5 Nxb2 18. Bd4 Ke7 19. Ke2 Bf6 20. Re1
+{ Caller after 84617 counts. At depth 3, beta -93; the tested move starts after 84639 counts. Scores for the mover. }
+20... Nc4
+{ X01 reduction 1: -113 in 14 counts; caller -104 via Rd8, 5 more moves, 58 counts from the test. Alternative reduction 0: -78 in 28 counts; caller -78 via Nc4, 0 more moves, 28 counts from the test. Child at +1 and +2: -88, -88. Caller at +1 and +2: -104, -94. }
+*
+
+[Event "R20 masked"]
+[Site "?"]
+[Date "2026.12.18"]
+[Round "930/0/16/17881/0"]
+[White "X01 analysis"]
+[Black "X01 analysis"]
+[Result "*"]
+[FEN "rn2r1k1/pp3ppp/2p5/4P3/4nP2/2P5/P1P2P1P/R1BK1B1R w - - 1 14"]
+[SetUp "1"]
+
+{ X01 search path. The alternative changes one reduction, not a game continuation. } 14.
+Be3 Nd7 15. c4 Nc3+ 16. Ke1
+{ Caller after 17881 counts. At depth 5, beta -73; the tested move starts after 17907 counts. Scores for the mover. }
+16... Na4
+{ X01 reduction 3: -119 in 1 counts; caller -54 via b6, 22 more moves, 538 counts from the test. Alternative reduction 0: -63 in 101 counts; caller -63 via Na4, 0 more moves, 101 counts from the test. Child at +1 and +2: -74, -74. }
+( 16... b6 { This later move cut off. } ) *

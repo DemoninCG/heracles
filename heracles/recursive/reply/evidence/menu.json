@@ -1,0 +1,25 @@
+{
+  "maps": [
+    {
+      "M7": "always",
+      "C9": "pair",
+      "N2": "general",
+      "A4": "seed",
+      "S5": "joint",
+      "B8": "grow",
+      "Y3": "refit",
+      "U6": "S"
+    },
+    {
+      "M7": "pair",
+      "C9": "general",
+      "N2": "seed",
+      "A4": "joint",
+      "S5": "grow",
+      "B8": "refit",
+      "Y3": "S",
+      "U6": "always"
+    }
+  ],
+  "fold": "pair"
+}

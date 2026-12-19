@@ -1,0 +1,8 @@
+{
+  "arm": "L",
+  "request_sha": "e1f7705973039739d433daf16e9b16188d87a441cc9a7250880d2c21ad8feb1e",
+  "input_bytes": 2179,
+  "started": "2026-12-17T11:37:29.071581+00:00",
+  "error": "client status 1: {\"_tag\":\"ModelNotFoundError\",\"providerID\":\"openai\",\"modelID\":\"gpt-6.3-astra\",\"message\":\"Model not found: openai/gpt-6.3-astra\"}\n",
+  "seconds": 0.763
+}

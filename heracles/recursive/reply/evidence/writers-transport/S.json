@@ -1,0 +1,10 @@
+{
+  "arm": "S",
+  "request_sha": "ae28e34741fdc95cbb14a79ee895aeaa29b01b39f670210078334b115764dc5b",
+  "input_bytes": 2221,
+  "started": "2026-12-17T17:23:46.152744+00:00",
+  "usd": null,
+  "tokens": null,
+  "text": "{\n  \"features\": [\"gain\", \"near\", \"depth\", \"tried\"],\n  \"why\": \"Swapping on a large conditioned-history gain and a small butterfly-history deficit can find cutoffs sooner, while a threshold keyed to depth and moves already searched can limit the risk that slot-dependent pruning or reductions hide a cutoff the replay finds.\"\n}",
+  "seconds": 8.047
+}

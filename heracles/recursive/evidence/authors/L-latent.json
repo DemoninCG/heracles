@@ -1,0 +1,10 @@
+{
+  "arm": "L",
+  "request_sha": "806122221966d18f56e39cd715e4ff1f56d6932f5da2fdda50be1607d87531f5",
+  "input_bytes": 2203,
+  "started": "2026-12-17T11:37:29.800563+00:00",
+  "usd": null,
+  "tokens": null,
+  "text": "{\"features\":[\"q18\",\"q66\",\"pos\"],\"why\":\"The evaluator may overvalue positional gains when opposing piece patterns signal counterplay, so learn a joint two-view code and use it to temper the positional premium selectively.\"}",
+  "seconds": 6.486
+}

@@ -1,0 +1,55 @@
+{
+  "arm": "G2",
+  "request_sha": "b3d8ad6f5afa177215225cfec1dcf4523c157e8e727f2cc7ea24ac56d8ecf614",
+  "input_bytes": 1978,
+  "started": "2026-12-17T11:39:27.633107+00:00",
+  "answer": {
+    "type": "choice",
+    "name": "pick",
+    "choice": "r7",
+    "probabilities": [
+      {
+        "value": "r7",
+        "probability": 0.2956017448823519
+      },
+      {
+        "value": "r2",
+        "probability": 0.20316778513056086
+      },
+      {
+        "value": "r9",
+        "probability": 0.1444334631784491
+      },
+      {
+        "value": "r5",
+        "probability": 0.034327554303033976
+      },
+      {
+        "value": "r4",
+        "probability": 0.04489736351410481
+      },
+      {
+        "value": "r1",
+        "probability": 0.045912919652871434
+      },
+      {
+        "value": "r6",
+        "probability": 0.12858950099841737
+      },
+      {
+        "value": "r8",
+        "probability": 0.10306966834021063
+      }
+    ],
+    "confidence": 0.2956017448823519
+  },
+  "usd": 7.46e-05,
+  "tokens": {
+    "input": 746,
+    "output": 0
+  },
+  "served": "google/gemini-decision-2-20261215",
+  "provider": "Google AI Studio",
+  "text": "r7",
+  "seconds": 0.784
+}

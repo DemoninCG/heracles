@@ -1,0 +1,53 @@
+{
+  "inputs": {
+    "R13.md": "4ba442ff12003908d75821569b5d130bec9f4990580f0d924fc6cbfdba378c5c",
+    "SHA256SUMS": "7a9a5254bd967a536b4f35829f4be77cdcccaed46695db12ce099411ac97da93",
+    "mac.dsk": "f59067077bf0b9eb9ae1aa094a8a0b7ae3c9f8837542944e6c53a94ea486faa7",
+    "sys6_800k.img": "94a2dffed2b9a7fdb0e053461a38c1ef5ae4a4e34f30341078c63d4b2d4a4ee0",
+    "turns.json.gz": "b67deade3fc921b297eb58fcc70560fb82670891bc86b59e2cadc8ff982bf044",
+    "build.json": "cc78f53a18c1bf2ed411c6b589227c5f041212b00e4df6a724ce06850cb46122",
+    "bounds.json.gz": "bbb836559f36f70773d4ba3e40ff81838081b95f611727b7f98b798de5e57951",
+    "build.py": "c651723a9eeef1326699e8b5c6fb33f410e54b0874a432c74366c84c6598b95c",
+    "probe.c": "ee3c3a97ddce77c27d6b76e6f0d605ef7b34cd0535f4a2004ab0f51a16aa6e3a",
+    "mac_driver.py": "0154e575b95e72c82453bec42500b3383ac75cab3d1d5715f5defb8b91232f7f",
+    "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+    "retro": "sha256:4209fcd19d391ea8b5323f8e74453ec4e12f8e1c1b496070e77b009c43e70096",
+    "baseline": "b3184697c16948766783e76e2230b2788f4c3d9d1bd7bb20e6298b2823f303e2",
+    "builder": "1969e32731828b6e9761e8f173589fb70f1ced8e2b618e0d8530ee740d22195d",
+    "guard": "2c3121e3d0338d8df1aaac24f24e8a4fc4163b54bc57afb2a0fffae01edec93d"
+  },
+  "disk": "fd3665098073e5d5b39718464a65e062a83005b2564ea8a2dbe51e258f2e5c44",
+  "free": 12800,
+  "app": "bfd426bb378684b90c84f98c2bdd3402ed3541ff941ccb8ea59c6614d6caa3ec",
+  "bytes": 144031,
+  "ram": 12288,
+  "symbols": {
+    "search_go": [
+      69688,
+      3460
+    ],
+    "g_mailbox": [
+      139576,
+      256
+    ],
+    "g_mask": [
+      143790,
+      4
+    ],
+    "g_eval_tt": [
+      143798,
+      262144
+    ],
+    "g_ctx": [
+      458572,
+      127678
+    ]
+  },
+  "manifest": "d6cfb060f27a079c42f6dd6e3b5e1d70bb11a23587972a3e07459ec5da30e032",
+  "source": "f5dec75bcde4820f6c11b35e9ae5bb320afabc2e86cf9ced23519c60162a3d7a",
+  "elf": "fa18d9bae2b2a4a0fc09392e4b6dfe5c304f854e55184408dee522ddbcb89247",
+  "guarded": "0::/user.slice/user-1000.slice/user@1000.service/heracles.slice/heracles-recursive.slice/heracles-recursive-job-682355.scope",
+  "patches": {
+    "reduce.patch": "6f5eba360ebd4ad61196795efa0edf434e08bb8e2707a579d2a4a0b08e5229ac"
+  }
+}

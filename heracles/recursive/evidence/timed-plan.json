@@ -1,0 +1,41 @@
+{
+  "seed": 321829,
+  "pairs": 512,
+  "base": 3609,
+  "inc": 60,
+  "addresses": {
+    "X": {
+      "pulse_phase": 142924,
+      "g_ctx": 457708,
+      "g_mailbox": 138712
+    },
+    "M": {
+      "pulse_phase": 143564,
+      "g_ctx": 458348,
+      "g_mailbox": 139352
+    }
+  },
+  "chess": "1.11.2",
+  "files": {
+    "/home/corban/heracles/heracles/recursive/check.md": "097c2c77c78ed9676323122a94449dbe296c01d3943e4ad2793c75c3ae221606",
+    "/home/corban/heracles/heracles/recursive/evidence/models.json": "cc73b903fb6c06d8271c4bffd600cfbe20935c3baa2fad7b3466b4d3efef4102",
+    "/home/corban/heracles/heracles/recursive/evidence/guest.json.gz": "73047739f3c0fb7e5b627aff099d4af75cbfa1ce5443c7f11f1d6bcedc14767d",
+    "/home/corban/heracles/heracles/recursive/evidence/openings.json.gz": "874ae86ef78b481e5a366643af5ee32c4c4639eff0974786a0fb2e9678f4728d",
+    "/home/corban/heracles/heracles/recursive/evidence/R02.patch": "98b55eb55803a56401cf138abead04ffd8e5aceff922cf3ab43e4c429958a3a0",
+    "/home/corban/heracles/heracles/recursive/games.py": "28ada26ca06435032e2aac68d6f29a5ac87911ddfac4f9bc2d88b0907366dc94",
+    "/home/corban/heracles/heracles/build/recursive/R02/mac.dsk": "541eb17bee612422f41efe71d931b5d0897266a56cd840c3382391a232b33019",
+    "/home/corban/heracles-exact/heracles/build/exact/X01/mac.dsk": "f59067077bf0b9eb9ae1aa094a8a0b7ae3c9f8837542944e6c53a94ea486faa7",
+    "/home/corban/heracles/heracles/build/recursive/probe-R02": "301db5071f7c5f489a4ab48967ce2d11061d8bad86befb7c1e0f4f7496e72be3",
+    "/home/corban/heracles-exact/heracles/build/exact/probe-X": "ba4b6eea3f430e7efbd9f3afcb1589cf60126a6666f99d2465c809d7d49aca0f",
+    "/home/corban/heracles/heracles/trials/pairs.py": "725a12d62da2a6e32cacf3f7358c5d4b7cd102c3ef23f9b5b80c960304bb51ce",
+    "/home/corban/heracles/heracles/match/mac_driver.py": "0154e575b95e72c82453bec42500b3383ac75cab3d1d5715f5defb8b91232f7f",
+    "/home/corban/heracles/maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+    "/home/corban/minivmac-work/bin/vMac.ROM": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "/home/corban/heracles-exact/heracles/exact32/match.py": "d3799bc2f4d69c54ef82457b96d967ab803e2708acc1b22549a1dc111e9acfa0",
+    "/home/corban/heracles-exact/heracles/exact32/stops.py": "844bae7a4658a919d413cd4cb7b4234064f542f66f534d091106933bcf462aaa",
+    "/home/corban/heracles-exact/heracles/exact32/referee.py": "067bc0ab7ddab033b397cf4da44fb463679ced946623eff07952018284c5f214",
+    "/home/corban/heracles-exact/heracles/exact32/score.py": "706a34f0fa57ee8ae15c7072b804a607154dc0fe5d13d8be660515214a8853a0",
+    "/home/corban/heracles/heracles/build/recursive/R02/heracles/build/cmake/Heracles.code.bin.gdb": "613c83dbf2612c36be4a78c225cecc25f674bcbacd0f07c077f55ad547f6d6f9",
+    "/home/corban/heracles-exact/heracles/build/exact/X01/heracles/build/cmake/Heracles.code.bin.gdb": "9b59fec2941113b9f0c4f7a8dcbaa4ddf8f23c54441c5996e24e858ecf15f51f"
+  }
+}

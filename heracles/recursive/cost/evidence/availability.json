@@ -1,0 +1,250 @@
+{
+  "source": "7fba7a259371db375950f5510a5fa23df3eb797966e70b1c6c2aeb4bcbb05dfe",
+  "totals": {
+    "n": 16102,
+    "has_recent": 16102,
+    "same_cm": 14040,
+    "positive": 12514,
+    "alias": 6552
+  },
+  "cells": {
+    "all": {
+      "seen": 16102,
+      "earlier": 601,
+      "later": 424,
+      "recovered": 280,
+      "suppressed": 144
+    },
+    "top1": {
+      "seen": 7444,
+      "earlier": 309,
+      "later": 216,
+      "suppressed": 80,
+      "recovered": 179
+    },
+    "top1-move": {
+      "seen": 3104,
+      "earlier": 163,
+      "later": 106,
+      "recovered": 70,
+      "suppressed": 19
+    },
+    "top1-nonnegative": {
+      "seen": 7106,
+      "earlier": 279,
+      "later": 206,
+      "suppressed": 75,
+      "recovered": 176
+    },
+    "top1-both": {
+      "seen": 2893,
+      "earlier": 144,
+      "later": 101,
+      "recovered": 68,
+      "suppressed": 15
+    },
+    "top2": {
+      "seen": 10839,
+      "earlier": 452,
+      "later": 294,
+      "recovered": 245,
+      "suppressed": 115
+    },
+    "top2-move": {
+      "seen": 5026,
+      "earlier": 260,
+      "later": 157,
+      "recovered": 103,
+      "suppressed": 33
+    },
+    "top2-nonnegative": {
+      "seen": 10177,
+      "earlier": 402,
+      "later": 277,
+      "suppressed": 107,
+      "recovered": 236
+    },
+    "top2-both": {
+      "seen": 4592,
+      "earlier": 227,
+      "later": 148,
+      "recovered": 99,
+      "suppressed": 27
+    },
+    "top4": {
+      "seen": 12370,
+      "earlier": 508,
+      "later": 332,
+      "recovered": 270,
+      "suppressed": 137
+    },
+    "top4-move": {
+      "seen": 5885,
+      "earlier": 294,
+      "later": 182,
+      "recovered": 115,
+      "suppressed": 40
+    },
+    "top4-nonnegative": {
+      "seen": 11445,
+      "earlier": 447,
+      "later": 313,
+      "suppressed": 125,
+      "recovered": 256
+    },
+    "top4-both": {
+      "seen": 5269,
+      "earlier": 250,
+      "later": 171,
+      "recovered": 109,
+      "suppressed": 33
+    },
+    "top8": {
+      "seen": 12514,
+      "earlier": 516,
+      "later": 334,
+      "recovered": 273,
+      "suppressed": 137
+    },
+    "top8-move": {
+      "seen": 5962,
+      "earlier": 301,
+      "later": 182,
+      "recovered": 116,
+      "suppressed": 40
+    },
+    "top8-nonnegative": {
+      "seen": 11547,
+      "earlier": 451,
+      "later": 315,
+      "suppressed": 125,
+      "recovered": 259
+    },
+    "top8-both": {
+      "seen": 5318,
+      "earlier": 253,
+      "later": 171,
+      "recovered": 110,
+      "suppressed": 33
+    },
+    "recent4": {
+      "seen": 11477,
+      "earlier": 481,
+      "later": 291,
+      "recovered": 261,
+      "suppressed": 123
+    },
+    "recent4-move": {
+      "seen": 5391,
+      "earlier": 279,
+      "later": 158,
+      "recovered": 109,
+      "suppressed": 34
+    },
+    "recent4-nonnegative": {
+      "seen": 10671,
+      "earlier": 421,
+      "later": 275,
+      "suppressed": 114,
+      "recovered": 248
+    },
+    "recent4-both": {
+      "seen": 4856,
+      "earlier": 234,
+      "later": 149,
+      "recovered": 104,
+      "suppressed": 28
+    },
+    "recent8": {
+      "seen": 12465,
+      "earlier": 512,
+      "later": 333,
+      "recovered": 273,
+      "suppressed": 135
+    },
+    "recent8-move": {
+      "seen": 5941,
+      "earlier": 300,
+      "later": 182,
+      "recovered": 116,
+      "suppressed": 38
+    },
+    "recent8-nonnegative": {
+      "seen": 11508,
+      "earlier": 447,
+      "later": 314,
+      "suppressed": 123,
+      "recovered": 259
+    },
+    "recent8-both": {
+      "seen": 5303,
+      "earlier": 252,
+      "later": 171,
+      "recovered": 110,
+      "suppressed": 31
+    },
+    "positive": {
+      "seen": 12514,
+      "earlier": 516,
+      "later": 334,
+      "recovered": 273,
+      "suppressed": 137
+    },
+    "recent2": {
+      "seen": 8049,
+      "earlier": 344,
+      "later": 190,
+      "recovered": 187,
+      "suppressed": 82
+    },
+    "recent2-nonnegative": {
+      "seen": 7543,
+      "earlier": 303,
+      "later": 181,
+      "suppressed": 80,
+      "recovered": 180
+    },
+    "recent2-move": {
+      "seen": 3244,
+      "earlier": 183,
+      "later": 90,
+      "recovered": 63,
+      "suppressed": 14
+    },
+    "recent2-both": {
+      "seen": 2932,
+      "earlier": 156,
+      "later": 85,
+      "recovered": 60,
+      "suppressed": 14
+    },
+    "recent1": {
+      "seen": 3773,
+      "earlier": 149,
+      "later": 88,
+      "suppressed": 44,
+      "recovered": 110
+    },
+    "recent1-nonnegative": {
+      "seen": 3611,
+      "earlier": 136,
+      "later": 85,
+      "suppressed": 43,
+      "recovered": 106
+    },
+    "recent1-move": {
+      "seen": 607,
+      "earlier": 34,
+      "later": 18,
+      "recovered": 17,
+      "suppressed": 3
+    },
+    "recent1-both": {
+      "seen": 554,
+      "earlier": 29,
+      "later": 17,
+      "recovered": 15,
+      "suppressed": 3
+    }
+  }
+}

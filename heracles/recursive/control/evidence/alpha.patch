@@ -1,0 +1,10 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -939,6 +939,7 @@
+                             }
+                             break;
+                         }
++                        if (ply>0 && depth>=4 && depth<12 && sc<SCORE_MATE_IN_MAX && sc>-SCORE_MATE_IN_MAX) depth--;
+                     }
+                 }
+ 

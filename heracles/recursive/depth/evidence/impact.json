@@ -1,0 +1,95 @@
+{
+  "source": "23e8c53b14b30cadb16c69e6c56c9c3c0f72c9fa11220e7f089f387d2431ca97",
+  "groups": 211,
+  "contrast": [
+    6.666666666666667,
+    3.993671732166059,
+    9.339661601167274
+  ],
+  "counts": {
+    "all": {
+      "n": 690,
+      "child_stopped": 0,
+      "completed": 689,
+      "parent_found": 360,
+      "parent_lost": 186,
+      "later": 143,
+      "move": 61,
+      "score": 352,
+      "depth": 200,
+      "record": 367,
+      "repeated": 27
+    },
+    "paired": {
+      "n": 585,
+      "child_stopped": 0,
+      "completed": 584,
+      "parent_found": 335,
+      "parent_lost": 131,
+      "later": 118,
+      "move": 51,
+      "score": 300,
+      "depth": 169,
+      "record": 314,
+      "repeated": 22
+    },
+    "controls": {
+      "n": 585,
+      "child_stopped": 0,
+      "completed": 585,
+      "parent_found": 1,
+      "parent_lost": 0,
+      "later": 47,
+      "move": 12,
+      "score": 48,
+      "depth": 27,
+      "record": 49,
+      "repeated": 4
+    },
+    "corrected": {
+      "n": 325,
+      "child_stopped": 0,
+      "completed": 324,
+      "parent_found": 229,
+      "parent_lost": 45,
+      "later": 50,
+      "move": 29,
+      "score": 152,
+      "depth": 88,
+      "record": 160,
+      "repeated": 13
+    },
+    "regressed": {
+      "n": 208,
+      "child_stopped": 0,
+      "completed": 208,
+      "parent_found": 71,
+      "parent_lost": 92,
+      "later": 45,
+      "move": 14,
+      "score": 113,
+      "depth": 63,
+      "record": 115,
+      "repeated": 7
+    },
+    "split": {
+      "n": 157,
+      "child_stopped": 0,
+      "completed": 157,
+      "parent_found": 60,
+      "parent_lost": 49,
+      "later": 48,
+      "move": 18,
+      "score": 87,
+      "depth": 49,
+      "record": 92,
+      "repeated": 7
+    }
+  },
+  "roots": {
+    "total": 364,
+    "isolated": 46,
+    "deployed": 96,
+    "repeated": 22
+  }
+}

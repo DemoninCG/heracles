@@ -1,0 +1,43 @@
+{
+  "arm": "G2",
+  "request_sha": "59f7c10a612c3c8a236fa69efd375b72d0ad4b74f73c5ddab36e7c5d83e0ecad",
+  "input_bytes": 2734,
+  "started": "2026-12-17T12:46:16.444556+00:00",
+  "answer": {
+    "type": "choice",
+    "name": "pick",
+    "choice": "Y2",
+    "probabilities": [
+      {
+        "value": "D7",
+        "probability": 0.28372196724365806
+      },
+      {
+        "value": "P4",
+        "probability": 0.06085636820202136
+      },
+      {
+        "value": "T8",
+        "probability": 0.0845484124638781
+      },
+      {
+        "value": "Y2",
+        "probability": 0.38209560665212605
+      },
+      {
+        "value": "H5",
+        "probability": 0.18877764543831627
+      }
+    ],
+    "confidence": 0.38209560665212605
+  },
+  "usd": 9.47e-05,
+  "tokens": {
+    "input": 947,
+    "output": 0
+  },
+  "served": "google/gemini-decision-2-20261215",
+  "provider": "Google",
+  "text": "Y2",
+  "seconds": 0.901
+}

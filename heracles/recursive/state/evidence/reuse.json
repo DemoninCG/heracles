@@ -1,0 +1,32 @@
+{
+  "source": "7be76970b35cc12202b4f07f7df086b7c5e5e8e56850a443ec9121bcc444f692",
+  "offers": 599066,
+  "queries": 1942987,
+  "blank": 1655803,
+  "counts": {
+    "always": {
+      "dense": 101364,
+      "compact": 83557,
+      "miss": 35192,
+      "new": 17385,
+      "rival": 9801,
+      "same": 56371,
+      "positive": 85138,
+      "same_positive": 47154,
+      "shared": 36725,
+      "same_shared": 19306
+    },
+    "joint": {
+      "dense": 81526,
+      "compact": 73094,
+      "miss": 24942,
+      "new": 16510,
+      "rival": 8093,
+      "same": 48491,
+      "positive": 65300,
+      "same_positive": 39276,
+      "shared": 28096,
+      "same_shared": 16205
+    }
+  }
+}

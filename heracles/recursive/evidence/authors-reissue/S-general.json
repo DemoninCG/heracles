@@ -1,0 +1,10 @@
+{
+  "arm": "S",
+  "request_sha": "229c1ab1eaaf8409b5e220a62c486f25c0ba20a97817b4878b03c994d09ba0a5",
+  "input_bytes": 2177,
+  "started": "2026-12-17T11:37:57.135585+00:00",
+  "usd": null,
+  "tokens": null,
+  "text": "{\"features\":[\"q12\",\"q60\",\"eval\"],\"why\":\"The paired projections can flag recurring side-to-move asymmetries, but sparse extreme eval buckets may turn opening-specific patterns into bad edits, so shrink those entries toward zero and check root-move utility on held-out openings.\"}",
+  "seconds": 9.11
+}

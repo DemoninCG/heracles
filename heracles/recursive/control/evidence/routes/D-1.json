@@ -1,0 +1,43 @@
+{
+  "arm": "D",
+  "request_sha": "5bd43b05156822196ee7c8de423d9ca21413dfe531379b5a70b81840efe061c3",
+  "input_bytes": 2721,
+  "started": "2026-12-17T12:45:29.205912+00:00",
+  "answer": {
+    "type": "choice",
+    "name": "pick",
+    "choice": "T8",
+    "probabilities": [
+      {
+        "value": "D7",
+        "probability": 0.17
+      },
+      {
+        "value": "P4",
+        "probability": 0.12
+      },
+      {
+        "value": "T8",
+        "probability": 0.42
+      },
+      {
+        "value": "Y2",
+        "probability": 0.21
+      },
+      {
+        "value": "H5",
+        "probability": 0.08
+      }
+    ],
+    "confidence": 0.27
+  },
+  "usd": 0,
+  "tokens": {
+    "input": 1160,
+    "output": 58
+  },
+  "served": "jev-1.13-free",
+  "provider": null,
+  "text": "T8",
+  "seconds": 0.909
+}

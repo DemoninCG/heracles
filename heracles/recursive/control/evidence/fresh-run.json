@@ -1,0 +1,10 @@
+{
+  "plan": "e52105764d3e06b0158d78dfcbbab128583a5729229fd1ef798a95b4a69764a0",
+  "symmetry": "e9f6b655442e8ddf1b4f21256b4743f396093b2b5be8278503f3372a227220b7",
+  "records": {
+    "L": "ba9e3f431641fd695f18df62b4816d2d5d4fb0b558692481d22fc023ead20ee3"
+  },
+  "workers": 2,
+  "dispatched": 3328,
+  "seconds": 2564.311
+}

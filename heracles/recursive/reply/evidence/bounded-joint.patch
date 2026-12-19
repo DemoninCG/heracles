@@ -1,0 +1,69 @@
+--- a/search.c
++++ b/search.c
+@@ -19,6 +19,7 @@
+ typedef struct {
+     int16_t value[64];
+     uint8_t tag[64];
++    int16_t upper[16];
+ } ReplyRow;
+ 
+ 
+@@ -238,6 +239,9 @@
+         row->value[t] = 0;
+     }
+     update_history(&row->value[t], bonus);
++    /* Stale high entries cost a scan; eviction can never raise C. */
++    if (row->value[t] > row->upper[prior>>4])
++        row->upper[prior>>4] = row->value[t];
+ }
+ 
+ static int is_insufficient_material(const Board *b)
+@@ -849,14 +853,23 @@
+                         int16_t ha = m_hist, hb = 0, cb = 0;
+                         int16_t ca = reply_value(row, prior, b->sq[MV_FROM88(a)], a);
+                         int32_t best = (int32_t)ha + 4L*ca;
++                        int16_t ceiling = row->upper[prior>>4];
++                        int32_t cap = 4L*ceiling;
++                        static const int16_t gap_limit[16] = {127, 16000, 16000, 16000, -1, 16000, 16000, 16000, -1, 127, 16000, 16000, -1, -1, -1, -1};
++                        static const uint8_t threshold[16] = {0, 1, 0, 2, 1, 1, 1, 1, 0, 0, 1, 0, 3, 0, 1, 1};
++                        int column = 4*(legal < 3 ? legal : 3) + (b->phase>=6) + (b->phase>=12) + (b->phase>=18);
++                        int pull = (ca<=0) + (ca<0) + (ca<=-64);
++                        int16_t limit = gap_limit[4*threshold[column]+pull];
+                         offered = 1;
+-                        for (j = idx; j < cnt; j++) {
++                        if (ca < ceiling && limit >= 0) for (j = idx; j < cnt; j++) {
++                            if (j >= q_pos_end && cap <= best) break;
+                             HMove q = moves[j];
+                             int16_t h, c;
+                             int32_t value;
+                             if (q == tt_move || q == k0 || q == k1 || q == cm) continue;
+                             /* X01 does not write scores in the zero partition. */
+                             h = j >= q_pos_end && j < q_neg_start ? 0 : scores[j];
++                            if ((int32_t)h + cap <= best) continue;
+                             c = reply_value(row, prior, b->sq[MV_FROM88(q)], q);
+                             value = (int32_t)h + 4L*c;
+                             if (value <= best) continue;
+@@ -865,12 +878,7 @@
+                         }
+                         if (pick >= 0) {
+                             int exchange = 0;
+-                            #define BIN(x,a,b,c) (((x)>=(a))+((x)>=(b))+((x)>=(c)))
+-                            static const uint8_t rank[] = {0, 1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3};
+-                            static const uint8_t threshold[] = {0, 1, 0, 2, 1, 1, 1, 1, 0, 0, 1, 0, 3, 0, 1, 1};
+-                            exchange = rank[1*(BIN(hb-ha,-127,-15,0)) + 4*(BIN(-ca,0,1,64))] > threshold[1*(BIN(b->phase,6,12,18)) + 4*(legal<3 ? legal : 3)];
+-                            #undef BIN
+-                            (void)cb;
++                            (void)cb; exchange = ha - hb <= limit;
+                             if (exchange) {
+                                 /* Slot priorities stay put. Pruning and LMR see
+                                  * each move's own H, even after child updates. */
+@@ -1094,6 +1102,9 @@
+         for (f = 0; f < 64; f++)
+             for (t = 0; t < 64; t++)
+                 g_ctx.reply[f].value[t] /= 4;
++        for (f = 0; f < 64; f++)
++            for (t = 0; t < 16; t++)
++                g_ctx.reply[f].upper[t] /= 4;
+     }
+     memset(g_ctx.killers, 0, sizeof(g_ctx.killers));
+ 

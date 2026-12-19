@@ -1,0 +1,43 @@
+{
+  "arm": "G2",
+  "request_sha": "99898b1ec762ce598e676aafd223687f8a34d92840729b69495811cd5d61be33",
+  "input_bytes": 2734,
+  "started": "2026-12-17T12:45:30.115531+00:00",
+  "answer": {
+    "type": "choice",
+    "name": "pick",
+    "choice": "T8",
+    "probabilities": [
+      {
+        "value": "D7",
+        "probability": 0.0643555166223136
+      },
+      {
+        "value": "P4",
+        "probability": 0.08676878776748692
+      },
+      {
+        "value": "T8",
+        "probability": 0.43424635105400305
+      },
+      {
+        "value": "Y2",
+        "probability": 0.18491073912514716
+      },
+      {
+        "value": "H5",
+        "probability": 0.22971860543104916
+      }
+    ],
+    "confidence": 0.43424635105400305
+  },
+  "usd": 9.47e-05,
+  "tokens": {
+    "input": 947,
+    "output": 0
+  },
+  "served": "google/gemini-decision-2-20261215",
+  "provider": "Google AI Studio",
+  "text": "T8",
+  "seconds": 0.681
+}
