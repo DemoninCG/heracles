@@ -1,0 +1,39 @@
+package: ['K90T8', 'ALPHARED1', 'CORR', 'CONTH', 'SE'] {
+ "K90T8": [
+  "F1-98k +22.59 [+16.93, +28.25]"
+ ],
+ "ALPHARED1": [
+  "F1-98k +6.36 [+0.70, +12.01]",
+  "F2-98k +10.30 [+4.81, +15.80]"
+ ],
+ "CORR": [
+  "F2-98k +24.01 [+18.51, +29.50]"
+ ],
+ "CONTH": [
+  "F2-98k +18.61 [+13.11, +24.10]"
+ ],
+ "SE": [
+  "F2-98k +10.83 [+5.33, +16.32]"
+ ]
+}
+CPU ceiling heracles-multi.slice: 240000 20000; pause 80C, resume 77C; logs/C.tsv
+2026-12-19T21:46:37+13:00 82250 cooling
+2026-12-19T21:46:44+13:00 72000 running
+C: {'pairs': 25, 'penta': [0, 5, 10, 8, 2], 'llr': 0.259, 'verdict': None} after 52 s
+C: {'pairs': 50, 'penta': [0, 9, 18, 16, 7], 'llr': 0.682, 'verdict': None} after 89 s
+C: {'pairs': 75, 'penta': [2, 16, 25, 24, 8], 'llr': 0.525, 'verdict': None} after 140 s
+C: {'pairs': 100, 'penta': [2, 19, 32, 36, 11], 'llr': 0.921, 'verdict': None} after 174 s
+C: {'pairs': 125, 'penta': [4, 22, 45, 40, 14], 'llr': 0.975, 'verdict': None} after 215 s
+C: {'pairs': 150, 'penta': [6, 28, 53, 48, 15], 'llr': 0.963, 'verdict': None} after 257 s
+C: {'pairs': 175, 'penta': [7, 31, 60, 60, 17], 'llr': 1.229, 'verdict': None} after 285 s
+C: {'pairs': 200, 'penta': [7, 35, 67, 71, 20], 'llr': 1.561, 'verdict': None} after 306 s
+C: {'pairs': 225, 'penta': [9, 41, 74, 79, 22], 'llr': 1.584, 'verdict': None} after 346 s
+C: {'pairs': 250, 'penta': [10, 46, 81, 88, 25], 'llr': 1.767, 'verdict': None} after 381 s
+C: {'pairs': 275, 'penta': [11, 50, 88, 99, 27], 'llr': 1.984, 'verdict': None} after 422 s
+C: {'pairs': 300, 'penta': [11, 55, 95, 105, 34], 'llr': 2.309, 'verdict': None} after 457 s
+C: {'pairs': 325, 'penta': [11, 60, 104, 114, 36], 'llr': 2.553, 'verdict': None} after 485 s
+C: {'pairs': 350, 'penta': [11, 65, 112, 123, 39], 'llr': 2.825, 'verdict': None} after 521 s
+C: {'pairs': 358, 'penta': [11, 67, 112, 127, 41], 'llr': 2.945, 'verdict': 'H1'} after 554 s
+final {'pairs': 358, 'penta': [11, 67, 112, 127, 41], 'llr': 2.945, 'verdict': 'H1'}
+Finished: 559 readings, 7 paused; peak 82.2C
+{"pairs": 358, "penta": [11, 67, 112, 127, 41], "llr": 2.945, "verdict": "H1", "elo": 58.78, "ci95": [40.32, 77.58], "package": ["K90T8", "ALPHARED1", "CORR", "CONTH", "SE"]}

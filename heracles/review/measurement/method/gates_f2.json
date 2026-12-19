@@ -1,0 +1,62 @@
+{
+ "passed": true,
+ "guard": "guard.py",
+ "switch_sha256": "d2a93a8a1e60ab7c44d1cd923f6a331a542e69095aaef6ff2c17bd7f954497a3",
+ "book_sha256": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf",
+ "seconds": 163,
+ "results": {
+  "S0": {
+   "heracles_uci": true,
+   "heracles_tune": true,
+   "rc_SPC": true,
+   "rc_LMRDS": true,
+   "rc_ALPHARED1": true,
+   "rc_DRAW": true
+  },
+  "S1": {
+   "QSMC": {
+    "changed_searches": 198,
+    "illegal": 0,
+    "errors": []
+   },
+   "CORR": {
+    "changed_searches": 198,
+    "illegal": 0,
+    "errors": []
+   },
+   "CONTH": {
+    "changed_searches": 198,
+    "illegal": 0,
+    "errors": []
+   },
+   "SE": {
+    "changed_searches": 198,
+    "illegal": 0,
+    "errors": []
+   },
+   "R50": {
+    "changed_searches": 198,
+    "illegal": 0,
+    "errors": []
+   },
+   "HIND": {
+    "changed_searches": 198,
+    "illegal": 0,
+    "errors": []
+   },
+   "THREAT": {
+    "changed_searches": 198,
+    "illegal": 0,
+    "errors": []
+   }
+  },
+  "S2": {
+   "illegal": 0,
+   "changed_searches": 198
+  },
+  "S3": {
+   "identical": true,
+   "plies": 320
+  }
+ }
+}

@@ -1,0 +1,62 @@
+CPU ceiling heracles-multi.slice: 240000 20000; pause 80C, resume 77C; logs/F1-16k.tsv
+2026-12-19T18:08:48+13:00 64500 cooling
+2026-12-19T18:08:51+13:00 60000 running
+F1-16k: 4000 pairs to play (0 done); determinism check passed
+F1-16k: 250/4000 pairs, 55 s
+F1-16k: 500/4000 pairs, 109 s
+F1-16k: 750/4000 pairs, 163 s
+F1-16k: 1000/4000 pairs, 217 s
+F1-16k: 1250/4000 pairs, 268 s
+F1-16k: 1500/4000 pairs, 322 s
+F1-16k: 1750/4000 pairs, 376 s
+F1-16k: 2000/4000 pairs, 433 s
+F1-16k: 2250/4000 pairs, 487 s
+F1-16k: 2500/4000 pairs, 542 s
+F1-16k: 2750/4000 pairs, 601 s
+F1-16k: 3000/4000 pairs, 658 s
+F1-16k: 3250/4000 pairs, 715 s
+F1-16k: 3500/4000 pairs, 773 s
+F1-16k: 3750/4000 pairs, 828 s
+F1-16k: 4000/4000 pairs, 885 s
+F1-16k: finished 4000 pairs in 885 s
+Finished: 884 readings, 3 paused; peak 75.6C
+F1-16k: 4000 pairs, draws 0.319, mean plies 108.6, intercept +0.8 +- 3.2
+  NODES       +98.14 +-  3.24  [+91.8, +104.5]  z +30.30  (linear +94.78)
+  G8          -23.34 +-  3.23  [-29.7, -17.0]  z -7.22  (linear -21.46)
+  K90T8       +23.52 +-  3.24  [+17.2, +29.9]  z +7.27  (linear +21.63)
+  THETA        +4.44 +-  3.23  [-1.9, +10.8]  z +1.37  (linear +4.08)
+  SPC          -6.54 +-  3.23  [-12.9, -0.2]  z -2.03  (linear -5.99)
+  DRAW         +1.81 +-  3.23  [-4.5, +8.1]  z +0.56  (linear +1.65)
+  ALPHARED1    +1.80 +-  3.23  [-4.5, +8.1]  z +0.56  (linear +1.65)
+  LMRDS        -0.20 +-  3.23  [-6.5, +6.1]  z -0.06  (linear -0.17)
+CPU ceiling heracles-multi.slice: 240000 20000; pause 80C, resume 77C; logs/F1-98k.tsv
+2026-12-19T18:23:39+13:00 79625 cooling
+2026-12-19T18:23:44+13:00 72000 running
+F1-98k: 4000 pairs to play (0 done); determinism check passed
+F1-98k: 250/4000 pairs, 364 s
+F1-98k: 500/4000 pairs, 694 s
+F1-98k: 750/4000 pairs, 1016 s
+F1-98k: 1000/4000 pairs, 1314 s
+F1-98k: 1250/4000 pairs, 1628 s
+F1-98k: 1500/4000 pairs, 1942 s
+F1-98k: 1750/4000 pairs, 2252 s
+F1-98k: 2000/4000 pairs, 2558 s
+F1-98k: 2250/4000 pairs, 2861 s
+F1-98k: 2500/4000 pairs, 3153 s
+F1-98k: 2750/4000 pairs, 3469 s
+F1-98k: 3000/4000 pairs, 3780 s
+F1-98k: 3250/4000 pairs, 4089 s
+F1-98k: 3500/4000 pairs, 4395 s
+F1-98k: 3750/4000 pairs, 4698 s
+F1-98k: 4000/4000 pairs, 5006 s
+F1-98k: finished 4000 pairs in 5006 s
+Finished: 4997 readings, 5 paused; peak 79.6C
+F1-98k: 4000 pairs, draws 0.434, mean plies 115.7, intercept -2.3 +- 2.9
+  NODES       +70.55 +-  2.89  [+64.9, +76.2]  z +24.44  (linear +68.76)
+  G8          -31.20 +-  2.88  [-36.9, -25.5]  z -10.82  (linear -29.75)
+  K90T8       +22.59 +-  2.89  [+16.9, +28.2]  z +7.82  (linear +21.50)
+  THETA        +4.15 +-  2.89  [-1.5, +9.8]  z +1.44  (linear +3.95)
+  SPC          +4.33 +-  2.89  [-1.3, +10.0]  z +1.50  (linear +4.13)
+  DRAW         +0.06 +-  2.89  [-5.6, +5.7]  z +0.02  (linear +0.04)
+  ALPHARED1    +6.36 +-  2.89  [+0.7, +12.0]  z +2.20  (linear +6.04)
+  LMRDS        -2.41 +-  2.89  [-8.1, +3.2]  z -0.83  (linear -2.30)

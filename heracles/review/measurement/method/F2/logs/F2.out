@@ -1,0 +1,76 @@
+CPU ceiling heracles-multi.slice: 240000 20000; pause 80C, resume 77C; logs/F2-16k.tsv
+2026-12-19T19:47:25+13:00 67000 cooling
+2026-12-19T19:47:28+13:00 63000 running
+F2-16k: 6000 pairs to play (0 done); determinism check passed
+F2-16k: 250/6000 pairs, 65 s
+F2-16k: 500/6000 pairs, 120 s
+F2-16k: 750/6000 pairs, 176 s
+F2-16k: 1000/6000 pairs, 230 s
+F2-16k: 1250/6000 pairs, 284 s
+F2-16k: 1500/6000 pairs, 338 s
+F2-16k: 1750/6000 pairs, 392 s
+F2-16k: 2000/6000 pairs, 447 s
+F2-16k: 2250/6000 pairs, 502 s
+F2-16k: 2500/6000 pairs, 555 s
+F2-16k: 2750/6000 pairs, 612 s
+F2-16k: 3000/6000 pairs, 668 s
+F2-16k: 3250/6000 pairs, 722 s
+F2-16k: 3500/6000 pairs, 775 s
+F2-16k: 3750/6000 pairs, 831 s
+F2-16k: 4000/6000 pairs, 886 s
+F2-16k: 4250/6000 pairs, 940 s
+F2-16k: 4500/6000 pairs, 996 s
+F2-16k: 4750/6000 pairs, 1049 s
+F2-16k: 5000/6000 pairs, 1104 s
+F2-16k: 5250/6000 pairs, 1158 s
+F2-16k: 5500/6000 pairs, 1211 s
+F2-16k: 5750/6000 pairs, 1266 s
+F2-16k: 6000/6000 pairs, 1321 s
+F2-16k: finished 6000 pairs in 1321 s
+Finished: 1320 readings, 3 paused; peak 75.2C
+F2-16k: 6000 pairs, draws 0.344, mean plies 116.7, intercept -1.1 +- 2.5
+  SPC          -2.88 +-  2.52  [-7.8, +2.0]  z -1.15  (linear -2.87)
+  LMRDS        -1.72 +-  2.52  [-6.7, +3.2]  z -0.68  (linear -1.71)
+  ALPHARED1    -0.96 +-  2.52  [-5.9, +4.0]  z -0.38  (linear -0.96)
+  DRAW         -2.83 +-  2.52  [-7.8, +2.1]  z -1.12  (linear -2.81)
+  QSMC         -1.72 +-  2.52  [-6.7, +3.2]  z -0.68  (linear -1.71)
+  CORR        +22.06 +-  2.52  [+17.1, +27.0]  z +8.76  (linear +21.98)
+  CONTH        +9.81 +-  2.52  [+4.9, +14.8]  z +3.90  (linear +9.76)
+  SE           -8.94 +-  2.52  [-13.9, -4.0]  z -3.55  (linear -8.89)
+  R50          +0.44 +-  2.52  [-4.5, +5.4]  z +0.17  (linear +0.43)
+  HIND         -5.16 +-  2.52  [-10.1, -0.2]  z -2.05  (linear -5.13)
+  THREAT       +7.89 +-  2.52  [+3.0, +12.8]  z +3.13  (linear +7.85)
+CPU ceiling heracles-multi.slice: 240000 20000; pause 80C, resume 77C; logs/F2-98k.tsv
+2026-12-19T20:09:33+13:00 72000 cooling
+2026-12-19T20:09:36+13:00 68000 running
+F2-98k: 4000 pairs to play (0 done); determinism check passed
+F2-98k: 250/4000 pairs, 365 s
+F2-98k: 500/4000 pairs, 728 s
+F2-98k: 750/4000 pairs, 1104 s
+F2-98k: 1000/4000 pairs, 1454 s
+F2-98k: 1250/4000 pairs, 1816 s
+F2-98k: 1500/4000 pairs, 2182 s
+F2-98k: 1750/4000 pairs, 2549 s
+F2-98k: 2000/4000 pairs, 2909 s
+F2-98k: 2250/4000 pairs, 3269 s
+F2-98k: 2500/4000 pairs, 3639 s
+F2-98k: 2750/4000 pairs, 4001 s
+F2-98k: 3000/4000 pairs, 4345 s
+F2-98k: 3250/4000 pairs, 4734 s
+F2-98k: 3500/4000 pairs, 5102 s
+F2-98k: 3750/4000 pairs, 5455 s
+F2-98k: 4000/4000 pairs, 5807 s
+F2-98k: finished 4000 pairs in 5807 s
+Finished: 5792 readings, 3 paused; peak 75.6C
+F2-98k: 4000 pairs, draws 0.463, mean plies 129.2, intercept -1.1 +- 2.8
+  SPC          -1.01 +-  2.80  [-6.5, +4.5]  z -0.36  (linear -1.00)
+  LMRDS        -5.65 +-  2.80  [-11.2, -0.2]  z -2.02  (linear -5.60)
+  ALPHARED1   +10.30 +-  2.80  [+4.8, +15.8]  z +3.68  (linear +10.21)
+  DRAW         +2.15 +-  2.80  [-3.4, +7.6]  z +0.77  (linear +2.13)
+  QSMC         +1.27 +-  2.80  [-4.2, +6.8]  z +0.45  (linear +1.26)
+  CORR        +24.01 +-  2.80  [+18.5, +29.5]  z +8.56  (linear +23.85)
+  CONTH       +18.61 +-  2.80  [+13.1, +24.1]  z +6.64  (linear +18.46)
+  SE          +10.83 +-  2.80  [+5.3, +16.3]  z +3.86  (linear +10.73)
+  R50          +2.59 +-  2.80  [-2.9, +8.1]  z +0.92  (linear +2.56)
+  HIND         -1.01 +-  2.80  [-6.5, +4.5]  z -0.36  (linear -1.00)
+  THREAT       +4.60 +-  2.80  [-0.9, +10.1]  z +1.64  (linear +4.56)

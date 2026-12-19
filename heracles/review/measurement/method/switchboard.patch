@@ -1,0 +1,430 @@
+diff --git a/heracles/engine/Makefile b/heracles/engine/Makefile
+index 5a18143..d44e7cb 100644
+--- a/heracles/engine/Makefile
++++ b/heracles/engine/Makefile
+@@ -22,7 +22,12 @@ bench: heracles_uci
+ heracles_tune: $(SRCS) tune_params.h types.h board.h movegen.h nnue.h eval.h tt.h book.h search.h
+ 	$(CC) $(CFLAGS) -DHERACLES_TUNE -o $@ $(SRCS)
+ 
++# Host-only method switchboard: tune options + runtime switches + HeadFile
++# (heracles/review/measurement/method). Default, tune and Mac builds unchanged.
++heracles_switch: $(SRCS) tune_params.h types.h board.h movegen.h nnue.h eval.h tt.h book.h search.h
++	$(CC) $(CFLAGS) -DHERACLES_TUNE -DHERACLES_SWITCHBOARD -o $@ $(SRCS)
++
+ clean:
+-	rm -f $(OBJS) heracles_uci heracles_tune
++	rm -f $(OBJS) heracles_uci heracles_tune heracles_switch
+ 
+ .PHONY: all perft bench clean
+diff --git a/heracles/engine/eval.c b/heracles/engine/eval.c
+index aa08acb..7e2c00f 100644
+--- a/heracles/engine/eval.c
++++ b/heracles/engine/eval.c
+@@ -82,6 +82,13 @@ void eval_init_tables(void)
+     memset(g_eval_tt, 0, sizeof(g_eval_tt));
+ }
+ 
++#ifdef HERACLES_SWITCHBOARD
++void eval_cache_clear(void)
++{
++    memset(g_eval_tt, 0, sizeof(g_eval_tt));
++}
++#endif
++
+ /* Cold path: Exact 24 KB KPK Bitbase probe */
+ static H_NOINLINE Score probe_kpk(const Board *b)
+ {
+diff --git a/heracles/engine/eval.h b/heracles/engine/eval.h
+index 67b6b56..75955bb 100644
+--- a/heracles/engine/eval.h
++++ b/heracles/engine/eval.h
+@@ -16,4 +16,8 @@ Score eval_position_lazy(const Board *b, Score alpha, Score beta);
+ extern const Score PIECE_VAL_MG[8];
+ extern const Score PIECE_VAL_EG[8];
+ 
++#ifdef HERACLES_SWITCHBOARD
++void eval_cache_clear(void);
++#endif
++
+ #endif /* HERACLES_EVAL_H */
+diff --git a/heracles/engine/nnue.c b/heracles/engine/nnue.c
+index f060548..74e028d 100644
+--- a/heracles/engine/nnue.c
++++ b/heracles/engine/nnue.c
+@@ -59,6 +59,14 @@ static int16_t        g_nnue_lut[NNUE_N_BUCKETS][2 * NNUE_H][64];
+ const int16_t        *g_nnue_lut_bkt[NNUE_N_BUCKETS];
+ int16_t               g_nnue_b1[NNUE_N_BUCKETS];
+ 
++/* Host evaluation reads the output bias from the RAM copy only in the
++ * switchboard build, where nnue_set_head() can replace it. */
++#ifdef HERACLES_SWITCHBOARD
++#define NNUE_B1_RT(bkt) g_nnue_b1[bkt]
++#else
++#define NNUE_B1_RT(bkt) NNUE_B1[bkt]
++#endif
++
+ /* Lazy accumulator stack pointed to directly by b->acc (ZERO MULU #144 indexing!) */
+ NnueAcc g_nnue_acc[MAX_PLY + 4];
+ 
+@@ -292,6 +300,55 @@ void nnue_init(void)
+     }
+ }
+ 
++#ifdef HERACLES_SWITCHBOARD
++#if !(NNUE_QA128 && !NNUE_BIPOLAR)
++#error "switchboard head install supports the QA128 pair layout only"
++#endif
++static uint32_t head_checksum(void)
++{
++    /* Order-sensitive sum over the installed head: B1 then W1, as int16. */
++    uint32_t s = 0u;
++    int b, n, q;
++    for (b = 0; b < NNUE_N_BUCKETS; b++)
++        s = s * 31u + (uint32_t)(uint16_t)g_nnue_b1[b];
++    for (b = 0; b < NNUE_N_BUCKETS; b++)
++        for (n = 0; n < 2 * NNUE_H; n++)
++            for (q = 0; q < 128; q++)
++                s = s * 31u + (uint32_t)(uint16_t)g_nnue_lut[b][n >> 1][q][n & 1];
++    return s;
++}
++
++/* Same formula as nnue_init()'s QA128 output LUT; NULL restores the compiled head. */
++uint32_t nnue_set_head(const int16_t *w1, const int16_t *b1)
++{
++    int b, n, q;
++    nnue_init();
++    for (b = 0; b < NNUE_N_BUCKETS; b++) {
++        g_nnue_b1[b] = b1 ? b1[b] : NNUE_B1[b];
++        for (n = 0; n < 2 * NNUE_H; n++) {
++            int32_t w = (int32_t)(w1 ? w1[b * (2 * NNUE_H) + n] : NNUE_W1[b * (2 * NNUE_H) + n]);
++            for (q = 0; q < 128; q++) {
++                int32_t num = w * (int32_t)(q * q);
++                int32_t val = (num >= 0) ? ((num + 8192) >> 14) : -((-num + 8192) >> 14);
++                g_nnue_lut[b][n >> 1][q][n & 1] = (int16_t)val;
++            }
++        }
++    }
++    return head_checksum();
++}
++
++uint32_t nnue_head_checksum(void)
++{
++    nnue_init();
++    return head_checksum();
++}
++
++void nnue_reset_acc(void)
++{
++    memset(g_nnue_acc, 0, sizeof(g_nnue_acc));
++}
++#endif
++
+ static void nnue_refresh_white(const Board *b, NnueAcc *acc)
+ {
+     uint8_t w_xor = (b->nplist[WHITE][0] & 4u) ? 0x07u : 0x00u;
+@@ -694,7 +751,7 @@ Score nnue_eval_board(const Board *b)
+         const int16_t (*lut_u)[128] = &g_nnue_lut[bkt][0];
+         const int16_t (*lut_t)[128] = &g_nnue_lut[bkt][NNUE_H];
+         int j;
+-        sum = (int32_t)NNUE_B1[bkt];
++        sum = (int32_t)NNUE_B1_RT(bkt);
+         for (j = 0; j < NNUE_H2; j++) {
+             uint32_t vu = (uint32_t)acc_us[j];
+             int16_t lo = (int16_t)vu;
+@@ -719,7 +776,7 @@ Score nnue_eval_board(const Board *b)
+         const int16_t (*lut_u)[128][2] = &g_nnue_lut[bkt][0];
+         const int16_t (*lut_t)[128][2] = &g_nnue_lut[bkt][NNUE_H2];
+         int j;
+-        sum = (int32_t)NNUE_B1[bkt];
++        sum = (int32_t)NNUE_B1_RT(bkt);
+         for (j = 0; j < NNUE_H2; j++) {
+             uint32_t vu = (uint32_t)acc_us[j];
+             int16_t lo = (int16_t)vu;
+@@ -752,7 +809,7 @@ Score nnue_eval_board(const Board *b)
+         const int16_t (*lut_u)[64] = &g_nnue_lut[bkt][0];
+         const int16_t (*lut_t)[64] = &g_nnue_lut[bkt][NNUE_H];
+         int j;
+-        sum = (int32_t)NNUE_B1[bkt];
++        sum = (int32_t)NNUE_B1_RT(bkt);
+         for (j = 0; j < NNUE_H2; j++) {
+             uint32_t vu = (uint32_t)acc_us[j];
+             int16_t lo = (int16_t)vu;
+diff --git a/heracles/engine/nnue.h b/heracles/engine/nnue.h
+index cc5f833..cb302f7 100644
+--- a/heracles/engine/nnue.h
++++ b/heracles/engine/nnue.h
+@@ -32,4 +32,12 @@ void  nnue_init(void);
+ void  nnue_refresh_slot(const Board *b, NnueAcc *acc);
+ Score nnue_eval_board(const Board *b);
+ 
++#ifdef HERACLES_SWITCHBOARD
++/* Host-only: install an output head (w1: [8][96] in NNUE_W1 order, b1: [8]);
++ * NULL restores the compiled head. Returns a checksum of the installed head. */
++uint32_t nnue_set_head(const int16_t *w1, const int16_t *b1);
++uint32_t nnue_head_checksum(void);
++void     nnue_reset_acc(void);
++#endif
++
+ #endif /* HERACLES_NNUE_H */
+diff --git a/heracles/engine/search.c b/heracles/engine/search.c
+index ec3e17a..fef6db6 100644
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -97,11 +97,26 @@ AB_LINK const uint8_t NMP_BASE_R[32]    = {
+ AB_LINK SearchCtx g_ctx;
+ 
+ /* Re-checks of written-off ideas (docs/RECURSIVE_REVIEW.md Part 2); all off by default. */
++#ifdef HERACLES_SWITCHBOARD
++/* Host-only switchboard (heracles/review/measurement/method): each re-check
++ * idea is a runtime switch, so one build plays any combination. All off
++ * reproduces X01; one on reproduces that idea's own compile-time build. */
++uint32_t g_sw = 0;
++#define SW_IS(bit)      ((g_sw & (bit)) != 0u)
++#define RC_SPC_ON       SW_IS(SW_SPC)
++#define RC_LMRDS_ON     SW_IS(SW_LMRDS)
++#define RC_ALPHARED1_ON SW_IS(SW_ALPHARED1)
++#define RC_DRAW_SCORE   (SW_IS(SW_DRAW) ? (Score)((int)(node_count() & 2u) - 1) : (Score)0)
++#else
++#define RC_SPC_ON       1
++#define RC_LMRDS_ON     1
++#define RC_ALPHARED1_ON 1
+ #ifdef RC_DRAW
+ #define RC_DRAW_SCORE ((Score)((int)(node_count() & 2u) - 1))  /* EXP_DRAW: +-1 draw jitter */
+ #else
+ #define RC_DRAW_SCORE 0
+ #endif
++#endif
+ 
+ /* Precomputed LMR reduction table [depth 0..63][move_idx 0..63] */
+ AB_LINK uint8_t LMR_TBL[64][64];
+@@ -185,6 +200,21 @@ int search_tune_set(const char *name, int value)
+ #define TP(n, d) if (!strcmp(name, #n)) { tp_##n = value; search_tune_apply(); return 1; }
+ #include "tune_params.h"
+ #undef TP
++#ifdef HERACLES_SWITCHBOARD
++    {
++        static const struct { const char *name; uint32_t bit; } SW[] = {
++            { "SW_SPC", SW_SPC }, { "SW_LMRDS", SW_LMRDS },
++            { "SW_ALPHARED1", SW_ALPHARED1 }, { "SW_DRAW", SW_DRAW }
++        };
++        unsigned i;
++        for (i = 0; i < sizeof SW / sizeof SW[0]; i++) {
++            if (!strcmp(name, SW[i].name)) {
++                g_sw = value ? (g_sw | SW[i].bit) : (g_sw & ~SW[i].bit);
++                return 1;
++            }
++        }
++    }
++#endif
+     return 0;
+ }
+ #endif
+@@ -202,6 +232,15 @@ void search_clear_state(void)
+     g_ctx.last_move_score = SCORE_NONE;
+ }
+ 
++#ifdef HERACLES_SWITCHBOARD
++/* The per-game reset of recursive/control/host.c start_player(), for UCI. */
++void search_full_reset(void)
++{
++    memset(&g_ctx, 0, sizeof(g_ctx));
++    search_clear_state();
++}
++#endif
++
+ void search_alloc_time(uint32_t rem_ticks, uint32_t inc_ticks, int moves_to_go,
+                        uint32_t fixed_ticks, uint32_t *out_soft, uint32_t *out_hard)
+ {
+@@ -733,9 +772,9 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+         }
+     }
+ 
+-#ifdef RC_SPC
++#if defined(RC_SPC) || defined(HERACLES_SWITCHBOARD)
+     /* Re-check of EXP_SPC (small ProbCut via a shallower TT lower bound). */
+-    if (tte && !pv_node && (TT_FLAG(tte) == TT_LOWER || TT_FLAG(tte) == TT_EXACT) && tte->depth >= depth - 4 &&
++    if (RC_SPC_ON && tte && !pv_node && (TT_FLAG(tte) == TT_LOWER || TT_FLAG(tte) == TT_EXACT) && tte->depth >= depth - 4 &&
+         beta > -SCORE_MATE_IN_MAX && beta < SCORE_MATE_IN_MAX - 400) {
+         Score ts = tt_score_to_search(tte->score, ply);
+         if (ts < SCORE_MATE_IN_MAX && ts >= beta + 200) return (Score)(beta + 200);
+@@ -995,14 +1034,15 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+                         sc = (Score)(-via_gate(b, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, depth - 1 - R, child_chk, 1));
+ 
+                         if (R > 0 && sc > alpha && !g_ctx.stopped) {
+-#ifdef RC_LMRDS
++#if defined(RC_LMRDS) || defined(HERACLES_SWITCHBOARD)
++                            if (RC_LMRDS_ON) {
+                             /* Re-check of EXP_LMRDS: deeper/shallower re-search after a reduced fail-high. */
+                             sint nd = depth - 1 + ((sc > best_score + 40) ? 1 : 0) - ((sc < best_score + 5) ? 1 : 0);
+                             if (nd > depth - 1 - R)
+                                 sc = (Score)(-via_gate(b, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, nd, child_chk, 1));
+-#else
+-                            sc = (Score)(-via_gate(b, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, depth - 1, child_chk, 1));
++                            } else
+ #endif
++                            sc = (Score)(-via_gate(b, (Score)(-alpha - 1), (Score)(-alpha), ply + 1, depth - 1, child_chk, 1));
+                         }
+                         if (sc > alpha && sc < beta && !g_ctx.stopped) {
+                             sc = (Score)(-via_gate(b, (Score)(-beta), (Score)(-alpha), ply + 1, depth - 1, child_chk, 1));
+@@ -1052,9 +1092,9 @@ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth,
+                             }
+                             break;
+                         }
+-#ifdef RC_ALPHARED1
++#if defined(RC_ALPHARED1) || defined(HERACLES_SWITCHBOARD)
+                         /* Re-check of EXP_ALPHARED1: one ply less for siblings after alpha rises. */
+-                        if (ply > 0 && depth > 3 && depth < 12 && sc < SCORE_MATE_IN_MAX && sc > -SCORE_MATE_IN_MAX)
++                        if (RC_ALPHARED1_ON && ply > 0 && depth > 3 && depth < 12 && sc < SCORE_MATE_IN_MAX && sc > -SCORE_MATE_IN_MAX)
+                             depth -= 1;
+ #endif
+                     }
+diff --git a/heracles/engine/search.h b/heracles/engine/search.h
+index 10ce234..550c12f 100644
+--- a/heracles/engine/search.h
++++ b/heracles/engine/search.h
+@@ -38,4 +38,14 @@ void search_alloc_time(uint32_t rem_ticks, uint32_t inc_ticks, int moves_to_go,
+                        uint32_t fixed_ticks, uint32_t *out_soft, uint32_t *out_hard);
+ void search_go(Board *b, const SearchLimits *lim, SearchResult *res);
+ 
++#ifdef HERACLES_SWITCHBOARD
++/* Host-only runtime switches (UCI "setoption name SW_<NAME> value 0|1"). */
++#define SW_SPC       0x0001u
++#define SW_LMRDS     0x0002u
++#define SW_ALPHARED1 0x0004u
++#define SW_DRAW      0x0008u
++extern uint32_t g_sw;
++void search_full_reset(void);
++#endif
++
+ #endif /* HERACLES_SEARCH_H */
+diff --git a/heracles/engine/tt.c b/heracles/engine/tt.c
+index ecae147..5bff945 100644
+--- a/heracles/engine/tt.c
++++ b/heracles/engine/tt.c
+@@ -93,6 +93,15 @@ void tt_clear(void)
+     }
+ }
+ 
++#ifdef HERACLES_SWITCHBOARD
++/* As tt_init_buf() on the existing table: age 0 and empty (host.c per game). */
++void tt_reset(void)
++{
++    g_age = 0;
++    tt_clear();
++}
++#endif
++
+ void tt_new_age(void)
+ {
+ #ifdef __m68k__
+diff --git a/heracles/engine/tt.h b/heracles/engine/tt.h
+index e82507f..c78122e 100644
+--- a/heracles/engine/tt.h
++++ b/heracles/engine/tt.h
+@@ -54,4 +54,8 @@ static inline Score tt_score_to_search(Score s, int ply)
+ 
+ uint32_t tt_size_bytes(void);
+ 
++#ifdef HERACLES_SWITCHBOARD
++void tt_reset(void);
++#endif
++
+ #endif /* HERACLES_TT_H */
+diff --git a/heracles/engine/uci.c b/heracles/engine/uci.c
+index 1ffc402..e82ad55 100644
+--- a/heracles/engine/uci.c
++++ b/heracles/engine/uci.c
+@@ -18,6 +18,61 @@ static uint32_t host_ms(void)
+     return (uint32_t)(ts.tv_sec * 1000u + ts.tv_nsec / 1000000u);
+ }
+ 
++#ifdef HERACLES_SWITCHBOARD
++#ifndef HERACLES_TUNE
++#error "HERACLES_SWITCHBOARD needs HERACLES_TUNE (runtime search constants)"
++#endif
++#include "nnue.h"
++#include "nnue_config.h"
++
++/* setoption name HeadFile value PATH|default. PATH holds NNUE_N_BUCKETS lines
++ * of "B1 W1[0] ... W1[2H-1]" in NNUE_W1 order (descent heads[:, 0], heads[:, 1:]).
++ * The evaluation cache is cleared because cached scores belong to the old head. */
++static void load_head(const char *path)
++{
++    static int16_t w1[NNUE_N_BUCKETS * 2 * NNUE_H], b1[NNUE_N_BUCKETS];
++    uint32_t sum;
++    if (strcmp(path, "default") == 0) {
++        sum = nnue_set_head(NULL, NULL);
++    } else {
++        FILE *f = fopen(path, "r");
++        int b, n, ok = f != NULL;
++        long v;
++        for (b = 0; ok && b < NNUE_N_BUCKETS; b++) {
++            for (n = -1; ok && n < 2 * NNUE_H; n++) {
++                ok = fscanf(f, "%ld", &v) == 1 && v >= -32768 && v <= 32767;
++                if (ok && n < 0) b1[b] = (int16_t)v;
++                else if (ok) w1[b * (2 * NNUE_H) + n] = (int16_t)v;
++            }
++        }
++        if (ok && fscanf(f, "%ld", &v) == 1) ok = 0;   /* trailing numbers: wrong shape */
++        if (f) fclose(f);
++        if (!ok) {
++            printf("info string head error %s\n", path);
++            fflush(stdout);
++            return;
++        }
++        sum = nnue_set_head(w1, b1);
++    }
++    eval_cache_clear();
++    printf("info string head %08x\n", (unsigned)sum);
++    fflush(stdout);
++}
++
++static void sw_info(void)
++{
++#define TP(n, d) extern int tp_##n;
++#include "tune_params.h"
++#undef TP
++    printf("info string sw %08x head %08x", (unsigned)g_sw, (unsigned)nnue_head_checksum());
++#define TP(n, d) printf(" %s=%d", #n, tp_##n);
++#include "tune_params.h"
++#undef TP
++    printf("\n");
++    fflush(stdout);
++}
++#endif
++
+ static void uci_info_cb(int depth, Score score, uint32_t nodes,
+                         uint32_t elapsed_ms, HMove best_move)
+ {
+@@ -208,6 +263,12 @@ int main(int argc, char **argv)
+         } else if (strcmp(line, "isready") == 0) {
+             printf("readyok\n");
+             fflush(stdout);
++#ifdef HERACLES_SWITCHBOARD
++        } else if (strncmp(line, "setoption name HeadFile value ", 30) == 0) {
++            load_head(line + 30);
++        } else if (strcmp(line, "swinfo") == 0) {
++            sw_info();
++#endif
+ #ifdef HERACLES_TUNE
+         } else if (strncmp(line, "setoption name ", 15) == 0) {
+             /* setoption name <param> value <int>; unknown names are ignored */
+@@ -218,9 +279,18 @@ int main(int argc, char **argv)
+                 fflush(stdout);
+             }
+ #endif
++#ifdef HERACLES_SWITCHBOARD
++        } else if (strcmp(line, "ucinewgame") == 0) {
++            /* Full per-game reset, as recursive/control/host.c start_player(). */
++            tt_reset();
++            search_full_reset();
++            eval_cache_clear();
++            nnue_reset_acc();
++#else
+         } else if (strcmp(line, "ucinewgame") == 0) {
+             tt_clear();
+             search_clear_state();
++#endif
+         } else if (strncmp(line, "position", 8) == 0) {
+             char *p = line + 8;
+             char *mp;

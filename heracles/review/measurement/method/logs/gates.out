@@ -1,0 +1,16 @@
+CPU ceiling heracles-multi.slice: 20000 20000; pause 80C, resume 77C; logs/gates.tsv
+2026-12-19T18:04:16+13:00 58500 cooling
+2026-12-19T18:04:19+13:00 55500 running
+G0 all off: identical
+G1 SPC: identical
+G1 LMRDS: identical
+G1 ALPHARED1: identical
+G1 DRAW: identical
+G2 theta5000: identical
+G3 head X: identical
+G3 head G8: identical
+G3 head K90T8: identical
+G3 head G8K90T8: identical
+G4 D1 replay: 44 games, 5713 moves, all identical
+ALL GATES PASSED
+Finished: 103 readings, 3 paused; peak 70.1C

@@ -1,0 +1,170 @@
+P1-F2 budget 1321.0 s
+CPU ceiling heracles-multi.slice: 240000 20000; pause 80C, resume 77C; logs/P1-F1.tsv
+2026-12-19T21:56:00+13:00 76625 cooling
+2026-12-19T21:56:03+13:00 73000 running
+P1-F1: 1000 positions, 55 s
+P1-F1: 2000 positions, 110 s
+P1-F1: 3000 positions, 154 s
+P1-F1: 4000 positions, 200 s
+P1-F1: 5000 positions, 242 s
+P1-F1: 6000 positions, 287 s
+P1-F1: 7000 positions, 330 s
+P1-F1: 8000 positions, 375 s
+P1-F1: 9000 positions, 422 s
+P1-F1: 10000 positions, 465 s
+P1-F1: 11000 positions, 505 s
+P1-F1: 12000 positions, 546 s
+P1-F1: 13000 positions, 588 s
+P1-F1: 14000 positions, 630 s
+P1-F1: 15000 positions, 671 s
+P1-F1: 16000 positions, 716 s
+P1-F1: 17000 positions, 759 s
+P1-F1: 18000 positions, 803 s
+P1-F1: 19000 positions, 847 s
+P1-F1: 19931 positions within 885 s
+Finished: 884 readings, 3 paused; peak 76.6C
+CPU ceiling heracles-multi.slice: 240000 20000; pause 80C, resume 77C; logs/P1-F2.tsv
+2026-12-19T22:10:51+13:00 67250 cooling
+2026-12-19T22:10:54+13:00 62500 running
+P1-F2: 1000 positions, 51 s
+P1-F2: 2000 positions, 103 s
+P1-F2: 3000 positions, 156 s
+P1-F2: 4000 positions, 199 s
+P1-F2: 5000 positions, 238 s
+P1-F2: 6000 positions, 276 s
+P1-F2: 7000 positions, 315 s
+P1-F2: 8000 positions, 355 s
+P1-F2: 9000 positions, 394 s
+P1-F2: 10000 positions, 434 s
+P1-F2: 11000 positions, 473 s
+P1-F2: 12000 positions, 512 s
+P1-F2: 13000 positions, 552 s
+P1-F2: 14000 positions, 592 s
+P1-F2: 15000 positions, 631 s
+P1-F2: 16000 positions, 672 s
+P1-F2: 17000 positions, 716 s
+P1-F2: 18000 positions, 768 s
+P1-F2: 19000 positions, 820 s
+P1-F2: 20000 positions, 868 s
+P1-F2: 21000 positions, 919 s
+P1-F2: 22000 positions, 970 s
+P1-F2: 23000 positions, 1023 s
+P1-F2: 24000 positions, 1076 s
+P1-F2: 25000 positions, 1126 s
+P1-F2: 26000 positions, 1166 s
+P1-F2: 27000 positions, 1204 s
+P1-F2: 28000 positions, 1241 s
+P1-F2: 29000 positions, 1283 s
+P1-F2: 29937 positions within 1321.0 s
+Finished: 1317 readings, 3 paused; peak 75.1C
+{
+ "runs": {
+  "P1-F1": {
+   "positions": 19931,
+   "differ": 0.373,
+   "effects": {
+    "NODES": [
+     1.364,
+     0.515
+    ],
+    "G8": [
+     -0.592,
+     0.515
+    ],
+    "K90T8": [
+     0.854,
+     0.515
+    ],
+    "THETA": [
+     -0.528,
+     0.515
+    ],
+    "SPC": [
+     0.028,
+     0.515
+    ],
+    "DRAW": [
+     0.443,
+     0.515
+    ],
+    "ALPHARED1": [
+     0.177,
+     0.515
+    ],
+    "LMRDS": [
+     0.112,
+     0.515
+    ]
+   }
+  },
+  "P1-F2": {
+   "positions": 29937,
+   "differ": 0.389,
+   "effects": {
+    "SPC": [
+     0.968,
+     0.424
+    ],
+    "LMRDS": [
+     0.0,
+     0.424
+    ],
+    "ALPHARED1": [
+     1.115,
+     0.424
+    ],
+    "DRAW": [
+     0.477,
+     0.424
+    ],
+    "QSMC": [
+     -0.231,
+     0.424
+    ],
+    "CORR": [
+     0.518,
+     0.424
+    ],
+    "CONTH": [
+     0.987,
+     0.424
+    ],
+    "SE": [
+     -0.837,
+     0.424
+    ],
+    "R50": [
+     0.546,
+     0.424
+    ],
+    "HIND": [
+     0.607,
+     0.424
+    ],
+    "THREAT": [
+     0.34,
+     0.424
+    ]
+   }
+  }
+ },
+ "mse_proxy": 313.0953250792611,
+ "mse_16k": 88.10132344997719,
+ "survives": false,
+ "proxy_all": {
+  "pearson": 0.578,
+  "spearman": 0.421
+ },
+ "proxy_small": {
+  "pearson": 0.173,
+  "spearman": 0.137
+ },
+ "16k_all": {
+  "pearson": 0.934,
+  "spearman": 0.629
+ },
+ "16k_small": {
+  "pearson": 0.659,
+  "spearman": 0.38
+ }
+}

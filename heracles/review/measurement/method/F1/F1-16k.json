@@ -1,0 +1,8 @@
+{"name": "F1-16k", "nodes": 16384,
+ "factors": ["NODES", "G8", "K90T8", "THETA", "SPC", "DRAW", "ALPHARED1", "LMRDS"],
+ "lines": [20000, 24000], "seed": 20261219, "workers": 12, "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+ "engine": "/home/corban/heracles-method/heracles/build/F1/heracles_switch",
+ "engine_sha256": "1dd8cffa8c0e96b9e81931736bcd4cb72045c045ef975dd8e5a66e4937356e93",
+ "head_checksums": {"X": "6f3e1f9b", "G8": "fd919989", "K90T8": "ea9289ea", "G8K90T8": "14723470"},
+ "theta_sha256": "51c6f23399635b9f427d9baa1dd63b89f2f9f890cc01d929bfa4cae58b04e250",
+ "plan": "plan.md"}

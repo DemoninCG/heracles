@@ -1,0 +1,82 @@
+{
+ "passed": true,
+ "guard": "guard.py",
+ "switch_sha256": "d2a93a8a1e60ab7c44d1cd923f6a331a542e69095aaef6ff2c17bd7f954497a3",
+ "head_checksums": {
+  "X": "6f3e1f9b",
+  "G8": "fd919989",
+  "K90T8": "ea9289ea",
+  "G8K90T8": "14723470",
+  "default": "6f3e1f9b"
+ },
+ "seconds": 355,
+ "results": [
+  {
+   "gate": "G0 all off",
+   "identical": true,
+   "searches": 199,
+   "first_difference": null
+  },
+  {
+   "gate": "G1 SPC",
+   "identical": true,
+   "searches": 199,
+   "first_difference": null
+  },
+  {
+   "gate": "G1 LMRDS",
+   "identical": true,
+   "searches": 199,
+   "first_difference": null
+  },
+  {
+   "gate": "G1 ALPHARED1",
+   "identical": true,
+   "searches": 199,
+   "first_difference": null
+  },
+  {
+   "gate": "G1 DRAW",
+   "identical": true,
+   "searches": 199,
+   "first_difference": null
+  },
+  {
+   "gate": "G2 theta5000",
+   "identical": true,
+   "searches": 199,
+   "first_difference": null
+  },
+  {
+   "gate": "G3 head X",
+   "identical": true,
+   "searches": 199,
+   "first_difference": null
+  },
+  {
+   "gate": "G3 head G8",
+   "identical": true,
+   "searches": 199,
+   "first_difference": null
+  },
+  {
+   "gate": "G3 head K90T8",
+   "identical": true,
+   "searches": 199,
+   "first_difference": null
+  },
+  {
+   "gate": "G3 head G8K90T8",
+   "identical": true,
+   "searches": 199,
+   "first_difference": null
+  },
+  {
+   "gate": "G4",
+   "identical": true,
+   "games": 44,
+   "moves": 5713,
+   "first_difference": null
+  }
+ ]
+}

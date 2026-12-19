@@ -1,0 +1,38 @@
+CPU cap 100% shared; pause 80C, resume 77C; /home/corban/heracles/heracles/build/recursive/thermal/heracles-recursive-job-1637609.scope.tsv
+2026-12-19T18:17:25+13:00	67250	cooling
+2026-12-19T18:17:28+13:00	68250	running
+heracles-recursive-job-1637609.scope: individual cpu.max = 12000 20000
+G0 all off: identical
+G1 SPC: identical
+G1 LMRDS: identical
+G1 ALPHARED1: identical
+G1 DRAW: identical
+G2 theta5000: identical
+G3 head X: identical
+G3 head G8: identical
+G3 head K90T8: identical
+G3 head G8K90T8: identical
+G4 D1 replay: 44 games, 5713 moves, all identical
+ALL GATES PASSED
+Finished: 359 readings; peak 75.0C
+CPU cap 100% shared; pause 80C, resume 77C; /home/corban/heracles/heracles/build/recursive/thermal/heracles-recursive-job-1637606.scope.tsv
+2026-12-19T18:23:25+13:00	66000	cooling
+2026-12-19T18:23:28+13:00	65625	running
+heracles-recursive-job-1637606.scope: individual cpu.max = 12000 20000
+S0 heracles_uci: identical
+S0 heracles_tune: identical
+S0 rc_SPC: identical
+S0 rc_LMRDS: identical
+S0 rc_ALPHARED1: identical
+S0 rc_DRAW: identical
+S1 QSMC: changed 198/199 searches, illegal 0
+S1 CORR: changed 198/199 searches, illegal 0
+S1 CONTH: changed 198/199 searches, illegal 0
+S1 SE: changed 198/199 searches, illegal 0
+S1 R50: changed 198/199 searches, illegal 0
+S1 HIND: changed 198/199 searches, illegal 0
+S1 THREAT: changed 198/199 searches, illegal 0
+S2 all eleven: illegal 0, changed 198
+S3 determinism with all eleven on: identical (320 plies)
+F2 GATES PASSED
+Finished: 167 readings; peak 79.1C

@@ -1,0 +1,32 @@
+{
+ "name": "P1-F1",
+ "experiment": "F1",
+ "nodes": 98304,
+ "factors": [
+  "NODES",
+  "G8",
+  "K90T8",
+  "THETA",
+  "SPC",
+  "DRAW",
+  "ALPHARED1",
+  "LMRDS"
+ ],
+ "seed": 20261221,
+ "budget_s": 885,
+ "workers": 12,
+ "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+ "engine": "/home/corban/heracles-method/heracles/build/F2/heracles_switch",
+ "engine_sha256": "d2a93a8a1e60ab7c44d1cd923f6a331a542e69095aaef6ff2c17bd7f954497a3",
+ "head_checksums": {
+  "X": "6f3e1f9b",
+  "G8": "fd919989",
+  "K90T8": "ea9289ea",
+  "G8K90T8": "14723470"
+ },
+ "theta_sha256": "51c6f23399635b9f427d9baa1dd63b89f2f9f890cc01d929bfa4cae58b04e250",
+ "sf": "/home/corban/engines/stockfish/stockfish/stockfish-linux-x86-64-universal",
+ "sf_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+ "sf_nodes": 100000,
+ "plan": "plan.md"
+}

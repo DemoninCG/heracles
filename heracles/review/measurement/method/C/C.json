@@ -1,0 +1,50 @@
+{
+ "name": "C",
+ "nodes": 98304,
+ "factors": [
+  "K90T8",
+  "ALPHARED1",
+  "CORR",
+  "CONTH",
+  "SE"
+ ],
+ "why": {
+  "K90T8": [
+   "F1-98k +22.59 [+16.93, +28.25]"
+  ],
+  "ALPHARED1": [
+   "F1-98k +6.36 [+0.70, +12.01]",
+   "F2-98k +10.30 [+4.81, +15.80]"
+  ],
+  "CORR": [
+   "F2-98k +24.01 [+18.51, +29.50]"
+  ],
+  "CONTH": [
+   "F2-98k +18.61 [+13.11, +24.10]"
+  ],
+  "SE": [
+   "F2-98k +10.83 [+5.33, +16.32]"
+  ]
+ },
+ "lines": [
+  24000,
+  27000
+ ],
+ "max_pairs": 3000,
+ "elo0": 0.0,
+ "elo1": 5.0,
+ "alpha": 0.05,
+ "beta": 0.05,
+ "workers": 12,
+ "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+ "engine": "/home/corban/heracles-method/heracles/build/F2/heracles_switch",
+ "engine_sha256": "d2a93a8a1e60ab7c44d1cd923f6a331a542e69095aaef6ff2c17bd7f954497a3",
+ "head_checksums": {
+  "X": "6f3e1f9b",
+  "G8": "fd919989",
+  "K90T8": "ea9289ea",
+  "G8K90T8": "14723470"
+ },
+ "theta_sha256": "51c6f23399635b9f427d9baa1dd63b89f2f9f890cc01d929bfa4cae58b04e250",
+ "plan": "../F2/plan.md (decision 4)"
+}
