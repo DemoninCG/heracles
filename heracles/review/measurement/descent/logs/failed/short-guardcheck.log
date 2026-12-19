@@ -1,0 +1,20 @@
+CPU cap 100% shared; pause 80C, resume 77C; /home/corban/heracles/heracles/build/recursive/thermal/heracles-recursive-job-1527909.scope.tsv
+2026-12-19T08:12:59+13:00	49125	cooling
+2026-12-19T08:13:02+13:00	62000	running
+heracles-recursive-job-1527909.scope: individual cpu.max = 12000 20000
+Traceback (most recent call last):
+  File "/home/corban/heracles/heracles/review/measurement/descent/play.py", line 127, in <module>
+    run(sys.argv[1], Path(sys.argv[2]), Path(tmp), *sys.argv[3:])
+  File "/home/corban/heracles/heracles/review/measurement/descent/play.py", line 69, in run
+    guarded()
+  File "/home/corban/heracles/heracles/review/measurement/descent/play.py", line 64, in guarded
+    assert (cg/"cpu.max").read_text().split() == ["12000", "20000"], "run under guard.py"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/sys/fs/cgroup0::/user.slice/user-1000.slice/user@1000.service/heracles.slice/heracles-recursive.slice/heracles-recursive-job-1527909.scope/cpu.max'
+Finished: 4 readings; peak 62.0C

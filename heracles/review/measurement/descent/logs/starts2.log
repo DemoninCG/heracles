@@ -1,0 +1,23 @@
+CPU cap 100% shared; pause 80C, resume 77C; /home/corban/heracles/heracles/build/recursive/thermal/heracles-recursive-job-1525458.scope.tsv
+2026-12-19T08:02:39+13:00	62125	cooling
+2026-12-19T08:02:42+13:00	58000	running
+heracles-recursive-job-1525458.scope: individual cpu.max = 12000 20000
+unsupported variant: ZeroChess while parsing <Game at 0x7f458ff741d0 ('Osmak,Yuliia' vs. 'Golubev,M', '2026.11.17' at 'lichess.org INT')>
+unsupported variant: ZeroChess while parsing <Game at 0x7f458fd03710 ('Golubev,M' vs. 'Osmak,Yuliia', '2026.11.17' at 'lichess.org INT')>
+unsupported variant: ZeroChess while parsing <Game at 0x7f458ff2ce30 ('Osmak,Yuliia' vs. 'Golubev,M', '2026.11.17' at 'lichess.org INT')>
+unsupported variant: ZeroChess while parsing <Game at 0x7f458fd78800 ('Golubev,M' vs. 'Osmak,Yuliia', '2026.11.17' at 'lichess.org INT')>
+unsupported variant: ZeroChess while parsing <Game at 0x7f458fd33500 ('Osmak,Yuliia' vs. 'Golubev,M', '2026.11.17' at 'lichess.org INT')>
+unsupported variant: ZeroChess while parsing <Game at 0x7f45902f0b90 ('Golubev,M' vs. 'Osmak,Yuliia', '2026.11.17' at 'lichess.org INT')>
+unsupported variant: ZeroChess while parsing <Game at 0x7f458fd0e6f0 ('Osmak,Yuliia' vs. 'Golubev,M', '2026.11.17' at 'lichess.org INT')>
+unsupported variant: ZeroChess while parsing <Game at 0x7f458fdec920 ('Golubev,M' vs. 'Osmak,Yuliia', '2026.11.17' at 'lichess.org INT')>
+unsupported variant: ZeroChess while parsing <Game at 0x7f458ff78740 ('Golubev,M' vs. 'Nielsen,PH', '2026.12.11' at 'lichess.org INT')>
+unsupported variant: ZeroChess while parsing <Game at 0x7f458f819520 ('Nielsen,PH' vs. 'Golubev,M', '2026.12.11' at 'lichess.org INT')>
+unsupported variant: ZeroChess while parsing <Game at 0x7f458f81ba10 ('Golubev,M' vs. 'Nielsen,PH', '2026.12.11' at 'lichess.org INT')>
+unsupported variant: ZeroChess while parsing <Game at 0x7f458ff44620 ('Nielsen,PH' vs. 'Golubev,M', '2026.12.11' at 'lichess.org INT')>
+unsupported variant: ZeroChess while parsing <Game at 0x7f458ff56e40 ('Golubev,M' vs. 'Nielsen,PH', '2026.12.11' at 'lichess.org INT')>
+unsupported variant: ZeroChess while parsing <Game at 0x7f458fb850a0 ('Nielsen,PH' vs. 'Golubev,M', '2026.12.11' at 'lichess.org INT')>
+unsupported variant: ZeroChess while parsing <Game at 0x7f458f876780 ('Golubev,M' vs. 'Nielsen,PH', '2026.12.11' at 'lichess.org INT')>
+unsupported variant: ZeroChess while parsing <Game at 0x7f458fde7a40 ('Golubev,M' vs. 'Nielsen,PH', '2026.12.11' at 'lichess.org INT')>
+usable 1400 of 119275
+starts.json.gz 22056a9a4f05060f3b3e11738960a71b01c873ef0f76554f69026524497840b9
+Finished: 604 readings; peak 76.1C

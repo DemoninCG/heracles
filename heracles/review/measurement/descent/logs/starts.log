@@ -1,0 +1,13 @@
+CPU cap 100% shared; pause 80C, resume 77C; /home/corban/heracles/heracles/build/recursive/thermal/heracles-recursive-job-1504651.scope.tsv
+2026-12-19T06:11:20+13:00	64875	cooling
+2026-12-19T06:11:23+13:00	61000	running
+heracles-recursive-job-1504651.scope: individual cpu.max = 12000 20000
+illegal san: 'O-O' in rnbqkbnr/pppppppp/8/8/8/4P3/PPPP1PPP/RNBQKBNR b KQkq - 0 1 while parsing <Game at 0x7fac4a154ec0 ('?' vs. '?', '????.??.??' at '?')>
+Traceback (most recent call last):
+  File "/home/corban/heracles/heracles/review/measurement/descent/starts.py", line 55, in <module>
+    main(Path(sys.argv[1]), int(sys.argv[2]))
+  File "/home/corban/heracles/heracles/review/measurement/descent/starts.py", line 46, in main
+    assert len(new) == count and len(used) == 23013 + 3*(starts05.N + count)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Finished: 1270 readings; peak 70.8C

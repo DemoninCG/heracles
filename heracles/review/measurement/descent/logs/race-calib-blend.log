@@ -1,0 +1,12 @@
+CPU cap 100% shared; pause 80C, resume 77C; /home/corban/heracles/heracles/build/recursive/thermal/heracles-recursive-job-1539681.scope.tsv
+2026-12-19T09:07:41+13:00	62125	cooling
+2026-12-19T09:07:44+13:00	65500	running
+heracles-recursive-job-1539681.scope: individual cpu.max = 12000 20000
+blend 5.599971513991477 {'16384': 16, 'sf': 16, 'pat': 16}
+forecast-calib-blend.json.gz 0ee4b90722efa642f4cfcaca99edb518ed8e9683a543701ee567156ad8069124
+K80 +0.14591 ± 0.11236 (SE)
+K90 +0.11342 ± 0.11490 (SE)
+K90T8 +0.17279 ± 0.11955 (SE)
+T16 +0.00250 ± 0.13294 (SE)
+T8 +0.13138 ± 0.11183 (SE)
+Finished: 39 readings; peak 66.1C

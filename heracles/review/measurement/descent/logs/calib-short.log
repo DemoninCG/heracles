@@ -1,0 +1,23 @@
+CPU cap 100% shared; pause 80C, resume 77C; /home/corban/heracles/heracles/build/recursive/thermal/heracles-recursive-job-1531503.scope.tsv
+2026-12-19T08:28:56+13:00	66000	cooling
+2026-12-19T08:28:59+13:00	61375	running
+heracles-recursive-job-1531503.scope: individual cpu.max = 12000 20000
+calib-short checks passed; preparation 27.5 s
+calib-short 25 families 44 s
+calib-short 50 families 88 s
+calib-short 75 families 132 s
+calib-short 100 families 177 s
+calib-short 125 families 221 s
+calib-short 150 families 266 s
+calib-short 175 families 310 s
+calib-short 200 families 357 s
+calib-short 225 families 403 s
+calib-short 250 families 447 s
+calib-short 275 families 491 s
+calib-short 300 families 536 s
+calib-short 325 families 581 s
+calib-short 350 families 628 s
+calib-short 375 families 671 s
+calib-short 400 families 716 s
+calib-short game seconds 716 endings {'CHECKMATE': 3065, 'THREEFOLD_REPETITION': 614, 'INSUFFICIENT_MATERIAL': 216, 'FIFTY_MOVES': 80, 'STALEMATE': 24, 'CAP': 1}
+Finished: 753 readings; peak 72.4C
