@@ -1,5 +1,8 @@
 # Max Plus — Future Performance & Architecture Experiments
 
+> For project-wide proposals, see [Future Ideas](FUTURE_IDEAS.md).
+> For past trials and their outcomes, see [Tried Ideas](TRIED_IDEAS.md).
+
 This document captures concrete, profile-grounded ideas for pushing **Max Plus** (the thin headless Macintosh Plus 4 MB emulator built in Part 1 for **Heracles**) even further beyond its current verified baseline (**~2,214× compute / ~2,254× idle** at strict Tier 1; **~3,084× compute / ~10,171× idle** single-core and **~16,692× compute / ~47,519× idle** across 6 cores with `--fast`).
 
 ---

@@ -69,3 +69,5 @@ python3 tests/check_cm2000_accuracy.py --extra "fast:--fast"
 * [`docs/PERFORMANCE_AND_ACCURACY.md`](docs/PERFORMANCE_AND_ACCURACY.md) — Ultimate goal derivation, Tier 1 (exact) vs. Tier 2 (relaxed/calibrated) accuracy modes, and verification gates.
 * [`docs/ROADMAP.md`](docs/ROADMAP.md) — Phased implementation plan from bootable exact oracle to peak JIT performance.
 * [`docs/FUTURE_EXPERIMENTS.md`](docs/FUTURE_EXPERIMENTS.md) — Ideas for potential future Max Plus performance and architecture experiments.
+* [`docs/FUTURE_IDEAS.md`](docs/FUTURE_IDEAS.md) — Tracker for promising project-wide ideas.
+* [`docs/TRIED_IDEAS.md`](docs/TRIED_IDEAS.md) — Experiment record for Heracles and Max Plus, including failures and inconclusive results.
