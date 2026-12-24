@@ -1,0 +1,630 @@
+year,event,rank,machine,round,machine_color,result,opponent_rank,event_name,fide_id,list_name,january_fide,ss64_event_elo
+1995,Bad Godesberg,,Fritz 3,1,,D,,,11600039,"Kengis, Edvins g",2575,
+1995,Bad Godesberg,,Fritz 3,2,,L,,,4617347,"Slobodjan, Roman m",2465,
+1995,Bad Godesberg,,Fritz 3,3,,L,,,4601459,"Kertesz, Alfred m",2365,
+1995,Bad Godesberg,,Fritz 3,4,,W,,,4101731,"Piskov, Yury g",2540,
+1995,Bad Godesberg,,Fritz 3,5,,D,,,4602854,"Wintzer, Joachim f",2335,
+1995,Bad Godesberg,,Fritz 3,6,,D,,,4612396,"Maiwald, Jens-Uwe m",2455,
+1995,Bad Godesberg,,Fritz 3,7,,D,,,4600215,"Podzielny, Karl-Heinz m",2455,
+1995,Bad Godesberg,,Fritz 3,8,,D,,,4100484,"Glek, Igor V. g",2600,
+1995,Bad Godesberg,,Fritz 3,9,,W,,,4601289,"Heinbuch, Detlef m",2355,
+1995,Bad Godesberg,,Fritz 3,10,,D,,,4610717,"Grimm, Sascha",2315,
+1995,Bad Godesberg,,Fritz 3,11,,D,,,12800040,"Kveinys, Aloyzas g",2525,
+1997,Ottawa,,HIARCS 6,1,,W,,,2600102,"Hergott, Deen m",2390,
+1997,Ottawa,,HIARCS 6,2,,D,,,2600102,"Hergott, Deen m",2390,
+1997,Ottawa,,HIARCS 6,3,,W,,,2600102,"Hergott, Deen m",2390,
+1997,Ottawa,,HIARCS 6,4,,D,,,2600102,"Hergott, Deen m",2390,
+1997,Ottawa,,HIARCS 6,5,,L,,,2600102,"Hergott, Deen m",2390,
+1997,Ottawa,,HIARCS 6,6,,W,,,2600102,"Hergott, Deen m",2390,
+1997,Efimov,,MChess Pro 6,1,,L,,,806404,"Efimov, Igor g",2530,
+1997,Efimov,,MChess Pro 6,2,,D,,,806404,"Efimov, Igor g",2530,
+1997,Efimov,,MChess Pro 6,3,,D,,,806404,"Efimov, Igor g",2530,
+1997,Efimov,,MChess Pro 6,4,,D,,,806404,"Efimov, Igor g",2530,
+1997,Efimov,,MChess Pro 6,5,,W,,,806404,"Efimov, Igor g",2530,
+1997,Efimov,,MChess Pro 6,6,,W,,,806404,"Efimov, Igor g",2530,
+1996,Philadelphia,,Deep Blue,1,,W,,,4100018,"Kasparov, Garry g",2775,
+1996,Philadelphia,,Deep Blue,2,,L,,,4100018,"Kasparov, Garry g",2775,
+1996,Philadelphia,,Deep Blue,3,,D,,,4100018,"Kasparov, Garry g",2775,
+1996,Philadelphia,,Deep Blue,4,,D,,,4100018,"Kasparov, Garry g",2775,
+1996,Philadelphia,,Deep Blue,5,,L,,,4100018,"Kasparov, Garry g",2775,
+1996,Philadelphia,,Deep Blue,6,,L,,,4100018,"Kasparov, Garry g",2775,
+1996,AEGON,5,QUEST,1,w,W,46,"Loewenthal,G",,,,1982
+1996,AEGON,5,QUEST,2,b,W,76,Peng Zhaoqin,1004786,"Peng, Zhaoqin wg",2410,2410
+1996,AEGON,5,QUEST,3,w,W,18,"Bronstein,D",4101359,"Bronstein, David I. g",2455,2455
+1996,AEGON,5,QUEST,4,w,D,4,"Speelman,J",400033,"Speelman, Jonathan S. g",2625,2625
+1996,AEGON,5,QUEST,5,b,D,8,"Cifuentes Parada,R",1002635,"Cifuentes Parada, Roberto g",2490,2490
+1996,AEGON,5,QUEST,6,w,D,2,"Van der Wiel,J",1000020,"Van der Wiel, John T. H. g",2535,2535
+1996,AEGON,11,NOW,1,w,W,95,"De Kleynen,H",,,,1797
+1996,AEGON,11,NOW,2,b,D,16,"Kosashvili,Y",2800080,"Kosashvili, Yona g",2580,2580
+1996,AEGON,11,NOW,3,b,W,48,"Bierenbroodspot,P",1001019,"Bierenbroodspot, Paul f",2310,2233
+1996,AEGON,11,NOW,4,w,L,2,"Van der Wiel,J",1000020,"Van der Wiel, John T. H. g",2535,2535
+1996,AEGON,11,NOW,5,b,W,75,"Hoving,Mi",,,,2048
+1996,AEGON,11,NOW,6,w,W,8,"Cifuentes Parada,R",1002635,"Cifuentes Parada, Roberto g",2490,2490
+1996,AEGON,12,NIMZO,1,b,W,78,"Hajenius,W",201138,"Hajenius, Willem",2055,1974
+1996,AEGON,12,NIMZO,2,w,D,57,"Polgar,S",700231,"Polgar, Zsofia wg",2495,2495
+1996,AEGON,12,NIMZO,3,b,W,59,"Boersma,P",1000411,"Boersma, Paulus A. m",2355,2355
+1996,AEGON,12,NIMZO,4,b,L,1,"Seirawan,Y",2000032,"Seirawan, Yasser g",2630,2630
+1996,AEGON,12,NIMZO,5,w,W,81,"Loeffler,S",4603257,"Loeffler, Stefan m",2415,2415
+1996,AEGON,12,NIMZO,6,w,W,16,"Kosashvili,Y",2800080,"Kosashvili, Yona g",2580,2580
+1996,AEGON,13,REBEL 7,1,w,W,62,"De Waard,J",,,,2025
+1996,AEGON,13,REBEL 7,2,b,W,49,"Van den Berg,Ad",,,,2233
+1996,AEGON,13,REBEL 7,3,w,L,7,"Hartoch,R",1000420,"Hartoch, Robert G. m",2295,2295
+1996,AEGON,13,REBEL 7,4,w,W,75,"Hoving,Mi",,,,2048
+1996,AEGON,13,REBEL 7,5,b,D,46,"Loewenthal,G",,,,1982
+1996,AEGON,13,REBEL 7,6,w,W,45,"Steinwender,Di",,,,1850
+1996,AEGON,14,CAPTURE,1,w,L,16,"Kosashvili,Y",2800080,"Kosashvili, Yona g",2580,2580
+1996,AEGON,14,CAPTURE,2,w,W,78,"Hajenius,W",201138,"Hajenius, Willem",2055,1974
+1996,AEGON,14,CAPTURE,3,b,D,73,"Arnoldus,He",,,,2010
+1996,AEGON,14,CAPTURE,4,b,W,77,"Maliangkay,H",,,,2027
+1996,AEGON,14,CAPTURE,5,w,W,33,"Ludden,GJ",,,,2195
+1996,AEGON,14,CAPTURE,6,w,W,46,"Loewenthal,G",,,,1982
+1996,AEGON,15,REBEL AEGON,1,w,W,88,"Bouwman,CV",1001710,"Vreeken, Corry wh",2125,2130
+1996,AEGON,15,REBEL AEGON,2,b,W,61,"Van der Wal,J",1003321,"Van der Wal, Jannes f",2250,2150
+1996,AEGON,15,REBEL AEGON,3,b,D,3,"Vaganian,R",13300016,"Vaganian, Rafael A. g",2615,2615
+1996,AEGON,15,REBEL AEGON,4,w,W,10,"Christiansen,L",2000059,"Christiansen, Larry M. g",2580,2580
+1996,AEGON,15,REBEL AEGON,5,b,L,2,"Van der Wiel,J",1000020,"Van der Wiel, John T. H. g",2535,2535
+1996,AEGON,15,REBEL AEGON,6,w,D,6,"Hoeksema,E",1000454,"Hoeksema, Hendrik Pieter m",2405,2410
+1996,AEGON,17,THE KING,1,b,W,38,"Wolthuis,Wi",,,,2130
+1996,AEGON,17,THE KING,2,w,L,6,"Hoeksema,E",1000454,"Hoeksema, Hendrik Pieter m",2405,2410
+1996,AEGON,17,THE KING,3,b,W,82,"Munninghoff,Al",,,,1929
+1996,AEGON,17,THE KING,4,b,D,20,"Kuyf,Ni",,,,2261
+1996,AEGON,17,THE KING,5,w,W,47,"Legemaat,G",1004743,"Legemaat, Gert",2235,2187
+1996,AEGON,17,THE KING,6,w,D,4,"Speelman,J",400033,"Speelman, Jonathan S. g",2625,2625
+1996,AEGON,19,KALLISTO,1,w,W,80,"Jongsma,L",,,,1960
+1996,AEGON,19,KALLISTO,2,w,D,20,"Kuyf,Ni",,,,2261
+1996,AEGON,19,KALLISTO,3,b,D,47,"Legemaat,G",1004743,"Legemaat, Gert",2235,2187
+1996,AEGON,19,KALLISTO,4,b,W,58,"Lindner,JJ",,,,2185
+1996,AEGON,19,KALLISTO,5,w,D,7,"Hartoch,R",1000420,"Hartoch, Robert G. m",2295,2295
+1996,AEGON,19,KALLISTO,6,b,D,18,"Bronstein,D",4101359,"Bronstein, David I. g",2455,2455
+1996,AEGON,21,WCHESS,1,b,D,73,"Arnoldus,He",,,,2010
+1996,AEGON,21,WCHESS,2,w,W,74,"Van Wermeskerken,P",,,,1990
+1996,AEGON,21,WCHESS,3,b,W,64,"Blokhuis,J",,,,1934
+1996,AEGON,21,WCHESS,4,b,D,7,"Hartoch,R",1000420,"Hartoch, Robert G. m",2295,2295
+1996,AEGON,21,WCHESS,5,w,L,9,"Ligterink,G",1000179,"Ligterink, Gert m",2450,2450
+1996,AEGON,21,WCHESS,6,w,W,59,"Boersma,P",1000411,"Boersma, Paulus A. m",2355,2355
+1996,AEGON,22,ZARKOV,1,b,W,96,"Vromans,Ni",,,,1863
+1996,AEGON,22,ZARKOV,2,w,D,10,"Christiansen,L",2000059,"Christiansen, Larry M. g",2580,2580
+1996,AEGON,22,ZARKOV,3,b,W,57,"Polgar,S",700231,"Polgar, Zsofia wg",2495,2495
+1996,AEGON,22,ZARKOV,4,w,L,8,"Cifuentes Parada,R",1002635,"Cifuentes Parada, Roberto g",2490,2490
+1996,AEGON,22,ZARKOV,5,b,D,45,"Steinwender,Di",,,,1850
+1996,AEGON,22,ZARKOV,6,w,W,67,"Ree,H",1000098,"Ree, Hans g",2440,2440
+1996,AEGON,23,MCHESS PRO,1,b,W,77,"Maliangkay,H",,,,2027
+1996,AEGON,23,MCHESS PRO,2,w,L,32,"De Boer,GJ",1000233,"De Boer, Gert-Jan m",2445,2421
+1996,AEGON,23,MCHESS PRO,3,b,W,80,"Jongsma,L",,,,1960
+1996,AEGON,23,MCHESS PRO,4,w,W,59,"Boersma,P",1000411,"Boersma, Paulus A. m",2355,2355
+1996,AEGON,23,MCHESS PRO,5,b,L,4,"Speelman,J",400033,"Speelman, Jonathan S. g",2625,2625
+1996,AEGON,23,MCHESS PRO,6,w,W,60,"Perez Garcia,H",1002155,"Perez Garcia, Hebert",2200,2240
+1996,AEGON,24,TASC R30,1,b,W,89,"Geertsema,Pi",,,,1936
+1996,AEGON,24,TASC R30,2,w,L,2,"Van der Wiel,J",1000020,"Van der Wiel, John T. H. g",2535,2535
+1996,AEGON,24,TASC R30,3,b,W,79,"Bakker,Pi",,,,2225
+1996,AEGON,24,TASC R30,4,w,L,9,"Ligterink,G",1000179,"Ligterink, Gert m",2450,2450
+1996,AEGON,24,TASC R30,5,b,W,88,"Bouwman,CV",1001710,"Vreeken, Corry wh",2125,2130
+1996,AEGON,24,TASC R30,6,w,W,61,"Van der Wal,J",1003321,"Van der Wal, Jannes f",2250,2150
+1996,AEGON,25,MEPHISTO GENIUS,1,w,W,94,"Oranje,Ri",,,,2007
+1996,AEGON,25,MEPHISTO GENIUS,2,b,L,18,"Bronstein,D",4101359,"Bronstein, David I. g",2455,2455
+1996,AEGON,25,MEPHISTO GENIUS,3,w,D,45,"Steinwender,Di",,,,1850
+1996,AEGON,25,MEPHISTO GENIUS,4,w,W,82,"Munninghoff,Al",,,,1929
+1996,AEGON,25,MEPHISTO GENIUS,5,b,W,73,"Arnoldus,He",,,,2010
+1996,AEGON,25,MEPHISTO GENIUS,6,b,D,7,"Hartoch,R",1000420,"Hartoch, Robert G. m",2295,2295
+1996,AEGON,26,HIARCS,1,w,D,58,"Lindner,JJ",,,,2185
+1996,AEGON,26,HIARCS,2,b,W,95,"De Kleynen,H",,,,1797
+1996,AEGON,26,HIARCS,3,w,L,1,"Seirawan,Y",2000032,"Seirawan, Yasser g",2630,2630
+1996,AEGON,26,HIARCS,4,b,D,79,"Bakker,Pi",,,,2225
+1996,AEGON,26,HIARCS,5,b,W,62,"De Waard,J",,,,2025
+1996,AEGON,26,HIARCS,6,w,W,57,"Polgar,S",700231,"Polgar, Zsofia wg",2495,2495
+1996,AEGON,27,DIEP,1,b,W,79,"Bakker,Pi",,,,2225
+1996,AEGON,27,DIEP,2,w,L,3,"Vaganian,R",13300016,"Vaganian, Rafael A. g",2615,2615
+1996,AEGON,27,DIEP,3,b,L,75,"Hoving,Mi",,,,2048
+1996,AEGON,27,DIEP,4,w,W,95,"De Kleynen,H",,,,1797
+1996,AEGON,27,DIEP,5,b,W,76,Peng Zhaoqin,1004786,"Peng, Zhaoqin wg",2410,2410
+1996,AEGON,27,DIEP,6,w,W,78,"Hajenius,W",201138,"Hajenius, Willem",2055,1974
+1996,AEGON,28,GENIUS,1,b,D,61,"Van der Wal,J",1003321,"Van der Wal, Jannes f",2250,2150
+1996,AEGON,28,GENIUS,2,b,L,80,"Jongsma,L",,,,1960
+1996,AEGON,28,GENIUS,3,b,D,74,"Van Wermeskerken,P",,,,1990
+1996,AEGON,28,GENIUS,4,w,W,94,"Oranje,Ri",,,,2007
+1996,AEGON,28,GENIUS,5,b,W,82,"Munninghoff,Al",,,,1929
+1996,AEGON,28,GENIUS,6,w,W,83,"Voorn,Ma",,,,2116
+1996,AEGON,29,FRITZ,1,w,W,75,"Hoving,Mi",,,,2048
+1996,AEGON,29,FRITZ,2,b,D,33,"Ludden,GJ",,,,2195
+1996,AEGON,29,FRITZ,3,w,W,20,"Kuyf,Ni",,,,2261
+1996,AEGON,29,FRITZ,4,b,W,32,"De Boer,GJ",1000233,"De Boer, Gert-Jan m",2445,2421
+1996,AEGON,29,FRITZ,5,w,L,1,"Seirawan,Y",2000032,"Seirawan, Yasser g",2630,2630
+1996,AEGON,29,FRITZ,6,b,L,10,"Christiansen,L",2000059,"Christiansen, Larry M. g",2580,2580
+1996,AEGON,30,CHESSICA,1,b,W,91,"Kieboom,B",,,,2020
+1996,AEGON,30,CHESSICA,2,w,W,9,"Ligterink,G",1000179,"Ligterink, Gert m",2450,2450
+1996,AEGON,30,CHESSICA,3,w,D,6,"Hoeksema,E",1000454,"Hoeksema, Hendrik Pieter m",2405,2410
+1996,AEGON,30,CHESSICA,4,b,L,3,"Vaganian,R",13300016,"Vaganian, Rafael A. g",2615,2615
+1996,AEGON,30,CHESSICA,5,b,L,10,"Christiansen,L",2000059,"Christiansen, Larry M. g",2580,2580
+1996,AEGON,30,CHESSICA,6,w,W,77,"Maliangkay,H",,,,2027
+1996,AEGON,31,SCHACH 3.0,1,w,W,45,"Steinwender,Di",,,,1850
+1996,AEGON,31,SCHACH 3.0,2,b,L,8,"Cifuentes Parada,R",1002635,"Cifuentes Parada, Roberto g",2490,2490
+1996,AEGON,31,SCHACH 3.0,3,w,W,38,"Wolthuis,Wi",,,,2130
+1996,AEGON,31,SCHACH 3.0,4,b,D,46,"Loewenthal,G",,,,1982
+1996,AEGON,31,SCHACH 3.0,5,w,W,32,"De Boer,GJ",1000233,"De Boer, Gert-Jan m",2445,2421
+1996,AEGON,31,SCHACH 3.0,6,b,L,9,"Ligterink,G",1000179,"Ligterink, Gert m",2450,2450
+1996,AEGON,34,ARTHUR,1,b,L,4,"Speelman,J",400033,"Speelman, Jonathan S. g",2625,2625
+1996,AEGON,34,ARTHUR,2,w,W,96,"Vromans,Ni",,,,1863
+1996,AEGON,34,ARTHUR,3,b,W,94,"Oranje,Ri",,,,2007
+1996,AEGON,34,ARTHUR,4,w,W,64,"Blokhuis,J",,,,1934
+1996,AEGON,34,ARTHUR,5,b,D,6,"Hoeksema,E",1000454,"Hoeksema, Hendrik Pieter m",2405,2410
+1996,AEGON,34,ARTHUR,6,w,L,3,"Vaganian,R",13300016,"Vaganian, Rafael A. g",2615,2615
+1996,AEGON,35,VIRTUAL CHESS,1,w,W,97,"Goudart,Ri",,,,2000
+1996,AEGON,35,VIRTUAL CHESS,2,b,W,60,"Perez Garcia,H",1002155,"Perez Garcia, Hebert",2200,2240
+1996,AEGON,35,VIRTUAL CHESS,3,b,L,4,"Speelman,J",400033,"Speelman, Jonathan S. g",2625,2625
+1996,AEGON,35,VIRTUAL CHESS,4,w,W,61,"Van der Wal,J",1003321,"Van der Wal, Jannes f",2250,2150
+1996,AEGON,35,VIRTUAL CHESS,5,w,D,18,"Bronstein,D",4101359,"Bronstein, David I. g",2455,2455
+1996,AEGON,35,VIRTUAL CHESS,6,b,L,20,"Kuyf,Ni",,,,2261
+1996,AEGON,36,DREI HIRN,1,w,W,83,"Voorn,Ma",,,,2116
+1996,AEGON,36,DREI HIRN,2,b,W,58,"Lindner,JJ",,,,2185
+1996,AEGON,36,DREI HIRN,3,w,D,32,"De Boer,GJ",1000233,"De Boer, Gert-Jan m",2445,2421
+1996,AEGON,36,DREI HIRN,4,b,L,6,"Hoeksema,E",1000454,"Hoeksema, Hendrik Pieter m",2405,2410
+1996,AEGON,36,DREI HIRN,5,w,D,57,"Polgar,S",700231,"Polgar, Zsofia wg",2495,2495
+1996,AEGON,36,DREI HIRN,6,b,D,49,"Van den Berg,Ad",,,,2233
+1996,AEGON,37,FRENCHESS,1,b,D,74,"Van Wermeskerken,P",,,,1990
+1996,AEGON,37,FRENCHESS,2,w,W,65,"Feist,Ma",,,,2110
+1996,AEGON,37,FRENCHESS,3,b,L,2,"Van der Wiel,J",1000020,"Van der Wiel, John T. H. g",2535,2535
+1996,AEGON,37,FRENCHESS,4,w,W,83,"Voorn,Ma",,,,2116
+1996,AEGON,37,FRENCHESS,5,b,L,20,"Kuyf,Ni",,,,2261
+1996,AEGON,37,FRENCHESS,6,w,W,81,"Loeffler,S",4603257,"Loeffler, Stefan m",2415,2415
+1996,AEGON,39,NIGHTMARE N,1,b,L,57,"Polgar,S",700231,"Polgar, Zsofia wg",2495,2495
+1996,AEGON,39,NIGHTMARE N,2,b,D,97,"Goudart,Ri",,,,2000
+1996,AEGON,39,NIGHTMARE N,3,w,W,76,Peng Zhaoqin,1004786,"Peng, Zhaoqin wg",2410,2410
+1996,AEGON,39,NIGHTMARE N,4,w,W,48,"Bierenbroodspot,P",1001019,"Bierenbroodspot, Paul f",2310,2233
+1996,AEGON,39,NIGHTMARE N,5,b,W,90,"Hoogendoorn,F",,,,1919
+1996,AEGON,39,NIGHTMARE N,6,b,L,1,"Seirawan,Y",2000032,"Seirawan, Yasser g",2630,2630
+1996,AEGON,40,DARK THOUGHT,1,b,D,65,"Feist,Ma",,,,2110
+1996,AEGON,40,DARK THOUGHT,2,w,D,73,"Arnoldus,He",,,,2010
+1996,AEGON,40,DARK THOUGHT,3,w,W,62,"De Waard,J",,,,2025
+1996,AEGON,40,DARK THOUGHT,4,b,L,18,"Bronstein,D",4101359,"Bronstein, David I. g",2455,2455
+1996,AEGON,40,DARK THOUGHT,5,w,D,58,"Lindner,JJ",,,,2185
+1996,AEGON,40,DARK THOUGHT,6,w,W,88,"Bouwman,CV",1001710,"Vreeken, Corry wh",2125,2130
+1996,AEGON,41,DOCTOR X,1,b,L,6,"Hoeksema,E",1000454,"Hoeksema, Hendrik Pieter m",2405,2410
+1996,AEGON,41,DOCTOR X,2,w,L,77,"Maliangkay,H",,,,2027
+1996,AEGON,41,DOCTOR X,3,b,W,78,"Hajenius,W",201138,"Hajenius, Willem",2055,1974
+1996,AEGON,41,DOCTOR X,4,b,D,49,"Van den Berg,Ad",,,,2233
+1996,AEGON,41,DOCTOR X,5,w,W,91,"Kieboom,B",,,,2020
+1996,AEGON,41,DOCTOR X,6,w,W,74,"Van Wermeskerken,P",,,,1990
+1996,AEGON,42,SAITEK BRUTE FORCE,1,w,L,60,"Perez Garcia,H",1002155,"Perez Garcia, Hebert",2200,2240
+1996,AEGON,42,SAITEK BRUTE FORCE,2,b,W,88,"Bouwman,CV",1001710,"Vreeken, Corry wh",2125,2130
+1996,AEGON,42,SAITEK BRUTE FORCE,3,w,W,49,"Van den Berg,Ad",,,,2233
+1996,AEGON,42,SAITEK BRUTE FORCE,4,b,L,33,"Ludden,GJ",,,,2195
+1996,AEGON,42,SAITEK BRUTE FORCE,5,w,D,74,"Van Wermeskerken,P",,,,1990
+1996,AEGON,42,SAITEK BRUTE FORCE,6,w,W,75,"Hoving,Mi",,,,2048
+1996,AEGON,43,NIGHTMARE D,1,b,D,47,"Legemaat,G",1004743,"Legemaat, Gert",2235,2187
+1996,AEGON,43,NIGHTMARE D,2,b,L,64,"Blokhuis,J",,,,1934
+1996,AEGON,43,NIGHTMARE D,3,w,W,97,"Goudart,Ri",,,,2000
+1996,AEGON,43,NIGHTMARE D,4,b,D,88,"Bouwman,CV",1001710,"Vreeken, Corry wh",2125,2130
+1996,AEGON,43,NIGHTMARE D,5,w,D,65,"Feist,Ma",,,,2110
+1996,AEGON,43,NIGHTMARE D,6,b,W,89,"Geertsema,Pi",,,,1936
+1996,AEGON,44,CHESS SYSTEM TAL,1,w,D,76,Peng Zhaoqin,1004786,"Peng, Zhaoqin wg",2410,2410
+1996,AEGON,44,CHESS SYSTEM TAL,2,b,D,94,"Oranje,Ri",,,,2007
+1996,AEGON,44,CHESS SYSTEM TAL,3,w,D,60,"Perez Garcia,H",1002155,"Perez Garcia, Hebert",2200,2240
+1996,AEGON,44,CHESS SYSTEM TAL,4,b,D,74,"Van Wermeskerken,P",,,,1990
+1996,AEGON,44,CHESS SYSTEM TAL,5,w,D,89,"Geertsema,Pi",,,,1936
+1996,AEGON,44,CHESS SYSTEM TAL,6,b,W,73,"Arnoldus,He",,,,2010
+1996,AEGON,50,COMET,1,w,W,81,"Loeffler,S",4603257,"Loeffler, Stefan m",2415,2415
+1996,AEGON,50,COMET,2,b,L,1,"Seirawan,Y",2000032,"Seirawan, Yasser g",2630,2630
+1996,AEGON,50,COMET,3,b,D,9,"Ligterink,G",1000179,"Ligterink, Gert m",2450,2450
+1996,AEGON,50,COMET,4,w,D,67,"Ree,H",1000098,"Ree, Hans g",2440,2440
+1996,AEGON,50,COMET,5,b,L,59,"Boersma,P",1000411,"Boersma, Paulus A. m",2355,2355
+1996,AEGON,50,COMET,6,w,W,90,"Hoogendoorn,F",,,,1919
+1996,AEGON,51,TURNING POINT,1,b,L,48,"Bierenbroodspot,P",1001019,"Bierenbroodspot, Paul f",2310,2233
+1996,AEGON,51,TURNING POINT,2,b,W,81,"Loeffler,S",4603257,"Loeffler, Stefan m",2415,2415
+1996,AEGON,51,TURNING POINT,3,w,W,83,"Voorn,Ma",,,,2116
+1996,AEGON,51,TURNING POINT,4,b,W,60,"Perez Garcia,H",1002155,"Perez Garcia, Hebert",2200,2240
+1996,AEGON,51,TURNING POINT,5,w,L,3,"Vaganian,R",13300016,"Vaganian, Rafael A. g",2615,2615
+1996,AEGON,51,TURNING POINT,6,w,L,38,"Wolthuis,Wi",,,,2130
+1996,AEGON,52,MEPHISTO BERLIN PRO,1,b,W,99,"Van der Giessen,A",,,,1810
+1996,AEGON,52,MEPHISTO BERLIN PRO,2,w,L,4,"Speelman,J",400033,"Speelman, Jonathan S. g",2625,2625
+1996,AEGON,52,MEPHISTO BERLIN PRO,3,b,W,89,"Geertsema,Pi",,,,1936
+1996,AEGON,52,MEPHISTO BERLIN PRO,4,w,W,47,"Legemaat,G",1004743,"Legemaat, Gert",2235,2187
+1996,AEGON,52,MEPHISTO BERLIN PRO,5,b,L,16,"Kosashvili,Y",2800080,"Kosashvili, Yona g",2580,2580
+1996,AEGON,52,MEPHISTO BERLIN PRO,6,w,L,33,"Ludden,GJ",,,,2195
+1996,AEGON,53,SHREDDER,1,w,W,82,"Munninghoff,Al",,,,1929
+1996,AEGON,53,SHREDDER,2,b,L,7,"Hartoch,R",1000420,"Hartoch, Robert G. m",2295,2295
+1996,AEGON,53,SHREDDER,3,w,W,77,"Maliangkay,H",,,,2027
+1996,AEGON,53,SHREDDER,4,b,L,45,"Steinwender,Di",,,,1850
+1996,AEGON,53,SHREDDER,5,w,D,48,"Bierenbroodspot,P",1001019,"Bierenbroodspot, Paul f",2310,2233
+1996,AEGON,53,SHREDDER,6,w,D,58,"Lindner,JJ",,,,2185
+1996,AEGON,54,CENTAUR,1,b,L,3,"Vaganian,R",13300016,"Vaganian, Rafael A. g",2615,2615
+1996,AEGON,54,CENTAUR,2,w,W,99,"Van der Giessen,A",,,,1810
+1996,AEGON,54,CENTAUR,3,b,W,90,"Hoogendoorn,F",,,,1919
+1996,AEGON,54,CENTAUR,4,w,L,16,"Kosashvili,Y",2800080,"Kosashvili, Yona g",2580,2580
+1996,AEGON,54,CENTAUR,5,w,W,79,"Bakker,Pi",,,,2225
+1996,AEGON,54,CENTAUR,6,b,L,32,"De Boer,GJ",1000233,"De Boer, Gert-Jan m",2445,2421
+1996,AEGON,55,ISICHESS,1,w,W,67,"Ree,H",1000098,"Ree, Hans g",2440,2440
+1996,AEGON,55,ISICHESS,2,w,D,59,"Boersma,P",1000411,"Boersma, Paulus A. m",2355,2355
+1996,AEGON,55,ISICHESS,3,b,L,8,"Cifuentes Parada,R",1002635,"Cifuentes Parada, Roberto g",2490,2490
+1996,AEGON,55,ISICHESS,4,b,L,81,"Loeffler,S",4603257,"Loeffler, Stefan m",2415,2415
+1996,AEGON,55,ISICHESS,5,w,W,80,"Jongsma,L",,,,1960
+1996,AEGON,55,ISICHESS,6,b,D,64,"Blokhuis,J",,,,1934
+1996,AEGON,56,CHEIRON,1,b,D,90,"Hoogendoorn,F",,,,1919
+1996,AEGON,56,CHEIRON,2,w,L,47,"Legemaat,G",1004743,"Legemaat, Gert",2235,2187
+1996,AEGON,56,CHEIRON,3,b,W,91,"Kieboom,B",,,,2020
+1996,AEGON,56,CHEIRON,4,w,D,57,"Polgar,S",700231,"Polgar, Zsofia wg",2495,2495
+1996,AEGON,56,CHEIRON,5,b,L,61,"Van der Wal,J",1003321,"Van der Wal, Jannes f",2250,2150
+1996,AEGON,56,CHEIRON,6,w,W,96,"Vromans,Ni",,,,1863
+1996,AEGON,63,DIOGENES,1,w,D,33,"Ludden,GJ",,,,2195
+1996,AEGON,63,DIOGENES,2,w,W,90,"Hoogendoorn,F",,,,1919
+1996,AEGON,63,DIOGENES,3,b,L,10,"Christiansen,L",2000059,"Christiansen, Larry M. g",2580,2580
+1996,AEGON,63,DIOGENES,4,b,D,38,"Wolthuis,Wi",,,,2130
+1996,AEGON,63,DIOGENES,5,w,D,64,"Blokhuis,J",,,,1934
+1996,AEGON,63,DIOGENES,6,b,L,47,"Legemaat,G",1004743,"Legemaat, Gert",2235,2187
+1996,AEGON,66,ANT,1,w,L,49,"Van den Berg,Ad",,,,2233
+1996,AEGON,66,ANT,2,b,W,67,"Ree,H",1000098,"Ree, Hans g",2440,2440
+1996,AEGON,66,ANT,3,w,D,33,"Ludden,GJ",,,,2195
+1996,AEGON,66,ANT,4,w,W,80,"Jongsma,L",,,,1960
+1996,AEGON,66,ANT,5,b,L,38,"Wolthuis,Wi",,,,2130
+1996,AEGON,66,ANT,6,b,L,48,"Bierenbroodspot,P",1001019,"Bierenbroodspot, Paul f",2310,2233
+1996,AEGON,68,MIRAGE,1,b,L,10,"Christiansen,L",2000059,"Christiansen, Larry M. g",2580,2580
+1996,AEGON,68,MIRAGE,2,w,D,89,"Geertsema,Pi",,,,1936
+1996,AEGON,68,MIRAGE,3,b,W,65,"Feist,Ma",,,,2110
+1996,AEGON,68,MIRAGE,4,w,D,62,"De Waard,J",,,,2025
+1996,AEGON,68,MIRAGE,5,b,L,60,"Perez Garcia,H",1002155,"Perez Garcia, Hebert",2200,2240
+1996,AEGON,68,MIRAGE,6,w,D,76,Peng Zhaoqin,1004786,"Peng, Zhaoqin wg",2410,2410
+1996,AEGON,69,HITECH,1,w,W,100,"Prins,H",,,,2016
+1996,AEGON,69,HITECH,2,w,D,48,"Bierenbroodspot,P",1001019,"Bierenbroodspot, Paul f",2310,2233
+1996,AEGON,69,HITECH,3,b,D,16,"Kosashvili,Y",2800080,"Kosashvili, Yona g",2580,2580
+1996,AEGON,69,HITECH,4,w,D,73,"Arnoldus,He",,,,2010
+1996,AEGON,69,HITECH,5,b,L,67,"Ree,H",1000098,"Ree, Hans g",2440,2440
+1996,AEGON,69,HITECH,6,b,L,65,"Feist,Ma",,,,2110
+1996,AEGON,70,HECTOR,1,w,L,1,"Seirawan,Y",2000032,"Seirawan, Yasser g",2630,2630
+1996,AEGON,70,HECTOR,2,b,L,82,"Munninghoff,Al",,,,1929
+1996,AEGON,70,HECTOR,3,w,W,99,"Van der Giessen,A",,,,1810
+1996,AEGON,70,HECTOR,4,b,D,91,"Kieboom,B",,,,2020
+1996,AEGON,70,HECTOR,5,w,L,78,"Hajenius,W",201138,"Hajenius, Willem",2055,1974
+1996,AEGON,70,HECTOR,6,b,W,100,"Prins,H",,,,2016
+1996,AEGON,71,NOVAG DIAMOND,1,b,L,9,"Ligterink,G",1000179,"Ligterink, Gert m",2450,2450
+1996,AEGON,71,NOVAG DIAMOND,2,w,D,91,"Kieboom,B",,,,2020
+1996,AEGON,71,NOVAG DIAMOND,3,w,L,58,"Lindner,JJ",,,,2185
+1996,AEGON,71,NOVAG DIAMOND,4,b,L,76,Peng Zhaoqin,1004786,"Peng, Zhaoqin wg",2410,2410
+1996,AEGON,71,NOVAG DIAMOND,5,w,W,99,"Van der Giessen,A",,,,1810
+1996,AEGON,71,NOVAG DIAMOND,6,b,W,94,"Oranje,Ri",,,,2007
+1996,AEGON,72,BREAK THROUGH II,1,b,L,32,"De Boer,GJ",1000233,"De Boer, Gert-Jan m",2445,2421
+1996,AEGON,72,BREAK THROUGH II,2,b,L,62,"De Waard,J",,,,2025
+1996,AEGON,72,BREAK THROUGH II,3,w,W,100,"Prins,H",,,,2016
+1996,AEGON,72,BREAK THROUGH II,4,w,L,90,"Hoogendoorn,F",,,,1919
+1996,AEGON,72,BREAK THROUGH II,5,b,W,95,"De Kleynen,H",,,,1797
+1996,AEGON,72,BREAK THROUGH II,6,w,D,79,"Bakker,Pi",,,,2225
+1996,AEGON,84,PANDIX,1,b,L,2,"Van der Wiel,J",1000020,"Van der Wiel, John T. H. g",2535,2535
+1996,AEGON,84,PANDIX,2,w,L,79,"Bakker,Pi",,,,2225
+1996,AEGON,84,PANDIX,3,b,D,96,"Vromans,Ni",,,,1863
+1996,AEGON,84,PANDIX,4,w,D,65,"Feist,Ma",,,,2110
+1996,AEGON,84,PANDIX,5,b,D,94,"Oranje,Ri",,,,2007
+1996,AEGON,84,PANDIX,6,w,D,91,"Kieboom,B",,,,2020
+1996,AEGON,85,SCHAAKMEESTER X,1,w,L,8,"Cifuentes Parada,R",1002635,"Cifuentes Parada, Roberto g",2490,2490
+1996,AEGON,85,SCHAAKMEESTER X,2,b,L,46,"Loewenthal,G",,,,1982
+1996,AEGON,85,SCHAAKMEESTER X,3,w,L,81,"Loeffler,S",4603257,"Loeffler, Stefan m",2415,2415
+1996,AEGON,85,SCHAAKMEESTER X,4,b,W,100,"Prins,H",,,,2016
+1996,AEGON,85,SCHAAKMEESTER X,5,w,W,96,"Vromans,Ni",,,,1863
+1996,AEGON,85,SCHAAKMEESTER X,6,b,L,62,"De Waard,J",,,,2025
+1996,AEGON,86,IMPAKT,1,w,L,7,"Hartoch,R",1000420,"Hartoch, Robert G. m",2295,2295
+1996,AEGON,86,IMPAKT,2,b,L,83,"Voorn,Ma",,,,2116
+1996,AEGON,86,IMPAKT,3,w,L,67,"Ree,H",1000098,"Ree, Hans g",2440,2440
+1996,AEGON,86,IMPAKT,4,b,D,99,"Van der Giessen,A",,,,1810
+1996,AEGON,86,IMPAKT,5,w,W,97,"Goudart,Ri",,,,2000
+1996,AEGON,86,IMPAKT,6,b,D,95,"De Kleynen,H",,,,1797
+1996,AEGON,87,BIONIC,1,b,L,59,"Boersma,P",1000411,"Boersma, Paulus A. m",2355,2355
+1996,AEGON,87,BIONIC,2,b,L,75,"Hoving,Mi",,,,2048
+1996,AEGON,87,BIONIC,3,w,D,95,"De Kleynen,H",,,,1797
+1996,AEGON,87,BIONIC,4,w,D,89,"Geertsema,Pi",,,,1936
+1996,AEGON,87,BIONIC,5,b,L,77,"Maliangkay,H",,,,2027
+1996,AEGON,87,BIONIC,6,b,W,99,"Van der Giessen,A",,,,1810
+1996,AEGON,92,DRAGON,1,w,D,64,"Blokhuis,J",,,,1934
+1996,AEGON,92,DRAGON,2,b,L,45,"Steinwender,Di",,,,1850
+1996,AEGON,92,DRAGON,3,w,L,61,"Van der Wal,J",1003321,"Van der Wal, Jannes f",2250,2150
+1996,AEGON,92,DRAGON,4,b,W,97,"Goudart,Ri",,,,2000
+1996,AEGON,92,DRAGON,5,w,L,49,"Van den Berg,Ad",,,,2233
+1996,AEGON,92,DRAGON,6,b,L,80,"Jongsma,L",,,,1960
+1996,AEGON,93,GOLDBAR,1,w,L,18,"Bronstein,D",4101359,"Bronstein, David I. g",2455,2455
+1996,AEGON,93,GOLDBAR,2,b,W,100,"Prins,H",,,,2016
+1996,AEGON,93,GOLDBAR,3,w,L,46,"Loewenthal,G",,,,1982
+1996,AEGON,93,GOLDBAR,4,b,D,96,"Vromans,Ni",,,,1863
+1996,AEGON,93,GOLDBAR,5,b,L,83,"Voorn,Ma",,,,2116
+1996,AEGON,93,GOLDBAR,6,w,L,82,"Munninghoff,Al",,,,1929
+1996,AEGON,98,ANANSE,1,b,L,20,"Kuyf,Ni",,,,2261
+1996,AEGON,98,ANANSE,2,w,L,38,"Wolthuis,Wi",,,,2130
+1996,AEGON,98,ANANSE,3,w,L,88,"Bouwman,CV",1001710,"Vreeken, Corry wh",2125,2130
+1996,AEGON,98,ANANSE,4,b,L,78,"Hajenius,W",201138,"Hajenius, Willem",2055,1974
+1996,AEGON,98,ANANSE,5,w,D,100,"Prins,H",,,,2016
+1996,AEGON,98,ANANSE,6,b,D,97,"Goudart,Ri",,,,2000
+1997,AEGON,4,KALLISTO,1,w,W,92,Alexander Kure,,,,
+1997,AEGON,4,KALLISTO,2,w,W,6,Ye Rongguang,8600015,"Ye, Rongguang g",2520,
+1997,AEGON,4,KALLISTO,3,b,D,17,Friso Nijboer,1000063,"Nijboer, Friso g",2555,
+1997,AEGON,4,KALLISTO,4,w,W,20,Jonathan Speelman,400033,"Speelman, Jonathan S. g",2610,
+1997,AEGON,4,KALLISTO,5,b,L,2,Yasser Seirawan,2000032,"Seirawan, Yasser g",2630,
+1997,AEGON,4,KALLISTO,6,b,W,27,Heiner Matthias,,,,
+1997,AEGON,5,REBEL,1,w,W,68,Dick van Geet,1000624,"Van Geet, Dirk Daniel m",2320,
+1997,AEGON,5,REBEL,2,b,W,50,Stefan Loeffler,4603257,"Loeffler, Stefan m",2410,
+1997,AEGON,5,REBEL,3,w,D,30,Sofia Polgar,700231,"Polgar, Zsofia wg",2470,
+1997,AEGON,5,REBEL,4,b,W,16,Gennadi Timoshchenco,14901536,"Timoscenko, Gennadij g",2515,
+1997,AEGON,5,REBEL,5,b,L,1,Yona Kosashvili,2800080,"Kosashvili, Yona g",2560,
+1997,AEGON,5,REBEL,6,w,W,21,Rini Kuijf,1000110,"Kuijf, Marinus m",2475,
+1997,AEGON,9,CHESSMASTER 5000,1,w,D,77,Mathias Feist,,,,
+1997,AEGON,9,CHESSMASTER 5000,2,b,D,63,Peewee van Voorthuijsen,,,,
+1997,AEGON,9,CHESSMASTER 5000,3,w,W,91,Nico Vromans,,,,
+1997,AEGON,9,CHESSMASTER 5000,4,b,W,50,Stefan Loeffler,4603257,"Loeffler, Stefan m",2410,
+1997,AEGON,9,CHESSMASTER 5000,5,w,D,7,John van der Wiel,1000020,"Van der Wiel, John T. H. g",2555,
+1997,AEGON,9,CHESSMASTER 5000,6,b,W,18,Erik Hoeksema,1000454,"Hoeksema, Hendrik Pieter m",2400,
+1997,AEGON,11,ZUGZWANG,1,b,W,79,Piet Bakker,,,,
+1997,AEGON,11,ZUGZWANG,2,w,W,21,Rini Kuijf,1000110,"Kuijf, Marinus m",2475,
+1997,AEGON,11,ZUGZWANG,3,b,W,8,Lembitt Oll,4500024,"Oll, Lembit g",2625,
+1997,AEGON,11,ZUGZWANG,4,w,L,1,Yona Kosashvili,2800080,"Kosashvili, Yona g",2560,
+1997,AEGON,11,ZUGZWANG,5,b,D,6,Ye Rongguang,8600015,"Ye, Rongguang g",2520,
+1997,AEGON,11,ZUGZWANG,6,w,D,24,Larry Christiansen,2000059,"Christiansen, Larry M. g",2560,
+1997,AEGON,12,NIMZO,1,w,D,49,Jeroen Noomen,,,,
+1997,AEGON,12,NIMZO,2,b,W,25,David Bronstein,4101359,"Bronstein, David I. g",2435,
+1997,AEGON,12,NIMZO,3,w,W,32,Peng Zhao Qin,1004786,"Peng, Zhaoqin wg",2370,
+1997,AEGON,12,NIMZO,4,b,D,3,Johan van Mil,1000128,"Van Mil, Johannes m",2405,
+1997,AEGON,12,NIMZO,5,w,L,21,Rini Kuijf,1000110,"Kuijf, Marinus m",2475,
+1997,AEGON,12,NIMZO,6,b,W,47,Hans Ree,1000098,"Ree, Hans g",2435,
+1997,AEGON,13,DRAGON,1,b,W,38,Paul Boersma,1000411,"Boersma, Paulus A. m",2355,
+1997,AEGON,13,DRAGON,2,w,L,1,Yona Kosashvili,2800080,"Kosashvili, Yona g",2560,
+1997,AEGON,13,DRAGON,3,b,W,93,Rudy Bloemhard,,,,
+1997,AEGON,13,DRAGON,4,b,W,28,Roberto Cifuentes,1002635,"Cifuentes Parada, Roberto g",2515,
+1997,AEGON,13,DRAGON,5,w,W,16,Gennadi Timoshchenco,14901536,"Timoscenko, Gennadij g",2515,
+1997,AEGON,13,DRAGON,6,w,L,2,Yasser Seirawan,2000032,"Seirawan, Yasser g",2630,
+1997,AEGON,14,CILKCHESS,1,w,W,78,Lex Jongsma,,,,
+1997,AEGON,14,CILKCHESS,2,b,W,27,Heiner Matthias,,,,
+1997,AEGON,14,CILKCHESS,3,w,D,2,Yasser Seirawan,2000032,"Seirawan, Yasser g",2630,
+1997,AEGON,14,CILKCHESS,4,b,W,42,Gert Ligterink,1000179,"Ligterink, Gert m",2450,
+1997,AEGON,14,CILKCHESS,5,w,D,18,Erik Hoeksema,1000454,"Hoeksema, Hendrik Pieter m",2400,
+1997,AEGON,14,CILKCHESS,6,b,L,3,Johan van Mil,1000128,"Van Mil, Johannes m",2405,
+1997,AEGON,15,ZARKOV,1,w,W,81,Martin Voorn,,,,
+1997,AEGON,15,ZARKOV,2,b,L,2,Yasser Seirawan,2000032,"Seirawan, Yasser g",2630,
+1997,AEGON,15,ZARKOV,3,w,W,47,Hans Ree,1000098,"Ree, Hans g",2435,
+1997,AEGON,15,ZARKOV,4,w,D,10,Gert Jan de Boer,1000233,"De Boer, Gert-Jan m",2430,
+1997,AEGON,15,ZARKOV,5,b,D,32,Peng Zhao Qin,1004786,"Peng, Zhaoqin wg",2370,
+1997,AEGON,15,ZARKOV,6,b,W,48,Hebert Perez Garcia,1002155,"Perez Garcia, Hebert",2215,
+1997,AEGON,19,THE KING,1,w,W,57,Jan Joost Lindner,,,,
+1997,AEGON,19,THE KING,2,b,D,53,Rob Hartoch,1000420,"Hartoch, Robert G. m",2315,
+1997,AEGON,19,THE KING,3,b,L,42,Gert Ligterink,1000179,"Ligterink, Gert m",2450,
+1997,AEGON,19,THE KING,4,w,W,65,Gert Jan Ludden,,,,
+1997,AEGON,19,THE KING,5,w,W,30,Sofia Polgar,700231,"Polgar, Zsofia wg",2470,
+1997,AEGON,19,THE KING,6,b,D,7,John van der Wiel,1000020,"Van der Wiel, John T. H. g",2555,
+1997,AEGON,22,CHESSICA,1,b,D,75,Jeroen Blokhuis,1005456,"Blokhuis, Jeroen",2180,
+1997,AEGON,22,CHESSICA,2,w,D,64,Gerrit Visser,,,,
+1997,AEGON,22,CHESSICA,3,b,W,97,Peter van Wermeskerken,,,,
+1997,AEGON,22,CHESSICA,4,w,W,38,Paul Boersma,1000411,"Boersma, Paulus A. m",2355,
+1997,AEGON,22,CHESSICA,5,w,W,42,Gert Ligterink,1000179,"Ligterink, Gert m",2450,
+1997,AEGON,22,CHESSICA,6,b,L,1,Yona Kosashvili,2800080,"Kosashvili, Yona g",2560,
+1997,AEGON,23,GANDALF,1,w,L,42,Gert Ligterink,1000179,"Ligterink, Gert m",2450,
+1997,AEGON,23,GANDALF,2,w,W,79,Piet Bakker,,,,
+1997,AEGON,23,GANDALF,3,b,L,6,Ye Rongguang,8600015,"Ye, Rongguang g",2520,
+1997,AEGON,23,GANDALF,4,b,W,77,Mathias Feist,,,,
+1997,AEGON,23,GANDALF,5,w,W,75,Jeroen Blokhuis,1005456,"Blokhuis, Jeroen",2180,
+1997,AEGON,23,GANDALF,6,w,W,39,Nico Kuijf,,,,
+1997,AEGON,26,HIARCS,1,w,L,63,Peewee van Voorthuijsen,,,,
+1997,AEGON,26,HIARCS,2,b,D,77,Mathias Feist,,,,
+1997,AEGON,26,HIARCS,3,w,D,27,Heiner Matthias,,,,
+1997,AEGON,26,HIARCS,4,w,W,64,Gerrit Visser,,,,
+1997,AEGON,26,HIARCS,5,b,W,76,Henk Arnoldus,,,,
+1997,AEGON,26,HIARCS,6,b,W,42,Gert Ligterink,1000179,"Ligterink, Gert m",2450,
+1997,AEGON,29,DARK THOUGHT,1,w,D,91,Nico Vromans,,,,
+1997,AEGON,29,DARK THOUGHT,2,b,D,48,Hebert Perez Garcia,1002155,"Perez Garcia, Hebert",2215,
+1997,AEGON,29,DARK THOUGHT,3,w,W,77,Mathias Feist,,,,
+1997,AEGON,29,DARK THOUGHT,4,b,W,30,Sofia Polgar,700231,"Polgar, Zsofia wg",2470,
+1997,AEGON,29,DARK THOUGHT,5,w,L,3,Johan van Mil,1000128,"Van Mil, Johannes m",2405,
+1997,AEGON,29,DARK THOUGHT,6,b,D,28,Roberto Cifuentes,1002635,"Cifuentes Parada, Roberto g",2515,
+1997,AEGON,31,M CHESS PRO,1,b,W,95,Pam/Maes,,,,
+1997,AEGON,31,M CHESS PRO,2,w,W,89,Frank de Hoog,,,,
+1997,AEGON,31,M CHESS PRO,3,b,L,1,Yona Kosashvili,2800080,"Kosashvili, Yona g",2560,
+1997,AEGON,31,M CHESS PRO,4,w,D,49,Jeroen Noomen,,,,
+1997,AEGON,31,M CHESS PRO,5,b,L,20,Jonathan Speelman,400033,"Speelman, Jonathan S. g",2610,
+1997,AEGON,31,M CHESS PRO,6,w,W,65,Gert Jan Ludden,,,,
+1997,AEGON,33,ARTHUR,1,w,W,83,Maliangkay/Oranje,,,,
+1997,AEGON,33,ARTHUR,2,w,L,17,Friso Nijboer,1000063,"Nijboer, Friso g",2555,
+1997,AEGON,33,ARTHUR,3,b,L,18,Erik Hoeksema,1000454,"Hoeksema, Hendrik Pieter m",2400,
+1997,AEGON,33,ARTHUR,4,w,W,81,Martin Voorn,,,,
+1997,AEGON,33,ARTHUR,5,b,W,93,Rudy Bloemhard,,,,
+1997,AEGON,33,ARTHUR,6,w,D,20,Jonathan Speelman,400033,"Speelman, Jonathan S. g",2610,
+1997,AEGON,34,TASC R30,1,b,D,90,Henk de Kleijnen,,,,
+1997,AEGON,34,TASC R30,2,w,W,75,Jeroen Blokhuis,1005456,"Blokhuis, Jeroen",2180,
+1997,AEGON,34,TASC R30,3,w,L,3,Johan van Mil,1000128,"Van Mil, Johannes m",2405,
+1997,AEGON,34,TASC R30,4,b,W,89,Frank de Hoog,,,,
+1997,AEGON,34,TASC R30,5,b,L,8,Lembitt Oll,4500024,"Oll, Lembit g",2625,
+1997,AEGON,34,TASC R30,6,w,W,64,Gerrit Visser,,,,
+1997,AEGON,35,FRITZ,1,b,D,65,Gert Jan Ludden,,,,
+1997,AEGON,35,FRITZ,2,w,D,10,Gert Jan de Boer,1000233,"De Boer, Gert-Jan m",2430,
+1997,AEGON,35,FRITZ,3,b,D,89,Frank de Hoog,,,,
+1997,AEGON,35,FRITZ,4,w,D,48,Hebert Perez Garcia,1002155,"Perez Garcia, Hebert",2215,
+1997,AEGON,35,FRITZ,5,b,W,90,Henk de Kleijnen,,,,
+1997,AEGON,35,FRITZ,6,w,D,17,Friso Nijboer,1000063,"Nijboer, Friso g",2555,
+1997,AEGON,36,ANT,1,w,L,7,John van der Wiel,1000020,"Van der Wiel, John T. H. g",2555,
+1997,AEGON,36,ANT,2,b,W,81,Martin Voorn,,,,
+1997,AEGON,36,ANT,3,w,D,71,Paul Bierenbroodspot,1001019,"Bierenbroodspot, Paul f",2310,
+1997,AEGON,36,ANT,4,b,D,47,Hans Ree,1000098,"Ree, Hans g",2435,
+1997,AEGON,36,ANT,5,w,D,63,Peewee van Voorthuijsen,,,,
+1997,AEGON,36,ANT,6,w,W,78,Lex Jongsma,,,,
+1997,AEGON,37,W CHESS,1,w,W,87,Fre Hoogendoorn,,,,
+1997,AEGON,37,W CHESS,2,b,L,16,Gennadi Timoshchenco,14901536,"Timoscenko, Gennadij g",2515,
+1997,AEGON,37,W CHESS,3,w,D,49,Jeroen Noomen,,,,
+1997,AEGON,37,W CHESS,4,b,L,24,Larry Christiansen,2000059,"Christiansen, Larry M. g",2560,
+1997,AEGON,37,W CHESS,5,w,W,91,Nico Vromans,,,,
+1997,AEGON,37,W CHESS,6,b,W,75,Jeroen Blokhuis,1005456,"Blokhuis, Jeroen",2180,
+1997,AEGON,40,RAJAH,1,w,L,27,Heiner Matthias,,,,
+1997,AEGON,40,RAJAH,2,b,W,78,Lex Jongsma,,,,
+1997,AEGON,40,RAJAH,3,w,D,76,Henk Arnoldus,,,,
+1997,AEGON,40,RAJAH,4,b,L,32,Peng Zhao Qin,1004786,"Peng, Zhaoqin wg",2370,
+1997,AEGON,40,RAJAH,5,w,W,87,Fre Hoogendoorn,,,,
+1997,AEGON,40,RAJAH,6,b,W,63,Peewee van Voorthuijsen,,,,
+1997,AEGON,41,CAPTURE,1,b,L,64,Gerrit Visser,,,,
+1997,AEGON,41,CAPTURE,2,w,D,90,Henk de Kleijnen,,,,
+1997,AEGON,41,CAPTURE,3,b,W,80,Ad van der Berg,,,,
+1997,AEGON,41,CAPTURE,4,b,L,27,Heiner Matthias,,,,
+1997,AEGON,41,CAPTURE,5,w,W,89,Frank de Hoog,,,,
+1997,AEGON,41,CAPTURE,6,b,W,49,Jeroen Noomen,,,,
+1997,AEGON,43,VIRTUAL CHESS,1,w,W,99,Loewenthal/Wiarda,,,,
+1997,AEGON,43,VIRTUAL CHESS,2,b,W,28,Roberto Cifuentes,1002635,"Cifuentes Parada, Roberto g",2515,
+1997,AEGON,43,VIRTUAL CHESS,3,w,D,7,John van der Wiel,1000020,"Van der Wiel, John T. H. g",2555,
+1997,AEGON,43,VIRTUAL CHESS,4,b,L,2,Yasser Seirawan,2000032,"Seirawan, Yasser g",2630,
+1997,AEGON,43,VIRTUAL CHESS,5,w,L,24,Larry Christiansen,2000059,"Christiansen, Larry M. g",2560,
+1997,AEGON,43,VIRTUAL CHESS,6,b,D,53,Rob Hartoch,1000420,"Hartoch, Robert G. m",2315,
+1997,AEGON,44,GENIUS,1,b,W,39,Nico Kuijf,,,,
+1997,AEGON,44,GENIUS,2,w,D,18,Erik Hoeksema,1000454,"Hoeksema, Hendrik Pieter m",2400,
+1997,AEGON,44,GENIUS,3,w,L,16,Gennadi Timoshchenco,14901536,"Timoscenko, Gennadij g",2515,
+1997,AEGON,44,GENIUS,4,b,D,53,Rob Hartoch,1000420,"Hartoch, Robert G. m",2315,
+1997,AEGON,44,GENIUS,5,b,W,78,Lex Jongsma,,,,
+1997,AEGON,44,GENIUS,6,w,L,8,Lembitt Oll,4500024,"Oll, Lembit g",2625,
+1997,AEGON,45,ISICHESS 2.6,1,b,W,76,Henk Arnoldus,,,,
+1997,AEGON,45,ISICHESS 2.6,2,w,L,8,Lembitt Oll,4500024,"Oll, Lembit g",2625,
+1997,AEGON,45,ISICHESS 2.6,3,b,W,64,Gerrit Visser,,,,
+1997,AEGON,45,ISICHESS 2.6,4,w,W,17,Friso Nijboer,1000063,"Nijboer, Friso g",2555,
+1997,AEGON,45,ISICHESS 2.6,5,b,L,39,Nico Kuijf,,,,
+1997,AEGON,45,ISICHESS 2.6,6,w,L,10,Gert Jan de Boer,1000233,"De Boer, Gert-Jan m",2430,
+1997,AEGON,46,SAITEK SPARC/BRUTE FORCE,1,w,L,28,Roberto Cifuentes,1002635,"Cifuentes Parada, Roberto g",2515,
+1997,AEGON,46,SAITEK SPARC/BRUTE FORCE,2,b,W,83,Maliangkay/Oranje,,,,
+1997,AEGON,46,SAITEK SPARC/BRUTE FORCE,3,w,W,25,David Bronstein,4101359,"Bronstein, David I. g",2435,
+1997,AEGON,46,SAITEK SPARC/BRUTE FORCE,4,w,L,6,Ye Rongguang,8600015,"Ye, Rongguang g",2520,
+1997,AEGON,46,SAITEK SPARC/BRUTE FORCE,5,b,W,68,Dick van Geet,1000624,"Van Geet, Dirk Daniel m",2320,
+1997,AEGON,46,SAITEK SPARC/BRUTE FORCE,6,b,L,16,Gennadi Timoshchenco,14901536,"Timoscenko, Gennadij g",2515,
+1997,AEGON,51,FERRET,1,b,W,80,Ad van der Berg,,,,
+1997,AEGON,51,FERRET,2,w,L,42,Gert Ligterink,1000179,"Ligterink, Gert m",2450,
+1997,AEGON,51,FERRET,3,b,D,10,Gert Jan de Boer,1000233,"De Boer, Gert-Jan m",2430,
+1997,AEGON,51,FERRET,4,b,W,63,Peewee van Voorthuijsen,,,,
+1997,AEGON,51,FERRET,5,w,L,27,Heiner Matthias,,,,
+1997,AEGON,51,FERRET,6,b,D,71,Paul Bierenbroodspot,1001019,"Bierenbroodspot, Paul f",2310,
+1997,AEGON,52,MEPHISTO ATLANTA,1,w,L,16,Gennadi Timoshchenco,14901536,"Timoscenko, Gennadij g",2515,
+1997,AEGON,52,MEPHISTO ATLANTA,2,b,W,92,Alexander Kure,,,,
+1997,AEGON,52,MEPHISTO ATLANTA,3,w,L,28,Roberto Cifuentes,1002635,"Cifuentes Parada, Roberto g",2515,
+1997,AEGON,52,MEPHISTO ATLANTA,4,b,W,71,Paul Bierenbroodspot,1001019,"Bierenbroodspot, Paul f",2310,
+1997,AEGON,52,MEPHISTO ATLANTA,5,b,L,10,Gert Jan de Boer,1000233,"De Boer, Gert-Jan m",2430,
+1997,AEGON,52,MEPHISTO ATLANTA,6,w,W,89,Frank de Hoog,,,,
+1997,AEGON,54,CHESS SYSTEM TAL,1,b,L,1,Yona Kosashvili,2800080,"Kosashvili, Yona g",2560,
+1997,AEGON,54,CHESS SYSTEM TAL,2,w,W,99,Loewenthal/Wiarda,,,,
+1997,AEGON,54,CHESS SYSTEM TAL,3,b,L,39,Nico Kuijf,,,,
+1997,AEGON,54,CHESS SYSTEM TAL,4,w,W,92,Alexander Kure,,,,
+1997,AEGON,54,CHESS SYSTEM TAL,5,b,L,25,David Bronstein,4101359,"Bronstein, David I. g",2435,
+1997,AEGON,54,CHESS SYSTEM TAL,6,w,W,99,Loewenthal/Wiarda,,,,
+1997,AEGON,55,MEPHISTO GENIUS,1,b,D,97,Peter van Wermeskerken,,,,
+1997,AEGON,55,MEPHISTO GENIUS,2,b,L,47,Hans Ree,1000098,"Ree, Hans g",2435,
+1997,AEGON,55,MEPHISTO GENIUS,3,w,D,68,Dick van Geet,1000624,"Van Geet, Dirk Daniel m",2320,
+1997,AEGON,55,MEPHISTO GENIUS,4,b,W,83,Maliangkay/Oranje,,,,
+1997,AEGON,55,MEPHISTO GENIUS,5,w,W,50,Stefan Loeffler,4603257,"Loeffler, Stefan m",2410,
+1997,AEGON,55,MEPHISTO GENIUS,6,w,L,6,Ye Rongguang,8600015,"Ye, Rongguang g",2520,
+1997,AEGON,56,HECTOR,1,b,L,18,Erik Hoeksema,1000454,"Hoeksema, Hendrik Pieter m",2400,
+1997,AEGON,56,HECTOR,2,w,W,80,Ad van der Berg,,,,
+1997,AEGON,56,HECTOR,3,b,L,65,Gert Jan Ludden,,,,
+1997,AEGON,56,HECTOR,4,w,D,90,Henk de Kleijnen,,,,
+1997,AEGON,56,HECTOR,5,b,W,83,Maliangkay/Oranje,,,,
+1997,AEGON,56,HECTOR,6,w,D,38,Paul Boersma,1000411,"Boersma, Paulus A. m",2355,
+1997,AEGON,58,MEPHISTO BERLIN PRO,1,b,L,17,Friso Nijboer,1000063,"Nijboer, Friso g",2555,
+1997,AEGON,58,MEPHISTO BERLIN PRO,2,w,D,93,Rudy Bloemhard,,,,
+1997,AEGON,58,MEPHISTO BERLIN PRO,3,b,D,95,Pam/Maes,,,,
+1997,AEGON,58,MEPHISTO BERLIN PRO,4,w,W,97,Peter van Wermeskerken,,,,
+1997,AEGON,58,MEPHISTO BERLIN PRO,5,b,D,49,Jeroen Noomen,,,,
+1997,AEGON,58,MEPHISTO BERLIN PRO,6,w,D,32,Peng Zhao Qin,1004786,"Peng, Zhaoqin wg",2370,
+1997,AEGON,59,TASC R40,1,b,L,89,Frank de Hoog,,,,
+1997,AEGON,59,TASC R40,2,w,W,65,Gert Jan Ludden,,,,
+1997,AEGON,59,TASC R40,3,b,W,90,Henk de Kleijnen,,,,
+1997,AEGON,59,TASC R40,4,b,L,7,John van der Wiel,1000020,"Van der Wiel, John T. H. g",2555,
+1997,AEGON,59,TASC R40,5,w,L,47,Hans Ree,1000098,"Ree, Hans g",2435,
+1997,AEGON,59,TASC R40,6,b,W,91,Nico Vromans,,,,
+1997,AEGON,60,NOVAG DIAMOND,1,w,L,48,Hebert Perez Garcia,1002155,"Perez Garcia, Hebert",2215,
+1997,AEGON,60,NOVAG DIAMOND,2,b,D,91,Nico Vromans,,,,
+1997,AEGON,60,NOVAG DIAMOND,3,b,L,21,Rini Kuijf,1000110,"Kuijf, Marinus m",2475,
+1997,AEGON,60,NOVAG DIAMOND,4,w,D,57,Jan Joost Lindner,,,,
+1997,AEGON,60,NOVAG DIAMOND,5,b,W,92,Alexander Kure,,,,
+1997,AEGON,60,NOVAG DIAMOND,6,w,W,90,Henk de Kleijnen,,,,
+1997,AEGON,61,SCHACH 3.0,1,b,L,8,Lembitt Oll,4500024,"Oll, Lembit g",2625,
+1997,AEGON,61,SCHACH 3.0,2,w,D,76,Henk Arnoldus,,,,
+1997,AEGON,61,SCHACH 3.0,3,b,D,79,Piet Bakker,,,,
+1997,AEGON,61,SCHACH 3.0,4,w,W,99,Loewenthal/Wiarda,,,,
+1997,AEGON,61,SCHACH 3.0,5,b,L,48,Hebert Perez Garcia,1002155,"Perez Garcia, Hebert",2215,
+1997,AEGON,61,SCHACH 3.0,6,w,W,93,Rudy Bloemhard,,,,
+1997,AEGON,62,NOW,1,w,W,71,Paul Bierenbroodspot,1001019,"Bierenbroodspot, Paul f",2310,
+1997,AEGON,62,NOW,2,b,L,3,Johan van Mil,1000128,"Van Mil, Johannes m",2405,
+1997,AEGON,62,NOW,3,w,W,24,Larry Christiansen,2000059,"Christiansen, Larry M. g",2560,
+1997,AEGON,62,NOW,4,b,L,21,Rini Kuijf,1000110,"Kuijf, Marinus m",2475,
+1997,AEGON,62,NOW,5,w,D,53,Rob Hartoch,1000420,"Hartoch, Robert G. m",2315,
+1997,AEGON,62,NOW,6,b,L,30,Sofia Polgar,700231,"Polgar, Zsofia wg",2470,
+1997,AEGON,66,DIEP,1,b,D,20,Jonathan Speelman,400033,"Speelman, Jonathan S. g",2610,
+1997,AEGON,66,DIEP,2,w,D,97,Peter van Wermeskerken,,,,
+1997,AEGON,66,DIEP,3,b,W,88,Tom Fuerstenberg,,,,
+1997,AEGON,66,DIEP,4,w,D,8,Lembitt Oll,4500024,"Oll, Lembit g",2625,
+1997,AEGON,66,DIEP,5,b,L,17,Friso Nijboer,1000063,"Nijboer, Friso g",2555,
+1997,AEGON,66,DIEP,6,w,L,57,Jan Joost Lindner,,,,
+1997,AEGON,67,MACCHESS AEGON'97,1,b,L,6,Ye Rongguang,8600015,"Ye, Rongguang g",2520,
+1997,AEGON,67,MACCHESS AEGON'97,2,w,W,95,Pam/Maes,,,,
+1997,AEGON,67,MACCHESS AEGON'97,3,b,L,38,Paul Boersma,1000411,"Boersma, Paulus A. m",2355,
+1997,AEGON,67,MACCHESS AEGON'97,4,b,D,76,Henk Arnoldus,,,,
+1997,AEGON,67,MACCHESS AEGON'97,5,w,W,80,Ad van der Berg,,,,
+1997,AEGON,67,MACCHESS AEGON'97,6,w,L,25,David Bronstein,4101359,"Bronstein, David I. g",2435,
+1997,AEGON,69,SHREDDER,1,w,W,53,Rob Hartoch,1000420,"Hartoch, Robert G. m",2315,
+1997,AEGON,69,SHREDDER,2,b,L,49,Jeroen Noomen,,,,
+1997,AEGON,69,SHREDDER,3,b,L,20,Jonathan Speelman,400033,"Speelman, Jonathan S. g",2610,
+1997,AEGON,69,SHREDDER,4,w,L,39,Nico Kuijf,,,,
+1997,AEGON,69,SHREDDER,5,b,W,99,Loewenthal/Wiarda,,,,
+1997,AEGON,69,SHREDDER,6,w,D,76,Henk Arnoldus,,,,
+1997,AEGON,70,COMET,1,w,W,93,Rudy Bloemhard,,,,
+1997,AEGON,70,COMET,2,b,L,7,John van der Wiel,1000020,"Van der Wiel, John T. H. g",2555,
+1997,AEGON,70,COMET,3,w,D,63,Peewee van Voorthuijsen,,,,
+1997,AEGON,70,COMET,4,b,D,75,Jeroen Blokhuis,1005456,"Blokhuis, Jeroen",2180,
+1997,AEGON,70,COMET,5,w,L,28,Roberto Cifuentes,1002635,"Cifuentes Parada, Roberto g",2515,
+1997,AEGON,70,COMET,6,b,D,79,Piet Bakker,,,,
+1997,AEGON,72,MEPHISTO MILANO PRO,1,w,L,25,David Bronstein,4101359,"Bronstein, David I. g",2435,
+1997,AEGON,72,MEPHISTO MILANO PRO,2,b,W,68,Dick van Geet,1000624,"Van Geet, Dirk Daniel m",2320,
+1997,AEGON,72,MEPHISTO MILANO PRO,3,w,L,50,Stefan Loeffler,4603257,"Loeffler, Stefan m",2410,
+1997,AEGON,72,MEPHISTO MILANO PRO,4,b,L,78,Lex Jongsma,,,,
+1997,AEGON,72,MEPHISTO MILANO PRO,5,b,W,97,Peter van Wermeskerken,,,,
+1997,AEGON,72,MEPHISTO MILANO PRO,6,w,D,88,Tom Fuerstenberg,,,,
+1997,AEGON,73,ZZZZZZ,1,w,L,50,Stefan Loeffler,4603257,"Loeffler, Stefan m",2410,
+1997,AEGON,73,ZZZZZZ,2,b,W,87,Fre Hoogendoorn,,,,
+1997,AEGON,73,ZZZZZZ,3,w,L,75,Jeroen Blokhuis,1005456,"Blokhuis, Jeroen",2180,
+1997,AEGON,73,ZZZZZZ,4,w,W,88,Tom Fuerstenberg,,,,
+1997,AEGON,73,ZZZZZZ,5,b,L,65,Gert Jan Ludden,,,,
+1997,AEGON,73,ZZZZZZ,6,b,D,92,Alexander Kure,,,,
+1997,AEGON,74,CHEIRON,1,w,L,2,Yasser Seirawan,2000032,"Seirawan, Yasser g",2630,
+1997,AEGON,74,CHEIRON,2,b,W,57,Jan Joost Lindner,,,,
+1997,AEGON,74,CHEIRON,3,w,W,48,Hebert Perez Garcia,1002155,"Perez Garcia, Hebert",2215,
+1997,AEGON,74,CHEIRON,4,w,L,18,Erik Hoeksema,1000454,"Hoeksema, Hendrik Pieter m",2400,
+1997,AEGON,74,CHEIRON,5,b,L,38,Paul Boersma,1000411,"Boersma, Paulus A. m",2355,
+1997,AEGON,74,CHEIRON,6,b,L,50,Stefan Loeffler,4603257,"Loeffler, Stefan m",2410,
+1997,AEGON,82,CENTAUR,1,w,D,24,Larry Christiansen,2000059,"Christiansen, Larry M. g",2560,
+1997,AEGON,82,CENTAUR,2,b,L,32,Peng Zhao Qin,1004786,"Peng, Zhaoqin wg",2370,
+1997,AEGON,82,CENTAUR,3,w,L,78,Lex Jongsma,,,,
+1997,AEGON,82,CENTAUR,4,b,D,95,Pam/Maes,,,,
+1997,AEGON,82,CENTAUR,5,w,W,81,Martin Voorn,,,,
+1997,AEGON,82,CENTAUR,6,w,L,68,Dick van Geet,1000624,"Van Geet, Dirk Daniel m",2320,
+1997,AEGON,84,DAPPET,1,w,W,88,Tom Fuerstenberg,,,,
+1997,AEGON,84,DAPPET,2,b,L,30,Sofia Polgar,700231,"Polgar, Zsofia wg",2470,
+1997,AEGON,84,DAPPET,3,w,L,53,Rob Hartoch,1000420,"Hartoch, Robert G. m",2315,
+1997,AEGON,84,DAPPET,4,w,L,87,Fre Hoogendoorn,,,,
+1997,AEGON,84,DAPPET,5,b,W,77,Mathias Feist,,,,
+1997,AEGON,84,DAPPET,6,b,L,80,Ad van der Berg,,,,
+1997,AEGON,85,MIRAGE,1,w,L,30,Sofia Polgar,700231,"Polgar, Zsofia wg",2470,
+1997,AEGON,85,MIRAGE,2,b,D,88,Tom Fuerstenberg,,,,
+1997,AEGON,85,MIRAGE,3,w,D,57,Jan Joost Lindner,,,,
+1997,AEGON,85,MIRAGE,4,b,D,91,Nico Vromans,,,,
+1997,AEGON,85,MIRAGE,5,b,L,64,Gerrit Visser,,,,
+1997,AEGON,85,MIRAGE,6,w,D,95,Pam/Maes,,,,
+1997,AEGON,86,NIGHTMARE,1,w,D,47,Hans Ree,1000098,"Ree, Hans g",2435,
+1997,AEGON,86,NIGHTMARE,2,w,L,20,Jonathan Speelman,400033,"Speelman, Jonathan S. g",2610,
+1997,AEGON,86,NIGHTMARE,3,b,L,81,Martin Voorn,,,,
+1997,AEGON,86,NIGHTMARE,4,w,L,80,Ad van der Berg,,,,
+1997,AEGON,86,NIGHTMARE,5,b,D,79,Piet Bakker,,,,
+1997,AEGON,86,NIGHTMARE,6,w,W,97,Peter van Wermeskerken,,,,
+1997,AEGON,94,NOVAG SAPPHIRE,1,w,L,3,Johan van Mil,1000128,"Van Mil, Johannes m",2405,
+1997,AEGON,94,NOVAG SAPPHIRE,2,b,D,71,Paul Bierenbroodspot,1001019,"Bierenbroodspot, Paul f",2310,
+1997,AEGON,94,NOVAG SAPPHIRE,3,w,L,83,Maliangkay/Oranje,,,,
+1997,AEGON,94,NOVAG SAPPHIRE,4,b,L,68,Dick van Geet,1000624,"Van Geet, Dirk Daniel m",2320,
+1997,AEGON,94,NOVAG SAPPHIRE,5,w,W,95,Pam/Maes,,,,
+1997,AEGON,94,NOVAG SAPPHIRE,6,b,L,87,Fre Hoogendoorn,,,,
+1997,AEGON,96,XXXX II,1,b,L,10,Gert Jan de Boer,1000233,"De Boer, Gert-Jan m",2430,
+1997,AEGON,96,XXXX II,2,w,L,38,Paul Boersma,1000411,"Boersma, Paulus A. m",2355,
+1997,AEGON,96,XXXX II,3,b,W,87,Fre Hoogendoorn,,,,
+1997,AEGON,96,XXXX II,4,b,L,25,David Bronstein,4101359,"Bronstein, David I. g",2435,
+1997,AEGON,96,XXXX II,5,w,L,71,Paul Bierenbroodspot,1001019,"Bierenbroodspot, Paul f",2310,
+1997,AEGON,96,XXXX II,6,w,L,83,Maliangkay/Oranje,,,,
+1997,AEGON,98,GOLDBAR,1,w,D,32,Peng Zhao Qin,1004786,"Peng, Zhaoqin wg",2370,
+1997,AEGON,98,GOLDBAR,2,b,L,24,Larry Christiansen,2000059,"Christiansen, Larry M. g",2560,
+1997,AEGON,98,GOLDBAR,3,w,L,92,Alexander Kure,,,,
+1997,AEGON,98,GOLDBAR,4,w,D,79,Piet Bakker,,,,
+1997,AEGON,98,GOLDBAR,5,b,L,57,Jan Joost Lindner,,,,
+1997,AEGON,98,GOLDBAR,6,b,L,81,Martin Voorn,,,,
+1997,AEGON,100,BIONIC,1,b,L,21,Rini Kuijf,1000110,"Kuijf, Marinus m",2475,
+1997,AEGON,100,BIONIC,2,w,D,39,Nico Kuijf,,,,
+1997,AEGON,100,BIONIC,3,b,L,99,Loewenthal/Wiarda,,,,
+1997,AEGON,100,BIONIC,4,w,L,93,Rudy Bloemhard,,,,
+1997,AEGON,100,BIONIC,5,b,L,88,Tom Fuerstenberg,,,,
+1997,AEGON,100,BIONIC,6,w,L,77,Mathias Feist,,,,
