@@ -1,0 +1,22 @@
+CPU ceiling heracles-multi.slice: 240000 20000; pause 80C, resume 77C; S1/guard.tsv
+2026-12-22T19:08:11+13:00 62625 cooling
+2026-12-22T19:08:14+13:00 57875 running
+S1-98k: 4000 pairs to play (0 done); determinism check passed
+S1-98k: 250/4000 pairs, 382 s
+S1-98k: 500/4000 pairs, 739 s
+S1-98k: 750/4000 pairs, 1105 s
+S1-98k: 1000/4000 pairs, 1505 s
+S1-98k: 1250/4000 pairs, 1859 s
+S1-98k: 1500/4000 pairs, 2223 s
+S1-98k: 1750/4000 pairs, 2586 s
+S1-98k: 2000/4000 pairs, 2956 s
+S1-98k: 2250/4000 pairs, 3323 s
+S1-98k: 2500/4000 pairs, 3687 s
+S1-98k: 2750/4000 pairs, 4053 s
+S1-98k: 3000/4000 pairs, 4424 s
+S1-98k: 3250/4000 pairs, 4780 s
+S1-98k: 3500/4000 pairs, 5148 s
+S1-98k: 3750/4000 pairs, 5515 s
+S1-98k: 4000/4000 pairs, 5876 s
+S1-98k: finished 4000 pairs in 5876 s
+Finished: 5860 readings, 3 paused; peak 76.5C

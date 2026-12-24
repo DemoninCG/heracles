@@ -1,0 +1,18 @@
+{
+ "name": "S2-clock",
+ "factors": [
+  "DECIDE",
+  "ASPFIX",
+  "FHSTOP",
+  "PHASE"
+ ],
+ "nodes": 90000,
+ "lines": [
+  16000,
+  19000
+ ],
+ "seed": 3602,
+ "workers": 10,
+ "runner": "tm_s2",
+ "runner_sha256": "72c5f0403e4a93d5af26fa891780238c6e4b55e8f0e305655f018e9d69c70c04"
+}

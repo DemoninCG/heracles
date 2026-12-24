@@ -1,0 +1,161 @@
+{
+  "control": "v35_d37r4_p22",
+  "source": "e657e3b3bbbd9c88e86850b493b6bcd3ad48682892f8ad1573d091ec97898d34",
+  "flags": [
+    "-DHERACLES_V33",
+    "-DC3=3",
+    "-DQ_MARGIN=31"
+  ],
+  "oracle": "cbd8c4aee1a47426501d1083f30877db2d8c5b619258b3d5d83b5c5e48d6429f",
+  "measurement": "Max Plus 248-search JIT suite, fixed counts, comparing submitted move, score, depth and count. No strength match.",
+  "counts": 20455510,
+  "control_ticks": 2456697,
+  "control_cps": 499.58566318923334,
+  "cumulative_builds": [
+    {
+      "arm": "evasion",
+      "ticks": 2390035,
+      "counts_per_sec": 513.519927532442,
+      "throughput_pct": 2.7891641754200336,
+      "speed_equivalent_only": 5.596034306544376,
+      "disk_this_build": "afe834f61dfffa3c87e8c78a08c3c6017dac753161871db4ab74c27a14d53124",
+      "app_resource_bytes": 133692
+    },
+    {
+      "arm": "evasion_eg",
+      "ticks": 2374923,
+      "counts_per_sec": 516.7875337431992,
+      "throughput_pct": 3.443227422531181,
+      "speed_equivalent_only": 6.886326207685406,
+      "disk_this_build": "d099bc0d3f680200c33ed2e83ff9df10757fbe16511eb5339d45e43380f6f4ee",
+      "app_resource_bytes": 133763
+    },
+    {
+      "arm": "evasion_cap_eg",
+      "ticks": 2357120,
+      "counts_per_sec": 520.690758213413,
+      "throughput_pct": 4.2245197529188205,
+      "speed_equivalent_only": 8.416956153495025,
+      "disk_this_build": "7f2a326405098c440f64abb1b70105609609230c4d8140c195105aba84674d2f",
+      "app_resource_bytes": 134148
+    },
+    {
+      "arm": "evasion_cap_resume_eg",
+      "ticks": 2352393,
+      "counts_per_sec": 521.7370566907825,
+      "throughput_pct": 4.433953000200219,
+      "speed_equivalent_only": 8.825306939032618,
+      "disk_this_build": "eadf91e3fe7c7d7454f26f26cfbf1659047d6c2572391784c60db346dbe563e3",
+      "app_resource_bytes": 134114
+    }
+  ],
+  "combined": {
+    "arm": "evasion_cap_resume_eg",
+    "ordinary_late_second_ticks": [
+      705949,
+      897494,
+      748950
+    ],
+    "resource_sha256": "90cde5a81690b0978a8b3fd5ed08d9dac471d1891d6148945ee21f73034a906e",
+    "patch": "Added a host guard on the new m68k eval path and tidied C whitespace after measurement. Rebuilt Mac resource byte-identical to timed build.",
+    "host_perft_passed": 11,
+    "host_traces_matched_each_portable_and_P6_NATIVE": 299,
+    "jit_comparisons_matched": 299,
+    "interp_comparisons_matched": 51,
+    "special_counts_each_core": 250763,
+    "special_ticks_jit_interp": [
+      23546,
+      23547
+    ],
+    "guest_perfts_passed_each_core": 3,
+    "boot_jit_interp": [
+      1992,
+      1997
+    ],
+    "disk_free": 23040,
+    "tt_bytes": 1048576,
+    "separate_MEMDIAG": {
+      "accel_mask": 3,
+      "free": 201168,
+      "maxblock": 180870
+    }
+  },
+  "sample": {
+    "selection": "clock.jsonl sorted by line, every twentieth reversed pair. Replay 3.5 at recorded hard count or completed depth, preserve state. All submissions matched.",
+    "turns": 8854,
+    "nodes": 831832450,
+    "ticks": 96388218,
+    "hard": 1000,
+    "hardcounts": 179594624,
+    "unfinished": 89331493,
+    "checked_make_attempts_ab_q": [
+      291313389,
+      73283262
+    ],
+    "checked_success_ab_q": [
+      56539121,
+      10760240
+    ],
+    "nnue": 284591842,
+    "q_nnue": 141043013,
+    "single_step_eligible_quiet_capture_egquiet_egcap": [
+      86328851,
+      46737559,
+      76698069,
+      18710235
+    ],
+    "q_stand": 215915664,
+    "q_lazy": 21810903,
+    "q_lazy_lost_at_486": 2298109,
+    "q2": 13202874,
+    "aspiration_retry_counts": 317753074,
+    "third_and_later": 165107725,
+    "stops_on_retry": 671,
+    "stops_with_salvage": 57,
+    "lmr_candidates": 179868621,
+    "extra_ply_minus2048_minus1": 68956687,
+    "extra_ply_minus128_minus1": 8391248
+  },
+  "time_screen": {
+    "assumption": "Prorate recorded ticks by fraction of counts completed. First earlier stop on a recorded continuation, no new searches. Run reach.py for sensitivity. No value or net savings inferred.",
+    "last_pass_denominator": {
+      "turns": 401,
+      "different_submissions": 16,
+      "remaining_counts": 22194313
+    },
+    "all_pass_numerator": {
+      "turns": 483,
+      "different_submissions": 26,
+      "remaining_counts": 26689482
+    }
+  },
+  "pk_screen": {
+    "selection": "Every 512th full network evaluation in each replay. First two of each three pairs fit and third held apart. Same hidden weights as H112+PK64 s1 t12; greedy branch pruning, refit output weights. Raw before endgame scaling, both side-to-move scores; quantized student uses one rounding per LUT word.",
+    "fit_visits": 371444,
+    "held_visits": 184339,
+    "target": "agreement with PK64 teacher, NOT chess strength",
+    "held_cp_rmse": {
+      "main_only": 43.426,
+      "pk16_full_heads": 29.146,
+      "pk16_signed_shared": 29.934,
+      "pk24_full_heads": 24.361,
+      "pk24_signed_shared": 26.119
+    }
+  },
+  "reproduction": {
+    "context": "Unpack in a fresh temporary directory and run from the current Heracles repository root with D set to that absolute directory. Uses the same local clock log, frozen builds, chessmaster venv, System 6 base, Retro68 toolchain and measurement scripts. Disk metadata can change hashes. Patch paths are relative to the extracted heracles-3.5/ directory.",
+    "guest": "/home/corban/chessmaster/.venv/bin/python -B \"$D/evasion.py\" evasion_cap_resume_eg full",
+    "guest_other_modes": [
+      "jitspecial",
+      "special",
+      "boot",
+      "memory"
+    ],
+    "host": [
+      "python3 -B \"$D/sample.py\" 20",
+      "python3 -B \"$D/reach.py\"",
+      "OPENBLAS_NUM_THREADS=1 python3 -B \"$D/pkfit.py\" collect",
+      "OPENBLAS_NUM_THREADS=1 python3 -B \"$D/pkheads.py\""
+    ]
+  }
+}

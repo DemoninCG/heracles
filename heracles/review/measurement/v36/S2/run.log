@@ -1,0 +1,11 @@
+CPU ceiling heracles-multi.slice: 200000 20000; pause 80C, resume 77C; S2/guard.tsv
+2026-12-22T21:46:48+13:00 65000 cooling
+2026-12-22T21:46:51+13:00 61000 running
+S2-clock: 1497 pairs to play (1503 done); determinism check passed
+S2-clock: 250/1497 pairs, 440 s
+S2-clock: 500/1497 pairs, 892 s
+S2-clock: 750/1497 pairs, 1345 s
+S2-clock: 1000/1497 pairs, 1770 s
+S2-clock: 1250/1497 pairs, 2210 s
+S2-clock: finished 1497 pairs in 2638 s
+Finished: 2641 readings, 3 paused; peak 74.5C

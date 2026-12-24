@@ -1,0 +1,65 @@
+{
+ "mac": {
+  "memdiag": {
+   "boot_ticks": 2112,
+   "tt_bytes": 1048576,
+   "accel_mask": 3,
+   "post_window_free": 201984,
+   "post_window_maxblock": 181906
+  },
+  "boot": {
+   "jit": 1993,
+   "interp": 1997
+  },
+  "interp_specials": {
+   "suites": {
+    "special-64": {
+     "count": 17,
+     "nodes": 1086,
+     "ticks": 134,
+     "cps": 486.27
+    },
+    "special-1024": {
+     "count": 17,
+     "nodes": 16446,
+     "ticks": 1310,
+     "cps": 753.25
+    },
+    "special-16384": {
+     "count": 17,
+     "nodes": 233231,
+     "ticks": 21864,
+     "cps": 640.04
+    }
+   },
+   "total_nodes": 250763,
+   "total_ticks": 23308,
+   "total_cps": 645.52
+  },
+  "jit_full": {
+   "suites": {
+    "ordinary": {
+     "count": 56,
+     "nodes": 5734400,
+     "ticks": 703300,
+     "cps": 489.21
+    },
+    "late": {
+     "count": 96,
+     "nodes": 8558850,
+     "ticks": 883147,
+     "cps": 581.48
+    },
+    "second": {
+     "count": 96,
+     "nodes": 6162204,
+     "ticks": 744308,
+     "cps": 496.75
+    }
+   },
+   "total_nodes": 20455454,
+   "total_ticks": 2330755,
+   "total_cps": 526.58
+  }
+ }
+}

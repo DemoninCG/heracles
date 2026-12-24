@@ -1,0 +1,98 @@
+{
+ "host_vs_final": {
+  "ordinary": {
+   "searches": 56,
+   "differing": 0,
+   "first": []
+  },
+  "late": {
+   "searches": 96,
+   "differing": 0,
+   "first": []
+  },
+  "second": {
+   "searches": 96,
+   "differing": 0,
+   "first": []
+  },
+  "special-64": {
+   "searches": 17,
+   "differing": 0,
+   "first": []
+  },
+  "special-1024": {
+   "searches": 17,
+   "differing": 0,
+   "first": []
+  },
+  "special-16384": {
+   "searches": 17,
+   "differing": 0,
+   "first": []
+  },
+  "exact": true
+ },
+ "mac": {
+  "memdiag": {
+   "boot_ticks": 2112,
+   "tt_bytes": 1048576,
+   "accel_mask": 3,
+   "post_window_free": 201200,
+   "post_window_maxblock": 180894
+  },
+  "boot": {
+   "jit": 1992,
+   "interp": 1997
+  },
+  "interp_specials": {
+   "suites": {
+    "special-64": {
+     "count": 17,
+     "nodes": 1086,
+     "ticks": 136,
+     "cps": 479.12
+    },
+    "special-1024": {
+     "count": 17,
+     "nodes": 16446,
+     "ticks": 1332,
+     "cps": 740.81
+    },
+    "special-16384": {
+     "count": 17,
+     "nodes": 233231,
+     "ticks": 22035,
+     "cps": 635.07
+    }
+   },
+   "total_nodes": 250763,
+   "total_ticks": 23503,
+   "total_cps": 640.16
+  },
+  "jit_full": {
+   "suites": {
+    "ordinary": {
+     "count": 56,
+     "nodes": 5734400,
+     "ticks": 705407,
+     "cps": 487.75
+    },
+    "late": {
+     "count": 96,
+     "nodes": 8558850,
+     "ticks": 896261,
+     "cps": 572.97
+    },
+    "second": {
+     "count": 96,
+     "nodes": 6162260,
+     "ticks": 748467,
+     "cps": 493.99
+    }
+   },
+   "total_nodes": 20455510,
+   "total_ticks": 2350135,
+   "total_cps": 522.24
+  }
+ }
+}

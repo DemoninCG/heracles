@@ -1,0 +1,25 @@
+{
+ "name": "S1-98k",
+ "factors": [
+  "EGOFF",
+  "TPH",
+  "GUP"
+ ],
+ "nodes": 98304,
+ "lines": [
+  12000,
+  16000
+ ],
+ "seed": 3601,
+ "workers": 12,
+ "engines": {
+  "s1_e0_base": "c4ee20ee14ab9693ca094763a6dcdaa7b64c68fb4104789cb651fc94b15005ff",
+  "s1_e0_tph": "80274aec67c69b886cb3e37af0720dfac719e261b2db9f7fe47e25e882b1269a",
+  "s1_e0_gup": "8f3e1fb0b12eb6cd4285b47912bfd559377dd0d1abbfceb30a7d89225e0143ce",
+  "s1_e0_tph_gup": "b9a349e2cc3c33889295fba701992ce3512f69c50487d0efb35a4b8baa077988",
+  "s1_e1_base": "b845e496f9e1f8bffce2bebf4c7bd073358cbbc7cd2b9b986671590959bec5bb",
+  "s1_e1_tph": "9f3929c2e61462d8677992662a6e2d21b3d07e2450c9f6e25c798d12f037729b",
+  "s1_e1_gup": "f54ce657635058691ac861df72ddc0f43199103037da8c5b2bfed0f300e0c179",
+  "s1_e1_tph_gup": "14fb1141f27c1447648519b880681d51e33becec30a907fb727f41668ef07473"
+ }
+}

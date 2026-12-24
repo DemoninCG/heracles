@@ -1,0 +1,5549 @@
+--- a/engine/eval.c
++++ b/engine/eval.c
+@@ -352,7 +352,17 @@
+         }
+ 
+         /* 2. 68K-NNUE evaluation (SWAR-32 lazy accumulator + zero-multiply SCReLU RAM-LUT) */
+-        sc = nnue_eval_board(b);
++#ifdef __m68k__
++        NnueAcc *cur = b->acc;
++        if (cur && cur > g_nnue_acc && cur->dirty_w == 1 && cur->dirty_b == 1 &&
++            !(cur[-1].dirty_w | cur[-1].dirty_b) &&
++            !cur->rk_pc && cur->mv_pc == cur->mv_to_pc && b->phase >= 0) {
++            extern int32_t n1_sync(const Board *, NnueAcc *);
++            int32_t nn = n1_sync(b, cur);
++            sc = (Score)((nn >> 4) + (b->side == WHITE ? b->mat : -b->mat));
++        } else
++#endif
++            sc = nnue_eval_board(b);
+ 
+         /* 3. Cold-path endgame scaling (phase <= 6 only) */
+         if (b->phase <= 6) {
+--- a/engine/search.c
++++ b/engine/search.c
+@@ -852,6 +852,86 @@
+ 
+ #include "quiet.h"
+ #ifdef __m68k__
++static S_NOINLINE uint8_t find_lva(const uint8_t *occ, const Board *b, int sq, int side, uint8_t *out_pt)
++{
++    int16_t sq16 = (int16_t)sq;
++    const uint8_t *atk_row = DELTA_ATK + 128 - sq16;
++    uint8_t best_sq = SQ_NONE;
++    uint8_t best_pt = 7;
++
++    /* 1. Pawn attackers (cheapest -> immediate return! 0x80 sentinel avoids SQ_OFFBOARD) */
++    if (side == WHITE) {
++        if (occ[sq16 - 17] == WP) { *out_pt = PT_PAWN; return (uint8_t)(sq16 - 17); }
++        if (occ[sq16 - 15] == WP) { *out_pt = PT_PAWN; return (uint8_t)(sq16 - 15); }
++    } else {
++        if (occ[sq16 + 17] == BP) { *out_pt = PT_PAWN; return (uint8_t)(sq16 + 17); }
++        if (occ[sq16 + 15] == BP) { *out_pt = PT_PAWN; return (uint8_t)(sq16 + 15); }
++    }
++
++    /* 2. Non-pawns: scan nplist[side], pick smallest piece type */
++    {
++        const uint8_t *np = b->nplist[side];
++        int16_t cnt = (int16_t)b->npcount[side];
++        while (--cnt >= 0) {
++            int16_t psq = (int16_t)(*np++);
++            uint8_t mask = atk_row[psq];
++            if (mask) {
++                uint8_t pc = occ[psq];
++                if (pc != PC_EMPTY && (mask & PC_ATK_BIT[pc])) {
++                    uint8_t pt = PC_TYPE(pc);
++                    if (pt < best_pt) {
++                        if (IS_SLIDER(pt)) {
++                            int8_t step = DELTA_STEP[128 + sq16 - psq];
++                            int16_t cur = (int16_t)(psq + step);
++                            while (cur != sq16) {
++                                if (occ[cur] != PC_EMPTY) goto see_blocked;
++                                cur = (int16_t)(cur + step);
++                            }
++                        }
++                        best_pt = pt;
++                        best_sq = (uint8_t)psq;
++                        if (best_pt == PT_KNIGHT) break; /* Can't beat Knight now that pawns checked */
++                    }
++                }
++            }
++        see_blocked: ;
++        }
++    }
++
++    *out_pt = best_pt;
++    return best_sq;
++}
++
++#endif
++#ifndef EARLY_EVASIONS
++#define EARLY_EVASIONS 2
++#endif
++static inline int impossible_evasion(const Board *b, HMove m, int *checker)
++{
++#if EARLY_EVASIONS
++    int king = b->nplist[b->side][0], to = MV_TO88(m);
++    if (MV_FROM88(m) == king || MV_FLAGS(m) == MF_EP) return 0;
++#if EARLY_EVASIONS == 1
++    (void)checker;
++    return !(DELTA_ATK[128 + to - king] & (ATK_N | ATK_B | ATK_R));
++#else
++    if (*checker < 0) {
++        uint8_t pt;
++        *checker = find_lva(b->sq, b, king, b->side ^ 1, &pt);
++    }
++    if (*checker == SQ_NONE || to == *checker) return 0;
++    if (!IS_SLIDER(PC_TYPE(b->sq[*checker]))) return 1;
++    return DELTA_STEP[128 + to - king] != DELTA_STEP[128 + *checker - king] ||
++           (*checker > king ? to > *checker : to < *checker);
++#endif
++#else
++    (void)b; (void)m; (void)checker;
++    return 0;
++#endif
++}
++
++
++#ifdef __m68k__
+ _Static_assert(MAX_GAME_HIST == 512, "P3 history");
+ static int __attribute__((noinline)) p3_again(const Board *brd)
+ {
+@@ -911,6 +991,7 @@
+ Score q_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int mode)
+ {
+     PLY_LOCAL
++    int checker = -1;
+     sint q_in_chk = mode == 2;
+     Score stand_pat = -SCORE_INF, best = -SCORE_INF, sc;
+     Score orig_alpha = alpha;
+@@ -1069,6 +1150,7 @@
+ #ifdef HERACLES_SB
+             PawnKey sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, m, g_sb.pkey[ply]) : 0u;
+ #endif
++            if (q_in_chk && impossible_evasion(b, m, &checker)) continue;
+             sint mk = p8_call_make_move_search(b, m, &u, q_in_chk);
+             if (!mk) continue;
+             legal++;
+@@ -1135,6 +1217,7 @@
+ Score ab_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int16_t depth, int16_t in_chk, int allow_null)
+ {
+     PLY_LOCAL
++    int checker = -1;
+     sint pv_node = (beta - alpha > 1);
+     sint improving, mate_threat = 0;
+     Score orig_alpha = alpha;
+@@ -1167,7 +1250,9 @@
+     sint q_pos_end = 0, q_neg_start = 0, q_spec_end = 0;
+ #endif
+     sint legal = 0;
++#if !defined(__m68k__) && !defined(P6_NATIVE)
+     sint skip_quiets = 0;
++#endif
+     uint8_t threat_sq = SQ_NONE;
+     Undo u;
+     HMove excl = (uint32_t)allow_null >> 16;
+@@ -1433,7 +1518,7 @@
+             continue;
+         P6_STG_KILLER0: {
+                 stage = &&P6_STG_KILLER1;
+-                if (!skip_quiets && k0 != MV_NONE && k0 != tt_move &&
++                if (k0 != MV_NONE && k0 != tt_move &&
+                     !MV_IS_TACTICAL(k0) && is_pseudo_legal(b, k0)) {
+                     m = k0;
+                 }
+@@ -1441,7 +1526,7 @@
+             continue;
+         P6_STG_KILLER1: {
+                 stage = &&P6_STG_COUNTERMOVE;
+-                if (!skip_quiets && k1 != MV_NONE && k1 != tt_move && k1 != k0 &&
++                if (k1 != MV_NONE && k1 != tt_move && k1 != k0 &&
+                     !MV_IS_TACTICAL(k1) && is_pseudo_legal(b, k1)) {
+                     m = k1;
+                 }
+@@ -1449,7 +1534,7 @@
+             continue;
+         P6_STG_COUNTERMOVE: {
+                 stage = &&P6_STG_GEN_QUIET;
+-                if (!skip_quiets && cm != MV_NONE && cm != tt_move && cm != k0 && cm != k1 &&
++                if (cm != MV_NONE && cm != tt_move && cm != k0 && cm != k1 &&
+                     !MV_IS_TACTICAL(cm) && is_pseudo_legal(b, cm)) {
+                     m = cm;
+                 }
+@@ -1457,16 +1542,14 @@
+             continue;
+         P6_STG_GEN_QUIET: {
+                 sint prune_quiets = 0;
+-                if (!skip_quiets && !pv_node && !in_chk && !mate_threat && legal > 0 &&
++                if (!pv_node && !in_chk && !mate_threat && legal > 0 &&
+                     depth <= 4 && best_score > -SCORE_MATE_IN_MAX) {
+                     sint lmp_lim = improving ? (int)LMP_IMP[depth] : (int)LMP_NOIMP[depth];
+                     if (n_quiets >= lmp_lim || static_eval + FUT_MARGIN[depth] <= alpha) {
+                         prune_quiets = 1;
+                     }
+                 }
+-                if (skip_quiets) {
+-                    stage = &&P6_STG_BAD_TACT;
+-                } else if (prune_quiets) {
++                if (prune_quiets) {
+                     /* Fast path: skip movegen_quiet unless a threat-escape or 7th-rank pawn push may exist */
+                     uint8_t us_c = b->side;
+                     uint8_t rank6 = (us_c == WHITE) ? 0x50u : 0x20u;
+@@ -1475,7 +1558,6 @@
+                         if ((b->pwlist[us_c][pi] & 0x70u) == rank6) { has_r6 = 1; break; }
+                     }
+                     if (threat_sq == SQ_NONE && !has_r6) {
+-                        skip_quiets = 1;
+                         stage = &&P6_STG_BAD_TACT;
+                     } else {
+                         sint ti, n_sp = 0;
+@@ -1550,7 +1632,7 @@
+             }
+             continue;
+         P6_STG_QUIET: {
+-                if (idx >= cnt || skip_quiets) {
++                if (idx >= cnt) {
+                     stage = &&P6_STG_BAD_TACT;
+                 } else {
+                     HMove cand;
+@@ -1787,11 +1869,23 @@
+                     if (!is_special_quiet && depth <= 4) {
+                         sint lmp_lim = improving ? (int)LMP_IMP[depth] : (int)LMP_NOIMP[depth];
+                         if (n_quiets >= lmp_lim) {
+-                            if (P6_IN_QUIET && idx > q_spec_end) skip_quiets = 1;
++                            if (P6_IN_QUIET && idx > q_spec_end) {
++#if defined(__m68k__) || defined(P6_NATIVE)
++                                stage = &&P6_STG_BAD_TACT;
++#else
++                                skip_quiets = 1;
++#endif
++                            }
+                             continue;
+                         }
+                         if (static_eval + FUT_MARGIN[depth] <= alpha) {
+-                            if (P6_IN_QUIET && idx > q_spec_end) skip_quiets = 1;
++                            if (P6_IN_QUIET && idx > q_spec_end) {
++#if defined(__m68k__) || defined(P6_NATIVE)
++                                stage = &&P6_STG_BAD_TACT;
++#else
++                                skip_quiets = 1;
++#endif
++                            }
+                             continue;
+                         }
+                         if (depth <= 3 && legal >= 4) {
+@@ -1813,6 +1907,7 @@
+ #ifdef HERACLES_SB
+                 PawnKey sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, m, g_sb.pkey[ply]) : 0u;
+ #endif
++                if (in_chk && impossible_evasion(b, m, &checker)) continue;
+                 sint mk = p8_call_make_move_search(b, m, &u, in_chk);
+                 if (!mk) continue;
+                 legal++;
+--- a/mac/m68k_hot.S
++++ b/mac/m68k_hot.S
+@@ -4623,8 +4623,6 @@
+ 	bne.s	.ev_sync_slow
+ 	tst.b	ACC_RKPC_OFF(%a3)	| cur->rk_pc == 0?
+ 	bne.s	.ev_sync_slow
+-	tst.b ACC_CAPPC_OFF(%a3)
+-	bne.s .Lj_old
+ 	move.b ACC_MVPC_OFF(%a3),%d0
+ 	cmp.b ACC_MVPR_OFF(%a3),%d0
+ 	beq.w .Lj_call
+@@ -4765,6 +4763,8 @@
+ .Lj_white:
+ 	move.w #508,%d4
+ 	move.w #1016,%d5
++	tst.b ACC_CAPPC_OFF(%a4)
++	bne.w .LcapBoth
+ 	lea edge_direct,%a5
+ 	moveq #0,%d1
+ 	move.b ACC_WXOR_OFF(%a4),%d1
+@@ -9863,6 +9863,7 @@
+ 	add.w %d2,%d2
+ 	add.w %d2,%d2
+ 	move.l (%a5,%d2.w),%a6
++.Lj_oldrows:
+ 	movem.l (%a0)+,%d0-%d3
+ 	sub.l (%a2)+,%d0
+ 	add.l (%a6)+,%d0
+@@ -12442,6 +12443,5279 @@
+ .Ljoined55_one:
+ 	adda.w 4(%a1,%d3.w),%a3
+ .Ljoined55_end:
++	lea 1024(%a1),%a1
++	rts
++.LcapBoth:
++	moveq #0,%d1
++	move.b ACC_WXOR_OFF(%a4),%d1
++	move.w ACC_MVPC_OFF(%a4),%d0
++	move.w ACC_MVPR_OFF(%a4),%d2
++	move.w ACC_CAPPC_OFF(%a4),%d3
++	bsr.w .LcapView
++	tst.b %d7
++	beq.s .LcapBlack
++	suba.l #NNUE_H*512,%a1
++.LcapBlack:
++	move.w #0x0800,%d1
++	move.b (ACC_BXOR_OFF-ACC_B0)(%a4),%d1
++	move.w (ACC_MVPC_OFF-ACC_B0)(%a4),%d0
++	move.w (ACC_MVPR_OFF-ACC_B0)(%a4),%d2
++	move.w (ACC_CAPPC_OFF-ACC_B0)(%a4),%d3
++	bsr.w .LcapView
++	move.l %a3,%d0
++	movem.l (%sp)+,%d2-%d7/%a2-%a6
++	rts
++.LcapView:
++	lea edge_direct,%a5
++	eor.w %d1,%d3
++	add.w %d3,%d3
++	add.w %d3,%d3
++	eor.w %d1,%d0
++	add.w %d0,%d0
++	add.w %d0,%d0
++	eor.w %d1,%d2
++	move.l edge_bank,%d6
++	beq.s .LcapDirect
++	move.l %d6,%a6
++	move.l (%a6,%d0.w),%a2
++	moveq #0,%d6
++	move.b %d2,%d6
++	add.w %d6,%d6
++	add.w %d6,%d6
++	move.l (%a5,%d3.w),%a6
++	move.l (%a2,%d6.w),%d6
++	beq.s .LcapDirect
++	bmi.s .LcapNeg
++	move.l %a6,%a2
++	move.l %d6,%a6
++	bra.w .Lj_oldrows
++.LcapDirect:
++	move.l (%a5,%d0.w),%a2
++	add.w %d2,%d2
++	add.w %d2,%d2
++	move.l (%a5,%d2.w),%a6
++	move.l (%a5,%d3.w),%a5
++	bra.w .LcapMiss
++.LcapNeg:
++	neg.l %d6
++	move.l %d6,%a2
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapNeg0_in:
++	bpl.s .LcapNeg0_upper
++.LcapNeg0_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapNeg0_one
++.LcapNeg0_lowerOut:
++	ble.s .LcapNeg0_end
++.LcapNeg0_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg0_end
++.LcapNeg0_upper:
++	tst.w %d0
++	bpl.s .LcapNeg0_check2
++.LcapNeg0_only:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg0_hiSat
++.LcapNeg0_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .LcapNeg0_end
++.LcapNeg0_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg0_twoSat
++.LcapNeg0_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg0_both:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg0_hiSat
++.LcapNeg0_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapNeg0_end
++.LcapNeg0_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg0_both
++.LcapNeg0_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg0_end
++.LcapNeg0_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg0_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapNeg1_in:
++	bpl.s .LcapNeg1_upper
++.LcapNeg1_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapNeg1_one
++.LcapNeg1_lowerOut:
++	ble.s .LcapNeg1_end
++.LcapNeg1_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg1_end
++.LcapNeg1_upper:
++	tst.w %d1
++	bpl.s .LcapNeg1_check2
++.LcapNeg1_only:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapNeg1_hiSat
++.LcapNeg1_hiBorrow:
++	add.w %d1,%d1
++	adda.w 8(%a1,%d1.w),%a3
++	bra.s .LcapNeg1_end
++.LcapNeg1_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg1_twoSat
++.LcapNeg1_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg1_both:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapNeg1_hiSat
++.LcapNeg1_hi:
++	add.w %d1,%d1
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapNeg1_end
++.LcapNeg1_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg1_both
++.LcapNeg1_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg1_end
++.LcapNeg1_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg1_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapNeg2_in:
++	bpl.s .LcapNeg2_upper
++.LcapNeg2_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapNeg2_one
++.LcapNeg2_lowerOut:
++	ble.s .LcapNeg2_end
++.LcapNeg2_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg2_end
++.LcapNeg2_upper:
++	tst.w %d2
++	bpl.s .LcapNeg2_check2
++.LcapNeg2_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg2_hiSat
++.LcapNeg2_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapNeg2_end
++.LcapNeg2_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg2_twoSat
++.LcapNeg2_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg2_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg2_hiSat
++.LcapNeg2_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapNeg2_end
++.LcapNeg2_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg2_both
++.LcapNeg2_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg2_end
++.LcapNeg2_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg2_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapNeg3_in:
++	bpl.s .LcapNeg3_upper
++.LcapNeg3_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapNeg3_one
++.LcapNeg3_lowerOut:
++	ble.s .LcapNeg3_end
++.LcapNeg3_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg3_end
++.LcapNeg3_upper:
++	tst.w %d3
++	bpl.s .LcapNeg3_check2
++.LcapNeg3_only:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg3_hiSat
++.LcapNeg3_hiBorrow:
++	adda.w 7(%a1,%d3.w),%a3
++	bra.s .LcapNeg3_end
++.LcapNeg3_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg3_twoSat
++.LcapNeg3_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg3_both:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg3_hiSat
++.LcapNeg3_hi:
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapNeg3_end
++.LcapNeg3_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg3_both
++.LcapNeg3_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg3_end
++.LcapNeg3_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg3_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapNeg4_in:
++	bpl.s .LcapNeg4_upper
++.LcapNeg4_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapNeg4_one
++.LcapNeg4_lowerOut:
++	ble.s .LcapNeg4_end
++.LcapNeg4_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg4_end
++.LcapNeg4_upper:
++	tst.w %d0
++	bpl.s .LcapNeg4_check2
++.LcapNeg4_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapNeg4_hiSat
++.LcapNeg4_hiBorrow:
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
++	bra.s .LcapNeg4_end
++.LcapNeg4_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg4_twoSat
++.LcapNeg4_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg4_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapNeg4_hiSat
++.LcapNeg4_hi:
++	add.w %d0,%d0
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapNeg4_end
++.LcapNeg4_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg4_both
++.LcapNeg4_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg4_end
++.LcapNeg4_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg4_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapNeg5_in:
++	bpl.s .LcapNeg5_upper
++.LcapNeg5_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapNeg5_one
++.LcapNeg5_lowerOut:
++	ble.s .LcapNeg5_end
++.LcapNeg5_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg5_end
++.LcapNeg5_upper:
++	tst.w %d1
++	bpl.s .LcapNeg5_check2
++.LcapNeg5_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg5_hiSat
++.LcapNeg5_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapNeg5_end
++.LcapNeg5_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg5_twoSat
++.LcapNeg5_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg5_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg5_hiSat
++.LcapNeg5_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapNeg5_end
++.LcapNeg5_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg5_both
++.LcapNeg5_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg5_end
++.LcapNeg5_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg5_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapNeg6_in:
++	bpl.s .LcapNeg6_upper
++.LcapNeg6_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapNeg6_one
++.LcapNeg6_lowerOut:
++	ble.s .LcapNeg6_end
++.LcapNeg6_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg6_end
++.LcapNeg6_upper:
++	tst.w %d2
++	bpl.s .LcapNeg6_check2
++.LcapNeg6_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg6_hiSat
++.LcapNeg6_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapNeg6_end
++.LcapNeg6_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg6_twoSat
++.LcapNeg6_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg6_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg6_hiSat
++.LcapNeg6_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapNeg6_end
++.LcapNeg6_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg6_both
++.LcapNeg6_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg6_end
++.LcapNeg6_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg6_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapNeg7_in:
++	bpl.s .LcapNeg7_upper
++.LcapNeg7_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapNeg7_one
++.LcapNeg7_lowerOut:
++	ble.s .LcapNeg7_end
++.LcapNeg7_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg7_end
++.LcapNeg7_upper:
++	tst.w %d3
++	bpl.s .LcapNeg7_check2
++.LcapNeg7_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg7_hiSat
++.LcapNeg7_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapNeg7_end
++.LcapNeg7_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg7_twoSat
++.LcapNeg7_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg7_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg7_hiSat
++.LcapNeg7_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapNeg7_end
++.LcapNeg7_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg7_both
++.LcapNeg7_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg7_end
++.LcapNeg7_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg7_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapNeg8_in:
++	bpl.s .LcapNeg8_upper
++.LcapNeg8_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapNeg8_one
++.LcapNeg8_lowerOut:
++	ble.s .LcapNeg8_end
++.LcapNeg8_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg8_end
++.LcapNeg8_upper:
++	tst.w %d0
++	bpl.s .LcapNeg8_check2
++.LcapNeg8_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapNeg8_hiSat
++.LcapNeg8_hiBorrow:
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
++	bra.s .LcapNeg8_end
++.LcapNeg8_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg8_twoSat
++.LcapNeg8_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg8_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapNeg8_hiSat
++.LcapNeg8_hi:
++	add.w %d0,%d0
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapNeg8_end
++.LcapNeg8_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg8_both
++.LcapNeg8_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg8_end
++.LcapNeg8_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg8_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapNeg9_in:
++	bpl.s .LcapNeg9_upper
++.LcapNeg9_lower:
++	cmp.w %d4,%d1
++	bls.s .LcapNeg9_one
++.LcapNeg9_lowerOut:
++	ble.s .LcapNeg9_end
++.LcapNeg9_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg9_end
++.LcapNeg9_upper:
++	tst.w %d1
++	bpl.s .LcapNeg9_check2
++.LcapNeg9_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg9_hiSat
++.LcapNeg9_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapNeg9_end
++.LcapNeg9_check2:
++	cmp.w %d4,%d1
++	bgt.s .LcapNeg9_twoSat
++.LcapNeg9_two:
++	add.w %d1,%d1
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg9_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg9_hiSat
++.LcapNeg9_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapNeg9_end
++.LcapNeg9_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg9_both
++.LcapNeg9_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg9_end
++.LcapNeg9_one:
++	add.w %d1,%d1
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg9_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapNeg10_in:
++	bpl.s .LcapNeg10_upper
++.LcapNeg10_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapNeg10_one
++.LcapNeg10_lowerOut:
++	ble.s .LcapNeg10_end
++.LcapNeg10_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg10_end
++.LcapNeg10_upper:
++	tst.w %d2
++	bpl.s .LcapNeg10_check2
++.LcapNeg10_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg10_hiSat
++.LcapNeg10_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapNeg10_end
++.LcapNeg10_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg10_twoSat
++.LcapNeg10_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg10_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg10_hiSat
++.LcapNeg10_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapNeg10_end
++.LcapNeg10_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg10_both
++.LcapNeg10_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg10_end
++.LcapNeg10_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg10_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapNeg11_in:
++	bpl.s .LcapNeg11_upper
++.LcapNeg11_lower:
++	cmp.w %d4,%d3
++	bls.s .LcapNeg11_one
++.LcapNeg11_lowerOut:
++	ble.s .LcapNeg11_end
++.LcapNeg11_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg11_end
++.LcapNeg11_upper:
++	tst.w %d3
++	bpl.s .LcapNeg11_check2
++.LcapNeg11_only:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg11_hiSat
++.LcapNeg11_hiBorrow:
++	adda.w 7(%a1,%d3.w),%a3
++	bra.s .LcapNeg11_end
++.LcapNeg11_check2:
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg11_twoSat
++.LcapNeg11_two:
++	add.w %d3,%d3
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg11_both:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg11_hiSat
++.LcapNeg11_hi:
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapNeg11_end
++.LcapNeg11_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg11_both
++.LcapNeg11_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg11_end
++.LcapNeg11_one:
++	add.w %d3,%d3
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg11_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapNeg12_in:
++	bpl.s .LcapNeg12_upper
++.LcapNeg12_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapNeg12_one
++.LcapNeg12_lowerOut:
++	ble.s .LcapNeg12_end
++.LcapNeg12_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg12_end
++.LcapNeg12_upper:
++	tst.w %d0
++	bpl.s .LcapNeg12_check2
++.LcapNeg12_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapNeg12_hiSat
++.LcapNeg12_hiBorrow:
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
++	bra.s .LcapNeg12_end
++.LcapNeg12_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg12_twoSat
++.LcapNeg12_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg12_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapNeg12_hiSat
++.LcapNeg12_hi:
++	add.w %d0,%d0
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapNeg12_end
++.LcapNeg12_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg12_both
++.LcapNeg12_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg12_end
++.LcapNeg12_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg12_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapNeg13_in:
++	bpl.s .LcapNeg13_upper
++.LcapNeg13_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapNeg13_one
++.LcapNeg13_lowerOut:
++	ble.s .LcapNeg13_end
++.LcapNeg13_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg13_end
++.LcapNeg13_upper:
++	tst.w %d1
++	bpl.s .LcapNeg13_check2
++.LcapNeg13_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg13_hiSat
++.LcapNeg13_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapNeg13_end
++.LcapNeg13_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg13_twoSat
++.LcapNeg13_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg13_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg13_hiSat
++.LcapNeg13_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapNeg13_end
++.LcapNeg13_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg13_both
++.LcapNeg13_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg13_end
++.LcapNeg13_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg13_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapNeg14_in:
++	bpl.s .LcapNeg14_upper
++.LcapNeg14_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapNeg14_one
++.LcapNeg14_lowerOut:
++	ble.s .LcapNeg14_end
++.LcapNeg14_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg14_end
++.LcapNeg14_upper:
++	tst.w %d2
++	bpl.s .LcapNeg14_check2
++.LcapNeg14_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg14_hiSat
++.LcapNeg14_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapNeg14_end
++.LcapNeg14_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg14_twoSat
++.LcapNeg14_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg14_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg14_hiSat
++.LcapNeg14_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapNeg14_end
++.LcapNeg14_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg14_both
++.LcapNeg14_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg14_end
++.LcapNeg14_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg14_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapNeg15_in:
++	bpl.s .LcapNeg15_upper
++.LcapNeg15_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapNeg15_one
++.LcapNeg15_lowerOut:
++	ble.s .LcapNeg15_end
++.LcapNeg15_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg15_end
++.LcapNeg15_upper:
++	tst.w %d3
++	bpl.s .LcapNeg15_check2
++.LcapNeg15_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg15_hiSat
++.LcapNeg15_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapNeg15_end
++.LcapNeg15_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg15_twoSat
++.LcapNeg15_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg15_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg15_hiSat
++.LcapNeg15_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapNeg15_end
++.LcapNeg15_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg15_both
++.LcapNeg15_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg15_end
++.LcapNeg15_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg15_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapNeg16_in:
++	bpl.s .LcapNeg16_upper
++.LcapNeg16_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapNeg16_one
++.LcapNeg16_lowerOut:
++	ble.s .LcapNeg16_end
++.LcapNeg16_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg16_end
++.LcapNeg16_upper:
++	tst.w %d0
++	bpl.s .LcapNeg16_check2
++.LcapNeg16_only:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg16_hiSat
++.LcapNeg16_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .LcapNeg16_end
++.LcapNeg16_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg16_twoSat
++.LcapNeg16_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg16_both:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg16_hiSat
++.LcapNeg16_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapNeg16_end
++.LcapNeg16_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg16_both
++.LcapNeg16_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg16_end
++.LcapNeg16_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg16_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapNeg17_in:
++	bpl.s .LcapNeg17_upper
++.LcapNeg17_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapNeg17_one
++.LcapNeg17_lowerOut:
++	ble.s .LcapNeg17_end
++.LcapNeg17_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg17_end
++.LcapNeg17_upper:
++	tst.w %d1
++	bpl.s .LcapNeg17_check2
++.LcapNeg17_only:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapNeg17_hiSat
++.LcapNeg17_hiBorrow:
++	add.w %d1,%d1
++	adda.w 8(%a1,%d1.w),%a3
++	bra.s .LcapNeg17_end
++.LcapNeg17_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg17_twoSat
++.LcapNeg17_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg17_both:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapNeg17_hiSat
++.LcapNeg17_hi:
++	add.w %d1,%d1
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapNeg17_end
++.LcapNeg17_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg17_both
++.LcapNeg17_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg17_end
++.LcapNeg17_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg17_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapNeg18_in:
++	bpl.s .LcapNeg18_upper
++.LcapNeg18_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapNeg18_one
++.LcapNeg18_lowerOut:
++	ble.s .LcapNeg18_end
++.LcapNeg18_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg18_end
++.LcapNeg18_upper:
++	tst.w %d2
++	bpl.s .LcapNeg18_check2
++.LcapNeg18_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg18_hiSat
++.LcapNeg18_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapNeg18_end
++.LcapNeg18_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg18_twoSat
++.LcapNeg18_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg18_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg18_hiSat
++.LcapNeg18_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapNeg18_end
++.LcapNeg18_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg18_both
++.LcapNeg18_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg18_end
++.LcapNeg18_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg18_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapNeg19_in:
++	bpl.s .LcapNeg19_upper
++.LcapNeg19_lower:
++	cmp.w %d4,%d3
++	bls.s .LcapNeg19_one
++.LcapNeg19_lowerOut:
++	ble.s .LcapNeg19_end
++.LcapNeg19_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg19_end
++.LcapNeg19_upper:
++	tst.w %d3
++	bpl.s .LcapNeg19_check2
++.LcapNeg19_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg19_hiSat
++.LcapNeg19_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapNeg19_end
++.LcapNeg19_check2:
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg19_twoSat
++.LcapNeg19_two:
++	add.w %d3,%d3
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg19_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg19_hiSat
++.LcapNeg19_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapNeg19_end
++.LcapNeg19_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg19_both
++.LcapNeg19_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg19_end
++.LcapNeg19_one:
++	add.w %d3,%d3
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg19_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapNeg20_in:
++	bpl.s .LcapNeg20_upper
++.LcapNeg20_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapNeg20_one
++.LcapNeg20_lowerOut:
++	ble.s .LcapNeg20_end
++.LcapNeg20_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg20_end
++.LcapNeg20_upper:
++	tst.w %d0
++	bpl.s .LcapNeg20_check2
++.LcapNeg20_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapNeg20_hiSat
++.LcapNeg20_hiBorrow:
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
++	bra.s .LcapNeg20_end
++.LcapNeg20_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg20_twoSat
++.LcapNeg20_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg20_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapNeg20_hiSat
++.LcapNeg20_hi:
++	add.w %d0,%d0
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapNeg20_end
++.LcapNeg20_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg20_both
++.LcapNeg20_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg20_end
++.LcapNeg20_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg20_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapNeg21_in:
++	bpl.s .LcapNeg21_upper
++.LcapNeg21_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapNeg21_one
++.LcapNeg21_lowerOut:
++	ble.s .LcapNeg21_end
++.LcapNeg21_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg21_end
++.LcapNeg21_upper:
++	tst.w %d1
++	bpl.s .LcapNeg21_check2
++.LcapNeg21_only:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapNeg21_hiSat
++.LcapNeg21_hiBorrow:
++	add.w %d1,%d1
++	adda.w 8(%a1,%d1.w),%a3
++	bra.s .LcapNeg21_end
++.LcapNeg21_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg21_twoSat
++.LcapNeg21_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg21_both:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapNeg21_hiSat
++.LcapNeg21_hi:
++	add.w %d1,%d1
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapNeg21_end
++.LcapNeg21_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg21_both
++.LcapNeg21_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg21_end
++.LcapNeg21_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg21_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapNeg22_in:
++	bpl.s .LcapNeg22_upper
++.LcapNeg22_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapNeg22_one
++.LcapNeg22_lowerOut:
++	ble.s .LcapNeg22_end
++.LcapNeg22_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg22_end
++.LcapNeg22_upper:
++	tst.w %d2
++	bpl.s .LcapNeg22_check2
++.LcapNeg22_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg22_hiSat
++.LcapNeg22_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapNeg22_end
++.LcapNeg22_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg22_twoSat
++.LcapNeg22_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg22_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg22_hiSat
++.LcapNeg22_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapNeg22_end
++.LcapNeg22_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg22_both
++.LcapNeg22_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg22_end
++.LcapNeg22_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg22_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapNeg23_in:
++	bpl.s .LcapNeg23_upper
++.LcapNeg23_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapNeg23_one
++.LcapNeg23_lowerOut:
++	ble.s .LcapNeg23_end
++.LcapNeg23_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg23_end
++.LcapNeg23_upper:
++	tst.w %d3
++	bpl.s .LcapNeg23_check2
++.LcapNeg23_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg23_hiSat
++.LcapNeg23_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapNeg23_end
++.LcapNeg23_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg23_twoSat
++.LcapNeg23_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg23_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg23_hiSat
++.LcapNeg23_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapNeg23_end
++.LcapNeg23_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg23_both
++.LcapNeg23_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg23_end
++.LcapNeg23_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg23_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapNeg24_in:
++	bpl.s .LcapNeg24_upper
++.LcapNeg24_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapNeg24_one
++.LcapNeg24_lowerOut:
++	ble.s .LcapNeg24_end
++.LcapNeg24_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg24_end
++.LcapNeg24_upper:
++	tst.w %d0
++	bpl.s .LcapNeg24_check2
++.LcapNeg24_only:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg24_hiSat
++.LcapNeg24_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .LcapNeg24_end
++.LcapNeg24_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg24_twoSat
++.LcapNeg24_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg24_both:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg24_hiSat
++.LcapNeg24_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapNeg24_end
++.LcapNeg24_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg24_both
++.LcapNeg24_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg24_end
++.LcapNeg24_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg24_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapNeg25_in:
++	bpl.s .LcapNeg25_upper
++.LcapNeg25_lower:
++	cmp.w %d4,%d1
++	bls.s .LcapNeg25_one
++.LcapNeg25_lowerOut:
++	ble.s .LcapNeg25_end
++.LcapNeg25_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg25_end
++.LcapNeg25_upper:
++	tst.w %d1
++	bpl.s .LcapNeg25_check2
++.LcapNeg25_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg25_hiSat
++.LcapNeg25_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapNeg25_end
++.LcapNeg25_check2:
++	cmp.w %d4,%d1
++	bgt.s .LcapNeg25_twoSat
++.LcapNeg25_two:
++	add.w %d1,%d1
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg25_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg25_hiSat
++.LcapNeg25_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapNeg25_end
++.LcapNeg25_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg25_both
++.LcapNeg25_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg25_end
++.LcapNeg25_one:
++	add.w %d1,%d1
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg25_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapNeg26_in:
++	bpl.s .LcapNeg26_upper
++.LcapNeg26_lower:
++	cmp.w %d4,%d2
++	bls.s .LcapNeg26_one
++.LcapNeg26_lowerOut:
++	ble.s .LcapNeg26_end
++.LcapNeg26_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg26_end
++.LcapNeg26_upper:
++	tst.w %d2
++	bpl.s .LcapNeg26_check2
++.LcapNeg26_only:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg26_hiSat
++.LcapNeg26_hiBorrow:
++	adda.w 3(%a1,%d2.w),%a3
++	bra.s .LcapNeg26_end
++.LcapNeg26_check2:
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg26_twoSat
++.LcapNeg26_two:
++	add.w %d2,%d2
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg26_both:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg26_hiSat
++.LcapNeg26_hi:
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapNeg26_end
++.LcapNeg26_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg26_both
++.LcapNeg26_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg26_end
++.LcapNeg26_one:
++	add.w %d2,%d2
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg26_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapNeg27_in:
++	bpl.s .LcapNeg27_upper
++.LcapNeg27_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapNeg27_one
++.LcapNeg27_lowerOut:
++	ble.s .LcapNeg27_end
++.LcapNeg27_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg27_end
++.LcapNeg27_upper:
++	tst.w %d3
++	bpl.s .LcapNeg27_check2
++.LcapNeg27_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg27_hiSat
++.LcapNeg27_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapNeg27_end
++.LcapNeg27_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg27_twoSat
++.LcapNeg27_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg27_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg27_hiSat
++.LcapNeg27_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapNeg27_end
++.LcapNeg27_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg27_both
++.LcapNeg27_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg27_end
++.LcapNeg27_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg27_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapNeg28_in:
++	bpl.s .LcapNeg28_upper
++.LcapNeg28_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapNeg28_one
++.LcapNeg28_lowerOut:
++	ble.s .LcapNeg28_end
++.LcapNeg28_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg28_end
++.LcapNeg28_upper:
++	tst.w %d0
++	bpl.s .LcapNeg28_check2
++.LcapNeg28_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapNeg28_hiSat
++.LcapNeg28_hiBorrow:
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
++	bra.s .LcapNeg28_end
++.LcapNeg28_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg28_twoSat
++.LcapNeg28_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg28_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapNeg28_hiSat
++.LcapNeg28_hi:
++	add.w %d0,%d0
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapNeg28_end
++.LcapNeg28_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg28_both
++.LcapNeg28_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg28_end
++.LcapNeg28_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg28_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapNeg29_in:
++	bpl.s .LcapNeg29_upper
++.LcapNeg29_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapNeg29_one
++.LcapNeg29_lowerOut:
++	ble.s .LcapNeg29_end
++.LcapNeg29_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg29_end
++.LcapNeg29_upper:
++	tst.w %d1
++	bpl.s .LcapNeg29_check2
++.LcapNeg29_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg29_hiSat
++.LcapNeg29_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapNeg29_end
++.LcapNeg29_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg29_twoSat
++.LcapNeg29_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg29_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg29_hiSat
++.LcapNeg29_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapNeg29_end
++.LcapNeg29_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg29_both
++.LcapNeg29_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg29_end
++.LcapNeg29_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg29_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapNeg30_in:
++	bpl.s .LcapNeg30_upper
++.LcapNeg30_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapNeg30_one
++.LcapNeg30_lowerOut:
++	ble.s .LcapNeg30_end
++.LcapNeg30_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg30_end
++.LcapNeg30_upper:
++	tst.w %d2
++	bpl.s .LcapNeg30_check2
++.LcapNeg30_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg30_hiSat
++.LcapNeg30_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapNeg30_end
++.LcapNeg30_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg30_twoSat
++.LcapNeg30_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg30_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg30_hiSat
++.LcapNeg30_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapNeg30_end
++.LcapNeg30_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg30_both
++.LcapNeg30_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg30_end
++.LcapNeg30_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg30_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapNeg31_in:
++	bpl.s .LcapNeg31_upper
++.LcapNeg31_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapNeg31_one
++.LcapNeg31_lowerOut:
++	ble.s .LcapNeg31_end
++.LcapNeg31_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg31_end
++.LcapNeg31_upper:
++	tst.w %d3
++	bpl.s .LcapNeg31_check2
++.LcapNeg31_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg31_hiSat
++.LcapNeg31_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapNeg31_end
++.LcapNeg31_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg31_twoSat
++.LcapNeg31_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg31_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg31_hiSat
++.LcapNeg31_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapNeg31_end
++.LcapNeg31_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg31_both
++.LcapNeg31_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg31_end
++.LcapNeg31_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg31_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapNeg32_in:
++	bpl.s .LcapNeg32_upper
++.LcapNeg32_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapNeg32_one
++.LcapNeg32_lowerOut:
++	ble.s .LcapNeg32_end
++.LcapNeg32_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg32_end
++.LcapNeg32_upper:
++	tst.w %d0
++	bpl.s .LcapNeg32_check2
++.LcapNeg32_only:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg32_hiSat
++.LcapNeg32_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .LcapNeg32_end
++.LcapNeg32_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg32_twoSat
++.LcapNeg32_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg32_both:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg32_hiSat
++.LcapNeg32_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapNeg32_end
++.LcapNeg32_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg32_both
++.LcapNeg32_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg32_end
++.LcapNeg32_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg32_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapNeg33_in:
++	bpl.s .LcapNeg33_upper
++.LcapNeg33_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapNeg33_one
++.LcapNeg33_lowerOut:
++	ble.s .LcapNeg33_end
++.LcapNeg33_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg33_end
++.LcapNeg33_upper:
++	tst.w %d1
++	bpl.s .LcapNeg33_check2
++.LcapNeg33_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg33_hiSat
++.LcapNeg33_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapNeg33_end
++.LcapNeg33_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg33_twoSat
++.LcapNeg33_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg33_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg33_hiSat
++.LcapNeg33_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapNeg33_end
++.LcapNeg33_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg33_both
++.LcapNeg33_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg33_end
++.LcapNeg33_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg33_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapNeg34_in:
++	bpl.s .LcapNeg34_upper
++.LcapNeg34_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapNeg34_one
++.LcapNeg34_lowerOut:
++	ble.s .LcapNeg34_end
++.LcapNeg34_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg34_end
++.LcapNeg34_upper:
++	tst.w %d2
++	bpl.s .LcapNeg34_check2
++.LcapNeg34_only:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg34_hiSat
++.LcapNeg34_hiBorrow:
++	adda.w 3(%a1,%d2.w),%a3
++	bra.s .LcapNeg34_end
++.LcapNeg34_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg34_twoSat
++.LcapNeg34_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg34_both:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg34_hiSat
++.LcapNeg34_hi:
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapNeg34_end
++.LcapNeg34_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg34_both
++.LcapNeg34_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg34_end
++.LcapNeg34_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg34_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapNeg35_in:
++	bpl.s .LcapNeg35_upper
++.LcapNeg35_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapNeg35_one
++.LcapNeg35_lowerOut:
++	ble.s .LcapNeg35_end
++.LcapNeg35_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg35_end
++.LcapNeg35_upper:
++	tst.w %d3
++	bpl.s .LcapNeg35_check2
++.LcapNeg35_only:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg35_hiSat
++.LcapNeg35_hiBorrow:
++	adda.w 7(%a1,%d3.w),%a3
++	bra.s .LcapNeg35_end
++.LcapNeg35_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg35_twoSat
++.LcapNeg35_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg35_both:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg35_hiSat
++.LcapNeg35_hi:
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapNeg35_end
++.LcapNeg35_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg35_both
++.LcapNeg35_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg35_end
++.LcapNeg35_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg35_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapNeg36_in:
++	bpl.s .LcapNeg36_upper
++.LcapNeg36_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapNeg36_one
++.LcapNeg36_lowerOut:
++	ble.s .LcapNeg36_end
++.LcapNeg36_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg36_end
++.LcapNeg36_upper:
++	tst.w %d0
++	bpl.s .LcapNeg36_check2
++.LcapNeg36_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapNeg36_hiSat
++.LcapNeg36_hiBorrow:
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
++	bra.s .LcapNeg36_end
++.LcapNeg36_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg36_twoSat
++.LcapNeg36_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg36_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapNeg36_hiSat
++.LcapNeg36_hi:
++	add.w %d0,%d0
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapNeg36_end
++.LcapNeg36_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg36_both
++.LcapNeg36_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg36_end
++.LcapNeg36_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg36_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapNeg37_in:
++	bpl.s .LcapNeg37_upper
++.LcapNeg37_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapNeg37_one
++.LcapNeg37_lowerOut:
++	ble.s .LcapNeg37_end
++.LcapNeg37_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg37_end
++.LcapNeg37_upper:
++	tst.w %d1
++	bpl.s .LcapNeg37_check2
++.LcapNeg37_only:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapNeg37_hiSat
++.LcapNeg37_hiBorrow:
++	add.w %d1,%d1
++	adda.w 8(%a1,%d1.w),%a3
++	bra.s .LcapNeg37_end
++.LcapNeg37_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg37_twoSat
++.LcapNeg37_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg37_both:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapNeg37_hiSat
++.LcapNeg37_hi:
++	add.w %d1,%d1
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapNeg37_end
++.LcapNeg37_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg37_both
++.LcapNeg37_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg37_end
++.LcapNeg37_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg37_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapNeg38_in:
++	bpl.s .LcapNeg38_upper
++.LcapNeg38_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapNeg38_one
++.LcapNeg38_lowerOut:
++	ble.s .LcapNeg38_end
++.LcapNeg38_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg38_end
++.LcapNeg38_upper:
++	tst.w %d2
++	bpl.s .LcapNeg38_check2
++.LcapNeg38_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg38_hiSat
++.LcapNeg38_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapNeg38_end
++.LcapNeg38_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg38_twoSat
++.LcapNeg38_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg38_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg38_hiSat
++.LcapNeg38_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapNeg38_end
++.LcapNeg38_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg38_both
++.LcapNeg38_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg38_end
++.LcapNeg38_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg38_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapNeg39_in:
++	bpl.s .LcapNeg39_upper
++.LcapNeg39_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapNeg39_one
++.LcapNeg39_lowerOut:
++	ble.s .LcapNeg39_end
++.LcapNeg39_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg39_end
++.LcapNeg39_upper:
++	tst.w %d3
++	bpl.s .LcapNeg39_check2
++.LcapNeg39_only:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg39_hiSat
++.LcapNeg39_hiBorrow:
++	adda.w 7(%a1,%d3.w),%a3
++	bra.s .LcapNeg39_end
++.LcapNeg39_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg39_twoSat
++.LcapNeg39_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg39_both:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg39_hiSat
++.LcapNeg39_hi:
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapNeg39_end
++.LcapNeg39_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg39_both
++.LcapNeg39_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg39_end
++.LcapNeg39_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg39_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapNeg40_in:
++	bpl.s .LcapNeg40_upper
++.LcapNeg40_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapNeg40_one
++.LcapNeg40_lowerOut:
++	ble.s .LcapNeg40_end
++.LcapNeg40_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg40_end
++.LcapNeg40_upper:
++	tst.w %d0
++	bpl.s .LcapNeg40_check2
++.LcapNeg40_only:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg40_hiSat
++.LcapNeg40_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .LcapNeg40_end
++.LcapNeg40_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg40_twoSat
++.LcapNeg40_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg40_both:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg40_hiSat
++.LcapNeg40_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapNeg40_end
++.LcapNeg40_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg40_both
++.LcapNeg40_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg40_end
++.LcapNeg40_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg40_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapNeg41_in:
++	bpl.s .LcapNeg41_upper
++.LcapNeg41_lower:
++	cmp.w %d4,%d1
++	bls.s .LcapNeg41_one
++.LcapNeg41_lowerOut:
++	ble.s .LcapNeg41_end
++.LcapNeg41_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg41_end
++.LcapNeg41_upper:
++	tst.w %d1
++	bpl.s .LcapNeg41_check2
++.LcapNeg41_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg41_hiSat
++.LcapNeg41_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapNeg41_end
++.LcapNeg41_check2:
++	cmp.w %d4,%d1
++	bgt.s .LcapNeg41_twoSat
++.LcapNeg41_two:
++	add.w %d1,%d1
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg41_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg41_hiSat
++.LcapNeg41_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapNeg41_end
++.LcapNeg41_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg41_both
++.LcapNeg41_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg41_end
++.LcapNeg41_one:
++	add.w %d1,%d1
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg41_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapNeg42_in:
++	bpl.s .LcapNeg42_upper
++.LcapNeg42_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapNeg42_one
++.LcapNeg42_lowerOut:
++	ble.s .LcapNeg42_end
++.LcapNeg42_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg42_end
++.LcapNeg42_upper:
++	tst.w %d2
++	bpl.s .LcapNeg42_check2
++.LcapNeg42_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg42_hiSat
++.LcapNeg42_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapNeg42_end
++.LcapNeg42_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg42_twoSat
++.LcapNeg42_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg42_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg42_hiSat
++.LcapNeg42_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapNeg42_end
++.LcapNeg42_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg42_both
++.LcapNeg42_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg42_end
++.LcapNeg42_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg42_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapNeg43_in:
++	bpl.s .LcapNeg43_upper
++.LcapNeg43_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapNeg43_one
++.LcapNeg43_lowerOut:
++	ble.s .LcapNeg43_end
++.LcapNeg43_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg43_end
++.LcapNeg43_upper:
++	tst.w %d3
++	bpl.s .LcapNeg43_check2
++.LcapNeg43_only:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg43_hiSat
++.LcapNeg43_hiBorrow:
++	adda.w 7(%a1,%d3.w),%a3
++	bra.s .LcapNeg43_end
++.LcapNeg43_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg43_twoSat
++.LcapNeg43_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg43_both:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg43_hiSat
++.LcapNeg43_hi:
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapNeg43_end
++.LcapNeg43_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg43_both
++.LcapNeg43_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg43_end
++.LcapNeg43_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg43_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapNeg44_in:
++	bpl.s .LcapNeg44_upper
++.LcapNeg44_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapNeg44_one
++.LcapNeg44_lowerOut:
++	ble.s .LcapNeg44_end
++.LcapNeg44_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg44_end
++.LcapNeg44_upper:
++	tst.w %d0
++	bpl.s .LcapNeg44_check2
++.LcapNeg44_only:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg44_hiSat
++.LcapNeg44_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .LcapNeg44_end
++.LcapNeg44_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg44_twoSat
++.LcapNeg44_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg44_both:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg44_hiSat
++.LcapNeg44_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapNeg44_end
++.LcapNeg44_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg44_both
++.LcapNeg44_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg44_end
++.LcapNeg44_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg44_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapNeg45_in:
++	bpl.s .LcapNeg45_upper
++.LcapNeg45_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapNeg45_one
++.LcapNeg45_lowerOut:
++	ble.s .LcapNeg45_end
++.LcapNeg45_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg45_end
++.LcapNeg45_upper:
++	tst.w %d1
++	bpl.s .LcapNeg45_check2
++.LcapNeg45_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg45_hiSat
++.LcapNeg45_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapNeg45_end
++.LcapNeg45_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg45_twoSat
++.LcapNeg45_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg45_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg45_hiSat
++.LcapNeg45_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapNeg45_end
++.LcapNeg45_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg45_both
++.LcapNeg45_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg45_end
++.LcapNeg45_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg45_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapNeg46_in:
++	bpl.s .LcapNeg46_upper
++.LcapNeg46_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapNeg46_one
++.LcapNeg46_lowerOut:
++	ble.s .LcapNeg46_end
++.LcapNeg46_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg46_end
++.LcapNeg46_upper:
++	tst.w %d2
++	bpl.s .LcapNeg46_check2
++.LcapNeg46_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg46_hiSat
++.LcapNeg46_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapNeg46_end
++.LcapNeg46_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg46_twoSat
++.LcapNeg46_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg46_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapNeg46_hiSat
++.LcapNeg46_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapNeg46_end
++.LcapNeg46_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg46_both
++.LcapNeg46_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg46_end
++.LcapNeg46_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg46_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapNeg47_in:
++	bpl.s .LcapNeg47_upper
++.LcapNeg47_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapNeg47_one
++.LcapNeg47_lowerOut:
++	ble.s .LcapNeg47_end
++.LcapNeg47_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg47_end
++.LcapNeg47_upper:
++	tst.w %d3
++	bpl.s .LcapNeg47_check2
++.LcapNeg47_only:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg47_hiSat
++.LcapNeg47_hiBorrow:
++	adda.w 7(%a1,%d3.w),%a3
++	bra.s .LcapNeg47_end
++.LcapNeg47_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg47_twoSat
++.LcapNeg47_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg47_both:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg47_hiSat
++.LcapNeg47_hi:
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapNeg47_end
++.LcapNeg47_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg47_both
++.LcapNeg47_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg47_end
++.LcapNeg47_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg47_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapNeg48_in:
++	bpl.s .LcapNeg48_upper
++.LcapNeg48_lower:
++	cmp.w %d4,%d0
++	bls.s .LcapNeg48_one
++.LcapNeg48_lowerOut:
++	ble.s .LcapNeg48_end
++.LcapNeg48_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg48_end
++.LcapNeg48_upper:
++	tst.w %d0
++	bpl.s .LcapNeg48_check2
++.LcapNeg48_only:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg48_hiSat
++.LcapNeg48_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .LcapNeg48_end
++.LcapNeg48_check2:
++	cmp.w %d4,%d0
++	bgt.s .LcapNeg48_twoSat
++.LcapNeg48_two:
++	add.w %d0,%d0
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg48_both:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg48_hiSat
++.LcapNeg48_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapNeg48_end
++.LcapNeg48_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg48_both
++.LcapNeg48_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg48_end
++.LcapNeg48_one:
++	add.w %d0,%d0
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg48_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapNeg49_in:
++	bpl.s .LcapNeg49_upper
++.LcapNeg49_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapNeg49_one
++.LcapNeg49_lowerOut:
++	ble.s .LcapNeg49_end
++.LcapNeg49_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg49_end
++.LcapNeg49_upper:
++	tst.w %d1
++	bpl.s .LcapNeg49_check2
++.LcapNeg49_only:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapNeg49_hiSat
++.LcapNeg49_hiBorrow:
++	add.w %d1,%d1
++	adda.w 8(%a1,%d1.w),%a3
++	bra.s .LcapNeg49_end
++.LcapNeg49_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg49_twoSat
++.LcapNeg49_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg49_both:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapNeg49_hiSat
++.LcapNeg49_hi:
++	add.w %d1,%d1
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapNeg49_end
++.LcapNeg49_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg49_both
++.LcapNeg49_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg49_end
++.LcapNeg49_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg49_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapNeg50_in:
++	bpl.s .LcapNeg50_upper
++.LcapNeg50_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapNeg50_one
++.LcapNeg50_lowerOut:
++	ble.s .LcapNeg50_end
++.LcapNeg50_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg50_end
++.LcapNeg50_upper:
++	tst.w %d2
++	bpl.s .LcapNeg50_check2
++.LcapNeg50_only:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg50_hiSat
++.LcapNeg50_hiBorrow:
++	adda.w 3(%a1,%d2.w),%a3
++	bra.s .LcapNeg50_end
++.LcapNeg50_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg50_twoSat
++.LcapNeg50_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg50_both:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg50_hiSat
++.LcapNeg50_hi:
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapNeg50_end
++.LcapNeg50_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg50_both
++.LcapNeg50_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg50_end
++.LcapNeg50_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg50_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapNeg51_in:
++	bpl.s .LcapNeg51_upper
++.LcapNeg51_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapNeg51_one
++.LcapNeg51_lowerOut:
++	ble.s .LcapNeg51_end
++.LcapNeg51_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg51_end
++.LcapNeg51_upper:
++	tst.w %d3
++	bpl.s .LcapNeg51_check2
++.LcapNeg51_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg51_hiSat
++.LcapNeg51_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapNeg51_end
++.LcapNeg51_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg51_twoSat
++.LcapNeg51_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg51_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg51_hiSat
++.LcapNeg51_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapNeg51_end
++.LcapNeg51_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg51_both
++.LcapNeg51_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg51_end
++.LcapNeg51_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg51_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapNeg52_in:
++	bpl.s .LcapNeg52_upper
++.LcapNeg52_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapNeg52_one
++.LcapNeg52_lowerOut:
++	ble.s .LcapNeg52_end
++.LcapNeg52_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg52_end
++.LcapNeg52_upper:
++	tst.w %d0
++	bpl.s .LcapNeg52_check2
++.LcapNeg52_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapNeg52_hiSat
++.LcapNeg52_hiBorrow:
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
++	bra.s .LcapNeg52_end
++.LcapNeg52_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapNeg52_twoSat
++.LcapNeg52_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg52_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapNeg52_hiSat
++.LcapNeg52_hi:
++	add.w %d0,%d0
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapNeg52_end
++.LcapNeg52_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg52_both
++.LcapNeg52_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg52_end
++.LcapNeg52_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapNeg52_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapNeg53_in:
++	bpl.s .LcapNeg53_upper
++.LcapNeg53_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapNeg53_one
++.LcapNeg53_lowerOut:
++	ble.s .LcapNeg53_end
++.LcapNeg53_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg53_end
++.LcapNeg53_upper:
++	tst.w %d1
++	bpl.s .LcapNeg53_check2
++.LcapNeg53_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg53_hiSat
++.LcapNeg53_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapNeg53_end
++.LcapNeg53_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg53_twoSat
++.LcapNeg53_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg53_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapNeg53_hiSat
++.LcapNeg53_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapNeg53_end
++.LcapNeg53_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg53_both
++.LcapNeg53_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg53_end
++.LcapNeg53_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapNeg53_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapNeg54_in:
++	bpl.s .LcapNeg54_upper
++.LcapNeg54_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapNeg54_one
++.LcapNeg54_lowerOut:
++	ble.s .LcapNeg54_end
++.LcapNeg54_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg54_end
++.LcapNeg54_upper:
++	tst.w %d2
++	bpl.s .LcapNeg54_check2
++.LcapNeg54_only:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg54_hiSat
++.LcapNeg54_hiBorrow:
++	adda.w 3(%a1,%d2.w),%a3
++	bra.s .LcapNeg54_end
++.LcapNeg54_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg54_twoSat
++.LcapNeg54_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg54_both:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapNeg54_hiSat
++.LcapNeg54_hi:
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapNeg54_end
++.LcapNeg54_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapNeg54_both
++.LcapNeg54_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapNeg54_end
++.LcapNeg54_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapNeg54_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapNeg55_in:
++	bpl.s .LcapNeg55_upper
++.LcapNeg55_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapNeg55_one
++.LcapNeg55_lowerOut:
++	ble.s .LcapNeg55_end
++.LcapNeg55_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg55_end
++.LcapNeg55_upper:
++	tst.w %d3
++	bpl.s .LcapNeg55_check2
++.LcapNeg55_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg55_hiSat
++.LcapNeg55_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapNeg55_end
++.LcapNeg55_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapNeg55_twoSat
++.LcapNeg55_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg55_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapNeg55_hiSat
++.LcapNeg55_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapNeg55_end
++.LcapNeg55_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapNeg55_both
++.LcapNeg55_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapNeg55_end
++.LcapNeg55_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapNeg55_end:
++	lea 1024(%a1),%a1
++	rts
++.LcapMiss:
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a5)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapMiss0_in:
++	bpl.s .LcapMiss0_upper
++.LcapMiss0_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapMiss0_one
++.LcapMiss0_lowerOut:
++	ble.s .LcapMiss0_end
++.LcapMiss0_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss0_end
++.LcapMiss0_upper:
++	tst.w %d0
++	bpl.s .LcapMiss0_check2
++.LcapMiss0_only:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss0_hiSat
++.LcapMiss0_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .LcapMiss0_end
++.LcapMiss0_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss0_twoSat
++.LcapMiss0_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss0_both:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss0_hiSat
++.LcapMiss0_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapMiss0_end
++.LcapMiss0_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss0_both
++.LcapMiss0_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss0_end
++.LcapMiss0_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss0_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a5)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapMiss1_in:
++	bpl.s .LcapMiss1_upper
++.LcapMiss1_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapMiss1_one
++.LcapMiss1_lowerOut:
++	ble.s .LcapMiss1_end
++.LcapMiss1_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss1_end
++.LcapMiss1_upper:
++	tst.w %d1
++	bpl.s .LcapMiss1_check2
++.LcapMiss1_only:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapMiss1_hiSat
++.LcapMiss1_hiBorrow:
++	add.w %d1,%d1
++	adda.w 8(%a1,%d1.w),%a3
++	bra.s .LcapMiss1_end
++.LcapMiss1_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss1_twoSat
++.LcapMiss1_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss1_both:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapMiss1_hiSat
++.LcapMiss1_hi:
++	add.w %d1,%d1
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapMiss1_end
++.LcapMiss1_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss1_both
++.LcapMiss1_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss1_end
++.LcapMiss1_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss1_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a5)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapMiss2_in:
++	bpl.s .LcapMiss2_upper
++.LcapMiss2_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapMiss2_one
++.LcapMiss2_lowerOut:
++	ble.s .LcapMiss2_end
++.LcapMiss2_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss2_end
++.LcapMiss2_upper:
++	tst.w %d2
++	bpl.s .LcapMiss2_check2
++.LcapMiss2_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss2_hiSat
++.LcapMiss2_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapMiss2_end
++.LcapMiss2_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss2_twoSat
++.LcapMiss2_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss2_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss2_hiSat
++.LcapMiss2_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapMiss2_end
++.LcapMiss2_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss2_both
++.LcapMiss2_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss2_end
++.LcapMiss2_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss2_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a5)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapMiss3_in:
++	bpl.s .LcapMiss3_upper
++.LcapMiss3_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapMiss3_one
++.LcapMiss3_lowerOut:
++	ble.s .LcapMiss3_end
++.LcapMiss3_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss3_end
++.LcapMiss3_upper:
++	tst.w %d3
++	bpl.s .LcapMiss3_check2
++.LcapMiss3_only:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss3_hiSat
++.LcapMiss3_hiBorrow:
++	adda.w 7(%a1,%d3.w),%a3
++	bra.s .LcapMiss3_end
++.LcapMiss3_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss3_twoSat
++.LcapMiss3_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss3_both:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss3_hiSat
++.LcapMiss3_hi:
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapMiss3_end
++.LcapMiss3_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss3_both
++.LcapMiss3_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss3_end
++.LcapMiss3_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss3_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a5)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapMiss4_in:
++	bpl.s .LcapMiss4_upper
++.LcapMiss4_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapMiss4_one
++.LcapMiss4_lowerOut:
++	ble.s .LcapMiss4_end
++.LcapMiss4_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss4_end
++.LcapMiss4_upper:
++	tst.w %d0
++	bpl.s .LcapMiss4_check2
++.LcapMiss4_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapMiss4_hiSat
++.LcapMiss4_hiBorrow:
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
++	bra.s .LcapMiss4_end
++.LcapMiss4_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss4_twoSat
++.LcapMiss4_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss4_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapMiss4_hiSat
++.LcapMiss4_hi:
++	add.w %d0,%d0
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapMiss4_end
++.LcapMiss4_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss4_both
++.LcapMiss4_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss4_end
++.LcapMiss4_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss4_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a5)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapMiss5_in:
++	bpl.s .LcapMiss5_upper
++.LcapMiss5_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapMiss5_one
++.LcapMiss5_lowerOut:
++	ble.s .LcapMiss5_end
++.LcapMiss5_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss5_end
++.LcapMiss5_upper:
++	tst.w %d1
++	bpl.s .LcapMiss5_check2
++.LcapMiss5_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss5_hiSat
++.LcapMiss5_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapMiss5_end
++.LcapMiss5_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss5_twoSat
++.LcapMiss5_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss5_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss5_hiSat
++.LcapMiss5_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapMiss5_end
++.LcapMiss5_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss5_both
++.LcapMiss5_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss5_end
++.LcapMiss5_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss5_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a5)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapMiss6_in:
++	bpl.s .LcapMiss6_upper
++.LcapMiss6_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapMiss6_one
++.LcapMiss6_lowerOut:
++	ble.s .LcapMiss6_end
++.LcapMiss6_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss6_end
++.LcapMiss6_upper:
++	tst.w %d2
++	bpl.s .LcapMiss6_check2
++.LcapMiss6_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss6_hiSat
++.LcapMiss6_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapMiss6_end
++.LcapMiss6_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss6_twoSat
++.LcapMiss6_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss6_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss6_hiSat
++.LcapMiss6_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapMiss6_end
++.LcapMiss6_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss6_both
++.LcapMiss6_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss6_end
++.LcapMiss6_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss6_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a5)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapMiss7_in:
++	bpl.s .LcapMiss7_upper
++.LcapMiss7_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapMiss7_one
++.LcapMiss7_lowerOut:
++	ble.s .LcapMiss7_end
++.LcapMiss7_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss7_end
++.LcapMiss7_upper:
++	tst.w %d3
++	bpl.s .LcapMiss7_check2
++.LcapMiss7_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss7_hiSat
++.LcapMiss7_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapMiss7_end
++.LcapMiss7_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss7_twoSat
++.LcapMiss7_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss7_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss7_hiSat
++.LcapMiss7_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapMiss7_end
++.LcapMiss7_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss7_both
++.LcapMiss7_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss7_end
++.LcapMiss7_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss7_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a5)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapMiss8_in:
++	bpl.s .LcapMiss8_upper
++.LcapMiss8_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapMiss8_one
++.LcapMiss8_lowerOut:
++	ble.s .LcapMiss8_end
++.LcapMiss8_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss8_end
++.LcapMiss8_upper:
++	tst.w %d0
++	bpl.s .LcapMiss8_check2
++.LcapMiss8_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapMiss8_hiSat
++.LcapMiss8_hiBorrow:
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
++	bra.s .LcapMiss8_end
++.LcapMiss8_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss8_twoSat
++.LcapMiss8_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss8_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapMiss8_hiSat
++.LcapMiss8_hi:
++	add.w %d0,%d0
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapMiss8_end
++.LcapMiss8_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss8_both
++.LcapMiss8_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss8_end
++.LcapMiss8_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss8_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a5)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapMiss9_in:
++	bpl.s .LcapMiss9_upper
++.LcapMiss9_lower:
++	cmp.w %d4,%d1
++	bls.s .LcapMiss9_one
++.LcapMiss9_lowerOut:
++	ble.s .LcapMiss9_end
++.LcapMiss9_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss9_end
++.LcapMiss9_upper:
++	tst.w %d1
++	bpl.s .LcapMiss9_check2
++.LcapMiss9_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss9_hiSat
++.LcapMiss9_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapMiss9_end
++.LcapMiss9_check2:
++	cmp.w %d4,%d1
++	bgt.s .LcapMiss9_twoSat
++.LcapMiss9_two:
++	add.w %d1,%d1
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss9_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss9_hiSat
++.LcapMiss9_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapMiss9_end
++.LcapMiss9_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss9_both
++.LcapMiss9_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss9_end
++.LcapMiss9_one:
++	add.w %d1,%d1
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss9_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a5)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapMiss10_in:
++	bpl.s .LcapMiss10_upper
++.LcapMiss10_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapMiss10_one
++.LcapMiss10_lowerOut:
++	ble.s .LcapMiss10_end
++.LcapMiss10_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss10_end
++.LcapMiss10_upper:
++	tst.w %d2
++	bpl.s .LcapMiss10_check2
++.LcapMiss10_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss10_hiSat
++.LcapMiss10_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapMiss10_end
++.LcapMiss10_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss10_twoSat
++.LcapMiss10_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss10_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss10_hiSat
++.LcapMiss10_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapMiss10_end
++.LcapMiss10_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss10_both
++.LcapMiss10_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss10_end
++.LcapMiss10_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss10_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a5)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapMiss11_in:
++	bpl.s .LcapMiss11_upper
++.LcapMiss11_lower:
++	cmp.w %d4,%d3
++	bls.s .LcapMiss11_one
++.LcapMiss11_lowerOut:
++	ble.s .LcapMiss11_end
++.LcapMiss11_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss11_end
++.LcapMiss11_upper:
++	tst.w %d3
++	bpl.s .LcapMiss11_check2
++.LcapMiss11_only:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss11_hiSat
++.LcapMiss11_hiBorrow:
++	adda.w 7(%a1,%d3.w),%a3
++	bra.s .LcapMiss11_end
++.LcapMiss11_check2:
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss11_twoSat
++.LcapMiss11_two:
++	add.w %d3,%d3
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss11_both:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss11_hiSat
++.LcapMiss11_hi:
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapMiss11_end
++.LcapMiss11_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss11_both
++.LcapMiss11_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss11_end
++.LcapMiss11_one:
++	add.w %d3,%d3
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss11_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a5)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapMiss12_in:
++	bpl.s .LcapMiss12_upper
++.LcapMiss12_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapMiss12_one
++.LcapMiss12_lowerOut:
++	ble.s .LcapMiss12_end
++.LcapMiss12_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss12_end
++.LcapMiss12_upper:
++	tst.w %d0
++	bpl.s .LcapMiss12_check2
++.LcapMiss12_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapMiss12_hiSat
++.LcapMiss12_hiBorrow:
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
++	bra.s .LcapMiss12_end
++.LcapMiss12_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss12_twoSat
++.LcapMiss12_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss12_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapMiss12_hiSat
++.LcapMiss12_hi:
++	add.w %d0,%d0
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapMiss12_end
++.LcapMiss12_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss12_both
++.LcapMiss12_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss12_end
++.LcapMiss12_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss12_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a5)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapMiss13_in:
++	bpl.s .LcapMiss13_upper
++.LcapMiss13_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapMiss13_one
++.LcapMiss13_lowerOut:
++	ble.s .LcapMiss13_end
++.LcapMiss13_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss13_end
++.LcapMiss13_upper:
++	tst.w %d1
++	bpl.s .LcapMiss13_check2
++.LcapMiss13_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss13_hiSat
++.LcapMiss13_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapMiss13_end
++.LcapMiss13_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss13_twoSat
++.LcapMiss13_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss13_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss13_hiSat
++.LcapMiss13_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapMiss13_end
++.LcapMiss13_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss13_both
++.LcapMiss13_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss13_end
++.LcapMiss13_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss13_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a5)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapMiss14_in:
++	bpl.s .LcapMiss14_upper
++.LcapMiss14_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapMiss14_one
++.LcapMiss14_lowerOut:
++	ble.s .LcapMiss14_end
++.LcapMiss14_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss14_end
++.LcapMiss14_upper:
++	tst.w %d2
++	bpl.s .LcapMiss14_check2
++.LcapMiss14_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss14_hiSat
++.LcapMiss14_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapMiss14_end
++.LcapMiss14_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss14_twoSat
++.LcapMiss14_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss14_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss14_hiSat
++.LcapMiss14_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapMiss14_end
++.LcapMiss14_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss14_both
++.LcapMiss14_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss14_end
++.LcapMiss14_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss14_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a5)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapMiss15_in:
++	bpl.s .LcapMiss15_upper
++.LcapMiss15_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapMiss15_one
++.LcapMiss15_lowerOut:
++	ble.s .LcapMiss15_end
++.LcapMiss15_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss15_end
++.LcapMiss15_upper:
++	tst.w %d3
++	bpl.s .LcapMiss15_check2
++.LcapMiss15_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss15_hiSat
++.LcapMiss15_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapMiss15_end
++.LcapMiss15_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss15_twoSat
++.LcapMiss15_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss15_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss15_hiSat
++.LcapMiss15_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapMiss15_end
++.LcapMiss15_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss15_both
++.LcapMiss15_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss15_end
++.LcapMiss15_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss15_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a5)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapMiss16_in:
++	bpl.s .LcapMiss16_upper
++.LcapMiss16_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapMiss16_one
++.LcapMiss16_lowerOut:
++	ble.s .LcapMiss16_end
++.LcapMiss16_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss16_end
++.LcapMiss16_upper:
++	tst.w %d0
++	bpl.s .LcapMiss16_check2
++.LcapMiss16_only:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss16_hiSat
++.LcapMiss16_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .LcapMiss16_end
++.LcapMiss16_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss16_twoSat
++.LcapMiss16_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss16_both:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss16_hiSat
++.LcapMiss16_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapMiss16_end
++.LcapMiss16_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss16_both
++.LcapMiss16_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss16_end
++.LcapMiss16_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss16_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a5)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapMiss17_in:
++	bpl.s .LcapMiss17_upper
++.LcapMiss17_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapMiss17_one
++.LcapMiss17_lowerOut:
++	ble.s .LcapMiss17_end
++.LcapMiss17_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss17_end
++.LcapMiss17_upper:
++	tst.w %d1
++	bpl.s .LcapMiss17_check2
++.LcapMiss17_only:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapMiss17_hiSat
++.LcapMiss17_hiBorrow:
++	add.w %d1,%d1
++	adda.w 8(%a1,%d1.w),%a3
++	bra.s .LcapMiss17_end
++.LcapMiss17_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss17_twoSat
++.LcapMiss17_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss17_both:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapMiss17_hiSat
++.LcapMiss17_hi:
++	add.w %d1,%d1
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapMiss17_end
++.LcapMiss17_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss17_both
++.LcapMiss17_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss17_end
++.LcapMiss17_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss17_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a5)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapMiss18_in:
++	bpl.s .LcapMiss18_upper
++.LcapMiss18_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapMiss18_one
++.LcapMiss18_lowerOut:
++	ble.s .LcapMiss18_end
++.LcapMiss18_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss18_end
++.LcapMiss18_upper:
++	tst.w %d2
++	bpl.s .LcapMiss18_check2
++.LcapMiss18_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss18_hiSat
++.LcapMiss18_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapMiss18_end
++.LcapMiss18_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss18_twoSat
++.LcapMiss18_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss18_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss18_hiSat
++.LcapMiss18_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapMiss18_end
++.LcapMiss18_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss18_both
++.LcapMiss18_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss18_end
++.LcapMiss18_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss18_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a5)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapMiss19_in:
++	bpl.s .LcapMiss19_upper
++.LcapMiss19_lower:
++	cmp.w %d4,%d3
++	bls.s .LcapMiss19_one
++.LcapMiss19_lowerOut:
++	ble.s .LcapMiss19_end
++.LcapMiss19_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss19_end
++.LcapMiss19_upper:
++	tst.w %d3
++	bpl.s .LcapMiss19_check2
++.LcapMiss19_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss19_hiSat
++.LcapMiss19_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapMiss19_end
++.LcapMiss19_check2:
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss19_twoSat
++.LcapMiss19_two:
++	add.w %d3,%d3
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss19_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss19_hiSat
++.LcapMiss19_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapMiss19_end
++.LcapMiss19_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss19_both
++.LcapMiss19_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss19_end
++.LcapMiss19_one:
++	add.w %d3,%d3
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss19_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a5)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapMiss20_in:
++	bpl.s .LcapMiss20_upper
++.LcapMiss20_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapMiss20_one
++.LcapMiss20_lowerOut:
++	ble.s .LcapMiss20_end
++.LcapMiss20_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss20_end
++.LcapMiss20_upper:
++	tst.w %d0
++	bpl.s .LcapMiss20_check2
++.LcapMiss20_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapMiss20_hiSat
++.LcapMiss20_hiBorrow:
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
++	bra.s .LcapMiss20_end
++.LcapMiss20_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss20_twoSat
++.LcapMiss20_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss20_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapMiss20_hiSat
++.LcapMiss20_hi:
++	add.w %d0,%d0
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapMiss20_end
++.LcapMiss20_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss20_both
++.LcapMiss20_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss20_end
++.LcapMiss20_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss20_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a5)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapMiss21_in:
++	bpl.s .LcapMiss21_upper
++.LcapMiss21_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapMiss21_one
++.LcapMiss21_lowerOut:
++	ble.s .LcapMiss21_end
++.LcapMiss21_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss21_end
++.LcapMiss21_upper:
++	tst.w %d1
++	bpl.s .LcapMiss21_check2
++.LcapMiss21_only:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapMiss21_hiSat
++.LcapMiss21_hiBorrow:
++	add.w %d1,%d1
++	adda.w 8(%a1,%d1.w),%a3
++	bra.s .LcapMiss21_end
++.LcapMiss21_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss21_twoSat
++.LcapMiss21_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss21_both:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapMiss21_hiSat
++.LcapMiss21_hi:
++	add.w %d1,%d1
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapMiss21_end
++.LcapMiss21_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss21_both
++.LcapMiss21_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss21_end
++.LcapMiss21_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss21_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a5)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapMiss22_in:
++	bpl.s .LcapMiss22_upper
++.LcapMiss22_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapMiss22_one
++.LcapMiss22_lowerOut:
++	ble.s .LcapMiss22_end
++.LcapMiss22_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss22_end
++.LcapMiss22_upper:
++	tst.w %d2
++	bpl.s .LcapMiss22_check2
++.LcapMiss22_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss22_hiSat
++.LcapMiss22_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapMiss22_end
++.LcapMiss22_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss22_twoSat
++.LcapMiss22_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss22_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss22_hiSat
++.LcapMiss22_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapMiss22_end
++.LcapMiss22_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss22_both
++.LcapMiss22_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss22_end
++.LcapMiss22_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss22_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a5)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapMiss23_in:
++	bpl.s .LcapMiss23_upper
++.LcapMiss23_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapMiss23_one
++.LcapMiss23_lowerOut:
++	ble.s .LcapMiss23_end
++.LcapMiss23_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss23_end
++.LcapMiss23_upper:
++	tst.w %d3
++	bpl.s .LcapMiss23_check2
++.LcapMiss23_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss23_hiSat
++.LcapMiss23_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapMiss23_end
++.LcapMiss23_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss23_twoSat
++.LcapMiss23_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss23_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss23_hiSat
++.LcapMiss23_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapMiss23_end
++.LcapMiss23_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss23_both
++.LcapMiss23_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss23_end
++.LcapMiss23_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss23_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a5)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapMiss24_in:
++	bpl.s .LcapMiss24_upper
++.LcapMiss24_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapMiss24_one
++.LcapMiss24_lowerOut:
++	ble.s .LcapMiss24_end
++.LcapMiss24_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss24_end
++.LcapMiss24_upper:
++	tst.w %d0
++	bpl.s .LcapMiss24_check2
++.LcapMiss24_only:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss24_hiSat
++.LcapMiss24_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .LcapMiss24_end
++.LcapMiss24_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss24_twoSat
++.LcapMiss24_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss24_both:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss24_hiSat
++.LcapMiss24_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapMiss24_end
++.LcapMiss24_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss24_both
++.LcapMiss24_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss24_end
++.LcapMiss24_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss24_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a5)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapMiss25_in:
++	bpl.s .LcapMiss25_upper
++.LcapMiss25_lower:
++	cmp.w %d4,%d1
++	bls.s .LcapMiss25_one
++.LcapMiss25_lowerOut:
++	ble.s .LcapMiss25_end
++.LcapMiss25_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss25_end
++.LcapMiss25_upper:
++	tst.w %d1
++	bpl.s .LcapMiss25_check2
++.LcapMiss25_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss25_hiSat
++.LcapMiss25_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapMiss25_end
++.LcapMiss25_check2:
++	cmp.w %d4,%d1
++	bgt.s .LcapMiss25_twoSat
++.LcapMiss25_two:
++	add.w %d1,%d1
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss25_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss25_hiSat
++.LcapMiss25_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapMiss25_end
++.LcapMiss25_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss25_both
++.LcapMiss25_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss25_end
++.LcapMiss25_one:
++	add.w %d1,%d1
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss25_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a5)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapMiss26_in:
++	bpl.s .LcapMiss26_upper
++.LcapMiss26_lower:
++	cmp.w %d4,%d2
++	bls.s .LcapMiss26_one
++.LcapMiss26_lowerOut:
++	ble.s .LcapMiss26_end
++.LcapMiss26_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss26_end
++.LcapMiss26_upper:
++	tst.w %d2
++	bpl.s .LcapMiss26_check2
++.LcapMiss26_only:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss26_hiSat
++.LcapMiss26_hiBorrow:
++	adda.w 3(%a1,%d2.w),%a3
++	bra.s .LcapMiss26_end
++.LcapMiss26_check2:
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss26_twoSat
++.LcapMiss26_two:
++	add.w %d2,%d2
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss26_both:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss26_hiSat
++.LcapMiss26_hi:
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapMiss26_end
++.LcapMiss26_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss26_both
++.LcapMiss26_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss26_end
++.LcapMiss26_one:
++	add.w %d2,%d2
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss26_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a5)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapMiss27_in:
++	bpl.s .LcapMiss27_upper
++.LcapMiss27_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapMiss27_one
++.LcapMiss27_lowerOut:
++	ble.s .LcapMiss27_end
++.LcapMiss27_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss27_end
++.LcapMiss27_upper:
++	tst.w %d3
++	bpl.s .LcapMiss27_check2
++.LcapMiss27_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss27_hiSat
++.LcapMiss27_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapMiss27_end
++.LcapMiss27_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss27_twoSat
++.LcapMiss27_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss27_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss27_hiSat
++.LcapMiss27_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapMiss27_end
++.LcapMiss27_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss27_both
++.LcapMiss27_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss27_end
++.LcapMiss27_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss27_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a5)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapMiss28_in:
++	bpl.s .LcapMiss28_upper
++.LcapMiss28_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapMiss28_one
++.LcapMiss28_lowerOut:
++	ble.s .LcapMiss28_end
++.LcapMiss28_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss28_end
++.LcapMiss28_upper:
++	tst.w %d0
++	bpl.s .LcapMiss28_check2
++.LcapMiss28_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapMiss28_hiSat
++.LcapMiss28_hiBorrow:
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
++	bra.s .LcapMiss28_end
++.LcapMiss28_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss28_twoSat
++.LcapMiss28_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss28_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapMiss28_hiSat
++.LcapMiss28_hi:
++	add.w %d0,%d0
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapMiss28_end
++.LcapMiss28_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss28_both
++.LcapMiss28_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss28_end
++.LcapMiss28_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss28_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a5)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapMiss29_in:
++	bpl.s .LcapMiss29_upper
++.LcapMiss29_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapMiss29_one
++.LcapMiss29_lowerOut:
++	ble.s .LcapMiss29_end
++.LcapMiss29_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss29_end
++.LcapMiss29_upper:
++	tst.w %d1
++	bpl.s .LcapMiss29_check2
++.LcapMiss29_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss29_hiSat
++.LcapMiss29_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapMiss29_end
++.LcapMiss29_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss29_twoSat
++.LcapMiss29_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss29_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss29_hiSat
++.LcapMiss29_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapMiss29_end
++.LcapMiss29_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss29_both
++.LcapMiss29_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss29_end
++.LcapMiss29_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss29_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a5)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapMiss30_in:
++	bpl.s .LcapMiss30_upper
++.LcapMiss30_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapMiss30_one
++.LcapMiss30_lowerOut:
++	ble.s .LcapMiss30_end
++.LcapMiss30_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss30_end
++.LcapMiss30_upper:
++	tst.w %d2
++	bpl.s .LcapMiss30_check2
++.LcapMiss30_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss30_hiSat
++.LcapMiss30_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapMiss30_end
++.LcapMiss30_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss30_twoSat
++.LcapMiss30_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss30_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss30_hiSat
++.LcapMiss30_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapMiss30_end
++.LcapMiss30_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss30_both
++.LcapMiss30_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss30_end
++.LcapMiss30_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss30_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a5)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapMiss31_in:
++	bpl.s .LcapMiss31_upper
++.LcapMiss31_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapMiss31_one
++.LcapMiss31_lowerOut:
++	ble.s .LcapMiss31_end
++.LcapMiss31_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss31_end
++.LcapMiss31_upper:
++	tst.w %d3
++	bpl.s .LcapMiss31_check2
++.LcapMiss31_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss31_hiSat
++.LcapMiss31_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapMiss31_end
++.LcapMiss31_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss31_twoSat
++.LcapMiss31_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss31_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss31_hiSat
++.LcapMiss31_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapMiss31_end
++.LcapMiss31_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss31_both
++.LcapMiss31_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss31_end
++.LcapMiss31_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss31_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a5)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapMiss32_in:
++	bpl.s .LcapMiss32_upper
++.LcapMiss32_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapMiss32_one
++.LcapMiss32_lowerOut:
++	ble.s .LcapMiss32_end
++.LcapMiss32_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss32_end
++.LcapMiss32_upper:
++	tst.w %d0
++	bpl.s .LcapMiss32_check2
++.LcapMiss32_only:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss32_hiSat
++.LcapMiss32_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .LcapMiss32_end
++.LcapMiss32_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss32_twoSat
++.LcapMiss32_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss32_both:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss32_hiSat
++.LcapMiss32_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapMiss32_end
++.LcapMiss32_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss32_both
++.LcapMiss32_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss32_end
++.LcapMiss32_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss32_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a5)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapMiss33_in:
++	bpl.s .LcapMiss33_upper
++.LcapMiss33_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapMiss33_one
++.LcapMiss33_lowerOut:
++	ble.s .LcapMiss33_end
++.LcapMiss33_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss33_end
++.LcapMiss33_upper:
++	tst.w %d1
++	bpl.s .LcapMiss33_check2
++.LcapMiss33_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss33_hiSat
++.LcapMiss33_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapMiss33_end
++.LcapMiss33_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss33_twoSat
++.LcapMiss33_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss33_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss33_hiSat
++.LcapMiss33_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapMiss33_end
++.LcapMiss33_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss33_both
++.LcapMiss33_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss33_end
++.LcapMiss33_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss33_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a5)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapMiss34_in:
++	bpl.s .LcapMiss34_upper
++.LcapMiss34_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapMiss34_one
++.LcapMiss34_lowerOut:
++	ble.s .LcapMiss34_end
++.LcapMiss34_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss34_end
++.LcapMiss34_upper:
++	tst.w %d2
++	bpl.s .LcapMiss34_check2
++.LcapMiss34_only:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss34_hiSat
++.LcapMiss34_hiBorrow:
++	adda.w 3(%a1,%d2.w),%a3
++	bra.s .LcapMiss34_end
++.LcapMiss34_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss34_twoSat
++.LcapMiss34_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss34_both:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss34_hiSat
++.LcapMiss34_hi:
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapMiss34_end
++.LcapMiss34_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss34_both
++.LcapMiss34_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss34_end
++.LcapMiss34_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss34_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a5)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapMiss35_in:
++	bpl.s .LcapMiss35_upper
++.LcapMiss35_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapMiss35_one
++.LcapMiss35_lowerOut:
++	ble.s .LcapMiss35_end
++.LcapMiss35_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss35_end
++.LcapMiss35_upper:
++	tst.w %d3
++	bpl.s .LcapMiss35_check2
++.LcapMiss35_only:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss35_hiSat
++.LcapMiss35_hiBorrow:
++	adda.w 7(%a1,%d3.w),%a3
++	bra.s .LcapMiss35_end
++.LcapMiss35_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss35_twoSat
++.LcapMiss35_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss35_both:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss35_hiSat
++.LcapMiss35_hi:
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapMiss35_end
++.LcapMiss35_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss35_both
++.LcapMiss35_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss35_end
++.LcapMiss35_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss35_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a5)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapMiss36_in:
++	bpl.s .LcapMiss36_upper
++.LcapMiss36_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapMiss36_one
++.LcapMiss36_lowerOut:
++	ble.s .LcapMiss36_end
++.LcapMiss36_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss36_end
++.LcapMiss36_upper:
++	tst.w %d0
++	bpl.s .LcapMiss36_check2
++.LcapMiss36_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapMiss36_hiSat
++.LcapMiss36_hiBorrow:
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
++	bra.s .LcapMiss36_end
++.LcapMiss36_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss36_twoSat
++.LcapMiss36_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss36_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapMiss36_hiSat
++.LcapMiss36_hi:
++	add.w %d0,%d0
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapMiss36_end
++.LcapMiss36_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss36_both
++.LcapMiss36_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss36_end
++.LcapMiss36_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss36_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a5)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapMiss37_in:
++	bpl.s .LcapMiss37_upper
++.LcapMiss37_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapMiss37_one
++.LcapMiss37_lowerOut:
++	ble.s .LcapMiss37_end
++.LcapMiss37_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss37_end
++.LcapMiss37_upper:
++	tst.w %d1
++	bpl.s .LcapMiss37_check2
++.LcapMiss37_only:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapMiss37_hiSat
++.LcapMiss37_hiBorrow:
++	add.w %d1,%d1
++	adda.w 8(%a1,%d1.w),%a3
++	bra.s .LcapMiss37_end
++.LcapMiss37_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss37_twoSat
++.LcapMiss37_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss37_both:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapMiss37_hiSat
++.LcapMiss37_hi:
++	add.w %d1,%d1
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapMiss37_end
++.LcapMiss37_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss37_both
++.LcapMiss37_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss37_end
++.LcapMiss37_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss37_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a5)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapMiss38_in:
++	bpl.s .LcapMiss38_upper
++.LcapMiss38_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapMiss38_one
++.LcapMiss38_lowerOut:
++	ble.s .LcapMiss38_end
++.LcapMiss38_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss38_end
++.LcapMiss38_upper:
++	tst.w %d2
++	bpl.s .LcapMiss38_check2
++.LcapMiss38_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss38_hiSat
++.LcapMiss38_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapMiss38_end
++.LcapMiss38_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss38_twoSat
++.LcapMiss38_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss38_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss38_hiSat
++.LcapMiss38_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapMiss38_end
++.LcapMiss38_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss38_both
++.LcapMiss38_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss38_end
++.LcapMiss38_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss38_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a5)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapMiss39_in:
++	bpl.s .LcapMiss39_upper
++.LcapMiss39_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapMiss39_one
++.LcapMiss39_lowerOut:
++	ble.s .LcapMiss39_end
++.LcapMiss39_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss39_end
++.LcapMiss39_upper:
++	tst.w %d3
++	bpl.s .LcapMiss39_check2
++.LcapMiss39_only:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss39_hiSat
++.LcapMiss39_hiBorrow:
++	adda.w 7(%a1,%d3.w),%a3
++	bra.s .LcapMiss39_end
++.LcapMiss39_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss39_twoSat
++.LcapMiss39_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss39_both:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss39_hiSat
++.LcapMiss39_hi:
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapMiss39_end
++.LcapMiss39_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss39_both
++.LcapMiss39_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss39_end
++.LcapMiss39_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss39_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a5)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapMiss40_in:
++	bpl.s .LcapMiss40_upper
++.LcapMiss40_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapMiss40_one
++.LcapMiss40_lowerOut:
++	ble.s .LcapMiss40_end
++.LcapMiss40_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss40_end
++.LcapMiss40_upper:
++	tst.w %d0
++	bpl.s .LcapMiss40_check2
++.LcapMiss40_only:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss40_hiSat
++.LcapMiss40_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .LcapMiss40_end
++.LcapMiss40_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss40_twoSat
++.LcapMiss40_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss40_both:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss40_hiSat
++.LcapMiss40_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapMiss40_end
++.LcapMiss40_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss40_both
++.LcapMiss40_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss40_end
++.LcapMiss40_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss40_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a5)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapMiss41_in:
++	bpl.s .LcapMiss41_upper
++.LcapMiss41_lower:
++	cmp.w %d4,%d1
++	bls.s .LcapMiss41_one
++.LcapMiss41_lowerOut:
++	ble.s .LcapMiss41_end
++.LcapMiss41_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss41_end
++.LcapMiss41_upper:
++	tst.w %d1
++	bpl.s .LcapMiss41_check2
++.LcapMiss41_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss41_hiSat
++.LcapMiss41_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapMiss41_end
++.LcapMiss41_check2:
++	cmp.w %d4,%d1
++	bgt.s .LcapMiss41_twoSat
++.LcapMiss41_two:
++	add.w %d1,%d1
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss41_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss41_hiSat
++.LcapMiss41_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapMiss41_end
++.LcapMiss41_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss41_both
++.LcapMiss41_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss41_end
++.LcapMiss41_one:
++	add.w %d1,%d1
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss41_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a5)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapMiss42_in:
++	bpl.s .LcapMiss42_upper
++.LcapMiss42_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapMiss42_one
++.LcapMiss42_lowerOut:
++	ble.s .LcapMiss42_end
++.LcapMiss42_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss42_end
++.LcapMiss42_upper:
++	tst.w %d2
++	bpl.s .LcapMiss42_check2
++.LcapMiss42_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss42_hiSat
++.LcapMiss42_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapMiss42_end
++.LcapMiss42_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss42_twoSat
++.LcapMiss42_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss42_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss42_hiSat
++.LcapMiss42_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapMiss42_end
++.LcapMiss42_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss42_both
++.LcapMiss42_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss42_end
++.LcapMiss42_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss42_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a5)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapMiss43_in:
++	bpl.s .LcapMiss43_upper
++.LcapMiss43_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapMiss43_one
++.LcapMiss43_lowerOut:
++	ble.s .LcapMiss43_end
++.LcapMiss43_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss43_end
++.LcapMiss43_upper:
++	tst.w %d3
++	bpl.s .LcapMiss43_check2
++.LcapMiss43_only:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss43_hiSat
++.LcapMiss43_hiBorrow:
++	adda.w 7(%a1,%d3.w),%a3
++	bra.s .LcapMiss43_end
++.LcapMiss43_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss43_twoSat
++.LcapMiss43_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss43_both:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss43_hiSat
++.LcapMiss43_hi:
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapMiss43_end
++.LcapMiss43_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss43_both
++.LcapMiss43_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss43_end
++.LcapMiss43_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss43_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a5)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapMiss44_in:
++	bpl.s .LcapMiss44_upper
++.LcapMiss44_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapMiss44_one
++.LcapMiss44_lowerOut:
++	ble.s .LcapMiss44_end
++.LcapMiss44_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss44_end
++.LcapMiss44_upper:
++	tst.w %d0
++	bpl.s .LcapMiss44_check2
++.LcapMiss44_only:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss44_hiSat
++.LcapMiss44_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .LcapMiss44_end
++.LcapMiss44_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss44_twoSat
++.LcapMiss44_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss44_both:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss44_hiSat
++.LcapMiss44_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapMiss44_end
++.LcapMiss44_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss44_both
++.LcapMiss44_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss44_end
++.LcapMiss44_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss44_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a5)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapMiss45_in:
++	bpl.s .LcapMiss45_upper
++.LcapMiss45_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapMiss45_one
++.LcapMiss45_lowerOut:
++	ble.s .LcapMiss45_end
++.LcapMiss45_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss45_end
++.LcapMiss45_upper:
++	tst.w %d1
++	bpl.s .LcapMiss45_check2
++.LcapMiss45_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss45_hiSat
++.LcapMiss45_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapMiss45_end
++.LcapMiss45_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss45_twoSat
++.LcapMiss45_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss45_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss45_hiSat
++.LcapMiss45_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapMiss45_end
++.LcapMiss45_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss45_both
++.LcapMiss45_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss45_end
++.LcapMiss45_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss45_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a5)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapMiss46_in:
++	bpl.s .LcapMiss46_upper
++.LcapMiss46_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapMiss46_one
++.LcapMiss46_lowerOut:
++	ble.s .LcapMiss46_end
++.LcapMiss46_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss46_end
++.LcapMiss46_upper:
++	tst.w %d2
++	bpl.s .LcapMiss46_check2
++.LcapMiss46_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss46_hiSat
++.LcapMiss46_hiBorrow:
++	add.w %d2,%d2
++	adda.w 4(%a1,%d2.w),%a3
++	bra.s .LcapMiss46_end
++.LcapMiss46_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss46_twoSat
++.LcapMiss46_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss46_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .LcapMiss46_hiSat
++.LcapMiss46_hi:
++	add.w %d2,%d2
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapMiss46_end
++.LcapMiss46_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss46_both
++.LcapMiss46_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss46_end
++.LcapMiss46_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss46_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a5)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapMiss47_in:
++	bpl.s .LcapMiss47_upper
++.LcapMiss47_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapMiss47_one
++.LcapMiss47_lowerOut:
++	ble.s .LcapMiss47_end
++.LcapMiss47_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss47_end
++.LcapMiss47_upper:
++	tst.w %d3
++	bpl.s .LcapMiss47_check2
++.LcapMiss47_only:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss47_hiSat
++.LcapMiss47_hiBorrow:
++	adda.w 7(%a1,%d3.w),%a3
++	bra.s .LcapMiss47_end
++.LcapMiss47_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss47_twoSat
++.LcapMiss47_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss47_both:
++	swap %d3
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss47_hiSat
++.LcapMiss47_hi:
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapMiss47_end
++.LcapMiss47_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss47_both
++.LcapMiss47_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss47_end
++.LcapMiss47_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss47_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a5)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapMiss48_in:
++	bpl.s .LcapMiss48_upper
++.LcapMiss48_lower:
++	cmp.w %d4,%d0
++	bls.s .LcapMiss48_one
++.LcapMiss48_lowerOut:
++	ble.s .LcapMiss48_end
++.LcapMiss48_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss48_end
++.LcapMiss48_upper:
++	tst.w %d0
++	bpl.s .LcapMiss48_check2
++.LcapMiss48_only:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss48_hiSat
++.LcapMiss48_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .LcapMiss48_end
++.LcapMiss48_check2:
++	cmp.w %d4,%d0
++	bgt.s .LcapMiss48_twoSat
++.LcapMiss48_two:
++	add.w %d0,%d0
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss48_both:
++	swap %d0
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss48_hiSat
++.LcapMiss48_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapMiss48_end
++.LcapMiss48_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss48_both
++.LcapMiss48_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss48_end
++.LcapMiss48_one:
++	add.w %d0,%d0
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss48_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a5)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapMiss49_in:
++	bpl.s .LcapMiss49_upper
++.LcapMiss49_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapMiss49_one
++.LcapMiss49_lowerOut:
++	ble.s .LcapMiss49_end
++.LcapMiss49_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss49_end
++.LcapMiss49_upper:
++	tst.w %d1
++	bpl.s .LcapMiss49_check2
++.LcapMiss49_only:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapMiss49_hiSat
++.LcapMiss49_hiBorrow:
++	add.w %d1,%d1
++	adda.w 8(%a1,%d1.w),%a3
++	bra.s .LcapMiss49_end
++.LcapMiss49_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss49_twoSat
++.LcapMiss49_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss49_both:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .LcapMiss49_hiSat
++.LcapMiss49_hi:
++	add.w %d1,%d1
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapMiss49_end
++.LcapMiss49_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss49_both
++.LcapMiss49_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss49_end
++.LcapMiss49_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss49_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a5)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapMiss50_in:
++	bpl.s .LcapMiss50_upper
++.LcapMiss50_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapMiss50_one
++.LcapMiss50_lowerOut:
++	ble.s .LcapMiss50_end
++.LcapMiss50_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss50_end
++.LcapMiss50_upper:
++	tst.w %d2
++	bpl.s .LcapMiss50_check2
++.LcapMiss50_only:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss50_hiSat
++.LcapMiss50_hiBorrow:
++	adda.w 3(%a1,%d2.w),%a3
++	bra.s .LcapMiss50_end
++.LcapMiss50_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss50_twoSat
++.LcapMiss50_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss50_both:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss50_hiSat
++.LcapMiss50_hi:
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapMiss50_end
++.LcapMiss50_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss50_both
++.LcapMiss50_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss50_end
++.LcapMiss50_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss50_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a5)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapMiss51_in:
++	bpl.s .LcapMiss51_upper
++.LcapMiss51_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapMiss51_one
++.LcapMiss51_lowerOut:
++	ble.s .LcapMiss51_end
++.LcapMiss51_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss51_end
++.LcapMiss51_upper:
++	tst.w %d3
++	bpl.s .LcapMiss51_check2
++.LcapMiss51_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss51_hiSat
++.LcapMiss51_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapMiss51_end
++.LcapMiss51_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss51_twoSat
++.LcapMiss51_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss51_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss51_hiSat
++.LcapMiss51_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapMiss51_end
++.LcapMiss51_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss51_both
++.LcapMiss51_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss51_end
++.LcapMiss51_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss51_end:
++	lea 1024(%a1),%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	sub.l (%a5)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.LcapMiss52_in:
++	bpl.s .LcapMiss52_upper
++.LcapMiss52_lower:
++	cmp.w %d5,%d0
++	bls.s .LcapMiss52_one
++.LcapMiss52_lowerOut:
++	ble.s .LcapMiss52_end
++.LcapMiss52_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss52_end
++.LcapMiss52_upper:
++	tst.w %d0
++	bpl.s .LcapMiss52_check2
++.LcapMiss52_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapMiss52_hiSat
++.LcapMiss52_hiBorrow:
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
++	bra.s .LcapMiss52_end
++.LcapMiss52_check2:
++	cmp.w %d5,%d0
++	bgt.s .LcapMiss52_twoSat
++.LcapMiss52_two:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss52_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .LcapMiss52_hiSat
++.LcapMiss52_hi:
++	add.w %d0,%d0
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .LcapMiss52_end
++.LcapMiss52_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss52_both
++.LcapMiss52_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss52_end
++.LcapMiss52_one:
++	adda.w 0(%a1,%d0.w),%a3
++.LcapMiss52_end:
++	sub.l (%a2)+,%d1
++	sub.l (%a5)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.LcapMiss53_in:
++	bpl.s .LcapMiss53_upper
++.LcapMiss53_lower:
++	cmp.w %d5,%d1
++	bls.s .LcapMiss53_one
++.LcapMiss53_lowerOut:
++	ble.s .LcapMiss53_end
++.LcapMiss53_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss53_end
++.LcapMiss53_upper:
++	tst.w %d1
++	bpl.s .LcapMiss53_check2
++.LcapMiss53_only:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss53_hiSat
++.LcapMiss53_hiBorrow:
++	adda.w 7(%a1,%d1.w),%a3
++	bra.s .LcapMiss53_end
++.LcapMiss53_check2:
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss53_twoSat
++.LcapMiss53_two:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss53_both:
++	swap %d1
++	cmp.w %d5,%d1
++	bgt.s .LcapMiss53_hiSat
++.LcapMiss53_hi:
++	adda.w 6(%a1,%d1.w),%a3
++	bra.s .LcapMiss53_end
++.LcapMiss53_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss53_both
++.LcapMiss53_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss53_end
++.LcapMiss53_one:
++	adda.w 4(%a1,%d1.w),%a3
++.LcapMiss53_end:
++	lea 1024(%a1),%a1
++	sub.l (%a2)+,%d2
++	sub.l (%a5)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.LcapMiss54_in:
++	bpl.s .LcapMiss54_upper
++.LcapMiss54_lower:
++	cmp.w %d5,%d2
++	bls.s .LcapMiss54_one
++.LcapMiss54_lowerOut:
++	ble.s .LcapMiss54_end
++.LcapMiss54_oneSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss54_end
++.LcapMiss54_upper:
++	tst.w %d2
++	bpl.s .LcapMiss54_check2
++.LcapMiss54_only:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss54_hiSat
++.LcapMiss54_hiBorrow:
++	adda.w 3(%a1,%d2.w),%a3
++	bra.s .LcapMiss54_end
++.LcapMiss54_check2:
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss54_twoSat
++.LcapMiss54_two:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss54_both:
++	swap %d2
++	cmp.w %d5,%d2
++	bgt.s .LcapMiss54_hiSat
++.LcapMiss54_hi:
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .LcapMiss54_end
++.LcapMiss54_twoSat:
++	adda.w 1016(%a1),%a3
++	bra.s .LcapMiss54_both
++.LcapMiss54_hiSat:
++	adda.w 1018(%a1),%a3
++	bra.s .LcapMiss54_end
++.LcapMiss54_one:
++	adda.w 0(%a1,%d2.w),%a3
++.LcapMiss54_end:
++	sub.l (%a2)+,%d3
++	sub.l (%a5)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.LcapMiss55_in:
++	bpl.s .LcapMiss55_upper
++.LcapMiss55_lower:
++	cmp.w %d5,%d3
++	bls.s .LcapMiss55_one
++.LcapMiss55_lowerOut:
++	ble.s .LcapMiss55_end
++.LcapMiss55_oneSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss55_end
++.LcapMiss55_upper:
++	tst.w %d3
++	bpl.s .LcapMiss55_check2
++.LcapMiss55_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss55_hiSat
++.LcapMiss55_hiBorrow:
++	add.w %d3,%d3
++	adda.w 8(%a1,%d3.w),%a3
++	bra.s .LcapMiss55_end
++.LcapMiss55_check2:
++	cmp.w %d5,%d3
++	bgt.s .LcapMiss55_twoSat
++.LcapMiss55_two:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss55_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .LcapMiss55_hiSat
++.LcapMiss55_hi:
++	add.w %d3,%d3
++	adda.w 6(%a1,%d3.w),%a3
++	bra.s .LcapMiss55_end
++.LcapMiss55_twoSat:
++	adda.w 1020(%a1),%a3
++	bra.s .LcapMiss55_both
++.LcapMiss55_hiSat:
++	adda.w 1022(%a1),%a3
++	bra.s .LcapMiss55_end
++.LcapMiss55_one:
++	adda.w 4(%a1,%d3.w),%a3
++.LcapMiss55_end:
+ 	lea 1024(%a1),%a1
+ 	rts
+ 	.size n1_sync,.-n1_sync

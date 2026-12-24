@@ -1,0 +1,3 @@
+CPU ceiling heracles-multi.slice: 120000 20000; pause 80C, resume 77C; S2/guard.tsv
+2026-12-22T20:55:56+13:00 71000 cooling
+2026-12-22T20:55:59+13:00 66000 running
