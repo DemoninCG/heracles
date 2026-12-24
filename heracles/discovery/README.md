@@ -1,5 +1,7 @@
 # Heracles discovery log · 17 December 2026
 
+*The raw data of these experiments (files over 100 KB) was removed on 2026-12-25; reports, scripts and small result files stay. Links to a missing file point to it in commit `bb20b45`: `git checkout bb20b45 -- heracles/discovery` brings everything back.*
+
 **[X01: the exact port to original 3.2](release32/README.md)** scored
 **56.64% (+46.4 Elo, paired 95% +33.5 to +59.4)** against shipped 3.2
 in 2,048 games at 60+1. All 271,010 submissions matched stock C at the

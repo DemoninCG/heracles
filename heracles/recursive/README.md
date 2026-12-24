@@ -1,5 +1,7 @@
 # Recursive evaluator experiments on Heracles X01
 
+*The raw data of these experiments (files over 100 KB) was removed on 2026-12-25; reports, scripts and small result files stay. Links to a missing file point to it in commit `bb20b45`: `git checkout bb20b45 -- heracles/recursive` brings everything back.*
+
 **2026-12-18 · Keep the backtrace; close this readout.** R02 scored
 491/1,024 against X01 at 60+1 on Max Plus, **−14.3 relative Elo
 [−32.2,+3.6]**. No demonstrated improvement. Backtracing made it
