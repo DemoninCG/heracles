@@ -1,0 +1,14 @@
+{
+  "W64_s2-unroll": {
+    "arm": "match",
+    "header": "9aa03b2761cdc3086586a0ed287bbe032b92b99837495297120d3f18b9a764f0",
+    "disk": "240d61f21ba4fce21566d9cf43694c750a2174a0f78889cdd221110bc21f1791",
+    "report": "cdf3868679eadd9932addb276f6a3c8cd0fdab59dfc4c9459989aaa4155be2ce"
+  },
+  "W112_s2-loop": {
+    "arm": "match",
+    "header": "bf5c3767e83f63335d123f40d364df1d650d83c94680236927ff12341e188f44",
+    "disk": "115c56f1d961314dd5028bb62d131b70708974a8a19235a69fb4d8e87fd0c8b0",
+    "report": "7c49612a4fe672fe0034ea69b8a48241ce2b6d2072f6ac888f9ecff4d127f466"
+  }
+}

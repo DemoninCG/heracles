@@ -1,0 +1,322 @@
+{
+  "engine": "0761e1009f3b3f58b1f9bff9b4d6ad97fb380d9beda11c1d0027c42e70a96dbf",
+  "probe": "ee3c3a97ddce77c27d6b76e6f0d605ef7b34cd0535f4a2004ab0f51a16aa6e3a",
+  "banks": "639004ac3c0200263f83d8aadc6eeb3d9c546fd3e5fc3aef6e6caa69cf7e6207",
+  "fast": 64,
+  "slow": 48,
+  "suites": {
+    "ordinary": {
+      "fast_main": {
+        "steps": 3006097,
+        "reverse": 3912,
+        "refresh": 21870,
+        "vectors": 13102959,
+        "reads": 1372099
+      },
+      "fast_q": {
+        "steps": 2733601,
+        "reverse": 1504,
+        "refresh": 17289,
+        "vectors": 12733041,
+        "reads": 1311729
+      },
+      "slow_main": {
+        "steps": 3118074,
+        "reverse": 5316,
+        "refresh": 22582,
+        "vectors": 13601251,
+        "reads": 1372099
+      },
+      "slow_q": {
+        "steps": 0,
+        "reverse": 0,
+        "refresh": 0,
+        "vectors": 0,
+        "reads": 0
+      },
+      "control_main": {
+        "steps": 2669160,
+        "reverse": 4136,
+        "refresh": 19258,
+        "vectors": 11601390,
+        "reads": 1205376
+      },
+      "control_q": {
+        "steps": 2874379,
+        "reverse": 2969,
+        "refresh": 17865,
+        "vectors": 13338077,
+        "reads": 1269645
+      },
+      "caught_up": 112689,
+      "extra_main": 186302,
+      "extra_q": 47759,
+      "q2_on_changed_hit": 12124,
+      "checksum": 2019350486,
+      "searches": 56,
+      "nodes": 5734400,
+      "trace": "34f4edb36dd10cc715fe9dd18b6f9fe54d0d4507cf62ea48f5f0f3dd40d53330"
+    },
+    "late": {
+      "fast_main": {
+        "steps": 3680050,
+        "reverse": 19853,
+        "refresh": 92953,
+        "vectors": 16003860,
+        "reads": 1546911
+      },
+      "fast_q": {
+        "steps": 3282260,
+        "reverse": 9674,
+        "refresh": 92513,
+        "vectors": 14703696,
+        "reads": 1503085
+      },
+      "slow_main": {
+        "steps": 3832562,
+        "reverse": 28054,
+        "refresh": 96797,
+        "vectors": 16666832,
+        "reads": 1546911
+      },
+      "slow_q": {
+        "steps": 0,
+        "reverse": 0,
+        "refresh": 0,
+        "vectors": 0,
+        "reads": 0
+      },
+      "control_main": {
+        "steps": 3067719,
+        "reverse": 20331,
+        "refresh": 76029,
+        "vectors": 13319068,
+        "reads": 1256312
+      },
+      "control_q": {
+        "steps": 3506380,
+        "reverse": 23300,
+        "refresh": 97834,
+        "vectors": 15681835,
+        "reads": 1428465
+      },
+      "caught_up": 156356,
+      "extra_main": 316958,
+      "extra_q": 86170,
+      "q2_on_changed_hit": 5024,
+      "checksum": 3295182516,
+      "searches": 96,
+      "nodes": 8567801,
+      "trace": "a3685e327eed41ea89091ba05931ba05c91a9d90beb7cb7f46c618d323efc7df"
+    },
+    "second": {
+      "fast_main": {
+        "steps": 3198080,
+        "reverse": 3587,
+        "refresh": 25422,
+        "vectors": 13973086,
+        "reads": 1453120
+      },
+      "fast_q": {
+        "steps": 3065492,
+        "reverse": 2366,
+        "refresh": 25498,
+        "vectors": 14187896,
+        "reads": 1433782
+      },
+      "slow_main": {
+        "steps": 3328654,
+        "reverse": 5877,
+        "refresh": 26581,
+        "vectors": 14556149,
+        "reads": 1453120
+      },
+      "slow_q": {
+        "steps": 0,
+        "reverse": 0,
+        "refresh": 0,
+        "vectors": 0,
+        "reads": 0
+      },
+      "control_main": {
+        "steps": 2792220,
+        "reverse": 3823,
+        "refresh": 21545,
+        "vectors": 12160778,
+        "reads": 1251777
+      },
+      "control_q": {
+        "steps": 3230395,
+        "reverse": 5119,
+        "refresh": 26965,
+        "vectors": 14912595,
+        "reads": 1390677
+      },
+      "caught_up": 131733,
+      "extra_main": 213997,
+      "extra_q": 46672,
+      "q2_on_changed_hit": 8219,
+      "checksum": 1751082823,
+      "searches": 96,
+      "nodes": 6162854,
+      "trace": "d062d8f5ebf9d0287dc680cbafe96dc5757e9d1e35f641952b1d226c9b048caa"
+    },
+    "special-64": {
+      "fast_main": {
+        "steps": 78,
+        "reverse": 0,
+        "refresh": 39,
+        "vectors": 756,
+        "reads": 50
+      },
+      "fast_q": {
+        "steps": 569,
+        "reverse": 0,
+        "refresh": 19,
+        "vectors": 2497,
+        "reads": 282
+      },
+      "slow_main": {
+        "steps": 78,
+        "reverse": 0,
+        "refresh": 39,
+        "vectors": 756,
+        "reads": 50
+      },
+      "slow_q": {
+        "steps": 0,
+        "reverse": 0,
+        "refresh": 0,
+        "vectors": 0,
+        "reads": 0
+      },
+      "control_main": {
+        "steps": 28,
+        "reverse": 0,
+        "refresh": 36,
+        "vectors": 534,
+        "reads": 24
+      },
+      "control_q": {
+        "steps": 576,
+        "reverse": 1,
+        "refresh": 20,
+        "vectors": 2532,
+        "reads": 277
+      },
+      "caught_up": 0,
+      "extra_main": 26,
+      "extra_q": 5,
+      "q2_on_changed_hit": 0,
+      "checksum": 1444623847,
+      "searches": 17,
+      "nodes": 1086,
+      "trace": "8fde13c5763910751389223759ae0b7d881e5ff348b20131a894b73ba28b3fc9"
+    },
+    "special-1024": {
+      "fast_main": {
+        "steps": 3300,
+        "reverse": 48,
+        "refresh": 141,
+        "vectors": 14764,
+        "reads": 1382
+      },
+      "fast_q": {
+        "steps": 6953,
+        "reverse": 7,
+        "refresh": 175,
+        "vectors": 30776,
+        "reads": 3294
+      },
+      "slow_main": {
+        "steps": 3387,
+        "reverse": 56,
+        "refresh": 146,
+        "vectors": 15154,
+        "reads": 1382
+      },
+      "slow_q": {
+        "steps": 0,
+        "reverse": 0,
+        "refresh": 0,
+        "vectors": 0,
+        "reads": 0
+      },
+      "control_main": {
+        "steps": 952,
+        "reverse": 4,
+        "refresh": 66,
+        "vectors": 4546,
+        "reads": 406
+      },
+      "control_q": {
+        "steps": 8411,
+        "reverse": 113,
+        "refresh": 226,
+        "vectors": 37071,
+        "reads": 3274
+      },
+      "caught_up": 92,
+      "extra_main": 976,
+      "extra_q": 20,
+      "q2_on_changed_hit": 1,
+      "checksum": 3564633234,
+      "searches": 17,
+      "nodes": 16446,
+      "trace": "a30596a70d2139a85240c2f49a11124a4c50388ed4c90d76c4a61358ce99eb8d"
+    },
+    "special-16384": {
+      "fast_main": {
+        "steps": 76359,
+        "reverse": 708,
+        "refresh": 2150,
+        "vectors": 330804,
+        "reads": 32099
+      },
+      "fast_q": {
+        "steps": 85847,
+        "reverse": 272,
+        "refresh": 2595,
+        "vectors": 384019,
+        "reads": 40322
+      },
+      "slow_main": {
+        "steps": 80160,
+        "reverse": 936,
+        "refresh": 2246,
+        "vectors": 347030,
+        "reads": 32099
+      },
+      "slow_q": {
+        "steps": 0,
+        "reverse": 0,
+        "refresh": 0,
+        "vectors": 0,
+        "reads": 0
+      },
+      "control_main": {
+        "steps": 55489,
+        "reverse": 528,
+        "refresh": 1540,
+        "vectors": 240239,
+        "reads": 23253
+      },
+      "control_q": {
+        "steps": 97047,
+        "reverse": 988,
+        "refresh": 2937,
+        "vectors": 432222,
+        "reads": 39255
+      },
+      "caught_up": 3897,
+      "extra_main": 8989,
+      "extra_q": 1113,
+      "q2_on_changed_hit": 147,
+      "checksum": 3831348516,
+      "searches": 17,
+      "nodes": 233226,
+      "trace": "173d864f9bde16b0bf547da48fce5a03ee01d630ebcf32513a946c3df05cbaa7"
+    }
+  },
+  "q_index_xor": 32768
+}

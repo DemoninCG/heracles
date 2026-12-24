@@ -1,0 +1,288 @@
+{
+  "fens": [
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rnbqkb1r/pppp1ppp/5n2/4p3/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 2 3",
+    "7k/8/4p3/3p4/2P5/3P4/8/K7 w - - 0 1",
+    "k7/7p/8/8/8/8/1P6/4K3 w - - 0 1"
+  ],
+  "arms": {
+    "wide": {
+      "disk": "fe6306a7f1a1bd912a1d712efcf056864822e411fc3cee89a305442a1b0af234",
+      "dates": [
+        "e74d61f5",
+        "e74d61f5",
+        "e74d61f5",
+        "e74d61f5",
+        "e74d61f5"
+      ],
+      "tables": "46decc3ce2e10cafe247b7468d680342b70a41628ae3fb94ee402fcc3eee19b6",
+      "writes": [
+        {
+          "fast": [
+            1
+          ],
+          "slow": [
+            1
+          ],
+          "move": "e2e4",
+          "score": 29,
+          "nodes": 47
+        },
+        {
+          "fast": [
+            1
+          ],
+          "slow": [
+            1
+          ],
+          "move": "d4e5",
+          "score": 130,
+          "nodes": 63
+        },
+        {
+          "fast": [
+            1,
+            2
+          ],
+          "slow": [
+            1,
+            2
+          ],
+          "move": "c4c5",
+          "score": 502,
+          "nodes": 16
+        },
+        {
+          "fast": [
+            1
+          ],
+          "slow": [
+            1
+          ],
+          "move": "e1f2",
+          "score": 25,
+          "nodes": 21
+        }
+      ]
+    },
+    "tagged": {
+      "disk": "b198cef0a609976c3a77da8e0c327280a13cd1503d4a47e96490e20e389f0a74",
+      "dates": [
+        "e74d6283",
+        "e74d6283",
+        "e74d6283",
+        "e74d6283",
+        "e74d6283"
+      ],
+      "tables": "46decc3ce2e10cafe247b7468d680342b70a41628ae3fb94ee402fcc3eee19b6",
+      "writes": [
+        {
+          "fast": [
+            1
+          ],
+          "slow": [
+            1
+          ],
+          "move": "e2e4",
+          "score": 29,
+          "nodes": 47
+        },
+        {
+          "fast": [
+            1
+          ],
+          "slow": [
+            1
+          ],
+          "move": "d4e5",
+          "score": 130,
+          "nodes": 63
+        },
+        {
+          "fast": [
+            1,
+            2
+          ],
+          "slow": [
+            1,
+            2
+          ],
+          "move": "c4c5",
+          "score": 502,
+          "nodes": 16
+        },
+        {
+          "fast": [
+            1
+          ],
+          "slow": [
+            1
+          ],
+          "move": "e1f2",
+          "score": 25,
+          "nodes": 21
+        }
+      ]
+    },
+    "read": {
+      "disk": "68f28028b904bb3b9695604057700af19bf27ce2074a9249179a35efaef49621",
+      "dates": [
+        "e74d6351",
+        "e74d6351",
+        "e74d6350",
+        "e74d6350",
+        "e74d6351"
+      ],
+      "tables": "46decc3ce2e10cafe247b7468d680342b70a41628ae3fb94ee402fcc3eee19b6",
+      "writes": [
+        {
+          "fast": [
+            1
+          ],
+          "slow": [
+            1
+          ],
+          "move": "e2e4",
+          "score": 29,
+          "nodes": 47
+        },
+        {
+          "fast": [
+            1
+          ],
+          "slow": [
+            1
+          ],
+          "move": "d4e5",
+          "score": 130,
+          "nodes": 63
+        },
+        {
+          "fast": [
+            1,
+            2
+          ],
+          "slow": [
+            1,
+            2
+          ],
+          "move": "c4c5",
+          "score": 502,
+          "nodes": 16
+        },
+        {
+          "fast": [
+            1
+          ],
+          "slow": [
+            1
+          ],
+          "move": "e1f2",
+          "score": 25,
+          "nodes": 21
+        }
+      ]
+    },
+    "split": {
+      "disk": "2beb2fbd52392d48b295eff08cf7808fcf20c751215c161eaafef35650c290a4",
+      "dates": [
+        "e74d62da",
+        "e74d62da",
+        "e74d62da",
+        "e74d62da",
+        "e74d62da"
+      ],
+      "tables": "46decc3ce2e10cafe247b7468d680342b70a41628ae3fb94ee402fcc3eee19b6",
+      "writes": [
+        {
+          "fast": [
+            1
+          ],
+          "slow": [],
+          "move": "e2e4",
+          "score": 29,
+          "nodes": 47
+        },
+        {
+          "fast": [
+            1
+          ],
+          "slow": [],
+          "move": "d4e5",
+          "score": 130,
+          "nodes": 63
+        },
+        {
+          "fast": [
+            1,
+            2
+          ],
+          "slow": [],
+          "move": "c4c5",
+          "score": 502,
+          "nodes": 16
+        },
+        {
+          "fast": [
+            1
+          ],
+          "slow": [],
+          "move": "e1f2",
+          "score": 25,
+          "nodes": 21
+        }
+      ]
+    },
+    "witness": {
+      "disk": "b7f20ec23906ef41ebe17f5df81d0dc6174db34ad50ad45a28afaeeb2109c899",
+      "dates": [
+        "e74d63aa",
+        "e74d63aa",
+        "e74d63aa",
+        "e74d63aa",
+        "e74d63aa"
+      ],
+      "tables": "748dd6b5a599dc6ff149353253f2f589dc74b5ae9bdd225802b280c6aa665a94",
+      "writes": [
+        {
+          "fast": [
+            1
+          ],
+          "slow": [],
+          "move": "d2d4",
+          "score": 6,
+          "nodes": 45
+        },
+        {
+          "fast": [
+            1
+          ],
+          "slow": [],
+          "move": "d4e5",
+          "score": 131,
+          "nodes": 63
+        },
+        {
+          "fast": [
+            1,
+            2
+          ],
+          "slow": [],
+          "move": "c4c5",
+          "score": 550,
+          "nodes": 16
+        },
+        {
+          "fast": [
+            1
+          ],
+          "slow": [],
+          "move": "b2b4",
+          "score": -54,
+          "nodes": 17
+        }
+      ]
+    }
+  },
+  "paths": "13689 schedules; 328347 packed comparisons"
+}

@@ -1,0 +1,107 @@
+{
+  "resource": 128594,
+  "mac_flags": [
+    "-DHERACLES_V33",
+    "-DC3=3",
+    "-DQ_MARGIN=32"
+  ],
+  "sources": {
+    "heracles/engine/Makefile": "ab9e3a80a0ff23d30aeab9c8120c3afb10060e1439140160ee0bdd274f137575",
+    "heracles/engine/board.c": "6f711245d9647226b0b7cf676870748da870e9373d312914987308fd1308bcb7",
+    "heracles/engine/board.h": "b62c99bad53ddb3bab249416768f15a0383d608801e7f962568c4cc5e9613676",
+    "heracles/engine/book.c": "4c58290496eba15ce7690c91545a19776ced69450672a11ef75a05ae075f25b2",
+    "heracles/engine/book.h": "e84c114eeb7fe79f8e7bac58791d3ef7b3138d740fb27b866028d21208cec16b",
+    "heracles/engine/book_data.h": "001aed295acaeef85061efbaca6e00a4d0563fed6697a86685e023c2bf32a980",
+    "heracles/engine/continuation.h": "f712f2c9ad95e598fe30351308be8641ad54420ecc1c42a35abd508976e9fdf6",
+    "heracles/engine/correction.h": "7a0ad3db1937887c0360472956e8fa17617a31cb8f74004ef90d04503f5101b4",
+    "heracles/engine/engine_unity.c": "058bc0c44a04f8e1e8dbcfa96d9a5c62e306e7878d4c6bb25839c5c4d01c6936",
+    "heracles/engine/eval.c": "67afb66dc3dd16393eefdd67402d8ede78ff01e936723cf88891d0f63a9db0be",
+    "heracles/engine/eval.h": "c3de91131b02370ee26af5661a144e0ab85e611fc41590b3722f0512af15943f",
+    "heracles/engine/eval_weights.h": "936805f6e3fcc27243352943d6170168bc79a452ce9c88800fa488737ade7521",
+    "heracles/engine/kpk_data.h": "a1785a2c1238401ee0e30e7900b35954a285bdf21d647dbb49023b606b0f7442",
+    "heracles/engine/movegen.c": "2a2f93214f67c10d2bdef95da7f4118323e5761b7c4c39dc7df87e0c9b3e6a6e",
+    "heracles/engine/movegen.h": "2f78796ff9145154e6a5dc11aaed413d84794f8ba2eca53edc7c6d01fb73c95e",
+    "heracles/engine/nnue.c": "3a3b7851953526e62e2223ff62a2fc3aad18d6008e1bd93e616c123e6a4fae1e",
+    "heracles/engine/nnue.h": "b80aac150ae7bd70baa655363874285dc65a2756439f87ea0bc50c6548fd90ed",
+    "heracles/engine/nnue_config.h": "f3a49a5c837a210a967727be9c79b66579e7fc28208b3119e5f8a678d4730719",
+    "heracles/engine/nnue_data.h": "dfad66ca63d5aa88224ff1dc1b645621e47f9803f0c2b10b53daba72613d6234",
+    "heracles/engine/nnue_data_v33.h": "9aa03b2761cdc3086586a0ed287bbe032b92b99837495297120d3f18b9a764f0",
+    "heracles/engine/quiet.h": "77b3cde0f37ffb7d52f43841a20ae04eabbcbd013ba89235593dccbb8a2456ca",
+    "heracles/engine/rice.h": "cbf954b85154ac49f61e78c8844eba0eb461623863b09d834d45c5f7aaea6d04",
+    "heracles/engine/search.c": "8f961798f1ace6472729ef0c5b1c7216dfac22ff6d39d29e57425282c2bc6261",
+    "heracles/engine/search.h": "9ae316f07c9f19e0bb883235a50726c10fbb820b9d676daf09ca6a000f6ba6f9",
+    "heracles/engine/tt.c": "6197720cbb60283480102f803c40be8fe187a95d9426b0590ed3ce5a47b1280d",
+    "heracles/engine/tt.h": "ec238255f6cac50cc206aee99f4273afeb74ece8a741f338940b0805402b1177",
+    "heracles/engine/tune_params.h": "635fc9873f5a596c587cbbe4f4e5a89c628722fb52fe65f869bc12d3307ab4c4",
+    "heracles/engine/types.h": "3c704bbe15c363f3ece074667ce0858c6277ea0a3c00b14d587642f25d784040",
+    "heracles/engine/uci.c": "f5e8ab48c9529704004b781fd015469c3e9f5e78239d6d94c427dd4a7fc6dcc3",
+    "heracles/engine/version.h": "698beb05c08481e3a832b55d49a67b08b8cedfa0456309cf786d5b6baa98a6fa",
+    "heracles/mac/CMakeLists.txt": "8cf5fddceb598382b6d2409d8bb2a4afbc60479ba8ffad4301beef3058da6342",
+    "heracles/mac/ab_entry.S": "95b676db2b779f283de55947a88415917d8672bb606fbd9a1b568a5e09dec7e2",
+    "heracles/mac/build_mac.sh": "09dd0901f9a87b7ae27d309d0c9c4c032674981f1c4ae5f9d1137e5882852a2c",
+    "heracles/mac/heracles.r": "001b2ae86201c70fb44ca1cde9391e762f1b2dd6529df7a451dcd26f5389d737",
+    "heracles/mac/m68k_hot.S": "cf6fa83385bb59c85453879ac0009e9cc1c3f15b0267ee5f523bf69e70d9f451",
+    "heracles/mac/mailbox.h": "92dc85fd63b803b2eb5658626de717f04b9ca16685505ed5836a068f88f07331",
+    "heracles/mac/main_mac.c": "5080e48badc7b64e796ef2e8c940ea5abe689b46b0783cce55be904078c5b2bc",
+    "heracles/mac/make_dc42.py": "cf9be041d2bdb2a6e9262f5bb363ba617d821a1d37f75933a710c9f368e8bb3f"
+  },
+  "jit": {
+    "mode": "jit",
+    "flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "disk": "2beb2fbd52392d48b295eff08cf7808fcf20c751215c161eaafef35650c290a4",
+    "free": 28160,
+    "application": "24965f13bf14c443d83682ff879e21157133c6f12b8811ea72e7c6c012f1a86e",
+    "host": "1364ded0752357e46bf77db63498230e9a746c2988ac5de4861c7f75b9523b06",
+    "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+    "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "suites": {
+      "ordinary": {
+        "searches": 56,
+        "nodes": 5734400,
+        "trace": "c8a633dc21bd9d368a1012c06ac5c58e915677b4e07742dd6aebb4dcfaac24ac",
+        "ticks": 800460
+      },
+      "late": {
+        "searches": 96,
+        "nodes": 8567801,
+        "trace": "eff5b858572800c74419e2fa271ae0d897231b2378b1fd94fa331780ef44f5e6",
+        "ticks": 1095163
+      },
+      "second": {
+        "searches": 96,
+        "nodes": 6162638,
+        "trace": "b4f3e55e2bf40ddd92d0552db944cb6c0e571da16b3ccc63ea82a03be2148f28",
+        "ticks": 861361
+      },
+      "special-64": {
+        "searches": 17,
+        "nodes": 1086,
+        "trace": "fa53546e0a9842f24426ae4f0c63b09e27521b73b92e6716694ce98517ed96ff",
+        "ticks": 145
+      },
+      "special-1024": {
+        "searches": 17,
+        "nodes": 16446,
+        "trace": "7ed9c4344b61e6476019604d77d42e7e0b7a61f35da155e75ec86cf275750ccd",
+        "ticks": 1552
+      },
+      "special-16384": {
+        "searches": 17,
+        "nodes": 233226,
+        "trace": "1ac85f8e46f306e73fe395e62fb4eaf53d2ec4148a7c191691c689a25cd943c1",
+        "ticks": 25327
+      }
+    },
+    "tt_bytes": 2097152
+  },
+  "plan": "15ac9c47dff4a10d2788a60100f92bf02f695ce688c65ae067aba9927a4005b5",
+  "timed": {
+    "ticks": 2756984,
+    "nodes": 20464839,
+    "searches": 248
+  }
+}
