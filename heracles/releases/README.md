@@ -1,0 +1,31 @@
+# Heracles releases
+
+| Version | Disk image | FIDE-equivalent at 40/2 | Record |
+|---|---|---|---|
+| **3.6** (final) | `3.6/Heracles-3.6.dsk` | about 2,597, from +330.9 self-play Elo over 3.3 | [`final33/plan.md`](../review/measurement/v35/speed/final33/plan.md) |
+| 3.5 | `3.5/Heracles-3.5.dsk` | about 2,526, from +164.4 over 3.3 | [`v35/final`](../review/measurement/v35/final/README.md) |
+| 3.4 | `3.4/Heracles-3.4.dsk` | about 2,497, from +94.8 over 3.3 | [`v34/final`](../review/measurement/v34/final/README.md) |
+| 3.3 | `3.3/Heracles-3.3.dsk` | 2,457, rated against external anchors | [`method/v33`](../review/measurement/method/v33/README.md) |
+| 1.0 to 3.2 | `older/` | see the [engine README](../README.md) | |
+
+`.dsk` is the bootable 800K floppy, `.dc42` the same disk for Apple Disk Copy 4.2, `.elf` the linked program with symbols, `uci` the engine for Linux, `probe` the C reference that replays searches. Each `-source.tar.gz` holds the complete `engine/` and `mac/` folders.
+
+## Heracles 3.6, locked in on 2026-12-25
+
+890.17 counts/s on the emulated Mac Plus, +78.2% over 3.5. The program is the one that played the match against 3.3 except for one byte, the version digit. After that change every release check was repeated and passed: 299 searches on both emulator cores, 2,000 held-out and 9,673 stress searches, every evaluation-cache write in 2,299 searches, four kinds of memory failure, move generation, boot, memory and disk space. The source archive was unpacked and rebuilt, and gave the same Mac program, `uci` and `probe`. Checksums are in `3.6/engine.json`.
+
+Build from this repository (the Mac disk needs Podman with the Retro68 image and a System 6 800K disk image):
+
+    make -C heracles/engine
+    SYS6_BASE=/path/to/sys6_800k.img bash heracles/mac/build_mac.sh
+
+This gives the released `uci`, and `heracles/build/heracles_boot_800k.dsk`, which differs from the released disk only in file dates. `heracles/engine/` and `heracles/mac/` are the released source except for `Makefile` and `build_mac.sh`, which now set the three compiler flags of 3.6 themselves. To build from the source archive, set them by hand:
+
+    HERACLES_CFLAGS="-DHERACLES_V33 -DC3=3 -DQ_MARGIN=31" SYS6_BASE=/path/to/sys6_800k.img bash mac/build_mac.sh
+    cd engine && gcc -O3 -std=c99 -DHERACLES_V33 -DC3=3 -DQ_MARGIN=31 engine_unity.c uci.c -o uci
+
+The commit history of the speed work, all branches, is in [`work_history.bundle`](../review/measurement/v35/speed/patches/); 3.6 is `589158e`.
+
+## Cleanup of 2026-12-25
+
+The experiment builds in `heracles/build/` and the work trees next to the repository were deleted. Their git branches still exist. Sources, patches, notes and results from those folders are in `heracles/build/archive/experiments-2026-12-25.tar.xz` and the trained networks in `networks-2026-12-25.tar.xz` beside it; both are ignored by git, and paths inside start at the former parent folder. Raw data over 100 KB of the experiments in `discovery/` and `recursive/` was removed from the repository and remains in commit `bb20b45`. Older documents and scripts still name the deleted folders, including the `R*-audit.zip` packages, whose files are all in git or in that archive.

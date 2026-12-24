@@ -1,0 +1,23 @@
+{
+  "version": "3.6",
+  "commit": "589158e67f390ed04e8218cf8609d2782a886d19",
+  "flags": [
+    "-DHERACLES_V33",
+    "-DC3=3",
+    "-DQ_MARGIN=31"
+  ],
+  "application": "7e134b865fac060a8ba91b4451522afa62ff3dcab612a426b217648fcc5f53df",
+  "free_hfs_bytes": 8704,
+  "context_offset": 261108,
+  "main_nodes": 20497788,
+  "main_ticks": 1381606,
+  "counts_per_s": 890.17,
+  "sha256": {
+    "Heracles-3.6-source.tar.gz": "e277b0d96367f9345b209c17f3ddfb527896791cdbceb32dc2edd293af2f7621",
+    "Heracles-3.6.dc42": "76e93ef3cc911344ce509489050a52ac56a7b8c70dcdf6c49b82fb3988f1e3d9",
+    "Heracles-3.6.dsk": "b1e7c8a3c72662fcf39983ded838181c63c0359eca00c749242b11ec6fdce5a5",
+    "Heracles-3.6.elf": "9002a62803d434163401427d7e4534f010e65641e66ad4c8b9d8c0689bbc7344",
+    "probe": "6576775adcc944f4797a5be2759fc8b1448a459ccf5680f95dbe4515fea7b450",
+    "uci": "b787661b1c7021355b3dc07b950622f9cf2e1d4fdfd6b5bb11ac3454ed350a89"
+  }
+}
