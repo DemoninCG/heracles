@@ -45,6 +45,9 @@ static inline HMove *emit_promos(HMove *out, uint16_t f88, uint16_t t88, int is_
     return out;
 }
 
+#ifdef __m68k__
+__attribute__((optimize("Os")))
+#endif
 int movegen_all(const Board *b, HMove *moves)
 {
     HMove *out = moves;
@@ -412,7 +415,58 @@ int movegen_tactical_q(const Board *b, HMove *moves, int min_vic_pt)
 
     return (int)(out - moves);
 }
+
 #endif
+
+/* The castling moves of the side to move, for movegen_quiet and the core. */
+#ifdef __m68k__
+__attribute__((optimize("Os")))
+#endif
+int gen_castles(const Board *b, HMove *moves)
+{
+    HMove *out = moves;
+    const int8_t *sq = (const int8_t *)b->sq;
+    uint8_t us = b->side;
+    int16_t from = (int16_t)b->nplist[us][0];
+    if (b->castle) {
+        if (us == WHITE) {
+            if ((b->castle & (CASTLE_WK | CASTLE_WQ)) && from == SQ_E1) {
+                if ((b->castle & CASTLE_WK) &&
+                    sq[SQ_F1] == 0 && sq[SQ_G1] == 0 &&
+                    !is_square_attacked(b, SQ_E1, BLACK) &&
+                    !is_square_attacked(b, SQ_F1, BLACK) &&
+                    !is_square_attacked(b, SQ_G1, BLACK)) {
+                    *out++ = MAKE_MOVE(SQ_E1, SQ_G1, MF_CASTLE_K);
+                }
+                if ((b->castle & CASTLE_WQ) &&
+                    sq[SQ_D1] == 0 && sq[SQ_C1] == 0 && sq[SQ_B1] == 0 &&
+                    !is_square_attacked(b, SQ_E1, BLACK) &&
+                    !is_square_attacked(b, SQ_D1, BLACK) &&
+                    !is_square_attacked(b, SQ_C1, BLACK)) {
+                    *out++ = MAKE_MOVE(SQ_E1, SQ_C1, MF_CASTLE_Q);
+                }
+            }
+        } else {
+            if ((b->castle & (CASTLE_BK | CASTLE_BQ)) && from == SQ_E8) {
+                if ((b->castle & CASTLE_BK) &&
+                    sq[SQ_F8] == 0 && sq[SQ_G8] == 0 &&
+                    !is_square_attacked(b, SQ_E8, WHITE) &&
+                    !is_square_attacked(b, SQ_F8, WHITE) &&
+                    !is_square_attacked(b, SQ_G8, WHITE)) {
+                    *out++ = MAKE_MOVE(SQ_E8, SQ_G8, MF_CASTLE_K);
+                }
+                if ((b->castle & CASTLE_BQ) &&
+                    sq[SQ_D8] == 0 && sq[SQ_C8] == 0 && sq[SQ_B8] == 0 &&
+                    !is_square_attacked(b, SQ_E8, WHITE) &&
+                    !is_square_attacked(b, SQ_D8, WHITE) &&
+                    !is_square_attacked(b, SQ_C8, WHITE)) {
+                    *out++ = MAKE_MOVE(SQ_E8, SQ_C8, MF_CASTLE_Q);
+                }
+            }
+        }
+    }
+    return (int)(out - moves);
+}
 
 int movegen_quiet(const Board *b, HMove *moves)
 {
@@ -475,49 +529,83 @@ int movegen_quiet(const Board *b, HMove *moves)
     {
         int16_t from = (int16_t)b->nplist[us][0];
         int16_t d;
+#ifdef __m68k__
+        {
+            int16_t p20_y;
+            const int8_t *p20_base;
+            __asm__ volatile (
+                "p20_0_%=_begin:\n\t"
+                "lea (%[sq],%[x].w),%[base]\n\t"
+                "tst.b -17(%[base])\n\t"
+                "bne.s .Lskip%=0\n\t"
+                "moveq #-17,%[y]\n\t"
+                "add.w %[x],%[y]\n\t"
+                "move.b %[y],(%[dst])+\n\t"
+                "move.b %[x],(%[dst])+\n\t"
+                ".Lskip%=0:\n\t"
+                "tst.b -16(%[base])\n\t"
+                "bne.s .Lskip%=1\n\t"
+                "moveq #-16,%[y]\n\t"
+                "add.w %[x],%[y]\n\t"
+                "move.b %[y],(%[dst])+\n\t"
+                "move.b %[x],(%[dst])+\n\t"
+                ".Lskip%=1:\n\t"
+                "tst.b -15(%[base])\n\t"
+                "bne.s .Lskip%=2\n\t"
+                "moveq #-15,%[y]\n\t"
+                "add.w %[x],%[y]\n\t"
+                "move.b %[y],(%[dst])+\n\t"
+                "move.b %[x],(%[dst])+\n\t"
+                ".Lskip%=2:\n\t"
+                "tst.b -1(%[base])\n\t"
+                "bne.s .Lskip%=3\n\t"
+                "moveq #-1,%[y]\n\t"
+                "add.w %[x],%[y]\n\t"
+                "move.b %[y],(%[dst])+\n\t"
+                "move.b %[x],(%[dst])+\n\t"
+                ".Lskip%=3:\n\t"
+                "tst.b 1(%[base])\n\t"
+                "bne.s .Lskip%=4\n\t"
+                "moveq #1,%[y]\n\t"
+                "add.w %[x],%[y]\n\t"
+                "move.b %[y],(%[dst])+\n\t"
+                "move.b %[x],(%[dst])+\n\t"
+                ".Lskip%=4:\n\t"
+                "tst.b 15(%[base])\n\t"
+                "bne.s .Lskip%=5\n\t"
+                "moveq #15,%[y]\n\t"
+                "add.w %[x],%[y]\n\t"
+                "move.b %[y],(%[dst])+\n\t"
+                "move.b %[x],(%[dst])+\n\t"
+                ".Lskip%=5:\n\t"
+                "tst.b 16(%[base])\n\t"
+                "bne.s .Lskip%=6\n\t"
+                "moveq #16,%[y]\n\t"
+                "add.w %[x],%[y]\n\t"
+                "move.b %[y],(%[dst])+\n\t"
+                "move.b %[x],(%[dst])+\n\t"
+                ".Lskip%=6:\n\t"
+                "tst.b 17(%[base])\n\t"
+                "bne.s .Lskip%=7\n\t"
+                "moveq #17,%[y]\n\t"
+                "add.w %[x],%[y]\n\t"
+                "move.b %[y],(%[dst])+\n\t"
+                "move.b %[x],(%[dst])+\n\t"
+                ".Lskip%=7:\n\t"
+                "p20_0_%=_end:\n\t"
+                : [dst] "+&a"(out), [y] "=&d"(p20_y), [base] "=&a"(p20_base)
+                : [x] "d"(from), [sq] "a"(sq)
+                : "cc", "memory");
+        }
+#else
         for (d = 0; d < 8; d++) {
             int16_t to = (int16_t)(from + QUEEN_OFF[d]);
             if (sq[to] == 0) {
                 *out++ = (HMove)((uint16_t)from | TO88_Q[to]);
             }
         }
-        if (b->castle) {
-            if (us == WHITE) {
-                if ((b->castle & (CASTLE_WK | CASTLE_WQ)) && from == SQ_E1) {
-                    if ((b->castle & CASTLE_WK) &&
-                        sq[SQ_F1] == 0 && sq[SQ_G1] == 0 &&
-                        !is_square_attacked(b, SQ_E1, BLACK) &&
-                        !is_square_attacked(b, SQ_F1, BLACK) &&
-                        !is_square_attacked(b, SQ_G1, BLACK)) {
-                        *out++ = MAKE_MOVE(SQ_E1, SQ_G1, MF_CASTLE_K);
-                    }
-                    if ((b->castle & CASTLE_WQ) &&
-                        sq[SQ_D1] == 0 && sq[SQ_C1] == 0 && sq[SQ_B1] == 0 &&
-                        !is_square_attacked(b, SQ_E1, BLACK) &&
-                        !is_square_attacked(b, SQ_D1, BLACK) &&
-                        !is_square_attacked(b, SQ_C1, BLACK)) {
-                        *out++ = MAKE_MOVE(SQ_E1, SQ_C1, MF_CASTLE_Q);
-                    }
-                }
-            } else {
-                if ((b->castle & (CASTLE_BK | CASTLE_BQ)) && from == SQ_E8) {
-                    if ((b->castle & CASTLE_BK) &&
-                        sq[SQ_F8] == 0 && sq[SQ_G8] == 0 &&
-                        !is_square_attacked(b, SQ_E8, WHITE) &&
-                        !is_square_attacked(b, SQ_F8, WHITE) &&
-                        !is_square_attacked(b, SQ_G8, WHITE)) {
-                        *out++ = MAKE_MOVE(SQ_E8, SQ_G8, MF_CASTLE_K);
-                    }
-                    if ((b->castle & CASTLE_BQ) &&
-                        sq[SQ_D8] == 0 && sq[SQ_C8] == 0 && sq[SQ_B8] == 0 &&
-                        !is_square_attacked(b, SQ_E8, WHITE) &&
-                        !is_square_attacked(b, SQ_D8, WHITE) &&
-                        !is_square_attacked(b, SQ_C8, WHITE)) {
-                        *out++ = MAKE_MOVE(SQ_E8, SQ_C8, MF_CASTLE_Q);
-                    }
-                }
-            }
-        }
+#endif
+        if (b->castle) out += gen_castles(b, out);
     }
 
     /* 3. Non-pawn quiet moves (N, B, R, Q) — ZERO 0x88 offboard tests! */
@@ -530,12 +618,82 @@ int movegen_quiet(const Board *b, HMove *moves)
 
             if (pt == PT_KNIGHT) {
                 int16_t d;
+#ifdef __m68k__
+                {
+                    int16_t p20_y;
+                    const int8_t *p20_base;
+                    __asm__ volatile (
+                        "p20_1_%=_begin:\n\t"
+                        "lea (%[sq],%[x].w),%[base]\n\t"
+                        "tst.b -33(%[base])\n\t"
+                        "bne.s .Lskip%=0\n\t"
+                        "moveq #-33,%[y]\n\t"
+                        "add.w %[x],%[y]\n\t"
+                        "move.b %[y],(%[dst])+\n\t"
+                        "move.b %[x],(%[dst])+\n\t"
+                        ".Lskip%=0:\n\t"
+                        "tst.b -31(%[base])\n\t"
+                        "bne.s .Lskip%=1\n\t"
+                        "moveq #-31,%[y]\n\t"
+                        "add.w %[x],%[y]\n\t"
+                        "move.b %[y],(%[dst])+\n\t"
+                        "move.b %[x],(%[dst])+\n\t"
+                        ".Lskip%=1:\n\t"
+                        "tst.b -18(%[base])\n\t"
+                        "bne.s .Lskip%=2\n\t"
+                        "moveq #-18,%[y]\n\t"
+                        "add.w %[x],%[y]\n\t"
+                        "move.b %[y],(%[dst])+\n\t"
+                        "move.b %[x],(%[dst])+\n\t"
+                        ".Lskip%=2:\n\t"
+                        "tst.b -14(%[base])\n\t"
+                        "bne.s .Lskip%=3\n\t"
+                        "moveq #-14,%[y]\n\t"
+                        "add.w %[x],%[y]\n\t"
+                        "move.b %[y],(%[dst])+\n\t"
+                        "move.b %[x],(%[dst])+\n\t"
+                        ".Lskip%=3:\n\t"
+                        "tst.b 14(%[base])\n\t"
+                        "bne.s .Lskip%=4\n\t"
+                        "moveq #14,%[y]\n\t"
+                        "add.w %[x],%[y]\n\t"
+                        "move.b %[y],(%[dst])+\n\t"
+                        "move.b %[x],(%[dst])+\n\t"
+                        ".Lskip%=4:\n\t"
+                        "tst.b 18(%[base])\n\t"
+                        "bne.s .Lskip%=5\n\t"
+                        "moveq #18,%[y]\n\t"
+                        "add.w %[x],%[y]\n\t"
+                        "move.b %[y],(%[dst])+\n\t"
+                        "move.b %[x],(%[dst])+\n\t"
+                        ".Lskip%=5:\n\t"
+                        "tst.b 31(%[base])\n\t"
+                        "bne.s .Lskip%=6\n\t"
+                        "moveq #31,%[y]\n\t"
+                        "add.w %[x],%[y]\n\t"
+                        "move.b %[y],(%[dst])+\n\t"
+                        "move.b %[x],(%[dst])+\n\t"
+                        ".Lskip%=6:\n\t"
+                        "tst.b 33(%[base])\n\t"
+                        "bne.s .Lskip%=7\n\t"
+                        "moveq #33,%[y]\n\t"
+                        "add.w %[x],%[y]\n\t"
+                        "move.b %[y],(%[dst])+\n\t"
+                        "move.b %[x],(%[dst])+\n\t"
+                        ".Lskip%=7:\n\t"
+                        "p20_1_%=_end:\n\t"
+                        : [dst] "+&a"(out), [y] "=&d"(p20_y), [base] "=&a"(p20_base)
+                        : [x] "d"(from), [sq] "a"(sq)
+                        : "cc", "memory");
+                }
+#else
                 for (d = 0; d < 8; d++) {
                     int16_t to = (int16_t)(from + KNIGHT_OFF[d]);
                     if (sq[to] == 0) {
                         *out++ = (HMove)((uint16_t)from | TO88_Q[to]);
                     }
                 }
+#endif
             } else {
                 const int8_t *dirs;
                 int16_t ndirs, d;
@@ -543,6 +701,36 @@ int movegen_quiet(const Board *b, HMove *moves)
                 else if (pt == PT_ROOK) { dirs = ROOK_OFF;   ndirs = 4; }
                 else                    { dirs = QUEEN_OFF;  ndirs = 8; }
 
+#ifdef __m68k__
+                {
+                    int16_t p20_y;
+                    int16_t p20_step;
+                    const int8_t *p20_dirs = dirs;
+                    int16_t p20_n = ndirs-1;
+                    __asm__ volatile (
+                        "p20_2_%=_begin:\n\t"
+                        ".Ldir%=:\n\t"
+                        "move.b (%[dirs])+,%[step]\n\t"
+                        "ext.w %[step]\n\t"
+                        "move.w %[x],%[y]\n\t"
+                        ".Ltest%=:\n\t"
+                        "add.w %[step],%[y]\n\t"
+                        "tst.b (%[sq],%[y].w)\n\t"
+                        "bne.s .Lnext%=\n\t"
+                        ".Lhit%=:\n\t"
+                        "move.b %[y],(%[dst])+\n\t"
+                        "move.b %[x],(%[dst])+\n\t"
+                        "add.w %[step],%[y]\n\t"
+                        "tst.b (%[sq],%[y].w)\n\t"
+                        "beq.s .Lhit%=\n\t"
+                        ".Lnext%=:\n\t"
+                        "dbra %[n],.Ldir%=\n\t"
+                        "p20_2_%=_end:\n\t"
+                        : [dst] "+&a"(out), [y] "=&d"(p20_y), [step] "=&d"(p20_step), [dirs] "+&a"(p20_dirs), [n] "+&d"(p20_n)
+                        : [x] "d"(from), [sq] "a"(sq)
+                        : "cc", "memory");
+                }
+#else
                 for (d = 0; d < ndirs; d++) {
                     int16_t step = (int16_t)dirs[d];
                     int16_t to = (int16_t)(from + step);
@@ -551,6 +739,7 @@ int movegen_quiet(const Board *b, HMove *moves)
                         to = (int16_t)(to + step);
                     }
                 }
+#endif
             }
         }
     }
@@ -575,6 +764,9 @@ int movegen_legal(Board *b, HMove *moves)
     return out;
 }
 
+#ifdef __m68k__
+__attribute__((optimize("Os")))
+#endif
 uint64_t perft(Board *b, int depth)
 {
     HMove moves[MAX_MOVES];

@@ -6,10 +6,6 @@
 #include "book.h"
 #include "search.h"
 
-#ifdef HERACLES_HOST_WDL
-#include "host_wdl.h"
-#endif
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -21,6 +17,61 @@ static uint32_t host_ms(void)
     clock_gettime(CLOCK_MONOTONIC, &ts);
     return (uint32_t)(ts.tv_sec * 1000u + ts.tv_nsec / 1000000u);
 }
+
+#ifdef HERACLES_SWITCHBOARD
+#ifndef HERACLES_TUNE
+#error "HERACLES_SWITCHBOARD needs HERACLES_TUNE (runtime search constants)"
+#endif
+#include "nnue.h"
+#include "nnue_config.h"
+
+/* setoption name HeadFile value PATH|default. PATH holds NNUE_N_BUCKETS lines
+ * of "B1 W1[0] ... W1[2H-1]" in NNUE_W1 order (descent heads[:, 0], heads[:, 1:]).
+ * The evaluation cache is cleared because cached scores belong to the old head. */
+static void load_head(const char *path)
+{
+    static int16_t w1[NNUE_N_BUCKETS * 2 * NNUE_H], b1[NNUE_N_BUCKETS];
+    uint32_t sum;
+    if (strcmp(path, "default") == 0) {
+        sum = nnue_set_head(NULL, NULL);
+    } else {
+        FILE *f = fopen(path, "r");
+        int b, n, ok = f != NULL;
+        long v;
+        for (b = 0; ok && b < NNUE_N_BUCKETS; b++) {
+            for (n = -1; ok && n < 2 * NNUE_H; n++) {
+                ok = fscanf(f, "%ld", &v) == 1 && v >= -32768 && v <= 32767;
+                if (ok && n < 0) b1[b] = (int16_t)v;
+                else if (ok) w1[b * (2 * NNUE_H) + n] = (int16_t)v;
+            }
+        }
+        if (ok && fscanf(f, "%ld", &v) == 1) ok = 0;   /* trailing numbers: wrong shape */
+        if (f) fclose(f);
+        if (!ok) {
+            printf("info string head error %s\n", path);
+            fflush(stdout);
+            return;
+        }
+        sum = nnue_set_head(w1, b1);
+    }
+    eval_cache_clear();
+    printf("info string head %08x\n", (unsigned)sum);
+    fflush(stdout);
+}
+
+static void sw_info(void)
+{
+#define TP(n, d) extern int tp_##n;
+#include "tune_params.h"
+#undef TP
+    printf("info string sw %08x head %08x", (unsigned)g_sw, (unsigned)nnue_head_checksum());
+#define TP(n, d) printf(" %s=%d", #n, tp_##n);
+#include "tune_params.h"
+#undef TP
+    printf("\n");
+    fflush(stdout);
+}
+#endif
 
 static void uci_info_cb(int depth, Score score, uint32_t nodes,
                         uint32_t elapsed_ms, HMove best_move)
@@ -145,11 +196,8 @@ int main(int argc, char **argv)
     char line[4096];
 
     board_init_tables();
-    tt_init(2u * 1024u * 1024u);
+    tt_init(1u * 1024u * 1024u);
     board_set_startpos(&b);
-#ifdef HERACLES_HOST_WDL
-    host_wdl_init();
-#endif
 
     if (argc > 1 && strcmp(argv[1], "perft") == 0) {
         int rc = run_perft_suite();
@@ -176,7 +224,7 @@ int main(int argc, char **argv)
                 if (board_set_fen(&b, line)) {
                     HMove m = move_from_str(&b, mstr);
                     if (m != MV_NONE) {
-                        printf("%08X %04X %04X\n", b.hash, (unsigned)legacy_book_tag(b.hash), (unsigned)m);
+                        printf("%08X %04X %04X\n", b.hash, (unsigned)b.hash_hi, (unsigned)m);
                     } else {
                         printf("NONE\n");
                     }
@@ -195,7 +243,7 @@ int main(int argc, char **argv)
         if (len == 0) continue;
 
         if (strcmp(line, "uci") == 0) {
-            printf("id name Heracles 3.2\n");
+            printf("id name Heracles " HERACLES_VERSION "\n");
             printf("id author Corban + Antigravity\n");
             printf("uciok\n");
             fflush(stdout);
@@ -215,9 +263,34 @@ int main(int argc, char **argv)
         } else if (strcmp(line, "isready") == 0) {
             printf("readyok\n");
             fflush(stdout);
+#ifdef HERACLES_SWITCHBOARD
+        } else if (strncmp(line, "setoption name HeadFile value ", 30) == 0) {
+            load_head(line + 30);
+        } else if (strcmp(line, "swinfo") == 0) {
+            sw_info();
+#endif
+#ifdef HERACLES_TUNE
+        } else if (strncmp(line, "setoption name ", 15) == 0) {
+            /* setoption name <param> value <int>; unknown names are ignored */
+            extern int search_tune_set(const char *, int);
+            char nm[64]; int v;
+            if (sscanf(line + 15, "%63s value %d", nm, &v) == 2 && !search_tune_set(nm, v)) {
+                printf("info string unknown option %s\n", nm);
+                fflush(stdout);
+            }
+#endif
+#ifdef HERACLES_SWITCHBOARD
+        } else if (strcmp(line, "ucinewgame") == 0) {
+            /* Full per-game reset, as recursive/control/host.c start_player(). */
+            tt_reset();
+            search_full_reset();
+            eval_cache_clear();
+            nnue_reset_acc();
+#else
         } else if (strcmp(line, "ucinewgame") == 0) {
             tt_clear();
             search_clear_state();
+#endif
         } else if (strncmp(line, "position", 8) == 0) {
             char *p = line + 8;
             char *mp;
@@ -235,7 +308,8 @@ int main(int argc, char **argv)
                 char *tok = strtok(mp + 7, " ");
                 while (tok) {
                     HMove m = move_from_str(&b, tok);
-                    if (m != MV_NONE) play_game_move(&b, m);
+                    Undo u;
+                    if (m != MV_NONE) make_move(&b, m, &u);
                     tok = strtok(NULL, " ");
                 }
             }

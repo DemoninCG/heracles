@@ -1,34 +1,21 @@
 CC = gcc
-CFLAGS = -O3 -Wall -Wextra -std=c99 -I.
-
-SRCS = board.c movegen.c nnue.c eval.c tt.c book.c search.c uci.c
-OBJS = $(SRCS:.c=.o)
+# The three flags select Heracles 3.6; without them the source builds an older engine.
+HERACLES_CFLAGS = -DHERACLES_V33 -DC3=3 -DQ_MARGIN=31
+CFLAGS = -O3 -Wall -Wextra -std=c99 $(HERACLES_CFLAGS)
 
 all: heracles_uci
 
-heracles_uci: $(OBJS)
-	$(CC) $(CFLAGS) -o $@ $(OBJS)
-
-%.o: %.c types.h board.h movegen.h nnue.h eval.h tt.h book.h search.h
-	$(CC) $(CFLAGS) -c $< -o $@
-
-search.o: $(wildcard wdl_trial.h)
-nnue.o: nnue_config.h nnue_data.h
-book.o: book_data.h
-eval.o: kpk_data.h
+# engine_unity.c includes the other sources, so they are compiled together.
+heracles_uci: $(wildcard *.c *.h)
+	$(CC) $(CFLAGS) engine_unity.c uci.c -o $@
 
 perft: heracles_uci
 	./heracles_uci perft
-
-regression:
-	mkdir -p ../build
-	$(CC) $(CFLAGS) -I. ../trials/regression.c -o ../build/regression
-	../build/regression
 
 bench: heracles_uci
 	./heracles_uci bench 7
 
 clean:
-	rm -f $(OBJS) heracles_uci
+	rm -f *.o heracles_uci
 
-.PHONY: all perft regression bench clean
+.PHONY: all perft bench clean

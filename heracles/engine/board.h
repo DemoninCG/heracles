@@ -52,10 +52,9 @@ typedef struct {
     int16_t  mat;           /* incremental linear material balance (White - Black) */
     struct NnueAcc *acc;    /* active lazy NNUE accumulator pointer, or NULL if disabled */
 
-    uint16_t ply;           /* last retained history index */
+    uint16_t ply;           /* total plies from game start (for repetition) */
     uint32_t hist_hash[MAX_GAME_HIST];
     uint16_t hist_hash_hi[MAX_GAME_HIST];
-    uint16_t rep_start;     /* exclude the most recent synthetic null and its ancestors */
 } Board;
 
 /* Merged Zobrist + SWAR PSQT table [piece 0..15][sq88 0..127] (32KB BSS, zero SQ64_TBL!) */
@@ -71,7 +70,6 @@ extern uint16_t SQ64_HI_OFF[128];
 extern uint8_t  SQ64_LO_OFF[128];
 
 void board_init_tables(void);
-uint16_t legacy_book_tag(uint32_t hash);
 void board_clear(Board *b);
 int  board_set_fen(Board *b, const char *fen);
 void board_set_startpos(Board *b);
@@ -79,7 +77,6 @@ void board_to_fen(const Board *b, char *buf, size_t buflen);
 
 int  is_square_attacked(const Board *b, int sq, int by_side);
 int  in_check(const Board *b, uint8_t side);
-uint8_t find_lva(const uint8_t *occ, const Board *b, int sq, int side, uint8_t *out_pt);
 
 /* Fast pseudo-legal validator for TT moves before calling movegen_all() */
 int  is_pseudo_legal(const Board *b, HMove m);
@@ -93,15 +90,12 @@ int  see_ge(const Board *b, HMove m, int16_t threshold);
 int  make_move_fast(Board *b, HMove m, Undo *u, int in_chk);
 int  make_move_search(Board *b, HMove m, Undo *u, int in_chk);
 int  make_move(Board *b, HMove m, Undo *u);
-int  play_game_move(Board *b, HMove m);
 void unmake_move(Board *b, const Undo *u);
 
 void make_null_move(Board *b, Undo *u);
 void unmake_null_move(Board *b, const Undo *u);
 
 int  is_repetition_or_fifty(const Board *b);
-int  game_draw_claimable(const Board *b);
-int  game_draw_automatic(const Board *b);
 static inline int has_non_pawn_material(const Board *b, uint8_t side) {
     return b->npcount[side] > 1;
 }

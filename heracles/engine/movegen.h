@@ -14,6 +14,7 @@ int movegen_tactical_q(const Board *b, HMove *moves, int min_vic_pt);
 
 /* Generate pseudo-legal quiet moves only (plus underpromotions) for staged movegen. */
 int movegen_quiet(const Board *b, HMove *moves);
+int gen_castles(const Board *b, HMove *moves);
 
 /* Generate strictly legal moves (filters via make/unmake). */
 int movegen_legal(Board *b, HMove *moves);

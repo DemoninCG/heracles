@@ -1,3 +1,7 @@
+#ifdef __m68k__
+#pragma GCC push_options
+#pragma GCC optimize ("Os")
+#endif
 #include "book.h"
 #include "book_data.h"
 
@@ -10,6 +14,16 @@ static HMove    g_book_move[BOOK_COUNT];
 static uint8_t  g_book_meta[BOOK_COUNT];
 
 #ifdef BOOK_FOREST
+/* Release draws each feature's tag immediately after its low key.
+ * Xorshift is XOR-linear, so reconstruct the stored tags at unpack time. */
+static uint16_t legacy_book_tag(uint32_t h)
+{
+    h ^= h << 13;
+    h ^= h >> 17;
+    h ^= h << 5;
+    return (uint16_t)h;
+}
+
 /* Breadth-first storage is independent of play order. Only group starts
  * participate in the index. Links reuse the space of the old move scratch. */
 static uint16_t book_heads[256], book_next[BOOK_COUNT];
@@ -228,7 +242,7 @@ HMove book_probe_mode(Board *b, int mode)
         return MV_NONE;
     }
 #endif
-    h4 = (uint8_t)((legacy_book_tag(h32) & 0x0Fu) << 4);
+    h4 = (uint8_t)((b->hash_hi & 0x0Fu) << 4);
 
     /* Tournament mode: first legal entry with matching 36-bit hash (highest weight!) */
     if (mode == BOOK_MODE_BEST) {
@@ -280,3 +294,7 @@ HMove book_probe(Board *b)
 {
     return book_probe_mode(b, g_book_mode);
 }
+
+#ifdef __m68k__
+#pragma GCC pop_options
+#endif

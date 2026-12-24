@@ -1,5 +1,7 @@
 # Heracles architecture experiments
 
+*Since 2026-12-25 `heracles/engine/` and `heracles/mac/` hold Heracles 3.6. These experiments start from the older source: check out commit `bb20b45` to run them.*
+
 [Results and decision record](../../reports/Heracles%20architecture%20trials.md) ·
 [Original plan](../../reports/Heracles%20final%20architecture%20push.md) ·
 [Build identities](golden/builds.json)

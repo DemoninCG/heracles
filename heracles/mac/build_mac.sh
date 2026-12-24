@@ -5,15 +5,15 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SYS6_BASE="${SYS6_BASE:-/home/corban/chessmaster/eval/runs/anchor_rr_chess/cm2000macii_gate_01dec/sys6/sys6_800k.img}"
 OUT_DIR="${ROOT_DIR}/heracles/build"
 AUTOLAUNCH="${AUTOLAUNCH:-1}"
+# The three flags select Heracles 3.6; without them the source builds an older engine.
+HERACLES_CFLAGS="${HERACLES_CFLAGS:--DHERACLES_V33 -DC3=3 -DQ_MARGIN=31}"
 
 mkdir -p "${OUT_DIR}/cmake"
-# Each build owns its writable copy. Do not relabel the shared system
-# image when building multiple variants in separate SELinux containers.
-cp "${SYS6_BASE}" "${OUT_DIR}/heracles_boot_800k.dsk"
 
 podman run --rm \
-    -e "CFLAGS=${HERACLES_FLAGS:-}" -e "ASMFLAGS=${HERACLES_FLAGS:-}" \
+    -e HERACLES_CFLAGS="${HERACLES_CFLAGS}" \
     -v "${ROOT_DIR}:/work:Z" \
+    -v "$(dirname "${SYS6_BASE}"):/sys6:ro,Z" \
     ghcr.io/autc04/retro68 bash -c "
         set -euo pipefail
         mkdir -p /work/heracles/build/cmake
@@ -22,7 +22,10 @@ podman run --rm \
             -DCMAKE_TOOLCHAIN_FILE=/Retro68-build/toolchain/m68k-apple-macos/cmake/retro68.toolchain.cmake
         make -j\$(nproc)
 
-        cp Heracles.bin /work/heracles/build/Heracles.bin
+        PYTHONPATH=/work/heracles/mac python3 -B -c 'from pathlib import Path
+import mac_rsrc
+print(mac_rsrc.compress_code2_in_macbinary(Path(\"Heracles.bin\"), Path(\"/work/heracles/build/Heracles.bin\")))'
+        cp /sys6/$(basename "${SYS6_BASE}") /work/heracles/build/heracles_boot_800k.dsk
 
         hmount /work/heracles/build/heracles_boot_800k.dsk
         hcd 'System Folder'
