@@ -1,0 +1,27 @@
+diff --git a/heracles/mac/nnue_readout.inc b/heracles/mac/nnue_readout.inc
+index 8130db3..8df7d0a 100644
+--- a/heracles/mac/nnue_readout.inc
++++ b/heracles/mac/nnue_readout.inc
+@@ -92,3 +92,6 @@
+ .Ldone\@:
+-	.if \off
++	.set .Lnn_pair,.Lnn_pair+1
++	| Pair 48 ends the dense prefix. Fold this step into the first
++	| sparse group's speculative advance; its slow path undoes 2048.
++	.if (\off) && (.Lnn_pair != 48)
+ 	lea 1024(%a1),%a1
+@@ -121,3 +124,10 @@
+ 	and.l %d3,%d4
++	.if \offset
+ 	lea 2048(%a1),%a1
++	.else
++	.if .Lnn_pair != 48
++	.error "expected 48 dense pairs before the first sparse group"
++	.endif
++	lea 3072(%a1),%a1
++	.endif
+ 	bpl.s 81f
+@@ -130,2 +140,3 @@
+ 	.macro NN_VIEW step, store=1
++	.set .Lnn_pair,0
+ 	.ifnc \step,read
