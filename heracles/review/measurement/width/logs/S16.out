@@ -1,0 +1,70 @@
+CPU ceiling heracles-multi.slice: 240000 20000; pause 80C, resume 77C; heracles/review/measurement/width/logs/S16-guard.tsv
+2026-12-20T07:13:12+13:00 65375 cooling
+2026-12-20T07:13:15+13:00 60625 running
+W1-S16: 16000 pairs to play (0 done); determinism check passed
+W1-S16: 250/16000 pairs, 54 s
+W1-S16: 500/16000 pairs, 104 s
+W1-S16: 750/16000 pairs, 155 s
+W1-S16: 1000/16000 pairs, 206 s
+W1-S16: 1250/16000 pairs, 257 s
+W1-S16: 1500/16000 pairs, 306 s
+W1-S16: 1750/16000 pairs, 358 s
+W1-S16: 2000/16000 pairs, 410 s
+W1-S16: 2250/16000 pairs, 461 s
+W1-S16: 2500/16000 pairs, 512 s
+W1-S16: 2750/16000 pairs, 562 s
+W1-S16: 3000/16000 pairs, 613 s
+W1-S16: 3250/16000 pairs, 664 s
+W1-S16: 3500/16000 pairs, 713 s
+W1-S16: 3750/16000 pairs, 763 s
+W1-S16: 4000/16000 pairs, 815 s
+W1-S16: 4250/16000 pairs, 865 s
+W1-S16: 4500/16000 pairs, 915 s
+W1-S16: 4750/16000 pairs, 966 s
+W1-S16: 5000/16000 pairs, 1017 s
+W1-S16: 5250/16000 pairs, 1066 s
+W1-S16: 5500/16000 pairs, 1116 s
+W1-S16: 5750/16000 pairs, 1166 s
+W1-S16: 6000/16000 pairs, 1217 s
+W1-S16: 6250/16000 pairs, 1269 s
+W1-S16: 6500/16000 pairs, 1321 s
+W1-S16: 6750/16000 pairs, 1372 s
+W1-S16: 7000/16000 pairs, 1424 s
+W1-S16: 7250/16000 pairs, 1475 s
+W1-S16: 7500/16000 pairs, 1526 s
+W1-S16: 7750/16000 pairs, 1576 s
+W1-S16: 8000/16000 pairs, 1625 s
+W1-S16: 8250/16000 pairs, 1678 s
+W1-S16: 8500/16000 pairs, 1729 s
+W1-S16: 8750/16000 pairs, 1780 s
+W1-S16: 9000/16000 pairs, 1831 s
+W1-S16: 9250/16000 pairs, 1882 s
+W1-S16: 9500/16000 pairs, 1933 s
+W1-S16: 9750/16000 pairs, 1984 s
+W1-S16: 10000/16000 pairs, 2033 s
+W1-S16: 10250/16000 pairs, 2084 s
+W1-S16: 10500/16000 pairs, 2134 s
+W1-S16: 10750/16000 pairs, 2186 s
+W1-S16: 11000/16000 pairs, 2237 s
+W1-S16: 11250/16000 pairs, 2287 s
+W1-S16: 11500/16000 pairs, 2338 s
+W1-S16: 11750/16000 pairs, 2390 s
+W1-S16: 12000/16000 pairs, 2441 s
+W1-S16: 12250/16000 pairs, 2493 s
+W1-S16: 12500/16000 pairs, 2544 s
+W1-S16: 12750/16000 pairs, 2596 s
+W1-S16: 13000/16000 pairs, 2646 s
+W1-S16: 13250/16000 pairs, 2696 s
+W1-S16: 13500/16000 pairs, 2746 s
+W1-S16: 13750/16000 pairs, 2796 s
+W1-S16: 14000/16000 pairs, 2846 s
+W1-S16: 14250/16000 pairs, 2898 s
+W1-S16: 14500/16000 pairs, 2948 s
+W1-S16: 14750/16000 pairs, 2999 s
+W1-S16: 15000/16000 pairs, 3050 s
+W1-S16: 15250/16000 pairs, 3100 s
+W1-S16: 15500/16000 pairs, 3151 s
+W1-S16: 15750/16000 pairs, 3203 s
+W1-S16: 16000/16000 pairs, 3253 s
+W1-S16: finished 16000 pairs in 3253 s
+Finished: 3243 readings, 3 paused; peak 75.0C

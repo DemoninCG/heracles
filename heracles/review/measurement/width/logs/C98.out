@@ -1,0 +1,38 @@
+CPU ceiling heracles-multi.slice: 240000 20000; pause 80C, resume 77C; heracles/review/measurement/width/logs/C98-guard.tsv
+2026-12-20T08:08:04+13:00 63375 cooling
+2026-12-20T08:08:07+13:00 59000 running
+W1-C98: 8000 pairs to play (0 done); determinism check passed
+W1-C98: 250/8000 pairs, 330 s
+W1-C98: 500/8000 pairs, 656 s
+W1-C98: 750/8000 pairs, 992 s
+W1-C98: 1000/8000 pairs, 1304 s
+W1-C98: 1250/8000 pairs, 1627 s
+W1-C98: 1500/8000 pairs, 1953 s
+W1-C98: 1750/8000 pairs, 2274 s
+W1-C98: 2000/8000 pairs, 2591 s
+W1-C98: 2250/8000 pairs, 2909 s
+W1-C98: 2500/8000 pairs, 3229 s
+W1-C98: 2750/8000 pairs, 3549 s
+W1-C98: 3000/8000 pairs, 3873 s
+W1-C98: 3250/8000 pairs, 4214 s
+W1-C98: 3500/8000 pairs, 4539 s
+W1-C98: 3750/8000 pairs, 4857 s
+W1-C98: 4000/8000 pairs, 5172 s
+W1-C98: 4250/8000 pairs, 5486 s
+W1-C98: 4500/8000 pairs, 5804 s
+W1-C98: 4750/8000 pairs, 6128 s
+W1-C98: 5000/8000 pairs, 6441 s
+W1-C98: 5250/8000 pairs, 6756 s
+W1-C98: 5500/8000 pairs, 7074 s
+W1-C98: 5750/8000 pairs, 7388 s
+W1-C98: 6000/8000 pairs, 7703 s
+W1-C98: 6250/8000 pairs, 8020 s
+W1-C98: 6500/8000 pairs, 8344 s
+W1-C98: 6750/8000 pairs, 8653 s
+W1-C98: 7000/8000 pairs, 8977 s
+W1-C98: 7250/8000 pairs, 9304 s
+W1-C98: 7500/8000 pairs, 9619 s
+W1-C98: 7750/8000 pairs, 9931 s
+W1-C98: 8000/8000 pairs, 10249 s
+W1-C98: finished 8000 pairs in 10249 s
+Finished: 10216 readings, 3 paused; peak 76.8C

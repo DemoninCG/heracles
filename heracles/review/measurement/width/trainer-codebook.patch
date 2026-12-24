@@ -1,0 +1,167 @@
+--- train_nnue.orig.c	2026-12-20 03:57:48.240691938 +1300
++++ train_nnue.c	2026-12-20 03:58:24.524882648 +1300
+@@ -608,6 +608,110 @@
+     return bits / 8.0;
+ }
+ 
++/* W1 (round-table entry 10, proposal 1): codebook quantization-aware training.
++ * --codebook K fits K integer levels, in the exporter's QA=128 units, to the
++ * L0 weights by Lloyd's algorithm (1-D k-means, levels initialised evenly
++ * between the smallest and largest weight) when QAT starts, then keeps them
++ * fixed. During QAT each L0 weight is replaced by its nearest level and B0 is
++ * rounded to 1/128 in the forward pass; gradients pass straight through to the
++ * float masters. Nearest-level ties go to the upper level, exactly as
++ * export_nnue_kpk.quant_qa128_idx, so the export reproduces the QAT weights.
++ * Only rows the exporter stores (no pawns on ranks 1 and 8) are fitted. */
++static int g_cb_n = 0;
++static double g_cb[256];
++
++static int cb_valid_row(int f)
++{
++    int pt = (f % 768) / 64 % 6, sq = f % 64;
++    return !(pt == 0 && (sq < 8 || sq >= 56));
++}
++
++static int cb_index(double target)
++{
++    int lo = 0, hi = g_cb_n - 1;
++    while (lo < hi) {
++        int mid = (lo + hi) >> 1;
++        if (g_cb[mid] < target) lo = mid + 1; else hi = mid;
++    }
++    if (lo > 0 && fabs(target - g_cb[lo - 1]) < fabs(target - g_cb[lo])) lo--;
++    return lo;
++}
++
++static inline float cb_quant(float v)
++{
++    return (float)(g_cb[cb_index((double)v * 128.0)] / 128.0);
++}
++
++static void cb_fit(const Net *net, int k)
++{
++    size_t n = 0, total = (size_t)net->n_feat * net->H;
++    double *x = malloc(total * sizeof(double));
++    double lo = 1e30, hi = -1e30;
++    for (int f = 0; f < net->n_feat; f++) {
++        if (!cb_valid_row(f)) continue;
++        for (int j = 0; j < net->H; j++) {
++            double v = (double)net->w0[(size_t)f * net->H + j] * 128.0;
++            x[n++] = v;
++            if (v < lo) lo = v;
++            if (v > hi) hi = v;
++        }
++    }
++    double c[256], s[256];
++    size_t cnt[256];
++    for (int i = 0; i < k; i++) c[i] = lo + (hi - lo) * (i + 0.5) / k;
++    for (int it = 0; it < 50; it++) {
++        for (int i = 0; i < k; i++) { s[i] = 0.0; cnt[i] = 0; }
++        for (size_t t = 0; t < n; t++) {
++            int a = 0, b = k - 1;   /* c[] stays sorted: nearest by bisection */
++            while (a < b) { int m = (a + b) >> 1; if (c[m] < x[t]) a = m + 1; else b = m; }
++            if (a > 0 && fabs(x[t] - c[a - 1]) < fabs(x[t] - c[a])) a--;
++            s[a] += x[t]; cnt[a]++;
++        }
++        for (int i = 0; i < k; i++) if (cnt[i]) c[i] = s[i] / (double)cnt[i];
++    }
++    g_cb_n = 0;
++    for (int i = 0; i < k; i++) {
++        double r = (double)lrint(c[i]);
++        if (g_cb_n == 0 || r > g_cb[g_cb_n - 1]) g_cb[g_cb_n++] = r;
++    }
++    printf("Codebook fitted: %d levels from %zu weights, range [%.0f, %.0f]\n", g_cb_n, n, g_cb[0], g_cb[g_cb_n - 1]);
++    free(x);
++}
++
++static void cb_report(Net *net, size_t start, size_t end, const char *save_path)
++{
++    size_t sz = (size_t)net->n_feat * net->H;
++    float *w = malloc(sz * sizeof(float)), *b = malloc((size_t)net->H * sizeof(float));
++    size_t counts[256] = {0}, n = 0;
++    memcpy(w, net->w0, sz * sizeof(float));
++    memcpy(b, net->b0, (size_t)net->H * sizeof(float));
++    for (int f = 0; f < net->n_feat; f++)
++        for (int j = 0; j < net->H; j++) {
++            size_t i = (size_t)f * net->H + j;
++            int idx = cb_index((double)w[i] * 128.0);
++            net->w0[i] = (float)(g_cb[idx] / 128.0);
++            if (cb_valid_row(f)) { counts[idx]++; n++; }
++        }
++    for (int j = 0; j < net->H; j++) net->b0[j] = roundf(b[j] * 128.0f) / 128.0f;
++    double val = eval_mse_float(net, start, end), bits = 0.0;
++    for (int i = 0; i < g_cb_n; i++)
++        if (counts[i]) bits -= (double)counts[i] * log2((double)counts[i] / (double)n);
++    printf("  Codebook val MSE:  %.6f  (%d levels; index entropy ~ %.1f KB, %.2f bits/weight)\n",
++           val, g_cb_n, bits / 8.0 / 1024.0, bits / (double)n);
++    memcpy(net->w0, w, sz * sizeof(float));
++    memcpy(net->b0, b, (size_t)net->H * sizeof(float));
++    free(w); free(b);
++    if (save_path) {
++        char path[1024];
++        snprintf(path, sizeof(path), "%s.cb", save_path);
++        FILE *fp = fopen(path, "w");
++        if (!fp) { perror("fopen codebook"); return; }
++        for (int i = 0; i < g_cb_n; i++) fprintf(fp, "%d\n", (int)g_cb[i]);
++        fclose(fp);
++        printf("Saved codebook to %s\n", path);
++    }
++}
++
+ static void save_model_bin(const Net *net, const char *path)
+ {
+     FILE *fp = fopen(path, "wb");
+@@ -677,6 +781,7 @@
+     int use_passers = 0;
+     int epochs = 30;
+     int qat_epochs = 0;
++    int cb_levels = 0;   /* W1: --codebook K (with --qat) */
+     int batch_size = 8192;
+     float lr_init = 0.004f;
+     float lr_min  = 0.0002f;
+@@ -714,6 +819,7 @@
+         else if (!strcmp(argv[i], "--epochs") && i + 1 < argc) epochs = atoi(argv[++i]);
+         else if (!strcmp(argv[i], "--seed") && i + 1 < argc) seed = strtoull(argv[++i], NULL, 10);
+         else if (!strcmp(argv[i], "--qat") && i + 1 < argc) qat_epochs = atoi(argv[++i]);
++        else if (!strcmp(argv[i], "--codebook") && i + 1 < argc) cb_levels = atoi(argv[++i]);
+         else if (!strcmp(argv[i], "--batch") && i + 1 < argc) batch_size = atoi(argv[++i]);
+         else if (!strcmp(argv[i], "--lr") && i + 1 < argc) lr_init = (float)atof(argv[++i]);
+         else if (!strcmp(argv[i], "--wd") && i + 1 < argc) wd = (float)atof(argv[++i]);
+@@ -810,8 +916,14 @@
+     float *q_w0_buf = malloc(sz_w0 * sizeof(float));
+     float *q_b0_buf = malloc((size_t)H * sizeof(float));
+ 
++    if (cb_levels && (cb_levels < 2 || cb_levels > 256 || qat_epochs <= 0 || net.factorized ||
++                      n_kb != 1 || use_passers || bipolar)) {
++        fprintf(stderr, "--codebook needs 2..256 levels, --qat > 0 and a plain K=1 net\n");
++        return 1;
++    }
+     for (int ep = 1; ep <= epochs; ep++) {
+         int use_qat = (qat_epochs > 0 && ep > epochs - qat_epochs && !net.factorized);
++        if (use_qat && cb_levels && g_cb_n == 0) cb_fit(&net, cb_levels);
+         /* Shuffle training order */
+         for (size_t i = g_ntrain - 1; i > 0; i--) {
+             size_t j = (size_t)(xorshift64() % (i + 1));
+@@ -830,7 +942,13 @@
+ 
+             const float *fw_w0 = net.w0;
+             const float *fw_b0 = net.b0;
+-            if (use_qat) {
++            if (use_qat && g_cb_n) {
++                #pragma omp parallel for schedule(static)
++                for (size_t i = 0; i < sz_w0; i++) q_w0_buf[i] = cb_quant(net.w0[i]);
++                for (int j = 0; j < H; j++) q_b0_buf[j] = roundf(net.b0[j] * 128.0f) / 128.0f;
++                fw_w0 = q_w0_buf;
++                fw_b0 = q_b0_buf;
++            } else if (use_qat) {
+                 const float inv_qa = 1.0f / (float)QA;
+                 for (size_t i = 0; i < sz_w0; i++) q_w0_buf[i] = roundf(net.w0[i] * (float)QA) * inv_qa;
+                 for (int j = 0; j < H; j++) q_b0_buf[j] = roundf(net.b0[j] * (float)QA) * inv_qa;
+@@ -1076,6 +1194,7 @@
+            val_q8, ent8 / 1024.0, (double)(n_kb * 736 * H) / 1024.0);
+     printf("  7-bit LUT val MSE: %.6f  (L0 entropy ~ %.1f KB)\n", val_q7, ent7 / 1024.0);
+     printf("  6-bit LUT val MSE: %.6f  (L0 entropy ~ %.1f KB)\n", val_q6, ent6 / 1024.0);
++    if (g_cb_n) cb_report(&net, g_ntrain, g_npos, save_path);
+ 
+     if (save_path) save_model_bin(&net, save_path);
+ 

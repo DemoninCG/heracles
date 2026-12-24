@@ -1,0 +1,138 @@
+{
+ "name": "W1-C98",
+ "stage": "confirm",
+ "nodes": 98304,
+ "lines": [
+  12000,
+  16000
+ ],
+ "arms": [
+  "W64",
+  "N40"
+ ],
+ "calibrations": [
+  "k90t8"
+ ],
+ "switches": [
+  "ALPHARED1",
+  "CORR",
+  "CONTH",
+  "SE"
+ ],
+ "prices": {
+  "W64": 12.2,
+  "N40": -6.1
+ },
+ "workers": 12,
+ "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+ "engines": {
+  "C48": {
+   "1": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/C48_s1/heracles_switch",
+    "exe_sha256": "71c045a3dbedf7176f7fdc7c61910fcef649bf74211e4b2548f678f45cdcedc0",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/C48_s1/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/C48_s1/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "d46470928ea668d005b375103933123399a19d81b8044887c0f2e9c9a300a653",
+     "k90t8": "e0b669eb9326768517f2e4be3a10cbde9f03d303461b600ba0c84813a24456a5"
+    },
+    "head_sums": {
+     "raw": "661f394e",
+     "k90t8": "318aaf4b"
+    },
+    "model_sha256": "07f09fbe44ece9a1b911e4783597c21dfcff20307a7d8f702eaeaa90e5bd822d"
+   },
+   "2": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/C48_s2/heracles_switch",
+    "exe_sha256": "70c55f9f36619b71494ee1b22c84fcf7cfe2f810c09b11677cc711d9477610c5",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/C48_s2/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/C48_s2/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "5ce67ff77957e685dcd7df0a9c1f7960654ce1bc26bbc6321bfc381b6bde4784",
+     "k90t8": "296662c3ed9dbfdc79864747cf5b5dd6fafdb4225e48459639e7c4b6d6b63ad4"
+    },
+    "head_sums": {
+     "raw": "50be252c",
+     "k90t8": "4fb6b9c2"
+    },
+    "model_sha256": "a35325f50eda1c4529dc111783ae85fd1ce3af6afec7acb1371b58dcb446e4b3"
+   }
+  },
+  "W64": {
+   "1": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/W64_s1/heracles_switch",
+    "exe_sha256": "01ebec7799661bb008a5ba19523d60cb02dd456bf0baea4b3afe25651bcc0cd5",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/W64_s1/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/W64_s1/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "d2d04c2886b243e25c8e08ba72b8c02c3260d7128ac097b59effd79c95bd1047",
+     "k90t8": "f296c3d83d49beec97e8e4941ce01e8df9fe55856c8eafdbc16880f79c6a6fd0"
+    },
+    "head_sums": {
+     "raw": "4f545147",
+     "k90t8": "136e17bb"
+    },
+    "model_sha256": "c2150e1027c704ec3a5d511ffec60230c59641f5d2101433d05873a8838fdc81"
+   },
+   "2": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/W64_s2/heracles_switch",
+    "exe_sha256": "a694c40b4eb1055492c653bd91b286a04135d2d5107271b7118e984151ea7c91",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/W64_s2/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/W64_s2/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "88548a0febb9ba9cb4e05b39a6f1e234cdf361469271eb2cfce9cb4db02d04dd",
+     "k90t8": "9adb95b91b320e909c62374b77b938f4e7f4103c8d978ac008cf5b38cb458c75"
+    },
+    "head_sums": {
+     "raw": "e3688f0d",
+     "k90t8": "ad095f04"
+    },
+    "model_sha256": "9598fef46906e6cb8db229f551a0e2f1c0648616425bcd84a63e38e7108338a2"
+   }
+  },
+  "N40": {
+   "1": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/N40_s1/heracles_switch",
+    "exe_sha256": "58520f12bf7a1ff35f13432107e28c667b7446931dab8dc4970655dacbb5d2ef",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/N40_s1/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/N40_s1/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "f5ebd6ef1469d6a30d5a54c52969747d88f617d1ba7553a52c9d803b682b22fc",
+     "k90t8": "f651cd47a60025e00af92da32b0e83fdf0369c5a71345875a473678d7e13be80"
+    },
+    "head_sums": {
+     "raw": "193f92be",
+     "k90t8": "c3141a35"
+    },
+    "model_sha256": "2c94a10a44f8eb85b6a8b732a75077141c6e51d3c2d443b58da35b58174fc4e2"
+   },
+   "2": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/N40_s2/heracles_switch",
+    "exe_sha256": "9aea8f72ac1cdd18723cee2cd4e78efb066331557d673801e22e571c2fc2e3f5",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/N40_s2/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/N40_s2/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "5ad22b5e050d6a2f0cffcd34c32e6ad0c84d4331e2f5de2a06cf20e884f691e3",
+     "k90t8": "9c70fd5f07a4f34af48db39c73b817b2df2e68f40f2c79423a856e9bc2b43e5e"
+    },
+    "head_sums": {
+     "raw": "ec6ff910",
+     "k90t8": "c89b84ef"
+    },
+    "model_sha256": "dc317be0fb87337b2805db939d3dba0e944e74873f1189172601c303548780b0"
+   }
+  }
+ }
+}

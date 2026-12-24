@@ -1,0 +1,112 @@
+{
+ "C48_s1": {
+  "H": 48,
+  "g1_lane": 7413,
+  "per_square_lane": 7129,
+  "lane_ok": true,
+  "score_raw": 21763,
+  "score_k90t8": 21763,
+  "score_ok": true,
+  "empirical_max_lane": 1492,
+  "empirical_max_nn_cp": 1710
+ },
+ "C48_s2": {
+  "H": 48,
+  "g1_lane": 7295,
+  "per_square_lane": 7065,
+  "lane_ok": true,
+  "score_raw": 25121,
+  "score_k90t8": 25121,
+  "score_ok": true,
+  "empirical_max_lane": 2322,
+  "empirical_max_nn_cp": 1769
+ },
+ "N40_s1": {
+  "H": 40,
+  "g1_lane": 7305,
+  "per_square_lane": 7048,
+  "lane_ok": true,
+  "score_raw": 22321,
+  "score_k90t8": 22321,
+  "score_ok": true,
+  "empirical_max_lane": 2456,
+  "empirical_max_nn_cp": 1827
+ },
+ "N40_s2": {
+  "H": 40,
+  "g1_lane": 7131,
+  "per_square_lane": 6738,
+  "lane_ok": true,
+  "score_raw": 23188,
+  "score_k90t8": 23188,
+  "score_ok": true,
+  "empirical_max_lane": 2047,
+  "empirical_max_nn_cp": 1739
+ },
+ "W64_s1": {
+  "H": 64,
+  "g1_lane": 7419,
+  "per_square_lane": 7183,
+  "lane_ok": true,
+  "score_raw": 30770,
+  "score_k90t8": 30770,
+  "score_ok": false,
+  "empirical_max_lane": 2461,
+  "empirical_max_nn_cp": 1655
+ },
+ "W64_s2": {
+  "H": 64,
+  "g1_lane": 7433,
+  "per_square_lane": 7113,
+  "lane_ok": true,
+  "score_raw": 25641,
+  "score_k90t8": 25641,
+  "score_ok": true,
+  "empirical_max_lane": 2412,
+  "empirical_max_nn_cp": 1662
+ },
+ "W64q_s1": {
+  "H": 64,
+  "g1_lane": 8344,
+  "per_square_lane": 8097,
+  "lane_ok": true,
+  "score_raw": 21864,
+  "score_k90t8": 21864,
+  "score_ok": true,
+  "empirical_max_lane": 2776,
+  "empirical_max_nn_cp": 1629
+ },
+ "W64q_s2": {
+  "H": 64,
+  "g1_lane": 8380,
+  "per_square_lane": 8090,
+  "lane_ok": true,
+  "score_raw": 20399,
+  "score_k90t8": 20399,
+  "score_ok": true,
+  "empirical_max_lane": 2487,
+  "empirical_max_nn_cp": 1583
+ },
+ "W80q_s1": {
+  "H": 80,
+  "g1_lane": 8424,
+  "per_square_lane": 8037,
+  "lane_ok": true,
+  "score_raw": 23140,
+  "score_k90t8": 23140,
+  "score_ok": true,
+  "empirical_max_lane": 2742,
+  "empirical_max_nn_cp": 1600
+ },
+ "W80q_s2": {
+  "H": 80,
+  "g1_lane": 8330,
+  "per_square_lane": 8078,
+  "lane_ok": true,
+  "score_raw": 22220,
+  "score_k90t8": 22220,
+  "score_ok": true,
+  "empirical_max_lane": 2964,
+  "empirical_max_nn_cp": 1733
+ }
+}

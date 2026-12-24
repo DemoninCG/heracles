@@ -1,0 +1,59 @@
+{
+ "C48_s1": {
+  "weights": 35328,
+  "shipped_bytes": 30100,
+  "order0": 29939,
+  "by_piece": 28799,
+  "by_neuron": 27142,
+  "by_piece_neuron": 19809,
+  "by_prev_square": 25961,
+  "rice_residual": 26435,
+  "bits_per_weight": {
+   "shipped_bytes": 6.82,
+   "order0": 6.78,
+   "by_piece": 6.52,
+   "by_neuron": 6.15,
+   "by_piece_neuron": 4.49,
+   "by_prev_square": 5.88,
+   "rice_residual": 5.99
+  }
+ },
+ "W64_s1": {
+  "weights": 47104,
+  "shipped_bytes": 39831,
+  "order0": 39615,
+  "by_piece": 38457,
+  "by_neuron": 36011,
+  "by_piece_neuron": 26535,
+  "by_prev_square": 34911,
+  "rice_residual": 36206,
+  "bits_per_weight": {
+   "shipped_bytes": 6.76,
+   "order0": 6.73,
+   "by_piece": 6.53,
+   "by_neuron": 6.12,
+   "by_piece_neuron": 4.51,
+   "by_prev_square": 5.93,
+   "rice_residual": 6.15
+  }
+ },
+ "W64_s2": {
+  "weights": 47104,
+  "shipped_bytes": 40026,
+  "order0": 39816,
+  "by_piece": 38742,
+  "by_neuron": 36314,
+  "by_piece_neuron": 26845,
+  "by_prev_square": 35173,
+  "rice_residual": 36336,
+  "bits_per_weight": {
+   "shipped_bytes": 6.8,
+   "order0": 6.76,
+   "by_piece": 6.58,
+   "by_neuron": 6.17,
+   "by_piece_neuron": 4.56,
+   "by_prev_square": 5.97,
+   "rice_residual": 6.17
+  }
+ }
+}

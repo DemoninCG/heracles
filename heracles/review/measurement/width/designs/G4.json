@@ -1,0 +1,215 @@
+{
+ "name": "W1-G4",
+ "stage": "screen",
+ "nodes": 1024,
+ "lines": [
+  10000,
+  10004
+ ],
+ "arms": [
+  "N40",
+  "W64",
+  "W64q",
+  "W80q"
+ ],
+ "calibrations": [
+  "raw",
+  "k90t8"
+ ],
+ "switches": [
+  "ALPHARED1",
+  "CORR",
+  "CONTH",
+  "SE"
+ ],
+ "prices": {
+  "N40": -6.1,
+  "W64": 12.2,
+  "W64q": 12.2,
+  "W80q": 24.3
+ },
+ "workers": 12,
+ "cpus": "0,1,2,3,4,5,6,7,8,9,10,11",
+ "engines": {
+  "C48": {
+   "1": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/C48_s1/heracles_switch",
+    "exe_sha256": "71c045a3dbedf7176f7fdc7c61910fcef649bf74211e4b2548f678f45cdcedc0",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/C48_s1/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/C48_s1/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "d46470928ea668d005b375103933123399a19d81b8044887c0f2e9c9a300a653",
+     "k90t8": "e0b669eb9326768517f2e4be3a10cbde9f03d303461b600ba0c84813a24456a5"
+    },
+    "head_sums": {
+     "raw": "661f394e",
+     "k90t8": "318aaf4b"
+    },
+    "model_sha256": "07f09fbe44ece9a1b911e4783597c21dfcff20307a7d8f702eaeaa90e5bd822d"
+   },
+   "2": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/C48_s2/heracles_switch",
+    "exe_sha256": "70c55f9f36619b71494ee1b22c84fcf7cfe2f810c09b11677cc711d9477610c5",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/C48_s2/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/C48_s2/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "5ce67ff77957e685dcd7df0a9c1f7960654ce1bc26bbc6321bfc381b6bde4784",
+     "k90t8": "296662c3ed9dbfdc79864747cf5b5dd6fafdb4225e48459639e7c4b6d6b63ad4"
+    },
+    "head_sums": {
+     "raw": "50be252c",
+     "k90t8": "4fb6b9c2"
+    },
+    "model_sha256": "a35325f50eda1c4529dc111783ae85fd1ce3af6afec7acb1371b58dcb446e4b3"
+   }
+  },
+  "N40": {
+   "1": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/N40_s1/heracles_switch",
+    "exe_sha256": "58520f12bf7a1ff35f13432107e28c667b7446931dab8dc4970655dacbb5d2ef",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/N40_s1/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/N40_s1/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "f5ebd6ef1469d6a30d5a54c52969747d88f617d1ba7553a52c9d803b682b22fc",
+     "k90t8": "f651cd47a60025e00af92da32b0e83fdf0369c5a71345875a473678d7e13be80"
+    },
+    "head_sums": {
+     "raw": "193f92be",
+     "k90t8": "c3141a35"
+    },
+    "model_sha256": "2c94a10a44f8eb85b6a8b732a75077141c6e51d3c2d443b58da35b58174fc4e2"
+   },
+   "2": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/N40_s2/heracles_switch",
+    "exe_sha256": "9aea8f72ac1cdd18723cee2cd4e78efb066331557d673801e22e571c2fc2e3f5",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/N40_s2/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/N40_s2/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "5ad22b5e050d6a2f0cffcd34c32e6ad0c84d4331e2f5de2a06cf20e884f691e3",
+     "k90t8": "9c70fd5f07a4f34af48db39c73b817b2df2e68f40f2c79423a856e9bc2b43e5e"
+    },
+    "head_sums": {
+     "raw": "ec6ff910",
+     "k90t8": "c89b84ef"
+    },
+    "model_sha256": "dc317be0fb87337b2805db939d3dba0e944e74873f1189172601c303548780b0"
+   }
+  },
+  "W64": {
+   "1": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/W64_s1/heracles_switch",
+    "exe_sha256": "01ebec7799661bb008a5ba19523d60cb02dd456bf0baea4b3afe25651bcc0cd5",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/W64_s1/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/W64_s1/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "d2d04c2886b243e25c8e08ba72b8c02c3260d7128ac097b59effd79c95bd1047",
+     "k90t8": "f296c3d83d49beec97e8e4941ce01e8df9fe55856c8eafdbc16880f79c6a6fd0"
+    },
+    "head_sums": {
+     "raw": "4f545147",
+     "k90t8": "136e17bb"
+    },
+    "model_sha256": "c2150e1027c704ec3a5d511ffec60230c59641f5d2101433d05873a8838fdc81"
+   },
+   "2": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/W64_s2/heracles_switch",
+    "exe_sha256": "a694c40b4eb1055492c653bd91b286a04135d2d5107271b7118e984151ea7c91",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/W64_s2/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/W64_s2/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "88548a0febb9ba9cb4e05b39a6f1e234cdf361469271eb2cfce9cb4db02d04dd",
+     "k90t8": "9adb95b91b320e909c62374b77b938f4e7f4103c8d978ac008cf5b38cb458c75"
+    },
+    "head_sums": {
+     "raw": "e3688f0d",
+     "k90t8": "ad095f04"
+    },
+    "model_sha256": "9598fef46906e6cb8db229f551a0e2f1c0648616425bcd84a63e38e7108338a2"
+   }
+  },
+  "W64q": {
+   "1": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/W64q_s1/heracles_switch",
+    "exe_sha256": "a4761f3d2c1f7ef2838750875a3535bf931cf672d96cd793a413c9cea97bdccf",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/W64q_s1/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/W64q_s1/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "612904c3455489c5a78af66c053a7104aca0676e53bc15a666aefb2091aaca98",
+     "k90t8": "04a1e0f067a3cd56241a0804130683c683af2fe41bf2ea5b804b79e75a33b9a6"
+    },
+    "head_sums": {
+     "raw": "11b1602f",
+     "k90t8": "34dd4528"
+    },
+    "model_sha256": "997056a353564ef386c3a538f63e88b1bd3364008037a6d736a99b81615df405"
+   },
+   "2": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/W64q_s2/heracles_switch",
+    "exe_sha256": "5ff97e450db2e3dbb9d2f2f8d7d59724f22137f1fa1e0cd6790a6d601c68eb7c",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/W64q_s2/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/W64q_s2/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "4c766988c7e9e05153e8a997975efd77fa2cf9cacc45a46eb14aef08f3f1a2ca",
+     "k90t8": "664e70bc2c20c7cb7cc9d3b30d9da1b5de7fedbcd3d81f86f59f92d8a348bd2e"
+    },
+    "head_sums": {
+     "raw": "edd539ea",
+     "k90t8": "d91d0109"
+    },
+    "model_sha256": "ab671dab48feb07cec0cc9764d4e29a8398b893e1641400d91feb8f8b413c8d0"
+   }
+  },
+  "W80q": {
+   "1": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/W80q_s1/heracles_switch",
+    "exe_sha256": "f92cec22d9f15db212da69be546416a24bf8540baa2466a2835e383350d0b29d",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/W80q_s1/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/W80q_s1/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "e87ee32b2dff45427ad84ec327ef2c8c31babca65a6153e99a529b339dcf2512",
+     "k90t8": "3b3a2e32d9b39c126868ea5993114fccab6df05111cf2cbef316e75143b3fb6b"
+    },
+    "head_sums": {
+     "raw": "2a147890",
+     "k90t8": "56198a07"
+    },
+    "model_sha256": "9a611e39b687fd66a2e53d1b117235545f890b7f007989b7cc1f23ab527b609e"
+   },
+   "2": {
+    "exe": "/home/corban/heracles-tune-data/width/engines/W80q_s2/heracles_switch",
+    "exe_sha256": "8f286c1d66c71c1f3bdf7d75a77a03884a5899eda362f969f3ea432b6bf0ce33",
+    "heads": {
+     "raw": "/home/corban/heracles-tune-data/width/engines/W80q_s2/head_raw.txt",
+     "k90t8": "/home/corban/heracles-tune-data/width/engines/W80q_s2/head_k90t8.txt"
+    },
+    "head_sha256": {
+     "raw": "16df4213d90d9b939c7cea1bc5f43a495d1f804e233b37d568f4238dd0fc00a2",
+     "k90t8": "18b4d32319ba8d29e5a91e604b7c0a6335c46390ea41ed7aab335cea08c77dd9"
+    },
+    "head_sums": {
+     "raw": "1ade0875",
+     "k90t8": "7d09d4c7"
+    },
+    "model_sha256": "5e4b6f74e4635e6de6e759c9b62c6cdd6bb1d3b3fdf506b57c27fd38576194e3"
+   }
+  }
+ }
+}
