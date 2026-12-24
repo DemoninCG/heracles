@@ -1,0 +1,16 @@
+p_malus4 | MAIN 1,419,690 ticks, 867.96 counts/s (+73.74% vs 3.5), 8553 cycles/node | free 10752
+p_base | MAIN 1,413,701 ticks, 868.67 counts/s (+73.88% vs 3.5), 8546 cycles/node | free 10752
+p_nmpg0 | MAIN 1,401,137 ticks, 876.43 counts/s (+75.43% vs 3.5), 8470 cycles/node | free 10752
+p_qdelta183 | MAIN 1,414,992 ticks, 867.88 counts/s (+73.72% vs 3.5), 8554 cycles/node | free 10752
+p_contb4 | MAIN 1,414,009 ticks, 867.78 counts/s (+73.70% vs 3.5), 8555 cycles/node | free 10752
+p_qlz450 | MAIN 1,405,267 ticks, 873.88 counts/s (+74.92% vs 3.5), 8495 cycles/node | free 10752
+p_lmpn0 | MAIN 1,417,334 ticks, 867.91 counts/s (+73.72% vs 3.5), 8554 cycles/node | free 10752
+p_lmrb190 | MAIN 1,414,163 ticks, 867.72 counts/s (+73.69% vs 3.5), 8555 cycles/node | free 10752
+p_asp14 | MAIN 1,428,160 ticks, 858.61 counts/s (+71.86% vs 3.5), 8646 cycles/node | free 10752
+p_rfpi37 | MAIN 1,419,088 ticks, 868.31 counts/s (+73.80% vs 3.5), 8550 cycles/node | free 10752
+p_nmpx4 | MAIN 1,415,139 ticks, 867.79 counts/s (+73.70% vs 3.5), 8555 cycles/node | free 10752
+p_seec75 | MAIN 1,413,330 ticks, 868.90 counts/s (+73.92% vs 3.5), 8544 cycles/node | free 10752
+p_hbm20 | MAIN 1,414,081 ticks, 868.65 counts/s (+73.87% vs 3.5), 8546 cycles/node | free 10752
+p_corrg18 | MAIN 1,416,175 ticks, 867.73 counts/s (+73.69% vs 3.5), 8555 cycles/node | free 10752
+p_lmrh8 | MAIN 1,415,252 ticks, 867.67 counts/s (+73.68% vs 3.5), 8556 cycles/node | free 10752
+p_age2 | MAIN 1,418,464 ticks, 865.75 counts/s (+73.29% vs 3.5), 8575 cycles/node | free 10752

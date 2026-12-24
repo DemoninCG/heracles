@@ -1,0 +1,10 @@
+4096 pairs, flags 0, first player 0.4941, mean plies 137
+value    off -> on     -28.88 +- 2.64  z -10.92
+pcm      off -> on      +8.79 +- 2.65  z +3.32
+hist     off -> on      +5.90 +- 2.64  z +2.23
+mixe     off -> on      -5.13 +- 2.64  z -1.94
+pow      off -> on      +3.94 +- 2.64  z +1.49
+soft     off -> on      +3.20 +- 2.65  z +1.21
+mixm     off -> on      +2.84 +- 2.64  z +1.07
+gain     off -> on      -0.55 +- 2.64  z -0.21
+clock    off -> on      +0.30 +- 2.64  z +0.11

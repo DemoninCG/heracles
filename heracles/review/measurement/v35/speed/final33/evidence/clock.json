@@ -1,0 +1,56 @@
+{
+  "pairs": 1200,
+  "penta": [
+    2,
+    10,
+    87,
+    410,
+    691
+  ],
+  "score": 0.8704,
+  "elo": 330.9,
+  "ci95": [
+    316.5,
+    346.2
+  ],
+  "ends": {
+    "THREEFOLD_REPETITION": 372,
+    "CHECKMATE": 1894,
+    "INSUFFICIENT_MATERIAL": 55,
+    "FIFTY_MOVES": 71,
+    "STALEMATE": 4,
+    "CAP": 4
+  },
+  "mean_plies": 130.2,
+  "node_ratio_a_over_b": 1.547,
+  "wdl": [
+    1836,
+    506,
+    58
+  ],
+  "ledger": "47ed1a7c91fb0657b1da07e55728131286c482200425ad79011c7e8752c20fba",
+  "pins": "245e8e9844e33292091755bcd95fe791b37360504e4a7a6be403a3d532d7faae",
+  "audit": [
+    {
+      "turns": 156635,
+      "nodes": 25297076589,
+      "depth": 2003893,
+      "ticks": 1683555900,
+      "debit": 1683720050,
+      "hard": 16984,
+      "forced": 554,
+      "refills": 3177
+    },
+    {
+      "turns": 155759,
+      "nodes": 16353028156,
+      "depth": 2096515,
+      "ticks": 1754700329,
+      "debit": 1754872790,
+      "hard": 23230,
+      "forced": 4228,
+      "refills": 3164
+    }
+  ],
+  "clean": true
+}

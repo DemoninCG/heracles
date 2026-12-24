@@ -1,0 +1,44 @@
+{
+ "name": "r8",
+ "levels": {
+  "clock": [
+   "off",
+   "on"
+  ],
+  "gain": [
+   "off",
+   "on"
+  ],
+  "value": [
+   "off",
+   "on"
+  ],
+  "pcm": [
+   "off",
+   "on"
+  ],
+  "hist": [
+   "off",
+   "on"
+  ],
+  "mixm": [
+   "off",
+   "on"
+  ],
+  "mixe": [
+   "off",
+   "on"
+  ],
+  "pow": [
+   "off",
+   "on"
+  ]
+ },
+ "lines": [
+  24288,
+  28384
+ ],
+ "seed": 3608,
+ "sha256": "d2cffb2019676a5b5fe14dd1f25b539de8ab0e5fabe1d8a57d2f100f871cfab0",
+ "nets": "01f1d76acac1014b6033c4c7e33d0e29ab81de1c73d1ab3e1e1e348c4be9be2b"
+}

@@ -1,0 +1,14 @@
+CPU ceiling heracles-multi.slice: 80000 20000; pause 80C, resume 77C; guard4.tsv
+2026-12-23T12:22:39+13:00 48000 cooling
+2026-12-23T12:22:42+13:00 53750 running
+H 112, basis 3, rounded forward pass, pawn-king 0 , 19694929 training and 1036576 validation positions, 20 epochs, lr 0.0002 to 5e-06, average over last 5, seed 3, 4 threads
+start: val 0.003400
+epoch   1  lr 0.000199  train 0.003325  val 0.003410  5 s
+epoch   5  lr 0.000171  train 0.003328  val 0.003413  25 s
+epoch  10  lr 0.000103  train 0.003325  val 0.003411  50 s
+epoch  15  lr 0.000034  train 0.003318  val 0.003410  75 s
+epoch  20  lr 0.000005  train 0.003312  val 0.003407  averaged 0.003395  99 s
+final 0.003395 (averaged)
+Finished: 104 readings, 3 paused; peak 78.6C
+
+[exited with code 0]

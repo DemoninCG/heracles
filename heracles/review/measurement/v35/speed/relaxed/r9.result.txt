@@ -1,0 +1,8 @@
+4096 pairs, flags 0, first player 0.5007, mean plies 118
+oldm     off -> on      +6.49 +- 2.48  z +2.62
+hist2    off -> on      -4.03 +- 2.48  z -1.63
+pcmx     off -> on      +2.59 +- 2.48  z +1.04
+pcmc     off -> on      +1.91 +- 2.48  z +0.77
+mixe     off -> on      -0.98 +- 2.48  z -0.39
+pow      off -> on      +0.64 +- 2.48  z +0.26
+soft     off -> on      -0.37 +- 2.48  z -0.15

@@ -1,0 +1,22 @@
+{
+  "name": "Heracles 3.6 candidate (version string still 3.5)",
+  "branch": "swift",
+  "commit": "749effc33638c4c5a3abfea0b0305a686d171a7a",
+  "flags": [
+    "-DHERACLES_V33",
+    "-DC3=3",
+    "-DQ_MARGIN=31"
+  ],
+  "disk": "0bf57f762717dcb8451fafc274a191b717cd438db3703b2909a3a60b083bbb5b",
+  "probe": "6576775adcc944f4797a5be2759fc8b1448a459ccf5680f95dbe4515fea7b450",
+  "uci": "51b9cc7e0eb740e2e65457bc196ccbf690e601918fb8ed7b88fd9c0590c5e4eb",
+  "elf": "fc59ebd49f35eba865c2e579e7cb4169efe967a46657e1e0f503eb59dc78f0e0",
+  "application": "c49d8091c846636daf35ccde66ed25358ab06a3a2b69aa32fe829bea49b346e2",
+  "free_hfs_bytes": 8704,
+  "context_offset": 261108,
+  "suite": {
+    "searches": 299,
+    "main_ticks": 1381607,
+    "main_counts_per_s": 890.17
+  }
+}

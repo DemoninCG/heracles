@@ -1,0 +1,36 @@
+{
+ "name": "r9",
+ "levels": {
+  "hist2": [
+   "off",
+   "on"
+  ],
+  "pcmx": [
+   "off",
+   "on"
+  ],
+  "pcmc": [
+   "off",
+   "on"
+  ],
+  "oldm": [
+   "off",
+   "on"
+  ],
+  "mixe": [
+   "off",
+   "on"
+  ],
+  "pow": [
+   "off",
+   "on"
+  ]
+ },
+ "lines": [
+  12000,
+  16096
+ ],
+ "seed": 3609,
+ "sha256": "c78199a7925364562c5e6526e1725f1b641bb0a73d417a27a9707003257e407f",
+ "nets": "76ef197c673d5bc262bf832725c30cc7b7fccb525c453b4e0a9facc5f1f1cb15"
+}

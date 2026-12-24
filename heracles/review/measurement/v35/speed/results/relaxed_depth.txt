@@ -1,0 +1,13 @@
+base       1975 searches  counts to equal depth x1.0000 ± 0.0000   mean depth 11.557   changed moves 0.0%
+r1b        1967 searches  counts to equal depth x0.8809 ± 0.0089   mean depth 11.871   changed moves 23.8%
+r1m62      1962 searches  counts to equal depth x0.8947 ± 0.0090   mean depth 11.863   changed moves 23.7%
+r1m100     1964 searches  counts to equal depth x0.9179 ± 0.0092   mean depth 11.804   changed moves 22.6%
+r1d170     1965 searches  counts to equal depth x0.9273 ± 0.0090   mean depth 11.792   changed moves 21.4%
+r1k        1969 searches  counts to equal depth x0.9250 ± 0.0093   mean depth 11.789   changed moves 23.0%
+r1k170     1970 searches  counts to equal depth x0.9529 ± 0.0091   mean depth 11.684   changed moves 20.5%
+
+real	2m2.190s
+user	9m57.160s
+sys	0m1.240s
+
+[exited with code 0]

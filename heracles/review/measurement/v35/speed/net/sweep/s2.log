@@ -1,0 +1,9 @@
+Stockfish weight 0.5 middlegame 0.5 endgame, power 2, disagreement 0, slope 1, active output 2e-06 below 0.1
+H 112, basis 3, rounded forward pass, pawn-king 0 , 19694929 training and 1036576 validation positions, 20 epochs, lr 0.0007 to 5e-06, average over last 5, seed 11, 4 threads
+start: val 0.003395, old loss 0.003395, active 49.56
+epoch   1  lr 0.000696  train 0.003379  val 0.003451  old loss 0.003451  active 42.32  9 s
+epoch   5  lr 0.000598  train 0.003377  val 0.003453  old loss 0.003453  active 37.82  43 s
+epoch  10  lr 0.000353  train 0.003357  val 0.003435  old loss 0.003435  active 36.91  86 s
+epoch  15  lr 0.000107  train 0.003335  val 0.003420  old loss 0.003420  active 36.98  133 s
+epoch  20  lr 0.000005  train 0.003319  val 0.003421  averaged 0.003408  old loss 0.003408  active 37.01  177 s
+final 0.003408 (averaged)
