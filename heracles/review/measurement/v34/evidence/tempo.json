@@ -1,0 +1,197 @@
+{
+  "check": {
+    "base": {
+      "high": {
+        "n": 4058,
+        "mean_tempo": 31.36,
+        "median_tempo": 29.0,
+        "tempo_rms_delta": 0.0,
+        "pos_rms_delta": 0.0
+      },
+      "low": {
+        "n": 4,
+        "mean_tempo": 29.12,
+        "median_tempo": 29.75,
+        "tempo_rms_delta": 0.0,
+        "pos_rms_delta": 0.0
+      }
+    },
+    "older": {
+      "high": {
+        "n": 4058,
+        "mean_tempo": 35.69,
+        "median_tempo": 33.5,
+        "tempo_rms_delta": 5.08,
+        "pos_rms_delta": 15.93
+      },
+      "low": {
+        "n": 4,
+        "mean_tempo": 32.38,
+        "median_tempo": 34.75,
+        "tempo_rms_delta": 4.49,
+        "pos_rms_delta": 7.93
+      }
+    },
+    "refresh": {
+      "high": {
+        "n": 4058,
+        "mean_tempo": 62.32,
+        "median_tempo": 59.0,
+        "tempo_rms_delta": 34.65,
+        "pos_rms_delta": 34.55
+      },
+      "low": {
+        "n": 4,
+        "mean_tempo": 34.38,
+        "median_tempo": 36.5,
+        "tempo_rms_delta": 5.97,
+        "pos_rms_delta": 14.78
+      }
+    },
+    "taper": {
+      "high": {
+        "n": 4058,
+        "mean_tempo": 35.79,
+        "median_tempo": 33.5,
+        "tempo_rms_delta": 5.17,
+        "pos_rms_delta": 15.59
+      },
+      "low": {
+        "n": 4,
+        "mean_tempo": 32.12,
+        "median_tempo": 34.5,
+        "tempo_rms_delta": 4.18,
+        "pos_rms_delta": 11.16
+      }
+    },
+    "big10": {
+      "high": {
+        "n": 4058,
+        "mean_tempo": 35.04,
+        "median_tempo": 33.0,
+        "tempo_rms_delta": 6.66,
+        "pos_rms_delta": 30.59
+      },
+      "low": {
+        "n": 4,
+        "mean_tempo": 20.25,
+        "median_tempo": 18.0,
+        "tempo_rms_delta": 10.56,
+        "pos_rms_delta": 22.28
+      }
+    }
+  },
+  "prior": {
+    "base": {
+      "high": {
+        "n": 2342,
+        "mean_tempo": 32.05,
+        "median_tempo": 27.5,
+        "tempo_rms_delta": 0.0,
+        "pos_rms_delta": 0.0
+      },
+      "low": {
+        "n": 1745,
+        "mean_tempo": 32.17,
+        "median_tempo": 27.0,
+        "tempo_rms_delta": 0.0,
+        "pos_rms_delta": 0.0
+      }
+    },
+    "older": {
+      "high": {
+        "n": 2342,
+        "mean_tempo": 35.81,
+        "median_tempo": 31.0,
+        "tempo_rms_delta": 5.55,
+        "pos_rms_delta": 16.4
+      },
+      "low": {
+        "n": 1745,
+        "mean_tempo": 32.75,
+        "median_tempo": 28.5,
+        "tempo_rms_delta": 6.65,
+        "pos_rms_delta": 37.95
+      }
+    },
+    "refresh": {
+      "high": {
+        "n": 2342,
+        "mean_tempo": 46.5,
+        "median_tempo": 41.0,
+        "tempo_rms_delta": 20.09,
+        "pos_rms_delta": 18.98
+      },
+      "low": {
+        "n": 1745,
+        "mean_tempo": 33.37,
+        "median_tempo": 29.0,
+        "tempo_rms_delta": 6.79,
+        "pos_rms_delta": 30.84
+      }
+    },
+    "taper": {
+      "high": {
+        "n": 2342,
+        "mean_tempo": 35.89,
+        "median_tempo": 31.0,
+        "tempo_rms_delta": 5.61,
+        "pos_rms_delta": 16.49
+      },
+      "low": {
+        "n": 1745,
+        "mean_tempo": 32.7,
+        "median_tempo": 28.5,
+        "tempo_rms_delta": 6.66,
+        "pos_rms_delta": 37.85
+      }
+    },
+    "big10": {
+      "high": {
+        "n": 2342,
+        "mean_tempo": 35.78,
+        "median_tempo": 30.5,
+        "tempo_rms_delta": 11.81,
+        "pos_rms_delta": 65.02
+      },
+      "low": {
+        "n": 1745,
+        "mean_tempo": 31.89,
+        "median_tempo": 26.5,
+        "tempo_rms_delta": 12.61,
+        "pos_rms_delta": 63.91
+      }
+    }
+  },
+  "iterations": {
+    "base": {
+      "searches": 768,
+      "mean_depth": 8.842,
+      "median_swing": 7.0,
+      "p90_swing": 22.0,
+      "changed_best": 112
+    },
+    "older-mac": {
+      "searches": 768,
+      "mean_depth": 8.669,
+      "median_swing": 7.0,
+      "p90_swing": 24.0,
+      "changed_best": 133
+    },
+    "refresh-mac": {
+      "searches": 768,
+      "mean_depth": 8.426,
+      "median_swing": 11.0,
+      "p90_swing": 39.0,
+      "changed_best": 180
+    }
+  },
+  "warm": "fbaa05815a01494fe631fb40428ca5f6f7115c18d10dfc2f5d5d97c64d0046a0",
+  "engines": {
+    "base": "2dfa71d1993236e4e1ce590d31295bbd17bcda1e423c3c95fc097e0292b23929",
+    "older": "63f6ba1010f9dde0890817ef4d58962d837dc5e8e20fa3f83d54edb4e149a4d0",
+    "refresh": "fd24797cf369577d83aa4a2567d0ef578e16516af219a957053c1c9c816217fa",
+    "taper": "c3a388d198375fff14c6c58027616e9b3c90fedb784ddfd05edbde5574b33651",
+    "big10": "3e4d742558039a7f6c5eb790945e557bba0e4525848a576548b6f1cb64b8fea7"
+  }
+}

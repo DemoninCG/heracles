@@ -1,0 +1,51 @@
+{
+  "test": "blend",
+  "base": "scale",
+  "nodes": 16384,
+  "lines": [
+    17000,
+    17512
+  ],
+  "pairs": 512,
+  "wdl": [
+    336,
+    370,
+    318
+  ],
+  "penta": [
+    49,
+    119,
+    169,
+    115,
+    60
+  ],
+  "reasons": {
+    "tb": 377,
+    "draw-claim": 145,
+    "adj-draw": 98,
+    "resign": 334,
+    "mate": 65,
+    "draw-rule": 5
+  },
+  "plies": 111895,
+  "score": 0.50879,
+  "elo": 6.11,
+  "ci95": [
+    -11.1,
+    23.35
+  ],
+  "book": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf",
+  "engines": {
+    "blend": "a6a890db60ba3d3d01e15361a5d2317a2720d3de7cbb96fc6f346f31fbf77a3e",
+    "scale": "8b28da198c5ae5748ae63ebab91c17471bf505dbab62f82c2c2bb292b2550b29"
+  },
+  "design": [
+    "blend",
+    "scale",
+    16384,
+    17000,
+    17512
+  ],
+  "match": "52a6a291fbc405fad03fb2be68f54eeddd14695974a72452d84ef14c2ad27186",
+  "ledger": "178c86c8e6367acbe36df8655740c45faec4669b0d4a3f5c34939e3631363c6d"
+}

@@ -1,0 +1,170 @@
+{
+  "plan": {
+    "name": "F3",
+    "seed": 20261221,
+    "lines": [
+      13000,
+      13768
+    ],
+    "nodes": 98304,
+    "factors": [
+      "policy",
+      "soft",
+      "seehist",
+      "no_null",
+      "CONTH",
+      "SE"
+    ],
+    "workers": 12,
+    "parent": 4,
+    "book": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf",
+    "engine": "/home/corban/heracles/heracles/build/v34/switch/uci",
+    "engine_sha256": "c987bb8ecf19f80d9bbf2bda75d16a41aff68f2feb74d71ecd6f0071b7e97107",
+    "head_checksums": {
+      "X": "6f3e1f9b",
+      "G8": "fd919989",
+      "K90T8": "ea9289ea",
+      "G8K90T8": "14723470"
+    }
+  },
+  "ledger": "b999cacb5f55ae6ba2c86f7d7d6ab46d7c45650c31163ed38e5e6cc34f3651a3",
+  "gate": {
+    "uci": "c987bb8ecf19f80d9bbf2bda75d16a41aff68f2feb74d71ecd6f0071b7e97107",
+    "checks": [
+      {
+        "gate": "base",
+        "identical": true,
+        "searches": 199,
+        "first_difference": null
+      },
+      {
+        "gate": "fast",
+        "identical": true,
+        "searches": 199,
+        "first_difference": null
+      },
+      {
+        "factor": "policy",
+        "searches": 40,
+        "changed": 40
+      },
+      {
+        "factor": "soft",
+        "searches": 40,
+        "changed": 40
+      },
+      {
+        "factor": "seehist",
+        "searches": 40,
+        "changed": 39
+      },
+      {
+        "factor": "no_null",
+        "searches": 40,
+        "changed": 40
+      },
+      {
+        "factor": "SW_CONTH",
+        "searches": 40,
+        "changed": 40
+      },
+      {
+        "factor": "SW_SE",
+        "searches": 40,
+        "changed": 40
+      }
+    ],
+    "sums": {
+      "X": "6f3e1f9b",
+      "G8": "fd919989",
+      "K90T8": "ea9289ea",
+      "G8K90T8": "14723470"
+    }
+  },
+  "name": "F3",
+  "nodes": 98304,
+  "pairs": 768,
+  "penta": [
+    66,
+    165,
+    292,
+    200,
+    45
+  ],
+  "draws": 0.481,
+  "mean_plies": 109.4,
+  "reasons": {
+    "draw-claim": 316,
+    "adj-draw": 243,
+    "resign": 471,
+    "tb": 473,
+    "mate": 33
+  },
+  "intercept": {
+    "elo": -1.6,
+    "se": 6.37
+  },
+  "effects": {
+    "policy": {
+      "elo": -18.48,
+      "se": 6.38,
+      "ci95": [
+        -30.98,
+        -5.99
+      ],
+      "z": -2.9,
+      "linear": -18.33
+    },
+    "soft": {
+      "elo": 8.9,
+      "se": 6.37,
+      "ci95": [
+        -3.59,
+        21.39
+      ],
+      "z": 1.4,
+      "linear": 8.82
+    },
+    "seehist": {
+      "elo": 11.2,
+      "se": 6.37,
+      "ci95": [
+        -1.29,
+        23.68
+      ],
+      "z": 1.76,
+      "linear": 11.09
+    },
+    "no_null": {
+      "elo": -4.8,
+      "se": 6.37,
+      "ci95": [
+        -17.29,
+        7.68
+      ],
+      "z": -0.75,
+      "linear": -4.75
+    },
+    "CONTH": {
+      "elo": 23.48,
+      "se": 6.37,
+      "ci95": [
+        10.99,
+        35.98
+      ],
+      "z": 3.68,
+      "linear": 23.3
+    },
+    "SE": {
+      "elo": 14.39,
+      "se": 6.37,
+      "ci95": [
+        1.9,
+        26.87
+      ],
+      "z": 2.26,
+      "linear": 14.25
+    }
+  },
+  "game_seconds": 12979
+}

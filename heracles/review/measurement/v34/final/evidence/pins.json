@@ -1,0 +1,38 @@
+{
+  "name": "Heracles-3.4-vs-3.3",
+  "engine": "0761e1009f3b3f58b1f9bff9b4d6ad97fb380d9beda11c1d0027c42e70a96dbf",
+  "plan": "d820bb4868b81f901c86b0a2815d4675e22a2a46d33a8acc2d96be7f0ab0de5a",
+  "disks": [
+    "febb4aee87419382bfeeb50a42775c86081f5e52400714f4d55ae7906c4b5c2e",
+    "1177d087c6a21ac1c3c4bd6ae21aacea798bf28c066339ebd17f3b87886f32fe"
+  ],
+  "probes": [
+    "1395db98e7fa8673306ad02307ad72a5d71a421e34868ade524b6fcf5f9bb319",
+    "26be151777097448091e7b538809614919bc89d83b19b0d09b1d0cc85b9398f6"
+  ],
+  "context_offsets": [
+    601492,
+    318996
+  ],
+  "starts": "21212fe653a24b215713559653f9393f1dd9022cf492dbcaca4d999cb833061b",
+  "blocks": [
+    [
+      28768,
+      29368
+    ],
+    [
+      32024,
+      32624
+    ]
+  ],
+  "period": 432000,
+  "sprt": null,
+  "chess": "1.11.2",
+  "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+  "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+  "harness": "95b9aa87deceda735836cc547757046aebc1010579e2a029be4b77319341c582",
+  "driver": "0154e575b95e72c82453bec42500b3383ac75cab3d1d5715f5defb8b91232f7f",
+  "clock": "96b9fa090c520f05a431c6fedaf3bee782d5ffa85cd838f776e0b390c5964599",
+  "period_rules": "725a12d62da2a6e32cacf3f7358c5d4b7cd102c3ef23f9b5b80c960304bb51ce",
+  "book": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf"
+}

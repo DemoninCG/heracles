@@ -1,0 +1,92 @@
+{
+  "engines": {
+    "base": "2dfa71d1993236e4e1ce590d31295bbd17bcda1e423c3c95fc097e0292b23929",
+    "full": "362b4bf09d53d56a5b1e1b97daa6e43b8fb7d6ca5b9bc50c9203ac11896f86ff",
+    "solo-CONTH+SE": "b6cb27c4f99c2f32c15ebba4beddd086583973823492ac5361a6efaa773526fd",
+    "switch": "c987bb8ecf19f80d9bbf2bda75d16a41aff68f2feb74d71ecd6f0071b7e97107"
+  },
+  "games": [
+    {
+      "line": 26000,
+      "players": [
+        [
+          "full",
+          []
+        ],
+        [
+          "base",
+          []
+        ]
+      ],
+      "result": [
+        1.0,
+        122,
+        "resign"
+      ],
+      "trace": "d02d579d532f0bc6ebaabe925c7a46cf86faa21d2e9b38a32f036d1ee1f362a8"
+    },
+    {
+      "line": 26004,
+      "players": [
+        [
+          "full",
+          []
+        ],
+        [
+          "base",
+          []
+        ]
+      ],
+      "result": [
+        0.5,
+        400,
+        "cap"
+      ],
+      "trace": "eef86dfa6424fca9264c6fce87f0557509faba80795a6381a7d7b43f634353ff"
+    },
+    {
+      "line": 18000,
+      "players": [
+        [
+          "solo-CONTH+SE",
+          [
+            "CONTH",
+            "SE"
+          ]
+        ],
+        [
+          "base",
+          []
+        ]
+      ],
+      "result": [
+        1.0,
+        261,
+        "resign"
+      ],
+      "trace": "24b38d2b7e392deafd4f85f1a6887ed300c090cfe23ce96ea18123186f64e585"
+    },
+    {
+      "line": 18000,
+      "players": [
+        [
+          "base",
+          []
+        ],
+        [
+          "solo-CONTH+SE",
+          [
+            "CONTH",
+            "SE"
+          ]
+        ]
+      ],
+      "result": [
+        0.5,
+        57,
+        "draw-claim"
+      ],
+      "trace": "6e572b27ca345b595d82ee333f8b55d1b119c1f6c1fb70c4626b6a84e041b0a7"
+    }
+  ]
+}

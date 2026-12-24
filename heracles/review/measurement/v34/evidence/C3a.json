@@ -1,0 +1,52 @@
+{
+  "test": "exactq",
+  "base": "full",
+  "nodes": 16384,
+  "lines": [
+    16000,
+    16384
+  ],
+  "pairs": 384,
+  "wdl": [
+    256,
+    278,
+    234
+  ],
+  "penta": [
+    25,
+    72,
+    169,
+    92,
+    26
+  ],
+  "reasons": {
+    "tb": 306,
+    "mate": 42,
+    "resign": 260,
+    "draw-claim": 130,
+    "adj-draw": 28,
+    "draw-rule": 1,
+    "cap": 1
+  },
+  "plies": 82126,
+  "score": 0.51432,
+  "elo": 9.96,
+  "ci95": [
+    -7.03,
+    26.99
+  ],
+  "book": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf",
+  "engines": {
+    "exactq": "e3116ef6eacdc13c2980a0e64c15273ceee2869ee49fbbbfc65fc4a5afc5878f",
+    "full": "362b4bf09d53d56a5b1e1b97daa6e43b8fb7d6ca5b9bc50c9203ac11896f86ff"
+  },
+  "design": [
+    "exactq",
+    "full",
+    16384,
+    16000,
+    16384
+  ],
+  "match": "52a6a291fbc405fad03fb2be68f54eeddd14695974a72452d84ef14c2ad27186",
+  "ledger": "4ed959b23de1f74693a54fe9afd7b5011779a77026e7825932f2fb54ef58be9a"
+}

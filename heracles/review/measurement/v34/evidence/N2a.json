@@ -1,0 +1,51 @@
+{
+  "test": "taper",
+  "base": "older",
+  "nodes": 16384,
+  "lines": [
+    14000,
+    14512
+  ],
+  "pairs": 512,
+  "wdl": [
+    337,
+    352,
+    335
+  ],
+  "penta": [
+    54,
+    124,
+    162,
+    110,
+    62
+  ],
+  "reasons": {
+    "tb": 403,
+    "resign": 345,
+    "draw-claim": 125,
+    "mate": 68,
+    "adj-draw": 81,
+    "draw-rule": 2
+  },
+  "plies": 111749,
+  "score": 0.50098,
+  "elo": 0.68,
+  "ci95": [
+    -16.9,
+    18.26
+  ],
+  "book": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf",
+  "engines": {
+    "taper": "c3a388d198375fff14c6c58027616e9b3c90fedb784ddfd05edbde5574b33651",
+    "older": "63f6ba1010f9dde0890817ef4d58962d837dc5e8e20fa3f83d54edb4e149a4d0"
+  },
+  "design": [
+    "taper",
+    "older",
+    16384,
+    14000,
+    14512
+  ],
+  "match": "52a6a291fbc405fad03fb2be68f54eeddd14695974a72452d84ef14c2ad27186",
+  "ledger": "4d841174c107ec6a4fbfa497bb43d7627a8d0207db0f74f1746c81fce47a00c9"
+}

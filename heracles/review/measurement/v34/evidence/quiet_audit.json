@@ -1,0 +1,160 @@
+{
+  "warm_source": "fbaa05815a01494fe631fb40428ca5f6f7115c18d10dfc2f5d5d97c64d0046a0",
+  "probe": "240def527c7b95410e3d214e06536bf16e212b5ed5ce20f208289cabe243c1f9",
+  "traces": {
+    "stock": "cea5db074e39e86e9cacf0d3da334ebe9f56079dec41ed689ca5b7510b51f637",
+    "clip_true": "2a7041c1eed13acdc577b7e4d42e9f3a490fac4c62293ac5da71ab4da486e036",
+    "force_false": "1835fa8424c2dff1a2a3387760653e004e9dab62f1f4c79e3e215b0cc653c0d9",
+    "both": "f9b87f31ae6f81bad6cddb8be116faf63c40a976b11541a3981ca8b10a3cf7bf",
+    "omit_store": "d26ec3c0a5dfc2703c31fd71eb52c5f5897e8157af4aa6aef2b58117e578c218",
+    "q32": "31934a7f5db465db9917a12ef8e1fcbcce287900f49b1a97faa0c47abd3fae47"
+  },
+  "cold": {
+    "stock": {
+      "searches": 128,
+      "skips": 389628,
+      "wrong": 424,
+      "short_by_100": 11,
+      "traces_vs_stock": 0,
+      "traces_vs_q32": 128,
+      "moves_vs_stock": 0,
+      "moves_vs_q32": 37,
+      "follows_q32": 0,
+      "third_move": 0
+    },
+    "clip_true": {
+      "searches": 128,
+      "skips": 412168,
+      "wrong": 454,
+      "short_by_100": 19,
+      "traces_vs_stock": 128,
+      "traces_vs_q32": 128,
+      "moves_vs_stock": 39,
+      "moves_vs_q32": 23,
+      "follows_q32": 22,
+      "third_move": 9
+    },
+    "force_false": {
+      "searches": 128,
+      "skips": 389079,
+      "wrong": 385,
+      "short_by_100": 10,
+      "traces_vs_stock": 61,
+      "traces_vs_q32": 128,
+      "moves_vs_stock": 7,
+      "moves_vs_q32": 34,
+      "follows_q32": 4,
+      "third_move": 2
+    },
+    "both": {
+      "searches": 128,
+      "skips": 412815,
+      "wrong": 456,
+      "short_by_100": 11,
+      "traces_vs_stock": 128,
+      "traces_vs_q32": 128,
+      "moves_vs_stock": 39,
+      "moves_vs_q32": 21,
+      "follows_q32": 23,
+      "third_move": 9
+    },
+    "omit_store": {
+      "searches": 128,
+      "skips": 401997,
+      "wrong": 430,
+      "short_by_100": 11,
+      "traces_vs_stock": 0,
+      "traces_vs_q32": 128,
+      "moves_vs_stock": 0,
+      "moves_vs_q32": 37,
+      "follows_q32": 0,
+      "third_move": 0
+    },
+    "q32": {
+      "searches": 128,
+      "skips": 447825,
+      "wrong": 440,
+      "short_by_100": 15,
+      "traces_vs_stock": 128,
+      "traces_vs_q32": 0,
+      "moves_vs_stock": 37,
+      "moves_vs_q32": 0,
+      "follows_q32": 37,
+      "third_move": 0
+    }
+  },
+  "warm": {
+    "stock": {
+      "searches": 640,
+      "skips": 1697112,
+      "wrong": 1319,
+      "short_by_100": 10,
+      "traces_vs_stock": 0,
+      "traces_vs_q32": 640,
+      "moves_vs_stock": 0,
+      "moves_vs_q32": 223,
+      "follows_q32": 0,
+      "third_move": 0
+    },
+    "clip_true": {
+      "searches": 640,
+      "skips": 1840605,
+      "wrong": 1307,
+      "short_by_100": 17,
+      "traces_vs_stock": 640,
+      "traces_vs_q32": 640,
+      "moves_vs_stock": 201,
+      "moves_vs_q32": 201,
+      "follows_q32": 86,
+      "third_move": 51
+    },
+    "force_false": {
+      "searches": 640,
+      "skips": 1700769,
+      "wrong": 1312,
+      "short_by_100": 7,
+      "traces_vs_stock": 460,
+      "traces_vs_q32": 640,
+      "moves_vs_stock": 127,
+      "moves_vs_q32": 216,
+      "follows_q32": 46,
+      "third_move": 42
+    },
+    "both": {
+      "searches": 640,
+      "skips": 1846296,
+      "wrong": 1356,
+      "short_by_100": 15,
+      "traces_vs_stock": 640,
+      "traces_vs_q32": 640,
+      "moves_vs_stock": 222,
+      "moves_vs_q32": 201,
+      "follows_q32": 97,
+      "third_move": 50
+    },
+    "omit_store": {
+      "searches": 640,
+      "skips": 1750303,
+      "wrong": 1354,
+      "short_by_100": 10,
+      "traces_vs_stock": 30,
+      "traces_vs_q32": 640,
+      "moves_vs_stock": 2,
+      "moves_vs_q32": 223,
+      "follows_q32": 0,
+      "third_move": 2
+    },
+    "q32": {
+      "searches": 640,
+      "skips": 1973978,
+      "wrong": 1244,
+      "short_by_100": 7,
+      "traces_vs_stock": 640,
+      "traces_vs_q32": 0,
+      "moves_vs_stock": 223,
+      "moves_vs_q32": 0,
+      "follows_q32": 223,
+      "third_move": 0
+    }
+  }
+}

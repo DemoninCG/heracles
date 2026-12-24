@@ -1,0 +1,30 @@
+{
+  "revision": "ff127dd89b762efc6fc463b621bb72fa9ae68870",
+  "flags": [
+    "-DHERACLES_V33",
+    "-DC3=3",
+    "-DQ_MARGIN=32"
+  ],
+  "name": "integrated",
+  "changed": {
+    "heracles/engine/board.c": "11672ac3b3bed2a327c732106da21d8cb21c81220b9b1eb0072ba05acdbf382e",
+    "heracles/engine/continuation.h": "11966d001ab5527b6377c61c8503d62f2371a53ac764b34e953fceef58e03b4a",
+    "heracles/engine/correction.h": "391829fb40f8244fa1ed6e91d35250944fdab1e9a0a526390a3ab46c47888331",
+    "heracles/engine/nnue.h": "2d89d1656961f01c7ecd51beb0c1d38f38edeb0fe33899421ed5e879b9e284b8",
+    "heracles/engine/quiet.h": "642ac6541668f0e101514afc6076f8f293532c2830c60f5c3a2aa51465bb3afe",
+    "heracles/engine/search.c": "ff4193f431f797e85b91c89f9ae82e790571aeb2d97c49684ee43b7dfb8a8d10",
+    "heracles/mac/m68k_hot.S": "065ce2d454f3bc737f71007326d49e7906b7ff78f77c1e412955f07d076cac93"
+  },
+  "compressed_sha256": "4dd9bad5685a57f46f39ef0ba75eaff41fcd5af8445e4e522031cb564ddb24e2",
+  "uci": "037948d0bc6a93f93862f94f0bca6b8eba2e18f1b0bdd5ca99261208ddae77e2",
+  "disk": "6f4008af9aa93f01735254b25533a17c81c99430ffc17b4c92df67f1738ac963",
+  "application": "5706c334e5c92478ef16a346f78c30189c2b627156b587b11aea123dc207e5a7",
+  "resource_bytes": 148881,
+  "hfs_dates": [
+    "e74c69c2",
+    "e74c69c2",
+    "e74c69c2",
+    "e74c69c2",
+    "e74c69c2"
+  ]
+}

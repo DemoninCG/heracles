@@ -1,0 +1,29 @@
+[
+  {
+    "gate": "f3-CONTH+SE",
+    "identical": true,
+    "searches": 199,
+    "first_difference": null,
+    "switches": [
+      "CONTH",
+      "SE"
+    ],
+    "uci": "ec5822f8dfe28fee8c1f2a4f31cf6039825dc610d488b55c94c34198ed39d12b",
+    "switchboard": "c987bb8ecf19f80d9bbf2bda75d16a41aff68f2feb74d71ecd6f0071b7e97107",
+    "price": 25.45
+  },
+  {
+    "gate": "solo-CONTH+SE",
+    "identical": true,
+    "searches": 199,
+    "first_difference": null,
+    "switches": [
+      "CONTH",
+      "SE"
+    ],
+    "uci": "b6cb27c4f99c2f32c15ebba4beddd086583973823492ac5361a6efaa773526fd",
+    "switchboard": "c987bb8ecf19f80d9bbf2bda75d16a41aff68f2feb74d71ecd6f0071b7e97107",
+    "reference": "ec5822f8dfe28fee8c1f2a4f31cf6039825dc610d488b55c94c34198ed39d12b",
+    "price": 14.6
+  }
+]

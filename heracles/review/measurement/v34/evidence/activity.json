@@ -1,0 +1,39 @@
+{
+  "warm": "fbaa05815a01494fe631fb40428ca5f6f7115c18d10dfc2f5d5d97c64d0046a0",
+  "fingerprints": "6f5a8b6fd131d89301d3ad1aac2dbb96fc7885f5eab63006316d11ece749e0f5",
+  "exact": {
+    "searches": 768,
+    "reads": 52631036,
+    "updates": 2318991
+  },
+  "changes": {
+    "main": {
+      "searches": 768,
+      "traces": 768,
+      "moves": 282,
+      "scores": 738,
+      "depths": 421
+    },
+    "exactq": {
+      "searches": 768,
+      "traces": 651,
+      "moves": 148,
+      "scores": 436,
+      "depths": 226
+    },
+    "q32": {
+      "searches": 768,
+      "traces": 768,
+      "moves": 260,
+      "scores": 724,
+      "depths": 397
+    },
+    "q32p": {
+      "searches": 768,
+      "traces": 768,
+      "moves": 260,
+      "scores": 733,
+      "depths": 386
+    }
+  }
+}

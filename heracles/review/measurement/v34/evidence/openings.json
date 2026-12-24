@@ -1,0 +1,74 @@
+{
+  "book": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf",
+  "panels": {
+    "heracles-exact/heracles/exact32/evidence/openings.json": "d22d2c1e357ccb904d36e02730d44a3e93dd2817d728ecd6cad57321d9f16895",
+    "heracles-approx/heracles/approx/wave/families.json.gz": "1b7249d4c2c2c1a154c222bfd431616c7a75781ae083f7c49d688bc331d89cae"
+  },
+  "excluded": 4416,
+  "unique": 34698,
+  "overlap": 0,
+  "development": {
+    "lines": [
+      9000,
+      18500
+    ],
+    "sha256": "10e78051534a9b5f9b15b65a7ffb434d35c3cdac8b2ed379374796951f570472"
+  },
+  "I1": {
+    "lines": [
+      18500,
+      19268
+    ],
+    "sha256": "79e9bba2f73003588c146fd4421ef36bc47d53faaf145773146d52db9c5a407a"
+  },
+  "C1": {
+    "lines": [
+      26000,
+      26768
+    ],
+    "sha256": "612ce83ad358a5147f5708fe241050823c96c3d0337987bf040ed046adb0236f"
+  },
+  "Mac-earlier": {
+    "lines": [
+      27000,
+      28000
+    ],
+    "sha256": "2f14cdc8e97de8d0413e5355a7cce19e561b11f0657a364a42bbbbcfaf89eaf1"
+  },
+  "R3": {
+    "lines": [
+      28000,
+      28256
+    ],
+    "sha256": "c577748b49b5117223a2bde6ac0007b8575a05ed312db822c881f4cd66479b5d"
+  },
+  "Mac-later": {
+    "lines": [
+      28256,
+      34700
+    ],
+    "sha256": "fba5612f83778279b28c86caf17580f6f41a0c7eccf3a9b3a1b68af12d8df45c"
+  },
+  "samples": {
+    "warm": {
+      "rows": 65536,
+      "matches": {}
+    },
+    "check": {
+      "rows": 4096,
+      "matches": {}
+    },
+    "common": {
+      "rows": 458752,
+      "matches": {}
+    },
+    "old": {
+      "rows": 65536,
+      "matches": {}
+    },
+    "prior": {
+      "rows": 4096,
+      "matches": {}
+    }
+  }
+}

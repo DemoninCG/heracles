@@ -1,0 +1,1624 @@
+{
+  "base": {
+    "nodes": 20631307,
+    "ticks": 2169026,
+    "uci": "2dfa71d1993236e4e1ce590d31295bbd17bcda1e423c3c95fc097e0292b23929",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33"
+      ],
+      "disk": "c97d4d35d4d22a7f6a033ae879ebb4338a9a797f40342ea5dc60a239157627d5",
+      "free": 13824,
+      "application": "4e92d4e7c2df1d66cca13b0f806a1f250de73ceb2278050fff08235c8f11ef9d",
+      "host": "26be151777097448091e7b538809614919bc89d83b19b0d09b1d0cc85b9398f6",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "68373428ac50d3c76cf257e2221f766276a7db25b4130b2331a0462d1957a96c",
+          "ticks": 634851
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8735060,
+          "trace": "ecf1c7eabddefa40fee947fc1e851efceda427693e0e1b0e0c08165784b2368c",
+          "ticks": 854005
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6161847,
+          "trace": "2e83e0a2e34b295ccda65c7d2b9087ce75b63d7bd86798b2be05055cb796d050",
+          "ticks": 680170
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 116
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "39f11385953c8d171a0567d3914e68e4b1c19a1e99f932ce4ac1cc132e4ab197",
+          "ticks": 1221
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233008,
+          "trace": "05354c477bc2c95d071a0ee4bce1e76d612f1107903a5d35be1cafe929de6b54",
+          "ticks": 20075
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "stack": {
+      "disk": "c97d4d35d4d22a7f6a033ae879ebb4338a9a797f40342ea5dc60a239157627d5",
+      "remaining": {
+        "ordinary": 38336,
+        "late": 36676,
+        "second": 41552,
+        "special-64": 49136,
+        "special-1024": 49136,
+        "special-16384": 46772
+      },
+      "appl_limit": 3276764,
+      "current_a5": 3334108,
+      "marked": 49136
+    },
+    "overhead_pct": 0.0,
+    "cost_at_98k": 0.0
+  },
+  "big10": {
+    "nodes": 20632435,
+    "ticks": 2203938,
+    "uci": "3e4d742558039a7f6c5eb790945e557bba0e4525848a576548b6f1cb64b8fea7",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33"
+      ],
+      "disk": "677dd844258cffe1129b3e76608a16fb523caa2cb0ce70868d348aeecf69a48c",
+      "free": 13824,
+      "application": "595b5708dfa93f63377f160305291240bea0e84415d50a65e171780aa83c8421",
+      "host": "d5c54e5ddd8cc7a4f50e15c6379f76a86cdaae562a5068908104f73d3ffc7170",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "871e757b39e4a1457f05617aa3676b9875a3302d1594e0ee1f22fe25e13512f4",
+          "ticks": 643636
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8735060,
+          "trace": "dc6ee3cb4bf2854fe69b2bc59a83a8ae248743bf43679e0f175a0532972b589b",
+          "ticks": 866448
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6162975,
+          "trace": "7cf8e270f225bb847f346023824d2b47eace6d173dd7ac552f5338d694ba82a8",
+          "ticks": 693854
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "5d6fa450ccee98950255568cc137c4c3c20c1bcef93878986c98541085804b01",
+          "ticks": 115
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "13638ccb945ce2eaf66f87e3fd8b06ae956364ceb6a9a07c5347f5f7036f67bc",
+          "ticks": 1194
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 232820,
+          "trace": "ca9757f8443503ef6cb75cf8c665d3e171bfeb47dc3bc52fe8e8d6e8d020c9e4",
+          "ticks": 20578
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": 1.604,
+    "cost_at_98k": 3.24
+  },
+  "disabled": {
+    "nodes": 20631307,
+    "ticks": 2169026,
+    "uci": "2dfa71d1993236e4e1ce590d31295bbd17bcda1e423c3c95fc097e0292b23929",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33"
+      ],
+      "disk": "f863286f43da8de08f64f12f9d45811856fdcc54c43b3a53e7aa765766b49104",
+      "free": 13824,
+      "application": "4e92d4e7c2df1d66cca13b0f806a1f250de73ceb2278050fff08235c8f11ef9d",
+      "host": "26be151777097448091e7b538809614919bc89d83b19b0d09b1d0cc85b9398f6",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "68373428ac50d3c76cf257e2221f766276a7db25b4130b2331a0462d1957a96c",
+          "ticks": 634851
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8735060,
+          "trace": "ecf1c7eabddefa40fee947fc1e851efceda427693e0e1b0e0c08165784b2368c",
+          "ticks": 854005
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6161847,
+          "trace": "2e83e0a2e34b295ccda65c7d2b9087ce75b63d7bd86798b2be05055cb796d050",
+          "ticks": 680170
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 116
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "39f11385953c8d171a0567d3914e68e4b1c19a1e99f932ce4ac1cc132e4ab197",
+          "ticks": 1221
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233008,
+          "trace": "05354c477bc2c95d071a0ee4bce1e76d612f1107903a5d35be1cafe929de6b54",
+          "ticks": 20075
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": 0.0,
+    "cost_at_98k": 0.0
+  },
+  "exactq": {
+    "nodes": 20597354,
+    "ticks": 2250293,
+    "uci": "e3116ef6eacdc13c2980a0e64c15273ceee2869ee49fbbbfc65fc4a5afc5878f",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=2"
+      ],
+      "disk": "407a6b3d3a98b679dccf0b2a241c83888ae6adfdca82d07f889f13f4a2535da8",
+      "free": 12288,
+      "application": "37735cd2091226c287dcd934f8255320b81307289cb9ac316907ce53050db690",
+      "host": "ef283b061a05827e05f8cf06fbc42ec2212a8eec0fd592461eb740c3fee038c5",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "123c064794efa23d57dc8dcb579307b63aefa3b237c65e33f575203c9b2c05af",
+          "ticks": 657766
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8701015,
+          "trace": "7cc115056e884427489fd83552a19e624a4d065d5652c183109567db32b3bad5",
+          "ticks": 881790
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6161939,
+          "trace": "56b0f6a292f627ed5b18e6e0c81575c959e1a98fb02998bdd103a146769d3bdb",
+          "ticks": 710737
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 119
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "e86f6eff0d43bebec115937d6f377ece18cc4cf00911268de04db0d88c7c9fe3",
+          "ticks": 1271
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233008,
+          "trace": "dfcdc37deacc92dd7492b7f4f48aca25fdb226fdd7b9e6d8287d8e451924bfa1",
+          "ticks": 20690
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": 3.9177,
+    "cost_at_98k": 7.82
+  },
+  "f3-CONTH": {
+    "nodes": 20458485,
+    "ticks": 2368081,
+    "uci": "7ca2afd2400ce7c7acb1cbda37f9594197493bdbe6fed727729a1d45e4e010a1",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DHERACLES_FEATURES=0x44"
+      ],
+      "disk": "d8e14a73ebe7d598639d4ea67dcb162299572e623eaa2550f2251e8f39b67f44",
+      "free": 11776,
+      "application": "965a959d239bffff73787849cdfebb52e129ab7ce6c911fb98792466a78e44c9",
+      "host": "1fd4f1864f7634d31ea194f84dc76bb010d1b22cb896d444f6cd0eb4115c64f0",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "9554f4997697c38b9de1b71ac77aa8d732ad3576b993227cd8b233a69d66415b",
+          "ticks": 692687
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8562238,
+          "trace": "388bdcc9292c917fe79b6d9dedfe54c7c487310aaceddc01795e25388d8aacb3",
+          "ticks": 931564
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6161847,
+          "trace": "8c8481b005c41d19bee49e337e0b6ed2cfc222edbaa12523b091923a651f736b",
+          "ticks": 743830
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 122
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "07734535642a0175ba22e817f0a7caee2564ef8b5ebf6d4a9d104f8167202377",
+          "ticks": 1334
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233008,
+          "trace": "0128dd4830ed8d50345ee5fd3b67307090db260de0da75524ff9ae4649e922dd",
+          "ticks": 22537
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": 10.0994,
+    "cost_at_98k": 19.57
+  },
+  "f3-CONTH+SE": {
+    "nodes": 20480583,
+    "ticks": 2440090,
+    "uci": "ec5822f8dfe28fee8c1f2a4f31cf6039825dc610d488b55c94c34198ed39d12b",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DHERACLES_FEATURES=0xc4"
+      ],
+      "disk": "d22dd4711caf35a0a21c40214ad971f1d0c92a48421d55617a20b246dacee52e",
+      "free": 10240,
+      "application": "4279208270dd31ae353b30edba46f4f8dc26bfd3b4b63759f38ad7e080d1c57e",
+      "host": "5a5a9a885a4871cf0671ea2a2d23ccb171bfa8dc6aea4cea8db67eb677045811",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "36e459c866158ac67b45cfdc2c79b74167fdb25b3e14ae8a4ed44aabbbe4740f",
+          "ticks": 709527
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8583515,
+          "trace": "f5c134c7be6a3a178e2cae2faa69c8d0d6153ebd118b86b78c89bcb545f9737e",
+          "ticks": 960809
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6162668,
+          "trace": "bc624afee6a50b6eedb227d08856760c750f24654cc683c2e41c25eb5e0e9127",
+          "ticks": 769754
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 122
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "3913aec99832ed28630d84cd88fb7b8f03d0a2ecdc3b088c973b53143fa7cec8",
+          "ticks": 1339
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233230,
+          "trace": "46fc719802b0126cfe976ea32bc5c5f8482acbceb81f706671be8b9b28fe983b",
+          "ticks": 22815
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": 13.3249,
+    "cost_at_98k": 25.45
+  },
+  "f3-SE": {
+    "nodes": 20514577,
+    "ticks": 2249894,
+    "uci": "effd63f790bb857a5d21781bb67bc81f869845428e6bc5f950b071ea527fbc8b",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DHERACLES_FEATURES=0x84"
+      ],
+      "disk": "7a9a08b3f030b1ce09f6183cce1a252fcb3bc13d986ace9fcdca9627dfd675c2",
+      "free": 11776,
+      "application": "0679be98445ae96caf50b0d4fd006c49801db2ae5c41cb1fe3de039cab7c58cd",
+      "host": "b88046a09e6ef575fed45c62a8810b8d1be986e9096a343202655a12b3d539bd",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "ecc94f0f6765a6b9f9e323e03737abe5b3d83b73ef57481413eb48cc503f982d",
+          "ticks": 658901
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8616785,
+          "trace": "258f3a3fa4231715fea9f43df3f9e7e7c1947754011652483be06b48721886f7",
+          "ticks": 879275
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6163392,
+          "trace": "351e3cf42a96aa3f550fbf35e1c2bbc3486cfe066ffc546b1e32d41722239e55",
+          "ticks": 711718
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 117
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "438ff270d512ab646d651e2c9caebc023a0a23818f947db3ce0f92c07125757e",
+          "ticks": 1246
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233230,
+          "trace": "044c81a81f28cead6e1d34a40c787b9aba2a78e8145ba6fe0c6ad6db92acd3b6",
+          "ticks": 20595
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": 4.3185,
+    "cost_at_98k": 8.6
+  },
+  "fast": {
+    "nodes": 20597493,
+    "ticks": 2256111,
+    "uci": "4ae8815ff09ce4b6a1986e32179b3be26f8b2aecdd617635492b4b768ee78b48",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=1"
+      ],
+      "disk": "c305ca4b7d924d518df806cd63ce7bd4e6368b842e032effce664abed7d6fe68",
+      "free": 12288,
+      "application": "67df03d9fee2cfc1eda3d7a9a55c66450435dcf139964711e38b48b163d632e5",
+      "host": "880ecfcba9e66ad6aeac71ee1bc7b95dd740afd99da98fac56062a2d00304d30",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "974ba8ebf0f9a36a97dfb2fec9a23cfd92d110db23c0579ccb78e64af133fc95",
+          "ticks": 659245
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8701154,
+          "trace": "7bfb3598c0b20ef4f702434a36fec623249235a98b089aa1695cc2eedcaa77ce",
+          "ticks": 886388
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6161939,
+          "trace": "d60ecd72692b318641583788fc358f10951a1be94310ffe2f812797a3d6b9726",
+          "ticks": 710478
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 119
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "e86f6eff0d43bebec115937d6f377ece18cc4cf00911268de04db0d88c7c9fe3",
+          "ticks": 1273
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233008,
+          "trace": "ca8234e61aba0c406cf009f4cf819686e350dabc78f08dce903cd5735a05dd85",
+          "ticks": 20784
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "interp": {
+      "mode": "interp",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=1"
+      ],
+      "disk": "c305ca4b7d924d518df806cd63ce7bd4e6368b842e032effce664abed7d6fe68",
+      "free": 12288,
+      "application": "67df03d9fee2cfc1eda3d7a9a55c66450435dcf139964711e38b48b163d632e5",
+      "host": "880ecfcba9e66ad6aeac71ee1bc7b95dd740afd99da98fac56062a2d00304d30",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 121
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "e86f6eff0d43bebec115937d6f377ece18cc4cf00911268de04db0d88c7c9fe3",
+          "ticks": 1273
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233008,
+          "trace": "ca8234e61aba0c406cf009f4cf819686e350dabc78f08dce903cd5735a05dd85",
+          "ticks": 20784
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "verify": {
+      "disk": "c305ca4b7d924d518df806cd63ce7bd4e6368b842e032effce664abed7d6fe68",
+      "diagnostic": "4e3bc2874bd2b5ab742133ab2cd03c87a3103f47fe633fd571610e8b2c3c4f39",
+      "free_heap": 307912,
+      "max_block": 307336,
+      "accelerator_mask": 3,
+      "tt": 2097152,
+      "allocations": [
+        2906784,
+        2905294,
+        2841496,
+        2840006,
+        744336,
+        742846,
+        310808,
+        309812,
+        3,
+        307912,
+        307336
+      ],
+      "guest_perft": [
+        [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          4,
+          197281
+        ],
+        [
+          "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          3,
+          97862
+        ],
+        [
+          "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1",
+          3,
+          9467
+        ]
+      ]
+    },
+    "overhead_pct": 4.1857,
+    "cost_at_98k": 8.34
+  },
+  "full": {
+    "nodes": 20597493,
+    "ticks": 2396374,
+    "uci": "362b4bf09d53d56a5b1e1b97daa6e43b8fb7d6ca5b9bc50c9203ac11896f86ff",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DHERACLES_FEATURES=0x24"
+      ],
+      "disk": "34536c23066f3f02bc50812a9ccf6d3d1420abf2ba23a7164040502d47245359",
+      "free": 11264,
+      "application": "3878edd99ecb17a782f38d7e69c46e52f650da2473bf4e714d4782cf95a43646",
+      "host": "72eb82f5bd169c3f6010831436fe2508f83a911be6e6d586b2fdb02d9ee168c9",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "974ba8ebf0f9a36a97dfb2fec9a23cfd92d110db23c0579ccb78e64af133fc95",
+          "ticks": 698069
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8701154,
+          "trace": "7bfb3598c0b20ef4f702434a36fec623249235a98b089aa1695cc2eedcaa77ce",
+          "ticks": 943714
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6161939,
+          "trace": "d60ecd72692b318641583788fc358f10951a1be94310ffe2f812797a3d6b9726",
+          "ticks": 754591
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 123
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "e86f6eff0d43bebec115937d6f377ece18cc4cf00911268de04db0d88c7c9fe3",
+          "ticks": 1360
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233008,
+          "trace": "ca8234e61aba0c406cf009f4cf819686e350dabc78f08dce903cd5735a05dd85",
+          "ticks": 22163
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "profile": {
+      "mode": "profile",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DHERACLES_FEATURES=0x24"
+      ],
+      "disk": "34536c23066f3f02bc50812a9ccf6d3d1420abf2ba23a7164040502d47245359",
+      "free": 11264,
+      "application": "3878edd99ecb17a782f38d7e69c46e52f650da2473bf4e714d4782cf95a43646",
+      "host": "72eb82f5bd169c3f6010831436fe2508f83a911be6e6d586b2fdb02d9ee168c9",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "974ba8ebf0f9a36a97dfb2fec9a23cfd92d110db23c0579ccb78e64af133fc95",
+          "samples": 5259916,
+          "counts": {
+            "pawn_after": 89993,
+            "apply": 188035,
+            "update_index": 177,
+            "bonus_gravity_store": 14726,
+            "mulsi3": 0
+          },
+          "pct": {
+            "pawn_after": 1.711,
+            "apply": 3.575,
+            "update_index": 0.003,
+            "bonus_gravity_store": 0.28,
+            "mulsi3": 0.0
+          }
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8701154,
+          "trace": "7bfb3598c0b20ef4f702434a36fec623249235a98b089aa1695cc2eedcaa77ce",
+          "samples": 7110783,
+          "counts": {
+            "pawn_after": 105656,
+            "apply": 241102,
+            "update_index": 617,
+            "bonus_gravity_store": 42338,
+            "mulsi3": 0
+          },
+          "pct": {
+            "pawn_after": 1.486,
+            "apply": 3.391,
+            "update_index": 0.009,
+            "bonus_gravity_store": 0.595,
+            "mulsi3": 0.0
+          }
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": 10.6629,
+    "cost_at_98k": 20.61
+  },
+  "integrated": {
+    "nodes": 20464511,
+    "ticks": 2348734,
+    "uci": "037948d0bc6a93f93862f94f0bca6b8eba2e18f1b0bdd5ca99261208ddae77e2",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "disk": "6f4008af9aa93f01735254b25533a17c81c99430ffc17b4c92df67f1738ac963",
+      "free": 8192,
+      "application": "5706c334e5c92478ef16a346f78c30189c2b627156b587b11aea123dc207e5a7",
+      "host": "b60989ef1a9b5593f522dc017db0b66005d81d337af1aed5590ffddb99da3a44",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "00237acb5f032888ef0aa4213c946e41f20df090d932e0a1e4273b9273290b1b",
+          "ticks": 679454
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8567801,
+          "trace": "cf619cbb062700677e1b198cc55fca6bd660e613a13c7c19d412ab7af95d71b8",
+          "ticks": 928001
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6162310,
+          "trace": "60f20b659d3047394b1dd92638cd595af88868c2bbd914b9a4b1cf071c407f8a",
+          "ticks": 741279
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 122
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "2d1f89d5c5bb4bae7e844c73da026fa1be11a51243c58b4f8e5dae63b1188168",
+          "ticks": 1321
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233230,
+          "trace": "dac65b0179ef1fb5919442cc20e0c79021a8fd86db0bcea3519a348a26484419",
+          "ticks": 22231
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "interp": {
+      "mode": "interp",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "disk": "6f4008af9aa93f01735254b25533a17c81c99430ffc17b4c92df67f1738ac963",
+      "free": 8192,
+      "application": "5706c334e5c92478ef16a346f78c30189c2b627156b587b11aea123dc207e5a7",
+      "host": "b60989ef1a9b5593f522dc017db0b66005d81d337af1aed5590ffddb99da3a44",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 122
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "2d1f89d5c5bb4bae7e844c73da026fa1be11a51243c58b4f8e5dae63b1188168",
+          "ticks": 1321
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233230,
+          "trace": "dac65b0179ef1fb5919442cc20e0c79021a8fd86db0bcea3519a348a26484419",
+          "ticks": 22231
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "verify": {
+      "disk": "6f4008af9aa93f01735254b25533a17c81c99430ffc17b4c92df67f1738ac963",
+      "diagnostic": "f5d346fcd7679b178353489b81ed702ae04238743e7632d871a701ee4519f771",
+      "free_heap": 172434,
+      "max_block": 172336,
+      "accelerator_mask": 3,
+      "tt": 2097152,
+      "allocations": [
+        2771306,
+        2769816,
+        2706018,
+        2704528,
+        608858,
+        608664,
+        175330,
+        175136,
+        3,
+        172434,
+        172336
+      ],
+      "guest_perft": [
+        [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          4,
+          197281
+        ],
+        [
+          "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          3,
+          97862
+        ],
+        [
+          "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1",
+          3,
+          9467
+        ]
+      ]
+    },
+    "stack": {
+      "disk": "6f4008af9aa93f01735254b25533a17c81c99430ffc17b4c92df67f1738ac963",
+      "remaining": {
+        "ordinary": 37420,
+        "late": 32634,
+        "second": 39692,
+        "special-64": 49136,
+        "special-1024": 49136,
+        "special-16384": 44776
+      },
+      "appl_limit": 3014488,
+      "current_a5": 3071832,
+      "marked": 49136
+    },
+    "overhead_pct": 9.1678,
+    "cost_at_98k": 17.84
+  },
+  "key16": {
+    "nodes": 20597493,
+    "ticks": 2398058,
+    "uci": "8793d647b7ef017227378ba3868da7b1c528f85711f22446f3a35af5066eff72",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DHERACLES_FEATURES=0x24",
+        "-DKEY16"
+      ],
+      "disk": "c8293e0907565e90ebde3f9f00401d4ed6f98b5b32a24aa507cdfa8b09182a46",
+      "free": 11264,
+      "application": "6f0e445d572bfc9fde3489ab144d73cf66e6938ff5758420708ece6de7a97979",
+      "host": "8a3acf0cfe1657a41e5cf20eeedf00751bcf377d28014cffe685bd947b7a4809",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "974ba8ebf0f9a36a97dfb2fec9a23cfd92d110db23c0579ccb78e64af133fc95",
+          "ticks": 698151
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8701154,
+          "trace": "7bfb3598c0b20ef4f702434a36fec623249235a98b089aa1695cc2eedcaa77ce",
+          "ticks": 945128
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6161939,
+          "trace": "d60ecd72692b318641583788fc358f10951a1be94310ffe2f812797a3d6b9726",
+          "ticks": 754779
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 123
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "e86f6eff0d43bebec115937d6f377ece18cc4cf00911268de04db0d88c7c9fe3",
+          "ticks": 1359
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233008,
+          "trace": "ca8234e61aba0c406cf009f4cf819686e350dabc78f08dce903cd5735a05dd85",
+          "ticks": 22187
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": 10.7407,
+    "cost_at_98k": 20.75
+  },
+  "main": {
+    "nodes": 20521839,
+    "ticks": 2225081,
+    "uci": "f8d1b7c268bda150b265de55121666569521471367e1122dc74266052680a093",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=3"
+      ],
+      "disk": "734ffeb30883277477ec9dad0e98edde51ad5ee00816b27756c046ac908b7506",
+      "free": 12800,
+      "application": "4c9499941654d0aae62674ccfd6140f4e83826f07eec2a9c63d9b0e2370ffe86",
+      "host": "2587838646139e3f45e139270601a058eb3eb7adda47654da15b9b7701babe8d",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "f5d41d8579e361a78a251fbd3bce55cdca67c1de19cc483616e7ea7796a27217",
+          "ticks": 650868
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8625479,
+          "trace": "87dfffb219bbdeb80a2a9ba8ca8d2c4a98db1d7299739e10e31a5e5777a507b4",
+          "ticks": 871274
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6161960,
+          "trace": "506011c10e2adf73f091bfa07c54746c8fbbf28a8ff20b6f3f934ec060ab779d",
+          "ticks": 702939
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 117
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "be85cea4db7f9242d3d3450178a8332d427e407560eef4f7337016191c0f683c",
+          "ticks": 1259
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233008,
+          "trace": "5ea8af48e4eee55f33869d094fbdae8647516e7843694c936f97c4af13092987",
+          "ticks": 20673
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": 3.1315,
+    "cost_at_98k": 6.27
+  },
+  "np": {
+    "nodes": 20572984,
+    "ticks": 2409632,
+    "uci": "e853d2149889247071ab22eada8ed6643f97ee91e7cae8d8986711f9877c93ff",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=1",
+        "-DC4"
+      ],
+      "disk": "55aa2935549306ce48d6a261c5e04b672d32903f5ecf637b0db201051a955a3c",
+      "free": 9216,
+      "application": "707df19e0d2f392807361aa2cbdcd682b02c9a8954e7d9b74ec3997e4943638a",
+      "host": "b3bcbe376de11bdc8b89b0040c59f736e09a3771df4ff1d8737c50e3cc15c96f",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "b2650e6428470b287ec8f405fcbe42dd23bf527a11b7b6066bd62fe9c84d3c34",
+          "ticks": 703178
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8676685,
+          "trace": "25db625f081316a7aa7cdee8b3a06514df25d1d13f047dfea3e6121a87bf64e6",
+          "ticks": 946611
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6161899,
+          "trace": "e1f4532c7ef2ce1209f243cc5371a0f4affddd0bfdc48e3c919e8ac3035f9a59",
+          "ticks": 759843
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 135
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "23c9fd89bbb16c7adec1503c953f3f1481a897dff2ff36c80bc9f76b55121719",
+          "ticks": 1378
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233008,
+          "trace": "2244999d00c233308855d232e1cb227939babb676638cf1aef07f98972fd31dc",
+          "ticks": 22543
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "interp": {
+      "mode": "interp",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=1",
+        "-DC4"
+      ],
+      "disk": "55aa2935549306ce48d6a261c5e04b672d32903f5ecf637b0db201051a955a3c",
+      "free": 9216,
+      "application": "707df19e0d2f392807361aa2cbdcd682b02c9a8954e7d9b74ec3997e4943638a",
+      "host": "b3bcbe376de11bdc8b89b0040c59f736e09a3771df4ff1d8737c50e3cc15c96f",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 135
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "23c9fd89bbb16c7adec1503c953f3f1481a897dff2ff36c80bc9f76b55121719",
+          "ticks": 1379
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233008,
+          "trace": "2244999d00c233308855d232e1cb227939babb676638cf1aef07f98972fd31dc",
+          "ticks": 22543
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "verify": {
+      "disk": "55aa2935549306ce48d6a261c5e04b672d32903f5ecf637b0db201051a955a3c",
+      "diagnostic": "e4a7134a9807de453254cb873efdc3a4cd7f65604b106627c6ab825149f67f8a",
+      "free_heap": 234802,
+      "max_block": 234704,
+      "accelerator_mask": 3,
+      "tt": 2097152,
+      "allocations": [
+        2833674,
+        2832184,
+        2768386,
+        2766896,
+        671226,
+        671032,
+        237698,
+        237504,
+        3,
+        234802,
+        234704
+      ],
+      "guest_perft": [
+        [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          4,
+          197281
+        ],
+        [
+          "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          3,
+          97862
+        ],
+        [
+          "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1",
+          3,
+          9467
+        ]
+      ]
+    },
+    "overhead_pct": 11.4078,
+    "cost_at_98k": 21.97
+  },
+  "older-mac": {
+    "nodes": 20631392,
+    "ticks": 2189131,
+    "uci": "63f6ba1010f9dde0890817ef4d58962d837dc5e8e20fa3f83d54edb4e149a4d0",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33"
+      ],
+      "disk": "8a6c047eb33a065a48b1617eae3ad1d57be076c215b97685c991efd90253e1dd",
+      "free": 13824,
+      "application": "c25075deb3c576abeb90d3ef79906b45cb72d9e49d948f9da0e63ba215e06769",
+      "host": "ca692d157f04daf57ede879acd3fbd022cc1fa77ee7e001e1ae054b08895086b",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "496561ebe026b3a9915855ac91a66cbf031efb66ff57149d7f3d1eda61f56199",
+          "ticks": 643848
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8735060,
+          "trace": "c57f845e8a9cd545d94b8d697621a3d1e4f59a8e0480ff60a09c33322bd171fe",
+          "ticks": 855526
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6161932,
+          "trace": "fcbb98bf0506c3fec329fc3b04d83e87a95fb89f5cc651c34457f0047710912c",
+          "ticks": 689757
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "ebbbb290503e8ec92ef9fd60dc3d125780dcf92bca804e90ea2c354520ea4db5",
+          "ticks": 116
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "846d24172e6a144caac7128726741fd1c4ca294479817cd3e5ad90054faa293a",
+          "ticks": 1211
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233010,
+          "trace": "92ae9a2d75f37e6747d1eabf539b41f82add85621fcff5d244305462095dcdf6",
+          "ticks": 20243
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": 0.9265,
+    "cost_at_98k": 1.88
+  },
+  "q32": {
+    "nodes": 20631307,
+    "ticks": 2155707,
+    "uci": "6d3f85496c3cda3ecbccbd1f21ed499d13d50c6ad2725c8c378198bef8b93de2",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DQ_MARGIN=32"
+      ],
+      "disk": "c2f01e8d52587c465aab3b2b04a105388ed2cf719c68d44031d1ab3a9a46447b",
+      "free": 13312,
+      "application": "82c9f93374b042bf984404fae10cc5964264d4c986dbaacf668edbda8424afa3",
+      "host": "240def527c7b95410e3d214e06536bf16e212b5ed5ce20f208289cabe243c1f9",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "9bd7a33e3389a9eedb000569368ff1e17817d15aab9d427223fc7d7359265bd4",
+          "ticks": 624338
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8735060,
+          "trace": "86da325543ebfd772cd62830f9fb242d4ef7fb5246f412ba785a9f87a38a9da4",
+          "ticks": 852917
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6161847,
+          "trace": "7fa51d4e0453c8586a9ab9365d7aa5a5a756716244875f9f0f5724bae39a5dd3",
+          "ticks": 678452
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 116
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "ad2f29c75bf26e9aaa0b27e38c0d60a2ce2023aa904c36629e831d8607f04ba0",
+          "ticks": 1224
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233008,
+          "trace": "4c2db1fb4b3fcd3ec8f82699fbfd71b06525e9236bcef691466e9c40ec6b6ba4",
+          "ticks": 19891
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": -0.6141,
+    "cost_at_98k": -1.25
+  },
+  "q32p": {
+    "nodes": 20631307,
+    "ticks": 2156798,
+    "uci": "b0bbe37903489f7e39516d235477aa7a858167484ff4fede61f4be8d4334449b",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DQ_MARGIN=32",
+        "-DQ_TABLE"
+      ],
+      "disk": "4b65b02854c838607c999b86f51955ef7586d44b01224b7b4661e1f8cab79c2e",
+      "free": 11776,
+      "application": "8f7ac6fdbea810776c737be74d8dc270b835e7588e99d15cf832a8a8967d40f2",
+      "host": "51587bd9f2d139dee444f36b82e9162d8c0e272e153e4d21b932e2d8d0c7909b",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "f238b799554de6d5ca6c2ca0608e9dd9d2f54b56f04eb89accfb585f73cdf520",
+          "ticks": 629398
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8735060,
+          "trace": "2864884c265ad1b03ccf1c98adb3ffaa986c763ad1f425bc928cc40b5cc22ed4",
+          "ticks": 852811
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6161847,
+          "trace": "c75f1238427df91ed5aabc23ecf929b13ae408ea2310cc70af398685465d3c4b",
+          "ticks": 674589
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 122
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "7be440326bb2a1d9fd9d11cb3bcedf9040c97157912cd7982280fb3debd604e3",
+          "ticks": 1233
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233008,
+          "trace": "a96616e2b82517ed894747c7aee2af66f58235033515d6733ff69b3958156840",
+          "ticks": 19910
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": -0.5638,
+    "cost_at_98k": -1.15
+  },
+  "refresh-mac": {
+    "nodes": 20695423,
+    "ticks": 2177011,
+    "uci": "fd24797cf369577d83aa4a2567d0ef578e16516af219a957053c1c9c816217fa",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33"
+      ],
+      "disk": "9cf1151b482475a7ab197fd33dfe52e2f5d14aeef6402e9f0a001b5b1ae91cb8",
+      "free": 13824,
+      "application": "2c99bad71c0e23be5cefb8e8d1ed96a083bd58f654cb6144a3816c7b90b42eed",
+      "host": "2cb963348aa501e487724982aebefdd37fe1475e920f0310f9795e6c4bb5dbac",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "8cccceb0ee165158ba36549ce25e981cee19432385140677242ec07e8a834e32",
+          "ticks": 629779
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8735060,
+          "trace": "b2ee00fa108fa581fc3d73a086a6ccafc6e2778b3cb4434cae5a53eb7f26f1fd",
+          "ticks": 859592
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6225963,
+          "trace": "7e7bfbd36d2df4c62f0277040fe40de1ce3128808d235039544160e73e316335",
+          "ticks": 687640
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8c3884a68b3648f6af4384ad40647aaa8f723b5bbef9303d0dec78ece553d57e",
+          "ticks": 117
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "b9ef4ff6b327803163a2213d767b3fee8e6f2c105fbad594b280191a06c97bc8",
+          "ticks": 1210
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233010,
+          "trace": "fa4d607e8391cc3d15be054ffdf65ceaac1b3a7f8f27c93f8a1e0625efd9f5d3",
+          "ticks": 19918
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": 0.0572,
+    "cost_at_98k": 0.12
+  },
+  "solo-CONTH": {
+    "nodes": 20458485,
+    "ticks": 2241449,
+    "uci": "4a53d2f7f8956cf937bd265f9e3956bd36af304f41e3caeb1ba88f7669517ed7",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33"
+      ],
+      "disk": "d203dca3c2ecff72ab2facb08d6bc8f0a20aec355cba9b7844b04e0efe3c30ab",
+      "free": 10752,
+      "application": "3359a593a58ae011e146fe060f41dbf63d093b33865ef81ca8b051d66d317129",
+      "host": "10a2aa03cefce1c6746e62da09d030888702a63f7dd41b4e9dda4e3b44f9eaed",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "9554f4997697c38b9de1b71ac77aa8d732ad3576b993227cd8b233a69d66415b",
+          "ticks": 656021
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8562238,
+          "trace": "388bdcc9292c917fe79b6d9dedfe54c7c487310aaceddc01795e25388d8aacb3",
+          "ticks": 879828
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6161847,
+          "trace": "8c8481b005c41d19bee49e337e0b6ed2cfc222edbaa12523b091923a651f736b",
+          "ticks": 705600
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 117
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "07734535642a0175ba22e817f0a7caee2564ef8b5ebf6d4a9d104f8167202377",
+          "ticks": 1278
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233008,
+          "trace": "0128dd4830ed8d50345ee5fd3b67307090db260de0da75524ff9ae4649e922dd",
+          "ticks": 21254
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": 4.2119,
+    "cost_at_98k": 8.39
+  },
+  "solo-CONTH+SE": {
+    "nodes": 20480583,
+    "ticks": 2313451,
+    "uci": "b6cb27c4f99c2f32c15ebba4beddd086583973823492ac5361a6efaa773526fd",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33"
+      ],
+      "disk": "4e6fa3151cc6c6750b132fa6af1e40248387306022476bf26cd059fa5e83ef43",
+      "free": 8704,
+      "application": "7d3b4621353c04e416dc242117328220f14f0219e7e03e8da2f3b45ffe887385",
+      "host": "ac9892dbde1f994c9f1fadbcee8601be45653eca02a71f5e235151a364349480",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "36e459c866158ac67b45cfdc2c79b74167fdb25b3e14ae8a4ed44aabbbe4740f",
+          "ticks": 672879
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8583515,
+          "trace": "f5c134c7be6a3a178e2cae2faa69c8d0d6153ebd118b86b78c89bcb545f9737e",
+          "ticks": 908996
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6162668,
+          "trace": "bc624afee6a50b6eedb227d08856760c750f24654cc683c2e41c25eb5e0e9127",
+          "ticks": 731576
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 119
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "3913aec99832ed28630d84cd88fb7b8f03d0a2ecdc3b088c973b53143fa7cec8",
+          "ticks": 1284
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233230,
+          "trace": "46fc719802b0126cfe976ea32bc5c5f8482acbceb81f706671be8b9b28fe983b",
+          "ticks": 21610
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "interp": {
+      "mode": "interp",
+      "flags": [
+        "-DHERACLES_V33"
+      ],
+      "disk": "4e6fa3151cc6c6750b132fa6af1e40248387306022476bf26cd059fa5e83ef43",
+      "free": 8704,
+      "application": "7d3b4621353c04e416dc242117328220f14f0219e7e03e8da2f3b45ffe887385",
+      "host": "ac9892dbde1f994c9f1fadbcee8601be45653eca02a71f5e235151a364349480",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 118
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "3913aec99832ed28630d84cd88fb7b8f03d0a2ecdc3b088c973b53143fa7cec8",
+          "ticks": 1284
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233230,
+          "trace": "46fc719802b0126cfe976ea32bc5c5f8482acbceb81f706671be8b9b28fe983b",
+          "ticks": 21610
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "verify": {
+      "disk": "4e6fa3151cc6c6750b132fa6af1e40248387306022476bf26cd059fa5e83ef43",
+      "diagnostic": "ebf9841b3998b51b5548aee5eec83cf7a2df24322ed844f911b34b42088dfcf1",
+      "free_heap": 304408,
+      "max_block": 303832,
+      "accelerator_mask": 3,
+      "tt": 2097152,
+      "allocations": [
+        2903280,
+        2901790,
+        2837992,
+        2836502,
+        740832,
+        739342,
+        307304,
+        306308,
+        3,
+        304408,
+        303832
+      ],
+      "guest_perft": [
+        [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          4,
+          197281
+        ],
+        [
+          "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          3,
+          97862
+        ],
+        [
+          "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1",
+          3,
+          9467
+        ]
+      ]
+    },
+    "stack": {
+      "disk": "4e6fa3151cc6c6750b132fa6af1e40248387306022476bf26cd059fa5e83ef43",
+      "remaining": {
+        "ordinary": 37832,
+        "late": 34016,
+        "second": 39920,
+        "special-64": 49136,
+        "special-1024": 49136,
+        "special-16384": 44338
+      },
+      "appl_limit": 3145676,
+      "current_a5": 3203020,
+      "marked": 49136
+    },
+    "overhead_pct": 7.4435,
+    "cost_at_98k": 14.6
+  },
+  "solo-SE": {
+    "nodes": 20514577,
+    "ticks": 2232146,
+    "uci": "b8b0bbde700e54bf218c8993b9a285191e296af0f8181d62c4d11616492c1f2b",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33"
+      ],
+      "disk": "6fbebac64c3d45e418d488f0f2e15ec0e4fb487bb8de4012eeff18e3f4aebab1",
+      "free": 11776,
+      "application": "48e8ec6988d786fc5d3cee9e58f8c5117630546959f880295e2b1e23c648a5eb",
+      "host": "16c8596cb0be90539023690fae29b792abcdd0fa79f3e072ca88cd9e62405577",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "ecc94f0f6765a6b9f9e323e03737abe5b3d83b73ef57481413eb48cc503f982d",
+          "ticks": 654017
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8616785,
+          "trace": "258f3a3fa4231715fea9f43df3f9e7e7c1947754011652483be06b48721886f7",
+          "ticks": 871559
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6163392,
+          "trace": "351e3cf42a96aa3f550fbf35e1c2bbc3486cfe066ffc546b1e32d41722239e55",
+          "ticks": 706570
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 117
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "438ff270d512ab646d651e2c9caebc023a0a23818f947db3ce0f92c07125757e",
+          "ticks": 1230
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233230,
+          "trace": "044c81a81f28cead6e1d34a40c787b9aba2a78e8145ba6fe0c6ad6db92acd3b6",
+          "ticks": 20389
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": 3.4956,
+    "cost_at_98k": 6.99
+  },
+  "tuned": {
+    "nodes": 20550310,
+    "ticks": 2275656,
+    "uci": "dd0076683244ee3427b5927cdb1e87a21107228aac74909e14fcc51f105032de",
+    "jit": {
+      "mode": "jit",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=1"
+      ],
+      "disk": "74b81d7aa02f16f3e19868f1418a4c342722eaeea3a73ee6ae9826ba040e8127",
+      "free": 12288,
+      "application": "c76a88bd9ec955fe0b27b2013599d7e896b515f1380ba4ece92fd4db6d37eee0",
+      "host": "2cc6150dea789c4f31ce45abf4ff2ef823c2c0034be67ea380a547c056a99dcc",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "suites": {
+        "ordinary": {
+          "searches": 56,
+          "nodes": 5734400,
+          "trace": "36e0beccf1ec197fec47c83d3901777c89f02d177790351e99dcadbdaf578e53",
+          "ticks": 667290
+        },
+        "late": {
+          "searches": 96,
+          "nodes": 8653925,
+          "trace": "d3a40a03f2b938622792de4e0c500821bdd00586143a4d6204cc4c503df5c1fa",
+          "ticks": 887285
+        },
+        "second": {
+          "searches": 96,
+          "nodes": 6161985,
+          "trace": "aa37d96447ac0c85df2c71bffaaaa6d756808276d6481bde88afce500cbf66c9",
+          "ticks": 721081
+        },
+        "special-64": {
+          "searches": 17,
+          "nodes": 1086,
+          "trace": "8167815249c8ab0e1b2689727c39b517be1a2b832b740006f09d6c56b26c0047",
+          "ticks": 119
+        },
+        "special-1024": {
+          "searches": 17,
+          "nodes": 16446,
+          "trace": "35eba654585f8a0a9059948052a4bc07d742b7425b21a0989d98d0e7155b8644",
+          "ticks": 1281
+        },
+        "special-16384": {
+          "searches": 17,
+          "nodes": 233008,
+          "trace": "5e898c081f540198ae22defb95644f37ab4dd9e8b760527b4c0a03ad5d8ec038",
+          "ticks": 20747
+        }
+      },
+      "tt_bytes": 2097152
+    },
+    "overhead_pct": 5.3295,
+    "cost_at_98k": 10.56
+  }
+}

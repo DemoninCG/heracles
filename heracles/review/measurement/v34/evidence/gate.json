@@ -1,0 +1,32 @@
+{
+  "revision": "ff127dd89b762efc6fc463b621bb72fa9ae68870",
+  "reference": "d2a93a8a1e60ab7c44d1cd923f6a331a542e69095aaef6ff2c17bd7f954497a3",
+  "book": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf",
+  "base": {
+    "gate": "base",
+    "identical": true,
+    "searches": 199,
+    "first_difference": null,
+    "application": "4e92d4e7c2df1d66cca13b0f806a1f250de73ceb2278050fff08235c8f11ef9d",
+    "flags": [
+      "-DHERACLES_V33"
+    ],
+    "uci": "2dfa71d1993236e4e1ce590d31295bbd17bcda1e423c3c95fc097e0292b23929",
+    "disk": "c97d4d35d4d22a7f6a033ae879ebb4338a9a797f40342ea5dc60a239157627d5",
+    "free": 13824
+  },
+  "full": {
+    "gate": "full",
+    "identical": true,
+    "searches": 199,
+    "first_difference": null,
+    "application": "3878edd99ecb17a782f38d7e69c46e52f650da2473bf4e714d4782cf95a43646",
+    "flags": [
+      "-DHERACLES_V33",
+      "-DHERACLES_FEATURES=0x24"
+    ],
+    "uci": "362b4bf09d53d56a5b1e1b97daa6e43b8fb7d6ca5b9bc50c9203ac11896f86ff",
+    "disk": "34536c23066f3f02bc50812a9ccf6d3d1420abf2ba23a7164040502d47245359",
+    "free": 11264
+  }
+}

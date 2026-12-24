@@ -1,0 +1,71 @@
+{
+  "test": "tuned",
+  "base": "base",
+  "nodes": 98304,
+  "lines": [
+    10100,
+    10612
+  ],
+  "pairs": 512,
+  "wdl": [
+    293,
+    508,
+    223
+  ],
+  "penta": [
+    30,
+    102,
+    193,
+    142,
+    45
+  ],
+  "reasons": {
+    "resign": 306,
+    "tb": 354,
+    "draw-claim": 202,
+    "adj-draw": 148,
+    "mate": 12,
+    "cap": 2
+  },
+  "plies": 117222,
+  "score": 0.53418,
+  "elo": 23.79,
+  "ci95": [
+    8.38,
+    39.29
+  ],
+  "book": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf",
+  "engines": {
+    "tuned": "dd0076683244ee3427b5927cdb1e87a21107228aac74909e14fcc51f105032de",
+    "base": "2dfa71d1993236e4e1ce590d31295bbd17bcda1e423c3c95fc097e0292b23929"
+  },
+  "design": [
+    "tuned",
+    "base",
+    98304,
+    10100,
+    10612
+  ],
+  "match": "52a6a291fbc405fad03fb2be68f54eeddd14695974a72452d84ef14c2ad27186",
+  "ledger": "fee64c98ff8dcc4f71e16222ad341501caa9f0d23c9fbf9676315fc71ec5af76",
+  "gate": {
+    "gate": "T1 frozen",
+    "identical": true,
+    "searches": 199,
+    "first_difference": null,
+    "fixed": "dd0076683244ee3427b5927cdb1e87a21107228aac74909e14fcc51f105032de",
+    "runtime": "c987bb8ecf19f80d9bbf2bda75d16a41aff68f2feb74d71ecd6f0071b7e97107",
+    "settings": {
+      "gain": 90,
+      "tempo": 8,
+      "rfp_mul": 86,
+      "rfp_imp": 20,
+      "razor_base": 158,
+      "nmp_base": 2,
+      "fut_mul": 110,
+      "lazy_base": 431,
+      "q_lazy": 479,
+      "corr_gain": 7
+    }
+  }
+}

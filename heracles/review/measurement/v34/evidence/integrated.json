@@ -1,0 +1,23 @@
+{
+  "gate": "integrated",
+  "identical": true,
+  "searches": 199,
+  "first_difference": null,
+  "switches": [
+    "CONTH",
+    "SE",
+    "main",
+    "q32"
+  ],
+  "flags": [
+    "-DHERACLES_V33",
+    "-DSB_CHECK_PKEY",
+    "-DHERACLES_FEATURES=0xe4",
+    "-DQ_MARGIN=32"
+  ],
+  "reference": "d484da8813d269ae6ed7df69cc2a1f17e8a6289aeafb5de5a1821729adb42387",
+  "uci": "037948d0bc6a93f93862f94f0bca6b8eba2e18f1b0bdd5ca99261208ddae77e2",
+  "reference_probe": "2750e72283534f640977682de34dc146421f57d20c992578dc6ab92fb00d2e8d",
+  "probe": "b60989ef1a9b5593f522dc017db0b66005d81d337af1aed5590ffddb99da3a44",
+  "submissions": 299
+}

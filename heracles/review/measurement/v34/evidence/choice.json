@@ -1,0 +1,87 @@
+{
+  "revision": "ff127dd89b762efc6fc463b621bb72fa9ae68870",
+  "components": [
+    "CONTH",
+    "SE",
+    "main",
+    "q32"
+  ],
+  "screens": {
+    "q32": {
+      "stage": "Q2",
+      "elo": 16.3,
+      "ci95": [
+        0.11,
+        32.55
+      ],
+      "ledger": "646eb28e577b81f227f8968155b211ecabba4f6e90f4709de027a1611e0901cc",
+      "qualified": true,
+      "price": -1.25,
+      "build": "q32"
+    },
+    "blend": {
+      "stage": "D-blend",
+      "elo": 2.04,
+      "ci95": [
+        -12.45,
+        16.53
+      ],
+      "ledger": "ccf6fa9760b0f9d7ea50d0f76d4c5e4fdc40b42c5925745070f464591c746a1f",
+      "qualified": false,
+      "price": null
+    },
+    "main": {
+      "stage": "D-main",
+      "elo": 21.4,
+      "ci95": [
+        7.06,
+        35.81
+      ],
+      "ledger": "03b9bd8f56437fc163885dcc05fb4036ec1fb024382d813900295a5e28733213",
+      "qualified": true,
+      "price": 6.27,
+      "build": "main"
+    },
+    "tuned": {
+      "stage": "D-tuned",
+      "elo": 23.79,
+      "ci95": [
+        8.38,
+        39.29
+      ],
+      "ledger": "fee64c98ff8dcc4f71e16222ad341501caa9f0d23c9fbf9676315fc71ec5af76",
+      "qualified": true,
+      "price": 10.56,
+      "build": "tuned"
+    },
+    "CONTH": {
+      "stage": "F3",
+      "elo": 23.48,
+      "ci95": [
+        10.99,
+        35.98
+      ],
+      "ledger": "b999cacb5f55ae6ba2c86f7d7d6ab46d7c45650c31163ed38e5e6cc34f3651a3",
+      "qualified": true,
+      "price": 8.39,
+      "build": "solo-CONTH"
+    },
+    "SE": {
+      "stage": "F3",
+      "elo": 14.39,
+      "ci95": [
+        1.9,
+        26.87
+      ],
+      "ledger": "b999cacb5f55ae6ba2c86f7d7d6ab46d7c45650c31163ed38e5e6cc34f3651a3",
+      "qualified": true,
+      "price": 6.99,
+      "build": "solo-SE"
+    }
+  },
+  "player": "integrated",
+  "uci": "037948d0bc6a93f93862f94f0bca6b8eba2e18f1b0bdd5ca99261208ddae77e2",
+  "disk": "6f4008af9aa93f01735254b25533a17c81c99430ffc17b4c92df67f1738ac963",
+  "cost": 17.843128764860097,
+  "application": "5706c334e5c92478ef16a346f78c30189c2b627156b587b11aea123dc207e5a7"
+}

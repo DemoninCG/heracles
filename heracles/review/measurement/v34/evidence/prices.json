@@ -1,0 +1,86 @@
+{
+  "CONTH": {
+    "gate": "solo-CONTH",
+    "identical": true,
+    "searches": 199,
+    "first_difference": null,
+    "switches": [
+      "CONTH"
+    ],
+    "uci": "4a53d2f7f8956cf937bd265f9e3956bd36af304f41e3caeb1ba88f7669517ed7",
+    "switchboard": "c987bb8ecf19f80d9bbf2bda75d16a41aff68f2feb74d71ecd6f0071b7e97107",
+    "reference": "7ca2afd2400ce7c7acb1cbda37f9594197493bdbe6fed727729a1d45e4e010a1",
+    "price": 8.39,
+    "ports": [
+      {
+        "gate": "f3-CONTH",
+        "identical": true,
+        "searches": 199,
+        "first_difference": null,
+        "switches": [
+          "CONTH"
+        ],
+        "uci": "7ca2afd2400ce7c7acb1cbda37f9594197493bdbe6fed727729a1d45e4e010a1",
+        "switchboard": "c987bb8ecf19f80d9bbf2bda75d16a41aff68f2feb74d71ecd6f0071b7e97107",
+        "price": 19.57
+      },
+      {
+        "gate": "solo-CONTH",
+        "identical": true,
+        "searches": 199,
+        "first_difference": null,
+        "switches": [
+          "CONTH"
+        ],
+        "uci": "4a53d2f7f8956cf937bd265f9e3956bd36af304f41e3caeb1ba88f7669517ed7",
+        "switchboard": "c987bb8ecf19f80d9bbf2bda75d16a41aff68f2feb74d71ecd6f0071b7e97107",
+        "reference": "7ca2afd2400ce7c7acb1cbda37f9594197493bdbe6fed727729a1d45e4e010a1",
+        "price": 8.39
+      }
+    ],
+    "elo": 23.48,
+    "qualified": true
+  },
+  "SE": {
+    "gate": "solo-SE",
+    "identical": true,
+    "searches": 199,
+    "first_difference": null,
+    "switches": [
+      "SE"
+    ],
+    "uci": "b8b0bbde700e54bf218c8993b9a285191e296af0f8181d62c4d11616492c1f2b",
+    "switchboard": "c987bb8ecf19f80d9bbf2bda75d16a41aff68f2feb74d71ecd6f0071b7e97107",
+    "reference": "effd63f790bb857a5d21781bb67bc81f869845428e6bc5f950b071ea527fbc8b",
+    "price": 6.99,
+    "ports": [
+      {
+        "gate": "f3-SE",
+        "identical": true,
+        "searches": 199,
+        "first_difference": null,
+        "switches": [
+          "SE"
+        ],
+        "uci": "effd63f790bb857a5d21781bb67bc81f869845428e6bc5f950b071ea527fbc8b",
+        "switchboard": "c987bb8ecf19f80d9bbf2bda75d16a41aff68f2feb74d71ecd6f0071b7e97107",
+        "price": 8.6
+      },
+      {
+        "gate": "solo-SE",
+        "identical": true,
+        "searches": 199,
+        "first_difference": null,
+        "switches": [
+          "SE"
+        ],
+        "uci": "b8b0bbde700e54bf218c8993b9a285191e296af0f8181d62c4d11616492c1f2b",
+        "switchboard": "c987bb8ecf19f80d9bbf2bda75d16a41aff68f2feb74d71ecd6f0071b7e97107",
+        "reference": "effd63f790bb857a5d21781bb67bc81f869845428e6bc5f950b071ea527fbc8b",
+        "price": 6.99
+      }
+    ],
+    "elo": 14.39,
+    "qualified": true
+  }
+}

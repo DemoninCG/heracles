@@ -1,0 +1,280 @@
+{
+  "plan": {
+    "seed": 20261222,
+    "nodes": 98304,
+    "space": {
+      "gain": [
+        90,
+        6,
+        72,
+        104
+      ],
+      "tempo": [
+        8,
+        6,
+        -8,
+        24
+      ],
+      "rfp_mul": [
+        75,
+        12,
+        40,
+        110
+      ],
+      "rfp_imp": [
+        20,
+        12,
+        0,
+        56
+      ],
+      "razor_base": [
+        150,
+        40,
+        30,
+        270
+      ],
+      "nmp_base": [
+        3,
+        1,
+        2,
+        5
+      ],
+      "fut_mul": [
+        110,
+        20,
+        50,
+        170
+      ],
+      "lazy_base": [
+        450,
+        72,
+        240,
+        660
+      ],
+      "q_lazy": [
+        450,
+        72,
+        240,
+        660
+      ],
+      "corr_gain": [
+        16,
+        5,
+        4,
+        30
+      ]
+    },
+    "batches": 24,
+    "engine": "c987bb8ecf19f80d9bbf2bda75d16a41aff68f2feb74d71ecd6f0071b7e97107",
+    "book": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf",
+    "driver": "9868957c7ff6ed02bf3e9572e495cd620a8355f3057152efa3c9a89f6734df64"
+  },
+  "frozen": {
+    "A": {
+      "gain": 88,
+      "tempo": 11,
+      "rfp_mul": 75,
+      "rfp_imp": 20,
+      "razor_base": 150,
+      "nmp_base": 3,
+      "fut_mul": 110,
+      "lazy_base": 450,
+      "q_lazy": 450,
+      "corr_gain": 16
+    },
+    "B": {
+      "gain": 90,
+      "tempo": 8,
+      "rfp_mul": 86,
+      "rfp_imp": 20,
+      "razor_base": 158,
+      "nmp_base": 2,
+      "fut_mul": 110,
+      "lazy_base": 431,
+      "q_lazy": 479,
+      "corr_gain": 7
+    },
+    "J": {
+      "gain": 90,
+      "tempo": 13,
+      "rfp_mul": 61,
+      "rfp_imp": 6,
+      "razor_base": 177,
+      "nmp_base": 3,
+      "fut_mul": 101,
+      "lazy_base": 429,
+      "q_lazy": 435,
+      "corr_gain": 8
+    },
+    "U": {
+      "gain": 90,
+      "tempo": 8,
+      "rfp_mul": 75,
+      "rfp_imp": 20,
+      "razor_base": 150,
+      "nmp_base": 3,
+      "fut_mul": 110,
+      "lazy_base": 450,
+      "q_lazy": 450,
+      "corr_gain": 16
+    }
+  },
+  "results": {
+    "A": {
+      "test": "A",
+      "base": "U",
+      "nodes": 98304,
+      "lines": [
+        9400,
+        9656
+      ],
+      "pairs": 256,
+      "wdl": [
+        153,
+        245,
+        114
+      ],
+      "penta": [
+        16,
+        50,
+        90,
+        79,
+        21
+      ],
+      "reasons": {
+        "tb": 201,
+        "resign": 150,
+        "draw-claim": 94,
+        "adj-draw": 60,
+        "mate": 6,
+        "cap": 1
+      },
+      "plies": 57607,
+      "score": 0.53809,
+      "elo": 26.52,
+      "ci95": [
+        4.57,
+        48.68
+      ],
+      "ledger": "723da5085d81d33ba558c1a02708bc3d9f1f51968437b832c1cd08cbfc143ce9"
+    },
+    "B": {
+      "test": "B",
+      "base": "U",
+      "nodes": 98304,
+      "lines": [
+        9400,
+        9656
+      ],
+      "pairs": 256,
+      "wdl": [
+        152,
+        255,
+        105
+      ],
+      "penta": [
+        7,
+        47,
+        107,
+        82,
+        13
+      ],
+      "reasons": {
+        "resign": 155,
+        "tb": 179,
+        "draw-claim": 118,
+        "draw-rule": 1,
+        "adj-draw": 45,
+        "mate": 8,
+        "cap": 6
+      },
+      "plies": 61854,
+      "score": 0.5459,
+      "elo": 31.98,
+      "ci95": [
+        13.07,
+        51.09
+      ],
+      "ledger": "93b5ea981299991cc04e22cec867addceb1aae49c61423a4b75038a9df48bf8b"
+    },
+    "J": {
+      "test": "J",
+      "base": "U",
+      "nodes": 98304,
+      "lines": [
+        9400,
+        9656
+      ],
+      "pairs": 256,
+      "wdl": [
+        155,
+        250,
+        107
+      ],
+      "penta": [
+        7,
+        55,
+        96,
+        79,
+        19
+      ],
+      "reasons": {
+        "resign": 153,
+        "tb": 194,
+        "draw-claim": 106,
+        "adj-draw": 48,
+        "mate": 7,
+        "cap": 4
+      },
+      "plies": 61303,
+      "score": 0.54688,
+      "elo": 32.67,
+      "ci95": [
+        12.45,
+        53.11
+      ],
+      "ledger": "55bf6b61b88b4deade29063a5f3d816f1c5065f00bb2fa7f0d7b9d7f90eba858"
+    },
+    "direct": {
+      "test": "J",
+      "base": "B",
+      "nodes": 98304,
+      "lines": [
+        9700,
+        10084
+      ],
+      "pairs": 384,
+      "wdl": [
+        187,
+        382,
+        199
+      ],
+      "penta": [
+        25,
+        95,
+        155,
+        85,
+        24
+      ],
+      "reasons": {
+        "tb": 267,
+        "resign": 238,
+        "draw-claim": 152,
+        "adj-draw": 96,
+        "mate": 14,
+        "cap": 1
+      },
+      "plies": 84572,
+      "score": 0.49219,
+      "elo": -5.43,
+      "ci95": [
+        -22.65,
+        11.76
+      ],
+      "ledger": "b931d04c72ef49f8fa5e0edf5ed88cd9e43dccba22e29630949ebd87ff9cb2b7"
+    }
+  },
+  "choice": "B",
+  "eligible": true,
+  "training": "5f17cd1112dd87a6fa2d930dcd77ce88e71cc4a1fe6d5a1a91a9f71fbcccf9b3"
+}

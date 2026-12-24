@@ -1,0 +1,54 @@
+{
+  "test": "integrated",
+  "base": "base",
+  "nodes": 98304,
+  "lines": [
+    18500,
+    19268
+  ],
+  "pairs": 768,
+  "wdl": [
+    497,
+    768,
+    271
+  ],
+  "penta": [
+    18,
+    140,
+    277,
+    264,
+    69
+  ],
+  "reasons": {
+    "resign": 477,
+    "tb": 457,
+    "draw-claim": 313,
+    "adj-draw": 266,
+    "mate": 19,
+    "draw-rule": 2,
+    "cap": 2
+  },
+  "plies": 168122,
+  "score": 0.57357,
+  "elo": 51.49,
+  "ci95": [
+    39.68,
+    63.42
+  ],
+  "book": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf",
+  "engines": {
+    "integrated": "037948d0bc6a93f93862f94f0bca6b8eba2e18f1b0bdd5ca99261208ddae77e2",
+    "base": "2dfa71d1993236e4e1ce590d31295bbd17bcda1e423c3c95fc097e0292b23929"
+  },
+  "design": [
+    "integrated",
+    "base",
+    98304,
+    18500,
+    19268
+  ],
+  "match": "52a6a291fbc405fad03fb2be68f54eeddd14695974a72452d84ef14c2ad27186",
+  "ledger": "1ad79481aeccb6d24c2cc656dd5f4f0d6a2958de37726a455d7f7569f714172f",
+  "cost": 17.843128764860097,
+  "passed": true
+}

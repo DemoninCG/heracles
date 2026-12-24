@@ -1,0 +1,76 @@
+{
+  "pairs": 256,
+  "penta": [
+    11,
+    46,
+    113,
+    73,
+    13
+  ],
+  "score": 0.5303,
+  "elo": 21.1,
+  "ci95": [
+    1.7,
+    40.6
+  ],
+  "ends": {
+    "THREEFOLD_REPETITION": 217,
+    "CHECKMATE": 241,
+    "FIFTY_MOVES": 16,
+    "INSUFFICIENT_MATERIAL": 34,
+    "STALEMATE": 2,
+    "CAP": 2
+  },
+  "mean_plies": 132.4,
+  "node_ratio_a_over_b": 0.92,
+  "wdl": [
+    136,
+    271,
+    105
+  ],
+  "ledger": "086671529c363d9a3b3a731bc0d7a9700485879f8b5fe707033d559e891b8a76",
+  "book": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf",
+  "disks": [
+    "6f4008af9aa93f01735254b25533a17c81c99430ffc17b4c92df67f1738ac963",
+    "1177d087c6a21ac1c3c4bd6ae21aacea798bf28c066339ebd17f3b87886f32fe"
+  ],
+  "lines": [
+    28000,
+    28256
+  ],
+  "test": "integrated",
+  "host_ledger": "1ad79481aeccb6d24c2cc656dd5f4f0d6a2958de37726a455d7f7569f714172f",
+  "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+  "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+  "harness": "95b9aa87deceda735836cc547757046aebc1010579e2a029be4b77319341c582",
+  "driver": "0154e575b95e72c82453bec42500b3383ac75cab3d1d5715f5defb8b91232f7f",
+  "clock": "96b9fa090c520f05a431c6fedaf3bee782d5ffa85cd838f776e0b390c5964599",
+  "period_rules": "725a12d62da2a6e32cacf3f7358c5d4b7cd102c3ef23f9b5b80c960304bb51ce",
+  "context_offsets": [
+    581272,
+    318996
+  ],
+  "audit": [
+    {
+      "turns": 33911,
+      "nodes": 3266278418,
+      "depth": 434970,
+      "ticks": 368864405,
+      "debit": 368900239,
+      "hard": 2711,
+      "forced": 320,
+      "refills": 680
+    },
+    {
+      "turns": 33896,
+      "nodes": 3548746827,
+      "depth": 487136,
+      "ticks": 369796002,
+      "debit": 369832324,
+      "hard": 2972,
+      "forced": 524,
+      "refills": 681
+    }
+  ],
+  "passed": true
+}

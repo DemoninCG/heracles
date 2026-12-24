@@ -1,0 +1,58 @@
+{
+  "warm_source": "fbaa05815a01494fe631fb40428ca5f6f7115c18d10dfc2f5d5d97c64d0046a0",
+  "trace": "68d7384d7f2b64b8c00d7056a7065c007eb4be550f468646d864ce2726e393f9",
+  "player": "037948d0bc6a93f93862f94f0bca6b8eba2e18f1b0bdd5ca99261208ddae77e2",
+  "probe": "b60989ef1a9b5593f522dc017db0b66005d81d337af1aed5590ffddb99da3a44",
+  "cold": {
+    "neither": {
+      "searches": 128,
+      "visits": 985604,
+      "below_beta": 251538,
+      "short_by_100": 1282
+    },
+    "raw_only": {
+      "searches": 128,
+      "visits": 10666,
+      "below_beta": 108,
+      "short_by_100": 0
+    },
+    "corrected_only": {
+      "searches": 128,
+      "visits": 24614,
+      "below_beta": 408,
+      "short_by_100": 0
+    },
+    "both": {
+      "searches": 128,
+      "visits": 435398,
+      "below_beta": 352,
+      "short_by_100": 11
+    }
+  },
+  "warm": {
+    "neither": {
+      "searches": 640,
+      "visits": 4334415,
+      "below_beta": 1087122,
+      "short_by_100": 3719
+    },
+    "raw_only": {
+      "searches": 640,
+      "visits": 60545,
+      "below_beta": 276,
+      "short_by_100": 1
+    },
+    "corrected_only": {
+      "searches": 640,
+      "visits": 267665,
+      "below_beta": 7472,
+      "short_by_100": 8
+    },
+    "both": {
+      "searches": 640,
+      "visits": 1951732,
+      "below_beta": 1073,
+      "short_by_100": 27
+    }
+  }
+}

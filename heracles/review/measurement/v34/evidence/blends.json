@@ -1,0 +1,17 @@
+{
+  "scale": {
+    "n": 8192,
+    "changes": 8015,
+    "uci": "8b28da198c5ae5748ae63ebab91c17471bf505dbab62f82c2c2bb292b2550b29"
+  },
+  "blend": {
+    "n": 8192,
+    "changes": 7881,
+    "uci": "a6a890db60ba3d3d01e15361a5d2317a2720d3de7cbb96fc6f346f31fbf77a3e"
+  },
+  "pst": {
+    "n": 8192,
+    "changes": 7084,
+    "uci": "02de9101b422286af12c3bb9b8d8e62f18d8765bc455675e197b388e9458f12b"
+  }
+}

@@ -1,0 +1,310 @@
+--- a/engine/nnue.h
++++ b/engine/nnue.h
+@@ -23,7 +23,12 @@
+     uint8_t rk_pc;          /* castling rook piece (or 0) */
+     uint8_t rk_from;        /* castling rook origin 0x88 */
+     uint8_t rk_to;          /* castling rook dest 0x88 */
++#ifdef C3
++    uint8_t pad;
++    uint16_t pawn_key;      /* 14 bits; follows the real-move stack, unchanged on null */
++#else
+     uint8_t pad[3];         /* 144 bytes (H=32) or 208 bytes (H=48), 4-byte aligned */
++#endif
+ } NnueAcc;
+ 
+ extern NnueAcc g_nnue_acc[MAX_PLY + 4];
+--- a/engine/board.c
++++ b/engine/board.c
+@@ -143,6 +143,21 @@
+ 
+     rng_s = 0x5EED1987u;
+     memset(PCSQ_TBL, 0, sizeof(PCSQ_TBL));
++#ifdef C3
++    /* Use the otherwise empty pad of the offboard twin. The real square's
++     * pad is live (list indexing). Preserve SB_PZ's order, including holes. */
++    {
++        uint32_t x = 0x9E3779B9u;
++        for (int c=0; c<2; ++c)
++            for (int sq=0; sq<128; ++sq) {
++                x ^= x << 13; x ^= x >> 17; x ^= x << 5;
++                if (!SQ_OFFBOARD(sq))
++                    PCSQ_TBL[MAKE_PC(c,PT_PAWN)][sq+8].pad = x & 16383u;
++            }
++    }
++    _Static_assert(offsetof(NnueAcc, pawn_key) == sizeof(NnueAcc)-2 &&
++                   sizeof(PcSqEntry) == 8 && offsetof(PcSqEntry, pad) == 6, "C3 layout");
++#endif
+     for (pc = 0; pc < 16; pc++) {
+         PCSQ_ROW[pc] = PCSQ_TBL[pc];
+         for (s = 0; s < 64; s++) {
+@@ -917,6 +932,13 @@
+         }
+     }
+ 
++#ifdef C3
++    if (b->acc) {
++        NnueAcc *a = b->acc;
++        a->pawn_key = a[-1].pawn_key ^ PCSQ_TBL[pc][from+8].pad ^
++                      PCSQ_TBL[b->sq[to]][to+8].pad ^ PCSQ_TBL[u->captured][u->cap_sq+8].pad;
++    }
++#endif
+     /* Update castling rights */
+     if (b->castle) {
+         uint8_t nc = (uint8_t)(b->castle & CASTLE_MASK[from] & CASTLE_MASK[to]);
+--- a/engine/search.c
++++ b/engine/search.c
+@@ -96,6 +96,10 @@
+ 
+ AB_LINK SearchCtx g_ctx;
+ 
++#ifdef C3
++#include "correction.h"
++#endif
++
+ /* Re-checks of written-off ideas (docs/RECURSIVE_REVIEW.md Part 2); all off by default. */
+ #ifdef HERACLES_SB
+ #ifdef HERACLES_SWITCHBOARD
+@@ -245,6 +249,9 @@
+     memset(g_ctx.history, 0, sizeof(g_ctx.history));
+     memset(g_ctx.cap_hist, 0, sizeof(g_ctx.cap_hist));
+     g_ctx.last_move_score = SCORE_NONE;
++#ifdef C3
++    memset(&correction, 0, sizeof correction);
++#endif
+ #ifdef HERACLES_SB
+     sb_clear();
+ #endif
+@@ -460,14 +467,23 @@
+     HMove   excluded[MAX_PLY];        /* SE: move excluded at this ply */
+     int8_t  red[MAX_PLY];             /* HIND: reduction given to the child of this ply */
+     uint8_t pc[MAX_PLY];              /* CORR/CONTH: piece on MV_TO88(move_stack[ply]) after it */
++#ifdef KEY16
++    uint16_t pkey[MAX_PLY + 1];
++#else
+     uint32_t pkey[MAX_PLY + 1];       /* CORR: sb_pawn_key() of the position at each ply, kept incrementally */
++#endif
+     int16_t corr_pawn[2][16384];      /* CORR: [stm][pawn key], 1/1024 units, applied >> 4 */
+     int16_t corr_cont[2][16384];      /* CORR: [stm][(piece,to) at ply-1 and ply-2] */
+     int16_t conth[2][32768];          /* CONTH: [ply-1 / ply-2][hash(prev pc,to ; cur pc,to)] */
+ } SbCtx;
+ static SbCtx g_sb;
+ static int16_t SB_R50F[128];
+-static uint32_t SB_PZ[2][128];
++#ifdef KEY16
++typedef uint16_t PawnKey;
++#else
++typedef uint32_t PawnKey;
++#endif
++static PawnKey SB_PZ[2][128];
+ static int sb_ready = 0;
+ 
+ static void sb_init(void)
+@@ -491,9 +507,9 @@
+     memset(&g_sb, 0, sizeof(g_sb));
+ }
+ 
+-static uint32_t sb_pawn_key(const Board *b)
+-{
+-    uint32_t k = 0u;
++static PawnKey sb_pawn_key(const Board *b)
++{
++    PawnKey k = 0u;
+     int c, i;
+     for (c = 0; c < 2; c++)
+         for (i = 0; i < (int)b->pwcount[c]; i++)
+@@ -504,7 +520,7 @@
+ /* sb_pawn_key() after move m, from the key before it (m not yet made). The
+  * key is an XOR over (colour, square) values, so updating only the pawns
+  * that move, promote or are captured gives exactly the rescanned value. */
+-static uint32_t sb_pawn_key_after(const Board *b, HMove m, uint32_t k)
++static PawnKey sb_pawn_key_after(const Board *b, HMove m, PawnKey k)
+ {
+     uint8_t from = MV_FROM88(m), to = MV_TO88(m);
+     int us = b->side;
+@@ -740,7 +756,11 @@
+             }
+         }
+     } else {
++#if defined(C3) && C3 != 3
++        stand_pat = corr_stand(b, ply, alpha, beta);
++#else
+         stand_pat = eval_position_lazy(b, alpha, beta);
++#endif
+ #ifdef HERACLES_SB
+         stand_pat = sb_adjust(b, ply, stand_pat);   /* EXP_R50, EXP_CORR */
+ #endif
+@@ -762,10 +782,13 @@
+             }
+             if (ok_tt) {
+ #ifdef HERACLES_SB
+-                uint32_t sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, tt_move, g_sb.pkey[ply]) : 0u;
++                PawnKey sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, tt_move, g_sb.pkey[ply]) : 0u;
+ #endif
+                 sint mk = make_move_search(b, tt_move, &u, 0);
+                 if (mk) {
++#if defined(C3) && C3 != 3
++                    corr_push(b, ply);
++#endif
+ #ifdef HERACLES_SB
+                     q_tt_done = 1;
+                     if (SW_IS(SW_CORR)) g_sb.pkey[ply + 1] = sb_ck;
+@@ -827,11 +850,14 @@
+ 
+         {
+ #ifdef HERACLES_SB
+-            uint32_t sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, m, g_sb.pkey[ply]) : 0u;
++            PawnKey sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, m, g_sb.pkey[ply]) : 0u;
+ #endif
+             sint mk = make_move_search(b, m, &u, q_in_chk);
+             if (!mk) continue;
+             legal++;
++#if defined(C3) && C3 != 3
++            corr_push(b, ply);
++#endif
+ #ifdef HERACLES_SB
+             if (SW_IS(SW_CORR)) g_sb.pkey[ply + 1] = sb_ck;
+             /* EXP_QSMC: after two moves, only recaptures and checks */
+@@ -896,6 +922,9 @@
+     sint improving, mate_threat = 0;
+     Score orig_alpha = alpha;
+     Score static_eval, eval;
++#ifdef C3
++    Score raw_eval = SCORE_NONE;
++#endif
+     TTEntry *tte;
+     HMove tt_move = MV_NONE;
+     HMove best_move = MV_NONE;
+@@ -984,6 +1013,10 @@
+         }
+         if (!was_lazy) {
+             static_eval = eval_position(b);
++#ifdef C3
++            raw_eval = static_eval;
++            static_eval = corr_read(b, ply, raw_eval);
++#endif
+ #ifdef HERACLES_SB
+             if (SW_IS(SW_R50)) static_eval = r50_damp(b, static_eval);     /* EXP_R50 */
+             raw_eval = static_eval;
+@@ -1046,6 +1079,9 @@
+             if (nd < 0) nd = 0;
+ 
+             g_ctx.move_stack[ply] = MV_NONE;
++#ifdef C3
++            correction.dest[ply+2] = 0;
++#endif
+ #ifdef HERACLES_SB
+             g_sb.red[ply] = 0;
+             g_sb.pkey[ply + 1] = g_sb.pkey[ply];
+@@ -1340,12 +1376,15 @@
+                 uint8_t cap_vic = MV_IS_CAP(m) ? ((MV_FLAGS(m) == MF_EP) ? PT_PAWN : PC_TYPE(b->sq[MV_TO88(m)])) : 0;
+                 uint32_t nodes_before = (ply == 0) ? node_count() : 0u;
+ #ifdef HERACLES_SB
+-                uint32_t sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, m, g_sb.pkey[ply]) : 0u;
++                PawnKey sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, m, g_sb.pkey[ply]) : 0u;
+ #endif
+                 sint mk = make_move_search(b, m, &u, in_chk);
+                 if (!mk) continue;
+                 legal++;
+                 g_ctx.move_stack[ply] = m;
++#ifdef C3
++                corr_push(b, ply);
++#endif
+ #ifdef HERACLES_SB
+                 g_sb.pc[ply] = b->sq[MV_TO88(m)];
+                 if (SW_IS(SW_CORR)) g_sb.pkey[ply + 1] = sb_ck;
+@@ -1504,6 +1543,12 @@
+         if (best_score <= orig_alpha) flag = TT_UPPER;
+         else if (best_score >= beta)  flag = TT_LOWER;
+         else                          flag = TT_EXACT;
++#ifdef C3
++        if (raw_eval != SCORE_NONE && !MV_IS_TACTICAL(best_move) &&
++            best_score < SCORE_MATE_IN_MAX && best_score > -SCORE_MATE_IN_MAX &&
++            (flag == TT_EXACT || (flag == TT_LOWER ? best_score > raw_eval : best_score < raw_eval)))
++            corr_learn(b, ply, depth, best_score, raw_eval);
++#endif
+         save_bound(b, best_move, best_score, depth, flag, ply);
+     }
+ #endif
+@@ -1586,6 +1631,9 @@
+     /* Activate lazy 68K-NNUE accumulator stack at root ply 0 */
+     b->acc = &g_nnue_acc[0];
+     nnue_refresh_slot(b, b->acc);
++#ifdef C3
++    b->acc->pawn_key = corr_rescan(b);
++#endif
+ 
+     for (d = 1; d <= max_d; d++) {
+         Score alpha = -SCORE_INF;
+--- a/mac/m68k_hot.S
++++ b/mac/m68k_hot.S
+@@ -3542,6 +3542,9 @@
+ 	move.b	%d3, ACC_MVTO_OFF(%a0)
+ 	moveq	#0, %d0
+ 	move.l	%d0, ACC_CAPPC_OFF(%a0)	| clears cap_pc, cap_sq, rk_pc, rk_from in 1 write!
++#ifdef C3
++	move.w	-2(%a0), ACC_SIZE-2(%a0)	| inherit previous real move's pawn key
++#endif
+ .mm_noacc:
+ 
+ 	| Clear old EP if present
+@@ -3603,11 +3606,28 @@
+ 	move.b	%d3, 32(%a2, %d0.w)
+ 	btst	#11, %d4
+ 	bne.w	.mm_castle
++#ifdef C3
++	bra.w	.mm_post_place
++#else
+ 	bra.s	.mm_post_place
++#endif
+ 
+ .mm_pawn_to:
+ 	clr.b	439(%a5)
+ 	move.b	%d3, 32(%a2, %d0.w)
++#ifdef C3
++	| a0 points to destination pad, a1 to piece row. Twins are +64 B.
++	move.l	450(%a5), %d0
++	beq.s	.Lno_push_key
++	move.w	64(%a0), %d1
++	move.l	%d0, %a0
++	move.w	%d2, %d0
++	lsl.w	#3, %d0
++	move.w	70(%a1,%d0.w), %d0
++	eor.w	%d1, %d0
++	eor.w	%d0, ACC_SIZE-2(%a0)
++.Lno_push_key:
++#endif
+ 	btst	#3, %d4
+ 	beq.s	.mm_post_place
+ 	tst.w	%d4
+@@ -3889,6 +3909,15 @@
+ 	bra.s	.mm_cap_done
+ 
+ .mm_cap_pawn:
++#ifdef C3
++	| a0 = capture square + 4, including the displaced EP victim.
++	move.l	450(%a5), %d5
++	beq.s	.Lno_cap_key
++	move.l	%d5, %a1
++	move.w	66(%a0), %d5
++	eor.w	%d5, ACC_SIZE-2(%a1)
++.Lno_cap_key:
++#endif
+ 	subq.b	#1, 50(%a2, %d1.w)	| --pwcount[them]
+ 	moveq	#0, %d5
+ 	move.b	50(%a2, %d1.w), %d5	| last
+@@ -3906,6 +3935,15 @@
+ 	bra.w	.mm_nocap
+ 
+ .mm_promo:
++#ifdef C3
++	| a0 = origin twin + 4; promotion removes only the original pawn.
++	move.l	450(%a5), %d0
++	beq.s	.Lno_promo_key
++	move.w	2(%a0), %d1
++	move.l	%d0, %a0
++	eor.w	%d1, ACC_SIZE-2(%a0)
++.Lno_promo_key:
++#endif
+ 	clr.b	439(%a5)
+ 	move.l	%d6, 440(%a5)		| flush hash for C make_move_promo
+ 	move.w	%d7, 444(%a5)

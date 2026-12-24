@@ -1,0 +1,17 @@
+{
+  "match": "R3",
+  "games": 512,
+  "players": [
+    "integrated",
+    "base"
+  ],
+  "probes": [
+    "b60989ef1a9b5593f522dc017db0b66005d81d337af1aed5590ffddb99da3a44",
+    "26be151777097448091e7b538809614919bc89d83b19b0d09b1d0cc85b9398f6"
+  ],
+  "turns": [
+    33911,
+    33896
+  ],
+  "source": "086671529c363d9a3b3a731bc0d7a9700485879f8b5fe707033d559e891b8a76"
+}

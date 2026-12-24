@@ -1,0 +1,203 @@
+--- a/train_nnue.c
++++ b/train_nnue.c
+@@ -28,6 +28,7 @@
+ #define QA_MAX     63       /* RAM-LUT entries 0..63 (64 int16_t = 128 bytes/neuron!) */
+ #define QB         64       /* output weight scale */
+ #define EVAL_SCALE 400.0f   /* network output 1.0 -> 400 cp */
++#include <assert.h>
+ 
+ static const double K_SIG = 0.005756462732; /* ln(10)/400 matching texel_tune.c */
+ static const uint8_t PHASE_WT[7] = { 0, 0, 1, 1, 2, 4, 0 };
+@@ -46,10 +47,31 @@
+     uint8_t  nf;             /* number of active features (<=48) */
+     uint8_t  stm;            /* 0 = WHITE, 1 = BLACK */
+     uint8_t  bucket;         /* 0..7 phase bucket */
++    uint8_t  phase, flip;
+     int16_t  mat_w;          /* linear material balance (White - Black) in cp */
+     float    target;         /* blended WDL + Patricia sigmoid (from White POV!) */
+     float    weight;         /* sample loss weight (1.0 for base, extra_weight for extra) */
+ } Position;
++
++/* Undo the white king mirror, then orient Black squares to Black.
++ * Positive coefficients reward the mover's own pieces. */
++static int square(const Position *p, int i, float *sign)
++{
++    int f = p->wf[i] ^ p->flip;
++    int black = f >= 384;
++    *sign = black == p->stm ? 1.0f : -1.0f;
++    return black ? ((f-384)^56) : f;
++}
++
++static void center(float *table)
++{
++    for (int j = 0; j < 12; j++) {
++        int pad = (j%6 == 0) ? 8 : 0;
++        float *row = &table[64*j], sum = 0.0f;
++        for (int i = pad; i < 64-pad; ++i) sum += row[i];
++        for (int i = pad; i < 64-pad; ++i) row[i] -= sum/(64-2*pad);
++    }
++}
+ 
+ static Position *g_pos = NULL;
+ static size_t    g_npos = 0;
+@@ -197,6 +219,8 @@
+     }
+ 
+     if (phase > 24) phase = 24;
++    out->phase = phase;
++    out->flip = w_flip;
+     out->nf     = (uint8_t)out_nf;
+     out->stm    = (uint8_t)stm;
+     {
+@@ -678,7 +702,7 @@
+     int qat_epochs = 0;
+     int batch_size = 8192;
+     float lr_init = 0.004f;
+-    float lr_min  = 0.0002f;
++    float lr_min  = 0.00002f;
+     float wd      = 1e-4f;
+ 
+     for (int i = 1; i < argc; i++) {
+@@ -723,7 +747,7 @@
+ 
+     FILE *fp = fopen(data_path, "r");
+     if (!fp) { perror("open data"); return 1; }
+-    size_t cap = 6000000;
++    size_t cap = 524288;
+     g_pos = malloc(cap * sizeof(Position));
+     char line[512];
+     while (fgets(line, sizeof(line), fp)) {
+@@ -756,13 +780,9 @@
+                extra_paths[ei], extra_weights[ei], g_npos - before, g_npos);
+     }
+ 
+-    /* Shuffle positions deterministically (same 95%/5% train/val split) */
+-    g_rng = 0x123456789ABCDEF0ULL;
+-    for (size_t i = g_npos - 1; i > 0; i--) {
+-        size_t j = (size_t)(xorshift64() % (i + 1));
+-        Position tmp = g_pos[i]; g_pos[i] = g_pos[j]; g_pos[j] = tmp;
+-    }
+-    g_ntrain = (size_t)(g_npos * 0.95);
++    /* Held-out families are never passed to the trainer. */
++    assert(g_npos == 524288 && n_extra == 1 && extra_weights[0] == 1.0f);
++    g_ntrain = g_npos;
+     printf("Loaded %zu positions (train=%zu, val=%zu)\n", g_npos, g_ntrain, g_npos - g_ntrain);
+ 
+     Net net;
+@@ -772,7 +792,18 @@
+     size_t sz_w0 = (size_t)net.n_feat * H;
+     size_t sz_sh = (size_t)net.base_feat * H;
+     size_t sz_w1 = (size_t)n_buckets * (bipolar ? 4 : 2) * H;
+-    size_t sz_pq = (size_t)net.n_feat * n_buckets;
++    size_t sz_pq = 2*6*64;
++    assert(H==48 && n_buckets==8 && n_kb==1 && mirror && mat_skip &&
++           !factorized && !use_passers && !bipolar && !qat_epochs);
++    FILE *init = fopen(getenv("FE_MODEL"), "rb");
++    int32_t hdr[5], expected[] = {0x484e4e33, 1, 48, 0, 1};
++    assert(init && fread(hdr, sizeof hdr, 1, init)==1 && !memcmp(hdr, expected, sizeof hdr));
++    assert(fread(net.w0, sizeof(float), sz_w0, init)==sz_w0);
++    assert(fread(net.b0, sizeof(float), H, init)==(size_t)H);
++    assert(fread(net.w1, sizeof(float), sz_w1, init)==sz_w1);
++    assert(fread(net.b1, sizeof(float), 8, init)==8 && fgetc(init)==EOF);
++    fclose(init);
++    g_rng = 20261220;
+ 
+     float **tg_w0 = malloc((size_t)n_threads * sizeof(float *));
+     float **tg_sh = malloc((size_t)n_threads * sizeof(float *));
+@@ -875,8 +906,9 @@
+                             }
+                         }
+                         if (use_psqt) {
+-                            pq_out += net.psqt[(size_t)f_us[i] * n_buckets + bkt]
+-                                    - net.psqt[(size_t)f_th[i] * n_buckets + bkt];
++                            float sign, mg = pos->phase / 24.0f;
++                            int index = square(pos, i, &sign);
++                            pq_out += sign * (mg*net.psqt[index] + (1.0f-mg)*net.psqt[384+index]);
+                         }
+                     }
+ 
+@@ -885,7 +917,7 @@
+                     const float *w1_t  = w1_u + H;
+                     const float *w1_un = w1_u + 2 * H;
+                     const float *w1_tn = w1_u + 3 * H;
+-                    float out = net.b1[bkt] + 0.5f * pq_out;
++                    float out = net.b1[bkt] + pq_out;
+                     float au_c[128], at_c[128];
+                     if (!bipolar) {
+                         for (int j = 0; j < H; j++) {
+@@ -968,7 +1000,6 @@
+                             gb0[j] += d_au[j] + d_at[j];
+                         }
+                     }
+-                    float d_pq = 0.5f * d_out;
+                     for (int i = 0; i < nf; i++) {
+                         float *gwu = &gw0[(size_t)f_us[i] * H];
+                         float *gwt = &gw0[(size_t)f_th[i] * H];
+@@ -985,8 +1016,10 @@
+                             }
+                         }
+                         if (use_psqt) {
+-                            gpq[(size_t)f_us[i] * n_buckets + bkt] += d_pq;
+-                            gpq[(size_t)f_th[i] * n_buckets + bkt] -= d_pq;
++                            float sign, mg = pos->phase / 24.0f;
++                            int index = square(pos, i, &sign);
++                            gpq[index] += sign * d_out * mg;
++                            gpq[384+index] += sign * d_out * (1.0f-mg);
+                         }
+                     }
+                 }
+@@ -1037,36 +1070,24 @@
+                 for (size_t i = 0; i < sz_pq; i++) {
+                     float g = 0.0f;
+                     for (int t = 0; t < n_threads; t++) g += tg_pq[t][i];
+-                    if (g != 0.0f || net.m_psqt[i] != 0.0f) {
+-                        adam_step(&net.psqt[i], &net.m_psqt[i], &net.v_psqt[i], g * inv_bs, lr, b1, b2, bc1, bc2, 0.0f, 4.0f);
+-                    }
+-                }
+-            }
+-        }
+-
+-        if (ep == 1 || ep % 5 == 0 || ep == epochs) {
+-            double val_mse = eval_mse_float(&net, g_ntrain, g_npos);
+-            printf("Epoch %2d/%d | lr=%.5f | train=%.6f | val=%.6f | %.1fs\n",
+-                   ep, epochs, lr, ep_loss / (double)g_ntrain, val_mse, omp_get_wtime() - t0);
+-            fflush(stdout);
+-        }
+-    }
+-
+-    double val_f  = eval_mse_float(&net, g_ntrain, g_npos);
+-    double val_q8 = eval_mse_quant(&net, g_ntrain, g_npos, 8);
+-    double val_q7 = eval_mse_quant(&net, g_ntrain, g_npos, 7);
+-    double val_q6 = eval_mse_quant(&net, g_ntrain, g_npos, 6);
+-    double ent8   = estimate_entropy_bytes(&net, 8);
+-    double ent7   = estimate_entropy_bytes(&net, 7);
+-    double ent6   = estimate_entropy_bytes(&net, 6);
+-
+-    printf("\n=== SUMMARY (K=%d H=%d mirror=%d psqt=%d) ===\n", n_kb, H, mirror, use_psqt);
+-    printf("  Float val MSE:     %.6f\n", val_f);
+-    printf("  8-bit LUT val MSE: %.6f  (L0 entropy ~ %.1f KB, raw %.1f KB)\n",
+-           val_q8, ent8 / 1024.0, (double)(n_kb * 736 * H) / 1024.0);
+-    printf("  7-bit LUT val MSE: %.6f  (L0 entropy ~ %.1f KB)\n", val_q7, ent7 / 1024.0);
+-    printf("  6-bit LUT val MSE: %.6f  (L0 entropy ~ %.1f KB)\n", val_q6, ent6 / 1024.0);
+-
++                    float grad = g * inv_bs + 0.0005f * net.psqt[i];
++                    adam_step(&net.psqt[i], &net.m_psqt[i], &net.v_psqt[i], grad, lr, b1, b2, bc1, bc2, 0.0f, 0.1f);
++                }
++                center(net.psqt);
++            }
++        }
++
++        printf("Epoch %d, step %d, train %.8f, %.1fs\n",
++               ep, step, ep_loss/g_ntrain, omp_get_wtime()-t0);
++        fflush(stdout);
++    }
++
++    if (use_psqt) {
++        FILE *table = fopen(getenv("PST_OUT"), "wb");
++        assert(table && fwrite(net.psqt, sizeof(float), sz_pq, table)==sz_pq);
++        assert(!fclose(table));
++        net.use_psqt = 0;
++    }
+     if (save_path) save_model_bin(&net, save_path);
+ 
+     for (int t = 0; t < n_threads; t++) {
