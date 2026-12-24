@@ -1,0 +1,123 @@
+{
+  "test": "H96",
+  "base": "H80",
+  "nodes": 98304,
+  "lines": [
+    22000,
+    23024
+  ],
+  "pairs": 1024,
+  "wdl": [
+    652,
+    897,
+    499
+  ],
+  "penta": [
+    59,
+    204,
+    394,
+    259,
+    108
+  ],
+  "reasons": {
+    "adj-draw": 397,
+    "resign": 769,
+    "tb": 524,
+    "draw-claim": 290,
+    "mate": 65,
+    "draw-rule": 2,
+    "cap": 1
+  },
+  "plies": 236713,
+  "score": 0.53735,
+  "elo": 26.0,
+  "ci95": [
+    14.9,
+    37.17
+  ],
+  "book": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf",
+  "engines": {
+    "W96_s1-host": "ce36a217fdd703f10991ee11e8a238adaf0c2de3bf459caa829dcdb25b6119f0",
+    "W96_s2-host": "b1f9a14b6dd8b48bf9f94a7efc370efb7cfe7c1dd0d9ecb65e0c933e21721c56",
+    "W80_s1-host": "d73d985b9ca81eaa62bbeb7eb2fd03c93e6a2eb8f6f291c7a2d31ed3267fe4f2",
+    "W80_s2-host": "b51772059758ae262331e0f268943fb35df7fdb41123c54d698e966c5567524a"
+  },
+  "match": "52a6a291fbc405fad03fb2be68f54eeddd14695974a72452d84ef14c2ad27186",
+  "pair": "6e50aaa31bae97cb32dc4edceb6f5c1f29a8b2bdd1d6fca9177c291a423841cb",
+  "design": [
+    "H96",
+    "H80",
+    98304,
+    22000,
+    23024
+  ],
+  "seats": [
+    [
+      "W96_s1-host",
+      "W96_s2-host"
+    ],
+    [
+      "W80_s1-host",
+      "W80_s2-host"
+    ]
+  ],
+  "ledger": "9884cea8b5e4de13b7f7b3da380ce7b0e7a3bef25a5e4cb9a157e647bc861836",
+  "seeds": {
+    "1:1": {
+      "penta": [
+        20,
+        43,
+        98,
+        63,
+        32
+      ],
+      "elo": 29.93,
+      "ci95": [
+        6.58,
+        53.56
+      ]
+    },
+    "2:1": {
+      "penta": [
+        13,
+        54,
+        101,
+        69,
+        19
+      ],
+      "elo": 18.34,
+      "ci95": [
+        -2.63,
+        39.44
+      ]
+    },
+    "1:2": {
+      "penta": [
+        15,
+        47,
+        97,
+        69,
+        28
+      ],
+      "elo": 32.67,
+      "ci95": [
+        10.36,
+        55.25
+      ]
+    },
+    "2:2": {
+      "penta": [
+        11,
+        60,
+        98,
+        58,
+        29
+      ],
+      "elo": 23.11,
+      "ci95": [
+        1.08,
+        45.32
+      ]
+    }
+  }
+}

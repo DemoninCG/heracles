@@ -1,0 +1,82 @@
+{
+  "arm": "W80_s1-loop",
+  "guest_tables": "0429720fb1c4fd17ceab39852a82537a0fc2228ee604512fed77605d8af3db94",
+  "screen": "51e3749434d1ce133bcee38899ae2668156075704e47d9f28690644e08fb57e4",
+  "special": 17,
+  "free": 11776,
+  "heap": 171806,
+  "tt": 2097152,
+  "bank": {
+    "disk": "35da22dfb3d06771cd1313154658b184056d1685dd3c2d498c0d9464f79b7eee",
+    "direct_rows": 768,
+    "stored": 1188,
+    "deltas": "efa851dc4990561180d978f5d2298295c38cf501bc30106025f0a79d12deaafd",
+    "paths": {
+      "forward": 1188,
+      "promotion": 44,
+      "reverse": 952,
+      "direct": 5432
+    }
+  },
+  "net": {
+    "H": 80,
+    "levels": 256,
+    "l0_bytes": 50746,
+    "l0_bits_per_weight": 6.895,
+    "net_bytes": 54266,
+    "lane_bound": 7232,
+    "lane_bound_33": 7524,
+    "score_bound": 30778,
+    "score_within_limit": false,
+    "model": "29ccbf0358c8d6296f010a4fdb7377570aa43250e435d02f922ea258acccc315",
+    "raw": "b4d8931629b9f1248e709652159c1831e7b4ad8340299800a32955b3a0aadd1e",
+    "k90t8_bound": 30778,
+    "raw_by_phase": [
+      20283,
+      10872,
+      12940,
+      13280,
+      14940,
+      15894,
+      18182,
+      21121
+    ],
+    "k90t8_by_phase": [
+      20283,
+      10872,
+      12940,
+      12337,
+      13937,
+      14901,
+      17102,
+      20126
+    ],
+    "rice_bytes": 42564,
+    "packed_bytes": 45812,
+    "bits_per_weight": 5.7832,
+    "header": "81b580195bcecbe2e0d3d3753345307348d195f8a43deb385d41ba6b2c6d9ded",
+    "bank": {
+      "reach": [
+        2,
+        2,
+        1,
+        0,
+        0,
+        1
+      ],
+      "vectors": 1188,
+      "bytes": 248816
+    },
+    "resource_bytes": 145280
+  },
+  "gate": {
+    "gate": "W80_s1-loop",
+    "identical": true,
+    "searches": 199,
+    "first_difference": null,
+    "reference": "aa580d9e1cc500dd3065f8a7b9c9a508cacf81864a105793b99f9e1bcc99705c",
+    "uci": "d73d985b9ca81eaa62bbeb7eb2fd03c93e6a2eb8f6f291c7a2d31ed3267fe4f2",
+    "bytes": 450736,
+    "tables": "0429720fb1c4fd17ceab39852a82537a0fc2228ee604512fed77605d8af3db94"
+  }
+}

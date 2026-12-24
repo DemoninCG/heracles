@@ -1,0 +1,359 @@
+{
+  "trainer": "c69397a2e4907a7b0eb0580a05e44a10b571db5af42f32fa36befe7528957250",
+  "exporter": "4c443861c3b30837ff2d1a3ecfc91cdda77692d67368d81d77ea60ea4de2b7d0",
+  "data": [
+    "Loaded base /home/corban/heracles_review_work/qq/base_E.epd: 1403357 positions",
+    "Loaded extra /home/corban/heracles_review_work/qq/targeted_E.epd (w=1.00): +695620 -> 2098977 total",
+    "Loaded extra /home/corban/heracles_review_work/qq/main_E.epd (w=1.00): +3471992 -> 5570969 total",
+    "Loaded extra /home/corban/heracles-tune-data/sf/big_avg_part00.epd (w=1.00): +5003577 -> 10574546 total",
+    "Loaded extra /home/corban/heracles-tune-data/sf/big_avg_part01.epd (w=1.00): +5057175 -> 15631721 total",
+    "Loaded extra /home/corban/heracles-tune-data/sf/big_avg_part02.epd (w=1.00): +5099784 -> 20731505 total",
+    "Loaded 20731505 positions (train=19694929, val=1036576)"
+  ],
+  "inputs": {
+    "base_E.epd": "ae7f86f97627d552d8fdeaf4d0b5ec6dc7cd9bfc65e418cd0cf4f39c08f4d14c",
+    "targeted_E.epd": "38aaa229796052b58413204c2a4f89d0e17107a9eea9ec8a46c64cdee8c46fff",
+    "main_E.epd": "dffc0ec3f053b68b8619db81e4b1612b2a4b5849b7f298ae1d659e37983f5878",
+    "big_avg_part00.epd": "ff3070de5829cfc11001545aab7ea1c95d30cdf64008e0fa087d56d9318d8cbd",
+    "big_avg_part01.epd": "4cf177c49683a66cbdaddebed4dd55942b164b0c883888ed83feb3ad0cfd0cd5",
+    "big_avg_part02.epd": "e34cb5c1d4be47fe12857a760fcd3d71ed43f870556e905c63f98e62e6c568e6"
+  },
+  "players": {
+    "W64_s1-host": {
+      "net": {
+        "H": 64,
+        "levels": 256,
+        "l0_bytes": 39831,
+        "l0_bits_per_weight": 6.765,
+        "net_bytes": 42803,
+        "lane_bound": 7183,
+        "lane_bound_33": 7419,
+        "score_bound": 30770,
+        "score_within_limit": false,
+        "model": "c2150e1027c704ec3a5d511ffec60230c59641f5d2101433d05873a8838fdc81",
+        "raw": "4ab3b0b173b46633d3881eace8c720a902de51d7c7d6e1d6eb327bf916b6522f",
+        "k90t8_bound": 30770,
+        "raw_by_phase": [
+          20275,
+          10437,
+          10908,
+          11712,
+          13477,
+          15290,
+          16190,
+          20750
+        ],
+        "k90t8_by_phase": [
+          20275,
+          10437,
+          10908,
+          10926,
+          12620,
+          14358,
+          15309,
+          19793
+        ],
+        "rice_bytes": 32704,
+        "packed_bytes": 35408,
+        "bits_per_weight": 5.5543,
+        "header": "e27dafd500f322341750863f21e467b5b7b304fee06a9dde617eca782732a5b9",
+        "phase_bound": 20275
+      },
+      "gate": {
+        "gate": "W64_s1-host",
+        "identical": true,
+        "searches": 199,
+        "first_difference": null,
+        "reference": "d8b397adcf0d10c6009ccbb2997f66e923e8c3ae6bbdd20d0c0a293f53878062",
+        "uci": "db5ed71497cab4bf280f91686a8855774aa3c96b44e03517715b43e084557356",
+        "bytes": 360592,
+        "tables": "51fc342496565d94c004afb2964b0ffa86fc72d09df7ff43c0cbe9fd7231e94d"
+      },
+      "validation": {
+        "Float": 0.003844,
+        "8-bit LUT": 0.003913
+      },
+      "log": "138546332f630cbead5a54841e37473d3cefac465a91fc56aecf3e40a4673259"
+    },
+    "W64_s2-loop": {
+      "net": {
+        "H": 64,
+        "levels": 256,
+        "l0_bytes": 40026,
+        "l0_bits_per_weight": 6.798,
+        "net_bytes": 42997,
+        "lane_bound": 7113,
+        "lane_bound_33": 7433,
+        "score_bound": 25641,
+        "score_within_limit": true,
+        "model": "9598fef46906e6cb8db229f551a0e2f1c0648616425bcd84a63e38e7108338a2",
+        "raw": "c1cf631847e68a3f70e753b34d18a11356c9855625100d010761b0d472cb086c",
+        "k90t8_bound": 25641,
+        "raw_by_phase": [
+          15146,
+          9426,
+          10412,
+          11280,
+          13191,
+          14469,
+          15671,
+          20423
+        ],
+        "k90t8_by_phase": [
+          15146,
+          9426,
+          10412,
+          10537,
+          12362,
+          13619,
+          14842,
+          19498
+        ],
+        "rice_bytes": 32953,
+        "packed_bytes": 35657,
+        "bits_per_weight": 5.5966,
+        "header": "a3ea11bb9079016be3dad1dd9645de735f733881bc101c41eb536e4fc0de3746",
+        "phase_bound": 19498
+      },
+      "gate": {
+        "gate": "W64_s2-loop",
+        "identical": true,
+        "searches": 199,
+        "first_difference": null,
+        "reference": "0c4bdb8ca587f1a1e3b2e1789cca52389089cb8003f5246e49c06a968345b307",
+        "uci": "e6199b5e88fdd4c0caed004c03b44a32ef966c98d4fef2232f3c674e87448a63",
+        "bytes": 360592,
+        "tables": "c346340e3de837d63dabba3a19948a1e92ef178a76cd073113776b782b970cca"
+      },
+      "validation": {
+        "Float": 0.003821,
+        "8-bit LUT": 0.00388
+      },
+      "log": "c542835545640e448c2e9490cb091170ded6147afbd1242bc255d2fcc2c99a76"
+    },
+    "W80_s1-host": {
+      "net": {
+        "H": 80,
+        "levels": 256,
+        "l0_bytes": 50746,
+        "l0_bits_per_weight": 6.895,
+        "net_bytes": 54266,
+        "lane_bound": 7232,
+        "lane_bound_33": 7524,
+        "score_bound": 30778,
+        "score_within_limit": false,
+        "model": "29ccbf0358c8d6296f010a4fdb7377570aa43250e435d02f922ea258acccc315",
+        "raw": "b4d8931629b9f1248e709652159c1831e7b4ad8340299800a32955b3a0aadd1e",
+        "k90t8_bound": 30778,
+        "raw_by_phase": [
+          20283,
+          10872,
+          12940,
+          13280,
+          14940,
+          15894,
+          18182,
+          21121
+        ],
+        "k90t8_by_phase": [
+          20283,
+          10872,
+          12940,
+          12337,
+          13937,
+          14901,
+          17102,
+          20126
+        ],
+        "rice_bytes": 42564,
+        "packed_bytes": 45812,
+        "bits_per_weight": 5.7832,
+        "header": "81b580195bcecbe2e0d3d3753345307348d195f8a43deb385d41ba6b2c6d9ded",
+        "phase_bound": 20283
+      },
+      "gate": {
+        "gate": "W80_s1-host",
+        "identical": true,
+        "searches": 199,
+        "first_difference": null,
+        "reference": "aa580d9e1cc500dd3065f8a7b9c9a508cacf81864a105793b99f9e1bcc99705c",
+        "uci": "d73d985b9ca81eaa62bbeb7eb2fd03c93e6a2eb8f6f291c7a2d31ed3267fe4f2",
+        "bytes": 450736,
+        "tables": "0429720fb1c4fd17ceab39852a82537a0fc2228ee604512fed77605d8af3db94"
+      },
+      "validation": {
+        "Float": 0.003675,
+        "8-bit LUT": 0.003728
+      },
+      "log": "6dcdcb385a121749b31c7248efc3b583c16e3be411f962a470442613f938c53b"
+    },
+    "W80_s2-host": {
+      "net": {
+        "H": 80,
+        "levels": 256,
+        "l0_bytes": 50781,
+        "l0_bits_per_weight": 6.9,
+        "net_bytes": 54300,
+        "lane_bound": 7056,
+        "lane_bound_33": 7431,
+        "score_bound": 29170,
+        "score_within_limit": false,
+        "model": "e9a3e8936f4f3af85f22a50ee5b9c2e997d376698cf858bc6544c9e5be23c6ba",
+        "raw": "373584cfca86b36d58512f134f80ffd26bc05a8540bc2444a26e7678ec4a94f0",
+        "k90t8_bound": 29170,
+        "raw_by_phase": [
+          18675,
+          10413,
+          11923,
+          12691,
+          14053,
+          15074,
+          16186,
+          21672
+        ],
+        "k90t8_by_phase": [
+          18675,
+          10413,
+          11923,
+          11807,
+          13138,
+          14164,
+          15306,
+          20622
+        ],
+        "rice_bytes": 42292,
+        "packed_bytes": 45540,
+        "bits_per_weight": 5.7462,
+        "header": "90455024dc5652295bccea8791ad25ba64e3a6166883687c3ad516fbcb97626c",
+        "phase_bound": 20622
+      },
+      "gate": {
+        "gate": "W80_s2-host",
+        "identical": true,
+        "searches": 199,
+        "first_difference": null,
+        "reference": "9db86b447cd607fe94c76ecb6e25b71225f1444488b1fd36e73034ad95ee656f",
+        "uci": "b51772059758ae262331e0f268943fb35df7fdb41123c54d698e966c5567524a",
+        "bytes": 450736,
+        "tables": "75360185fa6a88d13de02360c352e1be8090423f42de3789ed5e583acdae09cb"
+      },
+      "validation": {
+        "Float": 0.003691,
+        "8-bit LUT": 0.00374
+      },
+      "log": "2b48a0aef0c3bb477f29fd550b48da86249ab30f548190531b707ed95c41b520"
+    },
+    "W96_s1-host": {
+      "net": {
+        "H": 96,
+        "levels": 256,
+        "l0_bytes": 60782,
+        "l0_bits_per_weight": 6.882,
+        "net_bytes": 64844,
+        "lane_bound": 7248,
+        "lane_bound_33": 7504,
+        "score_bound": 29736,
+        "score_within_limit": false,
+        "model": "29e22ca0decf131edc152b32aa5fe53344080bbe4aaa61378d8552efccf83339",
+        "raw": "8b6b17f300f89ba3b90f48d1b5ef6acf7c6ba62ac4886f9a6ed9762daff3c50d",
+        "k90t8_bound": 29736,
+        "raw_by_phase": [
+          19241,
+          11582,
+          13250,
+          14100,
+          16277,
+          17575,
+          18738,
+          22306
+        ],
+        "k90t8_by_phase": [
+          19241,
+          11582,
+          13250,
+          13075,
+          15140,
+          16415,
+          17602,
+          21192
+        ],
+        "rice_bytes": 51419,
+        "packed_bytes": 55211,
+        "bits_per_weight": 5.8219,
+        "header": "afb446dfc16676c6c04cafd694f9715f83b71b36f7ae82d8a03a011287f64c67",
+        "phase_bound": 21192
+      },
+      "gate": {
+        "gate": "W96_s1-host",
+        "identical": true,
+        "searches": 199,
+        "first_difference": null,
+        "reference": "91f281346c68eea5dbcf0af84aa27b0a0f3edbc988fce075e765bb59258cd1bf",
+        "uci": "ce36a217fdd703f10991ee11e8a238adaf0c2de3bf459caa829dcdb25b6119f0",
+        "bytes": 540880,
+        "tables": "a24b0d0f2a0711680111b21f392148e11b995bfc37b174d306be693f34a05a24"
+      },
+      "validation": {
+        "Float": 0.003535,
+        "8-bit LUT": 0.003587
+      },
+      "log": "f0051f4bdadd0ca78c2fcb2932d3d89ce2e28dc3ac0246d2c1df4ca30c8bde5f"
+    },
+    "W96_s2-host": {
+      "net": {
+        "H": 96,
+        "levels": 256,
+        "l0_bytes": 61113,
+        "l0_bits_per_weight": 6.919,
+        "net_bytes": 65177,
+        "lane_bound": 7268,
+        "lane_bound_33": 7488,
+        "score_bound": 33337,
+        "score_within_limit": false,
+        "model": "ee551d218081525c82683b8722ecf44c445fe7284b06dcf5a158e69c3c19fbf5",
+        "raw": "455e06c9171fc0ee372d773bcf1c6cc54c98cbbbe9769cb8e3acdacb99f6156a",
+        "k90t8_bound": 33337,
+        "raw_by_phase": [
+          22842,
+          11550,
+          12692,
+          13800,
+          16400,
+          16881,
+          18209,
+          21837
+        ],
+        "k90t8_by_phase": [
+          22842,
+          11550,
+          12692,
+          12804,
+          15251,
+          15789,
+          17126,
+          20770
+        ],
+        "rice_bytes": 51847,
+        "packed_bytes": 55639,
+        "bits_per_weight": 5.8704,
+        "header": "bebbe15db64537cdcf0238f1619c276b0767433947525f59394459616ba9f036",
+        "phase_bound": 22842
+      },
+      "gate": {
+        "gate": "W96_s2-host",
+        "identical": true,
+        "searches": 199,
+        "first_difference": null,
+        "reference": "4f21c34afed904f5cde657b9819136011f14dd3ad065ebaac769363a2985a7fc",
+        "uci": "b1f9a14b6dd8b48bf9f94a7efc370efb7cfe7c1dd0d9ecb65e0c933e21721c56",
+        "bytes": 540880,
+        "tables": "6acc3380b6b86a11f2cd5a15385cfa1795f1cdc3a25a7d5a7bed400a7dc94193"
+      },
+      "validation": {
+        "Float": 0.003551,
+        "8-bit LUT": 0.003594
+      },
+      "log": "b5b15f845565dea955d3e7cc424f9bdb8c87a8a54b7fca513c1ec034a7843693"
+    }
+  }
+}

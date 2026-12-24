@@ -1,0 +1,54 @@
+{
+  "80": {
+    "width": 80,
+    "active": 64,
+    "disk": "f474fc9093063ed82c8869ef184737501c0d933d1801141598315cc71a3aad45",
+    "free": 19456,
+    "bank": {
+      "reach": [
+        2,
+        2,
+        1,
+        0,
+        0,
+        1
+      ],
+      "vectors": 1188,
+      "bytes": 248816
+    },
+    "resource": 137593,
+    "network": 37985,
+    "payload": 34737,
+    "payload_allowance": 54193,
+    "tt": 2097152,
+    "heap": 179630,
+    "accelerators": 3,
+    "special": 17
+  },
+  "96": {
+    "width": 96,
+    "active": 64,
+    "disk": "5b495c807845dda5eca8f154d1fb939d5ceaff3d75770307166d6d413c457394",
+    "free": 16384,
+    "bank": {
+      "reach": [
+        2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "vectors": 572,
+      "bytes": 168560
+    },
+    "resource": 140560,
+    "network": 40313,
+    "payload": 36521,
+    "payload_allowance": 52905,
+    "tt": 2097152,
+    "heap": 162440,
+    "accelerators": 3,
+    "special": 17
+  }
+}

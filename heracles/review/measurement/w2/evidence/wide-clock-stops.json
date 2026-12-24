@@ -1,0 +1,15 @@
+{
+  "turns": [
+    34797,
+    34782
+  ],
+  "ledger": "7192d92bde7718d24f9a4051075bece90b14c1b5b2b0275ace309e1fa6e2f96e",
+  "disks": [
+    "a1d3e5497be7bff50d32764d8ed96f56bcaf7656034b63e58703c7adff3e00c7",
+    "25100c73a2622ebc5126fb10f2bc62b82bdc86cd647e388d86740ebe04068650"
+  ],
+  "probes": [
+    "4eef54fe48cf7cbd62d3819c8645239edf12dcd2378118d279be4dd4475675f9",
+    "cba74da4fbc3f6184865cbe98132aff29bb5303a1c487257a534d3f570afef6b"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "test": "H64",
+  "base": "I1",
+  "nodes": 98304,
+  "lines": [
+    20000,
+    20768
+  ],
+  "pairs": 768,
+  "wdl": [
+    556,
+    610,
+    370
+  ],
+  "penta": [
+    42,
+    154,
+    248,
+    224,
+    100
+  ],
+  "reasons": {
+    "tb": 394,
+    "draw-claim": 176,
+    "adj-draw": 263,
+    "resign": 646,
+    "mate": 51,
+    "cap": 4,
+    "draw-rule": 2
+  },
+  "plies": 181744,
+  "score": 0.56055,
+  "elo": 42.28,
+  "ci95": [
+    28.83,
+    55.86
+  ],
+  "book": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf",
+  "engines": {
+    "W64_s2-loop": "e6199b5e88fdd4c0caed004c03b44a32ef966c98d4fef2232f3c674e87448a63",
+    "integrated": "037948d0bc6a93f93862f94f0bca6b8eba2e18f1b0bdd5ca99261208ddae77e2"
+  },
+  "match": "52a6a291fbc405fad03fb2be68f54eeddd14695974a72452d84ef14c2ad27186",
+  "pair": "6e50aaa31bae97cb32dc4edceb6f5c1f29a8b2bdd1d6fca9177c291a423841cb",
+  "design": [
+    "H64",
+    "I1",
+    98304,
+    20000,
+    20768
+  ],
+  "seats": [
+    [
+      "W64_s2-loop"
+    ],
+    [
+      "integrated"
+    ]
+  ],
+  "ledger": "7bfa4dcb43a0ada397b85042b411926755a09f0ff0150dd4982c3ec8e1ab606d"
+}

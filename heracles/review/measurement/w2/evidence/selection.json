@@ -1,0 +1,27 @@
+{
+  "estimates": {
+    "80": {
+      "price": 10.73,
+      "step_price": 10.73,
+      "step_gain": 23.96,
+      "direct": 23.96,
+      "ci95": [
+        12.68,
+        35.29
+      ],
+      "net": 13.23
+    },
+    "96": {
+      "price": 21.09,
+      "step_price": 10.35,
+      "step_gain": 26.0,
+      "direct": 53.0,
+      "ci95": [
+        41.92,
+        64.19
+      ],
+      "net": 31.91
+    }
+  },
+  "selected": "W96_s2-loop"
+}

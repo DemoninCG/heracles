@@ -1,0 +1,23 @@
+{
+  "estimates": {
+    "112": {
+      "step_gain": 12.39,
+      "step_price": 9.71,
+      "established": false,
+      "direct": 63.29,
+      "price": 30.8,
+      "net": 32.49,
+      "qualified": true
+    },
+    "128": {
+      "step_gain": 4.24,
+      "step_price": 16.21,
+      "established": false,
+      "direct": 77.43,
+      "price": 47.01,
+      "net": 30.42,
+      "qualified": false
+    }
+  },
+  "selected": "W112_s2-loop"
+}

@@ -1,0 +1,141 @@
+{
+  "trainer": "c69397a2e4907a7b0eb0580a05e44a10b571db5af42f32fa36befe7528957250",
+  "exporter": "4c443861c3b30837ff2d1a3ecfc91cdda77692d67368d81d77ea60ea4de2b7d0",
+  "data": [
+    "Loaded base /home/corban/heracles_review_work/qq/base_E.epd: 1403357 positions",
+    "Loaded extra /home/corban/heracles_review_work/qq/targeted_E.epd (w=1.00): +695620 -> 2098977 total",
+    "Loaded extra /home/corban/heracles_review_work/qq/main_E.epd (w=1.00): +3471992 -> 5570969 total",
+    "Loaded extra /home/corban/heracles-tune-data/sf/big_avg_part00.epd (w=1.00): +5003577 -> 10574546 total",
+    "Loaded extra /home/corban/heracles-tune-data/sf/big_avg_part01.epd (w=1.00): +5057175 -> 15631721 total",
+    "Loaded extra /home/corban/heracles-tune-data/sf/big_avg_part02.epd (w=1.00): +5099784 -> 20731505 total",
+    "Loaded 20731505 positions (train=19694929, val=1036576)"
+  ],
+  "inputs": {
+    "base_E.epd": "ae7f86f97627d552d8fdeaf4d0b5ec6dc7cd9bfc65e418cd0cf4f39c08f4d14c",
+    "targeted_E.epd": "38aaa229796052b58413204c2a4f89d0e17107a9eea9ec8a46c64cdee8c46fff",
+    "main_E.epd": "dffc0ec3f053b68b8619db81e4b1612b2a4b5849b7f298ae1d659e37983f5878",
+    "big_avg_part00.epd": "ff3070de5829cfc11001545aab7ea1c95d30cdf64008e0fa087d56d9318d8cbd",
+    "big_avg_part01.epd": "4cf177c49683a66cbdaddebed4dd55942b164b0c883888ed83feb3ad0cfd0cd5",
+    "big_avg_part02.epd": "e34cb5c1d4be47fe12857a760fcd3d71ed43f870556e905c63f98e62e6c568e6"
+  },
+  "players": {
+    "W128_s1-host": {
+      "net": {
+        "H": 128,
+        "levels": 256,
+        "l0_bytes": 82244,
+        "l0_bits_per_weight": 6.984,
+        "net_bytes": 87396,
+        "lane_bound": 7270,
+        "lane_bound_33": 7490,
+        "score_bound": 34457,
+        "score_within_limit": false,
+        "model": "cf216ee65b1f7bb81df48599ce92697ec0525d7699288d84c0b200eb1b390774",
+        "raw": "dfed144b57847d8f5257df8bc93de729477a7f84f9d5c7873126766024af24b9",
+        "k90t8_bound": 34457,
+        "raw_by_phase": [
+          21753,
+          13767,
+          16707,
+          16271,
+          18648,
+          19302,
+          21361,
+          24394
+        ],
+        "k90t8_by_phase": [
+          21753,
+          13767,
+          16707,
+          15029,
+          17274,
+          17969,
+          19962,
+          23071
+        ],
+        "pawn_bound": 21753,
+        "uncoupled_pawn": 23962,
+        "median_rice_bytes": 71536,
+        "rice_bytes": 71036,
+        "packed_bytes": 75916,
+        "bits_per_weight": 6.0323,
+        "header": "83807488cfa4ba0a2b5fda645cb65ec17d0fb8161ce547ec9d7e93ef85c30405",
+        "phase_bound": 23071
+      },
+      "gate": {
+        "gate": "W128_s1-host",
+        "identical": true,
+        "searches": 199,
+        "first_difference": null,
+        "reference": "05f1249ee63e259f3144c189959de60892c148d35d33ed636935730575032900",
+        "uci": "e8aeeadb4468cce548d90e1795bc5b875b6cf409fe02d5856f5167cb6d01694d",
+        "bytes": 721168,
+        "tables": "dfe5587e1e788f78576aa1f40f243d9481b09bd8660e107086574e86a3c97a7f"
+      },
+      "validation": {
+        "Float": 0.003382,
+        "8-bit LUT": 0.003417
+      },
+      "log": "f4b87838ba936d7f5bae9955c07b7fa71dc9f572d7aabcdd76de7bf3e29365ce"
+    },
+    "W128_s2-host": {
+      "net": {
+        "H": 128,
+        "levels": 256,
+        "l0_bytes": 82009,
+        "l0_bits_per_weight": 6.964,
+        "net_bytes": 87160,
+        "lane_bound": 7279,
+        "lane_bound_33": 7499,
+        "score_bound": 33305,
+        "score_within_limit": false,
+        "model": "3361b66169b17f6a60fd263c8e5e18234a2083b5e21d94c556150836adc1567b",
+        "raw": "13f704ff5235c30ea99a190f4a25a289aa9564f70ba4d200b88692f7db967670",
+        "k90t8_bound": 33305,
+        "raw_by_phase": [
+          21566,
+          13093,
+          15429,
+          16232,
+          19129,
+          19905,
+          20604,
+          25228
+        ],
+        "k90t8_by_phase": [
+          21566,
+          13093,
+          15429,
+          14995,
+          17707,
+          18512,
+          19282,
+          23822
+        ],
+        "pawn_bound": 21566,
+        "uncoupled_pawn": 22810,
+        "median_rice_bytes": 71825,
+        "rice_bytes": 71328,
+        "packed_bytes": 76208,
+        "bits_per_weight": 6.0571,
+        "header": "eae74968132916498cd7e759741be549308945eb326337e9fd90f22ca6636eae",
+        "phase_bound": 23822
+      },
+      "gate": {
+        "gate": "W128_s2-host",
+        "identical": true,
+        "searches": 199,
+        "first_difference": null,
+        "reference": "df5eaa375911735873802bc86483cc2b8a404adfa62102f3dad91f6fcf824a1d",
+        "uci": "b7561b3795c77adce26c50d07a6274ec0a26f19ff5fc9f5a545f8ce9c3db42c2",
+        "bytes": 721168,
+        "tables": "bb5ec34ec5d1cb54f6ee4d302e26dea9ae2fb7a8d07ddf53feac739ffbd85481"
+      },
+      "validation": {
+        "Float": 0.00339,
+        "8-bit LUT": 0.003423
+      },
+      "log": "bfcdd462c87933c917a4b70e9ffc909312b158aa6638951b192ca902b6d1d4ab"
+    }
+  }
+}

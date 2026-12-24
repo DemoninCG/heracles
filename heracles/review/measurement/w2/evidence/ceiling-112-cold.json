@@ -1,0 +1,102 @@
+{
+  "name": "ceiling-112-cold",
+  "net": {
+    "H": 112,
+    "duplicate": [
+      0,
+      6,
+      12,
+      18,
+      24,
+      30,
+      36,
+      42,
+      48,
+      54,
+      60,
+      66,
+      72,
+      78,
+      84,
+      90
+    ],
+    "rice_bytes": 60584,
+    "packed_bytes": 64920,
+    "header": "3a9101e4ae72c16091e1d56ebbdd03290c115bf07836fdf1d7ca39c84be29e28"
+  },
+  "resource": 155562,
+  "limit": 157184,
+  "headroom": 1622,
+  "disk": "f641b211a9cdeb811a40ac21002f2d895389efdb8217660748e0351c9f78a695",
+  "free": 1536,
+  "tt": 2097152,
+  "heap": 221496,
+  "accelerators": 1,
+  "special": 17,
+  "startup_ticks": 2160,
+  "gate": {
+    "tables": "63d85440f9bb3abb1a2a36c1eed4ebe87a8773d4dea89713f300a78f5a92fb3f",
+    "bytes": 631024
+  },
+  "screen": "51e3749434d1ce133bcee38899ae2668156075704e47d9f28690644e08fb57e4",
+  "jit": {
+    "mode": "jit",
+    "flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32",
+      "-DMEMDIAG"
+    ],
+    "disk": "f641b211a9cdeb811a40ac21002f2d895389efdb8217660748e0351c9f78a695",
+    "free": 1536,
+    "application": "1b2d5c27cefbb605a696a4b75c4f0df19a055a82e2f16624ba8d5c76c95a3af8",
+    "host": "8b060bc303cef3ca8939432d9c1c2663941b708ac02798461aa839c93f4e0961",
+    "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+    "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "suites": {
+      "ordinary": {
+        "searches": 56,
+        "nodes": 5734400,
+        "trace": "183ed4ba32150c2c8cde0abd87c187ec5a8660795b34d3540d94634ed911ff8f",
+        "ticks": 864402
+      },
+      "late": {
+        "searches": 96,
+        "nodes": 8567801,
+        "trace": "b875a03cf1ce4f6c18b35622d2193a9cfcd3fdca50e98c0c0fd9276f8cf546d3",
+        "ticks": 1126445
+      },
+      "second": {
+        "searches": 96,
+        "nodes": 6167117,
+        "trace": "622bde0d313200c712c09eb0de4faf26edb6a179a5ad7306ef04b7ac58497685",
+        "ticks": 931986
+      },
+      "special-64": {
+        "searches": 17,
+        "nodes": 1086,
+        "trace": "1cf01b560b5d6f4cf690b4e3b397e0ac52af847e7e9eb3202f6ed005505f61b0",
+        "ticks": 158
+      },
+      "special-1024": {
+        "searches": 17,
+        "nodes": 16446,
+        "trace": "3061bac50e1a374843f641f4c282b5f6cd7b9f1598d3ef74f6cab4fb7e9be532",
+        "ticks": 1589
+      },
+      "special-16384": {
+        "searches": 17,
+        "nodes": 233232,
+        "trace": "51c7318674f3ddc48b63cdd96c797fc29064a44cb83ec7ca34ac22809ee654a3",
+        "ticks": 26946
+      }
+    },
+    "tt_bytes": 2097152
+  },
+  "total": {
+    "ticks": 2922833,
+    "nodes": 20469318
+  },
+  "overhead_pct": 5.819,
+  "price": 11.5
+}

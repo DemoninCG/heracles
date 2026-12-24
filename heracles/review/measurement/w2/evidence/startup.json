@@ -1,0 +1,56 @@
+{
+  "driver": "0154e575b95e72c82453bec42500b3383ac75cab3d1d5715f5defb8b91232f7f",
+  "limit": 2400,
+  "disks": {
+    "integrated": {
+      "disk": "6f4008af9aa93f01735254b25533a17c81c99430ffc17b4c92df67f1738ac963",
+      "jit": 1560,
+      "interp": 1560
+    },
+    "W64_s2-unroll": {
+      "disk": "25100c73a2622ebc5126fb10f2bc62b82bdc86cd647e388d86740ebe04068650",
+      "jit": 1560,
+      "interp": 1560
+    },
+    "W80_s2-loop": {
+      "disk": "ec47b83cba01071eee87aa543c704c8e336d02e0e89799755d85baa1b919ba86",
+      "jit": 2280,
+      "interp": 2280
+    },
+    "startup-96/W96_s1-loop": {
+      "disk": "918a7a98fcabaa3ae44b3a09c32cc67453b0a40610b9b82c5c2ec50c454dab4d",
+      "jit": 2520,
+      "interp": 2520
+    },
+    "W96_s1-loop": {
+      "disk": "a9a7c02851e308012ecfee64cab32bbcd3893fd86650a590c4c01a8032285bcb",
+      "jit": 2040,
+      "interp": 2040
+    },
+    "W96_s1-loop-mem": {
+      "disk": "c7c99b81abc702735db6b0d043d09c86d158860f9c0a73d2172144c3ebce77dc",
+      "jit": 2040,
+      "interp": 2040
+    },
+    "W96_s2-loop": {
+      "disk": "a1d3e5497be7bff50d32764d8ed96f56bcaf7656034b63e58703c7adff3e00c7",
+      "jit": 2040,
+      "interp": 2040
+    },
+    "W96_s2-loop-mem": {
+      "disk": "e3778937f6d034e655b133449acea959e9b496ce8c8af87c631f67ae98440411",
+      "jit": 2040,
+      "interp": 2040
+    },
+    "W112_s2-loop": {
+      "disk": "c4376bd24fb7ea53dc98060c6f68445cc7861a59d0a79e5e5ddf0bfd192eb0e4",
+      "jit": 2160,
+      "interp": 2160
+    },
+    "W128_s2-loop": {
+      "disk": "b7d6dc0215b4dd590dc613ac9dfc01fd16126b471abe9eb2851f55c561c2697c",
+      "jit": 2280,
+      "interp": 2280
+    }
+  }
+}

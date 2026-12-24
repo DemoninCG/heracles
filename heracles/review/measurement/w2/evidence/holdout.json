@@ -1,0 +1,52 @@
+{
+  "trainer_source": "2e45b659619416cee00cdce0c1fd76013f2758d2be2e7f8a9ed95303a9c7eb9b",
+  "evaluator": "b218ac71c2322bb04878f1a610e2bb4a745e4a88354c63e196cf6b7cdcd1f622",
+  "deck": "664089ffe929f60758848276b02cca72ff99fa3c28483f7e57f147782defd855",
+  "positions": 1036576,
+  "control": {
+    "Float": 0.003551,
+    "8-bit LUT": 0.003594
+  },
+  "players": {
+    "W64_s1-host": {
+      "mse": 0.003969972571,
+      "header": "e27dafd500f322341750863f21e467b5b7b304fee06a9dde617eca782732a5b9"
+    },
+    "W64_s2-loop": {
+      "mse": 0.003947618572,
+      "header": "a3ea11bb9079016be3dad1dd9645de735f733881bc101c41eb536e4fc0de3746"
+    },
+    "W80_s1-host": {
+      "mse": 0.003805281954,
+      "header": "81b580195bcecbe2e0d3d3753345307348d195f8a43deb385d41ba6b2c6d9ded"
+    },
+    "W80_s2-host": {
+      "mse": 0.003824774743,
+      "header": "90455024dc5652295bccea8791ad25ba64e3a6166883687c3ad516fbcb97626c"
+    },
+    "W96_s1-host": {
+      "mse": 0.003664788148,
+      "header": "afb446dfc16676c6c04cafd694f9715f83b71b36f7ae82d8a03a011287f64c67"
+    },
+    "W96_s2-host": {
+      "mse": 0.003690436246,
+      "header": "bebbe15db64537cdcf0238f1619c276b0767433947525f59394459616ba9f036"
+    },
+    "W112_s1-host": {
+      "mse": 0.003566470376,
+      "header": "a7a8f6583dc9677d7195517e17838a66246100b5d5d1fce18a6f094e307ae5b3"
+    },
+    "W112_s2-host": {
+      "mse": 0.003581617696,
+      "header": "8e548cc42b1c6b6d065ec7a41c943676aaab953e543c1849270a602ca3e5ac67"
+    },
+    "W128_s1-host": {
+      "mse": 0.003506427977,
+      "header": "83807488cfa4ba0a2b5fda645cb65ec17d0fb8161ce547ec9d7e93ef85c30405"
+    },
+    "W128_s2-host": {
+      "mse": 0.003506154706,
+      "header": "eae74968132916498cd7e759741be549308945eb326337e9fd90f22ca6636eae"
+    }
+  }
+}

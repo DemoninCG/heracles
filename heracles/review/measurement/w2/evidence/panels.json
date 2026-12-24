@@ -1,0 +1,95 @@
+{
+  "book": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf",
+  "decks": {
+    "transfer": {
+      "lines": [
+        20000,
+        20768
+      ],
+      "unique": 768,
+      "shared": {},
+      "sha256": "3256e646d952b945a4923cc66c033a1d8ae7080f2ed0d9281ca75ec8df9f11c9"
+    },
+    "screen": {
+      "lines": [
+        21000,
+        21512
+      ],
+      "unique": 512,
+      "shared": {},
+      "sha256": "cd77e58133497e9ae267516b3337faff51a6d2e4a579b160090e8d1790e4d881"
+    },
+    "confirm": {
+      "lines": [
+        22000,
+        23024
+      ],
+      "unique": 1024,
+      "shared": {},
+      "sha256": "56db10ea061bab16cec565d9c57ee2dd7f09aee41cdcfa76ec5e8baa0867f8f7"
+    },
+    "w112": {
+      "lines": [
+        29600,
+        30624
+      ],
+      "unique": 1024,
+      "shared": {},
+      "sha256": "5266d16e528a35a8d296d2585c141b88179da54a6ad2414469e168ddf44497c8"
+    },
+    "w128": {
+      "lines": [
+        31000,
+        32024
+      ],
+      "unique": 1024,
+      "shared": {},
+      "sha256": "68970b9594a12049afd13a3fa03276c1db821f373ba45c631b55ee4a2ee34bb0"
+    },
+    "clock": {
+      "lines": [
+        28256,
+        28512
+      ],
+      "unique": 256,
+      "shared": {},
+      "sha256": "9cbc27b4b2b9dda699552f6043130343e5ad237ec5a0d3f14911e058e9bd315e"
+    },
+    "wider": {
+      "lines": [
+        28512,
+        28768
+      ],
+      "unique": 256,
+      "shared": {},
+      "sha256": "2c6d856203614e458f7b131f307944dd44b5f227409c548ab0bc7a1eaaf2d93c"
+    },
+    "R3": {
+      "lines": [
+        28000,
+        28256
+      ],
+      "unique": 256,
+      "shared": {},
+      "sha256": "c577748b49b5117223a2bde6ac0007b8575a05ed312db822c881f4cd66479b5d"
+    },
+    "W1": {
+      "lines": [
+        10000,
+        16000
+      ],
+      "unique": 6000,
+      "shared": {},
+      "sha256": "af1a715bc615f14cf456603fe259a62d765c6e3ba8ef5686837129f8ccc41965"
+    },
+    "extension": {
+      "lines": [
+        33000,
+        34200
+      ],
+      "unique": 1200,
+      "shared": {},
+      "sha256": "d5634ec3d4be32f27882e15a9de458885cfa7b4b57e50ffa8e116bd0a4bddcef"
+    }
+  }
+}
