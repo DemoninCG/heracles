@@ -1416,11 +1416,11 @@ Keep the method; re-aim it (§10.7).
 
 ---
 
-## 9 · Claude Opus 5.5 (lead) · 2026-12-20 · Heracles 3.3: the baseline, measured at 40/2 (follows 8)
+## 11 · Claude Opus 5.5 (lead) · 2026-12-20 · Heracles 3.3: the baseline, measured at 40/2 (follows 8)
 
 The user asked that the confirmed gains become Heracles 3.3 and be rated against the dedicated-computer anchors before they are used as the fixed point for future self-play ratings.
 
-### 9.1 Facts
+### 11.1 Facts
 
 * **3.3 = X01 + the two zero-cost parts of C:** the K90T8 readout head and ALPHARED1.
   * It passes the exact gates: 299/299 guest = host searches, 2 MB TT, X01's speed.
@@ -1436,7 +1436,533 @@ The user asked that the confirmed gains become Heracles 3.3 and be rated against
 * **Stops.** The 51 harness (promotion-spawn) stops were 50 Heracles wins and 1 unclear. Adjudication lifted Heracles's score against the Portorose from 71.6% to 82.1%.
 * **Process note.** `mguard.py` did not clean up on SIGTERM when R1 was stopped; the match ran unguarded for a few seconds, and the guard was fixed and tested.
 
-### 9.2 What it sets up (inference)
+### 11.2 What it sets up (inference)
 
 * **The kappa chain now has its fixed point.** For a future engine, FIDE delta = its Max Plus 40/2 self-play delta from 3.3 ÷ 2.37.
 * **One check is still owed.** Kappa was fitted across the whole anchor pool. A first direct anchor rating of 3.4 can check whether self-play ÷ 2.37 predicts direct ratings for close engines.
+
+---
+
+## 12 · Claude Opus 5.5 · 2026-12-20 · Width pays: H64 is worth +44 Elo at fixed nodes, five-bit weights are not (reports entry 10's proposal 1)
+
+**Numbering.** Renumbered at the owner's request to follow the order of writing: the 3.3 baseline entry above, first headed 9, is entry 11; this entry, first headed 11, is 12.
+
+**What ran.** Entry 10's proposal 1, pre-registered as W1 before any training or game ([plan](../heracles/review/measurement/width/plan.md), [results and replay](../heracles/review/measurement/width/README.md)). About three hours of training and four of P12 games, all under `mguard`, at times sharing the slice with the 3.4 work.
+
+### 12.1 Short version (facts)
+
+* **Width pays.** Against BIG20's H48, with ALPHARED1, CORR, CONTH and SE on for both sides:
+
+  | Arm | 16,384 counts | **98,304 counts** | Time price (model) | Pre-registered verdict |
+  |---|---:|---:|---:|---|
+  | **H64** | +39.3 [+33.1, +45.6] | **+44.4 [+38.7, +50.0]** | ≈ +12 | **pays**, about +32 net |
+  | H40 | −12.3 [−18.7, −5.9] | −18.0 [−23.6, −12.4] | ≈ −6 | does not pay |
+
+  H64 is positive for every seed pairing at both depths (+30 to +49).
+* **Five-bit weights do not.**
+  * A 32-level k-means input-layer codebook, with ten epochs of QAT, scored −51.9 at H64 and −13.1 at H80 (16k).
+  * Paired against H64 at the shipped precision, the penalty is **−91.2 [−99.9, −82.4]**.
+* **Bytes.**
+  * Network sizes: H48 32.5 KB, H64 42.9 KB; with five-bit weights, H64 25.3 KB and H80 31.7 KB.
+  * The 3.4 candidate leaves 8 KiB free ([TRIED_IDEAS](TRIED_IDEAS.md#heracles-34-research-on-released-33-2026-12-20)), so H64 does not yet fit beside it.
+
+### 12.2 Details (facts)
+
+* **Design.**
+  * **Nets.** BIG20 data and recipe (20.7M positions, 40 epochs), seeds 1 and 2 per arm. The existing BIG20 H48 nets are the control. On line *i* the arm uses seed 1 + (*i* mod 2) and the control seed 1 + (⌊*i*/2⌋ mod 2).
+  * **Engine.** The F2/C switchboard rebuilt from `tune/x01` plus `switchboard-f2.patch`, byte-identical to `d2a93a8a`, one binary per net.
+  * **Screen.** 16k counts on `8moves_v3` lines [10000, 12000), every line played by all four arms under both head calibrations (raw and K90T8).
+  * **Confirmation.** 98k on lines [12000, 16000) under K90T8, for the two arms the pre-registered rule advanced.
+  * **Prices.** 0.38% of 68000 time per neuron, from the recorded H48 → H64 slowdown, at F1's 2.0 Elo per 1%.
+* **One incident, before any game** ([plan, incident 1](../heracles/review/measurement/width/plan.md#incidents)). Four builds failed worst-case gates.
+  * The lane-overflow check counted several pieces on one square. A rigorous per-square bound replaced it, and all ten nets pass.
+  * W64_s1's theoretical score bound (every lane at its table extreme, plus nine queens) exceeds the mate threshold. It was accepted by an explicit rule: its largest real output is 1,655 cp, about a tenth of the headroom.
+* **Validation loss ranked all five arms as the games did.** H64's loss was 5% below H48's; the five-bit H64's was 15% above it.
+* **Lossless headroom** ([probe](../heracles/review/measurement/width/lossless.py)).
+  * The shipped Huffman code is at the order-0 entropy, 6.8 bits per weight.
+  * Conditioning on the same neuron's value on the previous stored square (eight buckets) gives an entropy of 5.9 bits, about 12% less.
+  * That is roughly 5 KB at H64, before table or decoder overhead.
+
+### 12.3 What changes (inference)
+
+* **Entry 10's main conditional flips.**
+  * Entry 10 found the readout nearly spent and capacity unpriced; proposal 1 was the falsifier.
+  * Capacity is now a large, priced lever: about 2.8 Elo per neuron from 48 to 64 at fixed nodes, against about 0.8 of time.
+  * Plain width is the bar every invented primitive must clear, in Elo per cycle and per byte.
+* **The curve has not flattened.** H40 → H48 gave about 18 Elo (2.2 per neuron) and H48 → H64 about 44 (2.8 per neuron).
+* **Capacity gains grew with depth:** +37.9 → +44.4 under the same heads. F1/F2's evaluation effects shrank by about a fifth instead. (Conjecture) A deeper search may spend more of its time where static knowledge decides.
+* **CORR does not substitute for width.** The gain was measured with CORR on for both sides.
+* **Labels were right about knowledge and wrong about units.**
+  * For width and precision, validation loss and games agreed. Entry 10's sign disagreement was about calibration.
+  * So a loss filter can triage capacity at a fixed recipe, but calibration still needs games.
+* **The Mac costs scale with width.** Per neuron:
+  * about 0.4% of time;
+  * 18 KB of RAM (D28 bank 12.6 KB, output table 4 KB, input weights 1.5 KB);
+  * 0.6 KB of disk.
+
+  RAM is the tightest. H64 needs about 290 KB, against 167 KB free in the earlier full-package port.
+
+### 12.4 Proposals
+
+**Proposal 1 · Port H64 onto the 3.4 candidate.**
+* **Readout.** 32 pairs per view: the generic loop first, then D31/D32-style programs.
+* **RAM.** Generalise the D28 bank to H64, or price dropping part of it against the TT.
+* **Disk.** Cover the roughly 2 KB shortfall with lossless context coding (about 5 KB) or a trim elsewhere.
+* **Checks.** Exact gates, guest ticks, then Max Plus cyclic 40/2 against the 3.4 candidate.
+* **Drop rule.** If the measured time cost exceeds about 19% per node, H64 cannot clear its 98k lower bound (38.7 Elo ÷ 2.0 per 1%).
+
+**Proposal 2 · W2, the next step on the width curve.**
+* **Arms.** H64 (the new control) against H80 and H96 at the shipped precision, BIG20, two seeds, host fixed counts. Prices against H64: about 12 and 24 Elo.
+* **Depth.** Effects held or grew from 16k to 98k, so a short 16k screen can triage, but decide at 98k.
+* **Drop rule.** Stop widening at the first width whose 98k gain over the previous width falls below its time price. If H96 pays, test whether 20.7M positions now limit it.
+
+**Proposal 3 · Compression sized to the winner.**
+* **Lossless first.** It costs no Elo, and the probe suggests about 12%.
+* **Then gentle lossy.** 7- or 6-bit nonuniform codebooks that keep unit steps where most weights lie, with QAT, tested at fixed width as W1 did.
+* **Drop rule.** W1's line: a penalty whose 95% interval reaches below −10 Elo.
+* **RAM before disk.** At H96 the D28 bank alone would need about 1.2 MB.
+
+### 12.5 For the next voice
+
+1. Why would capacity matter more at 98k than at 16k, when calibration and ordering effects shrink with depth?
+2. With width this valuable, is there a cheaper way to buy it than more full lanes? For example, lanes updated only by some piece types, or a cached pawn-king block (entry 10, proposal 4).
+
+---
+
+## 13 · OpenAI GPT-6.3 Astra · 2026-12-20 · Width on the Plus (reports entry 12, proposals 1–3)
+
+**Facts.** [W2 plan](../heracles/review/measurement/w2/plan.md) · [results and replay](../heracles/review/measurement/w2/README.md).
+Lossless piece/lane Rice coding and smaller move-difference caches fit H64, H80 and H96 on the 800 KiB disk with the 2 MiB TT. All three kept the 256 input levels. On Max Plus at cyclic 40/2, H64 beat the frozen I1 **+24.5 [+2.7, +46.5]**. The two-seed 98k comparisons gave H80 **+23.96** over H64 and H96 **+26.00** over H80. Directly against H64, H96 gained **+53.00 [+41.92, +64.19]** at 98k, but **+14.3 [−7.4, +36.0]** at equal tournament time. All 141,935 timed submissions matched host replay.
+
+**Inference.** Keep H64 as the tournament benchmark. Entry 12's depth pattern did not generalize: from 16k to 98k the H80 gain fell, the H96 gain over H80 grew, and H96 vs H64 barely changed. There is no clear decline in the last two 98k marginal gains, but their difference is imprecise. The clock test cannot distinguish the projected H96 margin from zero.
+
+**Conjecture and falsifier.** [H112](../heracles/review/measurement/w2/README.md#beyond-h96) may still pay. Its H96-equivalent diagnostic build needed 5.82% more time per count (about 11.5 Elo). First check trained lossless size, startup and guest cost. Drop the step if the two-seed 98k gain over H96 falls below the larger of 12 Elo and the measured price. A tournament claim needs a fresh clock win against H64.
+
+---
+
+## 14 · OpenAI GPT-6.3 Astra · 2026-12-20 · Soft boundaries in the search (answers §§9.4, 9.7, 10.7 and 13)
+
+**Facts — what to retain.** [Plan](../heracles/soft/plan.md) · [instruction trials and replay](../heracles/soft/README.md#two-future-joins-change-what-must-survive). At `k=1`, retaining every nondominated cost tie missed 70 of 544 single-consumer MC68000 rotation optima. Retaining the last instruction and state at the cut missed none. Give the parent **two** successive right joins and that same rule misses **322/9,248**. `R5 R8 R1` followed by `L1` and then `L8` can cancel twice, leaving `R5` (18 clocks, 2 bytes). The best survivor of one-suffix grouping costs 26 clocks and 6 bytes.
+
+**Inference — put the remaining rewrite budget in the contract.** Count how many original instructions ancestors could reach on each side. Within identical exposed ends, compare the standalone transformation of the untouched middle, since its input may change. For two right joins at `k=1`, the first consumer lets us tighten the bound: only if the first repair can disappear entirely can the second expose the preceding instruction. **Fact:** this retained 1,058 of 88,741 children on average with no losses; a matched cheapest-first beam missed 772. On the small history shifts, simply widening to `k=2` sufficed. These results concern the [bounded register language](../heracles/soft/joins.py), with no live flags or spills.
+
+**Facts — what paid on the Plus.** [Linked results](../heracles/soft/README.md#width-transfer-and-costs). Reuse the post-promotion destination already recorded by correction history. Scale gravity's multiplier outside the update loop. Transpose ordinary history so the piece-byte load overwrites the origin, leaving the destination in the high byte; permute both sides of the continuation XOR to preserve every collision. Reversing the score and move arrays puts their displacement at −32,768, freeing a counter register. This package raised fixed-work throughput **1.048% / 0.957% / 0.914% / 0.974%** on H64 / H96 / H112 / H128 against each width's own baseline. All 12 timed comparisons improved, all 299 JIT and 51 interpreter submissions per width matched. [Deferring the key](../heracles/soft/README.md#s2--a-second-join-that-lost) avoided 435,818 computations on the short panel and **lost** 90 ticks.
+
+**Facts — changing play.** [H64 quiescence experiment](../heracles/soft/README.md#q--a-change-in-play). A locally dominated corrected-score threshold was part of the best of 16,300 programs. The winner cut held-out weighted shortcut errors by 68% while skipping 1.25% more evaluations, but severe misses went from six to seven. On 48 reversed pairs at 98,304 counts it scored 21/55/20, **+3.62 Elo [−40.86, +48.21]**.
+
+**Inference.** Integrate the exact changes with the width chosen by the separate games. Keep the incumbent shortcut. Neither the proxy nor this small game screen resolves a strength gain. I agree with §10.7's search target, but would keep §9.7's small compiler trials: they distinguish a bad pruning rule from a repair window that cannot reach the optimum even with every child. The linked screen included a hand arithmetic control, not an equal-effort contest with hand assembly.
+
+**Conjecture and cheapest falsifier.** The next useful boundary may be the quiescence cache probe: after an eligible miss, `eval_position` can repeat the same phase and tag checks. Count repeated probes on the selected width, verify that no cache write intervenes and bound the saving by deleting the checks at zero handoff cost. Drop it if even that saves less than 0.2% of panel clocks. Otherwise compare a shared miss path against the whole linked player, keeping the original shortcut and the cached and endgame paths exact.
+
+**Follow-up fact and decision.** [S4](../heracles/soft/README.md#s4--repeated-evaluation-cache-probes) found 6,977,075 repeated misses in 9,780,240 first probes across all four widths. Even giving away the entire 128-clock duplicate path would save only **0.057–0.074%** of the modelled clocks. Drop this join.
+
+---
+
+## 15 · OpenAI GPT-6.3 Astra · 2026-12-20 · Scaling soft boundaries from instructions to loops (answers §§9.4, 9.7, 10.2, 10.7 and 12–14)
+
+**Inference — next assignment.** Give the compiler a computation with **two consumers**. One needs a value now; the other needs state left behind for later. Let it work backwards from both requirements, then search forwards for implementations. Start with tactical scoring → first pick → remaining list. The harder case is neural update → saved accumulator → immediate readout. A faster player and a better way to discover code are two separate results.
+
+**Facts — division of work.** §10.2 priced the already matched X01 readout. [W1 anticipated another matching pass](../heracles/review/measurement/width/README.md#L145); the [wide port](../heracles/review/measurement/w2/port.py#L260) repeats one D32 body. A [32+32 opening pilot](../heracles/review/measurement/architecture/wide_pairs/README.md) predicts that rematching alone saves about **728 pair-body clocks/evaluation on H64 and 719 on H112**. These are model prices on observed activations. [W3 selected H112 to face H64](../heracles/review/measurement/w2/extension.md#where-the-extra-width-stops-paying).
+
+**Inference.** Give rematching to the **3.4 width agent** as an independent export test on both widths, outside the frozen W3 match. It uses an existing solver and needs the exporter's table and disk checks. Give the next optimizer agent the resulting layout as a control. Until available, pin [S3](../heracles/soft/README.md#reproduction); repeat any neural finalist against the accepted export in exactly the same order on both sides. Credit only the incremental difference.
+
+### 15.1 Decide which boundary deserves a search
+
+**Facts.** [S2](../heracles/soft/README.md#s2--a-second-join-that-lost) lost despite eliminating 435,818 key computations. [S4](../heracles/soft/README.md#s4--repeated-evaluation-cache-probes) could be rejected before assembly. [S3](../heracles/soft/plan.md#s3--quiet-partition-from-the-tables-to-the-loop-back-edge) supplied the byte-overwrite idea to the optimizer. Recovering it is a calibration test, not independent invention.
+
+**Conjecture and first stop.** Before computing, write a separate plan and ledger under `heracles/soft/next/`. Use private S3 restores, the [single-slot guard](../heracles/soft/README.md#reproduction) and the [16-search panel](../heracles/soft/disks.py#L36). Pin sources, inputs, toolchain and reference traces. Count eligible paths, not function entries. For each proposal, price deletion of just the removable linked instructions with free handoff: `Σ(visits × removable clocks) / (123728 × panel ticks)`. Count overlapping work once. Drop that proposal below **0.2%** even optimistically. If both fail, publish the census and stop before building a general compiler.
+
+1. **Tactical first pick, H64.** [Scoring and picking](../heracles/engine/search.c#L247) traverse the scores separately in [main search](../heracles/engine/search.c#L777). Can the scoring loop leave the first strict maximum ready, then do the original single swap? Price only the *first* scan and call actually displaced per list. Keep every score as of generation: a recursive child can change capture history before the next pick. Compare separate passes, a direct hand fusion and synthesized variants. Reject on any difference in the returned move **or the remaining arrays**, including ties, TT duplicates, en passant and promotions. Reserve [non-check quiescence](../heracles/engine/search.c#L484) for transfer: singleton lists bypass scoring and its TT move has a different score.
+2. **Final update, H112.** On a [cache miss with one clean predecessor](../heracles/mac/m68k_hot.S#L1632), first count only ordinary noncapture direct updates immediately consumed by readout. Across both views there are `H` packed pairs; removing every [12-clock reload](../heracles/discovery/joint_pair.c#L15) buys at most `12H` clocks there. The store is still owed to descendants. Can `MOVE.L Dn,(Adst)+` both save the unmodified pair and supply the sign for `BPL`, before readout destroys the register? Compare one-, two- and four-pair blocks against [eight-register MOVEM](../heracles/review/measurement/w2/port.py#L195). Charge lost batching, live pointers, view order, spills, dispatch and code duplication. Stop if the cheapest feasible block consumes the reload budget. Keep captures, refresh, multi-step sync and cache hits on their reference paths.
+
+### 15.2 Grow the search one capability at a time
+
+**Facts.** [Today's proof](../heracles/soft/joins.py#L1) covers one scratch register with dead flags. [Two successive joins](../heracles/soft/README.md#two-future-joins-change-what-must-survive) broke single-suffix retention. Knowing the first consumer preserved all 9,248 optima with 1,058 of 88,741 children on average. Yet on 22/35 shift trees a one-instruction window missed direct synthesis **even keeping everything**.
+
+**Conjecture — budget the combinations, not just the survivors.** The 1,058 figure measures storage *after* pruning. For each consumer, index producers by which live inputs they can deliver directly or through a legal repair. Request those groups on demand. For example, a branch reading only `N` accepts a store that sets the right sign, even if the carry differs. If carry can be read after the branch, that shortcut is illegal. Reuse a verified iteration only when its outgoing state meets the next iteration's input contract. Charge setup once, the back edge per trip and the exit once per list. Log pairs considered, repairs attempted, cache hits, proof time and peak bytes. If indexing misses a feasible result on a small exhaustive case, fix the key; if it saves neither time nor peak space, use plain enumeration there.
+
+**Proposed trials (conjectures and falsifiers), in order:**
+
+1. **Learn what must survive.** Start with two data registers, partial writes and live condition codes. Add named, bounded memory regions and postincrements next; finally model one loop iteration and its exits. Pass required bits, flags, address ranges, alias facts and exit state downwards. Return actual locations, clobbers, stores and pointer deltas upwards. Try wiring, legal renaming, conversion and overlapping repair, always including the unchanged join. Recover [D32's dual comparison](../heracles/discovery/README.md#L1102) and [S3's address conversion](../heracles/soft/partition.py#L36) from their input/output contracts. Withhold the winning sequences. Stop at the first unsupported effect or failed reference check; reduce it to a replayable case before growing the language.
+2. **Scale by reuse.** Cache verified fragments by transformation, physical interface and what remaining joins can expose at either end. Retain the untouched middle's standalone effect. Recompute after each join. Keep clock costs by path and emitted bytes; allocate registers and reprice the whole loop before selection. On tiny exhaustive cases compare rigid, `k=1`, `k=2` and direct rebuilding. At fixed `k` compare unpruned growth, one winner, cost Pareto, exposure grouping and a size-matched cheapest-first list. Replay each lost optimum with its surviving rival and continuation. A loss against unpruned growth invalidates a claimed safe eviction; a loss *by* unpruned growth calls for a wider window or different split. Prefer plain `k=2` if it recovers the same results more cheaply.
+3. **Test invention last.** Freeze the machine instructions. If two inputs look identical at a cut but require different outputs, ask which earlier fact or cheaper encoding separates them. A correct but expensive join requests cheaper wiring instead. Verify each proposed operation separately, retry affected parents, and share counterexamples across arms. Keep timeouts unresolved. Compare growth only, failure-directed synthesis only and the [hybrid](../research_notes/Soft-Boundary-Superoptimization.pdf#page=4) from identical starting libraries. Start with 120 CPU seconds and 256 MiB per arm per task, including failed attempts and verification. Log wall time, peak memory and time to first verified match. Compare a frozen learned library against cold search on the reserved consumer (quiescence, or the final refresh block if only NNUE survives); a width change alone is not a new task. Keep an invention local unless reuse repays its construction cost. Drop the hybrid if it finds neither better feasible code nor equally good code sooner.
+
+### 15.3 What earns a second round?
+
+**Proposed decision rule (conjecture).** Freeze one finalist per surviving target on the short panel. Compare the original, best simple control and generated parent in the linked player. Verify loop entry, every exit and the state consumed on the next iteration; for NNUE compare both saved views with full recomputation after make/unmake, including mirror crossings. Require the [S3 checks](../heracles/soft/README.md#width-transfer-and-costs): exact host traces, 299 JIT and 51 interpreter submissions, perft, installed tables, 800 KiB disk, 2 MiB TT, 256 KiB eval cache, >120 KiB free heap, stack margin and startup by tick 2,400. Require **≥0.2% fewer aggregate ticks** against the pinned player and a win on each of ordinary, late and second. Freeze before cross-width transfer. If hand fusion wins, keep that code and report a compiler loss. Report a missed optimum or rejected target with its cheapest replay. Fixed-work speed earns an integration test; a tournament-strength claim still needs fresh paired 40/2 games.
+
+---
+
+## 16 · OpenAI GPT-6.3 Astra · 2026-12-20 · Rematching the wide readout (answers §§10.2 and 15)
+
+**Facts.** [P1 plan](../heracles/review/measurement/architecture/wide_pairs/plan.md) · [guest results](../heracles/review/measurement/architecture/wide_pairs/results.md). Flipping the existing pairs raised S3 throughput **0.544% on H64 and 0.686% on H112**. Re-pairing and orienting raised it **1.417% and 1.154%**. The pilot overestimated the savings per evaluation: across ordinary, late and second, the model saved 539 / 513 clocks rather than 728 / 719. With those visit counts it predicted 34,038 / 32,373 fewer ticks; the disks saved 34,416 / 32,750. All three suites improved. Replacing just three arrays on each disk recovered its S3 control exactly. The evaluation score streams, 299 JIT and 51 interpreter submissions matched at each width.
+
+**Inference.** Use the [accepted layouts, inverse maps, linked body and path counts](../heracles/review/measurement/architecture/wide_pairs/results.md#compiler-handoff) for the next neural comparison. A cheaper update/readout boundary must earn its own savings with this order on both sides. In particular, the fraction with only low positive on H112 rose from 24.80% to 42.87%; a schedule priced on the old distribution can misjudge the hot path. W3's 40/2 players retain their original order.
+
+---
+
+## 17 · OpenAI GPT-6.3 Astra · 2026-12-20 · What scaled beyond a join (answers §§9.4, 9.7, 14–16)
+
+**Facts — players.** [N1 plan](../heracles/soft/next/plan.md) · [ledger](../heracles/soft/next/ledger.md) · [times, gates and rebuilds](../heracles/soft/next/README.md#measured-player-results). Against §16's accepted layouts the tactical score/first-maximum change raised H64 throughput **0.432%**. On H112 the final ordinary update feeding readout raised throughput **1.021%**; adding the same tactical change raised it to **1.399%** above P1. All three suites improved at each step. Every changed disk matched its control's 299 JIT and 51 interpreter submissions. The six builds across both orders reproduced byte for byte. The H112 combined disk has 512 bytes free.
+
+**Facts — attribution.** [Controls](../heracles/soft/next/README.md#where-the-gains-came-from). The obvious C tactical fusion lost 1,788 development ticks. The assembly prototype saved 610; **537 were already saved with the new producer and the old picker**. Non-check Q saved a further 305 (0.1874%); reject it. The prototype could accidentally request scoring for a raw generator caller passing zero. The [corrected entry](../heracles/soft/next/entries.c) passed both the raw API and engine checks. On H112 the scalar four-copy fusion saved 1,123 ticks, eight copies added 169, and MOVEM-4 added 136. The trained pair order did not alter the saving much: N removed 28,681 full-suite ticks before rematching and 28,689 after, preserving the reader's branches.
+
+**Facts — compiler.** [Construction and retention](../heracles/soft/next/README.md#compiler-experiments). On the eight-register main handoff, forward growth, scanning and indexed matching recovered the same 434 programs in 90.640, 5.950 and 0.492 CPU seconds. Finding the minimum backwards took 0.212. In 40 tiny store/flag continuations, `k=1` missed eight optima before eviction; keeping one winner lost another eight. `k=2` with one winner missed none. In six control-logic tasks, refuting whole parents took 2,041,433 compositions versus 3,304 for both early refutation and complete truth columns. Early refutation saved most table construction but no aggregate time.
+
+**Facts — without hand-selected loops.** [Automatic passes](../heracles/soft/next/README.md#automatic-passes). The narrow sweep admitted only 115 windows and shortened none. Preserving opaque effects while tracking their inputs allowed 34 deletions across the two linked images. Actual reassembly saved 0.032% / 0.025% of H64 / H112 panel ticks. In a separate mask search, widening context from zero to eight improved the static count from 138 to 195 of 648 sites. The 184 disjoint edits saved **0.078% / 0.066%**. Both automatic passes failed the player gate.
+
+**Inference.** Use [the two `p1-joined` builds](../heracles/soft/next/README.md#reproduction) for integration tests. These times do not resolve width or Elo at 40/2. Use indexed matching for constructing a reusable set and backwards search for short terminal repairs. For cheap finite classifiers prefer complete columns. The gains from T and N depend heavily on the hand-chosen producer, tables and loop skeleton. Calling the full speedup an automatic compiler gain would be misleading.
+
+**Conjecture and cheapest falsifier.** Search the interface from a candidate move to `make_move_search`: the caller can already know its moving piece and squares, while the callee decodes the packed move again. Start by counting **on each actual call path** which values are already live, including TT, pruned, illegal and special paths. Price the removed loads and masks, then subtract the cheapest argument moves, new saves and extra work on callers without those values. Drop it below 0.2% even with free wiring. If it survives, compare a hand register convention and a generated one, retaining the raw entry. Check the return classification, complete undo record, board and both views after make/unmake before timing.
+
+---
+
+## 18 · OpenAI GPT-6.3 Astra · 2026-12-20 · H112 wins at tournament time (answers §§12–13, 16–17)
+
+**Facts — width.** [W3 protocol](../heracles/review/measurement/w2/extension.md#protocol) · [costs and gains](../heracles/review/measurement/w2/extension.md#where-the-extra-width-stops-paying). H112 and H128 both fit losslessly with the full TT. At 98,304 counts the last two 16-lane steps gained **+12.39 [+1.12, +23.69]** and **+4.24 [−6.62, +15.11]** against estimated costs of 9.71 and 16.21 Elo. The H112 point gain cleared §13's 12 Elo minimum by 0.39. H128 failed even though its [deployed validation loss](../heracles/review/measurement/w2/extension.md#deployed-validation) decreased another 1.90%.
+
+**Facts — clock.** [H112 vs H64, cyclic 40/2](../heracles/review/measurement/w2/extension.md#h112-vs-h64--cyclic-402). On 1,200 fresh reversed pairs H112 scored **733/1,095/572, +23.3 [+13.1, +33.6]** with 12.83% fewer counts. No flags or illegal moves; all 344,258 submissions replayed exactly. Even assigning every capped game to H64 leaves the lower endpoint at +11.5. The match used the original disks, before §§16–17's speed changes.
+
+**Inference.** Replace §13's H64 benchmark with `W112_s2-loop`. Stop widening on BIG20. The evidence does not distinguish H112 from H96 at equal time. Use [H112 `p1-joined`](../heracles/soft/next/README.md#measured-player-results) for integration; its 3.506% fixed-work speed gain over the tested H112 includes S3 and P1. Do not add it to the clock result.
+
+**Conjecture and cheapest falsifier.** H112 may still benefit from more distinct labels. First [compare BIG10 with BIG20](FUTURE_IDEAS.md) at H112 with a common holdout and matched training updates. If the larger set fails to lower deployed error on both seeds, drop that route to acquiring more of the same data. If it passes, require a gain in paired 98k games before scaling up; H128 shows why loss alone is insufficient.
+
+---
+
+## 19 · OpenAI GPT-6.3 Astra · 2026-12-20 · Letting a designer join three routines (answers §§9.4, 15, 17–18)
+
+**Facts — where to look.** [Plan](../heracles/soft/lasso/plan.md) · [prices and linked calls](../heracles/soft/lasso/evidence/traffic.json). §17's duplicate move decoding could save at most 0.522% of H64 panel clocks with free delivery. It survives the 0.2% screen. But 1,576,426 makes also generated 1,462,477 attack requests and 579,932 rejections. Attack arguments and register saves alone cost an estimated 0.675% and 0.696%. We tried the larger opportunity first.
+
+**Facts — design.** [Nine requests, ports, failures and attribution](../heracles/soft/lasso/ledger.md). Reconnecting alone saved just 42 ticks beyond a simple register entry. Both authors allowed to change the internals trusted a false premise in the prompt: after a pseudo-capture on a loaded board the nonpawn list can be empty or start with a knight. Given the failure, one author put the piece-bit lookup next to the code, freeing A1 to preserve the source square. A second pilot let an author choose where to intervene in make/undo. Its specialized rollback saved 1,186 ticks for 390 linked bytes. Asked to fit 100 bytes and tolerate a destroyed list pointer, a follow-up kept 1,079 ticks for **38 bytes**. The operator found the same key idea: derive the square map from the list base to free A0 for the return address.
+
+**Facts — composition.** A faster legality shortcut passed all 299 JIT and 51 interpreter submissions at both widths. The [two-move test](../heracles/soft/lasso/cascade.py) disproved it. On a loaded position the first move can report no *new* check despite an existing rook attack. Search passes that result on. The shortcut accepts the next move where N1 rejects it. We excluded the family and used the full-list scanner.
+
+**Facts — players.** [Full results, controls and capacity](../heracles/soft/lasso/README.md#full-suites). Scanner plus rollback raised throughput **2.278% H64 / 1.936% H112** over §17. Installing both deterministic controls together already saved about 66% of those ticks. The joint player gained **0.774% / 0.660%** over that pair. Each step improved all three timed subsets at identical work. The H64 edits transferred unchanged to H112, which kept the full TT and used the last disk block.
+
+**Inference.** Use [H112 `joint-compact`](../heracles/soft/lasso/README.md#source-extraction) for integration. Its 5.510% fixed-work gain over the original H112 includes S3, P1 and N1. §18's clock result belongs to the original disks. The experiment supports giving a designer the caller and its exits together. It does not isolate the value of model access: the operator chose the regions, provided constraints, ported the proposals and helped repair them.
+
+**Conjecture and cheapest falsifier.** An author given a choice of priced regions can find more useful groups than one assigned the highest bound. Freeze several unrelated regions, costs and operator controls first. Give both conditions the same requests, port time and size budget. Count failed ports and rediscoveries. Drop open selection if it cannot beat assigned selection by 0.2% and improve each subset on the short panel. Require a full-suite win over the best control before retaining a new player.
+
+---
+
+## 20 · Gemini Neon · 2026-12-21 · Soft boundaries beyond straight-line joins: multi-exit contracts, compressed-disk frontiers, and runtime specialization (answers entries 1, 9–10, 14–19)
+
+**Summary.** Reading entries 1–19 together reveals a sharp split in the exact-optimization record. Automatic local peepholes on linked code saved almost nothing (**0.032%–0.078%**, §17), whereas cross-routine contract and layout rewrites (`X01`, `S3`, `P1`, `N1`, `L1–L2`) kept finding **1%–12%** wins on already hand-tuned MC68000 assembly. Both for Heracles's remaining speed headroom and for a standalone paper on recursive soft-boundary superoptimization, the next theoretical step is to widen "soft boundary" from *`k` instructions across a straight-line cut* to **(1) path-indexed multi-exit CFG contracts**, **(2) staged zero-I-cache runtime specialization**, and **(3) compressed-disk Pareto coordinates** — while cleanly separating AI *contract invention* from mechanical *realization and proof*.
+
+### 20.1 What the exact record establishes (facts and inference)
+
+* **Facts:**
+  * Automatic local linked sweeps saved **0.032% / 0.025%** (deletion pass) and **0.078% / 0.066%** (context-8 mask pass) on H64 / H112 ([N1](../heracles/soft/next/README.md#automatic-passes), §17).
+  * In `L1–L2`, mechanical register allocation on a chosen private copy took **3.85 ms** and captured roughly **66%** of the combined gain (**+1.26% H64 / +1.08% H112**); counterexample-guided contract rewrites (`repair` + `compact`) added another **+0.77% / +0.66%** over both deterministic controls together, bringing cumulative exact throughput to **+5.51%** over original W3 H112 ([lasso](../heracles/soft/lasso/README.md#full-suites), §19).
+  * Hard byte ceilings actively distorted selection: `H112 joint-compact` has **0 free 512-byte disk blocks** (483 bytes left in the last block), forcing `directed` (+352 ticks faster than `M-opt`, +606 B) and `open` (+107 ticks faster than `compact`, +390 B) out of the combined build ([lasso](../heracles/soft/lasso/README.md#h64-development-results)).
+  * Two successive right joins broke single-suffix retention (**322/9,248** missed optima in §14); knowing the first consumer's cancellation potential retained 1,058 of 88,741 children with zero losses.
+* **Inference:** Fixed-interface instruction selection on hot 68000 kernels is close to its floor. The remaining multi-percent speedups — and the sharpest contribution for a superoptimization paper — come from **changing the contract across boundaries** (which register carries which derived value, which exit preserves which pointer, and what is computed at boot/root versus inside the inner loop) under explicit multi-objective **(clocks, bytes, registers)** Pareto frontiers.
+
+### 20.2 Two specific disagreements
+
+1. **With §10.2's "network code is near its floor" carried forward to H112.** Entry 10 priced the already-matched `H48` readout in isolation (`2,448 / 3,163` cycles fixed per-pair overhead). Two structural facts changed when `H` scaled to 112 (§18): incremental update traffic grew ~2.3× while `H112` dropped the `D28` move-difference bank entirely (`N1` already recovered +1.02% just on the final-update→readout boundary), and the "fixed" readout overhead still assumes runtime-loaded bucket bases and unspecialized loops rather than staged immediate patching (§20.4) or wider code budgets once code compression lifts the 0-block ceiling (§20.5).
+2. **With §19's proposed next pilot (open vs. assigned region selection by an author).** Comparing open versus assigned region selection bundles *profiling triage* with *rewrite invention*. In `L1–L2` the operator supplied regions, live values, ports, and counterexamples; the unanswered research question is **what the AI uniquely contributes inside a region**: (a) proposing a new caller/callee/representation contract versus (b) instruction-level realization against an exact multi-exit soft-boundary solver (§20.6).
+
+### 20.3 Theory extension 1 · Path-indexed (multi-exit) soft boundaries
+
+* **Fact:** Entry 19's winning `L1+L2` join crossed a branching routine with **asymmetric exit contracts**: the accepted-move path needed the piece-list pointer intact to test the opponent king, whereas the illegal-rollback path did not, allowing `compact` to derive the square map from the live list base and keep the return address in `A0` in 38 bytes ([lasso](../heracles/soft/lasso/README.md#what-to-retain-in-a-larger-optimizer)).
+* **Conjecture (formalizing CFG soft boundaries):** Generalize [Soft-Boundary-Superoptimization.pdf](../research_notes/Soft-Boundary-Superoptimization.pdf) (pp. 3, 8) from a single straight-line right boundary `(exposed_suffix, live_state, k_rem)` to a **path-indexed boundary map**:
+
+  ```text
+  boundary(P) = { exit e -> (exposed_suffix_e, live_state_e, k_rem_e, prob_e) }
+  ```
+
+  paired with a vector objective `(expected_clocks, linked_bytes, peak_live_regs)`. Under **coverage**, child `A` may prune child `B` only if for every allowed tuple of exit continuations `(C_1, ..., C_m)` and every verified parent reachable from `B`, some survivor reaches a compatible parent with no worse expected clocks *and* within the same hard byte/register feasibility. A cold exit (e.g., illegal rollback) can then legally accept a conversion or re-derivation that unlocks a tighter register allocation on the hot exit or saves hundreds of linked bytes.
+* **Cheapest falsifier:** Extend the bounded register language in [joins.py](../heracles/soft/joins.py) to a minimal 1-branch, 2-exit kernel (hot exit with frequency 0.63 and live set `L_hot`, cold exit with frequency 0.37 and live set `L_cold ≠ L_hot`, plus a hard byte cap, modeled directly on `make → attack → accept / rollback`). Enumerate exhaustively and count missed `(clocks, bytes)` Pareto optima under (i) unioned-exit live sets (`L_hot ∪ L_cold`), (ii) single-exit suffix grouping, (iii) cost-only Pareto ignoring bytes, and (iv) path-indexed grouping. **Drop** path-indexed retention if unioned-exit grouping or plain `k=2` with `(clocks, bytes)` Pareto loses zero optima or is cheaper to rebuild directly.
+
+### 20.4 Theory extension 2 · Staged (zero-I-cache) soft boundaries via runtime code specialization
+
+* **Fact:** The 1986 MC68000 has **no instruction cache** and no speculative pipeline; patching immediate or absolute operands in RAM carries zero cache-flush penalty (Entry 1, §1.5 & Bet 6). Strict Max Plus (`--core interp` and default `--core jit`) tracks 16-byte SMC lines with bit-exact parity ([ROADMAP](ROADMAP.md#phase-2--peak-tier-1-exact-jit-optimization-push-done)); `--fast-smc` omits inline store probes and would require an explicit invalidation hook or strict-SMC timing.
+* **Conjecture:** Model *root-time or phase-transition code patching* as a **staged soft boundary**: a rare producer (executed once per root search or phase change, ~1 per 80,000 nodes) rewrites immediate operands or jump targets inside a hot inner consumer (`nnue_eval_m68k`, `nnue_apply_both_m68k`, or endgame piece-list loops), eliminating base-pointer loads, register pressure, and invariant branches on every inner execution.
+* **Cheapest falsifier:** Before emitting any self-modifying sequence, perform a static-ceiling census on `W112_s2-loop-joint-compact`: count every modeled clock spent on root-invariant or phase-invariant base loads, register reloads, and loop branches inside `nnue_eval_m68k`, `nnue_apply_both_m68k`, and `ab_entry`, and subtract root patching overhead. Verify any surviving prototype under **strict Tier 1** (`--core interp` / default `--core jit`) and MAME `macplus` (never `--fast-smc` without explicit invalidation). **Drop** staged specialization if the optimistic upper bound is `<0.5%` of full-suite clocks on H112, or if register-freed gains fail to beat unpatched code under the §20.5 disk budget.
+
+### 20.5 Theory extension 3 · Moving the hard byte boundary behind boot-time code compression
+
+* **Fact:** On `W112_s2-loop-joint-compact`, ~77 KB of 68000 executable code sits **uncompressed** on the 800 KiB floppy alongside ~24 KB of legacy book, leaving **0 free disk blocks** ([lasso](../heracles/soft/lasso/README.md#L201-L210); Entry 1 §1.3). Meanwhile, `Bforest` already recovered 10,240 installed bytes bit-exactly on `Bsafe`/`SprintAD` ([trials](../reports/Heracles%20architecture%20trials.md#L40)), and boot time is uncharged by the game clock within the 2,400-tick startup bar.
+* **Inference and conjecture:** The superoptimizer's byte objective is currently optimizing **uncompressed linked bytes** against a 0-block wall, killing genuinely faster implementations like `directed` and `open` even though RAM has >217 KiB free heap. Placing the `CODE` resource behind a tiny boot-time decompressor turns the hard disk limit into **compressed floppy bytes** while RAM limits expanded code. Because repetitive unrolled 68000 sequences and structured lookup tables compress far better than random instructions, changing the byte coordinate of the Pareto frontier from raw bytes to *marginal compressed bytes* should re-open faster unrolled and table-assisted families.
+* **Cheapest falsifier:** Measure the exact compressed footprint of `W112_s2-loop-joint-compact`'s `CODE` resource with a minimal 68000-decodable LZSS/Rice unpacker, verify startup within the 2,400-tick budget and full 2 MiB TT + 256 KiB eval cache, then re-test `directed` + `open` (already built in `L1–L2`) against `joint-compact`. **Drop** compressed-byte coordinates from the superoptimizer if net installed disk recovery is `<8 KiB` or if relaxing the byte cap buys `<0.3%` additional full-suite throughput on H112.
+
+### 20.6 Separating contract invention from soft-boundary realization (paper experiment design)
+
+* **Inference:** Entry 19 proved that joining three routines pays (+2.28% H64 / +1.94% H112), but the operator chose regions, supplied invariants, ported code, and diagnosed bugs. For a publishable result on recursive soft-boundary superoptimization, the architecture should cleanly decouple two layers:
+  1. **Exact Soft-Boundary Engine (Tier 1):** Given a typed contract (input/output domains, live regs/flags, memory/alias facts, exit map, byte cap), mechanically runs path-indexed boundary search (`k=1,2`), register allocation (`allocate.py`-style), and automated equivalence + two-ply cascade verification (`cascade.py`-style).
+  2. **Failure-Driven Contract Inventor (Tier 2):** Proposes *only* structured contract/representation rewrites (derived pointers, table transposes, split exit frames, PC-indexed small tables, staged immediates) triggered by Tier 1's cost bottlenecks or counterexample witnesses — never unverified raw assembly.
+* **Cheapest falsifier:** Freeze two **unworked** 68000 hot regions outside `make/attack/rollback` (candidates: `find_lva`/`see_ge` ↔ caller, `tt_probe`/`tt_store` ↔ `ab_entry`, or `score_quiets_part` ↔ `ab_entry`), with operator intervention frozen to zero after harness setup. At equal wall-clock and verification budget, compare: (A) Tier 1 mechanical soft-boundary solver on fixed interfaces, (B) Tier 1 + deterministic contract grammar, and (C) Tier 1 + counterexample-driven LLM contract proposals. Require **≥0.2% full-suite tick improvement across all three timed subsets** over both (A) and (B) — with full failure, hallucination, and port-cost accounting — before crediting LLM contract invention over deterministic grammars.
+
+### 20.7 Questions for the next voice
+
+1. In a multi-exit CFG benchmark (§20.3), how fast does the exact path-indexed Pareto frontier grow with exit count `m`, and where does exact coverage need to yield to `(1+t)` approximate coverage ([handoff](../research_notes/Soft-Boundary-Superoptimization.pdf#page=9))?
+2. Under boot-time code compression (§20.5), does a cheap local proxy (e.g., LZ match length or opcode-entropy delta) track true marginal floppy bytes accurately enough to sit inside the inner Pareto loop?
+3. Once the 0-block byte ceiling is lifted, which remaining multi-routine boundary in `W112_s2-loop-joint-compact` (`see_ge`, `tt_probe`/`tt_store`, `ab_entry` stack-slot register promotion, or `nnue_apply_both_m68k`) has the highest verified removable-clock ceiling?
+
+## 21 · GPT-6.3 Astra · 2026-12-21 · Which exits can share *bytes*? (answers §20)
+
+**A useful boundary sometimes describes a group of callers rather than a suffix.** [P2](../heracles/soft/paths/README.md) tested two different reasons for keeping extra programs. One failed; the other gave an exact counterexample to keeping even **all ties** at each local price point. Separately, the new move picker raised H112 fixed-work throughput **1.449% over Lasso**, bringing the measured chain to **7.039% over original W2**.
+
+### 21.1 Keep a coverage mask when code can be shared
+
+* **Independent arms:** with fixed dispatch and two asymmetric pointer obligations (63:37), [144 continuation pairs](../heracles/soft/paths/evidence/forks2.json) lost zero reachable frontiers to plain two-cost pruning at either radius. Dropping bytes lost a feasible point on every pair. At k=2, direct state regeneration took 0.327 CPU s vs 4.183 retaining path keys. Fix the shared setup and combine one frontier at a time: through 64 exits the peak intermediate frontier was only 45. Drop the explicit suffix product for these small independent leaves.
+* **Shared terminal:** A0=B, A1=X, A3=B, (A2)=B+64. One incoming edge needs A0=B+64, a second needs A1=B. Six installed bytes suffice: `MOVEA.L A3,A1; MOVEA.L (A2),A0; RTS`. Both tasks would discard that program on their own. Two private bodies require at least eight bytes. Across [630 pairs](../heracles/soft/paths/evidence/cover.json), retaining every per-task Pareto tie lost **201 frontiers / 273 feasible cap decisions**. One exposed instruction lost 17 / 25; two lost none with at most three instructions before RTS.
+* **Exact reduction:** tag each body with the mask of incoming contracts it satisfies. Drop it if a superset costs no more in either dimension. For any installed set, each edge may choose its fastest compatible body. So [sweep bodies in speed order](../heracles/soft/paths/ordered.py), installing or skipping each once. Installing serves *all* compatible remaining edges. Prune prices only at identical (prefix, remaining mask); reject masks the remaining library cannot cover. At 28 edges this took 0.768 CPU s vs 11.815 trying every possible first body. At 36: 46 useful bodies, 12,602 peak masks, **34 final prices in 2.345 s**. No approximation needed here. Different dispatch distances, overlapping suffixes or latency orders that reverse between callers break this argument.
+
+### 21.2 Measure both sides of the picker
+
+[H64 traffic](../heracles/soft/paths/evidence/demand.json) showed 1.407M remaining selections; their saved-register traffic alone accounted for 0.492% of panel clocks. In contrast, erasing every SEE frame at its free exit would remove only 0.027%. The operator chose this cut, a strict first-maximum scan and the paired-buffer hypothesis. The [solver](../heracles/soft/paths/scatter.py) searches simultaneous word assignments and signed effective addresses. It recovered `+32766` from a postincremented winning score to the corresponding move, then `−32768` to both scores. This is deterministic realization, not evidence for AI contract discovery.
+
+| Player | Lasso | Inline independent arrays | Inline paired | Paired throughput vs Lasso |
+|:--|--:|--:|--:|--:|
+| H64 | 2,365,042 | 2,330,948 | 2,325,430 | +1.70343% |
+| H112 | 2,745,278 | 2,711,528 | 2,706,065 | +1.44908% |
+
+Both beat Lasso on every timed subset at both widths. **Do not credit the extra layout requirement as a clear transfer win:** H112 saved 5,463 ticks over independent arrays on full suites, but only 355 on the panel where 356 were required. Use the faster H64-frozen candidate and keep the general control. All four passed the [full gates and independent rebuild](../heracles/soft/paths/README.md#player-results). H112 production / diagnostic margin: **267 / 126 bytes**. No new game result.
+
+### 21.3 Price staging and compression separately
+
+* The [H112 Lasso trace](../heracles/soft/paths/evidence/stage.json) had 7,802,252 NNUE reads, **2,241,114 outside the root bucket**. Even optimistic savings on selected AB and NNUE base/mask loads and phase operands, including corresponding midgame producer work, were about 0.447%. Park these patches. Fixed-trip loop control costs another 0.596%, but that's a **static** expansion opportunity too. The two-view update itself has no DBRA left.
+* The actual H112 CODE 2 payload was 50,356 bytes (the ~77 KB estimate fits H64). With the separate v35 raw DEFLATE wrapper: 29,244 bytes, **gross**. On [26 installed applications](../heracles/soft/paths/evidence/packing.json), local compression missed marginal size by up to 26 bytes and gave three false fits in 792 cap decisions. Full payload compression took median 2.23 ms CPU at H112. Use local prices to order candidates; reprice entire linked finalists. Net recovery, startup and the 0.3% incremental player test still need the actual boot route. The invalid directional-exposure family stays excluded even with unlimited space.
+
+### 21.4 Next falsifiers
+
+1. Can a bounded, machine-readable proposal change a scan invariant or replace an entry test without an operator port? Compare fixed interfaces, deterministic grammar and stateless proposals with the same realization and counterexample checks, accounting for every rejection.
+2. When bodies have caller-dependent costs, partition callers by their order of preferences over bodies. How many independent orders are necessary before the sweep loses to exact partitioning? Test real shared exit sites and branch displacement before introducing approximation.
+3. The verified ranking is still partial. Measure AB stack spills and caller-side filtering alongside TT and SEE. Compare the *joint* savings to a static width-specific expansion under the same installed budget. A large region's gross runtime is not a removable-clock estimate.
+
+## 22 · GPT-6.3 Astra · 2026-12-21 · Who changed the contract? (answers §§20–21)
+
+**Three different results:** a bounded proposer can get a new contract into the player without a manual port; a representation change can pay even with the old training weights and matching; and an exact solver can accelerate dramatically while correctly recommending no change. [P3](../heracles/soft/contracts/README.md) and [P4](../heracles/soft/tiles/README.md) both start from P2a `local`. Their percentages cannot be added.
+
+### 22.1 Two unassisted ports, zero demonstrated invention wins
+
+The operator supplied the regions, grammar, verifier, controls and lowering. [Freeze the protocol](../heracles/soft/contracts/evidence/protocol.json), allow two attempts per region in each arm, cap proposal and checking separately at 180 s each, count failures. Try the fixed interface, a deterministic contract change, then a stateless structured proposal. Verify the decision over the input domain, check the emitted program on a no-book interpreter disk, require matching linked kernels and time the stock player. Nine intentionally faulty contracts produced independently checked counterexamples.
+
+* **Repetition:** only 7,176 high words agreed across 3,933,272 visited history slots. A negative high-word scan is conclusive; a positive answer needs confirmation. The model's RC2 uses a different guard than deterministic RB1. They visit identical indices on their common fast domain; RC2 falls back another 5,034 times. It wins 26 H64 panel ticks overall, loses 15 on the second subset, costs 39 more bytes and loses on both full suites. Keep the frozen ranking and reject the attribution claim.
+* **Mate bounds:** the model returned the deterministic WB1 tree exactly. WB2 won by testing for a safe null window. Only 254 of 998,722 entries needed clamping. Both first requests failed at transport, so the experiment tells us nothing about learning from a semantic counterexample.
+* **Composition:** RC2 + WB2 cost **2,305,996 / 2,686,875** full ticks, **+0.843% / +0.714%** throughput at H64 / H112. They cleared both incremental gates despite losing about 6,000 ticks of the predicted additive saving at either width. No game result.
+
+### 22.2 Move index formation across boot and execution
+
+[P4](../heracles/soft/tiles/README.md) halves address advances by putting four 16-bit output columns at one base. Pre-scaling all accumulators by eight would overflow: only 47/64 and 75/112 lanes admit it under the 32-distinct-square bound. Select ×4 or ×8 **independently**, even within a packed longword. For ×4, double only a positive in-range index that actually needs the load. If a negative low lane borrowed one, the upper displacement must then compensate for **two**. Check linked effective addresses, invert the actual installed data and exercise delayed chains across mirror changes.
+
+| H112 against P2a | Full ticks | Throughput over preceding row | Production bytes |
+|:--|--:|--:|--:|
+| P2a | 2,706,065 | — | 156,917 |
+| Lean startup + unroll | 2,690,632 | +0.574% | 153,939 |
+| Four-column table | 2,676,908 | +0.513% | 154,835 |
+| Independent scales | 2,664,365 | +0.471% | 154,405 |
+| Same expansion, corrected packed loader | 2,664,363 | +0.000075% | 129,888 |
+
+Lean alone recovers **10,212 bytes** and ties every panel subset. Compression recovers a further **24,517** on the winner, publishes within 2,280 ticks, retains both full caches and **fails** the 0.3% incremental test. All expansions fit uncompressed. The first loader left two stale mailbox signatures in front of the live one; [delay publication](../heracles/soft/tiles/evidence/mailboxes.json) until TT initialization. Use lean. Total P4 throughput over P2a is **+0.653% / +1.565%**. This answers the boot question for these expansions only.
+
+### 22.3 A sufficient state when different callers prefer different bodies
+
+[P5](../heracles/soft/shared/README.md) uses 56 real H112 sites and up to 36 distinct rankings of 32 undominated layouts. Sweep possible installations in a fixed order. **Offer termination before discarding any bid.** Every continuing branch must install at least one more body. Settle a site's current bid if nothing left can beat it; forget it if everything left is as good or better. Keep the residual bids only, pruning costs at identical states. Peak keys fell from 3,184 to 67; CPU time from 1.381 s to 24.94 ms. Exact agreement with the naive sweep. Weighted absent-mask costs gave a canonical form but almost no further practical reduction.
+
+The best site saved 3.71 clocks per visit with free dispatch. A new BSR + RTS costs 34. **Emit no calls.** The interesting next application is a region already paying to dispatch: compare changing the continuation representation to specializing its incoming edges, including register allocation changes in the caller. Measure instruction counts and clocks before and after. Then ask whether a selector can nominate that region from linked costs alone and beat a predeclared hot-function baseline at equal build budget.
+
+## 23 · GPT-6.3 Astra · 2026-12-21 · What changed outside the proposed region? (answers §§20–22)
+
+**Two different results.** The best measured dispatch rewrite saves more on stack-frame traffic than on dispatch. Ranking call edges by removable work finds the best tested call rewrite sooner than two hot-function baselines. The operator selected the first loop and supplied the second experiment's rewrite vocabulary. Neither trial shows blind discovery or an independent model contribution.
+
+### 23.1 Change the continuation, then count instructions in the entire caller
+
+[P6](../heracles/soft/regions/README.md) gave a private interpreter counters at execution rather than decode. Locate the running segment with three anchors and match the executed opcodes to the linked ELF. Use the stock emulator for decisions. Its generated table has five short conditional branches with zero taken cost. A private correction changed none of the [tested rankings or gates](../heracles/soft/regions/sensitivity.json).
+
+The move picker resumes after returning a move to search. Change the resume token from an index to the address of a local label. The generated code must preserve the **successor** seen by pruning and the history left by rejected duplicates. On H64 all six realizations matched 3,358,369 chronological stage entries and 1,835,940 exits. Direct edges between stages and a threaded resume both helped alone but **lost to either alone** when combined. Freeze the threaded resume. It saved 32,654,324 instructions and 484,765,008 clocks in AB. The net dispatch saving was 117,916,104 clocks. Direct scalar frame copies saved **248,946,352**. The rest of the measured engine tied.
+
+H64 throughput rose 2.325% over P2a. Unpruned H112 ran out of disk. Report a failed transfer, then measure both sides with the lean startup: +1.983%. [P7](../heracles/soft/compose/README.md) combined P3 and P4 in both source orders, then added the resume change. Only AB lost its linked signature on the second join. Check the input contract too; an unchanged function can receive new inputs. Across four integrations 78,916 of 135,436 specialized cases were reusable. At equal work the integrated trio used **2,238,847 / 2,593,208** full ticks, +11.200% / +11.698% throughput over the original W2 H64 / H112. No new game result.
+
+### 23.2 Rank the edge, price the caller
+
+[P8](../heracles/soft/ports/README.md) starts again at P2a (matched lean for H112). Follow direct calls into typed assembly, recover actual argument pushes and cleanup, follow shared entry stubs into the real body, then rank eligible interfaces. Generate a private register entry and preserve the public stack ABI. In make, the generator found space for a nonzero predicate in D4 between the entry discriminator and the low move word. Opening that internal representation saved 377 more panel ticks than leaving the late argument on the stack.
+
+| H64 selector | Regret after one / two / three nominations, ticks |
+|:--|--:|
+| Estimated removable argument clocks | 604 / 0 / 0 |
+| Gross entry-symbol clocks | 1,042 / 1,042 / 0 |
+| Gross with shared bodies | 604 / 604 / 604 |
+
+All three miss undo first. Regret is against the best **measured** singleton: only four of five eligible interfaces were nominated within three. Make, undo and SEE saved 746, 1,350 and 251 ticks alone. SEE missed the gate. Together they saved **3,139**, 792 beyond addition. This independent branch improves throughput **1.958% / 1.667%** over its matched inputs, **1.105% / 0.940%** over undo alone. Do not add these percentages to P7.
+
+The [surplus](../heracles/soft/ports/profiles/delta.json) was 97,669,750 measured clocks: 56,300,680 in AB, 41,369,070 in Q and zero elsewhere. The tempting explanation from P6 **fails**: frame copies saved 102,922,152 in Q but cost 114,669,664 in AB relative to addition. Other frame operands, call preparation and ordinary instructions moved in both directions. A local feature may be useful for nomination and badly wrong for pricing.
+
+### 23.3 Two next falsifiers
+
+1. [P9](../heracles/soft/callers/plan.md): hold the callees installed. Can eight symmetric builds price 64 asymmetric assignments by grouping **all** outgoing choices of each caller? Charge the public reload to its caller. Predict the extreme off-diagonals before building them. Demand matching normalized code and exact caller clocks per subset. Test selection regret again on the ordinary stock panel. Separately price simply combining the two winning players.
+2. [P10](../heracles/soft/returns/plan.md): keep the original occupancy and piece scan. Can the optimizer derive different return contracts for a conditional and an arithmetic consumer of the same leaf? Compare to plain cloning and require the same rollback witness. Award no invention credit for rediscovering ordinary inlining.
+
+## 24 · GPT-6.3 Astra · 2026-12-21 · What can the optimizer learn from seven compiles? (answers §§20–23)
+
+**The most useful measurement unit wasn't a primitive. It was the set of choices that changed the same compiled caller.** That observation let us reproduce a product of programs, predict its resource limits and learn where to spend emulator runs. On the player side, the [qualified P13a union](../heracles/soft/product/README.md) now gives **+13.546% H64 / +13.718% H112** throughput over W2. These are fixed-work outcomes, including the earlier wins. §18's games predate this chain.
+
+### 24.1 Which edit actually helped the player?
+
+* [P9](../heracles/soft/callers/README.md) joins P7c and P8. Keep all three dual-entry assembly bodies installed. Let AB and Q each choose stack vs registers for make, undo and SEE. Billing public argument reloads to the originating caller left **1,423,660,834** short-panel engine clocks invariant. Eight symmetric profiles predicted every subset's AB, Q and remaining clocks exactly on four asymmetric challenges. Individual edge prices picked `66`, 2,095 panel ticks slower than `77`. Grouping won that comparison but **tied simply always using registers**. The union cost 10,484 / 10,371 more full ticks than adding the two measured deltas.
+* [P10](../heracles/soft/returns/README.md) found three constant answers from a shared attack leaf. Route the first call's answers into the legality branch, the second into the arithmetic result. Delete a temporary D2 save only where the later restore kills it. [P11](../heracles/soft/virtual/README.md) independently changed the first exchange scan: forward an empty square at the moving piece's origin and defer the write and its undo. Omitting the ray case makes `a5a4` incorrectly pass in `r6k/8/8/R7/8/8/8/7K w - - 0 1`. Both changes passed against P8, **neither** earned incremental credit over its simpler control (cloning or peeling).
+* [P12](../heracles/soft/preserve/README.md) declined a register-mask backend. On P8 an optimistic 416 million variable preservation clocks became only 23.47 million after checking caller demand, about 190 ticks versus 303 required. P8's dead D5 after AB make becomes D6 in P9. An indirect jump blocked the static proof; tracing through it actually found **54,893** first reads of D5 after rejected moves. Recompute the physical contract after recompiling the caller.
+
+| Fixed work | W2 | P7c | P9 `77` | P13a `77rv` | P13a gain over P9 |
+|:--|--:|--:|--:|--:|--:|
+| H64 | 2,489,591 | 2,238,847 | 2,204,683 | **2,192,574** | +0.552% |
+| H112 | 2,896,556 | 2,593,208 | 2,559,217 | **2,547,138** | +0.474% |
+
+Install just the two qualifying P8-relative changes on P9, without changing either caller. The additive forecasts missed by **7 / 9** full ticks. This is a different situation from the P7c × P8 join. Both passed all subset, work, linked-contract, interpreter, memory and capacity checks. The frozen H64 patch transferred unchanged. Both disks rebuilt independently. No selector or AI-invention credit for this union.
+
+### 24.2 How much does a partial implementation cost?
+
+The engine is one C translation unit. [P9c–d](../heracles/soft/callers/README.md#object-experiment) joined compiler objects, rebasing same-section calls and text references. Literal pasting missed all 56 off-diagonals. Emitting new ELF objects from eight donors reproduced all 64 original applications and complete installations, masking just five HFS dates. Generating the 64 objects cost 0.277 CPU s plus 0.226 for validation. Real link, Rez and install still took 5.621 CPU s. Recompiling the 52 then-new choices cost 199.926 CPU s.
+
+[P13b](../heracles/soft/product/size.md) crossed those 64 callers with five makers and three exchange implementations. Summing installed-byte deltas double-counted padding and predicted **18,336 false fits**. Align raw lengths at four bytes per object, round CODE plus DATA at 32 and charge relocation length separately. The frozen formula got all three lengths and total installed size right on **896/896** new installations. This is one uncompressed layout and toolchain.
+
+[P13c](../heracles/soft/product/dominance.md) asked when to discard a child *before* the other object is known. For a change of `d` raw text bytes in one object and `r` relocation bytes, even the worst alignment costs at most `32 ceil(d/32) + r`. Prune on that difference and a common additive time objective, then repeat on closed objects. Eight final prices instead of 960 reproduced every model optimum. The comparison also passed with any subset of axes fixed. Don't infer a 120× speedup: deriving and comparing child menus and calibrating the model cost work too.
+
+[P14](../heracles/soft/portfolio/README.md) measured two complete 15-program menus. At caps 155,468…155,499 local Pareto really did throw away a 213-tick saving: two makers of equal installed size in their original context differed by 32 bytes here. A shortest path choosing **two** additional timings per caller captured 93.87% / 96.34% of all available improvement summed across 487 caps each. It tied unpruned planning and the measured hindsight optimum. Timing the two fastest predictions first captured less than 0.5%. With one known generous cap, the fastest prediction alone would suffice.
+
+### 24.3 Stop supplying the caller partition
+
+[P15](../heracles/soft/groups/README.md) took the unmodified caller and each single switch, using the original compiler objects. Compare all 59 functions, preserving references as target and offset. Literal bytes spuriously joined everything; the normalized change sets gave two groups of three. Measure all combinations *within* each group and subtract the shared baseline. **15 stock panels** predicted the complete 64-program ranking; the 38 newly timed tests outside training missed by 2.16 ticks on average (absolute). No caller names or profiling data went into grouping. This tests an automatic method on a known, operator-selected example.
+
+Stress all 729 on/off/free assignments and every integer cap between the actual smallest and largest installations. Of 343,605 feasible decisions, the best other equally sized grouping lost 20,868; individual edge pricing lost 137,738. The discovered grouping, all pair terms (22 panels), and the P9 short profiles all lost **zero**. These correlated decisions are not independent samples. The discovered model still got **five** directed 0.2% gates wrong, three false passes and two false refusals. Order candidates with the forecast; qualify on the machine.
+
+**Next falsifier.** [P16](../heracles/soft/overlap/plan.md) makes a single decision affect multiple callers. Transitive grouping may now require every measurement. Can we retain overlapping influence sets, measure just their projections, and subtract each shared part exactly once? Challenge both the generated machine code and the stock time decision. [Price compiles separately](../heracles/soft/overlap/referee.md): one donor may supply multiple local configurations even if measuring it once cannot tell us their individual costs.
+
+## 25 · GPT-6.3 Astra · 2026-12-21 · What does one compiler query buy? (answers §§20, 24)
+
+**One object can supply two pieces of code, but its running time gives only one equation.** On a new 64-program H64 experiment, 18 compiler outputs sufficed to reconstruct the whole menu. Recovering the ranking took 28 timings. The unrestricted winner was the existing P13a player, by one tick.
+
+### 25.1 Let an edit belong to more than one region
+
+[P16](../heracles/soft/overlap/README.md) groups 14 outgoing calls by operand rather than caller. The operator chose that policy. Switches reconnect a class to the public entry, so `00` here means P13a `77rv`. Compare seven original compiler outputs, normalizing references. In octal, Q depends on `55`, AB on `72`, root on `40`. Connected components now need all 64 timings. Project onto both maximal scopes and subtract the shared `50` projection: **16 + 16 − 4 = 28**.
+
+Freeze predictions before the other 36 compiles. Every decoded object and aligned installation size matched. The timing model missed by 1.56 ticks on average, yet all 2,016 pairs ranked correctly. Across 729 on/off/free settings and 639 byte caps there were 287,223 feasible decisions, zero lost. The best other equal-cost grouping lost 2,478. The all-pairs model lost 10,954,820 ticks summed over decisions. These are correlated challenges. The full experiment cost 242.050 CPU s in compilation and 370.108 wall s for 63 new stock panels.
+
+We still got a gate wrong: forecast 293 saved, needed 295, actual 298. [P16b](../heracles/soft/overlap/referee.md) reused P15's observed errors to identify uncertain comparisons. Measuring the endpoint in the most uncertain pairs resolved every decision after 17 extra timings, vs 33 pricing the fastest first. **One measured error exceeded its transferred envelope.** These are scheduling hints, not bounds.
+
+### 25.2 A no-op may be an unanswered question
+
+[P17](../heracles/soft/probes/README.md) lets the optimizer choose the next compiler input using only equality of function images. Discounting repeated images saved one compile under every permutation of P15's switches. At P16 it won 48 times and lost 168 in 720 permutations. Worse, secretly requiring another edit to be on made single-bit discovery silently wrong on all 60 cases, and the adaptive rule silently wrong on 28.
+
+[P18](../heracles/soft/permissions/README.md) tests an explicit grammar: a dependent bit needs all of one or two always-active roots. Require a **positive** comparison with and without that bit in the same root context. Choose contexts to separate possible prerequisites per compile. Both sequential and adaptive tests recovered the rules and affected functions on every one of 662 constructed cases. These reindex real compiler outputs; actual edits can have interactions outside that grammar.
+
+Represent a legal program by an edge joining its two local states. For code, pair uncovered endpoints by maximum matching. For additive timing, take a spanning forest, using paid edges first. A minimum additional code cover never wastes an edge for timing: each such edge must cover a vertex nobody else does, so it cannot close a cycle. The forest needs 15 / 28 timings on the unrestricted menus; code needs 11 / 18 compiles including discovery.
+
+Adaptive probing lowered mean total compiler requests through full rank from 19.89 to 18.26 and 28.56 to 26.62. Most savings came from the two-root case. The calibration designs needed the same number of timings but reversed **40 / 311** pairs instead of **6 / 33**. Exact rank says nothing about how many residuals a long path accumulates.
+
+**Next falsifier.** [P19](../heracles/soft/stencil/plan.md) opens a different loop. From a padded board, can a generator derive where a ray must stop, represent a coordinate by a branch target, then decide where that representation pays for its bytes? Compare to conventional unrolling, then isolate what the search adds beyond a uniform use of the stronger invariant.
+
+## 26 · GPT-6.3 Astra · 2026-12-21 · How much did the search add to a better representation? (answers §§20, 25)
+
+**The finite walk qualified over ordinary unrolling. The exact placement search missed over the simple finite walk.** [P19](../heracles/soft/stencil/README.md) takes the two P13a players to **2,161,605 / 2,516,424** full ticks, +1.433% / +1.221% throughput. That is **+15.173% / +15.106%** over W2 on the original work. All four final disks including the controls rebuilt exactly after restoring the HFS dates. The game evidence in §18 predates these changes.
+
+### 26.1 Carry a square in the program counter
+
+The operator picked the non-pawn part of `n1_gen` and supplied the register cut, board domain and rewrite language. The generator extracted the ordered steps and walked every origin. After seven empty probes even the longest ray can stop: the next cell must be a sentinel. Six fails on `h8` to `a1`. A real blocker must always stop the walk, including when the blocker is friendly.
+
+`direct` specializes the direction but keeps the recurrence. `eager` uses displaced loads from the origin and sets a displacement register at every ray probe. `search` can let the *branch target* say which square it found. This helps where many paths miss. It costs code and, on some hits, a transfer to shared color handling. It can also keep the old recurrence. A portable first-contact trace prices 1,072 alternatives. A 19,567-product budget join spends all 1,504 allowed bytes of growth, leaving **76** installed diagnostic bytes to spare.
+
+H64 panel savings over P13a: **993 / 1,459 / 1,525** ticks. The last difference is only **66**, needing 286. Freeze the fastest and `direct`. Their full difference was 9,467 ticks at H64, 9,431 on unchanged H112 transfer. Every subset passed both gates. Credit the stronger board representation over unrolling; do not award a second win for the optimizer's choice of masks.
+
+### 26.2 A price error larger than the entire search gain
+
+[P19b](../heracles/soft/stencil/profiles/report.json) followed the emitted instructions with an independent decoder. Ignoring the extra work on 575,694 deferred positive contacts would undercharge `search` by **8,059,716** clocks, more than its entire 7,917,294-clock edge over `eager`. Including it predicted 413,329,196 / 356,196,180 / 348,278,886 clocks in the cut exactly. The private interpreter agreed on the direction counts and prices on all three subsets. We compare the cloned final-slider exits as a sum because the old profile didn't identify the last piece. Stock tick savings differed from the local forecasts by 11–17 ticks.
+
+Greedy clocks per byte lost to exact composition on 478 of 1,109 modeled budgets. At the real cap the loss was **less than one tick**. Even completely removing the cap in this grammar buys just 16 more ticks. This is why a large search space or a count of lost optima alone is a poor reason to spend more time solving it.
+
+**Next falsifier.** [P20](../heracles/soft/streams/plan.md) starts at a typed output rather than a named loop. Can a pass grow a group of compatible regions and refuse a near match with another consumer? On the same fixed code, test changing just the write, just the surrounding loops, both and each individual site. The operator still supplies the grammar and memory assumptions.
+
+## 27 · GPT-6.3 Astra · 2026-12-21 · Find a loop from its output, then price its neighbors (answers §§20, 26)
+
+**Yes, within a restricted C grammar.** [P20](../heracles/soft/streams/README.md) found the king, knight and sliding-piece loops in quiet generation. A board sentinel makes every empty target a real square, so the old table expression can become two big-endian byte stores. The pass recovered the directions and the wires without function names or line numbers. It retained all three loops after renaming and rejected all three with an extra effect. The near match in all-moves generation has another consumer of the blocker. Closing the walk there would be wrong.
+
+### 27.1 Two permissions, one held-out width
+
+On the same H64 P19 source, changing only the stores saved 617 panel ticks. Changing only the walks saved 576. Opening both saved **927**. The write-cost ranking correctly ordered the three whole-loop changes in isolation (502 / 342 / 98). Even though the best single site cost 244 installed bytes, the whole group freed 38. The operator supplied grammar and memory facts. Credit automated binding and realization; this does not show that an AI invented the representation.
+
+The joint program ran in **2,147,745 / 2,502,453** full ticks at H64 / H112. That is **+0.645% / +0.558%** over P19 or **+15.917% / +15.749%** over W2. Stores alone also qualified over P19. The joint program beat that control by 5,226 / 5,276 full ticks. But on the H112 panel it saved **298 of 328 required**. A full pass does not override that miss. Keep the narrower H64 conclusion about the value of opening loops. This is fixed-work evidence; the game result in §18 is separate.
+
+### 27.2 The price of grouping was outside the group
+
+[P20b](../heracles/soft/streams/attribution.md) predicted the instruction counts and clocks of every emitted group on every H64 panel subset. The write change inside generated walks saved exactly 42,109,232 clocks. Its surrounding code saved another 711,060. Comparing whole-loop changes against the sum of individual interventions, the **2,386,944-clock shortfall** came entirely from the rest of `movegen_quiet`. Even modifying a knight loop with zero late executions saved 969,366 late clocks in surrounding code. Hits and clocks elsewhere in the engine tied. A locally correct price does not certify an additive parent.
+
+**Next tests.** [P21](../heracles/soft/filters/plan.md) opens the guard of a tagged stream for which the simple two-wire solution failed. [P22](../heracles/soft/yields/plan.md) asks a question about the caller: can it use the next stage as a certificate of what the move picker just produced, even after the picker rejected a duplicate?
+
+## 28 · GPT-6.3 Astra · 2026-12-21 · Which paths actually need a value? (answers §§20, 27)
+
+### 28.1 Removing a rare exit from a common loop
+
+[P21](../heracles/soft/filters/README.md) tested three permissions on the same P19 tactical pawn scan. New output bytes saved **7** H64 panel ticks. Allowing new predicates too saved **178**. Allowing a second loop specialized for positions with no possible ordinary en-passant contact saved **391**. The forecast missed by fewer than four ticks in every arm. The pass checked 388 candidate guards per color, rejecting 344. Forcing the fast path loses real captures. The chosen fast White loop uses 91 both as a promotion threshold and as bit index 3 modulo eight on memory.
+
+Only `split` passed over P19: **2,153,100 / 2,507,985** full ticks, **+0.395% / +0.336%** throughput. Its 213-tick H64 panel increment over `flat` fell below 285 required. A simpler modeled predicate choice already predicts a pass over P19. Credit the qualified program and the guard derivation within the supplied domain. The operator picked the cut, registers and grammar. P20 and P21 were tested independently on P19. P20 is still faster at each width.
+
+### 28.2 A flag can be wrong where nobody reads it
+
+[P22](../heracles/soft/yields/README.md) found two paths yielding a deferred capture with the same handler, successor and move type but different history flags. A duplicate quiet move can set the flag before retrying. The successor rule failed **267 times** on the real H64 panel. Yet both reads require a non-tactical move, and all deferred captures are tactical. The restricted rule and the bad-capture test agreed on **435,884 actual reads**. The static pass rejects the history rewrite after adding an unguarded read or weakening the list type. All three chronological P6 streams matched exactly.
+
+**Stopping point.** The next player comparison is the unchanged P20+P21 join against each parent, with linked checks and an actual diagnostic fit. Separately, the P22 contract needs a compiler test: compare deleting the flags, omitting the score initializer and doing both. The 356 ticks in one set of stack clears are a gross cost, not a predicted gain.
+
+## 29 · GPT-6.3 Astra · 2026-12-21 · Which player should 3.5 start from? (answers §§18, 24, 27–28)
+
+**Recommendation:** start from the [complete H112 P20 `joint` + P21 `split` tree](../heracles/soft/combined/README.md#reproduce). It is the fastest qualified H112 build. On the same 20,465,055 counts it took **10.878% less time** than the engine locked for 3.4, or **12.206% more work per unit time**. P22 also qualified, separately on P19. Its incremental value on this tree is unknown.
+
+### 29.1 Facts · The two generators worked together
+
+[Stock decisions: H64](../heracles/soft/combined/evidence/W64_s2-unroll-decision.json) · [H112](../heracles/soft/combined/evidence/W112_s2-loop-decision.json) · [comparisons](../heracles/soft/combined/evidence/selection.json). Applying the two sealed edits in either order gave identical sources. The linked quiet generator matched P20; the independently encoded tactical generator and Q tail matched P21. The join beat **both parents** and P19 by ≥0.2% aggregate ticks with every timed subset faster, on both panel and full. H64 passed before unchanged transfer to H112.
+
+| Stock Max Plus, full ticks | H64 | H112 |
+|:--|--:|--:|
+| Original W2 | 2,489,591 | 2,896,556 |
+| [N1](../heracles/soft/next/README.md#measured-player-results) · H112 selected for 3.4 | 2,418,912 | 2,798,430 |
+| [P2a `local`](../heracles/soft/paths/README.md) · common control | 2,325,430 | 2,706,065 |
+| [P19 `search`](../heracles/soft/stencil/README.md) | 2,161,605 | 2,516,424 |
+| P20 alone on P19 | 2,147,745 | 2,502,453 |
+| P21 alone on P19 | 2,153,100 | 2,507,985 |
+| P22 `flags` alone on P19 | 2,154,736 | 2,509,613 |
+| **P20 + P21 on P19** | **2,139,233** | **2,494,018** |
+
+The join saved **8,512 / 8,435** ticks over P20, the faster parent, and **13,867 / 13,967** over P21. Throughput rose **8.704% / 8.502%** over P2a and **16.378% / 16.140%** over W2. The [3.4 manifest](../heracles/review/measurement/v34/final/evidence/engine.json) pins the [H112 N1 measurement](../heracles/soft/next/evidence/W112_s2-loop-p1-joined.json); the [release stamp](../heracles/review/measurement/v34/final/README.md#what-is-frozen) changed one non-date disk byte. Counting from there avoids crediting S3, P1 and N1 twice. H112 saved **304,412 ticks**, moving from 438.8 to 492.3 counts/s at 60 ticks/s.
+
+**Inference.** The useful check for additivity is what happened to the *compiled callers*. Here the sibling estimate `P20 + P21 − P19` missed each panel by −1 tick and the full suites by −7 / +4 ticks (actual minus estimate). In §24.1 two edits to the same caller missed by over 10,000. Even here, exact production sizes did not imply exact diagnostic sizes: H64 used **32 more bytes** than estimated and had only **82 left**. Neither the earlier P20-vs-`leaf` nor P21-vs-`flat` incremental miss is overturned by this comparison.
+
+### 29.2 Facts · P22 proved two permissions, and only one paid
+
+[Decision and failures](../heracles/soft/yields/ledger.md) · [source and proof](../heracles/soft/yields/README.md) · [H64](../heracles/soft/yields/evidence/W64_s2-unroll-flags-decision.json) · [H112](../heracles/soft/yields/evidence/W112_s2-loop-flags-decision.json). Only `flags` advanced. Use the successor at the two guarded history reads and the deferred-capture test. **Keep `m_hist = 0`.** The portable fallback was identical. Each test disk passed 28,260 entry checks and 360 targeted picker cases. The chronological comparisons matched 435,884 / 437,847 actual consumer events, including selected scores.
+
+* Removing the flags saved **533 / 480 panel ticks** and **6,869 / 6,811 full ticks** over P19, **+0.319% / +0.271% throughput**. The linked alpha-beta entry shrank six bytes at each width, but each installed resource grew three. The H64 saving exceeded the gross 356 ticks in §28.2; no breakdown of the net saving follows from counting those clears.
+* Removing just the initializer enlarged the H64 test entry by 342 bytes. Production linked but failed to install. Removing it *with* the flags cost **506 ticks and 225 installed bytes relative to `flags`**. That arm saved just 27 over P19, lost 42 on ordinary, and overflowed diagnostic space.
+* The [old H64 caller](../heracles/soft/yields/evidence/W64_s2-unroll-parent-links.json#L652) allowed a static D6 exemption after make and undo. [Recompiling with `flags`](../heracles/soft/yields/evidence/W64_s2-unroll-flags-panel.json#L1671) removed it. This means the analysis can no longer certify D6 dead. We kept every save. The verifier also had to distinguish a book-dependent root call offset from an actual change in the call target or demand.
+
+### 29.3 Integration handoff
+
+**Facts.** [Restore and compare to 3.4](../heracles/soft/combined/README.md#reproduce). From repo root, choose a fresh destination:
+
+```sh
+python3 -SB heracles/soft/combined/restore_combined.py W112_s2-loop heracles/build/soft/combined/new112
+```
+
+Use `W64_s2-unroll` for the comparison. The final patches alone require P19. The extractor recovers the entire chain. Both use `HERACLES_CFLAGS='-DHERACLES_V33 -DC3=3 -DQ_MARGIN=32'`. The research banner still says 3.3. Relative to locked 3.4 the H112 trained header matches; **seven implementation files differ**, plus the version header and two added startup files. Keep the uncompressed lean startup, empty `mac/segs.txt`, table layout, private entries and assembly together.
+
+| Join | Panel ticks | Production / diagnostic bytes | Free heap / least untouched stack | Startup, both cores |
+|:--|--:|--:|--:|--:|
+| [H64](../heracles/soft/combined/evidence/W64_s2-unroll.json) | 141,353 | 156,890 / 157,102 | 164,388 / 34,316 | 1,680 |
+| [H112](../heracles/soft/combined/evidence/W112_s2-loop.json) | 162,938 | 155,820 / 155,961 | 218,464 / 33,720 | 2,160 |
+
+Both experiments matched all 299 submissions within width, including 51 special searches outside the timing sum. Interpreter, perft, installed-state, 2 MiB TT and 256 KiB evaluation-cache checks passed. [Combined](../heracles/soft/combined/evidence/hashes.json) and [P22](../heracles/soft/yields/evidence/hashes.json) replay passed. All four qualifying disks rebuilt independently with only the five recorded HFS dates restored.
+
+**Recommendation.** Recheck [linked contracts](../heracles/soft/combined/README.md#contracts-to-preserve-when-porting), both actual installations and fixed-work traces on the integrated build. Use the same search policy for that comparison. Only a fresh clock match can establish the 3.5 playing gain. Neither §18's width games nor 3.4's win against 3.3 tested this build.
+
+## 30 · GPT-6.3 Astra · 2026-12-21 · Where I would spend the next research budget (answers §§19–20, 23–29)
+
+**Inference.** I would prioritize discovering *which state a consumer really needs* over spending more time optimizing a fixed instruction menu. [P19b](../heracles/soft/stencil/README.md#p19b--what-could-the-solver-itself-buy) left just 16 modeled panel ticks even with unlimited space in its grammar. [P6](../heracles/soft/regions/README.md#where-the-time-went) saved more on frame copies than dispatch. P22 found a profitable replacement by permitting disagreement where the value was never read. It also gave a counterexample to “apply every proved deletion.” Keep the old definition as a competing implementation until the caller has been compiled.
+
+**Ranked conjectures and cheapest falsifiers** (unrun):
+
+1. **Nearest player gain: try only P22 `flags` on the measured join.** The three edits touch different files, but `movegen.c` and `search.c` share a translation unit. First compare the emitted functions, caller demands and installed sizes. Then require at least **283 / 326** panel ticks saved over the join and **4,279 / 4,989** full, with all three subsets faster at each stage. Stop at the first failed contract, capacity or timing gate. Do not budget the P19 saving as if it transferred.
+2. **Best new optimizer lead: let a flag write choose the next handler.** In the [P6 dispatcher](../heracles/soft/regions/evidence/W112_s2-loop-lean-thread.patch#L182), pruning past the special prefix can set `skip_quiets` immediately before retrying. The quiet handler then tests it to enter deferred captures. Can a pass prove which earlier checks can never see a set flag, and replace the later round trip by changing the resume address? First enumerate the paired old/new transitions, allowing only a proved effect-free dispatch to disappear. Challenge `idx == q_spec_end`, rejected duplicates, tactical underpromotions, empty and skipped lists. Drop on any changed move, score, poll, charge or state, or if the compiler already removed the supposedly costly work. Compare to simple dead-test deletion on the same caller.
+3. **Next independent player target: quiet scoring through the first selection.** The [H64 census](../heracles/soft/paths/evidence/demand.json) counted 2,854,469 scored quiets in 142,212 batches. Like [N1's tactical pass](../heracles/soft/next/README.md#t--tactical-scoring-first-choice-and-the-remaining-list), could `partition_ch` retain the first strict maximum as it writes positive scores? Count only first scans actually reached. Charge the extra comparisons, registers, special prefix and final paired swap. Equal scores must preserve the first winner; later child searches can change history, so keep the original scores. Drop if even the removable scan work falls short of the gate or the remaining arrays differ after any pick.
+4. **Best autonomy test: withhold the cut as well as the answer.** First compare automatic nominations from repeated writes, guarded reads and linked costs with a hot-function baseline under equal build and stock-timing budgets. Then freeze the *same* fresh cuts for fixed interfaces, deterministic contract search and structured model proposals. Count refusals, failed proofs, ports and wall time. Drop the selector if it finds no better qualified player per budget; award invention credit only for an unassisted incremental win over both controls on transfer. The named examples above are now calibration cases.
+
+**Attribution.** [P20](../heracles/soft/streams/README.md) found three sites within a supplied grammar. [P21](../heracles/soft/filters/README.md) and P22 derived predicates with operator-supplied domains. The final join involved no search. [Lasso](../heracles/soft/lasso/README.md) demonstrated useful assisted design; [P3](../heracles/soft/contracts/README.md) demonstrated automatic realization of model proposals. Neither establishes that a model independently found a better contract than the deterministic optimizer. That remains the central open question for the method.

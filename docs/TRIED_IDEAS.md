@@ -98,6 +98,22 @@ Architecture probes and early models were also preserved in `/home/corban/heracl
 | Idea tried | Result and decision |
 |---|---|
 | H32 → H48 → H64 width | **Kept H48.** On 2.1M labels H48 scored +15.1 ± 33.4 over H32 at 360+6 (300), with game speed 550 → 520 nodes/s. On the 5.57M stack, B8/H48 benchmarked at 602 nodes/s and B8/H64 at ~565; B8/H64 had slightly worse float holdout (71.5 vs 70.4), even though its quantized validation loss was lower. |
+| [W1](../heracles/review/measurement/width/README.md) (2026-12-20): H40 and H64 on BIG20 (20.7M), host fixed counts | **H64 advanced to the 68000 port.** Pre-registered. Two seeds per arm against BIG20 H48 (two seeds), every seed pairing balanced. The F2/C switchboard (byte-identical rebuild of `d2a93a8a`) ran ALPHARED1, CORR, CONTH and SE for both sides. `8moves_v3` lines 10000–15999. H64: **+44.4 [+38.7, +50.0]** at 98,304 counts (4,000 pairs, K90T8 heads) and +39.3 [+33.1, +45.6] at 16,384 (4,000 pairs × two calibrations). Positive for all four seed pairings. Modelled 68000 price ≈ 12 Elo (0.38% of time per neuron, from the 602 → 565 nodes/s record), so ≈ +32 net. H40: −18.0 [−23.6, −12.4] at 98k, more than its ≈6 Elo time refund. Validation loss ranked the arms as the games did. The width effect grew with depth (+37.9 → +44.4 under the same heads). Network bytes: H48 32.5 KB, H64 42.9 KB. The original Huffman export exceeded I1's 8 KiB of free disk. |
+| [W2](../heracles/review/measurement/w2/README.md): lossless H64 on I1 | **Fits, with both accelerators.** Piece/lane prediction and Rice coding reduced the 42,997-byte W1 seed 2 network to 35,657 bytes. Caching 2,168 exact differences and computing longer moves directly preserves the 2 MiB TT and 256 KiB eval cache. The faster [unrolled readout](../heracles/review/measurement/w2/evidence/W64_s2-unroll.json) costs **+6.00% time/count** over I1 on Max Plus. Free: 1,536 bytes on the 800 KiB disk, 168,718 heap after first draw. All 360,592 installed table bytes matched the original export. W1 used a different H48 control and search; W2 measures the transfer directly. |
+| [W2 transfer](../heracles/review/measurement/w2/evidence/transfer-H64-I1.json): H64 vs the frozen 3.4 H48 candidate | **Qualified for the clock test.** At 98,304 counts on 768 reversed pairs, H64 scored 556/610/370, **+42.28 [+28.83, +55.86]** self-play Elo. Even the lower endpoint clears the estimated 11.84 Elo time cost. This comparison changes both width and training, with the same I1 search and K90T8 rule on both sides. |
+| [W2 cyclic 40/2](../heracles/review/measurement/w2/README.md#h64-vs-i1--cyclic-402): H64 vs I1 on Max Plus | **Passed.** 158/232/122 in 256 reversed pairs, **+24.5 [+2.7, +46.5]** self-play Elo. H64 searched 94.21% as many counts. No flags or illegal moves, all 72,356 Mac submissions matched host replay. Five draws reached the cap; scoring all five as losses gives +21.1 [−1.1, +43.4]. H64 became the control for further width tests. |
+| [W2 H80 vs H64](../heracles/review/measurement/w2/evidence/confirm-H80-H64.json): same BIG20 recipe, two seeds per width | **Cleared both price estimates at 98k.** +47.11 [+29.80, +64.65] at 16k fell to **+23.96 [+12.68, +35.29]** at 98k, 665/859/524 on 1,024 pairs. Prices: 12 Elo in the plan and 10.73 from +5.42% measured time/count on Max Plus. The seed 2 vs seed 2 subset alone gave +6.79 [−16.63, +30.26]. Cold code compiled for size, a 1,188-vector bank and a 45,540-byte lossless network leave 11,776 disk and 172,078 heap bytes free. |
+| [W2 H96 on Max Plus](../heracles/review/measurement/w2/evidence/W96_s2-loop.json) | **Fits losslessly.** Seed 2 went from 65,177 to 55,639 network bytes. The pawn/knight bank uses 168,560 bytes. The 800 KiB disk has 1,024 bytes free; heap has 147,076 bytes free with both accelerators. Inlining the bit reader brought startup within the original 2,400-tick deadline. All 540,880 installed table bytes matched. Cost: **+10.92% time/count vs H64** (≈21.09 Elo) or +5.22% vs H80 (≈10.35 Elo). |
+| [W2 H96 vs H80 and H64](../heracles/review/measurement/w2/README.md#games-at-matched-precision) | **H96 won the 98k selection.** Two seeds per width. Against H80: 652/897/499, **+26.00 [+14.90, +37.17]**. Against H64: 755/848/445, **+53.00 [+41.92, +64.19]**. All four seed pairings favored H96 in each test. Both lower endpoints cleared planned and measured costs. Projected gains over H64 are +31.91 Elo for H96 and +13.23 for H80, including the smaller banks. Full QA128 precision at all widths. |
+| [W2 cyclic 40/2](../heracles/review/measurement/w2/README.md#h96-vs-h64--cyclic-402): H96 vs H64 on Max Plus | **Inconclusive.** H96 scored 147/239/126 (52.05%), **+14.3 [−7.4, +36.0]** on 256 fresh reversed pairs. H96 used 99.88% of H64's charged time for 90.81% as many counts. No flags or illegal moves; the single capped draw cannot change the decision. All 69,579 Mac submissions matched host replay. H80 was not clock-tested. |
+| [H104–H128 capacity and time](../heracles/review/measurement/w2/README.md#beyond-h96) | **H112 chosen for training.** Diagnostic disks duplicate H96 inputs with zero extra output. All four booted on the 4 MiB Plus with the 2 MiB TT and matched H96 on 299 searches. H104/112/120/128 cost an estimated 5.97/11.50/18.72/26.34 Elo vs H96 on identical work. H120 fits all four size projections, H128 only some. These measure layout and speed; strength needs trained networks and games. |
+| [W3 H112 on Max Plus](../heracles/review/measurement/w2/extension.md#h112-on-max-plus) | **Fits losslessly.** Seed 2 compressed from 76,385 to 65,845 bytes. Direct arithmetic leaves 512 bytes on disk and 220,568 heap bytes free. The full TT was ready by tick 2,160 on both cores. At 423.9 counts/s the time cost is +4.89% vs H96 (≈9.71 Elo) and +16.35% vs H64 (≈30.80). [Deployed QA128/K90T8 validation MSE](../heracles/review/measurement/w2/extension.md#deployed-validation) fell 2.82% vs H96 over both seeds. |
+| [W3 H112 vs H96 and H64](../heracles/review/measurement/w2/extension.md#h112-strength-at-98304-counts) | **Qualified narrowly for H128.** At 98k, H112 scored 616/889/543 vs H96, **+12.39 [+1.12, +23.69]**. The point gain cleared both 12 Elo and the 9.71 estimated speed cost; the lower endpoint cleared neither. Against H64: 757/903/388, **+63.29 [+52.01, +74.71]**. The projected margin after speed (+32.49) is similar to H96's +31.91. |
+| [W3 H128 on Max Plus](../heracles/review/measurement/w2/extension.md#h128-on-max-plus) | **Fits losslessly with shared updates.** Seed 2 compressed from 87,160 to 76,208 bytes. The full TT was ready by tick 2,280 on both cores. Free: 1,024 disk and 134,762 heap bytes. All 721,168 table bytes matched. At 391.4 counts/s, time/count rose 8.30% vs H112 (≈16.21 Elo) and 26.00% vs H64 (≈47.01). Mean deployed validation MSE fell a further 1.90% vs H112. |
+| [W3 H128 vs H112 and H64](../heracles/review/measurement/w2/extension.md#h128-strength-at-98304-counts) | **Stop at H112.** At 98k, H128 scored 572/929/547 vs H112, **+4.24 [−6.62, +15.11]**. Even the upper endpoint was below the estimated 16.21 Elo incremental cost. Against H64: 822/853/373, **+77.43 [+65.90, +89.12]**. After speed the projected +30.42 margin also trailed H112's +32.49. No H128 clock test. |
+| [W3 cyclic 40/2](../heracles/review/measurement/w2/extension.md#h112-vs-h64--cyclic-402): H112 vs H64 on Max Plus | **H112 is the new 3.4 tournament benchmark.** In 1,200 fresh reversed pairs H112 scored 733/1,095/572 (53.35%), **+23.3 [+13.1, +33.6]** self-play Elo, with 12.83% fewer counts in 99.94% of H64's time. Even scoring all 11 capped draws as losses gives +21.7 [+11.5, +32.0]. No flags or illegal moves; all 344,258 Mac submissions matched host replay. |
+| [P1 · D32 lane order at H64 and H112](../heracles/review/measurement/architecture/wide_pairs/results.md) | **Use full rematching.** Fixed-work Max Plus throughput rose **1.417% / 1.154%** over S3, versus 0.544% / 0.686% from just flipping pairs. Faster on all three suites, identical evaluation scores and submissions, same code and capacity. S3 plus P1 raised throughput 2.479% / 2.078% over the original clock players. [Exact controls for compiler trials](../heracles/review/measurement/architecture/wide_pairs/results.md#compiler-handoff). |
+| [Locked 3.4 vs released 3.3](../heracles/review/measurement/v34/final/README.md#34-vs-released-33) · cyclic 40/2 | **Confirmed.** The rematched, compiler-optimized H112 scored 1,054/931/415 (63.31%), **+94.8 [+84.1, +105.7]** self-play Elo in 1,200 fresh reversed pairs. 3.4 searched 21.94% fewer counts in 99.13% of 3.3's time. No flags or illegal moves; all 347,606 submissions matched C replay. Treating all 12 capped games as losses gives +92.9 [+82.2, +103.9]. |
 | Input king buckets, then factorized opposite-wing/zone buckets | **Probe only; dropped tested forms.** At 1.4M, K2/K4 H32 worsened search-tree holdout MSE from 92.3 to 96.7/98.9. At 2.1M, factorized K2/H48 and K4/H32 scored 84.2/86.3 vs 79.8 for B8/H48. |
 | 12 output buckets (middlegame opposite-wing split), 16 (all phases split) | **Closed for these recipes.** B16 helped king-attack categories in the 2.1M float probe but worsened pawn endings (122.2 → 143.9). B12/H48 and B12/H64 vs B8/H48 at 360+6 (400 games each): −3.5 ± 29.5 and −0.9 ± 29.6. On 5.57M, B12/H64 still scored −3.5 ± 33.5 at 360+6 (300) and −17.4 ± 52.7 at 1800+30 (100) despite a better fresh holdout. FE `fe_b12_60ep` scored −8.7 [−28.7, +11.3] at 90k nodes (600). |
 | Bipolar SCReLU (`NNUE_BIPOLAR`, B8/H48) | **Closed as a release candidate.** Fresh holdout 75.4 vs 76.0, but −6.9 ± 33.3 Elo at 360+6 vs v3-step7 and −6.8% nodes/s. Optional support exists in `812b882`. |
@@ -107,6 +123,8 @@ Architecture probes and early models were also preserved in `/home/corban/heracl
 | Explicit passed-pawn inputs (`fe_pass`, `fe_pass_qa128`) | **Closed.** 600 host games each at 90k vs FE: +6.9 [−13.7, +27.6] and −0.6 [−21.7, +20.5]. |
 | Shared base plus queen-presence experts (`fe_qexp`, `fe_pass_qexp`) | **Closed.** Same 90k/600-game FE comparison: −32.5 [−55.2, −10.1] and −28.4 [−49.5, −7.6]. C and Python agreed; the report suspects overfitting and a discontinuity when queens are traded. |
 | Nonuniform `QA=128` codebook and interleaved 68k LUT (`fe_qa128`) | **Kept.** Quantization loss fell by 58%; host 90k result +6.4 [−12.4, +25.2] vs FE (600) was inconclusive. Kept for the reduced quantization loss and zero added cycles in the interleaved kernel; the v3.1 release match measures the bundle. |
+| [W1](../heracles/review/measurement/width/README.md): 32-level (5-bit) input-layer codebook. Lloyd k-means levels fitted at epoch 31, QAT for epochs 31–40 ([patch](../heracles/review/measurement/width/trainer-codebook.patch)) | **Closed as specified.** 16,384 counts against BIG20 H48, 4,000 pairs each: H64q **−51.9 [−58.4, −45.4]**, H80q −13.1 [−19.6, −6.7]. Paired penalty at H64 versus the shipped 256-level codebook: **−91.2 [−99.9, −82.4]**, failing the pre-registered −10 Elo viability line. Saves about 7 KB at H64 (3.9 bits/weight) and puts H80 in about H48's bytes. The fitted levels are 8–10 units apart where most weights lie, against 1 in the shipped codebook. Codebook validation loss rose 15%. Untested: gentler codebooks (7 bits, or unit steps kept near zero). |
+| [W1 follow-up](../heracles/review/measurement/width/lossless.py): lossless context coding of the input layer (entropy probe, no games) | **Probe only.** The shipped global Huffman code (6.76–6.82 bits/weight) is at the order-0 entropy. Measured entropies: conditioning on the same neuron's value on the previous stored square (8 buckets) gives 5.88–5.97 bits; per-neuron tables 6.12–6.17; per-piece 6.52–6.58. That is about 12% (≈ 5 KB at H64) before table or decoder overhead, at no Elo cost. A table-free version was also measured: the residual from that previous value, Rice-coded with the best parameter in each of six contexts. It takes 26,435 B at H48 and 36,206/36,336 B at H64, **3.6–3.7 KB below the shipped code**, which also drops the Huffman tables (≈ 0.27 KB). ([record](../heracles/review/measurement/width/logs/lossless.json)) |
 | Damp eval when NNUE and material disagree (`exp_s4_damp`) | **Closed.** −2.3 [−21.5, +16.9] vs FE, 600 host games at 90k nodes. |
 
 ### Why specialization and more expressive activations disappointed
@@ -653,6 +671,419 @@ and restarted searches, reverse traces, projections and intervals.
 Clean extraction verified 3,840 paths and board keys, every trial
 record, 303 optima including ties via independent solvers, 27 profiles
 on each split, paired intervals and the seven annotated examples.
+
+## Heracles: 3.4 research on released 3.3 (2026-12-20)
+
+[Full trial record](../heracles/review/measurement/v34/README.md) ·
+[plans](../heracles/review/measurement/v34/plan.md) ·
+[paired ledgers](../heracles/review/measurement/v34/evidence/).
+Baseline `ff127dd8` with `HERACLES_V33`: K90T8 and ALPHARED1.
+The [2457 FIDE-equivalent estimate](../heracles/review/measurement/method/v33/README.md)
+belongs to that disk. Host screens use self-play Elo at equal counts.
+The final [Max Plus match](../heracles/review/measurement/v34/README.md#r3--cyclic-402-on-max-plus)
+confirmed a **+21.1 [+1.7, +40.6]** self-play Elo gain at equal tournament
+time. Advance the [frozen player](../heracles/review/measurement/v34/evidence/player.json)
+as the 3.4 release candidate.
+
+**Reading the results.** Each opening pair reverses colors. `16k` and `98k` mean 16,384 and
+98,304 search counts per move. Brackets give pointwise 95% intervals. The
+[68000 cost estimates](../heracles/review/measurement/v34/README.md#max-plus-cost) use
+141 self-play Elo per doubling of speed at 98k to decide what deserved more games.
+Only R3 measured the combined player at equal tournament time.
+
+### Correction history and the quiescence shortcut
+
+| Idea | Result and decision |
+|---|---|
+| [C1](../heracles/review/measurement/v34/evidence/C1.json): transfer full pawn + continuation correction (CORR) from X01 | **Inconclusive.** 414/739/383 vs 3.3 on 768 pairs at 98k, +7.01 [−5.10, +19.14]. Below even the cheaper port’s estimated cost of 8.34 Elo. Skipped R2, the standalone clock match. |
+| [C3](../heracles/review/measurement/v34/evidence/guest.json): cheaper, identical CORR | **Keep the standalone implementation.** Extra 68000 time/count vs stock: original +10.66%, 16-bit key alone +10.74%, standalone +4.19%. All 299 submission traces agreed. |
+| [C3a–d](../heracles/review/measurement/v34/README.md#which-correction-variant-should-be-tested-deeper): restrict correction to full evaluations or to main search | Full evaluations only: +9.96 vs full CORR and +3.62 vs 3.3. Main only: +1.81 vs full CORR and +10.86 vs 3.3. Each used 384 pairs at 16k; all four intervals cross zero. Only main cleared its estimated cost. At [98k](../heracles/review/measurement/v34/evidence/D-main.json), main gained **+21.40 [+7.06, +35.81]** vs stock on 512 fresh pairs for 3.13% extra time/count. **Included in I1.** |
+| [C2](../heracles/review/measurement/v34/evidence/warm.json): add or substitute separate histories for White and Black non-pawns | **Probe only.** Adding them reduced warm prediction error by 84.03 [49.13, 118.93] cp² beyond refitting the old inputs. Replacing continuation increased it by 29.64 [−1.50, 60.78]. Only addition justified a game trial. |
+| [C4](../heracles/review/measurement/v34/evidence/C4.json): two extra non-pawn corrections at ¾ strength | **Park.** −3.39 [−20.50, +13.70] at 16k versus fast CORR, 512 pairs. Costs an additional 6.93% time/count and 73,110 bytes of free heap. |
+| [Q1](../heracles/review/measurement/v34/evidence/warm.json): use PeSTO piece-square table (PST) deltas for lazy stand pat | **Closed for this shortcut.** At 32 cp the extra PST reduced warm false highs from 0.0777% to 0.0479%, but saved 0.56% per count vs 0.61% with the parent alone. Both had ten warm misses by ≥100 cp. |
+| [Q2](../heracles/review/measurement/v34/evidence/Q2.json): use the negated parent score at beta + 32 after quiet moves | **Included in I1.** 210/384/174 vs stock on 384 reversed pairs at 98k, +16.30 [+0.11, +32.55]. No caps. |
+| [Q3](../heracles/review/measurement/v34/evidence/quiet_audit.json): separate score clipping, false highs and cache writes | **Diagnostic.** On 640 warm turns, clipping only true highs changed 201 moves vs stock, forcing only false highs 127, omitting the write alone two. With both score changes, omitting the write changed 201 moves. |
+
+**Postmortems**
+
+- **C1/C3: the key fit in a word, but looking up the correction still cost more than
+  maintaining the key.** In the original 68000 profile, applying CORR took 3.58% of
+  ordinary and 3.39% of late-position samples; pawn-key upkeep took 1.71% and 1.49%.
+  Narrowing the key kept the same pawn tests, indexing and history reads. The
+  [standalone port](../heracles/review/measurement/v34/correction.patch) instead updated the
+  key during move making using spare accumulator bytes and offboard piece-square entries.
+  It also simplified the continuation index and updates. That saved time on identical
+  searches, but full CORR still made [52.63M reads for 2.32M updates](../heracles/review/measurement/v34/evidence/activity.json).
+  The earlier +24 Elo was an average across X01 configurations. C1 tested the incremental
+  benefit on 3.3, whose K90T8 head already changes score scale and tempo. **Check next time:**
+  test CORR on and off with each head on the same starts, holding ALPHARED1 fixed, to
+  see whether the new head really reduced the value of correction.
+- **C3: skipping correction on material estimates left most of the cost.** Heracles
+  skips evaluation in quiescence when material alone is at least 450 cp outside
+  the window. The two [correction cells](../heracles/review/measurement/v34/correction.h)
+  together can shift a score by at most 128 cp. They cannot reverse that immediate
+  stand-pat decision, but they can change the score sent back or which captures survive
+  delta pruning. Omitting just those reads changed 148/768 submitted moves, yet reduced
+  overhead only from 4.19% to 3.92%. Its +3.62 vs stock missed the 7.82 Elo screening
+  threshold. Removing all quiescence correction also avoids tracking the last two
+  destinations down capture sequences. **Check next time:** compare main-only and full
+  CORR directly at 98k. Main-only’s deep win was against stock, not against full CORR.
+- **C2/C4: the extra keys predicted scores, not the value of changing a cutoff.** A
+  side’s non-pawn key survives an opposing quiet move. Even after excluding cells last
+  written by the same board, adding the keys reduced error by 76.49 cp²; replacing
+  continuation increased it by 41.56 cp². The keys complemented the last two moves’
+  context. Only 50,808 of 916,822 held-out warm updates had exact search scores. The
+  fit improved there too, but most targets were bounds from the engine’s own search. The
+  [analysis](../heracles/review/measurement/v34/analyze.py) refit all weights on fixed trees;
+  the [player](../heracles/review/measurement/v34/nonpawn.h) added two fixed-weight reads,
+  paid to maintain both keys and changed its own future targets. The 2.75% error reduction
+  says little about how often a better score crosses the right pruning threshold.
+  The 16k point estimate was −3.39 against a required +13.63 to justify a 98k test.
+  **Check next time:** re-search positions where the extra terms flip an actual pruning
+  decision and count recovered and newly missed moves before allocating another 64 KiB.
+- **Q1/Q3: the extra table had little work left to save.** After the material and cache
+  checks, the parent alone already predicted 1,697,112 skips. The
+  [two square lookups](../heracles/review/measurement/v34/quiet.h) added just 4,394 net
+  skips across 5,752,259 eligible warm visits (0.076%). The table took 19,200 RAM bytes
+  and 1,536 more disk bytes. Its better prediction rate did not make the Mac faster than
+  parent alone; there was no head-to-head strength test. Q3 also showed why counting
+  errors is insufficient: even a correct shortcut returns beta instead of the actual
+  higher score and can change later play. **Check next time:** play I1 with the raw
+  parent against I1 with the corrected parent. [I1a](../heracles/review/measurement/v34/evidence/parent_audit.json)
+  traced 7,472 of 8,545 warm false highs to skips enabled by correction.
+
+### Quiet-move ordering and pruning
+
+[F3](../heracles/review/measurement/v34/evidence/F3.json) played 768 pairs at 98k.
+Each opening matched a set of [switches](../heracles/review/measurement/v34/search.py)
+against its complement. These are effects averaged over the other switches. Only the
+static-gain rule showed a clear loss; three other rules missed the positive lower bound
+required for a Mac port.
+
+| F3 switch | Self-play Elo [95% interval] | Decision |
+|---|---:|---|
+| `policy`: reward the last quiet move by static gain | −18.48 [−30.98, −5.99] | Close this update rule |
+| `soft`: return only ¼ of the excess over beta on reverse futility | +8.90 [−3.59, +21.39] | Inconclusive |
+| `seehist`: adjust the quiet static exchange test by history | +11.20 [−1.29, +23.68] | Inconclusive |
+| `no_null`: veto null moves on a near-beta transposition table (TT) upper bound | −4.80 [−17.29, +7.68] | Inconclusive |
+| `CONTH`: restore two-ply continuation ordering | +23.48 [+10.99, +35.98] | Included in I1 |
+| `SE`: restore singular extensions, multi-cut and negative extensions | +14.39 [+1.90, +26.87] | Included in I1 |
+
+The [standalone ports](../heracles/review/measurement/v34/README.md#continuation-ordering-and-singular-extensions)
+cut the combined CONTH + SE overhead from 13.32% to 7.44% at identical fixed-work play.
+
+**Postmortems.** A [retrospective replay](../heracles/review/measurement/v34/f3_audit.py)
+counted what each rejected rule would have done at the same visits **without applying
+it**. All 768 stock 3.3 searches matched the archived iterations and submissions at 98k.
+The [counts below](../heracles/review/measurement/v34/evidence/f3_audit.json) cover the
+640 warm searches (turns 2–6 for each side on 64 openings). These are opportunities on
+stock trees, not independent games or a causal breakdown of F3’s Elo. Reproduce with
+`small f3_audit.py` using the [research shell setup](../heracles/review/measurement/v34/README.md#reproduction-on-the-research-machine).
+
+- **`policy`: the reward charged the move for giving up the turn.** Both static scores
+  favor the side to move. With a 31 cp mover bonus on each board, a positionally neutral
+  quiet gets `−child − parent ≈ −62`, almost the maximum penalty of −64. That example
+  uses the [measured 3.3 tempo](../heracles/review/measurement/v34/evidence/tempo.json).
+  In the replay **96.9% of 17.89M proposed updates were negative**. Even among quiet moves
+  whose final child search was eligible and produced a beta cutoff, 823,145/970,457
+  (84.8%) would have been penalized. The rule distinguished winners to some extent,
+  but at depth two, 45,066 would have received −64 in the same history table that
+  then rewards the cutoff with +64. Heracles uses that table for
+  ordering, pruning and late-move reductions. A slightly negative value can already add
+  a ply of reduction because `history >> 11` rounds down. **Check next time:** add back
+  the expected tempo cost of changing turns and test that signal for ordering alone
+  before letting it change search depth.
+- **`soft`: the immediate cutoff stays the same.**
+  Reverse futility still ends the search at exactly the same node. The smaller return
+  still clears beta there. Of 13,566,689 such returns to a parent move loop, **none**
+  changed whether that move beat alpha, and 51.7% still failed to beat the best score
+  already seen. The remaining changes can propagate through a bound stored for later
+  use. **Check next time:** trace which altered bounds get reused and re-search the
+  cutoffs they change. Counting reverse-futility returns alone overstates the reach.
+- **`seehist`: changing the exchange margin mostly left the answer intact.** Heracles
+  already orders and filters quiets using history before the exchange test. Adjusting its
+  margin by `−(history >> 7)` changed the threshold on 83.1% of 13,395,962 tests, but
+  flipped only **0.20%**: 21,339 new rejections and 5,611 new passes. Of the new
+  rejections, 21,099 were at depth two. There the stock margin is exactly −100 cp,
+  one pawn in Heracles’ exchange evaluator. Even a one-point tightening can reject a
+  pawn loss previously allowed. **Check next time:** compare a depth-two-only rule to
+  the full adjustment, and re-search the rejected moves for missed tactical resources.
+- **`no_null`: 3.3 already acts on the most informative upper bounds.** A TT upper bound
+  below beta already caps `eval` below the null-move threshold. The first veto therefore
+  did nothing. The tested version covered only `[beta, beta + 32)`: 34,590 of 2,086,984
+  completed null searches (1.66%). Skipping those would save failed probes, but also
+  forgo 2,376 immediate cutoffs and 2,983 replies that supplied a threatened square.
+  Heracles uses that square to prioritize escape moves and exempt them from pruning.
+  **Check next time:** measure work through the parent’s return, including the cost of
+  losing those cutoffs and threat hints, and verify which cutoffs were actually wrong.
+
+### Neural evaluation and training
+
+| Idea | Result and decision |
+|---|---|
+| [N1](../heracles/review/measurement/v34/README.md#did-the-new-training-data-win-games): refresh ⅛ of a matched FE fine-tune with warm 98k positions | **Stop this recipe.** At 16k the refresh scored −54.74 [−73.01, −36.75] vs the older-data control despite 21% lower warm label error. The control itself scored −27.20 [−44.72, −9.81] vs 3.3. No direct refresh vs 3.3 match. |
+| [N2](../heracles/review/measurement/v34/evidence/N2a.json): train tapered piece-square residuals alongside H48 | **Park.** +0.68 [−16.90, +18.26] vs the matched older-data control, −21.06 [−38.23, −4.00] [vs 3.3](../heracles/review/measurement/v34/evidence/N2b.json) at 16k. Each N1/N2 comparison used 512 reversed pairs. |
+| [N3](../heracles/review/measurement/v34/README.md#n3--pesto-or-just-a-change-of-scale): ⅛ PeSTO | **Park.** At 16k vs 3.3: positional terms alone −19.02 [−35.79, −2.34], scale control +5.09 [−11.93, +22.13], full blend +20.04 [+3.04, +37.14]. Full vs scale +6.11 [−11.10, +23.35]. At [98k vs stock](../heracles/review/measurement/v34/evidence/D-blend.json): 253/524/247, +2.04 [−12.45, +16.53]. Each match used 512 pairs. |
+| [N4](../heracles/review/measurement/v34/evidence/N4.json): BIG10 seed 2 with K90T8 | **Park this transfer.** 355/313/356 vs 3.3 on 512 reversed pairs at 16k, −0.34 [−17.43, +16.75]. The new weights cost 1.60% more time/count at the same H48 width. |
+
+**Postmortems**
+
+- **N1: the network got better at predicting these labels while the search got less
+  stable.** All three fine-tunes started from the 5.57M-position FE model. Even eight
+  more epochs on 524,288 older examples weakened the shipped player. Replacing 65,536
+  examples with search positions caused a second, separate loss. On 4,058 held-out
+  middlegame boards, [flipping only the turn](../heracles/review/measurement/v34/tempo.py)
+  measured a mover bonus of **31.36 cp for stock, 35.69 for the control and 62.32 for
+  the refresh**. A common bonus cancels when comparing two children with the same side
+  to move, but shifts absolute thresholds such as `eval >= beta` for null moves.
+  [Sibling ranking](../heracles/review/measurement/v34/evidence/data.json) improved from
+  60.99% to 62.70% vs the control, but the [last two iterations](../heracles/review/measurement/v34/evidence/tempo.json)
+  at 16k disagreed on the best move 180/768 times vs 133/768. The 90th-percentile score swing
+  rose from 24 to 39 cp. Position scores changed too, so tempo alone is unproven.
+  **Check next time:** freeze each net, restore stock tempo by phase, then compare
+  pruning decisions, iteration stability and fresh games against its own unadjusted export.
+- **N2: the learned square table did little to repair the weaker control.** H48 already
+  sees piece locations and has eight phase heads. The [trainer](../heracles/review/measurement/v34/train.patch)
+  centered each piece’s table so it could not simply relearn material. The largest
+  exported entry was 9.81 cp. On imbalanced warm boards the score slope against material
+  barely moved (0.834 → 0.835); across 16 held-out openings the mean squared error
+  reduction was 0.28 [−0.80, +1.36] × 10⁻⁴. The matched game result gives no reason to
+  blame the table for the whole loss to stock. It also gives no evidence that the extra
+  path freed useful neural capacity. **Check next time:** train both versions from
+  scratch on the full corpus and compare rankings on close move pairs before paying
+  to update two extra sums on the Plus.
+- **N3: the apparent PeSTO win mixed three changes.** Heracles already adds fixed
+  material to the neural score. The [scale control](../heracles/review/measurement/v34/blend.h)
+  keeps that material and shrinks the neural term, including tempo, to ⅞. The full blend
+  also replaces ⅛ of stock material with PeSTO’s and adds ⅛ of its square bonuses.
+  Adding just the bonuses to unscaled H48 lost games, consistent with counting placement
+  twice. The blend’s small lead over scaling alone was unresolved, and its gain against
+  stock did not repeat convincingly at 98k. Different openings prevent attributing the
+  change to depth alone. **Check next time:** hold neural gain and material values fixed,
+  toggle only the square terms at 98k, then price an incremental port if they win.
+- **N4: the earlier result answered a different question.** The
+  [5.57M → 10.57M comparison](FUTURE_IDEAS.md#7-on-policy-nnue-training-at-tournament-depth)
+  found +6.95 Elo against a matched retraining at 100k. N4 transferred one seed into
+  released 3.3 at 16k. Its interval still includes +6.95. Warm label error fell only
+  2.6% (214.47 → 208.93), while the mover bonus rose from 31.36 to 35.04 cp. The
+  [export check](../heracles/review/measurement/v34/big.py) verified the lane permutation
+  and lookup tables. It did not show that 3.3’s calibration suits those weights.
+  Identical width also permits different activation skips and search trees; neither
+  was isolated as the source of the slowdown. **Check next time:** compare matched seeds
+  at tournament depth against both the retrained control and released 3.3, giving each
+  network the same calibration budget.
+
+### Calibration, search tuning and the tournament decision
+
+| Idea | Result and decision |
+|---|---|
+| [T1](../heracles/review/measurement/v34/evidence/T1.json): tune 3.3 with full CORR, 384 training pairs per arm at 98k | **No demonstrated joint advantage.** Against untuned full CORR on 256 pairs each: calibration +26.52 [+4.57, +48.68], search +31.98 [+13.07, +51.09], joint +32.67 [+12.45, +53.11]. Joint vs search-only on 384 new pairs: −5.43 [−22.65, +11.76]. |
+| [D-tuned](../heracles/review/measurement/v34/evidence/D-tuned.json): freeze the search-only tune | **Qualified separately.** +23.79 [+8.38, +39.29] against 3.3 on 512 fresh 98k pairs. Extra time/count 5.33%. |
+| [I1](../heracles/review/measurement/v34/evidence/I1.json): CONTH + SE + main correction + Q2 | **Passed at equal counts.** 497/768/271 vs 3.3 in 768 new reversed pairs, **+51.49 [+39.68, +63.42]** at 98k. Measured +9.17% time/count (estimated cost 17.84 Elo). Both accelerators and 2 MiB TT retained; 8 KiB free on disk. |
+| [I1a](../heracles/review/measurement/v34/evidence/parent_audit.json): does correction change Q2? | **Diagnostic.** At the same warm visits in I1's trees, the corrected parent gave 8,545 false highs in 2,219,397 skips (0.3850%). The raw parent would have given 1,349 in 2,012,277 (0.0670%). No game comparison. |
+| [R3](../heracles/review/measurement/v34/evidence/R3.json): I1 vs archived 3.3, cyclic 40/2 | **Passed.** 136/271/105 (53.03%) on 256 fresh reversed pairs, +21.1 [+1.7, +40.6]. No flags or illegals. Two caps; assigning both to one side gives +19.7 to +22.4. The candidate searched 92.04% as many counts. [Host replay](../heracles/review/measurement/v34/evidence/R3-stops.json) matched all 67,807 submissions. |
+
+**T1 postmortem: the two tunes moved the same pruning threshold in opposite directions.**
+Both roughly halved the correction multiplier (7/16 for search, 8/16 joint). At a
+non-improving depth-three node, search-only raised the reverse-futility margin from
+225 to 258 cp, while joint lowered it to 183 cp and subtracted 5 cp more from the
+middlegame head. The direct match compared two different search policies. It could
+not isolate a gain from changing calibration, and 24 updates per arm do not establish
+convergence.
+
+**Why the search-only tune stayed separate.** The [selection rule](../heracles/review/measurement/v34/plan.md#i1--r3--final-selection)
+compared its [estimated gain after cost](../heracles/review/measurement/v34/evidence/choice.json)
+(+13.23) with the best other individual estimate (Q2, +17.55). There was no direct
+match against I1. Its settings were fitted with full CORR; I1 removed quiescence
+correction and added continuation ordering, singular extensions and the parent shortcut.
+**Check next time:** retune on I1, then swap just the calibrated head with search
+settings fixed on fresh openings.
+
+## Heracles 3.5 campaign (2026-12-21)
+
+Common host control for §§11–24: [locked 3.4 H112](../heracles/review/measurement/v34/final/README.md#what-is-frozen)
+at 98,304 counts/move on reversed opening pairs (`8moves_v3`). Final Mac Plus
+builds integrated winners onto GPT-6.3 Astra's `W112_s2-loop` (`P20 + P21`,
++12.206% fixed-work throughput vs 3.4) + `P22` flags. See the
+[Heracles 3.5 final report](../heracles/review/measurement/v35/final/README.md)
+and `heracles/review/measurement/v35/`.
+
+| Idea | Result and decision |
+|---|---|
+| [§11 Tempo bias calibration](../heracles/review/measurement/v35/s11_deep/summary.json) (`T = +12 cp` folded into `NNUE_B1[0..7]`) | **Kept in 3.5.** **+46.42 [+27.11, +66.01]** Elo vs locked 3.4 at 98k (`149/282/81`, 256 fresh pairs) at **0 cycles, 0 RAM, 0 disk bytes**. Flat optimum across `T = +12..+16 cp` (`−1.36 [−22.25, +19.52]`). Variance compression alone (`s11_var50_same` +8.14, `s11_var0_same` −8.82) was neutral. |
+| [§12 Competing-moves sibling gap](../heracles/review/measurement/v35/s12_competing/summary.json) (trained H112 from scratch on BIG20 + warm 98k pairs) | **Closed.** Both arms trailed H112 (`pointwise` −44.35, `gap` −63.12); gap regression lost to matched pointwise control **−19.02 [−41.17, +2.97]** (`129/226/157`, 256 pairs). |
+| [§13 TT sizing & RAM portfolio](../heracles/review/measurement/v35/s13_tt_curve/summary.json) (`1.0 MiB` TT + `512 KiB` EC + `751.1 KiB` `D37-R4` bank) | **Kept in 3.5.** Over 1,024 fresh 98k pairs each vs `2.0 MiB` TT: `1.5 MiB` −0.85 [−10.60, +8.90], **`1.0 MiB` +4.24 [−5.64, +14.13]**, `512 KiB` +4.58 [−4.95, +14.12] (`1.0 MiB` at 200k: −7.47 [−25.77, +10.80] over 256 pairs). Reinvesting freed RAM into `512 KiB` Eval Cache (+0.694%) + `751.1 KiB` greedy-packed `D37-R4` bank (3,216 vectors, `reach={0,2,2,4,4,3,1}`) added **+4.65% bit-exact 68000 speed** on identical 3.5 policy while keeping `MaxBlock = 192,150 B` (+63 KiB vs 3.4). |
+| [§14 Cyclic time management](../heracles/review/measurement/v35/s14_time/summary.json) (256-pair node-budgeted cyclic matches) | **Closed.** Stock TM beat fixed equal budget **+80.82 [+62.23, +99.88]** (0 vs 42 flags) and beat a variance-matched random spending control **+63.12 [+45.50, +81.05]**; hand-tuned TM scored **−5.43 [−22.06, +11.17]** vs stock. |
+| [§15 Variable-width Split-Q](../heracles/review/measurement/v35/s15_splitq/splitq_64_112_wf25_s1_summary.json) (jointly trained `64/112` and `80/144`) | **Closed.** Using fast Q lost −25.83 [−47.29, −4.57] (`64/112`) and −26.52 [−47.14, −6.07] (`80/144`) vs forced-full on the same net, and **−51.96 [−75.69, −28.70]** / **−48.49 [−70.64, −26.73]** directly vs H112 (far worse than the ~6 Elo Max Plus speed refund). Note: forced-full H144 alone scored +9.50 [−12.65, +31.73] vs H112. |
+| [§16 Group A + B SPSA on H112+t12](../heracles/review/measurement/v35/s16_ab/summary.json) (60-iter SPSA × 2 groups) | **Kept in 3.5.** Confirmed individually (`groupA` +21.74 [+3.58, +40.03]; `groupB` +19.70 [+0.42, +39.10] on 256 fresh pairs) and stacked (`groupAB` beat `t12` +13.58, `groupA` +15.62, `groupB` +6.11). Hardcoded at 0 extra cycles/RAM/disk (`corr_gain=18` via shift-add, `-DQ_MARGIN=31`). |
+| [§17 `q2_raw` parent correction](../heracles/review/measurement/v35/s16_ab/summary.json) | **Closed.** +11.54 on 3.4, +7.47 on `t12`, **−17.66 [−38.20, +2.76]** on `groupAB` (clashes with Group B `corr_gain=18` / `Q_MARGIN=31`); pooled +0.45 Elo across 768 pairs. |
+| [§18 H112 data scaling](../heracles/review/measurement/v35/s18_scale/big20_vs_big10.json) (matched 2-seed, matched-update BIG20 vs BIG10) | **Deferred to 3.6.** **+12.22 [−10.39, +34.93]** Elo (`148/234/130`, 256 pairs pooled across all 4 seed pairings) — ~6× H48's BIG20/BIG10 slope (+2.03), supporting a fresh 40M+ corpus for 3.6. |
+| [§19 Raw DEFLATE `CODE 2` loader](../heracles/review/measurement/v35/mac_build/build_v35.py) + fast boot | **Kept in 3.5.** Recovered **24,064 B (23.5 KiB)** free HFS space on the 800 KiB System 6 floppy (`132,849 / 157,184 B`) with 0 search-time cycle cost and cold boot **1,993 ticks JIT / 1,997 ticks interp** (`≤ 2,400`). |
+| [§20 Factorized king buckets](../heracles/review/measurement/v35/arch_pilot/) (`kb2_opp_h80`, `kb4_rf_h80` on BIG20) | **Closed.** Both lost at 98k vs H112 (`kb2_opp` **−35.41 [−58.05, −13.06]**, `kb4_rf` **−27.88 [−51.17, −4.85]**) even before refresh overhead. |
+| [§21 Multiply-free SWAR-32 L2](../heracles/review/measurement/v35/arch_pilot/) (`l2_8bip_h64`, `l2_4bip_h80`, `l2_4bip_h112`) | **Closed.** `h64` −49.88 [−72.35, −27.82], `h80` −10.86 [−35.03, +13.20], `h112` +8.14 [−13.04, +29.39] vs H112 — dominated by plain width and §22. |
+| [§22 Cached Pawn-King residual](../heracles/review/measurement/v35/mac_build/v35_pk.json) (`pk_shallow(64, 0)` + 16K×8 B STM-shared cache) | **Real equal-node win; excluded from 3.5 on 68000 clock.** Pooled +16.64 Elo (`z=+4.55σ`) across 8 pilot runs; **+13.24 [−2.14, +28.67]** on 512 fresh pairs over `groupAB` (`+69.80 [+54.26, +85.62]` stacked vs 3.4). Full verified 68000 port (`v35_pk`, 299/299 JIT + 51/51 interp exact) ran at **423.58 counts/s** vs `v35_nopk` **495.25** (**−14.47% speed**, ≈ −28–30 Elo clock penalty) due to middlegame pawn-move cache misses (`second` 21.5% runtime). |
+| [§23a Root EMA & §23b `pawn^kings` / `32K` CORR](../heracles/review/measurement/v35/final_confirm/summary.json) | **Closed.** §23a residual autocorrelation after `CORR` was `r = 0.0488` (−0.59 cp RMSE). On 512 fresh pairs over `groupAB`: `32K` CORR **−4.41 [−18.07, +9.23]**, `32K + pawn^kings` **−6.79 [−20.81, +7.22]**. |
+| [§24 Accumulator instability classifier](../heracles/review/measurement/v35/s23_s24/s23a_s24_results.json) (699 warm H112 checkpoints) | **Closed.** Search counters achieved **AUC 0.7441** vs **0.5361** for frozen accumulator activations; combining them degraded AUC to 0.6203 (−0.1238 lift). |
+| [Heracles 3.5 (`v35_d37r4_p22`) vs released 3.3](../heracles/review/measurement/v35/final/README.md) · cyclic 40/2 | **Confirmed & frozen.** **1,319/820/261 (72.04%)**, **+164.4 [+153.0, +176.2]** self-play Elo across 1,200 fresh reversed pairs (`16 / 73 / 310 / 439 / 362`, sign-flip `p = 1.806 × 10⁻¹⁴⁹`; indirect **+69.6 ± 15.9 Elo** over locked 3.4). Live 68000 speed **509.8 counts/s** (+14.00% vs 3.4's 447.2; 99.13% of 3.3's time, 10.46% fewer counts). 0 flags, 0 illegal moves; all **333,720** submissions matched host C replay. CAP sensitivity: +163.5 to +165.3. |
+
+**3.5 postmortems:**
+
+- **§11 Tempo bias: why a zero-cost shift gained +46 Elo.** Locked 3.4 inherited
+  K90T8's readout calibration from H48; on BIG20 H112 the resulting mean mover
+  bonus was inflated, distorting depth-sensitive absolute thresholds (`eval >=
+  beta` in NMP/RFP/razoring) across odd and even plies. [Screen](../heracles/review/measurement/v35/p1_screen/summary.json)
+  and [follow-up](../heracles/review/measurement/v35/s11_deep/summary.json)
+  confirmed that compressing tempo variance around the old mean was neutral
+  (`s11_var50_same` +8.14, `s11_var0_same` −8.82), whereas folding a flat
+  `T = +12 cp` shift into `NNUE_B1[0..7]` delivered **+46.42 [+27.11, +66.01]**
+  at 0 cycles, 0 RAM, and 0 disk bytes. **Check next time:** whenever changing
+  architecture, dataset, or width, recalibrate mean mover tempo before tuning
+  search constants or judging playing strength.
+- **§12 Competing-moves sibling gap: heavy replay of a small H48 pair pool
+  overfit and degraded BIG20.** Both `pointwise` (−44.35) and `gap` (−63.12)
+  lost badly to stock H112, and `gap` lost −19.02 [−41.17, +2.97] to `pointwise`.
+  The [trainer](../heracles/review/measurement/v35/s12_competing/train_s12.c)
+  and [logs](../heracles/review/measurement/v35/s12_competing/s12_gap_s1.train.log)
+  confirm three confounds: (1) `s12_pilot.py` reused only **16,286** archived
+  pairs from 3.3's H48 `N1` runs (not fresh H112 searches) and injected 512 pairs
+  into every 16,384-board BIG20 batch (~1,500 replays per pair over 40 epochs);
+  (2) held-out `check_gap_mse` on 1,035 disjoint pairs rose monotonically from
+  epoch 1 to 40 (`0.012084 → 0.013672` for `gap`, `0.012874 → 0.014264` for
+  `pointwise`) while BIG20 val MSE ended at `0.003718 / 0.003708` versus locked
+  3.4 H112's `0.003443–0.003470`; and (3) `mode == gap` applied `2.0×` gradient
+  weight (`wgp = 2 * pair_w`) without anchoring the children's absolute level,
+  repeating N1's pattern where higher offline sibling ordering (`65.14%` vs
+  `63.77%`) coincided with weaker games. What remains untested is a gently
+  weighted gap loss on a large (≥200k) fresh H112 pair pool matched to BIG20's
+  sampling rate. **Check next time:** require BIG20 val MSE to stay ≤ control
+  and held-out `check_gap_mse` to decrease before spending game budget.
+- **§14 Cyclic time management: stock TM already extracts >60 Elo of real
+  positional signal.** Against a variance-matched random spending control
+  (`[0.50, 1.50]` multiplier independent of position, 0 flags, +2.49% more total
+  nodes), stock TM won **+63.12 [+45.50, +81.05]**; against fixed equal budgets
+  it won **+80.82 [+62.23, +99.88]** (the [runner](../heracles/review/measurement/v35/s14_time_pilot.py)
+  confirms `tm_fixed`'s 42 flags came from setting `hard = rem` on `mleft == 1`
+  without the 512-node overshoot margin stock reserves). The single hand-tuned
+  variant `tm_tuned` pushed every multiplier harder and divided by `mleft + 2`,
+  which spent 3.88% fewer total nodes (`nodes_ratio = 0.9612`) and scored −5.43
+  [−22.06, +11.17]. This rules out naive aggressive retuning of the existing
+  multipliers, but does *not* test the originally proposed counterfactual
+  continuation-value tree (forked 25k–200k trajectories carrying TT and clock).
+  **Check next time:** match total node utilization (`nodes_ratio ≈ 1.00`) and
+  tune multipliers via SPSA or counterfactual game-score labels under a shared
+  cyclic clock rather than hand-chosen ratios.
+- **§15 Variable-width Split-Q: quiescence is too large a share of leaf
+  evaluations to tolerate a weaker head.** Both jointly trained networks lost
+  ~26 Elo when switching quiescence from full to fast on the *same* weights
+  (`64/112`: −25.83 [−47.29, −4.57]; `80/144`: −26.52 [−47.14, −6.07]) and ~50
+  Elo directly vs H112. The [portfolio audit](../heracles/review/measurement/v35/portfolio/portfolio_audit.json)
+  confirms why: **48.05%** (`30.96M / 64.43M`) of all post-eval-cache NNUE runs
+  happen inside quiescence. Meanwhile the [training logs](../heracles/review/measurement/v35/s15_splitq/splitq_64_112_wf25_s1.train.log)
+  confirm both a joint-training tax on `64/112` (`val_full = 0.003532` vs H112
+  `0.003443–0.003470`, costing −17.66 Elo even with full width forced) and a
+  large fast-vs-full error gap on *both* nets (`64/112`: `0.003989` vs
+  `0.003532`; `80/144`: `0.003835` vs `0.003394`, even though forced-full H144
+  scored +9.50 [−12.65, +31.73] vs H112). How much of the −26 Elo fast-vs-full
+  drop came from raw leaf inaccuracy versus main/Q boundary disagreement (depth-0
+  TT bounds and correction pollution) was not isolated; either way, it dwarfs
+  the 2.94% (~6 Elo) Max Plus physical-split speed ceiling. **Check next time:**
+  do not weaken depth-0 quiescence evaluations unless the speedup can pay for
+  tens of Elo, or restrict approximations strictly to deep `qply >= 2` nodes
+  after verifying the Max Plus cycle saving survives.
+- **§17 `q2_raw` parent correction: tuning Group B locked Q2 to the corrected
+  parent.** Pooled across 768 98k pairs `q2_raw` was flat (+0.45 Elo), swinging
+  from +11.54 on locked 3.4 and +7.47 on `t12` to **−17.66 [−38.20, +2.76]** on
+  `groupAB`. [I1a](../heracles/review/measurement/v34/evidence/parent_audit.json)
+  confirmed the trade-off: raw parents cut false highs (`0.3850% → 0.0670%`)
+  while skipping 207,120 fewer quiet evaluations (~9.3% fewer Q2 cutoffs).
+  Group B SPSA subsequently raised `corr_gain` (`16 → 18`) and retuned
+  `Q_MARGIN = 31` with corrected parents active; toggling `q2_raw` post-hoc
+  broke that coupled margin without re-tuning `Q_MARGIN` for raw parents (though
+  tightening to `m16` on 3.4 scored lower than `m32`: +6.79 vs +11.54). **Check
+  next time:** tune `Q_MARGIN` jointly with `q2_raw` and price the extra ~9% Q
+  evaluations on Max Plus before switching.
+- **§20 Factorized king buckets (H80 on BIG20): cutting active width cost more
+  than bucket specialization recovered.** Both `kb2_opp_h80_s1` (−35.41
+  [−58.05, −13.06]) and `kb4_rf_h80_s1` (−27.88 [−51.17, −4.85]) lost cleanly
+  to H112 at 98k even before charging bucket-crossing refreshes. Their
+  [training logs](../heracles/review/measurement/v35/arch_pilot/kb4_rf_h80_s1.train.log)
+  confirm worse float validation MSE than single-bucket H112 (`0.003656` and
+  `0.003563` vs `0.003443–0.003470`) and wider train–val gaps (`+0.000117` and
+  `+0.000108` vs `~0.000080`), showing that reducing active width from 112 → 80
+  hurt capacity more than `K=2` opposite-wing or rank+file `K=4` deltas gained
+  on 20.7M positions. Because the 3.5 hypothesis required beating H112 at H80
+  speed, full-width `H112 × K` (which adds refresh cost and 220–440 KiB RAM with
+  no width refund) was not tested. **Check next time:** only test king buckets
+  at matched active width (`H112` vs `H112`) on a ≥40M corpus (§18), logging
+  warm bucket-crossing refresh rates before porting.
+- **§21 Multiply-free SWAR-32 L2: wider L1 beats depth at small H, and L2 at
+  H112 cannot pay its 68000 readout cost.** Trading L1 width for L2 lost badly
+  on both val MSE and games (`H64 + L2(8)`: `val = 0.003658`, −49.88;
+  `H80 + L2(4)`: `val = 0.003554`, −10.86). At full width `H112 + L2(4)`, float
+  val MSE improved noticeably (`train 0.003286 / val 0.003366`), yet 98k games
+  gained only **+8.14 [−13.04, +29.39]** (single seed `s1`, quantized via
+  16-bit L1→L2 LUTs and bipolar `>>4` L2 activations in
+  [eval_v35_uci.py](../heracles/review/measurement/v35/arch_pilot/eval_v35_uci.py)).
+  Whether that small Elo translation reflects single-seed noise, `>>4`
+  quantization error, or weak move-ranking lift was not isolated, because even
+  +8.14 falls well below the ~15–20 Elo 68000 speed penalty of doubling inner
+  readout LUT traffic on every full evaluation. **Check next time:** measure
+  quantized-vs-float L2 MSE first, and only revisit L2 if explicit L1 sparsity
+  training (>75% zero lanes) keeps amortized readout cycles near H112.
+- **§22 Cached Pawn-King residual (`v35_pk`) vs RAM portfolio (`v35_d37r4_p22`):
+  real equal-node neural gain, defeated by middlegame pawn-move cache misses on
+  7.83 MHz 68000.** `pk_shallow(64, 0)` lowered float val MSE to `0.003324`
+  (`0.003207` for `pk_xl`), pooled +16.64 Elo (`z = +4.55σ`) across 8 pilot
+  runs, and confirmed **+13.24 [−2.14, +28.67]** on 512 fresh pairs over
+  `groupAB` (`+69.80 [+54.26, +85.62]` stacked vs 3.4). However, the
+  [portfolio audit](../heracles/review/measurement/v35/portfolio/portfolio_audit.json)
+  confirmed an **18.55%** PK miss rate at 16K entries (`14.60%` main / `22.82%`
+  Q; `14.31%` even phase-independent), and the exact 68000 port (`v35_pk`,
+  biased-SWAR-16 `pk_accum_swar_m68k` + 16K×8 B STM-shared table) measured
+  **423.58 vs 495.25 counts/s (−14.47% speed**, ≈ −28–30 Elo clock penalty:
+  21.5% runtime in `second`, 12.4% in `ordinary`, 6.3% in `late`). Conversely,
+  halving TT (`2.0 → 1.0 MiB`, +4.24 Elo over 1,024 pairs) funded `512 KiB`
+  Eval Cache + `751.1 KiB D37-R4` (+4.65% bit-exact speed on top of Astra's
+  P20–P22), turning a net-negative trade into a +14% live speed leap (`447.2 →
+  509.8` counts/s). **Check next time:** test a ≥3× cheaper PK variant (tiny
+  `pk_H = 16..24`, phase-independent key, or main-search-only PK skipping Q's
+  22.8% miss traffic) and require total 68000 overhead `< 4%`.
+- **§23a Root EMA & §23b `pawn^kings` / `32K` CORR: existing `16K` CORR already
+  exhausts almost all predictable residual.** Across 2,885 consecutive warm
+  turns ([s23a audit](../heracles/review/measurement/v35/s23_s24/s23a_s24_results.json)),
+  stock `CORR` reduced `(search_score − eval)` RMSE from `119.83 → 112.46 cp`
+  and dropped turn-to-turn residual autocorrelation from `r = 0.1103 → 0.0488`;
+  a fixed root EMA (`α = 0.5`) *worsened* RMSE to `114.54 cp`, and even an
+  in-sample optimal EMA (`α = 0.2, β = 0.239`) saved only `0.59 cp` (`111.87`).
+  For §23b across `2,364,556` warm `d >= 2` main-search nodes ([portfolio audit](../heracles/review/measurement/v35/portfolio/portfolio_audit.json)),
+  stock `16K` pawn + `16K` continuation `CORR` cut RMSE from `91.252 → 86.307 cp`
+  (`−4.945 cp`), whereas `32K/32K` saved only `0.154 cp` (`86.153`) and
+  `pawn^kings` saved only `0.084–0.094 cp` (`86.223 / 86.213`) while adding a
+  4K king-pair table worsened RMSE to `88.589 cp`. On 512 fresh pairs over
+  `groupAB`, both `32K` (−4.41 [−18.07, +9.23]) and `32K + pawn^kings` (−6.79
+  [−20.81, +7.22]) trended negative. Hashing king squares likely reduces entry
+  reuse across king moves inside the tree, and doubling table size halves update
+  density within a 98k search. **Check next time:** log warm-entry hit rate
+  alongside RMSE and require `≥ 1.5 cp` offline RMSE improvement over stock
+  `CORR` before running matches.
+- **§24 Shared accumulator instability signal: cheap search counters dominate,
+  and the 224-feature linear probe overfit on 699 rows.** Across 699 warm H112
+  checkpoints ([probe script](../heracles/review/measurement/v35/s23a_s24_offline.py),
+  5-fold game-grouped L2 logistic regression), 9 zero-cost search counters
+  available at 25k counts (`bkt`, `n_leg`, `|raw_ev|`, `|sc25|`, `|sc25 − raw|`,
+  `|sc25 − corr|`, `dp25`, `rf25`, fail-low flag) predicted `25k→200k` root move
+  flips (`21.75%` base rate) at **AUC 0.7441** (`logloss 0.4596`), `50k→200k`
+  flips at **0.6733**, and `≥40 cp` swings at **0.6777**. Frozen 224-dim SCReLU
+  activations alone scored near-random (**AUC 0.5361 / 0.5787 / 0.4259**), and
+  appending them degraded AUC on all three targets (`−0.1238`, `−0.0384`,
+  `−0.2178`). Code inspection confirms an experimental caveat: fitting 224
+  standardized features with `l2 = 50..200` on only ~559 training rows per fold
+  overfit heavily (combined `logloss` jumped from `0.4596 → 0.7811`), and the
+  probe tested only *frozen* value-trained activations rather than a jointly
+  trained volatility head. **Check next time:** collect ≥5,000 checkpoints and
+  sweep strong regularization / low-rank PCA or a jointly trained head before
+  concluding static lanes carry zero volatility signal — keeping the bar high
+  against the 0.7441 AUC already provided for free by search counters.
 
 ## Max Plus: emulation and performance
 
