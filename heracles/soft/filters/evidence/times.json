@@ -1,0 +1,8 @@
+{
+  "W64_s2-unroll-bytes-panel": 52.453382311039604,
+  "W64_s2-unroll-flat-panel": 53.45884533895878,
+  "W64_s2-unroll-split-panel": 65.93125764001161,
+  "W64_s2-unroll-split-full": 202.21891357802087,
+  "W112_s2-loop-split-panel": 51.136028723965865,
+  "W112_s2-loop-split-full": 177.18618991202675
+}

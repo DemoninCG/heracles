@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "inputs": {
+      "Makefile": "1663565ecf2fa34665da347b08b2960b9809e7698813f8bda8c547f37d4bb35c",
+      "src/kbd.c": "e2de956dd330a2e0b3f0a76a99544eff148f2cbd2f798ce0348e7ddfc1aa42d3",
+      "src/kbd.h": "b4b1b5b891a6dde163855ec5c54660771b73a9ba94d302dfe3b58cfb0ddb5651",
+      "src/macplus.c": "9e49c046725d33ca79fa4c52752c922d6d3cc483514f365c21d5ba392153f2db",
+      "src/main.c": "fbea00dfef905097b0ab70ea297f0c55271a1e0844aea73b13327d720240ed8a",
+      "src/maxplus.h": "68fd05e127699918d5f5155a2d5f386dd1f29df15ff28fa29b0cb133d5cab0ec",
+      "src/rtc.c": "83a978a538536aa751c292ec809b08805570963f784d8a84c776886d10071743",
+      "src/rtc.h": "632fcbbb4a8dfd1939124ea573ded431c2ff2b980eba582d00513da0d5d09879",
+      "src/scc.c": "82254534d4a8a73b8500f35a50aeff7655157c7ea67f1ddd2c677b342d3d1859",
+      "src/scc.h": "4f84dd1685debbcacfe04f1e6bec3659e48109100371474c274d2b28b8394cfa",
+      "src/sony.c": "5e6f776af9db393e50e6e83f8c6365ef0d3664925fdde41ddd9a6aa171e85223",
+      "src/sony.h": "ad07274a46849f5f8bf3e44ffb641d3bd97970b8118bd7280abc7672f7e9daae",
+      "src/via.c": "551644c493e86b1f14765cb5323d52ca5837dfab16da34b9a8fe4ff7485642b3",
+      "src/via.h": "5f1d0444a4650f738bb16c09bb6f7f3a5d35e3923f1a78ddf902f1ef5f5461b8",
+      "third_party/m68k_jit/.gitignore": "181314065df2f2fdaf920b1a8b5311daa216a2d6489a06ada5b49cc514d89417",
+      "third_party/m68k_jit/README.md": "98a559e9e6fa4e79134de7f18da7ca475b94c3c3bb9362e5a2241d759269f755",
+      "third_party/m68k_jit/m68k_decode.c": "25be295e745fa92052d09d17afebd679cb5c84bacf959640c1ce6310190fd491",
+      "third_party/m68k_jit/m68k_emit.c": "76e2472938be84d73afb850b7777a02a2d6fe0cfec8b2e20e8c266d9474f03e9",
+      "third_party/m68k_jit/m68k_jit.h": "02bcf37254c5ccfffacabfe92f90bd8aedc3d77276c3edbd989ef1b3ad895d2a",
+      "third_party/m68k_jit/tests/Makefile": "bc9602aee97db8136de5dcb32f72650bc9c56720e116e944ce6fead2b4eb7460",
+      "third_party/m68k_jit/tests/build/bench": "60c098ede4031c6e490e9d998ccc8e2a1e299b402e913994ebcead36db503d16",
+      "third_party/m68k_jit/tests/build/bench.c": "118b4e4a750ab16aa0d65223650defc54a313cb3a97af46d0879ac299c1e6322",
+      "third_party/m68k_jit/tests/build/dbg": "4de6e901bf032f2540bd90f92d7d3691ae525174fca6b4a6d7f69cacef1fa192",
+      "third_party/m68k_jit/tests/build/dbg.c": "21f49974e8c622a49ae09068e038b9355e0f8b993b0230db52be32f1a14152ff",
+      "third_party/m68k_jit/tests/build/fz68_M68KITAB.o": "ae9f859d4e897e7cacef2d2d140e38037eaa2916200defff0b6b8c4fb724043f",
+      "third_party/m68k_jit/tests/build/fz68_MINEM68K.o": "02869af81237da783e5d48e5e593d7336f61d869b1935eb1bb9d450c5d75451f",
+      "third_party/m68k_jit/tests/build/fz68_decode.o": "40ebf27df2c716bb5870ea27806db34299684a91371e5e39cfe1b2778116694d",
+      "third_party/m68k_jit/tests/build/fz68_emit.o": "51b3804e1aa8a8d1aa7a0734277e7475089f2e87b7aaf55752504b14956faa01",
+      "third_party/m68k_jit/tests/build/fz68_glue.o": "83b9a3026c05953ad9632e8b6f0fecef20e5e61bf2e0ed9c085c6cb5af80ff4c",
+      "third_party/m68k_jit/tests/build/fz68_jit_bridge.o": "dd298cf403bacef8db6e353116cc1ed5d33b35698b257946718edb1ad4f8b041",
+      "third_party/m68k_jit/tests/build/fz68p_MINEM68K.o": "bd53fb37a315460a5eaf77455f1a1ff8f8b323d761f7034ca244facbbc49d736",
+      "third_party/m68k_jit/tests/build/fz_decode.o": "c7e13b0a55a36f6ce122b8f38f691f41b5ada0640d5d6860054cec6924607910",
+      "third_party/m68k_jit/tests/build/fz_emit.o": "900215549666aaea0a8e62937107497ac3b44f1f4123467a49c69e20846a5da7",
+      "third_party/m68k_jit/tests/build/fz_emit_real.o": "1f90262aea39f0849834d5422ad48adaf95832ee2cb498799deab1c875a398eb",
+      "third_party/m68k_jit/tests/build/fz_emit_stub.o": "604448804d30d6cf013b4db4ec945dd6b32a2bc6d4e349e3327cac034063ecbf",
+      "third_party/m68k_jit/tests/build/jit_coverage": "4d33c974f5dbdf59f79e2499e0336328714ab12e0ffeaf2c99eb90a88039d925",
+      "third_party/m68k_jit/tests/build/jit_fuzz": "cd89d9e788c0d751ace1ed4964cd5346d9a29f3a6e372e6029fe161b8fba8586",
+      "third_party/m68k_jit/tests/build/jit_fuzz.o": "2332bfc429cddf5758789d100b75528375c3478ab94aea4d1b3f2bbcb0218e2b",
+      "third_party/m68k_jit/tests/build/jit_fuzz68": "a3b33cb62ddce3d27ff8dc5d247bfb656b0d6f4851954c5e3086efe01f11b6b4",
+      "third_party/m68k_jit/tests/build/jit_fuzz68.o": "326133d5219adb1cbb7ff54a7c7b77b8ade35023ca4bc948d7169c6ec52b9abf",
+      "third_party/m68k_jit/tests/build/jit_fuzz68_patched": "8a2d457604b3f98461296d29cb2f27c8dffa2019feb721a3590727b91eb915f4",
+      "third_party/m68k_jit/tests/build/jit_fuzz_real": "7b731d28e0997ed9a0ef8a1e8b596cfcab8261ec1735aaf382edc8260d622336",
+      "third_party/m68k_jit/tests/build/jit_fuzz_stub": "d8e0097200d8afb4feaf07e0e4c33884538b6041df15247a36d87253b7cec3f4",
+      "third_party/m68k_jit/tests/build/jit_smoke": "80354e8c23a2430738ac6f03d1e0f12fe85b16df42ffd38599baceda2c8d5be6",
+      "third_party/m68k_jit/tests/build/minem_patched/MINEM68K.c": "b42e0ad067eb17f68b6c8e616ccf4fb0009a5c389a09c80db7a6d738aa615a5d",
+      "third_party/m68k_jit/tests/fz68_patch_minem.py": "12daf47da2344f3a9d5b365fb14ea3990a8c712d8d036e12d66c86de9ae4897c",
+      "third_party/m68k_jit/tests/jit_coverage.c": "be7920576270cc198ce1e02861925989c016f6cec08469e6093e756c243143a1",
+      "third_party/m68k_jit/tests/jit_fuzz.cpp": "89199f7be31c84d2883358729d4a709aa49ef18c40225aa0088a5417edc091ba",
+      "third_party/m68k_jit/tests/jit_fuzz68.c": "d46907c8a67830e0b738ad3d08f77545e4c8669e2898de8aeddeb0195d6a8789",
+      "third_party/m68k_jit/tests/jit_smoke.c": "3b10368f10262e05afafa775970b8630d5173a32cf624e32104668ae02cb8043",
+      "third_party/m68k_jit/tests/m68k_emit_stub.c": "90fb8f8563d49746a4d9130635ada38c60e79bbdc58f32713599886f6f93640c",
+      "third_party/m68k_jit/tests/x64_selftest.c": "2d1441669aed17edbc3d2d82c77e442bdfe66065d1afb7baf6fc915662b20a0b",
+      "third_party/m68k_jit/tests/x64_selftest.py": "cf6ae1fbf1a7f3d8e0312379a2fa2aeee0099f1c7fa4145615ac51e4be57140a",
+      "third_party/m68k_jit/x64_emit.h": "6f888350db58aeb50fb8c2297552db6604f0da57a4d45a2fcdc6f087d0600f3a",
+      "third_party/minem/README.md": "c7698389f1254be0de84455217a973c9f985f9f2d6fb45e2116df0545b04bf02",
+      "third_party/minem/cfg/CNFUDALL.h": "989e2302a6483bb6f39ca5d80edb9809e38bbdada0d961f82b39a4bbdaf6586f",
+      "third_party/minem/cfg/CNFUDPIC.h": "8b8c95bf9d0c559c91351d4e592e8bfcdaad92798d715e94727cdf93af3cdba4",
+      "third_party/minem/cfg/CNFUIALL.h": "ccd8ab4c40fb619898c8b1ccb730e102396266c05a14b4f844b369fd7613e77e",
+      "third_party/minem/cfg/CNFUIPIC.h": "cf35361424baa271083293d882de9003103b3be4ca7f075aa2c4f560fff5128f",
+      "third_party/minem/src/DFCNFCMP.h": "b5d3f1ae3f9ce07fc4aad9d3d302e43c8c640fc198632b04353c2e583b4e6b3d",
+      "third_party/minem/src/ENDIANAC.h": "b094d93538f821a21652ab601a3f7a7262d7683379d0eaf6426270af4d3d0042",
+      "third_party/minem/src/GLOBGLUE.h": "e842f8d06cdb4be30b09e094e8825f7d913610bab158f8a5d3f911dde58c1ebb",
+      "third_party/minem/src/M68KITAB.c": "c622df9baf08655c6b66aa2ada07f58885f28360272b5bb867388d6efc0a6e81",
+      "third_party/minem/src/M68KITAB.h": "a944d9f1febbc41fdf8a6169a57816b52cd0d5c114c89da35c5d83af492265ec",
+      "third_party/minem/src/MINEM68K.c": "b47a98e4439c4f56a19aa203ee81be33e25bdd48da5ba4cc198403b3f0800a49",
+      "third_party/minem/src/MINEM68K.h": "421e513218c56da4c98c7453a5fe5585f72fc7910d59d09600056ff063f5f3c9",
+      "third_party/minem/src/OSGLUAAA.h": "6849361937cbf6a05c93cb56660dbac1c6316b3e18f4b707108ffbe63334ab15",
+      "third_party/minem/src/PICOMMON.h": "faf34a5bf6c7937e8bf58ef3eb0bf1216a5a05588ef97009417858bb2c1aaed8",
+      "third_party/minem/src/cycle_table.h": "4403370e3c6ddba03814738a2019128f80b4b051a2d1cfd80012c5a351a74d45"
+    },
+    "instrument": "321408d7a484fbee2b86e3cab481df658e7aa8bcd1fa8e8ed190200c61ca2d36",
+    "executable": "85eadfc62f2902c603966cdf4f607903a562ba1329976943c9f7a7aa62e04462",
+    "sampler": "1536e82725597eb08acacc286d3e6e27f36a85c3f946ab3c06e72fe4ce321e54"
+  },
+  "disk": "58b9cc9bcf2973b5df32b9f970016fd607d4fdacea49edebffd81d476e47aaf6",
+  "inventory": {
+    "calls": {
+      ".l1_scan": {
+        "symbol": "make_move_fast",
+        "pc": 87804,
+        "calls": [
+          {
+            "pc": 87152,
+            "weights": [
+              380392,
+              524001,
+              308640
+            ]
+          },
+          {
+            "pc": 87366,
+            "weights": [
+              75055,
+              114313,
+              64579
+            ]
+          }
+        ],
+        "recursive": false,
+        "visits": 1466980
+      },
+      "q_entry": {
+        "symbol": "q_entry",
+        "pc": 61026,
+        "calls": [
+          {
+            "pc": 62050,
+            "weights": [
+              6520,
+              6345,
+              27102
+            ]
+          },
+          {
+            "pc": 63340,
+            "weights": [
+              4424,
+              5681,
+              6229
+            ]
+          },
+          {
+            "pc": 63848,
+            "weights": [
+              136,
+              259,
+              467
+            ]
+          }
+        ],
+        "recursive": true,
+        "visits": 57163
+      },
+      "ab_entry": {
+        "symbol": "ab_entry",
+        "pc": 64622,
+        "calls": [
+          {
+            "pc": 73954,
+            "weights": [
+              6057,
+              3508,
+              1269
+            ]
+          }
+        ],
+        "recursive": true,
+        "visits": 10834
+      }
+    },
+    "masks": [
+      {
+        "pc": 87126,
+        "symbol": "make_move_fast",
+        "mask": 34952,
+        "temp": "%d0",
+        "tests": [
+          32776
+        ],
+        "dest": ".mm_chk_leg",
+        "weights": [
+          139498,
+          259369,
+          217733
+        ]
+      },
+      {
+        "pc": 87336,
+        "symbol": "make_move_fast",
+        "mask": 34952,
+        "temp": "%d1",
+        "tests": [
+          32776,
+          2048,
+          2056
+        ],
+        "dest": ".mm_gc_full",
+        "weights": [
+          209543,
+          274438,
+          202654
+        ]
+      }
+    ]
+  },
+  "suites": {
+    "ordinary": {
+      "trace": "3c76cbc7f96386d59855fc61e20c43d51dcfe2a4b549bb2466aa755f10f3f137",
+      "ticks": 42645,
+      "histograms": [
+        {
+          "0": 109072,
+          "8": 3498,
+          "128": 298,
+          "136": 299,
+          "2176": 297,
+          "2184": 2071,
+          "32768": 23916,
+          "32776": 38,
+          "34952": 9
+        },
+        {
+          "0": 180551,
+          "8": 2850,
+          "128": 73,
+          "136": 19,
+          "2176": 67,
+          "2184": 202,
+          "32768": 25776,
+          "32776": 5
+        }
+      ]
+    },
+    "late": {
+      "trace": "475ea153db2df33ac86947981f558b9c7019918d96b9415c608248cbef328072",
+      "ticks": 63898,
+      "histograms": [
+        {
+          "0": 231115,
+          "8": 2448,
+          "128": 92,
+          "136": 89,
+          "2176": 85,
+          "2184": 646,
+          "32768": 24888,
+          "34952": 6
+        },
+        {
+          "0": 244545,
+          "8": 1874,
+          "2184": 49,
+          "32768": 27969,
+          "34952": 1
+        }
+      ]
+    },
+    "second": {
+      "trace": "aa7764030bd86c65e18dedef361b97541acc8899945e834d695066c1b7c11422",
+      "ticks": 44631,
+      "histograms": [
+        {
+          "0": 129524,
+          "8": 10599,
+          "128": 5,
+          "136": 6,
+          "2176": 7,
+          "2184": 141,
+          "32768": 77346,
+          "32776": 77,
+          "32896": 1,
+          "32904": 1,
+          "34944": 1,
+          "34952": 25
+        },
+        {
+          "0": 133678,
+          "8": 7612,
+          "128": 4,
+          "136": 4,
+          "2184": 3,
+          "32768": 61280,
+          "32776": 70,
+          "32896": 1,
+          "32904": 1,
+          "34952": 1
+        }
+      ]
+    }
+  }
+}

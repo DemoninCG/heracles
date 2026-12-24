@@ -1,0 +1,61 @@
+{
+  "prompt": "Design ONE faster exact decision contract for the Heracles 7.83 MHz 68000 chess engine.\nReturn ONLY a single compact JSON value: the tree itself, no object wrapper, no markdown or prose.\nThe verifier rejects any counterexample (including unobserved inputs). Codegen uses inline C and\nan optimizing GCC backend, with fixed machine scan templates. Avoid extra work in frequent cases.\nBig-endian, no cache, 16-bit math cheaper than long. Whole H64 panel: 154313 guest ticks,\n123728 clocks/tick. Need >=309 ticks saved and faster in each subset. H112 diagnostic has\n126 available bytes before any savings. Large decision trees risk spills and code growth.\n\nGrammar: tree = [\"if\",test,treeTrue,treeFalse] or one terminal below. test = [op,x,y] where\nop is \"eq\" \"ne\" \"ult\" \"ule\" \"slt\" \"sle\" (u unsigned, s signed), or [\"all\",test,test] or\n[\"any\",test,test]. x,y are words. A word is a quoted variable, integer -32768..65535 or\n[op,x,y] with op \"add\" \"sub\" \"and\" \"or\" \"xor\" \"shr\" \"shl\" \"umin\" \"umax\" \"smin\" \"smax\".\nShifts are logical by literal 1..15, all word results wrap mod 65536. No other operators or\nnames. Limit 128 expression nodes, 10 leaves, depth 14 and 2400 characters. A terminal \"slow\"\nperforms the unmodified reference decision; use it for rare cases if useful.\nW: mate-distance bounds on every non-root search entry. Variables \"a\" and \"b\" are\narbitrary SIGNED 16-bit alpha and beta (also allow a>=b); \"d\" is unsigned search ply 0..63.\nReference: x=max_signed(a,d-29000), y=min_signed(b,28999-d); if x>=y return x and stop,\nelse continue with updated a=x and b=y. Terminal \"keep\" means continue unchanged with NO test.\n[\"exit\",value] stops immediately and returns that word. [\"bounds\",v,w] applies the two\nwords simultaneously as x,y, then performs the mandatory signed x>=y check, stopping with\nx or continuing with both. \"slow\" is the exact reference, inline. GCC currently materializes\nboth clamps separately with spills and reloads in AB and multiple stack accesses in horizon Q.\nTry replacing the decisions, proving fast routes and exploiting the common distribution.\n\nMeasured counts by caller (brief=h<4, tight=b-a==1; not preconditions):\n{\"ab\": {\"change_hi\": 67, \"change_lo\": 61, \"cut\": 0, \"tight\": 647645, \"wide\": 9409, \"window\": 657054}, \"checked\": {\"change_hi\": 0, \"change_lo\": 0, \"cut\": 0, \"tight\": 0, \"wide\": 0, \"window\": 0}, \"horizon\": {\"change_hi\": 88, \"change_lo\": 38, \"cut\": 0, \"tight\": 338099, \"wide\": 3569, \"window\": 341668}}\nSecond and final attempt. Your previous contract and diagnostic are below. Witness words\nare unsigned bit patterns; i is an arbitrary history slot. Fix the rejection if any.\nIf correct, target a DIFFERENT, cheaper common route or representation. No explanation.\n{\"failure\": \"no response within budget\", \"previous\": \"\", \"proof\": \"transport\"}",
+  "protocol": "99c2d01f0fde003f1018e358bfbbe96f9c0a9a873b840afce420487f1b7c3c47",
+  "proposal": {
+    "model": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "started": "2026-12-20T15:23:38.690997+00:00",
+    "sha": "fa15280d04309d9a0aae9e726e75945258baaa6a99ab6cb65bdfdc4880151b35",
+    "raw": "[\"if\",[\"all\",[\"sle\",-28937,\"a\"],[\"sle\",\"b\",28936]],[\"bounds\",\"a\",\"b\"],\"slow\"]",
+    "tokens": null,
+    "usd": null,
+    "seconds": 16.522896781971212
+  },
+  "test": {
+    "tree": [
+      "if",
+      [
+        "all",
+        [
+          "sle",
+          -28937,
+          "a"
+        ],
+        [
+          "sle",
+          "b",
+          28936
+        ]
+      ],
+      [
+        "bounds",
+        "a",
+        "b"
+      ],
+      "slow"
+    ],
+    "proof": "unsat",
+    "solver": "4.13.4"
+  },
+  "proof_seconds": 0.040874550002627075,
+  "reuse": "WB1",
+  "measured": "73df091e4d50c48dbdd0cccc09bf9fa7503f0f2aa5a4871a5ef2628542ab2703",
+  "price": {
+    "ticks": 153807,
+    "saved": 506,
+    "subset_saved": {
+      "ordinary": 136,
+      "late": 202,
+      "second": 168
+    },
+    "bytes": 154962,
+    "extra_bytes": -96,
+    "passes": true
+  },
+  "reuse_seconds": 69.39876219199505,
+  "check_seconds": 0.042285434959921986,
+  "charge": 69.44104762695497
+}

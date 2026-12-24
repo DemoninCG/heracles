@@ -1,0 +1,998 @@
+{
+  "save-2": {
+    "grow": {
+      "hits": 0,
+      "attempts": 4914,
+      "pairs": 4368,
+      "cartesian": 0,
+      "indexed": 0,
+      "proof_ns": 0,
+      "matches": 115,
+      "first_ns": 0,
+      "first_wall_ns": 142689,
+      "arm": "grow",
+      "task": "save",
+      "regs": 2,
+      "best": [
+        [
+          12,
+          2
+        ],
+        [
+          [
+            "store",
+            0,
+            -1,
+            4
+          ]
+        ]
+      ],
+      "unique": 115,
+      "fingerprint": "31e465bc802cd757f81ab897f09005c922efd12615e23e107381c2ac51f57271",
+      "rss_kib": 18056,
+      "cpu_ns": 29118273,
+      "wall_ns": 109890412
+    },
+    "scan": {
+      "hits": 0,
+      "attempts": 90,
+      "pairs": 901,
+      "cartesian": 901,
+      "indexed": 0,
+      "proof_ns": 1907733,
+      "matches": 115,
+      "first_ns": 0,
+      "first_wall_ns": 273015,
+      "arm": "scan",
+      "task": "save",
+      "regs": 2,
+      "best": [
+        [
+          12,
+          2
+        ],
+        [
+          [
+            "store",
+            0,
+            -1,
+            4
+          ]
+        ]
+      ],
+      "unique": 115,
+      "fingerprint": "31e465bc802cd757f81ab897f09005c922efd12615e23e107381c2ac51f57271",
+      "rss_kib": 18064,
+      "cpu_ns": 7832471,
+      "wall_ns": 8416726
+    },
+    "hybrid": {
+      "hits": 48,
+      "attempts": 90,
+      "pairs": 115,
+      "cartesian": 901,
+      "indexed": 85,
+      "proof_ns": 1000107,
+      "matches": 115,
+      "first_ns": 209004,
+      "first_wall_ns": 366254,
+      "arm": "hybrid",
+      "task": "save",
+      "regs": 2,
+      "best": [
+        [
+          12,
+          2
+        ],
+        [
+          [
+            "store",
+            0,
+            -1,
+            4
+          ]
+        ]
+      ],
+      "unique": 115,
+      "fingerprint": "31e465bc802cd757f81ab897f09005c922efd12615e23e107381c2ac51f57271",
+      "rss_kib": 18048,
+      "cpu_ns": 6059222,
+      "wall_ns": 6485789
+    },
+    "directed": {
+      "hits": 0,
+      "attempts": 18,
+      "pairs": 0,
+      "cartesian": 0,
+      "indexed": 0,
+      "proof_ns": 0,
+      "matches": 1,
+      "first_ns": 0,
+      "first_wall_ns": 190809,
+      "arm": "directed",
+      "task": "save",
+      "regs": 2,
+      "best": [
+        [
+          12,
+          2
+        ],
+        [
+          [
+            "store",
+            0,
+            -1,
+            4
+          ]
+        ]
+      ],
+      "unique": 1,
+      "fingerprint": "8692baeb308afb1bb234c661f5a81c1246f2e7fa7489a2486afa7e9f2d37b231",
+      "rss_kib": 17944,
+      "cpu_ns": 382499,
+      "wall_ns": 1032203
+    }
+  },
+  "rename-3": {
+    "grow": {
+      "hits": 0,
+      "attempts": 51987,
+      "pairs": 47988,
+      "cartesian": 0,
+      "indexed": 0,
+      "proof_ns": 0,
+      "matches": 14,
+      "first_ns": 742288,
+      "first_wall_ns": 1211698,
+      "arm": "grow",
+      "task": "rename",
+      "regs": 3,
+      "best": [
+        [
+          16,
+          6
+        ],
+        [
+          [
+            "move",
+            0,
+            2,
+            2
+          ],
+          [
+            "store",
+            0,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      "unique": 14,
+      "fingerprint": "710405ddf4fd848d93b63490c21d6ffab1647a0e6a8c10ab18a98d8f02ccecf8",
+      "rss_kib": 18072,
+      "cpu_ns": 253544275,
+      "wall_ns": 1188486060
+    },
+    "scan": {
+      "hits": 0,
+      "attempts": 156,
+      "pairs": 3441,
+      "cartesian": 3441,
+      "indexed": 0,
+      "proof_ns": 1001394,
+      "matches": 14,
+      "first_ns": 5243168,
+      "first_wall_ns": 11125010,
+      "arm": "scan",
+      "task": "rename",
+      "regs": 3,
+      "best": [
+        [
+          16,
+          6
+        ],
+        [
+          [
+            "move",
+            0,
+            2,
+            2
+          ],
+          [
+            "store",
+            0,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      "unique": 14,
+      "fingerprint": "710405ddf4fd848d93b63490c21d6ffab1647a0e6a8c10ab18a98d8f02ccecf8",
+      "rss_kib": 18060,
+      "cpu_ns": 12259584,
+      "wall_ns": 89609601
+    },
+    "hybrid": {
+      "hits": 83,
+      "attempts": 156,
+      "pairs": 14,
+      "cartesian": 3441,
+      "indexed": 370,
+      "proof_ns": 0,
+      "matches": 14,
+      "first_ns": 3285228,
+      "first_wall_ns": 4230573,
+      "arm": "hybrid",
+      "task": "rename",
+      "regs": 3,
+      "best": [
+        [
+          16,
+          6
+        ],
+        [
+          [
+            "move",
+            0,
+            2,
+            2
+          ],
+          [
+            "store",
+            0,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      "unique": 14,
+      "fingerprint": "710405ddf4fd848d93b63490c21d6ffab1647a0e6a8c10ab18a98d8f02ccecf8",
+      "rss_kib": 18196,
+      "cpu_ns": 8284998,
+      "wall_ns": 8579669
+    },
+    "directed": {
+      "hits": 512,
+      "attempts": 897,
+      "pairs": 0,
+      "cartesian": 0,
+      "indexed": 0,
+      "proof_ns": 0,
+      "matches": 5,
+      "first_ns": 16652653,
+      "first_wall_ns": 90230641,
+      "arm": "directed",
+      "task": "rename",
+      "regs": 3,
+      "best": [
+        [
+          16,
+          6
+        ],
+        [
+          [
+            "move",
+            0,
+            2,
+            2
+          ],
+          [
+            "store",
+            0,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      "unique": 5,
+      "fingerprint": "3bf77d67b8656f56ff026ec899273f54da4eceee434ba093f37e596e9c63534c",
+      "rss_kib": 18176,
+      "cpu_ns": 27644783,
+      "wall_ns": 100744459
+    }
+  },
+  "rename-4": {
+    "grow": {
+      "hits": 0,
+      "attempts": 282948,
+      "pairs": 266304,
+      "cartesian": 0,
+      "indexed": 0,
+      "proof_ns": 2674558,
+      "matches": 14,
+      "first_ns": 1825948,
+      "first_wall_ns": 2727142,
+      "arm": "grow",
+      "task": "rename",
+      "regs": 4,
+      "best": [
+        [
+          16,
+          6
+        ],
+        [
+          [
+            "move",
+            0,
+            3,
+            2
+          ],
+          [
+            "store",
+            0,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      "unique": 14,
+      "fingerprint": "aeeb0b08c007ff4e74861d63d7a37a02456628f5f25dbb9f515cafa668e6bc0e",
+      "rss_kib": 18040,
+      "cpu_ns": 1387681193,
+      "wall_ns": 5104219799
+    },
+    "scan": {
+      "hits": 0,
+      "attempts": 544,
+      "pairs": 25610,
+      "cartesian": 25610,
+      "indexed": 0,
+      "proof_ns": 998439,
+      "matches": 14,
+      "first_ns": 28705520,
+      "first_wall_ns": 100477731,
+      "arm": "scan",
+      "task": "rename",
+      "regs": 4,
+      "best": [
+        [
+          16,
+          6
+        ],
+        [
+          [
+            "move",
+            0,
+            3,
+            2
+          ],
+          [
+            "store",
+            0,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      "unique": 14,
+      "fingerprint": "aeeb0b08c007ff4e74861d63d7a37a02456628f5f25dbb9f515cafa668e6bc0e",
+      "rss_kib": 18584,
+      "cpu_ns": 71933823,
+      "wall_ns": 305287733
+    },
+    "hybrid": {
+      "hits": 370,
+      "attempts": 544,
+      "pairs": 14,
+      "cartesian": 25610,
+      "indexed": 1560,
+      "proof_ns": 599685,
+      "matches": 14,
+      "first_ns": 18538923,
+      "first_wall_ns": 87796698,
+      "arm": "hybrid",
+      "task": "rename",
+      "regs": 4,
+      "best": [
+        [
+          16,
+          6
+        ],
+        [
+          [
+            "move",
+            0,
+            3,
+            2
+          ],
+          [
+            "store",
+            0,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      "unique": 14,
+      "fingerprint": "aeeb0b08c007ff4e74861d63d7a37a02456628f5f25dbb9f515cafa668e6bc0e",
+      "rss_kib": 18612,
+      "cpu_ns": 23156264,
+      "wall_ns": 94088185
+    },
+    "directed": {
+      "hits": 2923,
+      "attempts": 4352,
+      "pairs": 0,
+      "cartesian": 0,
+      "indexed": 0,
+      "proof_ns": 0,
+      "matches": 5,
+      "first_ns": 65726482,
+      "first_wall_ns": 313402530,
+      "arm": "directed",
+      "task": "rename",
+      "regs": 4,
+      "best": [
+        [
+          16,
+          6
+        ],
+        [
+          [
+            "move",
+            0,
+            3,
+            2
+          ],
+          [
+            "store",
+            0,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      "unique": 5,
+      "fingerprint": "a0501834a6f1d26b4f88b3910461f0d757799a4d2eb3e1e429e4b9a036968a5f",
+      "rss_kib": 18872,
+      "cpu_ns": 139333106,
+      "wall_ns": 604591287
+    }
+  },
+  "rename-6": {
+    "grow": {
+      "hits": 0,
+      "attempts": 3132150,
+      "pairs": 3006864,
+      "cartesian": 0,
+      "indexed": 0,
+      "proof_ns": 454131,
+      "matches": 14,
+      "first_ns": 8945448,
+      "first_wall_ns": 70431604,
+      "arm": "grow",
+      "task": "rename",
+      "regs": 6,
+      "best": [
+        [
+          16,
+          6
+        ],
+        [
+          [
+            "move",
+            0,
+            5,
+            2
+          ],
+          [
+            "store",
+            0,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      "unique": 14,
+      "fingerprint": "a80b70d5d2d8456e633c3181332a63e9567ee89f3728f9dfa1a6f30fb5701cb0",
+      "rss_kib": 17928,
+      "cpu_ns": 15953820926,
+      "wall_ns": 50413343187
+    },
+    "scan": {
+      "hits": 0,
+      "attempts": 3300,
+      "pairs": 411510,
+      "cartesian": 411510,
+      "indexed": 0,
+      "proof_ns": 0,
+      "matches": 14,
+      "first_ns": 232066096,
+      "first_wall_ns": 453126677,
+      "arm": "scan",
+      "task": "rename",
+      "regs": 6,
+      "best": [
+        [
+          16,
+          6
+        ],
+        [
+          [
+            "move",
+            0,
+            5,
+            2
+          ],
+          [
+            "store",
+            0,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      "unique": 14,
+      "fingerprint": "a80b70d5d2d8456e633c3181332a63e9567ee89f3728f9dfa1a6f30fb5701cb0",
+      "rss_kib": 20760,
+      "cpu_ns": 941192645,
+      "wall_ns": 1921804505
+    },
+    "hybrid": {
+      "hits": 2738,
+      "attempts": 3300,
+      "pairs": 14,
+      "cartesian": 411510,
+      "indexed": 14500,
+      "proof_ns": 1508541,
+      "matches": 14,
+      "first_ns": 98519566,
+      "first_wall_ns": 203933688,
+      "arm": "hybrid",
+      "task": "rename",
+      "regs": 6,
+      "best": [
+        [
+          16,
+          6
+        ],
+        [
+          [
+            "move",
+            0,
+            5,
+            2
+          ],
+          [
+            "store",
+            0,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      "unique": 14,
+      "fingerprint": "a80b70d5d2d8456e633c3181332a63e9567ee89f3728f9dfa1a6f30fb5701cb0",
+      "rss_kib": 21524,
+      "cpu_ns": 142067422,
+      "wall_ns": 294780899
+    },
+    "directed": {
+      "hits": 33138,
+      "attempts": 42150,
+      "pairs": 0,
+      "cartesian": 0,
+      "indexed": 0,
+      "proof_ns": 0,
+      "matches": 5,
+      "first_ns": 473099575,
+      "first_wall_ns": 987586054,
+      "arm": "directed",
+      "task": "rename",
+      "regs": 6,
+      "best": [
+        [
+          16,
+          6
+        ],
+        [
+          [
+            "move",
+            0,
+            5,
+            2
+          ],
+          [
+            "store",
+            0,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      "unique": 5,
+      "fingerprint": "6c243c42876d417b5c16408a193874bf485d37a30b06a6cb007c2323af367874",
+      "rss_kib": 21788,
+      "cpu_ns": 1459856344,
+      "wall_ns": 2983408369
+    }
+  },
+  "main-8": {
+    "grow": {
+      "hits": 0,
+      "attempts": 17369352,
+      "pairs": 16843008,
+      "cartesian": 0,
+      "indexed": 0,
+      "proof_ns": 9066636,
+      "matches": 434,
+      "first_ns": 714729943,
+      "first_wall_ns": 1487983428,
+      "arm": "grow",
+      "task": "main",
+      "regs": 8,
+      "best": [
+        [
+          12,
+          4
+        ],
+        [
+          [
+            "store",
+            1,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            6,
+            1,
+            2
+          ]
+        ]
+      ],
+      "unique": 434,
+      "fingerprint": "19e0a809a137abeae5ed8d4f9d97b389dca80ff311b7c5f5b48342cd3cafc0e3",
+      "rss_kib": 18204,
+      "cpu_ns": 90640406418,
+      "wall_ns": 249462870622
+    },
+    "scan": {
+      "hits": 0,
+      "attempts": 5808,
+      "pairs": 1149304,
+      "cartesian": 1149304,
+      "indexed": 0,
+      "proof_ns": 22612412,
+      "matches": 434,
+      "first_ns": 132582547,
+      "first_wall_ns": 269750446,
+      "arm": "scan",
+      "task": "main",
+      "regs": 8,
+      "best": [
+        [
+          12,
+          4
+        ],
+        [
+          [
+            "store",
+            1,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            6,
+            1,
+            2
+          ]
+        ]
+      ],
+      "unique": 434,
+      "fingerprint": "19e0a809a137abeae5ed8d4f9d97b389dca80ff311b7c5f5b48342cd3cafc0e3",
+      "rss_kib": 23692,
+      "cpu_ns": 5949587785,
+      "wall_ns": 12041390408
+    },
+    "hybrid": {
+      "hits": 4288,
+      "attempts": 5808,
+      "pairs": 434,
+      "cartesian": 1149304,
+      "indexed": 47288,
+      "proof_ns": 9114589,
+      "matches": 434,
+      "first_ns": 129303515,
+      "first_wall_ns": 267825515,
+      "arm": "hybrid",
+      "task": "main",
+      "regs": 8,
+      "best": [
+        [
+          12,
+          4
+        ],
+        [
+          [
+            "store",
+            1,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            6,
+            1,
+            2
+          ]
+        ]
+      ],
+      "unique": 434,
+      "fingerprint": "19e0a809a137abeae5ed8d4f9d97b389dca80ff311b7c5f5b48342cd3cafc0e3",
+      "rss_kib": 28048,
+      "cpu_ns": 491770465,
+      "wall_ns": 989124895
+    },
+    "directed": {
+      "hits": 3917,
+      "attempts": 5808,
+      "pairs": 0,
+      "cartesian": 0,
+      "indexed": 0,
+      "proof_ns": 0,
+      "matches": 1,
+      "first_ns": 160545496,
+      "first_wall_ns": 350463921,
+      "arm": "directed",
+      "task": "main",
+      "regs": 8,
+      "best": [
+        [
+          12,
+          4
+        ],
+        [
+          [
+            "store",
+            1,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            6,
+            1,
+            2
+          ]
+        ]
+      ],
+      "unique": 1,
+      "fingerprint": "890f8d180be9fa42062788518ef60e45265088f789419177428c4abf1bba8aee",
+      "rss_kib": 19584,
+      "cpu_ns": 211532730,
+      "wall_ns": 452379361
+    }
+  },
+  "q-8": {
+    "scan": {
+      "hits": 0,
+      "attempts": 3696,
+      "pairs": 640444,
+      "cartesian": 640444,
+      "indexed": 0,
+      "proof_ns": 22901663,
+      "matches": 390,
+      "first_ns": 85750997,
+      "first_wall_ns": 189045910,
+      "arm": "scan",
+      "task": "q",
+      "regs": 8,
+      "best": [
+        [
+          12,
+          4
+        ],
+        [
+          [
+            "store",
+            1,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            6,
+            1,
+            2
+          ]
+        ]
+      ],
+      "unique": 390,
+      "fingerprint": "3804234539b31b3037582c26bd4efc00504eabc869c5b77244070b5705562b91",
+      "rss_kib": 22052,
+      "cpu_ns": 3730365651,
+      "wall_ns": 7727923378
+    },
+    "hybrid": {
+      "hits": 2383,
+      "attempts": 3696,
+      "pairs": 390,
+      "cartesian": 640444,
+      "indexed": 28013,
+      "proof_ns": 7891208,
+      "matches": 390,
+      "first_ns": 82821374,
+      "first_wall_ns": 248198431,
+      "arm": "hybrid",
+      "task": "q",
+      "regs": 8,
+      "best": [
+        [
+          12,
+          4
+        ],
+        [
+          [
+            "store",
+            1,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            6,
+            1,
+            2
+          ]
+        ]
+      ],
+      "unique": 390,
+      "fingerprint": "3804234539b31b3037582c26bd4efc00504eabc869c5b77244070b5705562b91",
+      "rss_kib": 24960,
+      "cpu_ns": 355285878,
+      "wall_ns": 1353031971
+    },
+    "directed": {
+      "hits": 2167,
+      "attempts": 3696,
+      "pairs": 0,
+      "cartesian": 0,
+      "indexed": 0,
+      "proof_ns": 0,
+      "matches": 1,
+      "first_ns": 96644545,
+      "first_wall_ns": 305149585,
+      "arm": "directed",
+      "task": "q",
+      "regs": 8,
+      "best": [
+        [
+          12,
+          4
+        ],
+        [
+          [
+            "store",
+            1,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            6,
+            1,
+            2
+          ]
+        ]
+      ],
+      "unique": 1,
+      "fingerprint": "890f8d180be9fa42062788518ef60e45265088f789419177428c4abf1bba8aee",
+      "rss_kib": 19224,
+      "cpu_ns": 144325443,
+      "wall_ns": 425235054
+    },
+    "reuse": {
+      "hits": 1,
+      "attempts": 0,
+      "pairs": 0,
+      "cartesian": 0,
+      "indexed": 0,
+      "proof_ns": 0,
+      "matches": 1,
+      "first_ns": 0,
+      "first_wall_ns": 164829,
+      "arm": "reuse",
+      "task": "q",
+      "regs": 8,
+      "best": [
+        [
+          12,
+          4
+        ],
+        [
+          [
+            "store",
+            1,
+            -1,
+            2
+          ],
+          [
+            "cmp",
+            6,
+            1,
+            2
+          ]
+        ]
+      ],
+      "unique": 1,
+      "fingerprint": "890f8d180be9fa42062788518ef60e45265088f789419177428c4abf1bba8aee",
+      "rss_kib": 17940,
+      "cpu_ns": 0,
+      "wall_ns": 544074
+    }
+  }
+}

@@ -1,0 +1,385 @@
+--- a/heracles/mac/m68k_hot.S
++++ b/heracles/mac/m68k_hot.S
+@@ -168,197 +168,191 @@
+ 	moveq	#0, %d3
+ 	move.b	438(%a5), %d3		| d3.w = ep_sq (0x80 if none)
+ 
+-	tst.w	%d4
+-	bne.w	.mt_bpawns
+-
+-	| -- White pawns (fwd = +16, promo_rank = 6 -> from >= 0x60) --
+-.mt_wp_loop:
+-	moveq	#0, %d6
+-	move.b	(%a2)+, %d6		| d6.w = from
+-	cmp.b	#0x60, %d6
+-	bhs.s	.mt_wp_promo
+-
+-	| Normal White pawn captures: from+15 and from+17
+-	move.w	%d6, %d2
+-	add.w	#15, %d2		| c1 = from + 15
+-	move.b	(%a1, %d2.w), %d1
+-	bgt.s	.mt_wp_c1_piece
+-	bne.s	.mt_wp_c2		| <0 = offboard
+-	cmp.w	%d3, %d2		| empty: EP?
+-	bne.s	.mt_wp_c2
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d6, %d1
+-	or.w	#0x8008, %d1		| MF_EP
+-	move.w	%d1, (%a0)+
+-	bra.s	.mt_wp_c2
+-.mt_wp_c1_piece:
+-	and.b	#8, %d1
+-	cmp.b	%d5, %d1
+-	bne.s	.mt_wp_c2
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d6, %d1
+-	or.w	#0x8000, %d1		| MF_CAPTURE
+-	move.w	%d1, (%a0)+
+-
+-.mt_wp_c2:
+-	addq.w	#2, %d2			| c2 = from + 17
+-	move.b	(%a1, %d2.w), %d1
+-	bgt.s	.mt_wp_c2_piece
+-	bne.s	.mt_wp_next
+-	cmp.w	%d3, %d2
+-	bne.s	.mt_wp_next
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d6, %d1
+-	or.w	#0x8008, %d1		| MF_EP
+-	move.w	%d1, (%a0)+
+-	bra.s	.mt_wp_next
+-.mt_wp_c2_piece:
+-	and.b	#8, %d1
+-	cmp.b	%d5, %d1
+-	bne.s	.mt_wp_next
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d6, %d1
+-	or.w	#0x8000, %d1
+-	move.w	%d1, (%a0)+
+-.mt_wp_next:
+-	dbra	%d7, .mt_wp_loop
+-	bra.w	.mt_king
+-
+-.mt_wp_promo:
+-	move.w	%d6, %d2
+-	add.w	#16, %d2		| to = from + 16
+-	tst.b	(%a1, %d2.w)
+-	bne.s	.mt_wp_pc1
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d6, %d1
+-	or.w	#0x0888, %d1		| MF_PROMO_Q
+-	move.w	%d1, (%a0)+
+-.mt_wp_pc1:
+-	subq.w	#1, %d2			| c1 = from + 15
+-	move.b	(%a1, %d2.w), %d1
+-	ble.s	.mt_wp_pc2
+-	and.b	#8, %d1
+-	cmp.b	%d5, %d1
+-	bne.s	.mt_wp_pc2
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d6, %d1
+-	or.w	#0x8888, %d1		| MF_PCAP_Q
+-	move.w	%d1, (%a0)+
+-.mt_wp_pc2:
+-	addq.w	#2, %d2			| c2 = from + 17
+-	move.b	(%a1, %d2.w), %d1
+-	ble.s	.mt_wp_next
+-	and.b	#8, %d1
+-	cmp.b	%d5, %d1
+-	bne.s	.mt_wp_next
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d6, %d1
+-	or.w	#0x8888, %d1
+-	move.w	%d1, (%a0)+
+-	dbra	%d7, .mt_wp_loop
+-	bra.w	.mt_king
+-
+-	| -- Black pawns (fwd = -16, promo_rank = 1 -> from < 0x20) --
+-.mt_bpawns:
+-.mt_bp_loop:
+-	moveq	#0, %d6
+-	move.b	(%a2)+, %d6
+-	cmp.b	#0x20, %d6
+-	blo.s	.mt_bp_promo
+-
+-	move.w	%d6, %d2
+-	sub.w	#17, %d2		| c1 = from - 17
+-	move.b	(%a1, %d2.w), %d1
+-	bgt.s	.mt_bp_c1_piece
+-	bne.s	.mt_bp_c2
+-	cmp.w	%d3, %d2
+-	bne.s	.mt_bp_c2
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d6, %d1
+-	or.w	#0x8008, %d1
+-	move.w	%d1, (%a0)+
+-	bra.s	.mt_bp_c2
+-.mt_bp_c1_piece:
+-	and.b	#8, %d1
+-	cmp.b	%d5, %d1
+-	bne.s	.mt_bp_c2
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d6, %d1
+-	or.w	#0x8000, %d1
+-	move.w	%d1, (%a0)+
+-
+-.mt_bp_c2:
+-	addq.w	#2, %d2			| c2 = from - 15
+-	move.b	(%a1, %d2.w), %d1
+-	bgt.s	.mt_bp_c2_piece
+-	bne.s	.mt_bp_next
+-	cmp.w	%d3, %d2
+-	bne.s	.mt_bp_next
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d6, %d1
+-	or.w	#0x8008, %d1
+-	move.w	%d1, (%a0)+
+-	bra.s	.mt_bp_next
+-.mt_bp_c2_piece:
+-	and.b	#8, %d1
+-	cmp.b	%d5, %d1
+-	bne.s	.mt_bp_next
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d6, %d1
+-	or.w	#0x8000, %d1
+-	move.w	%d1, (%a0)+
+-.mt_bp_next:
+-	dbra	%d7, .mt_bp_loop
+-	bra.s	.mt_king
+-
+-.mt_bp_promo:
+-	move.w	%d6, %d2
+-	sub.w	#16, %d2		| to = from - 16
+-	tst.b	(%a1, %d2.w)
+-	bne.s	.mt_bp_pc1
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d6, %d1
+-	or.w	#0x0888, %d1
+-	move.w	%d1, (%a0)+
+-.mt_bp_pc1:
+-	subq.w	#1, %d2			| c1 = from - 17
+-	move.b	(%a1, %d2.w), %d1
+-	ble.s	.mt_bp_pc2
+-	and.b	#8, %d1
+-	cmp.b	%d5, %d1
+-	bne.s	.mt_bp_pc2
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d6, %d1
+-	or.w	#0x8888, %d1
+-	move.w	%d1, (%a0)+
+-.mt_bp_pc2:
+-	addq.w	#2, %d2			| c2 = from - 15
+-	move.b	(%a1, %d2.w), %d1
+-	ble.s	.mt_bp_next
+-	and.b	#8, %d1
+-	cmp.b	%d5, %d1
+-	bne.s	.mt_bp_next
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d6, %d1
+-	or.w	#0x8888, %d1
+-	move.w	%d1, (%a0)+
+-	dbra	%d7, .mt_bp_loop
+-
+-	| ---- 2. King captures (nplist[us][0]) ----
++	tst.w %d4
++	bne.w .Lold1_loop
++.Lold0_loop:
++	moveq #0,%d6
++	move.b (%a2)+,%d6
++	cmp.b #96,%d6
++	bcc.s .Lold0_promo
++	move.w %d6,%d2
++	add.w #15,%d2
++	move.b (%a1,%d2.w),%d1
++	bgt.s .Lold0_0piece
++	bne.s .Lold0_0done
++	cmp.w %d3,%d2
++	bne.s .Lold0_0done
++	moveq #-113,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	moveq #8,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	bra.s .Lold0_0done
++.Lold0_0piece:
++	and.b #8,%d1
++	cmp.b %d5,%d1
++	bne.s .Lold0_0done
++	moveq #-113,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	move.b %d6,(%a0)+
++.Lold0_0done:
++	addq.w #2,%d2
++	move.b (%a1,%d2.w),%d1
++	bgt.s .Lold0_1piece
++	bne.s .Lold0_1done
++	cmp.w %d3,%d2
++	bne.s .Lold0_1done
++	moveq #-111,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	moveq #8,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	bra.s .Lold0_1done
++.Lold0_1piece:
++	and.b #8,%d1
++	cmp.b %d5,%d1
++	bne.s .Lold0_1done
++	moveq #-111,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	move.b %d6,(%a0)+
++.Lold0_1done:
++.Lold0_next:
++	dbra %d7,.Lold0_loop
++	bra.w .mt_king
++.Lold0_promo:
++	move.w %d6,%d2
++	add.w #16,%d2
++	tst.b (%a1,%d2.w)
++	bne.s .Lold0_left
++	moveq #24,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	moveq #-120,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++.Lold0_left:
++	subq.w #1,%d2
++	move.b (%a1,%d2.w),%d1
++	ble.s .Lold0_right
++	and.b #8,%d1
++	cmp.b %d5,%d1
++	bne.s .Lold0_right
++	moveq #-105,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	moveq #-120,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++.Lold0_right:
++	addq.w #2,%d2
++	move.b (%a1,%d2.w),%d1
++	ble.s .Lold0_next
++	and.b #8,%d1
++	cmp.b %d5,%d1
++	bne.s .Lold0_next
++	moveq #-103,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	moveq #-120,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	dbra %d7,.Lold0_loop
++	bra.w .mt_king
++.Lold1_loop:
++	moveq #0,%d6
++	move.b (%a2)+,%d6
++	cmp.b #32,%d6
++	bcs.s .Lold1_promo
++	move.w %d6,%d2
++	sub.w #17,%d2
++	move.b (%a1,%d2.w),%d1
++	bgt.s .Lold1_0piece
++	bne.s .Lold1_0done
++	cmp.w %d3,%d2
++	bne.s .Lold1_0done
++	moveq #111,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	moveq #8,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	bra.s .Lold1_0done
++.Lold1_0piece:
++	and.b #8,%d1
++	cmp.b %d5,%d1
++	bne.s .Lold1_0done
++	moveq #111,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	move.b %d6,(%a0)+
++.Lold1_0done:
++	addq.w #2,%d2
++	move.b (%a1,%d2.w),%d1
++	bgt.s .Lold1_1piece
++	bne.s .Lold1_1done
++	cmp.w %d3,%d2
++	bne.s .Lold1_1done
++	moveq #113,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	moveq #8,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	bra.s .Lold1_1done
++.Lold1_1piece:
++	and.b #8,%d1
++	cmp.b %d5,%d1
++	bne.s .Lold1_1done
++	moveq #113,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	move.b %d6,(%a0)+
++.Lold1_1done:
++.Lold1_next:
++	dbra %d7,.Lold1_loop
++	bra.s .mt_king
++.Lold1_promo:
++	move.w %d6,%d2
++	sub.w #16,%d2
++	tst.b (%a1,%d2.w)
++	bne.s .Lold1_left
++	moveq #-8,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	moveq #-120,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++.Lold1_left:
++	subq.w #1,%d2
++	move.b (%a1,%d2.w),%d1
++	ble.s .Lold1_right
++	and.b #8,%d1
++	cmp.b %d5,%d1
++	bne.s .Lold1_right
++	moveq #119,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	moveq #-120,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++.Lold1_right:
++	addq.w #2,%d2
++	move.b (%a1,%d2.w),%d1
++	ble.s .Lold1_next
++	and.b #8,%d1
++	cmp.b %d5,%d1
++	bne.s .Lold1_next
++	moveq #121,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	moveq #-120,%d1
++	add.b %d6,%d1
++	move.b %d1,(%a0)+
++	dbra %d7,.Lold1_loop
+ .mt_king:
+ 	lea	256(%a5), %a2		| a2 = nplist[0] (npcount at +32)
+ 	moveq	#0, %d7

@@ -1,0 +1,164 @@
+{
+  "address": {
+    "tries": 46036,
+    "feasible": 42,
+    "clocks": 22,
+    "order": "tf",
+    "ops": [
+      "add",
+      "load.b",
+      "add"
+    ],
+    "wires": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "classifier": {
+    "trials": 736,
+    "winner": [
+      508,
+      [
+        [
+          "ls",
+          "lookup"
+        ],
+        [
+          "le",
+          "skip"
+        ],
+        [
+          "else",
+          "clip"
+        ]
+      ]
+    ],
+    "tied": [
+      [
+        508,
+        [
+          [
+            "ls",
+            "lookup"
+          ],
+          [
+            "le",
+            "skip"
+          ],
+          [
+            "else",
+            "clip"
+          ]
+        ]
+      ],
+      [
+        508,
+        [
+          [
+            "ls",
+            "lookup"
+          ],
+          [
+            "gt",
+            "clip"
+          ],
+          [
+            "else",
+            "skip"
+          ]
+        ]
+      ],
+      [
+        508,
+        [
+          [
+            "ls",
+            "lookup"
+          ],
+          [
+            "lt",
+            "skip"
+          ],
+          [
+            "else",
+            "clip"
+          ]
+        ]
+      ],
+      [
+        508,
+        [
+          [
+            "ls",
+            "lookup"
+          ],
+          [
+            "ge",
+            "clip"
+          ],
+          [
+            "else",
+            "skip"
+          ]
+        ]
+      ],
+      [
+        509,
+        [
+          [
+            "cs",
+            "lookup"
+          ],
+          [
+            "lt",
+            "skip"
+          ],
+          [
+            "else",
+            "clip"
+          ]
+        ]
+      ],
+      [
+        509,
+        [
+          [
+            "cs",
+            "lookup"
+          ],
+          [
+            "ge",
+            "clip"
+          ],
+          [
+            "else",
+            "skip"
+          ]
+        ]
+      ]
+    ],
+    "rejected": {
+      "0": [
+        508,
+        509
+      ],
+      "1": [
+        508,
+        509
+      ],
+      "507": [
+        508,
+        509
+      ]
+    },
+    "checked": 65536
+  }
+}

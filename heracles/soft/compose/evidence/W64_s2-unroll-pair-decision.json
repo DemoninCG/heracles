@@ -1,0 +1,47 @@
+{
+  "actual": {
+    "panel": 151453,
+    "full": 2290921,
+    "production": 155178,
+    "diagnostic": 155358,
+    "ordinary": 669931,
+    "late": 900938,
+    "second": 720052
+  },
+  "prediction": {
+    "panel": 151453,
+    "full": 2290916,
+    "production": 155178,
+    "diagnostic": 155358,
+    "ordinary": 669932,
+    "late": 900938,
+    "second": 720046
+  },
+  "errors": {
+    "panel": 0,
+    "full": 5,
+    "production": 0,
+    "diagnostic": 0,
+    "ordinary": -1,
+    "late": 0,
+    "second": 6
+  },
+  "comparisons": {
+    "p1-P2-local": {
+      "panel": true,
+      "full": true,
+      "speed": 1.50634
+    },
+    "p1-P3-joint": {
+      "panel": true,
+      "full": true,
+      "speed": 0.65803
+    },
+    "p1-P4-mixed": {
+      "panel": true,
+      "full": true,
+      "speed": 0.84809
+    }
+  },
+  "passed": true
+}

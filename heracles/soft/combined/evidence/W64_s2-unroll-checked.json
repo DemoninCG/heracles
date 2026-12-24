@@ -1,0 +1,320 @@
+{
+  "panel": {
+    "build": {
+      "player": "W64_s2-unroll",
+      "arm": "p1-P20-P21",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "mac_flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "application": "a6733444fc1eb6cccefb28acae5c1552886641fd915641b0a628100395b35093",
+      "disk": "25426b74c3193f25d1fa8c014c7554b338153daa422fc3344103e306de61dba3",
+      "free": 0,
+      "bytes": 156890,
+      "patch": "bc71e4079711687182a74d3c3d0d5d165f93be8e2795a862099d3f686d30532d",
+      "uci": "d4b34a9b1e36a6a1ee12e453722e8f15509896534b4ffed6db67ae48dc5cd33b"
+    },
+    "inputs": {
+      "ordinary": [
+        102400,
+        "e3221eef6fa245eb9802b7485a2afed079563812883503ca50037ed51658e336"
+      ],
+      "late": [
+        102400,
+        "869e5fb196381bb3bde842f15130f30382678a9e8a32f3f1a71b30a4959488aa"
+      ],
+      "second": [
+        65536,
+        "fffe4c065f25341bcfea519170785a9867f4138048662a35c0ca0f05a0a797a8"
+      ]
+    },
+    "suites": {
+      "ordinary": {
+        "trace": "3c76cbc7f96386d59855fc61e20c43d51dcfe2a4b549bb2466aa755f10f3f137",
+        "ticks": 40097,
+        "nodes": 409600
+      },
+      "late": {
+        "trace": "475ea153db2df33ac86947981f558b9c7019918d96b9415c608248cbef328072",
+        "ticks": 59237,
+        "nodes": 614400
+      },
+      "second": {
+        "trace": "aa7764030bd86c65e18dedef361b97541acc8899945e834d695066c1b7c11422",
+        "ticks": 42019,
+        "nodes": 393216
+      }
+    },
+    "host": "bc8710f2f0ff90c6c8de14a328ebff2873be4250ab64729d1fbacf1b1695479b",
+    "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+    "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "s3": "597ec1dc5d614d9543618cb74fb1f8908a48a289511e560cdc5be27bd150a891",
+    "gcc": "14.2.1",
+    "retro68": "sha256:4209fcd19d391ea8b5323f8e74453ec4e12f8e1c1b496070e77b009c43e70096",
+    "p1": "240d61f21ba4fce21566d9cf43694c750a2174a0f78889cdd221110bc21f1791",
+    "ticks": 141353
+  },
+  "diagnostic": {
+    "player": "W64_s2-unroll",
+    "arm": "p1-P20-P21",
+    "flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32",
+      "-DMEMDIAG"
+    ],
+    "mac_flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32",
+      "-DMEMDIAG"
+    ],
+    "application": "a1969ee9058d6037cb5295091117b587acf396af6c0971e7a9fe8d7a2030cab6",
+    "disk": "9ac2f7fa2756b21d4e6242efff04dcd50cd13658d815913d4ab6a01ce1e7c559",
+    "free": 0,
+    "bytes": 157102,
+    "patch": "bc71e4079711687182a74d3c3d0d5d165f93be8e2795a862099d3f686d30532d",
+    "uci": "d4b34a9b1e36a6a1ee12e453722e8f15509896534b4ffed6db67ae48dc5cd33b"
+  },
+  "hunk": "0ceff78f37e5abfc7d3832afddaa7bd28f3f9799f3afc9c26e0ef9f623d246e2",
+  "links": {
+    "quiet": {
+      "size": 1580,
+      "refs": [
+        [
+          104,
+          "TO88_Q"
+        ],
+        [
+          408,
+          "QUEEN_OFF"
+        ],
+        [
+          562,
+          "TO88_Q"
+        ],
+        [
+          612,
+          "TO88_Q"
+        ],
+        [
+          814,
+          "BISHOP_OFF"
+        ],
+        [
+          856,
+          "ROOK_OFF"
+        ],
+        [
+          1004,
+          "is_square_attacked"
+        ],
+        [
+          1044,
+          "is_square_attacked"
+        ],
+        [
+          1084,
+          "is_square_attacked"
+        ],
+        [
+          1194,
+          "is_square_attacked"
+        ],
+        [
+          1236,
+          "is_square_attacked"
+        ],
+        [
+          1278,
+          "is_square_attacked"
+        ],
+        [
+          1320,
+          "is_square_attacked"
+        ],
+        [
+          1370,
+          "is_square_attacked"
+        ]
+      ],
+      "code": "c4c1aa208fb2dea1024690f50481316f06d2ec3fd9bbefc0c6ec76214b0445cc"
+    },
+    "windows": {
+      "windows": [
+        {
+          "index": 0,
+          "begin": 190,
+          "end": 306,
+          "regs": {
+            "ab": 0,
+            "as": 1,
+            "dx": 0,
+            "dy": 1,
+            "ao": 2
+          },
+          "code": "41f100004a28ffef660872efd24014c114c04a28fff0660872f0d24014c114c04a28fff1660872f1d24014c114c04a28ffff660872ffd24014c114c04a28000166087201d24014c114c04a28000f6608720fd24014c114c04a28001066087210d24014c114c04a28001166087211d24014c114c0"
+        },
+        {
+          "index": 2,
+          "begin": 412,
+          "end": 442,
+          "regs": {
+            "ds": 4,
+            "ad": 2,
+            "dy": 2,
+            "dx": 1,
+            "as": 1,
+            "ao": 0,
+            "dn": 0
+          },
+          "code": "181a48843401d4444a312000660c10c210c1d4444a31200067f451c8ffe4"
+        },
+        {
+          "index": 1,
+          "begin": 684,
+          "end": 800,
+          "regs": {
+            "ab": 2,
+            "as": 1,
+            "dx": 1,
+            "dy": 0,
+            "ao": 0
+          },
+          "code": "45f110004a2affdf660870dfd04110c010c14a2affe1660870e1d04110c010c14a2affee660870eed04110c010c14a2afff2660870f2d04110c010c14a2a000e6608700ed04110c010c14a2a001266087012d04110c010c14a2a001f6608701fd04110c010c14a2a002166087021d04110c010c1"
+        },
+        {
+          "index": 2,
+          "begin": 818,
+          "end": 848,
+          "regs": {
+            "ds": 4,
+            "ad": 2,
+            "dy": 2,
+            "dx": 1,
+            "as": 1,
+            "ao": 0,
+            "dn": 0
+          },
+          "code": "181a48843401d4444a312000660c10c210c1d4444a31200067f451c8ffe4"
+        },
+        {
+          "index": 2,
+          "begin": 860,
+          "end": 890,
+          "regs": {
+            "ds": 4,
+            "ad": 2,
+            "dy": 2,
+            "dx": 1,
+            "as": 1,
+            "ao": 0,
+            "dn": 0
+          },
+          "code": "181a48843401d4444a312000660c10c210c1d4444a31200067f451c8ffe4"
+        }
+      ],
+      "size": 1580
+    },
+    "kernels": {
+      "n1_gen": {
+        "size": 2254,
+        "refs": [
+          [
+            2246,
+            "n1_score",
+            "R_68K_PC16",
+            "0"
+          ]
+        ],
+        "code": "057652107297cb10a1563f32a59a40d9b8025e47ad73e7cecb4e9ace1fac8f2c"
+      },
+      "movegen_tactical_q": {
+        "size": 540,
+        "refs": [
+          [
+            8,
+            "n1_gen",
+            "R_68K_PC16",
+            "0"
+          ],
+          [
+            288,
+            "PC_ATK_BIT"
+          ],
+          [
+            420,
+            "DELTA_ATK",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            476,
+            "DELTA_STEP",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            488,
+            "PC_ATK_BIT"
+          ]
+        ],
+        "code": "7454bd2c30c6018334e96d1b5922884fe0381e5965e4816d0300b1f0d59e9190"
+      },
+      "n1_score": {
+        "size": 176,
+        "refs": [
+          [
+            16,
+            "n1_history"
+          ],
+          [
+            22,
+            "n1_pair"
+          ],
+          [
+            28,
+            "n1_to"
+          ]
+        ],
+        "code": "378b610598f6f863f7dc166a8ce3ef201212d9baa3c892260d10e941f9085463"
+      }
+    },
+    "parent": "861c10097dc51bb111895c2ec70ab23933916f506eea5cc7e691f6258d7abba2"
+  },
+  "live": {
+    "bytes": 360592,
+    "tables": "efdaa3a7f0445f57a784cee1a82a99fbc64edd84d7ca3448c03c1e6e8dafa8d0",
+    "normalized": "2e0a514699632f6bd62d3a4caf4170e7594ee8ee4ecc26d28158c608af9916b9",
+    "screen": "51e3749434d1ce133bcee38899ae2668156075704e47d9f28690644e08fb57e4",
+    "bank": {
+      "disk": "25426b74c3193f25d1fa8c014c7554b338153daa422fc3344103e306de61dba3",
+      "direct_rows": 768,
+      "stored": 2168,
+      "deltas": "55fe4313b4ae49010faa36ba8fe688c4475bda2e5ef11d276d82b6f769c595df",
+      "paths": {
+        "forward": 2168,
+        "promotion": 44,
+        "reverse": 1932,
+        "direct": 3472
+      }
+    },
+    "runtime": {
+      "eval_bytes": 262144,
+      "n1_pair": "87f2d2c935d91bf8ea549de115e639c526c61e0dded5923f5d963fee42c713bd",
+      "n1_to": "74dd7c4f9b8c1fccdcc98b9c2e951e77817e7eff2b916696b27571f54b1a7319",
+      "history_offset": 33068
+    }
+  },
+  "wins": {
+    "search": true,
+    "joint": true,
+    "split": true
+  }
+}

@@ -1,0 +1,1441 @@
+{
+  "predicted": {
+    "00": {
+      "clocks": 2124988292,
+      "additive": 2124988292,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190800050,
+          "q_entry": 22414296,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 261373120,
+          "q_entry": 45511098,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142993684,
+          "q_entry": 38235210,
+          "other": 420231404
+        }
+      },
+      "bytes": 155304
+    },
+    "01": {
+      "clocks": 2129106166,
+      "additive": 2129106166,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190800050,
+          "q_entry": 23303920,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 261373120,
+          "q_entry": 47343504,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142993684,
+          "q_entry": 39631054,
+          "other": 420231404
+        }
+      },
+      "bytes": 155414
+    },
+    "02": {
+      "clocks": 2124171176,
+      "additive": 2124171176,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190800050,
+          "q_entry": 22220798,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 261373120,
+          "q_entry": 45219312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142993684,
+          "q_entry": 37903378,
+          "other": 420231404
+        }
+      },
+      "bytes": 155310
+    },
+    "03": {
+      "clocks": 2122170608,
+      "additive": 2128289050,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190800050,
+          "q_entry": 21690952,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 261373120,
+          "q_entry": 44533154,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142993684,
+          "q_entry": 37118814,
+          "other": 420231404
+        }
+      },
+      "bytes": 155248
+    },
+    "04": {
+      "clocks": 2123906758,
+      "additive": 2123906758,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190800050,
+          "q_entry": 22273918,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 261373120,
+          "q_entry": 45049616,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142993684,
+          "q_entry": 37755536,
+          "other": 420231404
+        }
+      },
+      "bytes": 155224
+    },
+    "05": {
+      "clocks": 2128181118,
+      "additive": 2128024632,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190800050,
+          "q_entry": 23212728,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 261373120,
+          "q_entry": 47003312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142993684,
+          "q_entry": 39137390,
+          "other": 420231404
+        }
+      },
+      "bytes": 155352
+    },
+    "06": {
+      "clocks": 2123324666,
+      "additive": 2123089642,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190800050,
+          "q_entry": 22131502,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 261373120,
+          "q_entry": 44908820,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142993684,
+          "q_entry": 37456656,
+          "other": 420231404
+        }
+      },
+      "bytes": 155218
+    },
+    "07": {
+      "clocks": 2121237356,
+      "additive": 2127207516,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190800050,
+          "q_entry": 21598608,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 261373120,
+          "q_entry": 44191562,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142993684,
+          "q_entry": 36619498,
+          "other": 420231404
+        }
+      },
+      "bytes": 155186
+    },
+    "10": {
+      "clocks": 2136957762,
+      "additive": 2136957762,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 195608704,
+          "q_entry": 22414296,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 265764444,
+          "q_entry": 45511098,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 145763176,
+          "q_entry": 38235210,
+          "other": 420231404
+        }
+      },
+      "bytes": 155410
+    },
+    "11": {
+      "clocks": 2141075636,
+      "additive": 2141075636,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 195608704,
+          "q_entry": 23303920,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 265764444,
+          "q_entry": 47343504,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 145763176,
+          "q_entry": 39631054,
+          "other": 420231404
+        }
+      },
+      "bytes": 155520
+    },
+    "12": {
+      "clocks": 2136140646,
+      "additive": 2136140646,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 195608704,
+          "q_entry": 22220798,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 265764444,
+          "q_entry": 45219312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 145763176,
+          "q_entry": 37903378,
+          "other": 420231404
+        }
+      },
+      "bytes": 155416
+    },
+    "13": {
+      "clocks": 2134140078,
+      "additive": 2140258520,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 195608704,
+          "q_entry": 21690952,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 265764444,
+          "q_entry": 44533154,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 145763176,
+          "q_entry": 37118814,
+          "other": 420231404
+        }
+      },
+      "bytes": 155354
+    },
+    "14": {
+      "clocks": 2135876228,
+      "additive": 2135876228,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 195608704,
+          "q_entry": 22273918,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 265764444,
+          "q_entry": 45049616,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 145763176,
+          "q_entry": 37755536,
+          "other": 420231404
+        }
+      },
+      "bytes": 155330
+    },
+    "15": {
+      "clocks": 2140150588,
+      "additive": 2139994102,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 195608704,
+          "q_entry": 23212728,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 265764444,
+          "q_entry": 47003312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 145763176,
+          "q_entry": 39137390,
+          "other": 420231404
+        }
+      },
+      "bytes": 155458
+    },
+    "16": {
+      "clocks": 2135294136,
+      "additive": 2135059112,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 195608704,
+          "q_entry": 22131502,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 265764444,
+          "q_entry": 44908820,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 145763176,
+          "q_entry": 37456656,
+          "other": 420231404
+        }
+      },
+      "bytes": 155324
+    },
+    "17": {
+      "clocks": 2133206826,
+      "additive": 2139176986,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 195608704,
+          "q_entry": 21598608,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 265764444,
+          "q_entry": 44191562,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 145763176,
+          "q_entry": 36619498,
+          "other": 420231404
+        }
+      },
+      "bytes": 155292
+    },
+    "20": {
+      "clocks": 2117972622,
+      "additive": 2117972622,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 188512200,
+          "q_entry": 22414296,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 258731384,
+          "q_entry": 45511098,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 140907600,
+          "q_entry": 38235210,
+          "other": 420231404
+        }
+      },
+      "bytes": 155410
+    },
+    "21": {
+      "clocks": 2122090496,
+      "additive": 2122090496,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 188512200,
+          "q_entry": 23303920,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 258731384,
+          "q_entry": 47343504,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 140907600,
+          "q_entry": 39631054,
+          "other": 420231404
+        }
+      },
+      "bytes": 155520
+    },
+    "22": {
+      "clocks": 2117155506,
+      "additive": 2117155506,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 188512200,
+          "q_entry": 22220798,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 258731384,
+          "q_entry": 45219312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 140907600,
+          "q_entry": 37903378,
+          "other": 420231404
+        }
+      },
+      "bytes": 155416
+    },
+    "23": {
+      "clocks": 2115154938,
+      "additive": 2121273380,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 188512200,
+          "q_entry": 21690952,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 258731384,
+          "q_entry": 44533154,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 140907600,
+          "q_entry": 37118814,
+          "other": 420231404
+        }
+      },
+      "bytes": 155354
+    },
+    "24": {
+      "clocks": 2116891088,
+      "additive": 2116891088,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 188512200,
+          "q_entry": 22273918,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 258731384,
+          "q_entry": 45049616,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 140907600,
+          "q_entry": 37755536,
+          "other": 420231404
+        }
+      },
+      "bytes": 155330
+    },
+    "25": {
+      "clocks": 2121165448,
+      "additive": 2121008962,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 188512200,
+          "q_entry": 23212728,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 258731384,
+          "q_entry": 47003312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 140907600,
+          "q_entry": 39137390,
+          "other": 420231404
+        }
+      },
+      "bytes": 155458
+    },
+    "26": {
+      "clocks": 2116308996,
+      "additive": 2116073972,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 188512200,
+          "q_entry": 22131502,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 258731384,
+          "q_entry": 44908820,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 140907600,
+          "q_entry": 37456656,
+          "other": 420231404
+        }
+      },
+      "bytes": 155324
+    },
+    "27": {
+      "clocks": 2114221686,
+      "additive": 2120191846,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 188512200,
+          "q_entry": 21598608,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 258731384,
+          "q_entry": 44191562,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 140907600,
+          "q_entry": 36619498,
+          "other": 420231404
+        }
+      },
+      "bytes": 155292
+    },
+    "30": {
+      "clocks": 2108705564,
+      "additive": 2129942092,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 186267748,
+          "q_entry": 22414296,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 253894272,
+          "q_entry": 45511098,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138722106,
+          "q_entry": 38235210,
+          "other": 420231404
+        }
+      },
+      "bytes": 155498
+    },
+    "31": {
+      "clocks": 2112823438,
+      "additive": 2134059966,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 186267748,
+          "q_entry": 23303920,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 253894272,
+          "q_entry": 47343504,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138722106,
+          "q_entry": 39631054,
+          "other": 420231404
+        }
+      },
+      "bytes": 155608
+    },
+    "32": {
+      "clocks": 2107888448,
+      "additive": 2129124976,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 186267748,
+          "q_entry": 22220798,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 253894272,
+          "q_entry": 45219312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138722106,
+          "q_entry": 37903378,
+          "other": 420231404
+        }
+      },
+      "bytes": 155504
+    },
+    "33": {
+      "clocks": 2105887880,
+      "additive": 2133242850,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 186267748,
+          "q_entry": 21690952,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 253894272,
+          "q_entry": 44533154,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138722106,
+          "q_entry": 37118814,
+          "other": 420231404
+        }
+      },
+      "bytes": 155442
+    },
+    "34": {
+      "clocks": 2107624030,
+      "additive": 2128860558,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 186267748,
+          "q_entry": 22273918,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 253894272,
+          "q_entry": 45049616,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138722106,
+          "q_entry": 37755536,
+          "other": 420231404
+        }
+      },
+      "bytes": 155418
+    },
+    "35": {
+      "clocks": 2111898390,
+      "additive": 2132978432,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 186267748,
+          "q_entry": 23212728,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 253894272,
+          "q_entry": 47003312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138722106,
+          "q_entry": 39137390,
+          "other": 420231404
+        }
+      },
+      "bytes": 155546
+    },
+    "36": {
+      "clocks": 2107041938,
+      "additive": 2128043442,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 186267748,
+          "q_entry": 22131502,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 253894272,
+          "q_entry": 44908820,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138722106,
+          "q_entry": 37456656,
+          "other": 420231404
+        }
+      },
+      "bytes": 155412
+    },
+    "37": {
+      "clocks": 2104954628,
+      "additive": 2132161316,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 186267748,
+          "q_entry": 21598608,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 253894272,
+          "q_entry": 44191562,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138722106,
+          "q_entry": 36619498,
+          "other": 420231404
+        }
+      },
+      "bytes": 155380
+    },
+    "40": {
+      "clocks": 2122659954,
+      "additive": 2122659954,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190217152,
+          "q_entry": 22414296,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 260357038,
+          "q_entry": 45511098,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142264326,
+          "q_entry": 38235210,
+          "other": 420231404
+        }
+      },
+      "bytes": 155210
+    },
+    "41": {
+      "clocks": 2126777828,
+      "additive": 2126777828,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190217152,
+          "q_entry": 23303920,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 260357038,
+          "q_entry": 47343504,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142264326,
+          "q_entry": 39631054,
+          "other": 420231404
+        }
+      },
+      "bytes": 155320
+    },
+    "42": {
+      "clocks": 2121842838,
+      "additive": 2121842838,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190217152,
+          "q_entry": 22220798,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 260357038,
+          "q_entry": 45219312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142264326,
+          "q_entry": 37903378,
+          "other": 420231404
+        }
+      },
+      "bytes": 155216
+    },
+    "43": {
+      "clocks": 2119842270,
+      "additive": 2125960712,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190217152,
+          "q_entry": 21690952,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 260357038,
+          "q_entry": 44533154,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142264326,
+          "q_entry": 37118814,
+          "other": 420231404
+        }
+      },
+      "bytes": 155154
+    },
+    "44": {
+      "clocks": 2121578420,
+      "additive": 2121578420,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190217152,
+          "q_entry": 22273918,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 260357038,
+          "q_entry": 45049616,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142264326,
+          "q_entry": 37755536,
+          "other": 420231404
+        }
+      },
+      "bytes": 155130
+    },
+    "45": {
+      "clocks": 2125852780,
+      "additive": 2125696294,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190217152,
+          "q_entry": 23212728,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 260357038,
+          "q_entry": 47003312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142264326,
+          "q_entry": 39137390,
+          "other": 420231404
+        }
+      },
+      "bytes": 155258
+    },
+    "46": {
+      "clocks": 2120996328,
+      "additive": 2120761304,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190217152,
+          "q_entry": 22131502,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 260357038,
+          "q_entry": 44908820,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142264326,
+          "q_entry": 37456656,
+          "other": 420231404
+        }
+      },
+      "bytes": 155124
+    },
+    "47": {
+      "clocks": 2118909018,
+      "additive": 2124879178,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 190217152,
+          "q_entry": 21598608,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 260357038,
+          "q_entry": 44191562,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 142264326,
+          "q_entry": 36619498,
+          "other": 420231404
+        }
+      },
+      "bytes": 155092
+    },
+    "50": {
+      "clocks": 2106179148,
+      "additive": 2134629424,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 184954120,
+          "q_entry": 22414296,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 252903086,
+          "q_entry": 45511098,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138500504,
+          "q_entry": 38235210,
+          "other": 420231404
+        }
+      },
+      "bytes": 155054
+    },
+    "51": {
+      "clocks": 2110297022,
+      "additive": 2138747298,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 184954120,
+          "q_entry": 23303920,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 252903086,
+          "q_entry": 47343504,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138500504,
+          "q_entry": 39631054,
+          "other": 420231404
+        }
+      },
+      "bytes": 155164
+    },
+    "52": {
+      "clocks": 2105362032,
+      "additive": 2133812308,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 184954120,
+          "q_entry": 22220798,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 252903086,
+          "q_entry": 45219312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138500504,
+          "q_entry": 37903378,
+          "other": 420231404
+        }
+      },
+      "bytes": 155060
+    },
+    "53": {
+      "clocks": 2103361464,
+      "additive": 2137930182,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 184954120,
+          "q_entry": 21690952,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 252903086,
+          "q_entry": 44533154,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138500504,
+          "q_entry": 37118814,
+          "other": 420231404
+        }
+      },
+      "bytes": 154998
+    },
+    "54": {
+      "clocks": 2105097614,
+      "additive": 2133547890,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 184954120,
+          "q_entry": 22273918,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 252903086,
+          "q_entry": 45049616,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138500504,
+          "q_entry": 37755536,
+          "other": 420231404
+        }
+      },
+      "bytes": 154974
+    },
+    "55": {
+      "clocks": 2109371974,
+      "additive": 2137665764,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 184954120,
+          "q_entry": 23212728,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 252903086,
+          "q_entry": 47003312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138500504,
+          "q_entry": 39137390,
+          "other": 420231404
+        }
+      },
+      "bytes": 155102
+    },
+    "56": {
+      "clocks": 2104515522,
+      "additive": 2132730774,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 184954120,
+          "q_entry": 22131502,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 252903086,
+          "q_entry": 44908820,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138500504,
+          "q_entry": 37456656,
+          "other": 420231404
+        }
+      },
+      "bytes": 154968
+    },
+    "57": {
+      "clocks": 2102428212,
+      "additive": 2136848648,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 184954120,
+          "q_entry": 21598608,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 252903086,
+          "q_entry": 44191562,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 138500504,
+          "q_entry": 36619498,
+          "other": 420231404
+        }
+      },
+      "bytes": 154936
+    },
+    "60": {
+      "clocks": 2120032844,
+      "additive": 2115644284,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 189930894,
+          "q_entry": 22414296,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 259117100,
+          "q_entry": 45511098,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 141163412,
+          "q_entry": 38235210,
+          "other": 420231404
+        }
+      },
+      "bytes": 155498
+    },
+    "61": {
+      "clocks": 2124150718,
+      "additive": 2119762158,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 189930894,
+          "q_entry": 23303920,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 259117100,
+          "q_entry": 47343504,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 141163412,
+          "q_entry": 39631054,
+          "other": 420231404
+        }
+      },
+      "bytes": 155608
+    },
+    "62": {
+      "clocks": 2119215728,
+      "additive": 2114827168,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 189930894,
+          "q_entry": 22220798,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 259117100,
+          "q_entry": 45219312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 141163412,
+          "q_entry": 37903378,
+          "other": 420231404
+        }
+      },
+      "bytes": 155504
+    },
+    "63": {
+      "clocks": 2117215160,
+      "additive": 2118945042,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 189930894,
+          "q_entry": 21690952,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 259117100,
+          "q_entry": 44533154,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 141163412,
+          "q_entry": 37118814,
+          "other": 420231404
+        }
+      },
+      "bytes": 155442
+    },
+    "64": {
+      "clocks": 2118951310,
+      "additive": 2114562750,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 189930894,
+          "q_entry": 22273918,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 259117100,
+          "q_entry": 45049616,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 141163412,
+          "q_entry": 37755536,
+          "other": 420231404
+        }
+      },
+      "bytes": 155418
+    },
+    "65": {
+      "clocks": 2123225670,
+      "additive": 2118680624,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 189930894,
+          "q_entry": 23212728,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 259117100,
+          "q_entry": 47003312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 141163412,
+          "q_entry": 39137390,
+          "other": 420231404
+        }
+      },
+      "bytes": 155546
+    },
+    "66": {
+      "clocks": 2118369218,
+      "additive": 2113745634,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 189930894,
+          "q_entry": 22131502,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 259117100,
+          "q_entry": 44908820,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 141163412,
+          "q_entry": 37456656,
+          "other": 420231404
+        }
+      },
+      "bytes": 155412
+    },
+    "67": {
+      "clocks": 2116281908,
+      "additive": 2117863508,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 189930894,
+          "q_entry": 21598608,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 259117100,
+          "q_entry": 44191562,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 141163412,
+          "q_entry": 36619498,
+          "other": 420231404
+        }
+      },
+      "bytes": 155380
+    },
+    "70": {
+      "clocks": 2092322352,
+      "additive": 2127613754,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 180821888,
+          "q_entry": 22414296,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 246908472,
+          "q_entry": 45511098,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 134770554,
+          "q_entry": 38235210,
+          "other": 420231404
+        }
+      },
+      "bytes": 155050
+    },
+    "71": {
+      "clocks": 2096440226,
+      "additive": 2131731628,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 180821888,
+          "q_entry": 23303920,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 246908472,
+          "q_entry": 47343504,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 134770554,
+          "q_entry": 39631054,
+          "other": 420231404
+        }
+      },
+      "bytes": 155160
+    },
+    "72": {
+      "clocks": 2091505236,
+      "additive": 2126796638,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 180821888,
+          "q_entry": 22220798,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 246908472,
+          "q_entry": 45219312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 134770554,
+          "q_entry": 37903378,
+          "other": 420231404
+        }
+      },
+      "bytes": 155056
+    },
+    "73": {
+      "clocks": 2089504668,
+      "additive": 2130914512,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 180821888,
+          "q_entry": 21690952,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 246908472,
+          "q_entry": 44533154,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 134770554,
+          "q_entry": 37118814,
+          "other": 420231404
+        }
+      },
+      "bytes": 154994
+    },
+    "74": {
+      "clocks": 2091240818,
+      "additive": 2126532220,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 180821888,
+          "q_entry": 22273918,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 246908472,
+          "q_entry": 45049616,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 134770554,
+          "q_entry": 37755536,
+          "other": 420231404
+        }
+      },
+      "bytes": 154970
+    },
+    "75": {
+      "clocks": 2095515178,
+      "additive": 2130650094,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 180821888,
+          "q_entry": 23212728,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 246908472,
+          "q_entry": 47003312,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 134770554,
+          "q_entry": 39137390,
+          "other": 420231404
+        }
+      },
+      "bytes": 155098
+    },
+    "76": {
+      "clocks": 2090658726,
+      "additive": 2125715104,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 180821888,
+          "q_entry": 22131502,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 246908472,
+          "q_entry": 44908820,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 134770554,
+          "q_entry": 37456656,
+          "other": 420231404
+        }
+      },
+      "bytes": 154964
+    },
+    "77": {
+      "clocks": 2088571416,
+      "additive": 2129832978,
+      "subsets": {
+        "ordinary": {
+          "ab_entry": 180821888,
+          "q_entry": 21598608,
+          "other": 406051644
+        },
+        "late": {
+          "ab_entry": 246908472,
+          "q_entry": 44191562,
+          "other": 597377786
+        },
+        "second": {
+          "ab_entry": 134770554,
+          "q_entry": 36619498,
+          "other": 420231404
+        }
+      },
+      "bytes": 154932
+    }
+  },
+  "diagonal": [
+    "77",
+    "33",
+    "55",
+    "22",
+    "66",
+    "44",
+    "00",
+    "11"
+  ],
+  "tests": [
+    "73",
+    "15",
+    "25",
+    "52"
+  ],
+  "best": "77",
+  "additive": "66",
+  "inputs": {
+    "00": "f26a9dd862ec7dd0fccd0394de5f71f42c21bfa334fa0442cabb2468b0e4a6f7",
+    "11": "81e709d3b93cc0c915c8ea210d08a3ba4b8779efa98d3a8f1079f060aa7c2de1",
+    "22": "c8fbdfc6eb73cbf54e66aec95d237360b5f9ac4b6eeb6cb240d5f78cc7c89ffc",
+    "33": "a36df5b4cfa19f41f95d7e43f1a5f679a6299e13fded32115e90a41dd86b75bb",
+    "44": "43c0150b97e93d67158a704928ece6c5c91faee4eaad6ab29f4147dd40c25e23",
+    "55": "a3b06317fb90ab342fbafc14cf42f7bd2142bc476893067b25a6a6c9ea2dcaa4",
+    "66": "35b3fb54daf1d8585defaff5987aa37137f33c2d278d1e4d7564f350867158ed",
+    "77": "8091717fac411ec1bca2365d9e833f0f8f8948ac7e69c514d4ce87786fac0697"
+  },
+  "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+}

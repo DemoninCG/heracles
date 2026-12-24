@@ -1,0 +1,189 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -5,6 +5,34 @@
+ #include "tt.h"
+ #include "book.h"
+ #include <string.h>
++
++#ifdef __m68k__
++static __inline__ __attribute__((always_inline)) int p8_call_make_move_search(Board * x0, HMove x1, Undo * x2, int x3)
++{
++    register int result __asm__("d0");
++    register Board * r0 __asm__("a0") = x0;
++    register Undo * r2 __asm__("a1") = x2;
++    register uint16_t r3 __asm__("d1") = x3;
++    __asm__ volatile ("jsr p8_regs_make_move_search"
++        : "=d"(result), "+a"(r0), "+a"(r2), "+d"(r3)
++        : "0"((uint16_t)x1)
++        : "cc", "memory");
++    return result;
++}
++static __inline__ __attribute__((always_inline)) void p8_call_unmake_move(Board * x0, const Undo * x1)
++{
++    register int result __asm__("d0");
++    register Board * r0 __asm__("a0") = x0;
++    register const Undo * r1 __asm__("a1") = x1;
++    __asm__ volatile ("jsr p8_regs_unmake_move"
++        : "=d"(result), "+a"(r0), "+a"(r1)
++        : 
++        : "cc", "memory", "d1");
++}
++#else
++#define p8_call_make_move_search make_move_search
++#define p8_call_unmake_move unmake_move
++#endif
+ 
+ #if defined(__GNUC__)
+ #define S_NOINLINE __attribute__((noinline))
+@@ -895,7 +923,7 @@
+ #ifdef HERACLES_SB
+                 PawnKey sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, tt_move, g_sb.pkey[ply]) : 0u;
+ #endif
+-                sint mk = make_move_search(b, tt_move, &u, 0);
++                sint mk = p8_call_make_move_search(b, tt_move, &u, 0);
+                 if (mk) {
+ #if defined(C3) && C3 != 3
+                     corr_push(b, ply);
+@@ -909,7 +937,7 @@
+                     }
+ #endif
+                     sc = (Score)(-q_entry(b, (Score)(-beta), (Score)(-alpha), ply + 1, mk));
+-                    unmake_move(b, &u);
++                    p8_call_unmake_move(b, &u);
+                     if (g_ctx.stopped) return 0;
+                     if (sc > best) {
+                         best = sc;
+@@ -963,7 +991,7 @@
+ #ifdef HERACLES_SB
+             PawnKey sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, m, g_sb.pkey[ply]) : 0u;
+ #endif
+-            sint mk = make_move_search(b, m, &u, q_in_chk);
++            sint mk = p8_call_make_move_search(b, m, &u, q_in_chk);
+             if (!mk) continue;
+             legal++;
+ #if defined(C3) && C3 != 3
+@@ -975,7 +1003,7 @@
+             if (SW_IS(SW_QSMC) && !q_in_chk && legal + q_tt_done > 2 && mk != 2 &&
+                 best > -SCORE_MATE_IN_MAX &&
+                 (ply == 0 || MV_TO64(m) != MV_TO64(g_ctx.move_stack[ply - 1]))) {
+-                unmake_move(b, &u);
++                p8_call_unmake_move(b, &u);
+                 continue;
+             }
+             if (SW_IS(SW_QSMC) || SW_IS(SW_CORR)) {
+@@ -985,7 +1013,7 @@
+ #endif
+             sc = (Score)(-q_entry(b, (Score)(-beta), (Score)(-alpha), ply + 1, mk));
+         }
+-        unmake_move(b, &u);
++        p8_call_unmake_move(b, &u);
+ 
+         if (g_ctx.stopped) return 0;
+         if (sc > best) {
+@@ -1491,7 +1519,7 @@
+ #ifdef HERACLES_SB
+                 PawnKey sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, m, g_sb.pkey[ply]) : 0u;
+ #endif
+-                sint mk = make_move_search(b, m, &u, in_chk);
++                sint mk = p8_call_make_move_search(b, m, &u, in_chk);
+                 if (!mk) continue;
+                 legal++;
+                 g_ctx.move_stack[ply] = m;
+@@ -1558,7 +1586,7 @@
+                     }
+                 }
+ 
+-                unmake_move(b, &u);
++                p8_call_unmake_move(b, &u);
+                 if (g_ctx.stopped) return 0;
+ 
+                 if (sc > best_score) {
+@@ -1861,7 +1889,7 @@
+             if (tte && tte->move != MV_NONE) {
+                 res->ponder_move = tte->move;
+             }
+-            unmake_move(b, &u);
+-        }
+-    }
+-}
++            p8_call_unmake_move(b, &u);
++        }
++    }
++}
+--- a/heracles/mac/m68k_hot.S
++++ b/heracles/mac/m68k_hot.S
+@@ -3902,9 +3902,11 @@
+ 	.globl	unmake_move
+ 	.type	unmake_move, @function
+ unmake_move:
++	move.l 4(%sp),%a0
++	move.l 8(%sp),%a1
++	.globl p8_regs_unmake_move
++p8_regs_unmake_move:
+ 	movem.l	%d2-%d4/%a2/%a4, -(%sp)	| 5 regs = 20 bytes
+-	move.l	24(%sp), %a0		| a0 = b
+-	move.l	28(%sp), %a1		| a1 = u
+ 
+ 	subq.w	#1, 454(%a0)		| b->ply--
+ 	move.l	450(%a0), %d0
+@@ -4084,6 +4086,12 @@
+ 	.globl	make_move_search
+ 	.type	make_move_search, @function
+ make_move_search:
++	move.l 4(%sp),%a0
++	move.w 8(%sp),%d0
++	move.l 10(%sp),%a1
++	move.w 16(%sp),%d1
++	.globl p8_regs_make_move_search
++p8_regs_make_move_search:
+ 	movem.l	%d2-%d7/%a2-%a5, -(%sp)	| 10 regs = 40 bytes
+ 	moveq	#-1, %d4		| bit 31 = 1 -> fuse check detection!
+ 	bra.s	.mm_entry
+@@ -4092,24 +4100,29 @@
+ 	.globl	make_move_fast
+ 	.type	make_move_fast, @function
+ make_move_fast:
++	move.l 4(%sp),%a0
++	move.w 8(%sp),%d0
++	move.l 10(%sp),%a1
++	move.w 16(%sp),%d1
+ 	movem.l	%d2-%d7/%a2-%a5, -(%sp)	| 10 regs = 40 bytes
+ 	moveq	#0, %d4			| bit 31 = 0 -> standard make_move_fast
+ 
+ .mm_entry:
+-	move.l	44(%sp), %a5		| a5 = b
+-	move.l	50(%sp), %a4		| a4 = u
++	tst.w %d1
++	sne %d4
++	swap %d4
++	move.l %a0,%a5
++	move.l %a1,%a4
+ 	lea	64(%a5), %a3		| a3 = b->sq
+ 	lea	256(%a5), %a2		| a2 = nplist(+0), npcount(+32), pwlist(+34), pwcount(+50), pidx(+52)
+ 
+ 	| Big-endian load of m, from, to (ZERO LSR.W #8!)
+-	move.w	48(%sp), %d4		| low 16 bits = m (high 16 bits preserved!)
++	move.w %d0,%d4
+ 	move.w	%d4, (%a4)		| u->move = m
+-	moveq	#0, %d2
+-	move.b	49(%sp), %d2		| m_lo
+-	moveq	#0, %d3
+-	move.b	48(%sp), %d3		| m_hi
+-	and.w	#0x77, %d2		| d2.w = from
+-	and.w	#0x77, %d3		| d3.w = to
++	moveq #119,%d2
++	and.w %d4,%d2
++	moveq #119,%d3
++	and.b (%a4),%d3
+ 
+ 	| Save Undo header + 14-byte contiguous Board[436..449] via MOVEM.L!
+ 	| Preloads d6 = b->hash and d7.w = b->hash_hi for register-only Zobrist XORs!
+@@ -4326,7 +4339,7 @@
+ 	moveq	#0, %d6
+ 	move.b	0(%a2, %d1.w), %d6	| d6.w = ksq = nplist[us][0]
+ 
+-	tst.w	56(%sp)			| in_chk != 0? (16+40 = 56)
++	btst #16,%d4
+ 	bne.s	.mm_chk_leg
+ 	move.w	%d5, %d0
+ 	and.w	#7, %d0

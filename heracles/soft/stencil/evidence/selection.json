@@ -1,0 +1,27 @@
+{
+  "protocol": "78db085c1c68f668677297edb41e90f197fc4289a94087d24eab3a1a9dd04c4d",
+  "qualified": {
+    "W64_s2-unroll": [
+      "search",
+      "direct"
+    ],
+    "W112_s2-loop": [
+      "search",
+      "direct"
+    ]
+  },
+  "over_direct": {
+    "W64_s2-unroll": {
+      "panel": true,
+      "full": true,
+      "saved": 9467,
+      "gain": 0.43796
+    },
+    "W112_s2-loop": {
+      "panel": true,
+      "full": true,
+      "saved": 9431,
+      "gain": 0.37478
+    }
+  }
+}

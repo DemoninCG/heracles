@@ -1,0 +1,40 @@
+{
+  "panel": 176500,
+  "hunk": "7a71e1931f8090279031cd902847f0a3a32bb3f0cb9af4c97d0eee30b21061ee",
+  "bytes": 156756,
+  "passed": true,
+  "full": 2693635,
+  "speed_pct": 0.46146,
+  "diagnostic": 156897,
+  "disk": "11144cd65e3654cde5deb490d2c8c221464cdf687d61a84d6c9a20c0a521e998",
+  "trees": {
+    "W": [
+      "if",
+      [
+        "all",
+        [
+          "eq",
+          [
+            "add",
+            "a",
+            1
+          ],
+          "b"
+        ],
+        [
+          "ult",
+          [
+            "add",
+            "a",
+            28937
+          ],
+          57873
+        ]
+      ],
+      "keep",
+      "slow"
+    ]
+  },
+  "expected": "7a71e1931f8090279031cd902847f0a3a32bb3f0cb9af4c97d0eee30b21061ee",
+  "wall": 311.94353846798185
+}

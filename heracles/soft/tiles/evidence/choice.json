@@ -1,0 +1,21 @@
+{
+  "order": [
+    "mixed"
+  ],
+  "winner": "mixed",
+  "incremental": true,
+  "panels": {
+    "late": "beb262616331c578b3b88430f1332528b5a5601fcb0bf61ad410e14faec6997a",
+    "mixed": "f5609304e2edf527eb830b7944aa43bb7ab21592694f008d5d031d77728231a9"
+  },
+  "designs": {
+    "W64_s2-unroll": "5d7964bc6129145f714e8feb8ddfb050fc0182ba56ce07071c6c6de6936d0ddb",
+    "W112_s2-loop": "b6e145eedf2caceeb502215fd1ffc0cf337517d2fc13e7bcf174ad70f67942fd"
+  },
+  "files": {
+    "plan.md": "137b145b2c091e9e5091ba8ba9315da170f5a1323465ffbabf1749c4890e6d27",
+    "shape.py": "8934bb1396540ceb3624bf0b689b2cfc11cc3978708edda75314b7ad8c52bedd",
+    "ranges.py": "4e7c6956edd60fc2560e1772cb6c20784b67e5989ee4883d898496773544bdc0",
+    "oracle.c": "3b6e0b6d58ba6296076e03f9223bc07474de2aecdc1e0e6e075b975eccdfed13"
+  }
+}

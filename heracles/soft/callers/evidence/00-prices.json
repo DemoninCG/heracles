@@ -1,0 +1,116 @@
+{
+  "prices": {
+    "ordinary": {
+      "self": {
+        "other": 411285996,
+        "q_entry": 22064808,
+        "ab_entry": 185915186
+      },
+      "billed": {
+        "other": 406051644,
+        "q_entry": 22414296,
+        "ab_entry": 190800050
+      },
+      "calls": {
+        "q_entry/make_move_search": 4149,
+        "q_entry/unmake_move": 2207,
+        "q_entry/see_ge": 1163,
+        "ab_entry/see_ge": 19696,
+        "ab_entry/make_move_search": 52928,
+        "ab_entry/unmake_move": 35408,
+        "search_go.indirect/unmake_move": 71,
+        "search_go/unmake_move": 4
+      },
+      "pads": {
+        "make_move_search": {
+          "public": 57077,
+          "total": 57077
+        },
+        "unmake_move": {
+          "public": 37686,
+          "total": 37690
+        },
+        "see_ge": {
+          "public": 20859,
+          "total": 20859
+        }
+      }
+    },
+    "late": {
+      "self": {
+        "other": 605031234,
+        "q_entry": 44997050,
+        "ab_entry": 254233720
+      },
+      "billed": {
+        "other": 597377786,
+        "q_entry": 45511098,
+        "ab_entry": 261373120
+      },
+      "calls": {
+        "move_from_str.indirect/unmake_move": 3700,
+        "q_entry/make_move_search": 4830,
+        "q_entry/unmake_move": 2249,
+        "q_entry/see_ge": 4290,
+        "ab_entry/see_ge": 31664,
+        "ab_entry/make_move_search": 77291,
+        "ab_entry/unmake_move": 48267,
+        "search_go.indirect/unmake_move": 112,
+        "search_go/unmake_move": 6
+      },
+      "pads": {
+        "make_move_search": {
+          "public": 82121,
+          "total": 82121
+        },
+        "unmake_move": {
+          "public": 54328,
+          "total": 54334
+        },
+        "see_ge": {
+          "public": 35954,
+          "total": 35954
+        }
+      }
+    },
+    "second": {
+      "self": {
+        "other": 425091076,
+        "q_entry": 37388026,
+        "ab_entry": 138981196
+      },
+      "billed": {
+        "other": 420231404,
+        "q_entry": 38235210,
+        "ab_entry": 142993684
+      },
+      "calls": {
+        "q_entry/make_move_search": 8244,
+        "q_entry/unmake_move": 4375,
+        "q_entry/see_ge": 6138,
+        "ab_entry/see_ge": 18806,
+        "ab_entry/make_move_search": 41277,
+        "ab_entry/unmake_move": 29648,
+        "search_go.indirect/unmake_move": 174,
+        "search_go/unmake_move": 6
+      },
+      "pads": {
+        "make_move_search": {
+          "public": 49521,
+          "total": 49521
+        },
+        "unmake_move": {
+          "public": 34197,
+          "total": 34203
+        },
+        "see_ge": {
+          "public": 24944,
+          "total": 24944
+        }
+      }
+    }
+  },
+  "profile": "8efc9cdc1465d4ce9bb0ef7a692d9ffa58a43ae60703929a9ac32c412badd514",
+  "build": "179641d43fbdf776fcd2ffc688def8d42aa4b36c7a13b236c3f1f594f4e26590",
+  "wall": 18.255957618006505
+}

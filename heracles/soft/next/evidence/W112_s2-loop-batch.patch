@@ -1,0 +1,482 @@
+--- a/heracles/mac/m68k_hot.S
++++ b/heracles/mac/m68k_hot.S
+@@ -1487,6 +1487,12 @@
+ 	bne.s	.ev_sync_slow
+ 	tst.b	ACC_RKPC_OFF(%a3)	| cur->rk_pc == 0?
+ 	bne.s	.ev_sync_slow
++	tst.b ACC_CAPPC_OFF(%a3)
++	bne.s .Lj_old
++	move.b ACC_MVPC_OFF(%a3),%d0
++	cmp.b ACC_MVPR_OFF(%a3),%d0
++	beq.w .Lj_call
++.Lj_old:
+ 	move.l	%a3, -(%sp)
+ 	pea	-ACC_SIZE(%a3)
+ 	jsr	nnue_apply_both_m68k
+@@ -1558,7 +1564,466 @@
+ 	ext.l	%d0
+ 	movem.l	(%sp)+, %d3/%a2-%a4
+ 	rts
++.Lj_call:
++	move.l %a3,-(%sp)
++	move.l %a2,-(%sp)
++	jsr n1_sync
++	addq.l #8,%sp
++	asr.l #4,%d0
++	tst.b 436(%a2)
++	beq.s .Lj_plus
++	sub.w 448(%a2),%d0
++	bra.s .ev_store
++.Lj_plus:
++	add.w 448(%a2),%d0
++	bra.s .ev_store
+ 	.size	eval_position, .-eval_position
++
++	.globl	n1_sync
++	.type	n1_sync, @function
++n1_sync:
++	movem.l %d2-%d7/%a2-%a6,-(%sp)
++	move.l 48(%sp),%a2
++	move.l 52(%sp),%a4
++	moveq	#0, %d0
++	move.b	446(%a2), %d0		| b->phase (> 6)
++	cmp.w	#24, %d0
++	ble.s	.Lj_pok
++	moveq	#24, %d0
++.Lj_pok:
++	lea	NNUE_PHASE_BKT, %a0
++	move.b	(%a0, %d0.w), %d0	| bkt (0..7; high byte stays 0!)
++#if NNUE_N_BUCKETS == 12
++	cmp.b	#4, %d0
++	blo.s	.Lj_bkt_ok
++	move.b	256(%a2), %d1
++	move.b	272(%a2), %d2
++	eor.b	%d2, %d1
++	btst	#2, %d1
++	beq.s	.Lj_bkt_ok
++	addq.w	#4, %d0
++.Lj_bkt_ok:
++#elif NNUE_N_BUCKETS == 16
++	move.b	256(%a2), %d1
++	move.b	272(%a2), %d2
++	eor.b	%d2, %d1
++	btst	#2, %d1
++	beq.s	.Lj_bkt_ok
++	addq.w	#8, %d0
++.Lj_bkt_ok:
++#endif
++	add.w	%d0, %d0		| bkt * 2
++	lea	g_nnue_b1, %a0
++	move.w	(%a0, %d0.w), %d1
++	ext.l	%d1
++	move.l %d1,%a3
++	add.w %d0,%d0
++	lea g_nnue_lut_bkt,%a1
++	move.l (%a1,%d0.w),%a1
++	lea -ACC_SIZE(%a4),%a0
++	move.w ACC_WXOR_OFF(%a0),ACC_WXOR_OFF(%a4)
++	clr.w ACC_DW_OFF(%a4)
++	move.b 436(%a2),%d7
++	beq.s .Lj_white
++	lea (NNUE_H2*512)(%a1),%a1
++.Lj_white:
++	move.w #508,%d4
++	move.w #512,%d5
++	lea edge_direct,%a5
++	moveq #0,%d1
++	move.b ACC_WXOR_OFF(%a4),%d1
++	move.w ACC_MVPC_OFF(%a4),%d0
++	move.w ACC_MVPR_OFF(%a4),%d2
++	bsr.w .Lj_view
++	tst.b %d7
++	beq.s .Lj_black
++	suba.l #NNUE_H*512,%a1
++.Lj_black:
++	move.w #0x0800,%d1
++	move.b (ACC_BXOR_OFF-ACC_B0)(%a4),%d1
++	move.w (ACC_MVPC_OFF-ACC_B0)(%a4),%d0
++	move.w (ACC_MVPR_OFF-ACC_B0)(%a4),%d2
++	bsr.w .Lj_view
++	move.l %a3,%d0
++	movem.l (%sp)+,%d2-%d7/%a2-%a6
++	rts
++.Lj_view:
++	eor.w %d1,%d0
++	add.w %d0,%d0
++	add.w %d0,%d0
++	move.l (%a5,%d0.w),%a2
++	eor.w %d1,%d2
++	add.w %d2,%d2
++	add.w %d2,%d2
++	move.l (%a5,%d2.w),%a6
++	moveq #(NNUE_H2/8-1),%d6
++.Lj_batch:
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.Ljoined0_in:
++	bpl.s .Ljoined0_upper
++.Ljoined0_lower:
++	cmp.w %d4,%d0
++	bls.s .Ljoined0_one
++.Ljoined0_lowerOut:
++	ble.s .Ljoined0_end
++.Ljoined0_oneSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined0_end
++.Ljoined0_upper:
++	tst.w %d0
++	bpl.s .Ljoined0_check2
++.Ljoined0_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .Ljoined0_hiSat
++.Ljoined0_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .Ljoined0_end
++.Ljoined0_check2:
++	cmp.w %d4,%d0
++	bgt.s .Ljoined0_twoSat
++.Ljoined0_two:
++	adda.w 0(%a1,%d0.w),%a3
++.Ljoined0_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .Ljoined0_hiSat
++.Ljoined0_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .Ljoined0_end
++.Ljoined0_twoSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined0_both
++.Ljoined0_hiSat:
++	adda.w 510(%a1),%a3
++	bra.s .Ljoined0_end
++.Ljoined0_one:
++	adda.w 0(%a1,%d0.w),%a3
++.Ljoined0_end:
++	adda.w %d5,%a1
++	sub.l (%a2)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.Ljoined1_in:
++	bpl.s .Ljoined1_upper
++.Ljoined1_lower:
++	cmp.w %d4,%d1
++	bls.s .Ljoined1_one
++.Ljoined1_lowerOut:
++	ble.s .Ljoined1_end
++.Ljoined1_oneSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined1_end
++.Ljoined1_upper:
++	tst.w %d1
++	bpl.s .Ljoined1_check2
++.Ljoined1_only:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .Ljoined1_hiSat
++.Ljoined1_hiBorrow:
++	adda.w 3(%a1,%d1.w),%a3
++	bra.s .Ljoined1_end
++.Ljoined1_check2:
++	cmp.w %d4,%d1
++	bgt.s .Ljoined1_twoSat
++.Ljoined1_two:
++	adda.w 0(%a1,%d1.w),%a3
++.Ljoined1_both:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .Ljoined1_hiSat
++.Ljoined1_hi:
++	adda.w 2(%a1,%d1.w),%a3
++	bra.s .Ljoined1_end
++.Ljoined1_twoSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined1_both
++.Ljoined1_hiSat:
++	adda.w 510(%a1),%a3
++	bra.s .Ljoined1_end
++.Ljoined1_one:
++	adda.w 0(%a1,%d1.w),%a3
++.Ljoined1_end:
++	adda.w %d5,%a1
++	sub.l (%a2)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.Ljoined2_in:
++	bpl.s .Ljoined2_upper
++.Ljoined2_lower:
++	cmp.w %d4,%d2
++	bls.s .Ljoined2_one
++.Ljoined2_lowerOut:
++	ble.s .Ljoined2_end
++.Ljoined2_oneSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined2_end
++.Ljoined2_upper:
++	tst.w %d2
++	bpl.s .Ljoined2_check2
++.Ljoined2_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .Ljoined2_hiSat
++.Ljoined2_hiBorrow:
++	adda.w 3(%a1,%d2.w),%a3
++	bra.s .Ljoined2_end
++.Ljoined2_check2:
++	cmp.w %d4,%d2
++	bgt.s .Ljoined2_twoSat
++.Ljoined2_two:
++	adda.w 0(%a1,%d2.w),%a3
++.Ljoined2_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .Ljoined2_hiSat
++.Ljoined2_hi:
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .Ljoined2_end
++.Ljoined2_twoSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined2_both
++.Ljoined2_hiSat:
++	adda.w 510(%a1),%a3
++	bra.s .Ljoined2_end
++.Ljoined2_one:
++	adda.w 0(%a1,%d2.w),%a3
++.Ljoined2_end:
++	adda.w %d5,%a1
++	sub.l (%a2)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.Ljoined3_in:
++	bpl.s .Ljoined3_upper
++.Ljoined3_lower:
++	cmp.w %d4,%d3
++	bls.s .Ljoined3_one
++.Ljoined3_lowerOut:
++	ble.s .Ljoined3_end
++.Ljoined3_oneSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined3_end
++.Ljoined3_upper:
++	tst.w %d3
++	bpl.s .Ljoined3_check2
++.Ljoined3_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .Ljoined3_hiSat
++.Ljoined3_hiBorrow:
++	adda.w 3(%a1,%d3.w),%a3
++	bra.s .Ljoined3_end
++.Ljoined3_check2:
++	cmp.w %d4,%d3
++	bgt.s .Ljoined3_twoSat
++.Ljoined3_two:
++	adda.w 0(%a1,%d3.w),%a3
++.Ljoined3_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .Ljoined3_hiSat
++.Ljoined3_hi:
++	adda.w 2(%a1,%d3.w),%a3
++	bra.s .Ljoined3_end
++.Ljoined3_twoSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined3_both
++.Ljoined3_hiSat:
++	adda.w 510(%a1),%a3
++	bra.s .Ljoined3_end
++.Ljoined3_one:
++	adda.w 0(%a1,%d3.w),%a3
++.Ljoined3_end:
++	adda.w %d5,%a1
++	movem.l (%a0)+,%d0-%d3
++	sub.l (%a2)+,%d0
++	add.l (%a6)+,%d0
++	move.l %d0,(%a4)+
++.Ljoined4_in:
++	bpl.s .Ljoined4_upper
++.Ljoined4_lower:
++	cmp.w %d4,%d0
++	bls.s .Ljoined4_one
++.Ljoined4_lowerOut:
++	ble.s .Ljoined4_end
++.Ljoined4_oneSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined4_end
++.Ljoined4_upper:
++	tst.w %d0
++	bpl.s .Ljoined4_check2
++.Ljoined4_only:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .Ljoined4_hiSat
++.Ljoined4_hiBorrow:
++	adda.w 3(%a1,%d0.w),%a3
++	bra.s .Ljoined4_end
++.Ljoined4_check2:
++	cmp.w %d4,%d0
++	bgt.s .Ljoined4_twoSat
++.Ljoined4_two:
++	adda.w 0(%a1,%d0.w),%a3
++.Ljoined4_both:
++	swap %d0
++	cmp.w %d4,%d0
++	bgt.s .Ljoined4_hiSat
++.Ljoined4_hi:
++	adda.w 2(%a1,%d0.w),%a3
++	bra.s .Ljoined4_end
++.Ljoined4_twoSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined4_both
++.Ljoined4_hiSat:
++	adda.w 510(%a1),%a3
++	bra.s .Ljoined4_end
++.Ljoined4_one:
++	adda.w 0(%a1,%d0.w),%a3
++.Ljoined4_end:
++	adda.w %d5,%a1
++	sub.l (%a2)+,%d1
++	add.l (%a6)+,%d1
++	move.l %d1,(%a4)+
++.Ljoined5_in:
++	bpl.s .Ljoined5_upper
++.Ljoined5_lower:
++	cmp.w %d4,%d1
++	bls.s .Ljoined5_one
++.Ljoined5_lowerOut:
++	ble.s .Ljoined5_end
++.Ljoined5_oneSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined5_end
++.Ljoined5_upper:
++	tst.w %d1
++	bpl.s .Ljoined5_check2
++.Ljoined5_only:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .Ljoined5_hiSat
++.Ljoined5_hiBorrow:
++	adda.w 3(%a1,%d1.w),%a3
++	bra.s .Ljoined5_end
++.Ljoined5_check2:
++	cmp.w %d4,%d1
++	bgt.s .Ljoined5_twoSat
++.Ljoined5_two:
++	adda.w 0(%a1,%d1.w),%a3
++.Ljoined5_both:
++	swap %d1
++	cmp.w %d4,%d1
++	bgt.s .Ljoined5_hiSat
++.Ljoined5_hi:
++	adda.w 2(%a1,%d1.w),%a3
++	bra.s .Ljoined5_end
++.Ljoined5_twoSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined5_both
++.Ljoined5_hiSat:
++	adda.w 510(%a1),%a3
++	bra.s .Ljoined5_end
++.Ljoined5_one:
++	adda.w 0(%a1,%d1.w),%a3
++.Ljoined5_end:
++	adda.w %d5,%a1
++	sub.l (%a2)+,%d2
++	add.l (%a6)+,%d2
++	move.l %d2,(%a4)+
++.Ljoined6_in:
++	bpl.s .Ljoined6_upper
++.Ljoined6_lower:
++	cmp.w %d4,%d2
++	bls.s .Ljoined6_one
++.Ljoined6_lowerOut:
++	ble.s .Ljoined6_end
++.Ljoined6_oneSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined6_end
++.Ljoined6_upper:
++	tst.w %d2
++	bpl.s .Ljoined6_check2
++.Ljoined6_only:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .Ljoined6_hiSat
++.Ljoined6_hiBorrow:
++	adda.w 3(%a1,%d2.w),%a3
++	bra.s .Ljoined6_end
++.Ljoined6_check2:
++	cmp.w %d4,%d2
++	bgt.s .Ljoined6_twoSat
++.Ljoined6_two:
++	adda.w 0(%a1,%d2.w),%a3
++.Ljoined6_both:
++	swap %d2
++	cmp.w %d4,%d2
++	bgt.s .Ljoined6_hiSat
++.Ljoined6_hi:
++	adda.w 2(%a1,%d2.w),%a3
++	bra.s .Ljoined6_end
++.Ljoined6_twoSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined6_both
++.Ljoined6_hiSat:
++	adda.w 510(%a1),%a3
++	bra.s .Ljoined6_end
++.Ljoined6_one:
++	adda.w 0(%a1,%d2.w),%a3
++.Ljoined6_end:
++	adda.w %d5,%a1
++	sub.l (%a2)+,%d3
++	add.l (%a6)+,%d3
++	move.l %d3,(%a4)+
++.Ljoined7_in:
++	bpl.s .Ljoined7_upper
++.Ljoined7_lower:
++	cmp.w %d4,%d3
++	bls.s .Ljoined7_one
++.Ljoined7_lowerOut:
++	ble.s .Ljoined7_end
++.Ljoined7_oneSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined7_end
++.Ljoined7_upper:
++	tst.w %d3
++	bpl.s .Ljoined7_check2
++.Ljoined7_only:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .Ljoined7_hiSat
++.Ljoined7_hiBorrow:
++	adda.w 3(%a1,%d3.w),%a3
++	bra.s .Ljoined7_end
++.Ljoined7_check2:
++	cmp.w %d4,%d3
++	bgt.s .Ljoined7_twoSat
++.Ljoined7_two:
++	adda.w 0(%a1,%d3.w),%a3
++.Ljoined7_both:
++	swap %d3
++	cmp.w %d4,%d3
++	bgt.s .Ljoined7_hiSat
++.Ljoined7_hi:
++	adda.w 2(%a1,%d3.w),%a3
++	bra.s .Ljoined7_end
++.Ljoined7_twoSat:
++	adda.w 508(%a1),%a3
++	bra.s .Ljoined7_both
++.Ljoined7_hiSat:
++	adda.w 510(%a1),%a3
++	bra.s .Ljoined7_end
++.Ljoined7_one:
++	adda.w 0(%a1,%d3.w),%a3
++.Ljoined7_end:
++	adda.w %d5,%a1
++	dbra %d6,.Lj_batch
++	rts
++	.size n1_sync,.-n1_sync
++
+ 
+ 
+ | ============================================================================

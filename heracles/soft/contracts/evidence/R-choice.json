@@ -1,0 +1,353 @@
+{
+  "task": "R",
+  "rank": [
+    "RC2",
+    "RB1",
+    "RB2",
+    "RA2",
+    "RA1"
+  ],
+  "best": {
+    "A": "RA2",
+    "B": "RB1",
+    "C": "RC2"
+  },
+  "transfer": [
+    "RC2",
+    "RB1",
+    "RA2"
+  ],
+  "comparisons": {
+    "RA1": {
+      "RA1": false,
+      "RA2": false,
+      "RB1": false,
+      "RB2": false,
+      "RC2": false
+    },
+    "RA2": {
+      "RA1": false,
+      "RA2": false,
+      "RB1": false,
+      "RB2": false,
+      "RC2": false
+    },
+    "RB1": {
+      "RA1": true,
+      "RA2": true,
+      "RB1": false,
+      "RB2": false,
+      "RC2": false
+    },
+    "RB2": {
+      "RA1": true,
+      "RA2": true,
+      "RB1": false,
+      "RB2": false,
+      "RC2": false
+    },
+    "RC2": {
+      "RA1": true,
+      "RA2": true,
+      "RB1": false,
+      "RB2": false,
+      "RC2": false
+    }
+  },
+  "protocol": "99c2d01f0fde003f1018e358bfbbe96f9c0a9a873b840afce420487f1b7c3c47",
+  "trees": {
+    "RA1": [
+      "if",
+      [
+        "ule",
+        100,
+        "h"
+      ],
+      "yes",
+      [
+        "if",
+        [
+          "ult",
+          "h",
+          4
+        ],
+        "no",
+        [
+          "if",
+          [
+            "ult",
+            511,
+            [
+              "sub",
+              "p",
+              4
+            ]
+          ],
+          "slow",
+          [
+            "scan",
+            [
+              "sub",
+              "p",
+              4
+            ],
+            [
+              "shr",
+              [
+                "sub",
+                [
+                  "umin",
+                  "p",
+                  "h"
+                ],
+                2
+              ],
+              1
+            ],
+            2,
+            "lo"
+          ]
+        ]
+      ]
+    ],
+    "RA2": [
+      "if",
+      [
+        "ule",
+        100,
+        "h"
+      ],
+      "yes",
+      [
+        "if",
+        [
+          "ult",
+          "h",
+          4
+        ],
+        "no",
+        [
+          "if",
+          [
+            "ult",
+            511,
+            [
+              "sub",
+              "p",
+              4
+            ]
+          ],
+          "slow",
+          [
+            "scan",
+            [
+              "sub",
+              "p",
+              4
+            ],
+            [
+              "shr",
+              [
+                "sub",
+                [
+                  "umin",
+                  "p",
+                  "h"
+                ],
+                2
+              ],
+              1
+            ],
+            2,
+            "hi"
+          ]
+        ]
+      ]
+    ],
+    "RB1": [
+      "if",
+      [
+        "ult",
+        "h",
+        4
+      ],
+      "no",
+      [
+        "if",
+        [
+          "ule",
+          100,
+          "h"
+        ],
+        "slow",
+        [
+          "if",
+          [
+            "ule",
+            512,
+            [
+              "sub",
+              "p",
+              4
+            ]
+          ],
+          "slow",
+          [
+            "filter",
+            [
+              "sub",
+              "p",
+              4
+            ],
+            [
+              "shr",
+              [
+                "sub",
+                [
+                  "umin",
+                  "p",
+                  "h"
+                ],
+                2
+              ],
+              1
+            ],
+            2,
+            "hi"
+          ]
+        ]
+      ]
+    ],
+    "RB2": [
+      "if",
+      [
+        "ult",
+        "h",
+        4
+      ],
+      "no",
+      [
+        "if",
+        [
+          "ule",
+          100,
+          "h"
+        ],
+        "slow",
+        [
+          "if",
+          [
+            "ule",
+            512,
+            [
+              "sub",
+              "p",
+              4
+            ]
+          ],
+          "slow",
+          [
+            "filter",
+            [
+              "sub",
+              "p",
+              4
+            ],
+            [
+              "shr",
+              [
+                "sub",
+                [
+                  "umin",
+                  "p",
+                  "h"
+                ],
+                2
+              ],
+              1
+            ],
+            2,
+            "lo"
+          ]
+        ]
+      ]
+    ],
+    "RC2": [
+      "if",
+      [
+        "ult",
+        "h",
+        4
+      ],
+      "no",
+      [
+        "if",
+        [
+          "ule",
+          100,
+          "h"
+        ],
+        "yes",
+        [
+          "if",
+          [
+            "ult",
+            [
+              "sub",
+              "p",
+              4
+            ],
+            512
+          ],
+          [
+            "if",
+            [
+              "ule",
+              "h",
+              "p"
+            ],
+            [
+              "filter",
+              [
+                "sub",
+                "p",
+                4
+              ],
+              [
+                "shr",
+                [
+                  "sub",
+                  "h",
+                  2
+                ],
+                1
+              ],
+              2,
+              "hi"
+            ],
+            "slow"
+          ],
+          "slow"
+        ]
+      ]
+    ]
+  },
+  "measurements": {
+    "RA1": "f263eda0f9477d80504a33eb22c0f6527fddeb48eadfb012b9e624fbf7940b3e",
+    "RA2": "c7201efd9146002a56d0b7649631dc8f3a468f5fefe2c1950be4e2394da90ec0",
+    "RB1": "dd1cad1f05d9e43a421b5704036febbf28a7ab54443bb24da0e431d80eb47151",
+    "RB2": "d66195786a3d380ef71fb465a905013041ccc4abd76775a7ba246cc3c3235a91",
+    "RC2": "a0558843811d625a0fe9b6cdd77d33768e5a422499f3bb8ac3c6acd12ef4512e"
+  },
+  "hunks": {
+    "RA1": "9f48d1f6db60d531660306866f699282bee370b132789aa26ea270aa97883401",
+    "RA2": "8043ab30d2e1fe1617c88ca51cfc69181a5047581bbbb56b465b33e03cefb0dd",
+    "RB1": "09d33470c8eb1c297ccd73f96dc25bedf7d75657f277ae0b6e9443689a82be73",
+    "RB2": "b4818559ddf95fc8cd0e48d8051e372a77dee4addde194297d50d18f52e3390a",
+    "RC2": "fff056ac969e56c8351fc65dfbeef77a4ed61273a0f587bd7345f6a96c1f18a8"
+  },
+  "attempts": [
+    "3faae36f9ac48fa6b9a164566659f213e62a7d7c5a42c23fb0fd85821f388cc1",
+    "56ee14d15febe8ac4fc0d7b10d88291da97264cf4718fcc427e4d7868975f6d0"
+  ]
+}

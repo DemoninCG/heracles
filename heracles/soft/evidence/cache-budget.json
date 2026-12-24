@@ -1,0 +1,159 @@
+{
+  "tick": 123728,
+  "clocks": {
+    "movea.l 4(sp),a0": 16,
+    "cmpi.b #6,446(a0)": 16,
+    "bgt.s mg": 10,
+    "moveq #0,d0": 4,
+    "move.w 442(a0),d0": 12,
+    "lsl.l #2,d0": 12,
+    "lea g_eval_tt,a1": 12,
+    "adda.l d0,a1": 8,
+    "move.w 444(a0),d1": 12,
+    "ori.w #1,d1": 8,
+    "cmp.w (a1),d1": 8,
+    "bne.s miss": 10
+  },
+  "players": {
+    "W64_s2-unroll": {
+      "application": "c1a722063ea5c81cabc3b6369b853135d66722813eab95ecec21a893f6271bbc",
+      "prefix": "206f00040c28000601be6e064ef90000de4a7000302801bae58843f900025a5ad3c0322801bc00410001b25166083029000248c04e7548e71038",
+      "suites": {
+        "ordinary": {
+          "probes": 1096841,
+          "hits": 131835,
+          "skips": 181097,
+          "repeat": 783909,
+          "ticks": 719075
+        },
+        "late": {
+          "probes": 354933,
+          "hits": 52900,
+          "skips": 52437,
+          "repeat": 249596,
+          "ticks": 970247
+        },
+        "second": {
+          "probes": 1006415,
+          "hits": 111470,
+          "skips": 163858,
+          "repeat": 731087,
+          "ticks": 774453
+        }
+      },
+      "observer": "0b6b2e0d8d081fa4bd36d7ed603db5ff6cb4bf86fdcedc3c7c7ac65e44300893",
+      "total": {
+        "probes": 2458189,
+        "repeat": 1764592,
+        "ticks": 2463775
+      },
+      "ideal_pct": 0.07409,
+      "advances": false
+    },
+    "W112_s2-loop": {
+      "application": "2c5d671c881c11c0f0325c47d84dfe5c612d14414d024d32cd3eba5e5a1d59b2",
+      "prefix": "206f00040c28000601be6e064ef9000089107000302801bae58843f9000260aed3c0322801bc00410001b25166083029000248c04e7548e71038",
+      "suites": {
+        "ordinary": {
+          "probes": 1078063,
+          "hits": 130866,
+          "skips": 188181,
+          "repeat": 759016,
+          "ticks": 848351
+        },
+        "late": {
+          "probes": 350972,
+          "hits": 52742,
+          "skips": 52804,
+          "repeat": 245426,
+          "ticks": 1109286
+        },
+        "second": {
+          "probes": 1005333,
+          "hits": 113155,
+          "skips": 162005,
+          "repeat": 730173,
+          "ticks": 912694
+        }
+      },
+      "observer": "c1d9f3260b51952648b7759cb47d51fb28500acf69627bc730999152aaf7e0c9",
+      "total": {
+        "probes": 2434368,
+        "repeat": 1734615,
+        "ticks": 2870331
+      },
+      "ideal_pct": 0.06252,
+      "advances": false
+    },
+    "W96_s2-loop": {
+      "application": "386d3b22a6eaa5adbbfa043918c42f46588d4c531714942e25c35225e8901c50",
+      "prefix": "206f00040c28000601be6e064ef900009b9c7000302801bae58843f900025df6d3c0322801bc00410001b25166083029000248c04e7548e71038",
+      "suites": {
+        "ordinary": {
+          "probes": 1080823,
+          "hits": 131658,
+          "skips": 183908,
+          "repeat": 765257,
+          "ticks": 803900
+        },
+        "late": {
+          "probes": 371461,
+          "hits": 54827,
+          "skips": 54715,
+          "repeat": 261919,
+          "ticks": 1062494
+        },
+        "second": {
+          "probes": 1016284,
+          "hits": 115130,
+          "skips": 166508,
+          "repeat": 734646,
+          "ticks": 869545
+        }
+      },
+      "observer": "70378f0163763be17f6a88a42b9ffcc3f7ca926857e7df70d4b0fe77c6d9499f",
+      "total": {
+        "probes": 2468568,
+        "repeat": 1761822,
+        "ticks": 2735939
+      },
+      "ideal_pct": 0.06662,
+      "advances": false
+    },
+    "W128_s2-loop": {
+      "application": "02f77592da3c0eb37a430eb2f57e6617cf027f4d2c199653d4c2214eac1f6a9c",
+      "prefix": "206f00040c28000601be6e064ef900007ffe7000302801bae58843f9000262a6d3c0322801bc00410001b25166083029000248c04e7548e71038",
+      "suites": {
+        "ordinary": {
+          "probes": 1065196,
+          "hits": 131564,
+          "skips": 187040,
+          "repeat": 746592,
+          "ticks": 921696
+        },
+        "late": {
+          "probes": 356576,
+          "hits": 53033,
+          "skips": 55379,
+          "repeat": 248164,
+          "ticks": 1195633
+        },
+        "second": {
+          "probes": 997343,
+          "hits": 112177,
+          "skips": 163876,
+          "repeat": 721290,
+          "ticks": 989042
+        }
+      },
+      "observer": "72fc7fce884a29ffde1dac017882cf840be3e9cd1ec2546286292ddf1a221527",
+      "total": {
+        "probes": 2419115,
+        "repeat": 1716046,
+        "ticks": 3106371
+      },
+      "ideal_pct": 0.05715,
+      "advances": false
+    }
+  }
+}

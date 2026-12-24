@@ -1,0 +1,84 @@
+{
+  "ranked": [
+    "thread",
+    "small",
+    "edges",
+    "fused",
+    "both",
+    "cursor"
+  ],
+  "single": [
+    "thread",
+    "edges",
+    "cursor"
+  ],
+  "transfer": [
+    "thread"
+  ],
+  "hunks": {
+    "cursor": "f9f48774ffb5c4ed4d3ebe80d5b8b8dfb126b5c69d1c8156e2242a2cb6ed143d",
+    "thread": "dd87c816f0c6dae659f7ce3a918d01ec01d52f2f4fed73c835434e2a50d16e36",
+    "edges": "9b875037c80799f25f51b04aa3f6d42901260d164b0e09158202099a1832a252",
+    "both": "bb45ce3dbe012eca4b10fb0c73cf384b69cb24af670391c6eb92cec260354a07",
+    "small": "65568cda898b44a9f6552dbbcda2fb83a1625dd266882b1b66bf592c720f6a4e",
+    "fused": "1accb3a480e4a4bc8fcfd4b6b128b389b5f18b2963a7263188ef765aeb2d36dc"
+  },
+  "wins": {
+    "cursor": {
+      "thread": false,
+      "edges": false,
+      "both": false,
+      "small": false,
+      "fused": false
+    },
+    "thread": {
+      "cursor": true,
+      "edges": true,
+      "both": true,
+      "small": true,
+      "fused": true
+    },
+    "edges": {
+      "cursor": true,
+      "thread": false,
+      "both": true,
+      "small": false,
+      "fused": true
+    },
+    "both": {
+      "cursor": true,
+      "thread": false,
+      "edges": false,
+      "small": false,
+      "fused": false
+    },
+    "small": {
+      "cursor": true,
+      "thread": false,
+      "edges": false,
+      "both": true,
+      "fused": true
+    },
+    "fused": {
+      "cursor": true,
+      "thread": false,
+      "edges": false,
+      "both": true,
+      "small": false
+    }
+  },
+  "files": {
+    "plan.md": "f409a7b192bca061bd3676f579a48e6d696cbe20c4133aad027f1fc32170c11b",
+    "native.py": "bacb78ff93ade9802540dd27d20e8132c35c5f6ff702437d574a51ad19477b1c",
+    "p6_resume.py": "66c336a97ca5087665b90b42ea6223d426156df7bc6d90a5ec0a8321ca6e819e"
+  },
+  "native": "8b779249780f33090d45bc69f64550edd4c3a8a041e21a439fdfb97f1fed935b",
+  "measurements": {
+    "cursor": "6ca93e3acf39a3f704ede4c555484389e9e99e995329d5551d26a266e0389d7b",
+    "thread": "a45c1e0e1471dff5fe825e6d3801c3792092fded7ce0b61343b5b26979da1a42",
+    "edges": "68f38e1678a36229a53aa24dc2e65bb61173acf7f8042a637d7e47c31b5d7cd6",
+    "both": "560caaeba81808a393e4980cfda27d6c958dca7949424b1807901e486f8ed859",
+    "small": "d3b52002bfde4f0ecc710d315eda92026811896eca6b0510c86868902c0b68ad",
+    "fused": "ffd48e05a8e5a3f87d3e45cbfef1448876309932c00068f08b925e9afd750635"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "qualified": {
+    "W64_s2-unroll": [
+      "pair",
+      "trio"
+    ],
+    "W112_s2-loop": [
+      "pair",
+      "trio"
+    ]
+  },
+  "unpruned_trio": false
+}

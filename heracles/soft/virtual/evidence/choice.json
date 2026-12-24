@@ -1,0 +1,15 @@
+{
+  "advance": [
+    "virtual"
+  ],
+  "incremental": false,
+  "hunks": {
+    "peel": "758ab0a4f7c5157a1ec3fae7190b392ec5f8295239ef4586febf8bfda5f56059",
+    "virtual": "8d040d354f0a659b233c7839769faac0ce0f2cf16324d408a2f262e89680c308"
+  },
+  "panels": {
+    "peel": "f68c09b3e37203855ad2ff524ec17890ff5d399148f1d8f68334fe5308402d85",
+    "virtual": "96481d7a3b1ebe70ccdc0711958f99dfe7118369cd4b0261ae0a839b0226d82f"
+  },
+  "protocol": "831023cd4c0c7baebe4246960dae0f5cdf7682221a4ace4aa6a91a96eeeed212"
+}

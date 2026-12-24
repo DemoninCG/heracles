@@ -1,0 +1,10 @@
+From the guarded screen.py 112 transfer, scope 2297062 (P6a, thread):
+[100%] Built target Heracles_APPL
+Volume name is "System 6.0.8"
+Volume was created on Fri Jan  1 00:00:00 1904
+Volume was last modified on Sun Dec 20 16:22:51 2026
+Volume has 158208 bytes free
+hcopy: "/work/heracles/build/Heracles.bin": volume full (No space left on device)
+
+thread production failed: Command '['bash', '../mac/build_mac.sh']' returned non-zero exit status 1.
+Finished: 65 readings; peak 75.1C

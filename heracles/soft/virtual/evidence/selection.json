@@ -1,0 +1,12 @@
+{
+  "qualified": {
+    "W64_s2-unroll": [
+      "virtual"
+    ],
+    "W112_s2-loop": [
+      "virtual"
+    ]
+  },
+  "incremental": false,
+  "checker": "9f174056fb88dba9f004a8fc7e5f38611c3c8b3378411fba4691c86d72ee8895"
+}

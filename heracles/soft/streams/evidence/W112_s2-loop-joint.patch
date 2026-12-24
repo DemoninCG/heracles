@@ -1,0 +1,213 @@
+--- a/heracles/engine/movegen.c
++++ b/heracles/engine/movegen.c
+@@ -478,12 +478,82 @@
+     {
+         int16_t from = (int16_t)b->nplist[us][0];
+         int16_t d;
++#ifdef __m68k__
++        {
++            int16_t p20_y;
++            const int8_t *p20_base;
++            __asm__ volatile (
++                "p20_0_%=_begin:\n\t"
++                "lea (%[sq],%[x].w),%[base]\n\t"
++                "tst.b -17(%[base])\n\t"
++                "bne.s .Lskip%=0\n\t"
++                "moveq #-17,%[y]\n\t"
++                "add.w %[x],%[y]\n\t"
++                "move.b %[y],(%[dst])+\n\t"
++                "move.b %[x],(%[dst])+\n\t"
++                ".Lskip%=0:\n\t"
++                "tst.b -16(%[base])\n\t"
++                "bne.s .Lskip%=1\n\t"
++                "moveq #-16,%[y]\n\t"
++                "add.w %[x],%[y]\n\t"
++                "move.b %[y],(%[dst])+\n\t"
++                "move.b %[x],(%[dst])+\n\t"
++                ".Lskip%=1:\n\t"
++                "tst.b -15(%[base])\n\t"
++                "bne.s .Lskip%=2\n\t"
++                "moveq #-15,%[y]\n\t"
++                "add.w %[x],%[y]\n\t"
++                "move.b %[y],(%[dst])+\n\t"
++                "move.b %[x],(%[dst])+\n\t"
++                ".Lskip%=2:\n\t"
++                "tst.b -1(%[base])\n\t"
++                "bne.s .Lskip%=3\n\t"
++                "moveq #-1,%[y]\n\t"
++                "add.w %[x],%[y]\n\t"
++                "move.b %[y],(%[dst])+\n\t"
++                "move.b %[x],(%[dst])+\n\t"
++                ".Lskip%=3:\n\t"
++                "tst.b 1(%[base])\n\t"
++                "bne.s .Lskip%=4\n\t"
++                "moveq #1,%[y]\n\t"
++                "add.w %[x],%[y]\n\t"
++                "move.b %[y],(%[dst])+\n\t"
++                "move.b %[x],(%[dst])+\n\t"
++                ".Lskip%=4:\n\t"
++                "tst.b 15(%[base])\n\t"
++                "bne.s .Lskip%=5\n\t"
++                "moveq #15,%[y]\n\t"
++                "add.w %[x],%[y]\n\t"
++                "move.b %[y],(%[dst])+\n\t"
++                "move.b %[x],(%[dst])+\n\t"
++                ".Lskip%=5:\n\t"
++                "tst.b 16(%[base])\n\t"
++                "bne.s .Lskip%=6\n\t"
++                "moveq #16,%[y]\n\t"
++                "add.w %[x],%[y]\n\t"
++                "move.b %[y],(%[dst])+\n\t"
++                "move.b %[x],(%[dst])+\n\t"
++                ".Lskip%=6:\n\t"
++                "tst.b 17(%[base])\n\t"
++                "bne.s .Lskip%=7\n\t"
++                "moveq #17,%[y]\n\t"
++                "add.w %[x],%[y]\n\t"
++                "move.b %[y],(%[dst])+\n\t"
++                "move.b %[x],(%[dst])+\n\t"
++                ".Lskip%=7:\n\t"
++                "p20_0_%=_end:\n\t"
++                : [dst] "+&a"(out), [y] "=&d"(p20_y), [base] "=&a"(p20_base)
++                : [x] "d"(from), [sq] "a"(sq)
++                : "cc", "memory");
++        }
++#else
+         for (d = 0; d < 8; d++) {
+             int16_t to = (int16_t)(from + QUEEN_OFF[d]);
+             if (sq[to] == 0) {
+                 *out++ = (HMove)((uint16_t)from | TO88_Q[to]);
+             }
+         }
++#endif
+         if (b->castle) {
+             if (us == WHITE) {
+                 if ((b->castle & (CASTLE_WK | CASTLE_WQ)) && from == SQ_E1) {
+@@ -533,12 +603,82 @@
+ 
+             if (pt == PT_KNIGHT) {
+                 int16_t d;
++#ifdef __m68k__
++                {
++                    int16_t p20_y;
++                    const int8_t *p20_base;
++                    __asm__ volatile (
++                        "p20_1_%=_begin:\n\t"
++                        "lea (%[sq],%[x].w),%[base]\n\t"
++                        "tst.b -33(%[base])\n\t"
++                        "bne.s .Lskip%=0\n\t"
++                        "moveq #-33,%[y]\n\t"
++                        "add.w %[x],%[y]\n\t"
++                        "move.b %[y],(%[dst])+\n\t"
++                        "move.b %[x],(%[dst])+\n\t"
++                        ".Lskip%=0:\n\t"
++                        "tst.b -31(%[base])\n\t"
++                        "bne.s .Lskip%=1\n\t"
++                        "moveq #-31,%[y]\n\t"
++                        "add.w %[x],%[y]\n\t"
++                        "move.b %[y],(%[dst])+\n\t"
++                        "move.b %[x],(%[dst])+\n\t"
++                        ".Lskip%=1:\n\t"
++                        "tst.b -18(%[base])\n\t"
++                        "bne.s .Lskip%=2\n\t"
++                        "moveq #-18,%[y]\n\t"
++                        "add.w %[x],%[y]\n\t"
++                        "move.b %[y],(%[dst])+\n\t"
++                        "move.b %[x],(%[dst])+\n\t"
++                        ".Lskip%=2:\n\t"
++                        "tst.b -14(%[base])\n\t"
++                        "bne.s .Lskip%=3\n\t"
++                        "moveq #-14,%[y]\n\t"
++                        "add.w %[x],%[y]\n\t"
++                        "move.b %[y],(%[dst])+\n\t"
++                        "move.b %[x],(%[dst])+\n\t"
++                        ".Lskip%=3:\n\t"
++                        "tst.b 14(%[base])\n\t"
++                        "bne.s .Lskip%=4\n\t"
++                        "moveq #14,%[y]\n\t"
++                        "add.w %[x],%[y]\n\t"
++                        "move.b %[y],(%[dst])+\n\t"
++                        "move.b %[x],(%[dst])+\n\t"
++                        ".Lskip%=4:\n\t"
++                        "tst.b 18(%[base])\n\t"
++                        "bne.s .Lskip%=5\n\t"
++                        "moveq #18,%[y]\n\t"
++                        "add.w %[x],%[y]\n\t"
++                        "move.b %[y],(%[dst])+\n\t"
++                        "move.b %[x],(%[dst])+\n\t"
++                        ".Lskip%=5:\n\t"
++                        "tst.b 31(%[base])\n\t"
++                        "bne.s .Lskip%=6\n\t"
++                        "moveq #31,%[y]\n\t"
++                        "add.w %[x],%[y]\n\t"
++                        "move.b %[y],(%[dst])+\n\t"
++                        "move.b %[x],(%[dst])+\n\t"
++                        ".Lskip%=6:\n\t"
++                        "tst.b 33(%[base])\n\t"
++                        "bne.s .Lskip%=7\n\t"
++                        "moveq #33,%[y]\n\t"
++                        "add.w %[x],%[y]\n\t"
++                        "move.b %[y],(%[dst])+\n\t"
++                        "move.b %[x],(%[dst])+\n\t"
++                        ".Lskip%=7:\n\t"
++                        "p20_1_%=_end:\n\t"
++                        : [dst] "+&a"(out), [y] "=&d"(p20_y), [base] "=&a"(p20_base)
++                        : [x] "d"(from), [sq] "a"(sq)
++                        : "cc", "memory");
++                }
++#else
+                 for (d = 0; d < 8; d++) {
+                     int16_t to = (int16_t)(from + KNIGHT_OFF[d]);
+                     if (sq[to] == 0) {
+                         *out++ = (HMove)((uint16_t)from | TO88_Q[to]);
+                     }
+                 }
++#endif
+             } else {
+                 const int8_t *dirs;
+                 int16_t ndirs, d;
+@@ -546,6 +686,36 @@
+                 else if (pt == PT_ROOK) { dirs = ROOK_OFF;   ndirs = 4; }
+                 else                    { dirs = QUEEN_OFF;  ndirs = 8; }
+ 
++#ifdef __m68k__
++                {
++                    int16_t p20_y;
++                    int16_t p20_step;
++                    const int8_t *p20_dirs = dirs;
++                    int16_t p20_n = ndirs-1;
++                    __asm__ volatile (
++                        "p20_2_%=_begin:\n\t"
++                        ".Ldir%=:\n\t"
++                        "move.b (%[dirs])+,%[step]\n\t"
++                        "ext.w %[step]\n\t"
++                        "move.w %[x],%[y]\n\t"
++                        ".Ltest%=:\n\t"
++                        "add.w %[step],%[y]\n\t"
++                        "tst.b (%[sq],%[y].w)\n\t"
++                        "bne.s .Lnext%=\n\t"
++                        ".Lhit%=:\n\t"
++                        "move.b %[y],(%[dst])+\n\t"
++                        "move.b %[x],(%[dst])+\n\t"
++                        "add.w %[step],%[y]\n\t"
++                        "tst.b (%[sq],%[y].w)\n\t"
++                        "beq.s .Lhit%=\n\t"
++                        ".Lnext%=:\n\t"
++                        "dbra %[n],.Ldir%=\n\t"
++                        "p20_2_%=_end:\n\t"
++                        : [dst] "+&a"(out), [y] "=&d"(p20_y), [step] "=&d"(p20_step), [dirs] "+&a"(p20_dirs), [n] "+&d"(p20_n)
++                        : [x] "d"(from), [sq] "a"(sq)
++                        : "cc", "memory");
++                }
++#else
+                 for (d = 0; d < ndirs; d++) {
+                     int16_t step = (int16_t)dirs[d];
+                     int16_t to = (int16_t)(from + step);
+@@ -554,6 +724,7 @@
+                         to = (int16_t)(to + step);
+                     }
+                 }
++#endif
+             }
+         }
+     }

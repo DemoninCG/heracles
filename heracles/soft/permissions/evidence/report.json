@@ -1,0 +1,1735 @@
+{
+  "inputs": [
+    "b42dedb754c89b495daf32d2331e36d43089b6b04e8cc9075782fe9ac5674a7a",
+    "ee451e25f704ea0c4507d1dbc477cfc0f42162ac42bf3ad84c44aa84875218cb",
+    "f8011f23caaecfb2b97205f1462bc5db1df33ed3d7ecc6595e14770cc2619b81"
+  ],
+  "methods": {
+    "permissions/plan.md": "01a6e6951322e5e32ff16da38a0fff167c1ec9473707fd2969ea6f3fc021b5da",
+    "permissions/design.py": "87f29ed67aa4d900f81e87f3cbb305fd6fbf918be52788e73fd6241407a1fdce",
+    "probes/learn.py": "4de23475d0ad2f76b220fd0b5594290c2cb0d614260f552481956ce8590f1d7b",
+    "overlap/graft.py": "6934fe94b90c2a8470bd961a8116f6b2fdd148919441456db7bfd9bbb24f8fdf"
+  },
+  "results": {
+    "P15": {
+      "and": {
+        "n": 60,
+        "adaptive_vs_sequential": {
+          "discover": {
+            "win": 48,
+            "tie": 12,
+            "lose": 0,
+            "saved": 432,
+            "worst": 0,
+            "best": 14
+          },
+          "code": {
+            "win": 48,
+            "tie": 12,
+            "lose": 0,
+            "saved": 426,
+            "worst": 0,
+            "best": 14
+          },
+          "joint": {
+            "win": 57,
+            "tie": 3,
+            "lose": 0,
+            "saved": 426,
+            "worst": 0,
+            "best": 14
+          }
+        },
+        "sequential": {
+          "counts": {
+            "discover": {
+              "total": 1380,
+              "mean": 23.0,
+              "low": 14,
+              "high": 32
+            },
+            "code": {
+              "total": 1572,
+              "mean": 26.2,
+              "low": 18,
+              "high": 35
+            },
+            "joint": {
+              "total": 1632,
+              "mean": 27.2,
+              "low": 18,
+              "high": 36
+            },
+            "staged": {
+              "total": 1632,
+              "mean": 27.2,
+              "low": 18,
+              "high": 36
+            },
+            "all_compiles": {
+              "total": 3030,
+              "mean": 50.5,
+              "low": 46,
+              "high": 55
+            },
+            "panels": {
+              "total": 810,
+              "mean": 13.5,
+              "low": 12,
+              "high": 15
+            },
+            "all_panels": {
+              "total": 2400,
+              "mean": 40.0,
+              "low": 40,
+              "high": 40
+            }
+          },
+          "errors": {
+            "held": 1590,
+            "ticks": 3761,
+            "worst": 8,
+            "reversals": 0,
+            "false_pass": 77,
+            "false_refusal": 50,
+            "directions": 93600,
+            "mae": 2.36541
+          },
+          "aliases": 630
+        },
+        "adaptive": {
+          "counts": {
+            "discover": {
+              "total": 948,
+              "mean": 15.8,
+              "low": 14,
+              "high": 18
+            },
+            "code": {
+              "total": 1146,
+              "mean": 19.1,
+              "low": 17,
+              "high": 21
+            },
+            "joint": {
+              "total": 1206,
+              "mean": 20.1,
+              "low": 17,
+              "high": 22
+            },
+            "staged": {
+              "total": 1206,
+              "mean": 20.1,
+              "low": 17,
+              "high": 22
+            },
+            "all_compiles": {
+              "total": 2682,
+              "mean": 44.7,
+              "low": 43,
+              "high": 46
+            },
+            "panels": {
+              "total": 810,
+              "mean": 13.5,
+              "low": 12,
+              "high": 15
+            },
+            "all_panels": {
+              "total": 2400,
+              "mean": 40.0,
+              "low": 40,
+              "high": 40
+            }
+          },
+          "errors": {
+            "held": 1590,
+            "ticks": 3789,
+            "worst": 8,
+            "reversals": 0,
+            "false_pass": 85,
+            "false_refusal": 50,
+            "directions": 93600,
+            "mae": 2.38302
+          },
+          "aliases": 282
+        }
+      },
+      "disjoint": {
+        "n": 180,
+        "adaptive_vs_sequential": {
+          "discover": {
+            "win": 0,
+            "tie": 90,
+            "lose": 90,
+            "saved": -270,
+            "worst": -3,
+            "best": 0
+          },
+          "code": {
+            "win": 72,
+            "tie": 18,
+            "lose": 90,
+            "saved": -141,
+            "worst": -3,
+            "best": 2
+          },
+          "joint": {
+            "win": 90,
+            "tie": 42,
+            "lose": 48,
+            "saved": 81,
+            "worst": -2,
+            "best": 2
+          }
+        },
+        "sequential": {
+          "counts": {
+            "discover": {
+              "total": 2160,
+              "mean": 12.0,
+              "low": 10,
+              "high": 14
+            },
+            "code": {
+              "total": 2808,
+              "mean": 15.6,
+              "low": 13,
+              "high": 18
+            },
+            "joint": {
+              "total": 3312,
+              "mean": 18.4,
+              "low": 15,
+              "high": 22
+            },
+            "staged": {
+              "total": 3312,
+              "mean": 18.4,
+              "low": 15,
+              "high": 22
+            },
+            "all_compiles": {
+              "total": 7380,
+              "mean": 41.0,
+              "low": 39,
+              "high": 43
+            },
+            "panels": {
+              "total": 2412,
+              "mean": 13.4,
+              "low": 11,
+              "high": 15
+            },
+            "all_panels": {
+              "total": 6480,
+              "mean": 36.0,
+              "low": 36,
+              "high": 36
+            }
+          },
+          "errors": {
+            "held": 4068,
+            "ticks": 9272,
+            "worst": 8,
+            "reversals": 6,
+            "false_pass": 171,
+            "false_refusal": 103,
+            "directions": 226800,
+            "mae": 2.27925
+          },
+          "aliases": 900
+        },
+        "adaptive": {
+          "counts": {
+            "discover": {
+              "total": 2430,
+              "mean": 13.5,
+              "low": 12,
+              "high": 15
+            },
+            "code": {
+              "total": 2949,
+              "mean": 16.38333,
+              "low": 14,
+              "high": 19
+            },
+            "joint": {
+              "total": 3231,
+              "mean": 17.95,
+              "low": 14,
+              "high": 22
+            },
+            "staged": {
+              "total": 3231,
+              "mean": 17.95,
+              "low": 14,
+              "high": 22
+            },
+            "all_compiles": {
+              "total": 7200,
+              "mean": 40.0,
+              "low": 39,
+              "high": 41
+            },
+            "panels": {
+              "total": 2412,
+              "mean": 13.4,
+              "low": 11,
+              "high": 15
+            },
+            "all_panels": {
+              "total": 6480,
+              "mean": 36.0,
+              "low": 36,
+              "high": 36
+            }
+          },
+          "errors": {
+            "held": 4068,
+            "ticks": 10028,
+            "worst": 9,
+            "reversals": 30,
+            "false_pass": 180,
+            "false_refusal": 116,
+            "directions": 226800,
+            "mae": 2.46509
+          },
+          "aliases": 720
+        }
+      },
+      "plain": {
+        "n": 1,
+        "adaptive_vs_sequential": {
+          "discover": {
+            "win": 0,
+            "tie": 1,
+            "lose": 0,
+            "saved": 0,
+            "worst": 0,
+            "best": 0
+          },
+          "code": {
+            "win": 0,
+            "tie": 1,
+            "lose": 0,
+            "saved": 0,
+            "worst": 0,
+            "best": 0
+          },
+          "joint": {
+            "win": 0,
+            "tie": 1,
+            "lose": 0,
+            "saved": 0,
+            "worst": 0,
+            "best": 0
+          }
+        },
+        "sequential": {
+          "counts": {
+            "discover": {
+              "total": 7,
+              "mean": 7.0,
+              "low": 7,
+              "high": 7
+            },
+            "code": {
+              "total": 11,
+              "mean": 11.0,
+              "low": 11,
+              "high": 11
+            },
+            "joint": {
+              "total": 15,
+              "mean": 15.0,
+              "low": 15,
+              "high": 15
+            },
+            "staged": {
+              "total": 15,
+              "mean": 15.0,
+              "low": 15,
+              "high": 15
+            },
+            "all_compiles": {
+              "total": 64,
+              "mean": 64.0,
+              "low": 64,
+              "high": 64
+            },
+            "panels": {
+              "total": 15,
+              "mean": 15.0,
+              "low": 15,
+              "high": 15
+            },
+            "all_panels": {
+              "total": 64,
+              "mean": 64.0,
+              "low": 64,
+              "high": 64
+            }
+          },
+          "errors": {
+            "held": 49,
+            "ticks": 113,
+            "worst": 8,
+            "reversals": 0,
+            "false_pass": 3,
+            "false_refusal": 2,
+            "directions": 4032,
+            "mae": 2.30612
+          },
+          "aliases": 0
+        },
+        "adaptive": {
+          "counts": {
+            "discover": {
+              "total": 7,
+              "mean": 7.0,
+              "low": 7,
+              "high": 7
+            },
+            "code": {
+              "total": 11,
+              "mean": 11.0,
+              "low": 11,
+              "high": 11
+            },
+            "joint": {
+              "total": 15,
+              "mean": 15.0,
+              "low": 15,
+              "high": 15
+            },
+            "staged": {
+              "total": 15,
+              "mean": 15.0,
+              "low": 15,
+              "high": 15
+            },
+            "all_compiles": {
+              "total": 64,
+              "mean": 64.0,
+              "low": 64,
+              "high": 64
+            },
+            "panels": {
+              "total": 15,
+              "mean": 15.0,
+              "low": 15,
+              "high": 15
+            },
+            "all_panels": {
+              "total": 64,
+              "mean": 64.0,
+              "low": 64,
+              "high": 64
+            }
+          },
+          "errors": {
+            "held": 49,
+            "ticks": 113,
+            "worst": 8,
+            "reversals": 0,
+            "false_pass": 3,
+            "false_refusal": 2,
+            "directions": 4032,
+            "mae": 2.30612
+          },
+          "aliases": 0
+        }
+      },
+      "shared": {
+        "n": 60,
+        "adaptive_vs_sequential": {
+          "discover": {
+            "win": 15,
+            "tie": 0,
+            "lose": 45,
+            "saved": -90,
+            "worst": -3,
+            "best": 3
+          },
+          "code": {
+            "win": 15,
+            "tie": 0,
+            "lose": 45,
+            "saved": -24,
+            "worst": -3,
+            "best": 4
+          },
+          "joint": {
+            "win": 15,
+            "tie": 24,
+            "lose": 21,
+            "saved": 27,
+            "worst": -2,
+            "best": 4
+          }
+        },
+        "sequential": {
+          "counts": {
+            "discover": {
+              "total": 720,
+              "mean": 12.0,
+              "low": 9,
+              "high": 15
+            },
+            "code": {
+              "total": 978,
+              "mean": 16.3,
+              "low": 13,
+              "high": 20
+            },
+            "joint": {
+              "total": 1110,
+              "mean": 18.5,
+              "low": 14,
+              "high": 23
+            },
+            "staged": {
+              "total": 1110,
+              "mean": 18.5,
+              "low": 14,
+              "high": 23
+            },
+            "all_compiles": {
+              "total": 2700,
+              "mean": 45.0,
+              "low": 42,
+              "high": 48
+            },
+            "panels": {
+              "total": 810,
+              "mean": 13.5,
+              "low": 12,
+              "high": 15
+            },
+            "all_panels": {
+              "total": 2400,
+              "mean": 40.0,
+              "low": 40,
+              "high": 40
+            }
+          },
+          "errors": {
+            "held": 1590,
+            "ticks": 3465,
+            "worst": 8,
+            "reversals": 0,
+            "false_pass": 66,
+            "false_refusal": 40,
+            "directions": 93600,
+            "mae": 2.17925
+          },
+          "aliases": 300
+        },
+        "adaptive": {
+          "counts": {
+            "discover": {
+              "total": 810,
+              "mean": 13.5,
+              "low": 12,
+              "high": 16
+            },
+            "code": {
+              "total": 1002,
+              "mean": 16.7,
+              "low": 15,
+              "high": 21
+            },
+            "joint": {
+              "total": 1083,
+              "mean": 18.05,
+              "low": 15,
+              "high": 23
+            },
+            "staged": {
+              "total": 1083,
+              "mean": 18.05,
+              "low": 15,
+              "high": 23
+            },
+            "all_compiles": {
+              "total": 2640,
+              "mean": 44.0,
+              "low": 42,
+              "high": 46
+            },
+            "panels": {
+              "total": 810,
+              "mean": 13.5,
+              "low": 12,
+              "high": 15
+            },
+            "all_panels": {
+              "total": 2400,
+              "mean": 40.0,
+              "low": 40,
+              "high": 40
+            }
+          },
+          "errors": {
+            "held": 1590,
+            "ticks": 3780,
+            "worst": 9,
+            "reversals": 9,
+            "false_pass": 69,
+            "false_refusal": 43,
+            "directions": 93600,
+            "mae": 2.37736
+          },
+          "aliases": 240
+        }
+      },
+      "single": {
+        "n": 30,
+        "adaptive_vs_sequential": {
+          "discover": {
+            "win": 0,
+            "tie": 6,
+            "lose": 24,
+            "saved": -42,
+            "worst": -2,
+            "best": 0
+          },
+          "code": {
+            "win": 6,
+            "tie": 6,
+            "lose": 18,
+            "saved": -30,
+            "worst": -2,
+            "best": 1
+          },
+          "joint": {
+            "win": 9,
+            "tie": 12,
+            "lose": 9,
+            "saved": 6,
+            "worst": -1,
+            "best": 2
+          }
+        },
+        "sequential": {
+          "counts": {
+            "discover": {
+              "total": 300,
+              "mean": 10.0,
+              "low": 8,
+              "high": 12
+            },
+            "code": {
+              "total": 420,
+              "mean": 14.0,
+              "low": 12,
+              "high": 16
+            },
+            "joint": {
+              "total": 516,
+              "mean": 17.2,
+              "low": 14,
+              "high": 20
+            },
+            "staged": {
+              "total": 516,
+              "mean": 17.2,
+              "low": 14,
+              "high": 20
+            },
+            "all_compiles": {
+              "total": 1530,
+              "mean": 51.0,
+              "low": 49,
+              "high": 53
+            },
+            "panels": {
+              "total": 426,
+              "mean": 14.2,
+              "low": 13,
+              "high": 15
+            },
+            "all_panels": {
+              "total": 1440,
+              "mean": 48.0,
+              "low": 48,
+              "high": 48
+            }
+          },
+          "errors": {
+            "held": 1014,
+            "ticks": 2310,
+            "worst": 8,
+            "reversals": 0,
+            "false_pass": 52,
+            "false_refusal": 32,
+            "directions": 67680,
+            "mae": 2.27811
+          },
+          "aliases": 90
+        },
+        "adaptive": {
+          "counts": {
+            "discover": {
+              "total": 342,
+              "mean": 11.4,
+              "low": 10,
+              "high": 12
+            },
+            "code": {
+              "total": 450,
+              "mean": 15.0,
+              "low": 14,
+              "high": 16
+            },
+            "joint": {
+              "total": 510,
+              "mean": 17.0,
+              "low": 14,
+              "high": 19
+            },
+            "staged": {
+              "total": 510,
+              "mean": 17.0,
+              "low": 14,
+              "high": 19
+            },
+            "all_compiles": {
+              "total": 1506,
+              "mean": 50.2,
+              "low": 49,
+              "high": 51
+            },
+            "panels": {
+              "total": 426,
+              "mean": 14.2,
+              "low": 13,
+              "high": 15
+            },
+            "all_panels": {
+              "total": 1440,
+              "mean": 48.0,
+              "low": 48,
+              "high": 48
+            }
+          },
+          "errors": {
+            "held": 1014,
+            "ticks": 2278,
+            "worst": 8,
+            "reversals": 1,
+            "false_pass": 58,
+            "false_refusal": 34,
+            "directions": 67680,
+            "mae": 2.24655
+          },
+          "aliases": 66
+        }
+      },
+      "all": {
+        "n": 331,
+        "adaptive_vs_sequential": {
+          "discover": {
+            "win": 63,
+            "tie": 109,
+            "lose": 159,
+            "saved": 30,
+            "worst": -3,
+            "best": 14
+          },
+          "code": {
+            "win": 141,
+            "tie": 37,
+            "lose": 153,
+            "saved": 231,
+            "worst": -3,
+            "best": 14
+          },
+          "joint": {
+            "win": 171,
+            "tie": 82,
+            "lose": 78,
+            "saved": 540,
+            "worst": -2,
+            "best": 14
+          }
+        },
+        "sequential": {
+          "counts": {
+            "discover": {
+              "total": 4567,
+              "mean": 13.79758,
+              "low": 7,
+              "high": 32
+            },
+            "code": {
+              "total": 5789,
+              "mean": 17.48943,
+              "low": 11,
+              "high": 35
+            },
+            "joint": {
+              "total": 6585,
+              "mean": 19.89426,
+              "low": 14,
+              "high": 36
+            },
+            "staged": {
+              "total": 6585,
+              "mean": 19.89426,
+              "low": 14,
+              "high": 36
+            },
+            "all_compiles": {
+              "total": 14704,
+              "mean": 44.42296,
+              "low": 39,
+              "high": 64
+            },
+            "panels": {
+              "total": 4473,
+              "mean": 13.5136,
+              "low": 11,
+              "high": 15
+            },
+            "all_panels": {
+              "total": 12784,
+              "mean": 38.62236,
+              "low": 36,
+              "high": 64
+            }
+          },
+          "errors": {
+            "held": 8311,
+            "ticks": 18921,
+            "worst": 8,
+            "reversals": 6,
+            "false_pass": 369,
+            "false_refusal": 227,
+            "directions": 485712,
+            "mae": 2.27662
+          },
+          "aliases": 1920
+        },
+        "adaptive": {
+          "counts": {
+            "discover": {
+              "total": 4537,
+              "mean": 13.70695,
+              "low": 7,
+              "high": 18
+            },
+            "code": {
+              "total": 5558,
+              "mean": 16.79154,
+              "low": 11,
+              "high": 21
+            },
+            "joint": {
+              "total": 6045,
+              "mean": 18.26284,
+              "low": 14,
+              "high": 23
+            },
+            "staged": {
+              "total": 6045,
+              "mean": 18.26284,
+              "low": 14,
+              "high": 23
+            },
+            "all_compiles": {
+              "total": 14092,
+              "mean": 42.57402,
+              "low": 39,
+              "high": 64
+            },
+            "panels": {
+              "total": 4473,
+              "mean": 13.5136,
+              "low": 11,
+              "high": 15
+            },
+            "all_panels": {
+              "total": 12784,
+              "mean": 38.62236,
+              "low": 36,
+              "high": 64
+            }
+          },
+          "errors": {
+            "held": 8311,
+            "ticks": 19988,
+            "worst": 9,
+            "reversals": 40,
+            "false_pass": 395,
+            "false_refusal": 245,
+            "directions": 485712,
+            "mae": 2.40501
+          },
+          "aliases": 1308
+        }
+      }
+    },
+    "P16": {
+      "and": {
+        "n": 60,
+        "adaptive_vs_sequential": {
+          "discover": {
+            "win": 48,
+            "tie": 12,
+            "lose": 0,
+            "saved": 432,
+            "worst": 0,
+            "best": 14
+          },
+          "code": {
+            "win": 56,
+            "tie": 4,
+            "lose": 0,
+            "saved": 429,
+            "worst": 0,
+            "best": 14
+          },
+          "joint": {
+            "win": 60,
+            "tie": 0,
+            "lose": 0,
+            "saved": 420,
+            "worst": 1,
+            "best": 13
+          }
+        },
+        "sequential": {
+          "counts": {
+            "discover": {
+              "total": 1380,
+              "mean": 23.0,
+              "low": 14,
+              "high": 32
+            },
+            "code": {
+              "total": 1859,
+              "mean": 30.98333,
+              "low": 21,
+              "high": 37
+            },
+            "joint": {
+              "total": 2100,
+              "mean": 35.0,
+              "low": 27,
+              "high": 41
+            },
+            "staged": {
+              "total": 2100,
+              "mean": 35.0,
+              "low": 27,
+              "high": 41
+            },
+            "all_compiles": {
+              "total": 3030,
+              "mean": 50.5,
+              "low": 46,
+              "high": 55
+            },
+            "panels": {
+              "total": 1352,
+              "mean": 22.53333,
+              "low": 19,
+              "high": 28
+            },
+            "all_panels": {
+              "total": 2400,
+              "mean": 40.0,
+              "low": 40,
+              "high": 40
+            }
+          },
+          "errors": {
+            "held": 1048,
+            "ticks": 1637,
+            "worst": 6,
+            "reversals": 4,
+            "false_pass": 0,
+            "false_refusal": 14,
+            "directions": 93600,
+            "mae": 1.56202
+          },
+          "aliases": 630
+        },
+        "adaptive": {
+          "counts": {
+            "discover": {
+              "total": 948,
+              "mean": 15.8,
+              "low": 14,
+              "high": 18
+            },
+            "code": {
+              "total": 1430,
+              "mean": 23.83333,
+              "low": 19,
+              "high": 29
+            },
+            "joint": {
+              "total": 1680,
+              "mean": 28.0,
+              "low": 22,
+              "high": 35
+            },
+            "staged": {
+              "total": 1680,
+              "mean": 28.0,
+              "low": 22,
+              "high": 35
+            },
+            "all_compiles": {
+              "total": 2682,
+              "mean": 44.7,
+              "low": 43,
+              "high": 46
+            },
+            "panels": {
+              "total": 1352,
+              "mean": 22.53333,
+              "low": 19,
+              "high": 28
+            },
+            "all_panels": {
+              "total": 2400,
+              "mean": 40.0,
+              "low": 40,
+              "high": 40
+            }
+          },
+          "errors": {
+            "held": 1048,
+            "ticks": 1686,
+            "worst": 6,
+            "reversals": 85,
+            "false_pass": 0,
+            "false_refusal": 10,
+            "directions": 93600,
+            "mae": 1.60878
+          },
+          "aliases": 282
+        }
+      },
+      "disjoint": {
+        "n": 180,
+        "adaptive_vs_sequential": {
+          "discover": {
+            "win": 0,
+            "tie": 90,
+            "lose": 90,
+            "saved": -270,
+            "worst": -3,
+            "best": 0
+          },
+          "code": {
+            "win": 90,
+            "tie": 0,
+            "lose": 90,
+            "saved": 24,
+            "worst": -3,
+            "best": 2
+          },
+          "joint": {
+            "win": 90,
+            "tie": 70,
+            "lose": 20,
+            "saved": 150,
+            "worst": -1,
+            "best": 2
+          }
+        },
+        "sequential": {
+          "counts": {
+            "discover": {
+              "total": 2160,
+              "mean": 12.0,
+              "low": 10,
+              "high": 14
+            },
+            "code": {
+              "total": 3876,
+              "mean": 21.53333,
+              "low": 17,
+              "high": 25
+            },
+            "joint": {
+              "total": 4836,
+              "mean": 26.86667,
+              "low": 22,
+              "high": 32
+            },
+            "staged": {
+              "total": 4836,
+              "mean": 26.86667,
+              "low": 22,
+              "high": 32
+            },
+            "all_compiles": {
+              "total": 7380,
+              "mean": 41.0,
+              "low": 39,
+              "high": 43
+            },
+            "panels": {
+              "total": 3936,
+              "mean": 21.86667,
+              "low": 18,
+              "high": 28
+            },
+            "all_panels": {
+              "total": 6480,
+              "mean": 36.0,
+              "low": 36,
+              "high": 36
+            }
+          },
+          "errors": {
+            "held": 2544,
+            "ticks": 4120,
+            "worst": 6,
+            "reversals": 21,
+            "false_pass": 0,
+            "false_refusal": 27,
+            "directions": 226800,
+            "mae": 1.6195
+          },
+          "aliases": 900
+        },
+        "adaptive": {
+          "counts": {
+            "discover": {
+              "total": 2430,
+              "mean": 13.5,
+              "low": 12,
+              "high": 15
+            },
+            "code": {
+              "total": 3852,
+              "mean": 21.4,
+              "low": 18,
+              "high": 25
+            },
+            "joint": {
+              "total": 4686,
+              "mean": 26.03333,
+              "low": 22,
+              "high": 32
+            },
+            "staged": {
+              "total": 4686,
+              "mean": 26.03333,
+              "low": 22,
+              "high": 32
+            },
+            "all_compiles": {
+              "total": 7200,
+              "mean": 40.0,
+              "low": 39,
+              "high": 41
+            },
+            "panels": {
+              "total": 3936,
+              "mean": 21.86667,
+              "low": 18,
+              "high": 28
+            },
+            "all_panels": {
+              "total": 6480,
+              "mean": 36.0,
+              "low": 36,
+              "high": 36
+            }
+          },
+          "errors": {
+            "held": 2544,
+            "ticks": 4151,
+            "worst": 6,
+            "reversals": 125,
+            "false_pass": 0,
+            "false_refusal": 27,
+            "directions": 226800,
+            "mae": 1.63168
+          },
+          "aliases": 720
+        }
+      },
+      "plain": {
+        "n": 1,
+        "adaptive_vs_sequential": {
+          "discover": {
+            "win": 0,
+            "tie": 1,
+            "lose": 0,
+            "saved": 0,
+            "worst": 0,
+            "best": 0
+          },
+          "code": {
+            "win": 0,
+            "tie": 1,
+            "lose": 0,
+            "saved": 0,
+            "worst": 0,
+            "best": 0
+          },
+          "joint": {
+            "win": 0,
+            "tie": 1,
+            "lose": 0,
+            "saved": 0,
+            "worst": 0,
+            "best": 0
+          }
+        },
+        "sequential": {
+          "counts": {
+            "discover": {
+              "total": 7,
+              "mean": 7.0,
+              "low": 7,
+              "high": 7
+            },
+            "code": {
+              "total": 18,
+              "mean": 18.0,
+              "low": 18,
+              "high": 18
+            },
+            "joint": {
+              "total": 28,
+              "mean": 28.0,
+              "low": 28,
+              "high": 28
+            },
+            "staged": {
+              "total": 28,
+              "mean": 28.0,
+              "low": 28,
+              "high": 28
+            },
+            "all_compiles": {
+              "total": 64,
+              "mean": 64.0,
+              "low": 64,
+              "high": 64
+            },
+            "panels": {
+              "total": 28,
+              "mean": 28.0,
+              "low": 28,
+              "high": 28
+            },
+            "all_panels": {
+              "total": 64,
+              "mean": 64.0,
+              "low": 64,
+              "high": 64
+            }
+          },
+          "errors": {
+            "held": 36,
+            "ticks": 56,
+            "worst": 4,
+            "reversals": 0,
+            "false_pass": 0,
+            "false_refusal": 1,
+            "directions": 4032,
+            "mae": 1.55556
+          },
+          "aliases": 0
+        },
+        "adaptive": {
+          "counts": {
+            "discover": {
+              "total": 7,
+              "mean": 7.0,
+              "low": 7,
+              "high": 7
+            },
+            "code": {
+              "total": 18,
+              "mean": 18.0,
+              "low": 18,
+              "high": 18
+            },
+            "joint": {
+              "total": 28,
+              "mean": 28.0,
+              "low": 28,
+              "high": 28
+            },
+            "staged": {
+              "total": 28,
+              "mean": 28.0,
+              "low": 28,
+              "high": 28
+            },
+            "all_compiles": {
+              "total": 64,
+              "mean": 64.0,
+              "low": 64,
+              "high": 64
+            },
+            "panels": {
+              "total": 28,
+              "mean": 28.0,
+              "low": 28,
+              "high": 28
+            },
+            "all_panels": {
+              "total": 64,
+              "mean": 64.0,
+              "low": 64,
+              "high": 64
+            }
+          },
+          "errors": {
+            "held": 36,
+            "ticks": 56,
+            "worst": 4,
+            "reversals": 0,
+            "false_pass": 0,
+            "false_refusal": 1,
+            "directions": 4032,
+            "mae": 1.55556
+          },
+          "aliases": 0
+        }
+      },
+      "shared": {
+        "n": 60,
+        "adaptive_vs_sequential": {
+          "discover": {
+            "win": 15,
+            "tie": 0,
+            "lose": 45,
+            "saved": -90,
+            "worst": -3,
+            "best": 3
+          },
+          "code": {
+            "win": 15,
+            "tie": 0,
+            "lose": 45,
+            "saved": 11,
+            "worst": -2,
+            "best": 4
+          },
+          "joint": {
+            "win": 15,
+            "tie": 37,
+            "lose": 8,
+            "saved": 50,
+            "worst": -2,
+            "best": 4
+          }
+        },
+        "sequential": {
+          "counts": {
+            "discover": {
+              "total": 720,
+              "mean": 12.0,
+              "low": 9,
+              "high": 15
+            },
+            "code": {
+              "total": 1328,
+              "mean": 22.13333,
+              "low": 18,
+              "high": 27
+            },
+            "joint": {
+              "total": 1652,
+              "mean": 27.53333,
+              "low": 24,
+              "high": 34
+            },
+            "staged": {
+              "total": 1652,
+              "mean": 27.53333,
+              "low": 24,
+              "high": 34
+            },
+            "all_compiles": {
+              "total": 2700,
+              "mean": 45.0,
+              "low": 42,
+              "high": 48
+            },
+            "panels": {
+              "total": 1352,
+              "mean": 22.53333,
+              "low": 19,
+              "high": 28
+            },
+            "all_panels": {
+              "total": 2400,
+              "mean": 40.0,
+              "low": 40,
+              "high": 40
+            }
+          },
+          "errors": {
+            "held": 1048,
+            "ticks": 1716,
+            "worst": 6,
+            "reversals": 6,
+            "false_pass": 0,
+            "false_refusal": 14,
+            "directions": 93600,
+            "mae": 1.6374
+          },
+          "aliases": 300
+        },
+        "adaptive": {
+          "counts": {
+            "discover": {
+              "total": 810,
+              "mean": 13.5,
+              "low": 12,
+              "high": 16
+            },
+            "code": {
+              "total": 1317,
+              "mean": 21.95,
+              "low": 18,
+              "high": 28
+            },
+            "joint": {
+              "total": 1602,
+              "mean": 26.7,
+              "low": 23,
+              "high": 34
+            },
+            "staged": {
+              "total": 1602,
+              "mean": 26.7,
+              "low": 23,
+              "high": 34
+            },
+            "all_compiles": {
+              "total": 2640,
+              "mean": 44.0,
+              "low": 42,
+              "high": 46
+            },
+            "panels": {
+              "total": 1352,
+              "mean": 22.53333,
+              "low": 19,
+              "high": 28
+            },
+            "all_panels": {
+              "total": 2400,
+              "mean": 40.0,
+              "low": 40,
+              "high": 40
+            }
+          },
+          "errors": {
+            "held": 1048,
+            "ticks": 1708,
+            "worst": 6,
+            "reversals": 42,
+            "false_pass": 0,
+            "false_refusal": 14,
+            "directions": 93600,
+            "mae": 1.62977
+          },
+          "aliases": 240
+        }
+      },
+      "single": {
+        "n": 30,
+        "adaptive_vs_sequential": {
+          "discover": {
+            "win": 0,
+            "tie": 6,
+            "lose": 24,
+            "saved": -42,
+            "worst": -2,
+            "best": 0
+          },
+          "code": {
+            "win": 11,
+            "tie": 1,
+            "lose": 18,
+            "saved": -4,
+            "worst": -1,
+            "best": 2
+          },
+          "joint": {
+            "win": 12,
+            "tie": 16,
+            "lose": 2,
+            "saved": 22,
+            "worst": -1,
+            "best": 2
+          }
+        },
+        "sequential": {
+          "counts": {
+            "discover": {
+              "total": 300,
+              "mean": 10.0,
+              "low": 8,
+              "high": 12
+            },
+            "code": {
+              "total": 622,
+              "mean": 20.73333,
+              "low": 18,
+              "high": 23
+            },
+            "joint": {
+              "total": 836,
+              "mean": 27.86667,
+              "low": 25,
+              "high": 32
+            },
+            "staged": {
+              "total": 836,
+              "mean": 27.86667,
+              "low": 25,
+              "high": 32
+            },
+            "all_compiles": {
+              "total": 1530,
+              "mean": 51.0,
+              "low": 49,
+              "high": 53
+            },
+            "panels": {
+              "total": 746,
+              "mean": 24.86667,
+              "low": 21,
+              "high": 28
+            },
+            "all_panels": {
+              "total": 1440,
+              "mean": 48.0,
+              "low": 48,
+              "high": 48
+            }
+          },
+          "errors": {
+            "held": 694,
+            "ticks": 1102,
+            "worst": 6,
+            "reversals": 2,
+            "false_pass": 0,
+            "false_refusal": 12,
+            "directions": 67680,
+            "mae": 1.5879
+          },
+          "aliases": 90
+        },
+        "adaptive": {
+          "counts": {
+            "discover": {
+              "total": 342,
+              "mean": 11.4,
+              "low": 10,
+              "high": 12
+            },
+            "code": {
+              "total": 626,
+              "mean": 20.86667,
+              "low": 17,
+              "high": 22
+            },
+            "joint": {
+              "total": 814,
+              "mean": 27.13333,
+              "low": 23,
+              "high": 31
+            },
+            "staged": {
+              "total": 814,
+              "mean": 27.13333,
+              "low": 23,
+              "high": 31
+            },
+            "all_compiles": {
+              "total": 1506,
+              "mean": 50.2,
+              "low": 49,
+              "high": 51
+            },
+            "panels": {
+              "total": 746,
+              "mean": 24.86667,
+              "low": 21,
+              "high": 28
+            },
+            "all_panels": {
+              "total": 1440,
+              "mean": 48.0,
+              "low": 48,
+              "high": 48
+            }
+          },
+          "errors": {
+            "held": 694,
+            "ticks": 1142,
+            "worst": 6,
+            "reversals": 59,
+            "false_pass": 0,
+            "false_refusal": 12,
+            "directions": 67680,
+            "mae": 1.64553
+          },
+          "aliases": 66
+        }
+      },
+      "all": {
+        "n": 331,
+        "adaptive_vs_sequential": {
+          "discover": {
+            "win": 63,
+            "tie": 109,
+            "lose": 159,
+            "saved": 30,
+            "worst": -3,
+            "best": 14
+          },
+          "code": {
+            "win": 172,
+            "tie": 6,
+            "lose": 153,
+            "saved": 460,
+            "worst": -3,
+            "best": 14
+          },
+          "joint": {
+            "win": 177,
+            "tie": 124,
+            "lose": 30,
+            "saved": 642,
+            "worst": -2,
+            "best": 13
+          }
+        },
+        "sequential": {
+          "counts": {
+            "discover": {
+              "total": 4567,
+              "mean": 13.79758,
+              "low": 7,
+              "high": 32
+            },
+            "code": {
+              "total": 7703,
+              "mean": 23.2719,
+              "low": 17,
+              "high": 37
+            },
+            "joint": {
+              "total": 9452,
+              "mean": 28.55589,
+              "low": 22,
+              "high": 41
+            },
+            "staged": {
+              "total": 9452,
+              "mean": 28.55589,
+              "low": 22,
+              "high": 41
+            },
+            "all_compiles": {
+              "total": 14704,
+              "mean": 44.42296,
+              "low": 39,
+              "high": 64
+            },
+            "panels": {
+              "total": 7414,
+              "mean": 22.39879,
+              "low": 18,
+              "high": 28
+            },
+            "all_panels": {
+              "total": 12784,
+              "mean": 38.62236,
+              "low": 36,
+              "high": 64
+            }
+          },
+          "errors": {
+            "held": 5370,
+            "ticks": 8631,
+            "worst": 6,
+            "reversals": 33,
+            "false_pass": 0,
+            "false_refusal": 68,
+            "directions": 485712,
+            "mae": 1.60726
+          },
+          "aliases": 1920
+        },
+        "adaptive": {
+          "counts": {
+            "discover": {
+              "total": 4537,
+              "mean": 13.70695,
+              "low": 7,
+              "high": 18
+            },
+            "code": {
+              "total": 7243,
+              "mean": 21.88218,
+              "low": 17,
+              "high": 29
+            },
+            "joint": {
+              "total": 8810,
+              "mean": 26.61631,
+              "low": 22,
+              "high": 35
+            },
+            "staged": {
+              "total": 8810,
+              "mean": 26.61631,
+              "low": 22,
+              "high": 35
+            },
+            "all_compiles": {
+              "total": 14092,
+              "mean": 42.57402,
+              "low": 39,
+              "high": 64
+            },
+            "panels": {
+              "total": 7414,
+              "mean": 22.39879,
+              "low": 18,
+              "high": 28
+            },
+            "all_panels": {
+              "total": 12784,
+              "mean": 38.62236,
+              "low": 36,
+              "high": 64
+            }
+          },
+          "errors": {
+            "held": 5370,
+            "ticks": 8743,
+            "worst": 6,
+            "reversals": 311,
+            "false_pass": 0,
+            "false_refusal": 64,
+            "directions": 485712,
+            "mae": 1.62812
+          },
+          "aliases": 1308
+        }
+      }
+    }
+  }
+}

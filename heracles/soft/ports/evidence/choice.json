@@ -1,0 +1,158 @@
+{
+  "prices": {
+    "make_move_search": 153567,
+    "unmake_move": 152963,
+    "see_ge": 154062,
+    "n1_gen": 154005,
+    "glue": 153944,
+    "two": 151741,
+    "three": 151174
+  },
+  "orders": {
+    "estimate": [
+      {
+        "best": "make_move_search",
+        "ticks": 153567,
+        "regret": 604
+      },
+      {
+        "best": "unmake_move",
+        "ticks": 152963,
+        "regret": 0
+      },
+      {
+        "best": "unmake_move",
+        "ticks": 152963,
+        "regret": 0
+      }
+    ],
+    "symbol": [
+      {
+        "best": "n1_gen",
+        "ticks": 154005,
+        "regret": 1042
+      },
+      {
+        "best": "n1_gen",
+        "ticks": 154005,
+        "regret": 1042
+      },
+      {
+        "best": "unmake_move",
+        "ticks": 152963,
+        "regret": 0
+      }
+    ],
+    "shared": [
+      {
+        "best": "make_move_search",
+        "ticks": 153567,
+        "regret": 604
+      },
+      {
+        "best": "make_move_search",
+        "ticks": 153567,
+        "regret": 604
+      },
+      {
+        "best": "make_move_search",
+        "ticks": 153567,
+        "regret": 604
+      }
+    ]
+  },
+  "wins": {
+    "make_move_search": {
+      "unmake_move": false,
+      "see_ge": true,
+      "n1_gen": true,
+      "glue": true,
+      "two": false,
+      "three": false
+    },
+    "unmake_move": {
+      "make_move_search": true,
+      "see_ge": true,
+      "n1_gen": true,
+      "glue": true,
+      "two": false,
+      "three": false
+    },
+    "see_ge": {
+      "make_move_search": false,
+      "unmake_move": false,
+      "n1_gen": false,
+      "glue": false,
+      "two": false,
+      "three": false
+    },
+    "n1_gen": {
+      "make_move_search": false,
+      "unmake_move": false,
+      "see_ge": false,
+      "glue": false,
+      "two": false,
+      "three": false
+    },
+    "glue": {
+      "make_move_search": false,
+      "unmake_move": false,
+      "see_ge": false,
+      "n1_gen": false,
+      "two": false,
+      "three": false
+    },
+    "two": {
+      "make_move_search": true,
+      "unmake_move": true,
+      "see_ge": true,
+      "n1_gen": true,
+      "glue": true,
+      "three": false
+    },
+    "three": {
+      "make_move_search": true,
+      "unmake_move": true,
+      "see_ge": true,
+      "n1_gen": true,
+      "glue": true,
+      "two": true
+    }
+  },
+  "individual": [
+    "unmake_move",
+    "make_move_search",
+    "glue"
+  ],
+  "joins": [
+    "three",
+    "two"
+  ],
+  "advance": [
+    "unmake_move",
+    "three"
+  ],
+  "errors": {
+    "two": -476,
+    "three": -792
+  },
+  "hunks": {
+    "make_move_search": "cbe7cc6c75f7fff1a08fb104ed47e0b93c0336f9eff6d84d8b7193f6f7131e6d",
+    "unmake_move": "fe6c0b9a25e0f42fc5521b8db7969f2b520ed187e60e7a6900b1456b5a86202c",
+    "see_ge": "3d228e5f67c3b63023e8ce6dd4632f4dfbbd396e06b1d214ee046f9b53a724dc",
+    "n1_gen": "948f16d86a984ac887304bfe50501abd65024daf5b94e3ee4f351e29e3f7b731",
+    "glue": "da3da61587cea198fd8f566feb033d39ebf4031b8519992fefa5d030005334f0",
+    "two": "95897d688a687c9e11cc1e7ce7532f2a7201855f793f0ffd9e42df50c26d0e0d",
+    "three": "7d59ce00a7c2ac1abcd2a36b1e7cc3288fda107c5a683a80eb6c31ebb31c3398"
+  },
+  "protocol": "e9e95d2466047d7601965dedc00d42714b759adc7ae0c15e040a93f5c96f62ab",
+  "measurements": {
+    "make_move_search": "e9ea3f7b96e56c443f6077d1767acb6a3018f2d67ca34242f5a0dcf21cf83c94",
+    "unmake_move": "9dab11e1eb4ac357529f2d8ce6d8d65c32d93f09bff2684df8f8116530408dee",
+    "see_ge": "06f40e630d11d3840907d102e8b7672b78dc11c8b51541076453c8f68b00668b",
+    "n1_gen": "fce329b5e38fb6469e1b49ae5260b8f829ff5dde729dc87ba6334f5b1f15646b",
+    "glue": "18a7a2692d3730ad7acd6f3a0fe3f93aa0aeaa93c30db72d869e26b5cd19059b",
+    "two": "09bf5394be4adc450f6952b74541655f14b0dbce6cc07d4019b9e61eb0f28194",
+    "three": "0aa1ab92feddd2885606427b03d0d5b5dc641a5c1da1dc53a3b06d5cf9ec76c5"
+  }
+}

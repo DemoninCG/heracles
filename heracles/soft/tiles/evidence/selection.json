@@ -1,0 +1,112 @@
+{
+  "qualified": {
+    "W64_s2-unroll": [
+      "mixed"
+    ],
+    "W112_s2-loop": [
+      "lean-flat",
+      "lean-late",
+      "lean-mixed",
+      "packed1-mixed"
+    ]
+  },
+  "comparisons": {
+    "W64_s2-unroll": {
+      "late": {
+        "mixed": {
+          "panel": false,
+          "full": false
+        }
+      },
+      "mixed": {
+        "late": {
+          "panel": true,
+          "full": true
+        }
+      }
+    },
+    "W112_s2-loop": {
+      "lean-flat": {
+        "lean-late": {
+          "panel": false,
+          "full": false
+        },
+        "lean-mixed": {
+          "panel": false,
+          "full": false
+        },
+        "packed1-mixed": {
+          "panel": false,
+          "full": false
+        }
+      },
+      "lean-late": {
+        "lean-flat": {
+          "panel": true,
+          "full": true
+        },
+        "lean-mixed": {
+          "panel": false,
+          "full": false
+        },
+        "packed1-mixed": {
+          "panel": false,
+          "full": false
+        }
+      },
+      "lean-mixed": {
+        "lean-flat": {
+          "panel": true,
+          "full": true
+        },
+        "lean-late": {
+          "panel": true,
+          "full": true
+        },
+        "packed1-mixed": {
+          "panel": false,
+          "full": false
+        }
+      },
+      "packed1-mixed": {
+        "lean-flat": {
+          "panel": true,
+          "full": true
+        },
+        "lean-late": {
+          "panel": true,
+          "full": true
+        },
+        "lean-mixed": {
+          "panel": false,
+          "full": false
+        }
+      }
+    }
+  },
+  "storage": {
+    "control": {
+      "production": 17516,
+      "diagnostic": 17578,
+      "ticks": 0
+    },
+    "flat": {
+      "production": 24642,
+      "diagnostic": 24699,
+      "ticks": 0
+    },
+    "late": {
+      "production": 25471,
+      "diagnostic": 25526,
+      "ticks": 0
+    },
+    "mixed": {
+      "production": 24517,
+      "diagnostic": 24538,
+      "ticks": 0
+    }
+  },
+  "uncompressed": "lean-mixed",
+  "incremental": 2,
+  "credit": false
+}

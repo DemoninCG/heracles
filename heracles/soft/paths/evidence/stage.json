@@ -1,0 +1,131 @@
+{
+  "linked": {
+    "instructions": {
+      "nnue_eval_m68k": [
+        "dbf %d1,da00 <nnue_eval_m68k+0x20>",
+        "dbf %d2,d9fe <nnue_eval_m68k+0x1e>"
+      ],
+      "nnue_apply_both_m68k": [
+        "lea 66536 <edge_direct>,%a5"
+      ],
+      "ab_entry": [
+        "moveal 2652e <g_tt>,%a4",
+        "andl 2652a <g_mask>,%d0"
+      ],
+      "n1_sync": [
+        "lea 14ede <NNUE_PHASE_BKT>,%a0",
+        "lea 72076 <g_nnue_b1>,%a0",
+        "lea 72086 <g_nnue_lut_bkt>,%a1",
+        "lea 66536 <edge_direct>,%a5",
+        "dbf %d6,dd0e <n1_sync+0xb4>"
+      ],
+      "eval_position": [
+        "lea 14ede <NNUE_PHASE_BKT>,%a0",
+        "lea 72076 <g_nnue_b1>,%a0",
+        "lea 72086 <g_nnue_lut_bkt>,%a0"
+      ],
+      "ab_cut": [
+        "moveal 2652e <g_tt>,%a4",
+        "cmpaw #0,%a4",
+        "beqw a728 <ab_entry+0x4da>",
+        "movew %a2@(444),%d1",
+        "movel %a2@(440),%d0",
+        "andl 2652a <g_mask>,%d0",
+        "lsll #4,%d0",
+        "addal %d0,%a4",
+        "cmpw %a4@,%d1"
+      ]
+    },
+    "signatures": {
+      "nnue_eval_m68k": "7042ac158ddac6ce1c79668905b06fc9bd2be7476934649490910d595366082f",
+      "nnue_apply_both_m68k": "ef472ea18e6b4e6304fbecb2fc1929a352266a34fcf394d42e723f64c4585acd",
+      "ab_entry": "f91a7e7d789b5e357e157a63f9b5483c29027991fa69401477679c31033ba2b6",
+      "n1_sync": "4266c85f3457e2e867463167fcd646404728c1719d71eb2fb0c59ed3d6d649be",
+      "eval_position": "1be8ba41214e4e46023e9bd6767dcb5ee30e525c193eda1098b4af92b03c7db5"
+    }
+  },
+  "data": {
+    "ordinary": {
+      "roots": 56,
+      "miss": 2475021,
+      "mid": 2251462,
+      "late": 223559,
+      "clean": 39201,
+      "fused": 1310873,
+      "apply": 813220,
+      "slow": 311727,
+      "chain": 246776,
+      "chain_calls": 572526,
+      "bucket_change": 164674,
+      "off_root": 656776,
+      "ab_probe": 2442052
+    },
+    "late": {
+      "roots": 96,
+      "miss": 2684777,
+      "mid": 580554,
+      "late": 2104223,
+      "clean": 40483,
+      "fused": 407479,
+      "apply": 1603630,
+      "slow": 633185,
+      "chain": 438794,
+      "chain_calls": 1071727,
+      "bucket_change": 237697,
+      "off_root": 660502,
+      "ab_probe": 4038909
+    },
+    "second": {
+      "roots": 96,
+      "miss": 2642454,
+      "mid": 2143700,
+      "late": 498754,
+      "clean": 32699,
+      "fused": 1271858,
+      "apply": 972232,
+      "slow": 365665,
+      "chain": 299116,
+      "chain_calls": 696011,
+      "bucket_change": 296041,
+      "off_root": 923836,
+      "ab_probe": 2605204
+    }
+  },
+  "host": "2bb41376dad28e174cbb4c6cf48106f635ca5a7952e64f56265f57dd67ddab53",
+  "price": {
+    "counts": {
+      "roots": 248,
+      "miss": 7802252,
+      "mid": 4975716,
+      "late": 2826536,
+      "clean": 112383,
+      "fused": 2990210,
+      "apply": 3389082,
+      "slow": 1310577,
+      "chain": 984686,
+      "chain_calls": 2340264,
+      "bucket_change": 698412,
+      "off_root": 2241114,
+      "ab_probe": 9086165
+    },
+    "raw_clocks": 339667756384,
+    "root": {
+      "ab": 581514560,
+      "edge": 104634672
+    },
+    "operand": {
+      "plain": 153985344,
+      "fused": 119608400
+    },
+    "loops": {
+      "plain": 1559101608,
+      "fused": 466472760,
+      "apply": 0
+    },
+    "root_pct": 0.202006,
+    "operand_pct": 0.279262,
+    "loop_pct": 0.59634,
+    "expanded_pct": 0.446766,
+    "static_and_operand_pct": 0.875602
+  }
+}

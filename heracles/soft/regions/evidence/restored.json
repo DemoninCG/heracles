@@ -1,0 +1,26 @@
+{
+  "production": {
+    "resource_bytes": 146705,
+    "hfs_dates": [
+      "e74da7b1",
+      "e74da7b1",
+      "e74da7b1",
+      "e74da7b1",
+      "e74da7b1"
+    ],
+    "disk": "3ce46e2b1c9981cd81ec03706cda4843e002f2fe4749fcd0454cc6241c01eda2",
+    "raw": "3100a45e10dcf714a13bef10d93ad0c325babde34257bd31ec1e59a2eb815796"
+  },
+  "diagnostic": {
+    "resource_bytes": 146846,
+    "hfs_dates": [
+      "e74da7ca",
+      "e74da7ca",
+      "e74da7c9",
+      "e74da7c9",
+      "e74da7ca"
+    ],
+    "disk": "4ac2a820c2c9a8773bb56613d729662befdbf7ad17767b33216b2a66d2698755",
+    "raw": "8da5fea5e1cc7201644f483bdb160d8b6d61e72862b84a2a90d5b1266bf97044"
+  }
+}

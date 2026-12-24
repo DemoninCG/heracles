@@ -1,0 +1,45 @@
+{
+  "portable": "0ef5cf3df4748f4d4376f247752f6c34472bb0ce985360e0600e9f5d35b0c9e0",
+  "probes": {
+    "parent": "da800efeb6a5471f94cdab849d8dcd0d856b2d34c2877401969f4a331045e2a1",
+    "flags": "1a92d477c5c51176c83981e4723c09a022ab3e2d99acd4960ceaa7d1896d70c2"
+  },
+  "suites": {
+    "ordinary": {
+      "trace": "2e2774c65f0b6a6d97425b6161ca81af2c14a8b83db8225b3f3210ad0595a271",
+      "entries": 1064269,
+      "exits": 547009,
+      "reads": [
+        23543,
+        86965,
+        9036
+      ],
+      "projected": "ab3b77c661084c4478945a87efa9fda9c7b95218e6ac76b038febe502107a7e9",
+      "uses": "2a6bfa95b61dd62f61164fb52925d1f315781ab50246979b5368c4580d937752"
+    },
+    "late": {
+      "trace": "e2812483083e6a0f247e53d1c91d5951a3146cbc88fc0392dea98bb3df0e9aad",
+      "entries": 1396749,
+      "exits": 750270,
+      "reads": [
+        39820,
+        117070,
+        22289
+      ],
+      "projected": "78267cfbe3b51e402781fe1dbd2e4d600199c57f63b6fe0ee3ca5aebdc2b0c9e",
+      "uses": "1793b196cade60ca70a784c3f9bd6eb93ddf8284d712d31cdff13c8aca32d010"
+    },
+    "second": {
+      "trace": "bedd4329ce1902f4acefeb8302250500460010347c202c8a14c41f9a45b50f03",
+      "entries": 792883,
+      "exits": 445819,
+      "reads": [
+        30896,
+        79219,
+        29009
+      ],
+      "projected": "a4078061c465354cd51eb6ff43ee89a1b4577f4a98276f3d11481f1b94e984d5",
+      "uses": "e4b1a2f1414861b73826e1945bd61c2611306c47a1e8627374f5d0cd2b6b01c5"
+    }
+  }
+}

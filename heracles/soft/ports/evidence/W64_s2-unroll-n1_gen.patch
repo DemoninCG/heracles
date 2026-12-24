@@ -1,0 +1,77 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -5,6 +5,22 @@
+ #include "tt.h"
+ #include "book.h"
+ #include <string.h>
++
++#ifdef __m68k__
++static __inline__ __attribute__((always_inline)) int p8_call_n1_gen(const Board * x0, HMove * x1, int x2)
++{
++    register int result __asm__("d0");
++    register const Board * r0 __asm__("a1") = x0;
++    register HMove * r1 __asm__("a0") = x1;
++    __asm__ volatile ("jsr p8_regs_n1_gen"
++        : "=d"(result), "+a"(r0), "+a"(r1)
++        : "0"((uint16_t)x2)
++        : "cc", "memory", "d1");
++    return result;
++}
++#else
++#define p8_call_n1_gen n1_gen
++#endif
+ 
+ #if defined(__GNUC__)
+ #define S_NOINLINE __attribute__((noinline))
+@@ -442,7 +458,7 @@
+ int16_t *const n1_history = &g_ctx.cap_hist[0][0][0];
+ extern int n1_gen(const Board *, HMove *, int);
+ extern int n1_gen_q(const Board *, HMove *, int, int);
+-int movegen_tactical(const Board *b, HMove *moves) { return n1_gen(b, moves, -1); }
++int movegen_tactical(const Board *b, HMove *moves) { return p8_call_n1_gen(b, moves, -1); }
+ 
+ #else
+ 
+@@ -1278,7 +1294,7 @@
+                 }
+             } else if (stage == STG_GEN_TACT) {
+ #ifdef __m68k__
+-                cnt = n1_gen(b, moves, 2);
++                cnt = p8_call_n1_gen(b, moves, 2);
+ #else
+                 cnt = movegen_tactical(b, moves);
+                 if (cnt) first_tactical(b, moves, scores, cnt, MV_NONE);
+--- a/heracles/mac/m68k_hot.S
++++ b/heracles/mac/m68k_hot.S
+@@ -144,9 +144,15 @@
+ 	.globl	n1_gen
+ 	.type	n1_gen, @function
+ n1_gen:
++	move.l 4(%sp),%a1
++	move.l 8(%sp),%a0
++	move.w 14(%sp),%d0
++	.globl p8_regs_n1_gen
++p8_regs_n1_gen:
+ 	movem.l	%d2-%d7/%a2-%a6, -(%sp)
+-	move.l	48(%sp), %a5		| a5 = b
+-	move.l	52(%sp), %a0		| a0 = out = moves
++	move.l %a0,%a4
++	move.w %d0,%a6
++	move.l %a1,%a5
+ 	lea	64(%a5), %a1		| a1 = b->sq
+ 
+ 	moveq	#0, %d4
+@@ -461,11 +467,11 @@
+ 
+ .mt_done:
+ 	move.l %a0,%d0
+-	move.l 52(%sp),%a0
++	move.l %a4,%a0
+ 	sub.l %a0,%d0
+ 	lsr.l #1,%d0
+ 	beq.s .Nt_ret
+-	cmp.w #2, 58(%sp)
++	cmpa.w #2,%a6
+ 	bne.s .Nt_ret
+ 	moveq #0,%d4
+ 	bsr.w n1_score

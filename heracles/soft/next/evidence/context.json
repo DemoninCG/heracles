@@ -1,0 +1,862 @@
+{
+  "W112_s2-loop": {
+    "symbols": 81,
+    "tested_symbols": 67,
+    "decoded": 13879,
+    "lifted": 11211,
+    "barriers": [
+      [
+        "bnes",
+        310
+      ],
+      [
+        "beqs",
+        279
+      ],
+      [
+        "moveml",
+        239
+      ],
+      [
+        "jsr",
+        238
+      ],
+      [
+        "braw",
+        228
+      ],
+      [
+        "beqw",
+        208
+      ],
+      [
+        "bras",
+        205
+      ],
+      [
+        "bnew",
+        182
+      ],
+      [
+        "rts",
+        119
+      ],
+      [
+        "bles",
+        62
+      ]
+    ],
+    "segments": 2767,
+    "longest": 57,
+    "candidates": 1825,
+    "attempts": 5752,
+    "found": [
+      {
+        "pc": 17554,
+        "symbol": "eval_pawnless_endgame",
+        "radius": 4,
+        "drop": 3,
+        "program": [
+          [
+            17548,
+            "moveq #16,%d6"
+          ],
+          [
+            17550,
+            "addl %d6,%d4"
+          ],
+          [
+            17552,
+            "lsll #4,%d4"
+          ],
+          [
+            17554,
+            "moveq #0,%d6"
+          ],
+          [
+            17556,
+            "moveb %a0@(0,%d4:l),%d6"
+          ]
+        ]
+      },
+      {
+        "pc": 30418,
+        "symbol": "movegen_legal",
+        "radius": 4,
+        "drop": 3,
+        "program": [
+          [
+            30412,
+            "moveq #16,%d0"
+          ],
+          [
+            30414,
+            "addl %d0,%d1"
+          ],
+          [
+            30416,
+            "lsll #4,%d1"
+          ],
+          [
+            30418,
+            "moveq #0,%d0"
+          ],
+          [
+            30420,
+            "moveb %a2@(0,%d1:l),%d0"
+          ]
+        ]
+      },
+      {
+        "pc": 41058,
+        "symbol": "q_entry",
+        "radius": 4,
+        "drop": 3,
+        "program": [
+          [
+            41048,
+            "moveq #0,%d6"
+          ],
+          [
+            41050,
+            "moveb %sp@(37),%d6"
+          ],
+          [
+            41054,
+            "movel %d6,%sp@(60)"
+          ],
+          [
+            41058,
+            "moveq #0,%d6"
+          ],
+          [
+            41060,
+            "moveb %d3,%d6"
+          ]
+        ]
+      },
+      {
+        "pc": 41248,
+        "symbol": "q_entry",
+        "radius": 4,
+        "drop": 3,
+        "program": [
+          [
+            41236,
+            "moveq #1,%d6"
+          ],
+          [
+            41238,
+            "movel %d6,%sp@(60)"
+          ],
+          [
+            41242,
+            "movew #256,%sp@(52)"
+          ],
+          [
+            41248,
+            "moveq #0,%d6"
+          ],
+          [
+            41250,
+            "moveb %d3,%d6"
+          ]
+        ]
+      },
+      {
+        "pc": 45760,
+        "symbol": "ab_entry",
+        "radius": 2,
+        "drop": 2,
+        "program": [
+          [
+            45754,
+            "movel %d5,%fp@(-402)"
+          ],
+          [
+            45758,
+            "subal %a3,%a3"
+          ],
+          [
+            45760,
+            "tstl %d5"
+          ]
+        ]
+      },
+      {
+        "pc": 49130,
+        "symbol": "ab_entry",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            49130,
+            "clrw %d0"
+          ],
+          [
+            49132,
+            "movew %a0,%d0"
+          ]
+        ]
+      },
+      {
+        "pc": 50226,
+        "symbol": "ab_entry",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            50226,
+            "clrw %d0"
+          ],
+          [
+            50228,
+            "movew %a0,%d0"
+          ]
+        ]
+      },
+      {
+        "pc": 53448,
+        "symbol": "is_square_attacked",
+        "radius": 2,
+        "drop": 2,
+        "program": [
+          [
+            53440,
+            "movew %sp@(14),%d1"
+          ],
+          [
+            53444,
+            "lea %a1@(64),%a0"
+          ],
+          [
+            53448,
+            "tstw %d1"
+          ]
+        ]
+      },
+      {
+        "pc": 60078,
+        "symbol": "make_move_fast",
+        "radius": 4,
+        "drop": 3,
+        "program": [
+          [
+            60072,
+            "moveq #0,%d0"
+          ],
+          [
+            60074,
+            "movew %d3,%d0"
+          ],
+          [
+            60076,
+            "movel %d0,%sp@-"
+          ],
+          [
+            60078,
+            "moveq #0,%d0"
+          ],
+          [
+            60080,
+            "movew %d2,%d0"
+          ]
+        ]
+      },
+      {
+        "pc": 60092,
+        "symbol": "make_move_fast",
+        "radius": 4,
+        "drop": 3,
+        "program": [
+          [
+            60084,
+            "moveq #0,%d0"
+          ],
+          [
+            60086,
+            "moveb %a5@(436),%d0"
+          ],
+          [
+            60090,
+            "movel %d0,%sp@-"
+          ],
+          [
+            60092,
+            "moveq #0,%d0"
+          ],
+          [
+            60094,
+            "movew %d4,%d0"
+          ]
+        ]
+      },
+      {
+        "pc": 60164,
+        "symbol": "make_move_fast",
+        "radius": 4,
+        "drop": 4,
+        "program": [
+          [
+            60154,
+            "moveq #0,%d0"
+          ],
+          [
+            60156,
+            "movew %d4,%d0"
+          ],
+          [
+            60158,
+            "andiw #-30584,%d0"
+          ],
+          [
+            60162,
+            "movel %d0,%sp@-"
+          ],
+          [
+            60164,
+            "moveq #0,%d0"
+          ],
+          [
+            60166,
+            "movew %d2,%d0"
+          ]
+        ]
+      }
+    ],
+    "by_radius": [
+      2,
+      4,
+      11,
+      11,
+      11,
+      11
+    ],
+    "cpu_ns": 319468715,
+    "rss_kib": 47964
+  },
+  "W64_s2-unroll": {
+    "symbols": 75,
+    "tested_symbols": 58,
+    "decoded": 19682,
+    "lifted": 15970,
+    "barriers": [
+      [
+        "beqw",
+        458
+      ],
+      [
+        "braw",
+        436
+      ],
+      [
+        "bnew",
+        330
+      ],
+      [
+        "beqs",
+        299
+      ],
+      [
+        "moveml",
+        268
+      ],
+      [
+        "bnes",
+        256
+      ],
+      [
+        "bras",
+        241
+      ],
+      [
+        "jsr",
+        236
+      ],
+      [
+        "rts",
+        140
+      ],
+      [
+        "bgts",
+        118
+      ]
+    ],
+    "segments": 3739,
+    "longest": 677,
+    "candidates": 3046,
+    "attempts": 10616,
+    "found": [
+      {
+        "pc": 39626,
+        "symbol": "board_init_tables.part.0",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            39626,
+            "clrw %d7"
+          ],
+          [
+            39628,
+            "movew %sp@(66),%d7"
+          ]
+        ]
+      },
+      {
+        "pc": 39642,
+        "symbol": "board_init_tables.part.0",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            39642,
+            "clrw %d6"
+          ],
+          [
+            39644,
+            "movew %sp@(62),%d6"
+          ]
+        ]
+      },
+      {
+        "pc": 39660,
+        "symbol": "board_init_tables.part.0",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            39660,
+            "clrw %d7"
+          ],
+          [
+            39662,
+            "movew %sp@(58),%d7"
+          ]
+        ]
+      },
+      {
+        "pc": 39678,
+        "symbol": "board_init_tables.part.0",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            39678,
+            "clrw %d6"
+          ],
+          [
+            39680,
+            "movew %sp@(54),%d6"
+          ]
+        ]
+      },
+      {
+        "pc": 39692,
+        "symbol": "board_init_tables.part.0",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            39692,
+            "clrw %d4"
+          ],
+          [
+            39694,
+            "movew %sp@(46),%d4"
+          ]
+        ]
+      },
+      {
+        "pc": 39706,
+        "symbol": "board_init_tables.part.0",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            39706,
+            "clrw %d3"
+          ],
+          [
+            39708,
+            "movew %sp@(50),%d3"
+          ]
+        ]
+      },
+      {
+        "pc": 39720,
+        "symbol": "board_init_tables.part.0",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            39720,
+            "clrw %d2"
+          ],
+          [
+            39722,
+            "movew %fp,%d2"
+          ]
+        ]
+      },
+      {
+        "pc": 39736,
+        "symbol": "board_init_tables.part.0",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            39736,
+            "clrw %d2"
+          ],
+          [
+            39738,
+            "movew %a3,%d2"
+          ]
+        ]
+      },
+      {
+        "pc": 40174,
+        "symbol": "board_init_tables.part.0",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            40174,
+            "clrw %d2"
+          ],
+          [
+            40176,
+            "movew %sp@(46),%d2"
+          ]
+        ]
+      },
+      {
+        "pc": 40188,
+        "symbol": "board_init_tables.part.0",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            40188,
+            "clrw %d7"
+          ],
+          [
+            40190,
+            "movew %a3,%d7"
+          ]
+        ]
+      },
+      {
+        "pc": 40200,
+        "symbol": "board_init_tables.part.0",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            40200,
+            "clrw %d6"
+          ],
+          [
+            40202,
+            "movew %a1,%d6"
+          ]
+        ]
+      },
+      {
+        "pc": 40212,
+        "symbol": "board_init_tables.part.0",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            40212,
+            "clrw %d4"
+          ],
+          [
+            40214,
+            "movew %d3,%d4"
+          ]
+        ]
+      },
+      {
+        "pc": 44588,
+        "symbol": "board_to_fen",
+        "radius": 2,
+        "drop": 2,
+        "program": [
+          [
+            44582,
+            "moveb %d0,%d2"
+          ],
+          [
+            44584,
+            "moveb %a2@(40,%d2:l),%d3"
+          ],
+          [
+            44588,
+            "moveb %d0,%d2"
+          ],
+          [
+            44590,
+            "orib #1,%d2"
+          ]
+        ]
+      },
+      {
+        "pc": 52462,
+        "symbol": "movegen_legal",
+        "radius": 4,
+        "drop": 3,
+        "program": [
+          [
+            52456,
+            "moveq #16,%d0"
+          ],
+          [
+            52458,
+            "addl %d0,%d1"
+          ],
+          [
+            52460,
+            "lsll #4,%d1"
+          ],
+          [
+            52462,
+            "moveq #0,%d0"
+          ],
+          [
+            52464,
+            "moveb %a2@(0,%d1:l),%d0"
+          ]
+        ]
+      },
+      {
+        "pc": 64212,
+        "symbol": "q_entry",
+        "radius": 4,
+        "drop": 3,
+        "program": [
+          [
+            64202,
+            "moveq #0,%d6"
+          ],
+          [
+            64204,
+            "moveb %sp@(37),%d6"
+          ],
+          [
+            64208,
+            "movel %d6,%sp@(60)"
+          ],
+          [
+            64212,
+            "moveq #0,%d6"
+          ],
+          [
+            64214,
+            "moveb %d3,%d6"
+          ]
+        ]
+      },
+      {
+        "pc": 64402,
+        "symbol": "q_entry",
+        "radius": 4,
+        "drop": 3,
+        "program": [
+          [
+            64390,
+            "moveq #1,%d6"
+          ],
+          [
+            64392,
+            "movel %d6,%sp@(60)"
+          ],
+          [
+            64396,
+            "movew #256,%sp@(52)"
+          ],
+          [
+            64402,
+            "moveq #0,%d6"
+          ],
+          [
+            64404,
+            "moveb %d3,%d6"
+          ]
+        ]
+      },
+      {
+        "pc": 68916,
+        "symbol": "ab_entry",
+        "radius": 2,
+        "drop": 2,
+        "program": [
+          [
+            68910,
+            "movel %d5,%fp@(-402)"
+          ],
+          [
+            68914,
+            "subal %a3,%a3"
+          ],
+          [
+            68916,
+            "tstl %d5"
+          ]
+        ]
+      },
+      {
+        "pc": 72288,
+        "symbol": "ab_entry",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            72288,
+            "clrw %d0"
+          ],
+          [
+            72290,
+            "movew %a0,%d0"
+          ]
+        ]
+      },
+      {
+        "pc": 73386,
+        "symbol": "ab_entry",
+        "radius": 1,
+        "drop": 0,
+        "program": [
+          [
+            73386,
+            "clrw %d0"
+          ],
+          [
+            73388,
+            "movew %a0,%d0"
+          ]
+        ]
+      },
+      {
+        "pc": 78736,
+        "symbol": "is_square_attacked",
+        "radius": 2,
+        "drop": 2,
+        "program": [
+          [
+            78728,
+            "movew %sp@(14),%d1"
+          ],
+          [
+            78732,
+            "lea %a1@(64),%a0"
+          ],
+          [
+            78736,
+            "tstw %d1"
+          ]
+        ]
+      },
+      {
+        "pc": 87588,
+        "symbol": "make_move_fast",
+        "radius": 4,
+        "drop": 3,
+        "program": [
+          [
+            87582,
+            "moveq #0,%d0"
+          ],
+          [
+            87584,
+            "movew %d3,%d0"
+          ],
+          [
+            87586,
+            "movel %d0,%sp@-"
+          ],
+          [
+            87588,
+            "moveq #0,%d0"
+          ],
+          [
+            87590,
+            "movew %d2,%d0"
+          ]
+        ]
+      },
+      {
+        "pc": 87602,
+        "symbol": "make_move_fast",
+        "radius": 4,
+        "drop": 3,
+        "program": [
+          [
+            87594,
+            "moveq #0,%d0"
+          ],
+          [
+            87596,
+            "moveb %a5@(436),%d0"
+          ],
+          [
+            87600,
+            "movel %d0,%sp@-"
+          ],
+          [
+            87602,
+            "moveq #0,%d0"
+          ],
+          [
+            87604,
+            "movew %d4,%d0"
+          ]
+        ]
+      },
+      {
+        "pc": 87674,
+        "symbol": "make_move_fast",
+        "radius": 4,
+        "drop": 4,
+        "program": [
+          [
+            87664,
+            "moveq #0,%d0"
+          ],
+          [
+            87666,
+            "movew %d4,%d0"
+          ],
+          [
+            87668,
+            "andiw #-30584,%d0"
+          ],
+          [
+            87672,
+            "movel %d0,%sp@-"
+          ],
+          [
+            87674,
+            "moveq #0,%d0"
+          ],
+          [
+            87676,
+            "movew %d2,%d0"
+          ]
+        ]
+      }
+    ],
+    "by_radius": [
+      14,
+      17,
+      23,
+      23,
+      23,
+      23
+    ],
+    "cpu_ns": 569464199,
+    "rss_kib": 49964
+  }
+}

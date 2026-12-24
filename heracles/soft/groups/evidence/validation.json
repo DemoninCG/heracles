@@ -1,0 +1,16 @@
+{
+  "raw": {
+    "owners": {
+      "q_entry": 63,
+      "ab_entry": 63
+    },
+    "wrong": {}
+  },
+  "normalized": {
+    "owners": {
+      "q_entry": 7,
+      "ab_entry": 56
+    },
+    "wrong": {}
+  }
+}

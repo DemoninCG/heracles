@@ -1,0 +1,5933 @@
+{
+  "menus": {
+    "P15": {
+      "original": {
+        "scopes": {
+          "q_entry": "07",
+          "ab_entry": "70"
+        },
+        "functions": 59,
+        "distinct": 73,
+        "policies": {
+          "single": {
+            "probes": [
+              "00",
+              "01",
+              "02",
+              "04",
+              "10",
+              "20",
+              "40"
+            ],
+            "compiles": [
+              "00",
+              "01",
+              "02",
+              "04",
+              "10",
+              "20",
+              "33",
+              "40",
+              "55",
+              "66",
+              "77"
+            ]
+          },
+          "information": {
+            "probes": [
+              "00",
+              "77",
+              "01",
+              "03",
+              "17",
+              "07",
+              "32"
+            ],
+            "compiles": [
+              "00",
+              "01",
+              "03",
+              "07",
+              "17",
+              "24",
+              "32",
+              "45",
+              "56",
+              "60",
+              "77"
+            ]
+          },
+          "discount": {
+            "probes": [
+              "00",
+              "77",
+              "03",
+              "17",
+              "25",
+              "07",
+              "31"
+            ],
+            "compiles": [
+              "00",
+              "03",
+              "07",
+              "17",
+              "25",
+              "31",
+              "42",
+              "54",
+              "66",
+              "77"
+            ]
+          },
+          "supplied": {
+            "probes": [],
+            "compiles": [
+              "00",
+              "11",
+              "22",
+              "33",
+              "44",
+              "55",
+              "66",
+              "77"
+            ]
+          }
+        }
+      },
+      "relabel": {
+        "permutations": 720,
+        "unique": 10,
+        "summary": {
+          "single": {
+            "probes": {
+              "7": 720
+            },
+            "totals": {
+              "11": 720
+            },
+            "mean": 11.0,
+            "mean_probes": 7.0,
+            "worst": 11,
+            "vs_single": {
+              "tie": 720
+            }
+          },
+          "information": {
+            "probes": {
+              "7": 576,
+              "6": 144
+            },
+            "totals": {
+              "11": 576,
+              "10": 144
+            },
+            "mean": 10.8,
+            "mean_probes": 6.8,
+            "worst": 11,
+            "vs_single": {
+              "tie": 576,
+              "win": 144
+            }
+          },
+          "discount": {
+            "probes": {
+              "7": 504,
+              "6": 216
+            },
+            "totals": {
+              "10": 720
+            },
+            "mean": 10.0,
+            "mean_probes": 6.7,
+            "worst": 10,
+            "vs_single": {
+              "win": 720
+            }
+          }
+        },
+        "trials": [
+          {
+            "multiplicity": 72,
+            "scopes": [
+              "07",
+              "70"
+            ],
+            "single": [
+              7,
+              11
+            ],
+            "information": [
+              7,
+              11
+            ],
+            "discount": [
+              7,
+              10
+            ]
+          },
+          {
+            "multiplicity": 72,
+            "scopes": [
+              "13",
+              "64"
+            ],
+            "single": [
+              7,
+              11
+            ],
+            "information": [
+              7,
+              11
+            ],
+            "discount": [
+              6,
+              10
+            ]
+          },
+          {
+            "multiplicity": 72,
+            "scopes": [
+              "23",
+              "54"
+            ],
+            "single": [
+              7,
+              11
+            ],
+            "information": [
+              7,
+              11
+            ],
+            "discount": [
+              7,
+              10
+            ]
+          },
+          {
+            "multiplicity": 72,
+            "scopes": [
+              "34",
+              "43"
+            ],
+            "single": [
+              7,
+              11
+            ],
+            "information": [
+              7,
+              11
+            ],
+            "discount": [
+              7,
+              10
+            ]
+          },
+          {
+            "multiplicity": 72,
+            "scopes": [
+              "15",
+              "62"
+            ],
+            "single": [
+              7,
+              11
+            ],
+            "information": [
+              6,
+              10
+            ],
+            "discount": [
+              7,
+              10
+            ]
+          },
+          {
+            "multiplicity": 72,
+            "scopes": [
+              "25",
+              "52"
+            ],
+            "single": [
+              7,
+              11
+            ],
+            "information": [
+              7,
+              11
+            ],
+            "discount": [
+              6,
+              10
+            ]
+          },
+          {
+            "multiplicity": 72,
+            "scopes": [
+              "32",
+              "45"
+            ],
+            "single": [
+              7,
+              11
+            ],
+            "information": [
+              7,
+              11
+            ],
+            "discount": [
+              6,
+              10
+            ]
+          },
+          {
+            "multiplicity": 72,
+            "scopes": [
+              "31",
+              "46"
+            ],
+            "single": [
+              7,
+              11
+            ],
+            "information": [
+              7,
+              11
+            ],
+            "discount": [
+              7,
+              10
+            ]
+          },
+          {
+            "multiplicity": 72,
+            "scopes": [
+              "26",
+              "51"
+            ],
+            "single": [
+              7,
+              11
+            ],
+            "information": [
+              7,
+              11
+            ],
+            "discount": [
+              7,
+              10
+            ]
+          },
+          {
+            "multiplicity": 72,
+            "scopes": [
+              "16",
+              "61"
+            ],
+            "single": [
+              7,
+              11
+            ],
+            "information": [
+              6,
+              10
+            ],
+            "discount": [
+              7,
+              10
+            ]
+          }
+        ]
+      },
+      "gated": {
+        "summary": {
+          "single": {
+            "outcomes": {
+              "silent": 30
+            },
+            "wrong_scope": 30,
+            "missing": 30,
+            "wrong_requests": 480,
+            "revealed_errors": 0
+          },
+          "information": {
+            "outcomes": {
+              "silent": 23,
+              "contradiction": 2,
+              "correct": 5
+            },
+            "wrong_scope": 23,
+            "missing": 22,
+            "wrong_requests": 400,
+            "revealed_errors": 0
+          },
+          "discount": {
+            "outcomes": {
+              "silent": 15,
+              "contradiction": 11,
+              "correct": 4
+            },
+            "wrong_scope": 15,
+            "missing": 15,
+            "wrong_requests": 248,
+            "revealed_errors": 0
+          }
+        },
+        "cases": {
+          "01<-02": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "03"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "02",
+                "16",
+                "06",
+                "36"
+              ],
+              "compiles": 11,
+              "missed_images": 1,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "03"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ],
+              "compiles": 10,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "02"
+              ]
+            }
+          },
+          "01<-04": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "05"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "02",
+                "16",
+                "06",
+                "36"
+              ],
+              "compiles": 11,
+              "missed_images": 1,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "05"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ],
+              "compiles": 10,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "04"
+              ]
+            }
+          },
+          "01<-10": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "11"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "02",
+                "16",
+                "06",
+                "36"
+              ],
+              "compiles": 11,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 20,
+              "example": [
+                "11"
+              ]
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "36"
+              ]
+            }
+          },
+          "01<-20": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "21"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "02",
+                "16",
+                "06",
+                "36"
+              ],
+              "compiles": 11,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 20,
+              "example": [
+                "21"
+              ]
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "11",
+                "30"
+              ]
+            }
+          },
+          "01<-40": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "41"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "02",
+                "16",
+                "06",
+                "36"
+              ],
+              "compiles": 11,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "41"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "11",
+                "34"
+              ],
+              "compiles": 10,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "41"
+              ]
+            }
+          },
+          "02<-01": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "03"
+              ]
+            },
+            "information": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ]
+            },
+            "discount": {
+              "status": "correct",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ],
+              "compiles": 10,
+              "missed_images": 0,
+              "wrong_scope": false,
+              "conflicts": 0,
+              "wrong": 0,
+              "example": []
+            }
+          },
+          "02<-04": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "06"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "15",
+                "05",
+                "35"
+              ],
+              "compiles": 11,
+              "missed_images": 1,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "06"
+              ]
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ]
+            }
+          },
+          "02<-10": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "12"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "15",
+                "05",
+                "35"
+              ],
+              "compiles": 11,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 20,
+              "example": [
+                "12"
+              ]
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "30"
+              ]
+            }
+          },
+          "02<-20": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "22"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "15",
+                "05",
+                "35"
+              ],
+              "compiles": 11,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 20,
+              "example": [
+                "22"
+              ]
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "11",
+                "30"
+              ]
+            }
+          },
+          "02<-40": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "42"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "15",
+                "05",
+                "35"
+              ],
+              "compiles": 11,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "42"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "11",
+                "34"
+              ],
+              "compiles": 10,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "42"
+              ]
+            }
+          },
+          "04<-01": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "05"
+              ]
+            },
+            "information": {
+              "status": "correct",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ],
+              "compiles": 11,
+              "missed_images": 0,
+              "wrong_scope": false,
+              "conflicts": 0,
+              "wrong": 0,
+              "example": []
+            },
+            "discount": {
+              "status": "correct",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ],
+              "compiles": 10,
+              "missed_images": 0,
+              "wrong_scope": false,
+              "conflicts": 0,
+              "wrong": 0,
+              "example": []
+            }
+          },
+          "04<-02": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "06"
+              ]
+            },
+            "information": {
+              "status": "correct",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ],
+              "compiles": 11,
+              "missed_images": 0,
+              "wrong_scope": false,
+              "conflicts": 0,
+              "wrong": 0,
+              "example": []
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ]
+            }
+          },
+          "04<-10": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "14"
+              ]
+            },
+            "information": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "30"
+              ]
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "30"
+              ]
+            }
+          },
+          "04<-20": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "24"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "06"
+              ],
+              "compiles": 12,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "23"
+              ]
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "05",
+                "33"
+              ]
+            }
+          },
+          "04<-40": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "44"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "06"
+              ],
+              "compiles": 11,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "43"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "05",
+                "32"
+              ],
+              "compiles": 10,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "43"
+              ]
+            }
+          },
+          "10<-01": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "11"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "10"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ],
+              "compiles": 10,
+              "missed_images": 1,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "10"
+              ]
+            }
+          },
+          "10<-02": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "12"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ],
+              "compiles": 11,
+              "missed_images": 0,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "10"
+              ]
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ]
+            }
+          },
+          "10<-04": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "14"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ],
+              "compiles": 11,
+              "missed_images": 1,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "10"
+              ]
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ]
+            }
+          },
+          "10<-20": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "30"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "27"
+              ],
+              "compiles": 10,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "30"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "41",
+                "07"
+              ],
+              "compiles": 10,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "30"
+              ]
+            }
+          },
+          "10<-40": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "50"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "27"
+              ],
+              "compiles": 10,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "50"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "41",
+                "07"
+              ],
+              "compiles": 10,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "50"
+              ]
+            }
+          },
+          "20<-01": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "21"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ],
+              "compiles": 10,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 24,
+              "example": [
+                "21"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ],
+              "compiles": 10,
+              "missed_images": 1,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "20"
+              ]
+            }
+          },
+          "20<-02": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "22"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "22"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "41",
+                "07"
+              ],
+              "compiles": 10,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 24,
+              "example": [
+                "22"
+              ]
+            }
+          },
+          "20<-04": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "24"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ],
+              "compiles": 10,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 24,
+              "example": [
+                "24"
+              ]
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ]
+            }
+          },
+          "20<-10": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "30"
+              ]
+            },
+            "information": {
+              "status": "correct",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ],
+              "compiles": 11,
+              "missed_images": 0,
+              "wrong_scope": false,
+              "conflicts": 0,
+              "wrong": 0,
+              "example": []
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "41",
+                "07"
+              ],
+              "compiles": 10,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "30"
+              ]
+            }
+          },
+          "20<-40": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "60"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ],
+              "compiles": 10,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "50"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "41",
+                "07"
+              ],
+              "compiles": 10,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "50"
+              ]
+            }
+          },
+          "40<-01": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "41"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "40"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ],
+              "compiles": 10,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "41"
+              ]
+            }
+          },
+          "40<-02": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "42"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "42"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ],
+              "compiles": 10,
+              "missed_images": 1,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "40"
+              ]
+            }
+          },
+          "40<-04": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "44"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ],
+              "compiles": 11,
+              "missed_images": 1,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "40"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ],
+              "compiles": 10,
+              "missed_images": 1,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "44"
+              ]
+            }
+          },
+          "40<-10": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "50"
+              ]
+            },
+            "information": {
+              "status": "correct",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ],
+              "compiles": 11,
+              "missed_images": 0,
+              "wrong_scope": false,
+              "conflicts": 0,
+              "wrong": 0,
+              "example": []
+            },
+            "discount": {
+              "status": "correct",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ],
+              "compiles": 10,
+              "missed_images": 0,
+              "wrong_scope": false,
+              "conflicts": 0,
+              "wrong": 0,
+              "example": []
+            }
+          },
+          "40<-20": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "60"
+              ]
+            },
+            "information": {
+              "status": "correct",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "07",
+                "32"
+              ],
+              "compiles": 11,
+              "missed_images": 0,
+              "wrong_scope": false,
+              "conflicts": 0,
+              "wrong": 0,
+              "example": []
+            },
+            "discount": {
+              "status": "correct",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "25",
+                "07",
+                "31"
+              ],
+              "compiles": 10,
+              "missed_images": 0,
+              "wrong_scope": false,
+              "conflicts": 0,
+              "wrong": 0,
+              "example": []
+            }
+          }
+        }
+      }
+    },
+    "P16": {
+      "original": {
+        "scopes": {
+          "q_entry": "55",
+          "ab_entry": "72",
+          "search_go": "40"
+        },
+        "functions": 59,
+        "distinct": 90,
+        "policies": {
+          "single": {
+            "probes": [
+              "00",
+              "01",
+              "02",
+              "04",
+              "10",
+              "20",
+              "40"
+            ],
+            "compiles": [
+              "00",
+              "01",
+              "02",
+              "04",
+              "10",
+              "13",
+              "20",
+              "27",
+              "34",
+              "37",
+              "40",
+              "43",
+              "50",
+              "53",
+              "64",
+              "67",
+              "74",
+              "77"
+            ],
+            "compile_cpu": 65.887,
+            "probe_cpu": 25.485
+          },
+          "information": {
+            "probes": [
+              "00",
+              "77",
+              "01",
+              "03",
+              "17",
+              "37",
+              "07"
+            ],
+            "compiles": [
+              "00",
+              "01",
+              "03",
+              "07",
+              "10",
+              "14",
+              "17",
+              "22",
+              "24",
+              "31",
+              "37",
+              "40",
+              "43",
+              "50",
+              "53",
+              "64",
+              "67",
+              "74",
+              "77"
+            ],
+            "compile_cpu": 71.961,
+            "probe_cpu": 28.203
+          },
+          "discount": {
+            "probes": [
+              "00",
+              "77",
+              "03",
+              "17",
+              "27",
+              "07",
+              "01",
+              "32"
+            ],
+            "compiles": [
+              "00",
+              "01",
+              "03",
+              "07",
+              "11",
+              "17",
+              "24",
+              "27",
+              "32",
+              "34",
+              "40",
+              "43",
+              "50",
+              "53",
+              "64",
+              "67",
+              "74",
+              "77"
+            ],
+            "compile_cpu": 68.18,
+            "probe_cpu": 31.119
+          },
+          "supplied": {
+            "probes": [],
+            "compiles": [
+              "00",
+              "03",
+              "10",
+              "13",
+              "24",
+              "27",
+              "34",
+              "37",
+              "40",
+              "43",
+              "50",
+              "53",
+              "64",
+              "67",
+              "74",
+              "77"
+            ],
+            "compile_cpu": 58.683,
+            "probe_cpu": 0
+          }
+        }
+      },
+      "relabel": {
+        "permutations": 720,
+        "unique": 90,
+        "summary": {
+          "single": {
+            "probes": {
+              "7": 720
+            },
+            "totals": {
+              "18": 720
+            },
+            "mean": 18.0,
+            "mean_probes": 7.0,
+            "worst": 18,
+            "vs_single": {
+              "tie": 720
+            }
+          },
+          "information": {
+            "probes": {
+              "7": 704,
+              "6": 16
+            },
+            "totals": {
+              "18": 288,
+              "19": 384,
+              "20": 32,
+              "17": 16
+            },
+            "mean": 18.6,
+            "mean_probes": 6.977778,
+            "worst": 20,
+            "vs_single": {
+              "tie": 288,
+              "lose": 416,
+              "win": 16
+            }
+          },
+          "discount": {
+            "probes": {
+              "7": 248,
+              "8": 472
+            },
+            "totals": {
+              "17": 48,
+              "18": 504,
+              "19": 168
+            },
+            "mean": 18.166667,
+            "mean_probes": 7.655556,
+            "worst": 19,
+            "vs_single": {
+              "win": 48,
+              "tie": 504,
+              "lose": 168
+            }
+          }
+        },
+        "trials": [
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "40",
+              "63",
+              "74"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              7,
+              17
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "40",
+              "53",
+              "74"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              7,
+              17
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "40",
+              "47",
+              "74"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              20
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "40",
+              "65",
+              "72"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "40",
+              "55",
+              "72"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "40",
+              "47",
+              "72"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "40",
+              "66",
+              "71"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "40",
+              "55",
+              "66"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "40",
+              "53",
+              "66"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "40",
+              "56",
+              "71"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "40",
+              "56",
+              "65"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "40",
+              "56",
+              "63"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "40",
+              "47",
+              "71"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "40",
+              "53",
+              "65"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "40",
+              "55",
+              "63"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              7,
+              17
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "20",
+              "63",
+              "74"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              7,
+              17
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "20",
+              "33",
+              "74"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "20",
+              "27",
+              "74"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              20
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "20",
+              "65",
+              "72"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "20",
+              "35",
+              "72"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "20",
+              "27",
+              "72"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "20",
+              "66",
+              "71"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "20",
+              "35",
+              "66"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "20",
+              "33",
+              "66"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "20",
+              "36",
+              "71"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "20",
+              "36",
+              "65"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "20",
+              "36",
+              "63"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "20",
+              "27",
+              "71"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "20",
+              "33",
+              "65"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "20",
+              "35",
+              "63"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "10",
+              "53",
+              "74"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              7,
+              17
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "10",
+              "33",
+              "74"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "10",
+              "17",
+              "74"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "10",
+              "55",
+              "72"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "10",
+              "35",
+              "72"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "10",
+              "17",
+              "72"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "10",
+              "56",
+              "71"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "10",
+              "35",
+              "56"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "10",
+              "33",
+              "56"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "10",
+              "36",
+              "71"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "10",
+              "36",
+              "55"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "10",
+              "36",
+              "53"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "10",
+              "17",
+              "71"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "10",
+              "33",
+              "55"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "10",
+              "35",
+              "53"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "04",
+              "47",
+              "74"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              20
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "04",
+              "27",
+              "74"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              20
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "04",
+              "17",
+              "74"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "04",
+              "55",
+              "66"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "04",
+              "35",
+              "66"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "04",
+              "17",
+              "66"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "04",
+              "56",
+              "65"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "04",
+              "35",
+              "56"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "04",
+              "27",
+              "56"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "04",
+              "36",
+              "65"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "04",
+              "36",
+              "55"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "04",
+              "36",
+              "47"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "04",
+              "17",
+              "65"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              7,
+              17
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "04",
+              "27",
+              "55"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "04",
+              "35",
+              "47"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "02",
+              "47",
+              "72"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "02",
+              "27",
+              "72"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "02",
+              "17",
+              "72"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "02",
+              "53",
+              "66"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "02",
+              "33",
+              "66"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "02",
+              "17",
+              "66"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "02",
+              "56",
+              "63"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "02",
+              "33",
+              "56"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "02",
+              "27",
+              "56"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "02",
+              "36",
+              "63"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "02",
+              "36",
+              "53"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "02",
+              "36",
+              "47"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "02",
+              "17",
+              "63"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              6,
+              17
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "02",
+              "27",
+              "53"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "02",
+              "33",
+              "47"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "01",
+              "47",
+              "71"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "01",
+              "27",
+              "71"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "01",
+              "17",
+              "71"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "01",
+              "53",
+              "65"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "01",
+              "33",
+              "65"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              7,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "01",
+              "17",
+              "65"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "01",
+              "55",
+              "63"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "01",
+              "33",
+              "55"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "01",
+              "27",
+              "55"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "01",
+              "35",
+              "63"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              7,
+              19
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "01",
+              "35",
+              "53"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              7,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "01",
+              "35",
+              "47"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              19
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "01",
+              "17",
+              "63"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              6,
+              17
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "01",
+              "27",
+              "53"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          },
+          {
+            "multiplicity": 8,
+            "scopes": [
+              "01",
+              "33",
+              "47"
+            ],
+            "single": [
+              7,
+              18
+            ],
+            "information": [
+              7,
+              18
+            ],
+            "discount": [
+              8,
+              18
+            ]
+          }
+        ]
+      },
+      "gated": {
+        "summary": {
+          "single": {
+            "outcomes": {
+              "silent": 30
+            },
+            "wrong_scope": 30,
+            "missing": 30,
+            "wrong_requests": 480,
+            "revealed_errors": 0
+          },
+          "information": {
+            "outcomes": {
+              "silent": 21,
+              "correct": 3,
+              "donor_conflict": 6
+            },
+            "wrong_scope": 27,
+            "missing": 26,
+            "wrong_requests": 362,
+            "revealed_errors": 0
+          },
+          "discount": {
+            "outcomes": {
+              "silent": 13,
+              "donor_conflict": 10,
+              "correct": 2,
+              "contradiction": 5
+            },
+            "wrong_scope": 23,
+            "missing": 22,
+            "wrong_requests": 222,
+            "revealed_errors": 0
+          }
+        },
+        "cases": {
+          "01<-02": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 8,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "03"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "02",
+                "16",
+                "36",
+                "06"
+              ],
+              "compiles": 18,
+              "missed_images": 8,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 20,
+              "example": [
+                "03"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "32"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "02"
+              ]
+            }
+          },
+          "01<-04": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "05"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "02",
+                "16",
+                "36",
+                "06"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "05"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "41",
+                "44"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "04"
+              ]
+            }
+          },
+          "01<-10": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "11"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "02",
+                "16",
+                "36",
+                "06"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "11"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "41",
+                "44"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "11"
+              ]
+            }
+          },
+          "01<-20": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 8,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "21"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "02",
+                "16",
+                "36",
+                "06"
+              ],
+              "compiles": 18,
+              "missed_images": 8,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 20,
+              "example": [
+                "21"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "41",
+                "44"
+              ],
+              "compiles": 18,
+              "missed_images": 6,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "21"
+              ]
+            }
+          },
+          "01<-40": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "41"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "02",
+                "16",
+                "36",
+                "06"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "41"
+              ]
+            },
+            "discount": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "41",
+                "44"
+              ],
+              "compiles": 18,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 1
+            }
+          },
+          "02<-01": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 8,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "03"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 19,
+              "missed_images": 1,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "02"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "32"
+              ],
+              "compiles": 18,
+              "missed_images": 1,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "02"
+              ]
+            }
+          },
+          "02<-04": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 8,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "06"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "15",
+                "35",
+                "05"
+              ],
+              "compiles": 18,
+              "missed_images": 8,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 20,
+              "example": [
+                "06"
+              ]
+            },
+            "discount": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "35"
+              ],
+              "compiles": 19,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 1
+            }
+          },
+          "02<-10": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "12"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "15",
+                "35",
+                "05"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "12"
+              ]
+            },
+            "discount": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "35"
+              ],
+              "compiles": 18,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 1
+            }
+          },
+          "02<-20": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "22"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "15",
+                "35",
+                "05"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "22"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "35"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "20"
+              ]
+            }
+          },
+          "02<-40": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "42"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "15",
+                "35",
+                "05"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "42"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "35"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "42"
+              ]
+            }
+          },
+          "04<-01": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "05"
+              ]
+            },
+            "information": {
+              "status": "correct",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 19,
+              "missed_images": 0,
+              "wrong_scope": false,
+              "conflicts": 0,
+              "wrong": 0,
+              "example": []
+            },
+            "discount": {
+              "status": "correct",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "32"
+              ],
+              "compiles": 18,
+              "missed_images": 0,
+              "wrong_scope": false,
+              "conflicts": 0,
+              "wrong": 0,
+              "example": []
+            }
+          },
+          "04<-02": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 8,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "06"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 19,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "05"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "32"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "05"
+              ]
+            }
+          },
+          "04<-10": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "14"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "11"
+              ]
+            },
+            "discount": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "01",
+                "36",
+                "72"
+              ],
+              "compiles": 18,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 1
+            }
+          },
+          "04<-20": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 8,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "24"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 18,
+              "missed_images": 6,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "24"
+              ]
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "33"
+              ]
+            }
+          },
+          "04<-40": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "44"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "44"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "01",
+                "36",
+                "72"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "44"
+              ]
+            }
+          },
+          "10<-01": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 12,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "11"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 19,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "11"
+              ]
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "32"
+              ]
+            }
+          },
+          "10<-02": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 12,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "12"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 19,
+              "missed_images": 5,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "12"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "32"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "10"
+              ]
+            }
+          },
+          "10<-04": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 12,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "14"
+              ]
+            },
+            "information": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 19,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 1
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "32"
+              ]
+            }
+          },
+          "10<-20": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 12,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "30"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "05"
+              ],
+              "compiles": 18,
+              "missed_images": 10,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 24,
+              "example": [
+                "22"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "21",
+                "05",
+                "26"
+              ],
+              "compiles": 10,
+              "missed_images": 12,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 24,
+              "example": [
+                "30"
+              ]
+            }
+          },
+          "10<-40": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 8,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "50"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "25"
+              ],
+              "compiles": 11,
+              "missed_images": 8,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 22,
+              "example": [
+                "45"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "21",
+                "05",
+                "26"
+              ],
+              "compiles": 10,
+              "missed_images": 8,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 22,
+              "example": [
+                "45"
+              ]
+            }
+          },
+          "20<-01": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 8,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "21"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 19,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "21"
+              ]
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "32"
+              ]
+            }
+          },
+          "20<-02": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "22"
+              ]
+            },
+            "information": {
+              "status": "correct",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 19,
+              "missed_images": 0,
+              "wrong_scope": false,
+              "conflicts": 0,
+              "wrong": 0,
+              "example": []
+            },
+            "discount": {
+              "status": "correct",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "32"
+              ],
+              "compiles": 18,
+              "missed_images": 0,
+              "wrong_scope": false,
+              "conflicts": 0,
+              "wrong": 0,
+              "example": []
+            }
+          },
+          "20<-04": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 8,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "24"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 19,
+              "missed_images": 2,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "20"
+              ]
+            },
+            "discount": {
+              "status": "contradiction",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "32"
+              ]
+            }
+          },
+          "20<-10": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "30"
+              ]
+            },
+            "information": {
+              "status": "correct",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 19,
+              "missed_images": 0,
+              "wrong_scope": false,
+              "conflicts": 0,
+              "wrong": 0,
+              "example": []
+            },
+            "discount": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "01",
+                "35"
+              ],
+              "compiles": 18,
+              "missed_images": 3,
+              "wrong_scope": true,
+              "conflicts": 1
+            }
+          },
+          "20<-40": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "60"
+              ]
+            },
+            "information": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "52"
+              ]
+            },
+            "discount": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "01",
+                "35"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "52"
+              ]
+            }
+          },
+          "40<-01": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 13,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "41"
+              ]
+            },
+            "information": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 19,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 1
+            },
+            "discount": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "32"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 1
+            }
+          },
+          "40<-02": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 13,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "42"
+              ]
+            },
+            "information": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 19,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 1
+            },
+            "discount": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "32"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 1
+            }
+          },
+          "40<-04": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 13,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "44"
+              ]
+            },
+            "information": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 19,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 1
+            },
+            "discount": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "32"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 1
+            }
+          },
+          "40<-10": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 9,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "50"
+              ]
+            },
+            "information": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 19,
+              "missed_images": 0,
+              "wrong_scope": true,
+              "conflicts": 1
+            },
+            "discount": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "32"
+              ],
+              "compiles": 18,
+              "missed_images": 0,
+              "wrong_scope": true,
+              "conflicts": 1
+            }
+          },
+          "40<-20": {
+            "single": {
+              "status": "silent",
+              "probes": [
+                "00",
+                "01",
+                "02",
+                "04",
+                "10",
+                "20",
+                "40"
+              ],
+              "compiles": 11,
+              "missed_images": 13,
+              "wrong_scope": true,
+              "conflicts": 0,
+              "wrong": 16,
+              "example": [
+                "60"
+              ]
+            },
+            "information": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "01",
+                "03",
+                "17",
+                "37",
+                "07"
+              ],
+              "compiles": 19,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 1
+            },
+            "discount": {
+              "status": "donor_conflict",
+              "probes": [
+                "00",
+                "77",
+                "03",
+                "17",
+                "27",
+                "07",
+                "01",
+                "32"
+              ],
+              "compiles": 18,
+              "missed_images": 4,
+              "wrong_scope": true,
+              "conflicts": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "inputs": [
+    "f8011f23caaecfb2b97205f1462bc5db1df33ed3d7ecc6595e14770cc2619b81",
+    "6899f5a1ddec4aabb08b10baea377e96f638281ea4f4f711c71d1b596d4f7757",
+    "ee451e25f704ea0c4507d1dbc477cfc0f42162ac42bf3ad84c44aa84875218cb"
+  ],
+  "methods": {
+    "plan.md": "3f1cb1df875ac9daf6546a4dcce0b68f68f4f945ef20a42d61126fbafd587822",
+    "learn.py": "4de23475d0ad2f76b220fd0b5594290c2cb0d614260f552481956ce8590f1d7b",
+    "donors.py": "dc0db14f5490f70f4076baf7d2281e788af90557c3a9f86e4bc374d712f65737",
+    "graft.py": "6934fe94b90c2a8470bd961a8116f6b2fdd148919441456db7bfd9bbb24f8fdf",
+    "discover.py": "c3215df82715fe5940b5bf4d5fe957d4568868187a9dfe1369b27f9a07f3922f"
+  }
+}

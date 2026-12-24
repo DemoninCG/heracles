@@ -1,0 +1,232 @@
+--- a/heracles/engine/board.c
++++ b/heracles/engine/board.c
+@@ -75,6 +75,10 @@
+ #endif
+ uint16_t ch_prefix[1024];
+ static int tables_ready = 0;
++#ifdef __m68k__
++uint32_t n1_pair[128];
++uint16_t n1_to[128];
++#endif
+ 
+ void board_init_tables(void)
+ {
+@@ -88,6 +92,11 @@
+     for (i = 0; i < 128; i++) {
+         uint8_t s64 = (i & 0x88) ? 0u : SQ64_TBL[i];
+         CASTLE_MASK[i] = 15;
++#ifdef __m68k__
++        int a = i >> 3, v = i & 7;
++        n1_pair[i] = ((uint32_t)(256*v-8*(a&7)) << 16) | (1024*a+2*v);
++        n1_to[i] = s64*16;
++#endif
+         SQ64_HI_OFF[i] = (uint16_t)((uint16_t)s64 << 7);
+         SQ64_LO_OFF[i] = (uint8_t)(s64 << 1);
+     }
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -437,6 +437,38 @@
+     return sc;
+ }
+ 
++
++#ifdef __m68k__
++int16_t *const n1_history = &g_ctx.cap_hist[0][0][0];
++extern int n1_gen(const Board *, HMove *, int);
++extern int n1_gen_q(const Board *, HMove *, int, int);
++int movegen_tactical(const Board *b, HMove *moves) { return n1_gen(b, moves, -1); }
++
++#else
++
++static inline void first_tactical(const Board *b, HMove *moves, int16_t *scores, int n, HMove skip)
++{
++    int best = 0;
++    int16_t high = -32768;
++    for (int j = 0; j < n; ++j) {
++        int16_t value = moves[j] == skip ? -30000 : score_tactical(b, moves[j]);
++        scores[j] = value;
++        if (value > high) {
++            high = value;
++            best = j;
++        }
++    }
++    if (best) {
++        HMove m = moves[best];
++        moves[best] = moves[0];
++        moves[0] = m;
++        scores[best] = scores[0];
++        scores[0] = high;
++    }
++}
++
++#endif
++
+ #ifdef __m68k__
+ extern HMove    pick_best_move_m68k(HMove *moves, int16_t *scores, int n, int start);
+ extern uint32_t score_quiets_part_m68k(HMove *moves, int16_t *scores, int cnt, const int16_t *hist_us);
+@@ -1201,18 +1233,20 @@
+                     m = tt_move;
+                 }
+             } else if (stage == STG_GEN_TACT) {
+-                sint j;
++#ifdef __m68k__
++                cnt = n1_gen(b, moves, 2);
++#else
+                 cnt = movegen_tactical(b, moves);
+-                for (j = 0; j < cnt; j++) {
+-                    scores[j] = score_tactical(b, moves[j]);
+-                }
++                if (cnt) first_tactical(b, moves, scores, cnt, MV_NONE);
++#endif
+                 idx = 0;
+                 stage = STG_GOOD_TACT;
+             } else if (stage == STG_GOOD_TACT) {
+                 if (idx >= cnt) {
+                     stage = STG_KILLER0;
+                 } else {
+-                    HMove cand = pick_best_move(moves, scores, cnt, idx++);
++                    HMove cand = idx ? pick_best_move(moves, scores, cnt, idx) : moves[0];
++                    ++idx;
+                     if (cand == tt_move) continue;
+                     /* Lazy SEE: only check when victim < attacker and not promotion */
+                     if (!MV_IS_PROMO(cand)) {
+--- a/heracles/mac/m68k_hot.S
++++ b/heracles/mac/m68k_hot.S
+@@ -141,12 +141,12 @@
+ |   4(%sp) = const Board *b
+ |   8(%sp) = HMove *moves
+ | ============================================================================
+-	.globl	movegen_tactical
+-	.type	movegen_tactical, @function
+-movegen_tactical:
+-	movem.l	%d2-%d7/%a2-%a5, -(%sp)	| 10 regs = 40 bytes
+-	move.l	44(%sp), %a5		| a5 = b
+-	move.l	48(%sp), %a0		| a0 = out = moves
++	.globl	n1_gen
++	.type	n1_gen, @function
++n1_gen:
++	movem.l	%d2-%d7/%a2-%a6, -(%sp)
++	move.l	48(%sp), %a5		| a5 = b
++	move.l	52(%sp), %a0		| a0 = out = moves
+ 	lea	64(%a5), %a1		| a1 = b->sq
+ 
+ 	moveq	#0, %d4
+@@ -460,12 +460,19 @@
+ 	dbra	%d7, .mt_np_loop
+ 
+ .mt_done:
+-	move.l	%a0, %d0
+-	sub.l	48(%sp), %d0		| bytes written
+-	lsr.l	#1, %d0			| / sizeof(HMove)
+-	movem.l	(%sp)+, %d2-%d7/%a2-%a5
++	move.l %a0,%d0
++	move.l 52(%sp),%a0
++	sub.l %a0,%d0
++	lsr.l #1,%d0
++	beq.s .Nt_ret
++	cmp.w #2, 58(%sp)
++	bne.s .Nt_ret
++	moveq #0,%d4
++	bsr.w n1_score
++.Nt_ret:
++	movem.l (%sp)+,%d2-%d7/%a2-%a6
+ 	rts
+-	.size	movegen_tactical, .-movegen_tactical
++	.size	n1_gen, .-n1_gen
+ 
+ 
+ | ============================================================================
+@@ -478,7 +485,7 @@
+ 	.type	movegen_tactical_q, @function
+ movegen_tactical_q:
+ 	cmp.w	#1, 14(%sp)		| min_vic_pt <= PT_PAWN?
+-	ble.w	movegen_tactical	| tail-call movegen_tactical directly!
++	ble.w	n1_gen	| tail-call n1_gen directly!
+ 
+ 	movem.l	%d2-%d7/%a2-%a6, -(%sp)	| 11 regs = 44 bytes
+ 	move.l	48(%sp), %a5		| a5 = b (4 + 44)
+@@ -720,6 +727,84 @@
+ 	movem.l	(%sp)+, %d2-%d7/%a2-%a6
+ 	rts
+ 	.size	movegen_tactical_q, .-movegen_tactical_q
++
++| D0=n, D4.W=skip (0 main), A0=moves, A1=sq. Offsets are byte offsets.
++| Enter inside a generator frame. The first score is always > -32768.
++	.globl n1_score
++	.type n1_score,@function
++n1_score:
++	move.w %d0,%d7
++	subq.w #1,%d7
++	move.w #-32768,%d6
++	move.l %a0,-(%sp)
++	lea -32768(%a0),%a3
++	move.l n1_history,%a4
++	lea n1_pair,%a2
++	lea n1_to,%a6
++.Nt_loop:
++	move.w (%a0)+,%d1
++	cmp.w %d4,%d1
++	beq.s .Nt_skip
++	tst.w %d1
++	bpl.s .Nt_promo
++	move.w %d1,%d2
++	and.w #119,%d2
++	move.b (%a1,%d2.w),%d2
++	lsl.w #5,%d2
++	moveq #0,%d3
++	move.b -2(%a0),%d3
++	and.w #119,%d3
++	moveq #0,%d5
++	move.b (%a1,%d3.w),%d5
++	and.w #7,%d5
++	btst #3,%d1
++	beq.s .Nt_key
++	tst.b %d1
++	bmi.s .Nt_key
++	moveq #1,%d5
++.Nt_key:
++	add.w %d5,%d5
++	add.w %d5,%d5
++	add.w %d5,%d2
++	move.l (%a2,%d2.w),%d2
++	add.w %d3,%d3
++	add.w (%a6,%d3.w),%d2
++	move.w (%a4,%d2.w),%d5
++	asr.w #5,%d5
++	swap %d2
++	add.w %d2,%d5
++	move.w %d5,%d1
++	tst.b -1(%a0)
++	bpl.s .Nt_ready
++	add.w #1280,%d1
++	bra.s .Nt_ready
++.Nt_promo:
++	move.w #1280,%d1
++	bra.s .Nt_ready
++.Nt_skip:
++	move.w #-30000,%d1
++.Nt_ready:
++	move.w %d1,(%a3)+
++	cmp.w %d6,%d1
++	ble.s .Nt_next
++	move.w %d1,%d6
++	move.l %a0,%a5
++.Nt_next:
++	dbra %d7,.Nt_loop
++.Nt_end:
++	move.l (%sp)+,%a0
++	subq.l #2,%a5
++	cmpa.l %a0,%a5
++	beq.s .Nt_out
++	move.w (%a0),%d1
++	move.w (%a5),(%a0)
++	move.w %d1,(%a5)
++	move.w -32768(%a0),-32768(%a5)
++	move.w %d6,-32768(%a0)
++.Nt_out:
++	rts
++	.size n1_score,.-n1_score
++
+ 
+ 
+ | ============================================================================

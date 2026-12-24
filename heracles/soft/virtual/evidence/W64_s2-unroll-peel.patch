@@ -1,0 +1,421 @@
+--- a/heracles/mac/m68k_hot.S
++++ b/heracles/mac/m68k_hot.S
+@@ -4716,168 +4716,283 @@
+ 	move.w 10(%sp),%d1
+ 	.globl p8_regs_see_ge
+ p8_regs_see_ge:
+-	btst	#11, %d0		| only castles have this bit at these sites
+-	beq.s	.Lstart
+-	moveq	#1, %d0
++	btst #11,%d0
++	beq.s .Lstart
++	moveq #1,%d0
+ 	rts
+ .Lstart:
+-	movem.l	%d2-%d7/%a2-%a6, -(%sp)
+-	move.l	%sp, %a4
+-	lea	64(%a0), %a0
+-	lea	.Lprices(%pc), %a6
+-	moveq	#119, %d5
+-	and.w	%d0, %d5
+-	lsr.w	#8, %d0
+-	and.w	#119, %d0
+-	moveq	#0, %d2
+-	move.b	(%a0,%d5.w), %d2
+-	add.w	%d2, %d2
+-	move.w	(%a6,%d2.w), %d7
+-	move.b	(%a0,%d0.w), %d2
+-	add.w	%d2, %d2
+-	sub.w	(%a6,%d2.w), %d7
++	movem.l %d2-%d7/%a2-%a6,-(%sp)
++	move.l %sp,%a4
++	lea 64(%a0),%a0
++	lea .Lprices(%pc),%a6
++	moveq #119,%d5
++	and.w %d0,%d5
++	lsr.w #8,%d0
++	and.w #119,%d0
++	moveq #0,%d2
++	move.b (%a0,%d5.w),%d2
++	add.w %d2,%d2
++	move.w (%a6,%d2.w),%d7
++	move.b (%a0,%d0.w),%d2
++	add.w %d2,%d2
++	sub.w (%a6,%d2.w),%d7
+ 	add.w %d1,%d7
+-	ble.w	.Lfree
+-	lea	DELTA_ATK+128, %a3
+-	sub.w	%d0, %a3
+-	move.b	372(%a0), %d2
+-	move.w	%d2, %a5
+-
++	ble.w .Lfree
++	lea DELTA_ATK+128,%a3
++	sub.w %d0,%a3
++	move.b 372(%a0),%d2
++	move.w %d2,%a5
++	move.w %d5,-(%sp)
++	move.b (%a0,%d5.w),(%sp)
++	clr.b (%a0,%d5.w)
++	moveq #1,%d1
++	sub.w %a5,%d1
++	move.w %d1,%a5
++	beq.s .v11_white
++	cmp.b #9,17(%a0,%d0.w)
++	beq.s .v11_b17
++	cmp.b #9,15(%a0,%d0.w)
++	bne.s .v11_np
++	moveq #15,%d5
++	bra.s .v11_pawn
++.v11_b17:
++	moveq #17,%d5
++	bra.s .v11_pawn
++.v11_white:
++	cmp.b #1,-17(%a0,%d0.w)
++	beq.s .v11_w17
++	cmp.b #1,-15(%a0,%d0.w)
++	bne.s .v11_np
++	moveq #-15,%d5
++	bra.s .v11_pawn
++.v11_w17:
++	moveq #-17,%d5
++.v11_pawn:
++	add.w %d0,%d5
++	moveq #101,%d6
++	bra.w .v11_normal
++.v11_np:
++	lea 192(%a0),%a2
++	moveq #0,%d3
++	move.b 32(%a2,%d1.w),%d3
++	lsl.w #4,%d1
++	add.w %d1,%a2
++	moveq #0,%d2
++	moveq #6,%d6
++	move.b (%a2)+,%d5
++	subq.w #2,%d3
++	bmi.w .v11_royal
++.v11_next:
++	move.b (%a2)+,%d2
++	move.b (%a3,%d2.w),%d1
++	bne.s .v11_candidate
++.v11_skip:
++	dbra %d3,.v11_next
++	bra.s .v11_done
++.v11_candidate:
++	moveq #0,%d4
++	move.b (%a0,%d2.w),%d4
++	beq.s .v11_skip
++	and.b #7,%d4
++	btst %d4,%d1
++	beq.s .v11_skip
++	cmp.b %d6,%d4
++	bhs.s .v11_skip
++	cmp.b #2,%d4
++	beq.s .v11_knight
++	move.w %d0,%d1
++	sub.w %d2,%d1
++	lea DELTA_STEP+128,%a1
++	move.b (%a1,%d1.w),%d1
++	ext.w %d1
++	move.w %d1,%a1
++	move.w %d2,%d1
++.v11_ray:
++	add.w %a1,%d1
++	cmp.w %d0,%d1
++	beq.s .v11_better
++	tst.b (%a0,%d1.w)
++	beq.s .v11_ray
++	bra.s .v11_skip
++.v11_better:
++	move.w %d4,%d1
++	add.w %d1,%d1
++	cmp.w (%a6,%d1.w),%d7
++	bge.w .v11_hit
++	move.w %d4,%d6
++	move.w %d2,%d5
++	dbra %d3,.v11_next
++.v11_done:
++	cmp.b #6,%d6
++	blo.s .v11_price
++.v11_royal:
++	btst #6,(%a3,%d5.w)
++	beq.s .v11_miss
++	tst.b (%a0,%d5.w)
++	beq.s .v11_miss
++	cmp.w #20001,%d7
++	beq.s .v11_hit
++	move.w #20001,%d7
++	bra.w .v11_commit
++.v11_knight:
++	move.w %d2,%d5
++	move.w #321,%d6
++	bra.s .v11_normal
++.v11_price:
++	add.w %d6,%d6
++	move.w (%a6,%d6.w),%d6
++.v11_normal:
++	sub.w %d7,%d6
++	ble.s .v11_hit
++	move.w %d6,%d7
++	bra.w .v11_commit
++.v11_miss:
++	moveq #1,%d0
++	bra.s .v11_finish
++.v11_hit:
++	moveq #0,%d0
++.v11_finish:
++	moveq #0,%d2
++	move.b 1(%sp),%d2
++	move.b (%sp)+,(%a0,%d2.w)
++	movem.l (%sp)+,%d2-%d7/%a2-%a6
++	rts
++.v11_commit:
++.v11_later:
+ .Lplay:
+-	move.w	%d5, -(%sp)		| big endian: save piece : square
+-	move.b	(%a0,%d5.w), (%sp)
+-	clr.b	(%a0,%d5.w)
+-	moveq	#1, %d1
+-	sub.w	%a5, %d1
+-	move.w	%d1, %a5		| MOVEA preserves Z
+-	beq.s	.Lwhite
+-	cmp.b	#9, 17(%a0,%d0.w)
+-	beq.s	.Lb17
+-	cmp.b	#9, 15(%a0,%d0.w)
+-	bne.s	.Lnp
+-	moveq	#15, %d5
+-	bra.s	.Lpawn
++	move.w %d5,-(%sp)
++	move.b (%a0,%d5.w),(%sp)
++	clr.b (%a0,%d5.w)
++	moveq #1,%d1
++	sub.w %a5,%d1
++	move.w %d1,%a5
++	beq.s .Lwhite
++	cmp.b #9,17(%a0,%d0.w)
++	beq.s .Lb17
++	cmp.b #9,15(%a0,%d0.w)
++	bne.s .Lnp
++	moveq #15,%d5
++	bra.s .Lpawn
+ .Lb17:
+-	moveq	#17, %d5
+-	bra.s	.Lpawn
++	moveq #17,%d5
++	bra.s .Lpawn
+ .Lwhite:
+-	cmp.b	#1, -17(%a0,%d0.w)
+-	beq.s	.Lw17
+-	cmp.b	#1, -15(%a0,%d0.w)
+-	bne.s	.Lnp
+-	moveq	#-15, %d5
+-	bra.s	.Lpawn
++	cmp.b #1,-17(%a0,%d0.w)
++	beq.s .Lw17
++	cmp.b #1,-15(%a0,%d0.w)
++	bne.s .Lnp
++	moveq #-15,%d5
++	bra.s .Lpawn
+ .Lw17:
+-	moveq	#-17, %d5
++	moveq #-17,%d5
+ .Lpawn:
+-	add.w	%d0, %d5
+-	moveq	#101, %d6
+-	bra.w	.Lnormal
+-
++	add.w %d0,%d5
++	moveq #101,%d6
++	bra.w .Lnormal
+ .Lnp:
+-	lea	192(%a0), %a2
+-	moveq	#0, %d3
+-	move.b	32(%a2,%d1.w), %d3
+-	lsl.w	#4, %d1
+-	add.w	%d1, %a2
+-	moveq	#0, %d2
+-	moveq	#6, %d6
+-	move.b	(%a2)+, %d5		| original king square, possibly empty
+-	subq.w	#2, %d3
+-	bmi.w	.Lroyal
++	lea 192(%a0),%a2
++	moveq #0,%d3
++	move.b 32(%a2,%d1.w),%d3
++	lsl.w #4,%d1
++	add.w %d1,%a2
++	moveq #0,%d2
++	moveq #6,%d6
++	move.b (%a2)+,%d5
++	subq.w #2,%d3
++	bmi.w .Lroyal
+ .Lnext:
+-	move.b	(%a2)+, %d2
+-	move.b	(%a3,%d2.w), %d1
+-	bne.s	.Lcandidate
++	move.b (%a2)+,%d2
++	move.b (%a3,%d2.w),%d1
++	bne.s .Lcandidate
+ .Lskip:
+-	dbra	%d3, .Lnext
+-	bra.s	.Ldone
++	dbra %d3,.Lnext
++	bra.s .Ldone
+ .Lcandidate:
+-	moveq	#0, %d4
+-	move.b	(%a0,%d2.w), %d4
+-	beq.s	.Lskip			| mask bit zero could be a pawn
+-	and.b	#7, %d4
+-	btst	%d4, %d1		| nonpawn type numbers are bit indices
+-	beq.s	.Lskip
+-	cmp.b	%d6, %d4
+-	bhs.s	.Lskip
+-	cmp.b	#2, %d4
+-	beq.s	.Lknight
+-	move.w	%d0, %d1
+-	sub.w	%d2, %d1
+-	lea	DELTA_STEP+128, %a1
+-	move.b	(%a1,%d1.w), %d1
+-	ext.w	%d1
+-	move.w	%d1, %a1
+-	move.w	%d2, %d1
++	moveq #0,%d4
++	move.b (%a0,%d2.w),%d4
++	beq.s .Lskip
++	and.b #7,%d4
++	btst %d4,%d1
++	beq.s .Lskip
++	cmp.b %d6,%d4
++	bhs.s .Lskip
++	cmp.b #2,%d4
++	beq.s .Lknight
++	move.w %d0,%d1
++	sub.w %d2,%d1
++	lea DELTA_STEP+128,%a1
++	move.b (%a1,%d1.w),%d1
++	ext.w %d1
++	move.w %d1,%a1
++	move.w %d2,%d1
+ .Lray:
+-	add.w	%a1, %d1
+-	cmp.w	%d0, %d1
+-	beq.s	.Lbetter
+-	tst.b	(%a0,%d1.w)
+-	beq.s	.Lray
+-	bra.s	.Lskip
++	add.w %a1,%d1
++	cmp.w %d0,%d1
++	beq.s .Lbetter
++	tst.b (%a0,%d1.w)
++	beq.s .Lray
++	bra.s .Lskip
+ .Lbetter:
+-	move.w	%d4, %d1
+-	add.w	%d1, %d1
+-	cmp.w	(%a6,%d1.w), %d7
+-	bge.w	.Lhit			| T >= v+1; K only at sentinel
+-	move.w	%d4, %d6
+-	move.w	%d2, %d5
+-	dbra	%d3, .Lnext
++	move.w %d4,%d1
++	add.w %d1,%d1
++	cmp.w (%a6,%d1.w),%d7
++	bge.w .Lhit
++	move.w %d4,%d6
++	move.w %d2,%d5
++	dbra %d3,.Lnext
+ .Ldone:
+-	cmp.b	#6, %d6
+-	blo.s	.Lprice
++	cmp.b #6,%d6
++	blo.s .Lprice
+ .Lroyal:
+-	btst	#6, (%a3,%d5.w)
+-	beq.s	.Lmiss
+-	tst.b	(%a0,%d5.w)
+-	beq.s	.Lmiss
+-	cmp.w	#20001, %d7
+-	beq.s	.Lhit
+-	move.w	#20001, %d7		| clear even when this is removal 18
+-	bra.w	.Lplay
++	btst #6,(%a3,%d5.w)
++	beq.s .Lmiss
++	tst.b (%a0,%d5.w)
++	beq.s .Lmiss
++	cmp.w #20001,%d7
++	beq.s .Lhit
++	move.w #20001,%d7
++	bra.w .Lplay
+ .Lknight:
+-	move.w	%d2, %d5
+-	move.w	#321, %d6
+-	bra.s	.Lnormal
++	move.w %d2,%d5
++	move.w #321,%d6
++	bra.s .Lnormal
+ .Lprice:
+-	add.w	%d6, %d6
+-	move.w	(%a6,%d6.w), %d6
++	add.w %d6,%d6
++	move.w (%a6,%d6.w),%d6
+ .Lnormal:
+-	sub.w	%d7, %d6		| T' = v+1-T, continue iff positive
+-	ble.s	.Lhit
+-	lea	34(%sp), %a1
+-	cmpa.l	%a4, %a1
+-	beq.s	.Lhit			| 17 saved; no more ordinary scans
+-	move.w	%d6, %d7
+-	bra.w	.Lplay
++	sub.w %d7,%d6
++	ble.s .Lhit
++	lea 34(%sp),%a1
++	cmpa.l %a4,%a1
++	beq.s .Lhit
++	move.w %d6,%d7
++	bra.w .Lplay
+ .Lmiss:
+-	moveq	#0, %d0
+-	move.w	%a5, %d0
+-	bra.s	.Lout
++	moveq #0,%d0
++	move.w %a5,%d0
++	bra.s .Lout
+ .Lhit:
+-	moveq	#1, %d0
+-	sub.w	%a5, %d0
++	moveq #1,%d0
++	sub.w %a5,%d0
+ .Lout:
+-	move.b	372(%a0), %d1
+-	eor.b	%d1, %d0
+-	moveq	#0, %d2
++	move.b 372(%a0),%d1
++	eor.b %d1,%d0
++	moveq #0,%d2
+ .Lundo:
+-	move.b	1(%sp), %d2
+-	move.b	(%sp), (%a0,%d2.w)
+-	addq.l	#2, %sp
+-	cmpa.l	%a4, %sp
+-	bne.s	.Lundo
++	move.b 1(%sp),%d2
++	move.b (%sp),(%a0,%d2.w)
++	addq.l #2,%sp
++	cmpa.l %a4,%sp
++	bne.s .Lundo
+ .Lreturn:
+-	movem.l	(%sp)+, %d2-%d7/%a2-%a6
++	movem.l (%sp)+,%d2-%d7/%a2-%a6
+ 	rts
+ .Lfree:
+-	moveq	#1, %d0
+-	bra.s	.Lreturn
++	moveq #1,%d0
++	bra.s .Lreturn
+ .Lprices:
+-	.word	1,101,321,331,501,951,20001,1
+-	.word	1,101,321,331,501,951,20001,1
++	.word 1,101,321,331,501,951,20001,1
++	.word 1,101,321,331,501,951,20001,1
+ 	.size	see_ge, .-see_ge
+ 
+ | D56 for the original 3.2 table: two 8-byte ways, 16-bit tag.

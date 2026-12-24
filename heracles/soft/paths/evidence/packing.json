@@ -1,0 +1,410 @@
+{
+  "zlib": "1.3.1.zlib-ng",
+  "parser": "19f1d4728a487306402bd466778bdeebbf6721aeb96862d3b27a15b4c6970309",
+  "W64_s2-unroll": {
+    "rows": {
+      "base": {
+        "disk": "ee06a8cd1e2cdc8a459733443d59e24749d2b1157d29b937200852a14fd268ce",
+        "raw": 154647,
+        "packed": 115732,
+        "payload": 77304,
+        "wrapped": 38389,
+        "sha": "de92b916bd3a7ab026b02898d35171fa691c7e8c94e6b1851117dce2f24cf616",
+        "cpu_ns": 5383457,
+        "span": 1726,
+        "local": 1179,
+        "entropy": 1328
+      },
+      "reg": {
+        "disk": "baa466eaeaff2bb1fab942b31c4afb215c087eb191996d348daa454f7b023dfa",
+        "raw": 154645,
+        "packed": 115751,
+        "payload": 77292,
+        "wrapped": 38398,
+        "sha": "c3ef35580a9d58412267d16a2a3ab452d52f14bc44133500553de4e24dea5634",
+        "cpu_ns": 3268216,
+        "span": 1714,
+        "local": 1183,
+        "entropy": 1323
+      },
+      "R": {
+        "disk": "bf2f14dc2bdaffe1d3a245ea90390534f4a45bd94045aa07766dcaf89178edb7",
+        "raw": 154613,
+        "packed": 115718,
+        "payload": 77288,
+        "wrapped": 38393,
+        "sha": "bde418dff501ed71ec4f642d71154d8105a7496d3dc2293c61b948988d4ee497",
+        "cpu_ns": 6462652,
+        "span": 1712,
+        "local": 1184,
+        "entropy": 1322
+      },
+      "alloc": {
+        "disk": "7d17de17ac033ecf923584557c5c018b201dfe3ae4e509e01d7c9d341f1b1129",
+        "raw": 154811,
+        "packed": 115850,
+        "payload": 77452,
+        "wrapped": 38491,
+        "sha": "010fd8b9b59f7e707b0a06c127f5b31702c32560c0247e3e3930faaf6ca01e3a",
+        "cpu_ns": 4829162,
+        "span": 1876,
+        "local": 1297,
+        "entropy": 1457
+      },
+      "safeM": {
+        "disk": "c4ad626c2b7e1405273db8585207cfcbb8f57ab375c4c7293612f6db40774e52",
+        "raw": 154778,
+        "packed": 115842,
+        "payload": 77420,
+        "wrapped": 38484,
+        "sha": "09bd2f9ebbe557658935954465d1c462856f99218b8f70b89bbec95d0c1d2ba3",
+        "cpu_ns": 3221566,
+        "span": 1844,
+        "local": 1276,
+        "entropy": 1433
+      },
+      "M-opt": {
+        "disk": "9353b56e564c068ccf49e53aef55598abc67543e816700aaf539395e870782b3",
+        "raw": 154778,
+        "packed": 115845,
+        "payload": 77420,
+        "wrapped": 38487,
+        "sha": "f8a5137a6490bf27705704405577a23e362866e4d010d8c7d3daa5ff3caccdb7",
+        "cpu_ns": 3924713,
+        "span": 1844,
+        "local": 1277,
+        "entropy": 1432
+      },
+      "safeF": {
+        "disk": "4bec1acabc99c3f37aa4333d2d05f421390e7c0355d18339d070c96d4ee109ab",
+        "raw": 154779,
+        "packed": 115822,
+        "payload": 77428,
+        "wrapped": 38471,
+        "sha": "269245d3c6c1117d938ba112b040226fe8226eb5bee960ba01c9b8b6bafa4aaa",
+        "cpu_ns": 3240870,
+        "span": 1850,
+        "local": 1265,
+        "entropy": 1431
+      },
+      "repair": {
+        "disk": "b9c53e94497f48dce258611c1554f3f9934b9105f8dd7affbef0c67e761155f9",
+        "raw": 154778,
+        "packed": 115843,
+        "payload": 77440,
+        "wrapped": 38505,
+        "sha": "947f4ab10689fb4a91133ce068854923f1c35e053a4a160f492df1e75918bfd3",
+        "cpu_ns": 5055010,
+        "span": 1862,
+        "local": 1291,
+        "entropy": 1446
+      },
+      "cold": {
+        "disk": "3f6a39f2110b3ba94c8a423e1523e664fb98e83026d14502b15686b7c6b86022",
+        "raw": 154973,
+        "packed": 115891,
+        "payload": 77620,
+        "wrapped": 38538,
+        "sha": "d9708c71ce823c5b53ccbd2d54605dad2ac30f5de1546c9649675853d2a1799e",
+        "cpu_ns": 6684409,
+        "span": 2044,
+        "local": 1328,
+        "entropy": 1527
+      },
+      "directed": {
+        "disk": "9e7d998c7f5a573eda88a449dd71dc23056f35fc2fa47db306182a9cf3ac8fc0",
+        "raw": 155253,
+        "packed": 115979,
+        "payload": 77904,
+        "wrapped": 38630,
+        "sha": "666f3612059aa3cbf6b3b08a07556a619b7d1145cd048ad7641bb24dd7e27ec3",
+        "cpu_ns": 3311609,
+        "span": 2326,
+        "local": 1401,
+        "entropy": 1613
+      },
+      "both": {
+        "disk": "584f0d648b31b102e59a21a7c164c6e54e9c06ed691ae69438d15df604cbe27d",
+        "raw": 155447,
+        "packed": 116023,
+        "payload": 78104,
+        "wrapped": 38680,
+        "sha": "857d0733707a8af9973651d6a0ace322e13b5e8bc5702c98a544cf6fc45fb952",
+        "cpu_ns": 3359044,
+        "span": 2526,
+        "local": 1452,
+        "entropy": 1694
+      },
+      "packed": {
+        "disk": "c619542cc4469c523c675b7a254aeb539cd33f00b3c43d805490e01f7ebf8038",
+        "raw": 155255,
+        "packed": 116020,
+        "payload": 77908,
+        "wrapped": 38673,
+        "sha": "ab93bbfdd8b0b72f86fc188f2f342480ce9772adfc7582e89054106f2fba5d03",
+        "cpu_ns": 3304830,
+        "span": 2330,
+        "local": 1444,
+        "entropy": 1652
+      },
+      "cold-opt": {
+        "disk": "7b42b96e569c1ca8d4bb83207b33d6de5f73608ccf4513e79c9b59c9c6190c85",
+        "raw": 154973,
+        "packed": 115892,
+        "payload": 77620,
+        "wrapped": 38539,
+        "sha": "66620b1ac18637af46594834baa64bea9218bc414c04271d5a9a05e2fe6bb703",
+        "cpu_ns": 3265674,
+        "span": 2044,
+        "local": 1329,
+        "entropy": 1527
+      },
+      "shared": {
+        "disk": "4f95aec37237fea0f1ad976e93ba02dec81724d6f624b297129184234e3dc01f",
+        "raw": 154646,
+        "packed": 115739,
+        "payload": 77300,
+        "wrapped": 38393,
+        "sha": "b6adb6f78d1301397db51aeed964916e0e1b1e45ff31f6521d47bc7c9b353a8b",
+        "cpu_ns": 3296318,
+        "span": 1722,
+        "local": 1185,
+        "entropy": 1324
+      },
+      "open": {
+        "disk": "0edb475f49ca8c3195e899df8d673582f3b1cf0ef449ea559b7bc57e4e5bd469",
+        "raw": 155031,
+        "packed": 115793,
+        "payload": 77692,
+        "wrapped": 38454,
+        "sha": "c069e95e79395c01be1f151e73148dd548bbad8e3dd997fa5845dcca1e86c66d",
+        "cpu_ns": 3214597,
+        "span": 2116,
+        "local": 1253,
+        "entropy": 1618
+      },
+      "merged": {
+        "disk": "4cc402e9075b9c1333266a2175635d84436239d8fc5def78c993bf6703925030",
+        "raw": 154678,
+        "packed": 115757,
+        "payload": 77348,
+        "wrapped": 38427,
+        "sha": "7afd0d7c0340ec209a1376244600a84d86a64bea47b02ca420cb6331d6113962",
+        "cpu_ns": 4263048,
+        "span": 1770,
+        "local": 1221,
+        "entropy": 1369
+      },
+      "compact": {
+        "disk": "881f5a0488d02e09eb1cf1bfcfa143dffc1fafef95cdac7d48ef269b0aebaeeb",
+        "raw": 154678,
+        "packed": 115761,
+        "payload": 77340,
+        "wrapped": 38423,
+        "sha": "8758adc98150dcc35f2f8a28db207da0ae1eec47c1f094c0ec5a7718ec8b8e01",
+        "cpu_ns": 3237389,
+        "span": 1764,
+        "local": 1221,
+        "entropy": 1367
+      },
+      "F": {
+        "disk": "1cb111e3bc313a8315748dc056a18719279341c26501c712ba7c440156de36b9",
+        "raw": 154779,
+        "packed": 115815,
+        "payload": 77440,
+        "wrapped": 38476,
+        "sha": "09e048531499bf3d65b989ff9eda049d949469a78abf1e1baf9cc63f800ef63c",
+        "cpu_ns": 3266901,
+        "span": 1864,
+        "local": 1278,
+        "entropy": 1442
+      },
+      "alloc-shared": {
+        "disk": "8a45d7104956ed77c6fd915123558e3d81de674d9c8ef971bff64cf8783f87bc",
+        "raw": 154777,
+        "packed": 115831,
+        "payload": 77448,
+        "wrapped": 38502,
+        "sha": "ef3e1909ad98b8539196d3f229b3f4faa00754bc06d6e0c8a94a4d56bab9e407",
+        "cpu_ns": 3226696,
+        "span": 1872,
+        "local": 1304,
+        "entropy": 1455
+      },
+      "joint-compact": {
+        "disk": "fdf43d5a4aa9524ff57e089f2511d42ef0c18d7e63f4479b0b158fa8f6d95585",
+        "raw": 154809,
+        "packed": 115877,
+        "payload": 77476,
+        "wrapped": 38544,
+        "sha": "0a3528cf7169ee15397609d8ac6925d656ba808524300f0e8855f29f28c73871",
+        "cpu_ns": 3165622,
+        "span": 1900,
+        "local": 1325,
+        "entropy": 1481
+      }
+    },
+    "scores": {
+      "span": {
+        "median_error": 32,
+        "max_error": 509,
+        "ranked": 171,
+        "inversions": 22,
+        "ties": 2,
+        "decisions": 627,
+        "false_fit": 2,
+        "false_reject": 66
+      },
+      "entropy": {
+        "median_error": 16,
+        "max_error": 229,
+        "ranked": 171,
+        "inversions": 21,
+        "ties": 1,
+        "decisions": 627,
+        "false_fit": 2,
+        "false_reject": 22
+      },
+      "local": {
+        "median_error": 13,
+        "max_error": 26,
+        "ranked": 171,
+        "inversions": 10,
+        "ties": 1,
+        "decisions": 627,
+        "false_fit": 2,
+        "false_reject": 5
+      },
+      "raw": {
+        "median_error": 31,
+        "max_error": 509,
+        "ranked": 171,
+        "inversions": 20,
+        "ties": 6,
+        "decisions": 627,
+        "false_fit": 2,
+        "false_reject": 69
+      }
+    },
+    "median_ns": 3300574.0
+  },
+  "W112_s2-loop": {
+    "rows": {
+      "base": {
+        "disk": "7a902787f6e4be102dea05f8bae0918970324f58b02b45fae818704624775263",
+        "raw": 156507,
+        "packed": 135416,
+        "payload": 50180,
+        "wrapped": 29089,
+        "sha": "2c30d0700b0a43ab999c527a48e490694fe3bb094d9870d97539bb150c6aac10",
+        "cpu_ns": 2223615,
+        "span": 1726,
+        "local": 1176,
+        "entropy": 1329
+      },
+      "alloc": {
+        "disk": "690592fd1e1b9ea66fe8364ba765f97891a372ec61cd629f8621a9083fc063ec",
+        "raw": 156671,
+        "packed": 135529,
+        "payload": 50332,
+        "wrapped": 29190,
+        "sha": "1044e78c698fd32c77514c4b477ca69e64dc4d3d0984fa3761de1f9448b01164",
+        "cpu_ns": 2862876,
+        "span": 1876,
+        "local": 1295,
+        "entropy": 1454
+      },
+      "repair": {
+        "disk": "a9ada13d9457d80eb74c20a46da0ff48d934f5fcc809114a64b6b8ddc664c2d1",
+        "raw": 156638,
+        "packed": 135520,
+        "payload": 50316,
+        "wrapped": 29198,
+        "sha": "e61521640abb183ebca49aadd01e64f6718aeea5daef5b63a857dd9c3c9736ce",
+        "cpu_ns": 2226715,
+        "span": 1862,
+        "local": 1288,
+        "entropy": 1445
+      },
+      "alloc-shared": {
+        "disk": "724bd6f278529805a01d665a3736a6669403ae22f76305cec7f70cae4eee2708",
+        "raw": 156669,
+        "packed": 135543,
+        "payload": 50328,
+        "wrapped": 29202,
+        "sha": "bafca0951bc1e1d7fa84616495cc05eccc0e593ef64e138b13d8dbc274bd9509",
+        "cpu_ns": 2202959,
+        "span": 1872,
+        "local": 1301,
+        "entropy": 1452
+      },
+      "joint-compact": {
+        "disk": "0147c32c70c98d8c13862f46ab9117a7e4519bfa5bf663157631d2c201522a0d",
+        "raw": 156701,
+        "packed": 135589,
+        "payload": 50356,
+        "wrapped": 29244,
+        "sha": "c44279fcff755d1ac67bc9ea727269bed95305c0b22725bc6cab6c07f9690dd8",
+        "cpu_ns": 2244654,
+        "span": 1900,
+        "local": 1323,
+        "entropy": 1479
+      },
+      "cold-opt": {
+        "disk": "7d4d0692ab54df1d50705a6f63c210d6ffa2e9a1e8a49a41e5bca0d45bb06db6",
+        "raw": 156833,
+        "packed": 135572,
+        "payload": 50500,
+        "wrapped": 29239,
+        "sha": "f7110fbf557462d7052baf404180d4db607be1dc4b08b2fd1ff224684a57ab8d",
+        "cpu_ns": 2229814,
+        "span": 2044,
+        "local": 1326,
+        "entropy": 1524
+      }
+    },
+    "scores": {
+      "span": {
+        "median_error": 32,
+        "max_error": 162,
+        "ranked": 10,
+        "inversions": 2,
+        "ties": 0,
+        "decisions": 165,
+        "false_fit": 0,
+        "false_reject": 8
+      },
+      "entropy": {
+        "median_error": 12,
+        "max_error": 39,
+        "ranked": 10,
+        "inversions": 2,
+        "ties": 0,
+        "decisions": 165,
+        "false_fit": 1,
+        "false_reject": 2
+      },
+      "local": {
+        "median_error": 6,
+        "max_error": 26,
+        "ranked": 10,
+        "inversions": 1,
+        "ties": 0,
+        "decisions": 165,
+        "false_fit": 1,
+        "false_reject": 0
+      },
+      "raw": {
+        "median_error": 35,
+        "max_error": 170,
+        "ranked": 10,
+        "inversions": 2,
+        "ties": 0,
+        "decisions": 165,
+        "false_fit": 0,
+        "false_reject": 12
+      }
+    },
+    "median_ns": 2228264.5
+  }
+}

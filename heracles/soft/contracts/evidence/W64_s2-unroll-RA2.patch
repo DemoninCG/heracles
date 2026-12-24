@@ -1,0 +1,83 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -805,6 +805,53 @@
+ #endif
+ 
+ #include "quiet.h"
++#ifdef __m68k__
++static inline __attribute__((always_inline)) uint16_t p3_umin(uint16_t x, uint16_t y)
++{ return x < y ? x : y; }
++_Static_assert(MAX_GAME_HIST == 512, "P3 history");
++static int __attribute__((noinline)) p3_again(const Board *brd)
++{
++    return is_repetition_or_fifty(brd);
++}
++static inline __attribute__((always_inline)) int p3_rep(const Board *brd)
++{
++    uint16_t h = brd->halfmove, p = brd->ply;
++    if ((((uint16_t)100) <= h)) {
++return 1;
++} else {
++if ((h < ((uint16_t)4))) {
++return 0;
++} else {
++if ((((uint16_t)511) < ((uint16_t)(p - ((uint16_t)4))))) {
++return p3_again(brd);
++} else {
++uint16_t first = ((uint16_t)(p - ((uint16_t)4)));
++    uint16_t cnt = (uint16_t)(((uint16_t)(((uint16_t)(p3_umin(p,h) - ((uint16_t)2))) >> ((uint16_t)1)))-1);
++    uint8_t found;
++    const uint16_t *v0 = &brd->hist_hash_hi[first]+0; const uint32_t *v1 = &brd->hist_hash[first]+0;
++    __asm__ volatile (
++        ".K%=next:\n\t"
++        "cmp.w (%[v0]),%[k0]\n\t"
++        "bne.s .K%=skip\n\t"
++        "cmp.l (%[v1]),%[k1]\n\t"
++        "beq.s .K%=hit\n\t"
++        ".K%=skip:\n\t"
++        "subq.l #4,%[v0]\n\t"
++        "subq.l #8,%[v1]\n\t"
++        "dbra %[cnt],.K%=next\n\t"
++        ".K%=hit:\n\t"
++        "seq %[found]"
++        : [found] "=&d"(found), [cnt] "+&d"(cnt), [v0] "+&a"(v0), [v1] "+&a"(v1)
++        : [k0] "d"(brd->hash_hi), [k1] "d"(brd->hash)
++        : "cc", "memory");
++    return !!found;
++}
++}
++}
++}
++#else
++#define p3_rep is_repetition_or_fifty
++#endif
+ /* Modes 1 and 2 are make_move_search's legal / gives-check results. */
+ Score q_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int mode)
+ {
+@@ -827,7 +874,7 @@
+         /* Preserve AB's first poll, early returns and mate clamp. The Q
+          * window starts AFTER the clamp, and Q still has its own poll. */
+         if (charge_node()) return 0;
+-        if (is_repetition_or_fifty(b) || is_insufficient_material(b)) return RC_DRAW_SCORE;
++        if (p3_rep(b) || is_insufficient_material(b)) return RC_DRAW_SCORE;
+         Score mate_lo = (Score)(-SCORE_MATE + ply);
+         Score mate_hi = (Score)(SCORE_MATE - ply - 1);
+         if (alpha < mate_lo) alpha = mate_lo;
+@@ -854,7 +901,7 @@
+     scores = g_ctx.sc_buf[ply];
+ 
+     if (q_in_chk) {
+-        if (is_repetition_or_fifty(b)) return 0;
++        if (p3_rep(b)) return 0;
+         n = movegen_all(b, moves);
+         if (n == 0) return (Score)(-SCORE_MATE + ply);
+         if (n > 1) {
+@@ -1069,7 +1116,7 @@
+     if (charge_node()) return 0;
+ 
+     if (ply > 0) {
+-        if (is_repetition_or_fifty(b) || is_insufficient_material(b)) return RC_DRAW_SCORE;
++        if (p3_rep(b) || is_insufficient_material(b)) return RC_DRAW_SCORE;
+         {
+             Score mate_lo = (Score)(-SCORE_MATE + ply);
+             Score mate_hi = (Score)(SCORE_MATE - ply - 1);

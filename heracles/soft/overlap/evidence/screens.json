@@ -1,0 +1,2497 @@
+{
+  "00": {
+    "record": {
+      "application": "d514b51f17124e017cdeb4283cedc56917cc65249e3adc2bb97518ead5f84f8a",
+      "resource_bytes": 155392,
+      "hfs_dates": [
+        "e74dd187",
+        "e74dd187",
+        "e74dd187",
+        "e74dd187",
+        "e74dd187"
+      ],
+      "disk": "392cc7877ad4dfa6dfb9fe5c638932d0c5618d16855b2958d098c8fc3ecee923",
+      "normalized": "663ed9cb5ebe6d5cd3a0b34893f05daad5a81c217518774d63866734f9292209",
+      "object": "b8682e906b7a59f6917e59a3dda64f447102b3b5824af9b3751b0eebeee78bb1",
+      "times": [
+        0.042,
+        0.047,
+        0.151
+      ]
+    },
+    "parts": {
+      "total": 155392,
+      "code": 77944,
+      "data": 60472,
+      "reloc": 1948
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "00",
+      "disk": "392cc7877ad4dfa6dfb9fe5c638932d0c5618d16855b2958d098c8fc3ecee923",
+      "reused": "a70d369be3ef0db64b50e6f090df0ca9e406076afe0e11dda3c6c4e1f26dcbbb",
+      "prices": {
+        "ordinary": 40855,
+        "late": 60346,
+        "second": 42996
+      }
+    }
+  },
+  "01": {
+    "record": {
+      "application": "5e8e1107d696b72c799f78f25ca20dedfb88b6d3ae2b56f350d98d19c7bb3464",
+      "resource_bytes": 155392,
+      "hfs_dates": [
+        "e74dd187",
+        "e74dd187",
+        "e74dd187",
+        "e74dd187",
+        "e74dd187"
+      ],
+      "disk": "dff1abaaf893ee4b449c8d6cf2970b28ba2ca03a1992a9aaa6ba4504ee7cf965",
+      "normalized": "9044bdded2a88d0a05901ee872515ae12779e24959529230e4c9da9feaff9971",
+      "object": "151f7082ef193a01fd9912ea2c092693f8a1ac0dc4a09024d5dfa44e1760dfc0",
+      "times": [
+        0.049,
+        0.039,
+        0.153
+      ]
+    },
+    "parts": {
+      "total": 155392,
+      "code": 77960,
+      "data": 60456,
+      "reloc": 1948
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "01",
+      "disk": "dff1abaaf893ee4b449c8d6cf2970b28ba2ca03a1992a9aaa6ba4504ee7cf965",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 40855,
+        "late": 60347,
+        "second": 42996
+      },
+      "wall": 5.983558903972153
+    }
+  },
+  "02": {
+    "record": {
+      "application": "87f8cec4bd19310037f9bdecc92000149c9003d4afc6775ec260e9cffeac3617",
+      "resource_bytes": 155839,
+      "hfs_dates": [
+        "e74dd187",
+        "e74dd187",
+        "e74dd187",
+        "e74dd187",
+        "e74dd187"
+      ],
+      "disk": "a3ed751b1fce635ef539a4032d95e25b9159cd1f21c5b29ebee73f1e0a9b683f",
+      "normalized": "9090343cafac6a97960860dd5380c1d4bd6c310bbd629019868ffef0fd34771b",
+      "object": "19fc95199fd886d0809798683dba375b1d906c3c4b70eb17d4bcbf67f695e797",
+      "times": [
+        0.049,
+        0.038,
+        0.145
+      ]
+    },
+    "parts": {
+      "total": 155839,
+      "code": 78392,
+      "data": 60472,
+      "reloc": 1947
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "02",
+      "disk": "a3ed751b1fce635ef539a4032d95e25b9159cd1f21c5b29ebee73f1e0a9b683f",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41475,
+        "late": 61230,
+        "second": 43474
+      },
+      "wall": 5.9933555769966915
+    }
+  },
+  "04": {
+    "record": {
+      "application": "0843fa5b0031ad910c5f41ee22bcbb8e414b24ece0659e6f4797c236e0cf3818",
+      "resource_bytes": 155424,
+      "hfs_dates": [
+        "e74dd187",
+        "e74dd187",
+        "e74dd187",
+        "e74dd187",
+        "e74dd187"
+      ],
+      "disk": "5ac537697c8b8cd02cacfa7cf238386990fbe5f41d7459c77c8e42e99e0ff0a7",
+      "normalized": "17292c5c3af02615af2bb998172d494efd40680a840e87a5029d618c39b211b0",
+      "object": "84adb3ca92ff8f04d2d1eab7c00b1791dad3c59c7a3d999e8ff75031469ff866",
+      "times": [
+        0.052,
+        0.036,
+        0.143
+      ]
+    },
+    "parts": {
+      "total": 155424,
+      "code": 77964,
+      "data": 60484,
+      "reloc": 1948
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "04",
+      "disk": "5ac537697c8b8cd02cacfa7cf238386990fbe5f41d7459c77c8e42e99e0ff0a7",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 40883,
+        "late": 60383,
+        "second": 43046
+      },
+      "wall": 5.992460334964562
+    }
+  },
+  "10": {
+    "record": {
+      "application": "6ed3ebf1a9a7d1f38487426ec69cdd6e974af42b13120f0a1428aa5151776d97",
+      "resource_bytes": 155459,
+      "hfs_dates": [
+        "e74dd187",
+        "e74dd187",
+        "e74dd187",
+        "e74dd187",
+        "e74dd187"
+      ],
+      "disk": "1b6c8bb9d8cf89bf67e2c76ecbc49dbbcdf645e61c0bff75d6a2ba64317aa888",
+      "normalized": "aaa0fb0e7e1ecb3412ada36d9d7b11405bae9b4d0c86534f0cdaece30c0fe6aa",
+      "object": "648cc7b01782b00e5b4359d6f173b516355394b7a465809054ee3ce733ef752f",
+      "times": [
+        0.052,
+        0.035,
+        0.146
+      ]
+    },
+    "parts": {
+      "total": 155459,
+      "code": 78000,
+      "data": 60480,
+      "reloc": 1951
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "10",
+      "disk": "1b6c8bb9d8cf89bf67e2c76ecbc49dbbcdf645e61c0bff75d6a2ba64317aa888",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 40883,
+        "late": 60410,
+        "second": 43062
+      },
+      "wall": 5.995028655976057
+    }
+  },
+  "20": {
+    "record": {
+      "application": "59c8829de701cd8d00b89cff1728d3016bcbfd4fc073a9174147728a3cab6ee5",
+      "resource_bytes": 155839,
+      "hfs_dates": [
+        "e74dd187",
+        "e74dd187",
+        "e74dd187",
+        "e74dd187",
+        "e74dd187"
+      ],
+      "disk": "927f08a48df990b1c65c77af07c7b8487448b2582c4bc33171b3a9ddc16b43c0",
+      "normalized": "48c3080246869e472d1b4959fb64562db65bd99a60111b90e7e78417216533e1",
+      "object": "0f65ee5af32684d31939b8cfa110ae1cd230e81a57e4f82b5f75254da4e21e40",
+      "times": [
+        0.043,
+        0.045,
+        0.147
+      ]
+    },
+    "parts": {
+      "total": 155839,
+      "code": 78388,
+      "data": 60476,
+      "reloc": 1947
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "20",
+      "disk": "927f08a48df990b1c65c77af07c7b8487448b2582c4bc33171b3a9ddc16b43c0",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41215,
+        "late": 60841,
+        "second": 43274
+      },
+      "wall": 5.851108392002061
+    }
+  },
+  "40": {
+    "record": {
+      "application": "66b6e4a72f048a218e0761f58c87e4b91ab5062a217e8c6a865e71fa9b88e066",
+      "resource_bytes": 155557,
+      "hfs_dates": [
+        "e74dd188",
+        "e74dd188",
+        "e74dd188",
+        "e74dd188",
+        "e74dd188"
+      ],
+      "disk": "37ee8564b4e1f9e08d9e8aea150e7f7f578dfdac66eec28ef4710d266ba720d6",
+      "normalized": "959895863542ef1ee4342681cdf7010b56f0799472c355aaaaca61be9d2cf974",
+      "object": "53dea478c3ed5ab13878a856847cb15e0fbe12d58693a289d50088e6c1dbb357",
+      "times": [
+        0.045,
+        0.042,
+        0.148
+      ]
+    },
+    "parts": {
+      "total": 155557,
+      "code": 78116,
+      "data": 60460,
+      "reloc": 1953
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "40",
+      "disk": "37ee8564b4e1f9e08d9e8aea150e7f7f578dfdac66eec28ef4710d266ba720d6",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41226,
+        "late": 60919,
+        "second": 43407
+      },
+      "wall": 5.587164977972861
+    }
+  },
+  "05": {
+    "record": {
+      "application": "e6f991122db98251c7f5156a9212ce7a296b9482ef0b776ba20772c3e0cf2d13",
+      "resource_bytes": 155424,
+      "hfs_dates": [
+        "e74dd188",
+        "e74dd188",
+        "e74dd188",
+        "e74dd188",
+        "e74dd188"
+      ],
+      "disk": "e2dd167fd4634d85d43865f31bdafabb9bd55dd813390d28501144e55dfcdd27",
+      "normalized": "6f9aaf3dcca22e5b92b0051a1e679c4c5696d815d6971b5306ba42914d9ce5cb",
+      "object": "56da3fa7a2d8cb1fe01d7eddd53f5e26bc6b91c0668525e2de18324e3336ebe2",
+      "times": [
+        0.05,
+        0.038,
+        0.15
+      ]
+    },
+    "parts": {
+      "total": 155424,
+      "code": 77976,
+      "data": 60472,
+      "reloc": 1948
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "05",
+      "disk": "e2dd167fd4634d85d43865f31bdafabb9bd55dd813390d28501144e55dfcdd27",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 40883,
+        "late": 60383,
+        "second": 43046
+      },
+      "wall": 4.446393509977497
+    }
+  },
+  "11": {
+    "record": {
+      "application": "604107af6ae66b41f79ec299f3c445c87c26cdb6ff250f416a6fe2cc97a64552",
+      "resource_bytes": 155460,
+      "hfs_dates": [
+        "e74dd188",
+        "e74dd188",
+        "e74dd188",
+        "e74dd188",
+        "e74dd188"
+      ],
+      "disk": "6796b2fbd9e189385acb186dd3494c60cef8928a29ebeeabc9ce6cb4bbe4f2b6",
+      "normalized": "e08633348eb900324a31c1262ea43761bf36ec86ddb6140bf31d19c5ed087df7",
+      "object": "8ac0fc84ea01df117e0d55622530e2a8212df545f229883c824a6956d0254a60",
+      "times": [
+        0.047,
+        0.041,
+        0.149
+      ]
+    },
+    "parts": {
+      "total": 155460,
+      "code": 78020,
+      "data": 60460,
+      "reloc": 1952
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "11",
+      "disk": "6796b2fbd9e189385acb186dd3494c60cef8928a29ebeeabc9ce6cb4bbe4f2b6",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 40883,
+        "late": 60411,
+        "second": 43062
+      },
+      "wall": 4.34825656900648
+    }
+  },
+  "12": {
+    "record": {
+      "application": "c58344903b8cc9b7e92532ea87d2e0af5df8fef7625bc183b2edc56b31cc74bf",
+      "resource_bytes": 155906,
+      "hfs_dates": [
+        "e74dd188",
+        "e74dd188",
+        "e74dd188",
+        "e74dd188",
+        "e74dd188"
+      ],
+      "disk": "a0afbfe2489109b505880f02dec2bb442792c79e5aeb5af44faa72973ee3a05e",
+      "normalized": "7e212ab793e5866d6b884c2379759276c9c2570b97552ac0d8c98a98c377b3e9",
+      "object": "38de027d6a7cb01becb8ec5ae941ab86e82b1f59bc53e37321e1c14d66cf8ee8",
+      "times": [
+        0.047,
+        0.039,
+        0.143
+      ]
+    },
+    "parts": {
+      "total": 155906,
+      "code": 78456,
+      "data": 60472,
+      "reloc": 1950
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "12",
+      "disk": "a0afbfe2489109b505880f02dec2bb442792c79e5aeb5af44faa72973ee3a05e",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41502,
+        "late": 61293,
+        "second": 43538
+      },
+      "wall": 4.3160984789719805
+    }
+  },
+  "14": {
+    "record": {
+      "application": "87efae0aa09fb8fb1e82b7ff2aaf7c138d3864325b26fd01d0b8ce6a5bb22a2f",
+      "resource_bytes": 155493,
+      "hfs_dates": [
+        "e74dd188",
+        "e74dd188",
+        "e74dd188",
+        "e74dd188",
+        "e74dd188"
+      ],
+      "disk": "dd2f873b128b04ca29313aa55ac9bfe918d06728972877cfb1dcae69270f80e3",
+      "normalized": "07c827d44da890b6e51e6c9a39e1f2fa4dfc2c2e87652988ee0184f8b511181d",
+      "object": "6eb19db1883fad289636926af8275f4bcd802002ca6f65abe809d54a23351441",
+      "times": [
+        0.047,
+        0.04,
+        0.148
+      ]
+    },
+    "parts": {
+      "total": 155493,
+      "code": 78052,
+      "data": 60460,
+      "reloc": 1953
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "14",
+      "disk": "dd2f873b128b04ca29313aa55ac9bfe918d06728972877cfb1dcae69270f80e3",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 40910,
+        "late": 60446,
+        "second": 43110
+      },
+      "wall": 5.985210540005937
+    }
+  },
+  "15": {
+    "record": {
+      "application": "ee5228fee2f32a50bbaf7577668a0a7da2a7202ca84a5acfed91d42a61a85d7a",
+      "resource_bytes": 155525,
+      "hfs_dates": [
+        "e74dd188",
+        "e74dd188",
+        "e74dd188",
+        "e74dd188",
+        "e74dd188"
+      ],
+      "disk": "544a60690d7cd01e6550c6079c3879dab8874c2674b5fd00b76d60a0cbede23f",
+      "normalized": "6ff1517c9a92ce9b0fc05292686fe6ea55718064e2ae3d76a8a29d2968a65d3a",
+      "object": "0f0515f18ae5c4904c6834822d5f03d527c8d63cc441d99031d7735ae4d37383",
+      "times": [
+        0.04,
+        0.048,
+        0.142
+      ]
+    },
+    "parts": {
+      "total": 155525,
+      "code": 78064,
+      "data": 60480,
+      "reloc": 1953
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "15",
+      "disk": "544a60690d7cd01e6550c6079c3879dab8874c2674b5fd00b76d60a0cbede23f",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 40910,
+        "late": 60446,
+        "second": 43110
+      },
+      "wall": 6.051053058996331
+    }
+  },
+  "22": {
+    "record": {
+      "application": "d7d8af91d61df4e7f1ead64f064b1549f1b0201b291238e329fa4470b4174fef",
+      "resource_bytes": 155715,
+      "hfs_dates": [
+        "e74dd189",
+        "e74dd189",
+        "e74dd189",
+        "e74dd189",
+        "e74dd189"
+      ],
+      "disk": "9282ee183a9e5d2c3252bc0199e6950bf3b360f6cf4c27005b4e51d036889da5",
+      "normalized": "38b5d9c3395a788197c42b19db5f8fa33ed14f7ba712b49e0b9664589f12678a",
+      "object": "40ee86bac3ad19c73f3e1a2fedc21255864b4233763ab4c90b079d4585940612",
+      "times": [
+        0.046,
+        0.042,
+        0.145
+      ]
+    },
+    "parts": {
+      "total": 155715,
+      "code": 78252,
+      "data": 60484,
+      "reloc": 1951
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "22",
+      "disk": "9282ee183a9e5d2c3252bc0199e6950bf3b360f6cf4c27005b4e51d036889da5",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41362,
+        "late": 61154,
+        "second": 43424
+      },
+      "wall": 6.024713132996112
+    }
+  },
+  "30": {
+    "record": {
+      "application": "ba6372e59c55c023ac2acf4593379a30ffe6fecfbdd9c19d6dfdf67148dede5f",
+      "resource_bytes": 155906,
+      "hfs_dates": [
+        "e74dd189",
+        "e74dd189",
+        "e74dd189",
+        "e74dd189",
+        "e74dd189"
+      ],
+      "disk": "e809c3ba0ac8342272c3b242dc05b15fb4fefb6e53405d9c3ee7f3b6665baebf",
+      "normalized": "86d9248d792ac77ca70bf0382485e03cc0988cdc964e2910181e1ec6f81a48d1",
+      "object": "a8f3b899c530d5f5a5ae335c86ca5f313be860a0b7d07a7e0dfa4ca244e8d09e",
+      "times": [
+        0.044,
+        0.044,
+        0.145
+      ]
+    },
+    "parts": {
+      "total": 155906,
+      "code": 78452,
+      "data": 60476,
+      "reloc": 1950
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "30",
+      "disk": "e809c3ba0ac8342272c3b242dc05b15fb4fefb6e53405d9c3ee7f3b6665baebf",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41243,
+        "late": 60904,
+        "second": 43338
+      },
+      "wall": 5.977888177963905
+    }
+  },
+  "32": {
+    "record": {
+      "application": "1a291a86f1b9cd656c8d79bc977949beb11046ceb03b8fbce89726afd15a8668",
+      "resource_bytes": 155814,
+      "hfs_dates": [
+        "e74dd189",
+        "e74dd189",
+        "e74dd189",
+        "e74dd189",
+        "e74dd189"
+      ],
+      "disk": "7370788cc6572a9d43be97761cf0a1b0b18e1e6f32fd3ab7ea879fde334f2bba",
+      "normalized": "3bd100c0f2960f2257ffdff12f276d1e212df026e36b9ac8a19f307ee13913b2",
+      "object": "2e4373b8c9f24a58f237f1631b5672e47742cad519bd2be33ef2067aa6f8e54d",
+      "times": [
+        0.04,
+        0.049,
+        0.148
+      ]
+    },
+    "parts": {
+      "total": 155814,
+      "code": 78364,
+      "data": 60468,
+      "reloc": 1954
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "32",
+      "disk": "7370788cc6572a9d43be97761cf0a1b0b18e1e6f32fd3ab7ea879fde334f2bba",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41391,
+        "late": 61219,
+        "second": 43489
+      },
+      "wall": 6.036841986991931
+    }
+  },
+  "41": {
+    "record": {
+      "application": "d58ffd628d9255d22ae0b056a66a1c84cd2151b6ba7bb5ce035041c4447ed021",
+      "resource_bytes": 155589,
+      "hfs_dates": [
+        "e74dd189",
+        "e74dd189",
+        "e74dd189",
+        "e74dd189",
+        "e74dd189"
+      ],
+      "disk": "14d8fc31b3b9bd6fb0b9ed63d856639d9186264598a275377c12c7687a35894f",
+      "normalized": "33d52dd48a3d7f4734f8f73dc5090e39777cb4e24bc58555cb6d3a16b8bff007",
+      "object": "29a3b144f1d0dba79762ceb34a1df1f6ffa087bacb85d87edc6fde4a7469a171",
+      "times": [
+        0.048,
+        0.04,
+        0.145
+      ]
+    },
+    "parts": {
+      "total": 155589,
+      "code": 78124,
+      "data": 60484,
+      "reloc": 1953
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "41",
+      "disk": "14d8fc31b3b9bd6fb0b9ed63d856639d9186264598a275377c12c7687a35894f",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41226,
+        "late": 60919,
+        "second": 43408
+      },
+      "wall": 6.002830974990502
+    }
+  },
+  "42": {
+    "record": {
+      "application": "46b6132bde855d78cdf20bca73bb566faa54ae1659b6db957d11a19a0d677d5a",
+      "resource_bytes": 155724,
+      "hfs_dates": [
+        "e74dd189",
+        "e74dd189",
+        "e74dd189",
+        "e74dd189",
+        "e74dd189"
+      ],
+      "disk": "1a1f10ccee71d130d8887387483557cd019bfd9ce526c3886f34fa9e015eeb54",
+      "normalized": "4bb244d9ee1435eff68f8bc823e8e918d2ec9a654c74f8a91b53f3140d316791",
+      "object": "ad9c6c378cf0ebcf89347375a4bfad07d44a23ad01893f8bbd3f01944a810e73",
+      "times": [
+        0.042,
+        0.047,
+        0.15
+      ]
+    },
+    "parts": {
+      "total": 155724,
+      "code": 78272,
+      "data": 60464,
+      "reloc": 1960
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "42",
+      "disk": "1a1f10ccee71d130d8887387483557cd019bfd9ce526c3886f34fa9e015eeb54",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41577,
+        "late": 61442,
+        "second": 43686
+      },
+      "wall": 6.085397221031599
+    }
+  },
+  "44": {
+    "record": {
+      "application": "0554e680a0074d055b08d00c9510b9d83a7c806f4b9c8c02632323eac603999d",
+      "resource_bytes": 155589,
+      "hfs_dates": [
+        "e74dd189",
+        "e74dd189",
+        "e74dd189",
+        "e74dd189",
+        "e74dd189"
+      ],
+      "disk": "0fe855868aa6e7c2ab9811eb936cac69ad4e502650f030d0f437362c46c3477d",
+      "normalized": "078361cb5a929af366ca765fa8a72d0d9c17c3017eac7a4482fd5ede20948ac7",
+      "object": "7a58ffa4050961b3a21083dbbefb3e033cbf3f462cbce87d2a721f50da202d41",
+      "times": [
+        0.048,
+        0.041,
+        0.151
+      ]
+    },
+    "parts": {
+      "total": 155589,
+      "code": 78132,
+      "data": 60476,
+      "reloc": 1953
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "44",
+      "disk": "0fe855868aa6e7c2ab9811eb936cac69ad4e502650f030d0f437362c46c3477d",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41256,
+        "late": 60955,
+        "second": 43455
+      },
+      "wall": 6.556366287986748
+    }
+  },
+  "45": {
+    "record": {
+      "application": "57f3f49fba2cc12cf7771e81a8338131fdd7615a3dec33529fb9e1368bb722f1",
+      "resource_bytes": 155428,
+      "hfs_dates": [
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a"
+      ],
+      "disk": "5deb4ad1a9a7f2e7b7264f2233d96772407b7036ee9be0add1c4648351840237",
+      "normalized": "bdd99e0a63bcea10782ce6cec7b26ec4095445052ff9173912850b4ebcfcf3db",
+      "object": "5610566f8a54cd24529da2f552f16117a88d51776682f6e1b32d1b28a7c6273a",
+      "times": [
+        0.05,
+        0.036,
+        0.137
+      ]
+    },
+    "parts": {
+      "total": 155428,
+      "code": 77988,
+      "data": 60460,
+      "reloc": 1952
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "45",
+      "disk": "5deb4ad1a9a7f2e7b7264f2233d96772407b7036ee9be0add1c4648351840237",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41170,
+        "late": 60812,
+        "second": 43328
+      },
+      "wall": 6.574454808025621
+    }
+  },
+  "50": {
+    "record": {
+      "application": "dd91bb70f86a0578c381739d1f433295df3c80f36c2b97f9addbd7adcd1ecbc3",
+      "resource_bytes": 155624,
+      "hfs_dates": [
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a"
+      ],
+      "disk": "a50daa22b542960004a120adb2375a0ca32ea0dc44592042165882be36e93f20",
+      "normalized": "909ed72818495b845f8b45deec4b66ce80c1019cb7e7c6a7dd63decca5e246bc",
+      "object": "463ed1292e0c44de62e7c3d0f3937f33d32e17a83c387d35f910957e2337862d",
+      "times": [
+        0.048,
+        0.039,
+        0.142
+      ]
+    },
+    "parts": {
+      "total": 155624,
+      "code": 78180,
+      "data": 60460,
+      "reloc": 1956
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "50",
+      "disk": "a50daa22b542960004a120adb2375a0ca32ea0dc44592042165882be36e93f20",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41254,
+        "late": 60983,
+        "second": 43472
+      },
+      "wall": 6.005002798978239
+    }
+  },
+  "51": {
+    "record": {
+      "application": "8eb181d40a3dfe32eab2bfd6fc8497f241790015cf99afd99b4895479c112034",
+      "resource_bytes": 155657,
+      "hfs_dates": [
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a"
+      ],
+      "disk": "2e71920d5bea4608af23ed8774f2d6c7325d10bf772144bd40494dfcd6510d91",
+      "normalized": "544068ffc39b7ebd49050c0f4419050dee0d94a04f337067ea4d9119d085a624",
+      "object": "d98188f5e893945903b548cdf44839c2d2537778eaefb0640df0ff9d12d3a678",
+      "times": [
+        0.043,
+        0.044,
+        0.147
+      ]
+    },
+    "parts": {
+      "total": 155657,
+      "code": 78200,
+      "data": 60472,
+      "reloc": 1957
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "51",
+      "disk": "2e71920d5bea4608af23ed8774f2d6c7325d10bf772144bd40494dfcd6510d91",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41249,
+        "late": 60975,
+        "second": 43465
+      },
+      "wall": 6.014368683972862
+    }
+  },
+  "52": {
+    "record": {
+      "application": "7de4217c3ef433f8558ff15e9af2cb6805925ebc96fe7ce7fc694da8462fa10b",
+      "resource_bytes": 155791,
+      "hfs_dates": [
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a"
+      ],
+      "disk": "1b0358d35276fcb8249227f4d4e00e0418f67cb5bffd51d3d09c496db828a06f",
+      "normalized": "d4339a61df41ec9b6e3a7ef72cc7da122ae7a8bc8704bbff7f51a660e835e350",
+      "object": "9ce619a582f9ee9c7497be60d3bb0d15419b5bca160b704e804e3f75bfb29561",
+      "times": [
+        0.048,
+        0.04,
+        0.15
+      ]
+    },
+    "parts": {
+      "total": 155791,
+      "code": 78328,
+      "data": 60472,
+      "reloc": 1963
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "52",
+      "disk": "1b0358d35276fcb8249227f4d4e00e0418f67cb5bffd51d3d09c496db828a06f",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41604,
+        "late": 61507,
+        "second": 43751
+      },
+      "wall": 6.075451502983924
+    }
+  },
+  "54": {
+    "record": {
+      "application": "5b0435f188005663f7ed1fd9380880b96e039a5dec52b78fd87db1775bd32dc0",
+      "resource_bytes": 155690,
+      "hfs_dates": [
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a"
+      ],
+      "disk": "3660b4e2692874a2059c963cd53312d84fa5d71d24a787fb3f047b45efda4ec8",
+      "normalized": "373affdbd5385c6598173cfcbf338163b84e762ead2216a1446cd6139127c213",
+      "object": "43542d4eae63acfb818ab7fb84ef18dcdd6450624cf504cbe38dba78cb7a04c2",
+      "times": [
+        0.043,
+        0.045,
+        0.148
+      ]
+    },
+    "parts": {
+      "total": 155690,
+      "code": 78220,
+      "data": 60484,
+      "reloc": 1958
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "54",
+      "disk": "3660b4e2692874a2059c963cd53312d84fa5d71d24a787fb3f047b45efda4ec8",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41293,
+        "late": 61037,
+        "second": 43526
+      },
+      "wall": 6.049344571016263
+    }
+  },
+  "55": {
+    "record": {
+      "application": "93df3c5360956a14291af8e23e24ddc9db710dd315dcccc5a9b2826493b9ec0a",
+      "resource_bytes": 155529,
+      "hfs_dates": [
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a",
+        "e74dd18a"
+      ],
+      "disk": "5594bbc6660cf7328108d13aeca27647f2dce4804afc3806c36ee28806c492c2",
+      "normalized": "820001a2fa4d811ea71b24fd102d3dcd301495e3dde0d80b8a8c9c0524481aca",
+      "object": "deca47df58b90a9c203df526d22029032df7dc9437a98320e351a2f91e5d55dd",
+      "times": [
+        0.048,
+        0.04,
+        0.152
+      ]
+    },
+    "parts": {
+      "total": 155529,
+      "code": 78068,
+      "data": 60476,
+      "reloc": 1957
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "55",
+      "disk": "5594bbc6660cf7328108d13aeca27647f2dce4804afc3806c36ee28806c492c2",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41200,
+        "late": 60886,
+        "second": 43392
+      },
+      "wall": 5.977972198976204
+    }
+  },
+  "60": {
+    "record": {
+      "application": "30ec073935c9fb2f2bbd392ad88c6c754eb4e754f1ae0cc736b691123a17abfb",
+      "resource_bytes": 155897,
+      "hfs_dates": [
+        "e74dd18b",
+        "e74dd18b",
+        "e74dd18b",
+        "e74dd18b",
+        "e74dd18b"
+      ],
+      "disk": "35861760e007ad7b1ce71a2018a45e122f3d4c1e5171859f0457c8b2ebd999cf",
+      "normalized": "316a85a4b24d3dc9c5578bceeedd62f5c526bdd47e424b46d0ba30b4bb0f3b15",
+      "object": "c40c4dd45b29911c5c8c87f2768a2a73f5ad8a4992554be48edffba11966bd76",
+      "times": [
+        0.049,
+        0.038,
+        0.147
+      ]
+    },
+    "parts": {
+      "total": 155897,
+      "code": 78472,
+      "data": 60456,
+      "reloc": 1941
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "60",
+      "disk": "35861760e007ad7b1ce71a2018a45e122f3d4c1e5171859f0457c8b2ebd999cf",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41945,
+        "late": 61857,
+        "second": 43941
+      },
+      "wall": 6.05746174097294
+    }
+  },
+  "62": {
+    "record": {
+      "application": "bcdf6d8146a28901e08228b0f4a30535941e0b29d8d41d409f90a7a55b812965",
+      "resource_bytes": 155844,
+      "hfs_dates": [
+        "e74dd18b",
+        "e74dd18b",
+        "e74dd18b",
+        "e74dd18b",
+        "e74dd18b"
+      ],
+      "disk": "ec603320d650841df5930a9ca51595618bed3113d76f8865539ebd5843ce4f88",
+      "normalized": "93b4c086270497609d713c38c187e32dac393505a0eee73ab5181d0f95498595",
+      "object": "13697876e12f3474f8fef2a672c4ccd70b015f861940795dd835188f4e4ce74c",
+      "times": [
+        0.041,
+        0.046,
+        0.146
+      ]
+    },
+    "parts": {
+      "total": 155844,
+      "code": 78404,
+      "data": 60460,
+      "reloc": 1952
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "62",
+      "disk": "ec603320d650841df5930a9ca51595618bed3113d76f8865539ebd5843ce4f88",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 42143,
+        "late": 62249,
+        "second": 44150
+      },
+      "wall": 5.690049886004999
+    }
+  },
+  "70": {
+    "record": {
+      "application": "3bf35293eebe8151dfefa735471b6fdac5b1f2ffc483f1a24852eb43e5b8b4e5",
+      "resource_bytes": 155964,
+      "hfs_dates": [
+        "e74dd18b",
+        "e74dd18b",
+        "e74dd18b",
+        "e74dd18b",
+        "e74dd18b"
+      ],
+      "disk": "32fdd0c3801c8e75349b9d4bb68c9d6aea9245d0d4e781840c2daa0c8d3ef24a",
+      "normalized": "11f441a7a7195adfc513bf5b72410dd49d3cf417607e9deb3c8798b0570939eb",
+      "object": "83a26c32f531fcd028816aa4356c47f56ff4e2073c737667d8a0ad60b295e6d9",
+      "times": [
+        0.046,
+        0.041,
+        0.144
+      ]
+    },
+    "parts": {
+      "total": 155964,
+      "code": 78532,
+      "data": 60460,
+      "reloc": 1944
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "70",
+      "disk": "32fdd0c3801c8e75349b9d4bb68c9d6aea9245d0d4e781840c2daa0c8d3ef24a",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41973,
+        "late": 61920,
+        "second": 44004
+      },
+      "wall": 4.995289532002062
+    }
+  },
+  "72": {
+    "record": {
+      "application": "692c4d1a6d782966cd7ab2d9e7dc8c2f022be7e2f729ce5fd345f59f29ac5730",
+      "resource_bytes": 155885,
+      "hfs_dates": [
+        "e74dd18b",
+        "e74dd18b",
+        "e74dd18b",
+        "e74dd18b",
+        "e74dd18b"
+      ],
+      "disk": "ce6ae98b7db88a97fdfb5c88195cf9ab232fb2f74c50abb8b9762bef69ec5c49",
+      "normalized": "6d3bde671cf51ff6f483ff03f628e870e0c8cd2ffa0a72232f4b4b64c412718b",
+      "object": "01855e7c8642371e6e1df1b0cdb2e6c3dacd2d898e78c9413bc127320035ae12",
+      "times": [
+        0.05,
+        0.034,
+        0.144
+      ]
+    },
+    "parts": {
+      "total": 155885,
+      "code": 78428,
+      "data": 60468,
+      "reloc": 1961
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "72",
+      "disk": "ce6ae98b7db88a97fdfb5c88195cf9ab232fb2f74c50abb8b9762bef69ec5c49",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41630,
+        "late": 61554,
+        "second": 43781
+      },
+      "wall": 4.66206769697601
+    }
+  },
+  "03": {
+    "record": {
+      "application": "07ab40edc2d392e00b393e6b6ef08dad0153cd6a0737cce81e96649cd9e79cd9",
+      "resource_bytes": 155839,
+      "hfs_dates": [
+        "e74dd339",
+        "e74dd339",
+        "e74dd339",
+        "e74dd339",
+        "e74dd339"
+      ],
+      "disk": "378d4700412468318c3f393cc712dbb0a8b8f5bdf3cf075dcf556c9fb237a34c",
+      "normalized": "91533d1d6c4f7c1e47234e6c476af27c6de28e44bb47632509cacbd661dcc8f6",
+      "object": "2ca738de9ef6af7c2832a3ca74bdd84f59deb1f0ee68ce8ff2787e072605dceb",
+      "times": [
+        0.052,
+        0.039,
+        0.156
+      ]
+    },
+    "parts": {
+      "total": 155839,
+      "code": 78408,
+      "data": 60456,
+      "reloc": 1947
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "03",
+      "disk": "378d4700412468318c3f393cc712dbb0a8b8f5bdf3cf075dcf556c9fb237a34c",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41475,
+        "late": 61230,
+        "second": 43475
+      },
+      "wall": 5.952269344008528
+    }
+  },
+  "06": {
+    "record": {
+      "application": "db3e06569eefa5a5194cd48c28ef08c533a570ec27107dd3201c0193ed83a431",
+      "resource_bytes": 155871,
+      "hfs_dates": [
+        "e74dd339",
+        "e74dd339",
+        "e74dd339",
+        "e74dd339",
+        "e74dd339"
+      ],
+      "disk": "b7426ad5490c7a7fe3f1ebb70ba7e911d1c1b947e593da754eeb1a2160e93cad",
+      "normalized": "3a83743b36ba9df1a6156a9639a0e9aa4038e90a7fbd325b036f81b5907b9b01",
+      "object": "a3a3f000923011b592aa0c9728c3aef7c32836cc521500be0f597d1787f94fd9",
+      "times": [
+        0.041,
+        0.047,
+        0.148
+      ]
+    },
+    "parts": {
+      "total": 155871,
+      "code": 78412,
+      "data": 60484,
+      "reloc": 1947
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "06",
+      "disk": "b7426ad5490c7a7fe3f1ebb70ba7e911d1c1b947e593da754eeb1a2160e93cad",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41502,
+        "late": 61265,
+        "second": 43523
+      },
+      "wall": 6.001990668999497
+    }
+  },
+  "07": {
+    "record": {
+      "application": "5ee9671db17465da32f7faf76f3a88c3ad835d02f46d84e8def2ef21ea8442a1",
+      "resource_bytes": 155871,
+      "hfs_dates": [
+        "e74dd339",
+        "e74dd339",
+        "e74dd339",
+        "e74dd339",
+        "e74dd339"
+      ],
+      "disk": "6c4f4ac89aa9de3c4694c1f74c2f7fc372f776e004c5b6b8798b1efdbedcf7d9",
+      "normalized": "6b30ce81905a46ca837ec3efa48e4104d41f18d3c3bae8862427a6095d8593a6",
+      "object": "3228363483c81d9761de2677485908d9b9e85a56dfc101c849023e833971e8e9",
+      "times": [
+        0.044,
+        0.044,
+        0.146
+      ]
+    },
+    "parts": {
+      "total": 155871,
+      "code": 78424,
+      "data": 60472,
+      "reloc": 1947
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "07",
+      "disk": "6c4f4ac89aa9de3c4694c1f74c2f7fc372f776e004c5b6b8798b1efdbedcf7d9",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41502,
+        "late": 61266,
+        "second": 43523
+      },
+      "wall": 5.973976754990872
+    }
+  },
+  "13": {
+    "record": {
+      "application": "5064a2ebd95ddb6407f171791d8241a720a593beaff6f85aa540f3898e93c8d0",
+      "resource_bytes": 155907,
+      "hfs_dates": [
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd339",
+        "e74dd339",
+        "e74dd33a"
+      ],
+      "disk": "e0f0eccfb096e596e638b9e0a519c902c8ff032c0445657a6192f2e0b6f61d53",
+      "normalized": "5b14035e1401f8e34b4bbfebb7434a196bffecb4cbe353d469f812c157b263e6",
+      "object": "4fdaba6edc9eecce01f27d32007ac8430662e053f6889dcb5426d76fae172e37",
+      "times": [
+        0.043,
+        0.045,
+        0.161
+      ]
+    },
+    "parts": {
+      "total": 155907,
+      "code": 78472,
+      "data": 60456,
+      "reloc": 1951
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "13",
+      "disk": "e0f0eccfb096e596e638b9e0a519c902c8ff032c0445657a6192f2e0b6f61d53",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41502,
+        "late": 61295,
+        "second": 43538
+      },
+      "wall": 6.05853624001611
+    }
+  },
+  "16": {
+    "record": {
+      "application": "ef69f3143bc458a95e348b44a70e11ac74c8792efacbfc474eff801316818239",
+      "resource_bytes": 155940,
+      "hfs_dates": [
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a"
+      ],
+      "disk": "192d5edc16045192268f7042df381847ad0433a438e3b63552bd5dfc4e5ceb9d",
+      "normalized": "e35b09b2d30e36d8b46c4e683ca31c6e559c1bf18537d8b64fdd969be073db8a",
+      "object": "db77bc26c8edfc647e3500f748ede90a024d0121a1ee9db8fa434c4f66e01834",
+      "times": [
+        0.048,
+        0.041,
+        0.147
+      ]
+    },
+    "parts": {
+      "total": 155940,
+      "code": 78504,
+      "data": 60456,
+      "reloc": 1952
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "16",
+      "disk": "192d5edc16045192268f7042df381847ad0433a438e3b63552bd5dfc4e5ceb9d",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41529,
+        "late": 61329,
+        "second": 43586
+      },
+      "wall": 5.992168084019795
+    }
+  },
+  "17": {
+    "record": {
+      "application": "bdaa19fe31c2a7a0a0c11b306aff56e0a234474478a872bfbcc6f4f88352c569",
+      "resource_bytes": 155972,
+      "hfs_dates": [
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a"
+      ],
+      "disk": "f06e294fdb28c64f878a6bddb08782508727916c33e2c7f8fd8b8fff33d480e8",
+      "normalized": "dde8887e54cf9a90adcfbbeb8ad4243969f0a3ae20138fe48347f1cd82670a40",
+      "object": "b321c77df48021bd4fa71fa8a6ffea93eac1f27bfc2ddf067137afe323144b91",
+      "times": [
+        0.047,
+        0.042,
+        0.148
+      ]
+    },
+    "parts": {
+      "total": 155972,
+      "code": 78516,
+      "data": 60476,
+      "reloc": 1952
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "17",
+      "disk": "f06e294fdb28c64f878a6bddb08782508727916c33e2c7f8fd8b8fff33d480e8",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41530,
+        "late": 61329,
+        "second": 43586
+      },
+      "wall": 5.964398688985966
+    }
+  },
+  "21": {
+    "record": {
+      "application": "aadc027cda1924384d25b804b0e7ed841abb5b15ae11963401de3ccfe19b4c42",
+      "resource_bytes": 155839,
+      "hfs_dates": [
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a"
+      ],
+      "disk": "47c36deeb5491dac83538afe09822b1e54c8c0433f150f3cea5600936349a661",
+      "normalized": "8b7d67836f63108bba596051f51381d2ea3b66c7ec67f040d6384fd7d9167158",
+      "object": "1129a316b44f90ed127b71a1a5583d08778b1e7fa27f811095014bc505e2532f",
+      "times": [
+        0.053,
+        0.034,
+        0.148
+      ]
+    },
+    "parts": {
+      "total": 155839,
+      "code": 78408,
+      "data": 60456,
+      "reloc": 1947
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "21",
+      "disk": "47c36deeb5491dac83538afe09822b1e54c8c0433f150f3cea5600936349a661",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41216,
+        "late": 60841,
+        "second": 43277
+      },
+      "wall": 5.968188625003677
+    }
+  },
+  "23": {
+    "record": {
+      "application": "2702d8d20ed608e91849d8b3cf8812dc4178bf70a30ff0b6d5cb2a1fd892bc4c",
+      "resource_bytes": 155715,
+      "hfs_dates": [
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a"
+      ],
+      "disk": "10cef72d00252095e6fa7d7f0805badaadb8d10166d4c1d3ce3e44b6f5f17f14",
+      "normalized": "6e727f75b830d8533eeab9ead0a0ef6cc2791d03401f6acc1347464c41414535",
+      "object": "35cf861b80093dd63c8fc6569e16914c5f4c412878a4749dc1e4db83af728009",
+      "times": [
+        0.04,
+        0.045,
+        0.137
+      ]
+    },
+    "parts": {
+      "total": 155715,
+      "code": 78272,
+      "data": 60464,
+      "reloc": 1951
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "23",
+      "disk": "10cef72d00252095e6fa7d7f0805badaadb8d10166d4c1d3ce3e44b6f5f17f14",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41362,
+        "late": 61154,
+        "second": 43424
+      },
+      "wall": 5.921199889038689
+    }
+  },
+  "24": {
+    "record": {
+      "application": "fd963cecbff406fe2db0fcc1a04c6bde156a916c0bab9809a8112e4102de0952",
+      "resource_bytes": 155839,
+      "hfs_dates": [
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a"
+      ],
+      "disk": "50265a571b7942c6576171c91fa4c53c2d8f487e74b4eca847d0b841224122de",
+      "normalized": "41513788ef1a92f5f0597af41bd0682855db53c8b074153b1dafc42bf8a6543a",
+      "object": "83b36df9f331d60e693db5f6ef2799959fedd2804be8c1ea0390aa830b8ab568",
+      "times": [
+        0.05,
+        0.037,
+        0.142
+      ]
+    },
+    "parts": {
+      "total": 155839,
+      "code": 78408,
+      "data": 60456,
+      "reloc": 1947
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "24",
+      "disk": "50265a571b7942c6576171c91fa4c53c2d8f487e74b4eca847d0b841224122de",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41245,
+        "late": 60875,
+        "second": 43325
+      },
+      "wall": 5.690207621024456
+    }
+  },
+  "25": {
+    "record": {
+      "application": "a3a2514024e81e8c22daac1970c6f6c1d188b1056bb23394e528f705dfa5c860",
+      "resource_bytes": 155871,
+      "hfs_dates": [
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a",
+        "e74dd33a"
+      ],
+      "disk": "7d672b6d90f6c1cd5c33727c6dd9f9da31d214c7ae63f5709a75379e3113d080",
+      "normalized": "08d909c3024f3be580b2f58e8d415b555ecb12795fe9403a7e448a2ab4ae2358",
+      "object": "c0165dde3519d4e4f496205d2fe5ad041db2e65b025b3e4ef7c1f574d35b9536",
+      "times": [
+        0.049,
+        0.039,
+        0.153
+      ]
+    },
+    "parts": {
+      "total": 155871,
+      "code": 78420,
+      "data": 60476,
+      "reloc": 1947
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "25",
+      "disk": "7d672b6d90f6c1cd5c33727c6dd9f9da31d214c7ae63f5709a75379e3113d080",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41245,
+        "late": 60877,
+        "second": 43325
+      },
+      "wall": 4.945475326036103
+    }
+  },
+  "26": {
+    "record": {
+      "application": "b039e0b9e9e5559e612d08537456eac0600c2a3b9960814e5f7e36d3e6024def",
+      "resource_bytes": 155715,
+      "hfs_dates": [
+        "e74dd33b",
+        "e74dd33b",
+        "e74dd33b",
+        "e74dd33b",
+        "e74dd33b"
+      ],
+      "disk": "3c447d4cf41024071e7d5a3234e9ea2b0d108739bdc542bb7cb421e82b39d227",
+      "normalized": "41a161720bdc9908520679d578155d3cd5f8e51a21d25409861f354b0d6dc791",
+      "object": "85cabc79b6b7e1ff64744ec7cab50a4053a704f927bd2600303c651dbbf7cc4f",
+      "times": [
+        0.045,
+        0.043,
+        0.149
+      ]
+    },
+    "parts": {
+      "total": 155715,
+      "code": 78272,
+      "data": 60464,
+      "reloc": 1951
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "26",
+      "disk": "3c447d4cf41024071e7d5a3234e9ea2b0d108739bdc542bb7cb421e82b39d227",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41391,
+        "late": 61189,
+        "second": 43474
+      },
+      "wall": 5.986189910967369
+    }
+  },
+  "27": {
+    "record": {
+      "application": "b16dc8d3582d48d36cc6d3956ac7fa9acdfe89b56f59f6dd0964fa002ad54530",
+      "resource_bytes": 155747,
+      "hfs_dates": [
+        "e74dd33b",
+        "e74dd33b",
+        "e74dd33b",
+        "e74dd33b",
+        "e74dd33b"
+      ],
+      "disk": "e1ba16518444b4535c06a610ddd6335bcd5bff37fc75466d2316fcc1b0fbb25d",
+      "normalized": "4a9119b982b4a7490f9c3709d594a3eeae9a7e5729c7d01a5149c583136c5883",
+      "object": "efb1b06a9aae6b06a7458d6edeba4c35022e6d2d53f2c373ea679f761e6208a8",
+      "times": [
+        0.043,
+        0.045,
+        0.147
+      ]
+    },
+    "parts": {
+      "total": 155747,
+      "code": 78284,
+      "data": 60484,
+      "reloc": 1951
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "27",
+      "disk": "e1ba16518444b4535c06a610ddd6335bcd5bff37fc75466d2316fcc1b0fbb25d",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41391,
+        "late": 61189,
+        "second": 43474
+      },
+      "wall": 5.980631493031979
+    }
+  },
+  "31": {
+    "record": {
+      "application": "49e1e5f2b525a9b6474064d6cf0839d6a5a257d9bd89eff4c9872b76f61da3a7",
+      "resource_bytes": 155907,
+      "hfs_dates": [
+        "e74dd33b",
+        "e74dd33b",
+        "e74dd33b",
+        "e74dd33b",
+        "e74dd33b"
+      ],
+      "disk": "1b041fa3a0c491e341468a2e5f11a7a2417dea55abfc1ee85a3f94687aecbc2d",
+      "normalized": "3e64ca2ee78eaa29753b31ec20b9ab789ed516213180e89f9646132d8ae226f1",
+      "object": "6ede43280b47aacfae7eb998285b405e96e30428b5557d7b5d6b7b15bdfce98d",
+      "times": [
+        0.049,
+        0.038,
+        0.191
+      ]
+    },
+    "parts": {
+      "total": 155907,
+      "code": 78472,
+      "data": 60456,
+      "reloc": 1951
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "31",
+      "disk": "1b041fa3a0c491e341468a2e5f11a7a2417dea55abfc1ee85a3f94687aecbc2d",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41244,
+        "late": 60904,
+        "second": 43339
+      },
+      "wall": 5.982846129976679
+    }
+  },
+  "33": {
+    "record": {
+      "application": "8287ddaeb042e1833d2cbe3f0c27be4eff509ee92b65bf4df4b2fc693ac96b41",
+      "resource_bytes": 155847,
+      "hfs_dates": [
+        "e74dd33b",
+        "e74dd33b",
+        "e74dd33b",
+        "e74dd33b",
+        "e74dd33b"
+      ],
+      "disk": "3747225115b021a33644c0f23f929cb41270c74a83c067a90778375b131c0683",
+      "normalized": "d634ba54fe43519ed671859376eb7e9f7618d7569a5274cc3e87b69271eaab21",
+      "object": "d0dbfa2e0e82fa6eea622613a30ffa18eaf4b3ba7cc019d85057355a4316d224",
+      "times": [
+        0.041,
+        0.047,
+        0.147
+      ]
+    },
+    "parts": {
+      "total": 155847,
+      "code": 78384,
+      "data": 60480,
+      "reloc": 1955
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "33",
+      "disk": "3747225115b021a33644c0f23f929cb41270c74a83c067a90778375b131c0683",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41391,
+        "late": 61219,
+        "second": 43489
+      },
+      "wall": 6.006241146998946
+    }
+  },
+  "34": {
+    "record": {
+      "application": "2ba6ca4f165b4317c3007251ee3522407c1644606b98124538f4f3e79009efb0",
+      "resource_bytes": 155940,
+      "hfs_dates": [
+        "e74dd33b",
+        "e74dd33b",
+        "e74dd33b",
+        "e74dd33b",
+        "e74dd33b"
+      ],
+      "disk": "ecef8de49160ea59f8630a6043544fe8204b3428acf96f98e9ac3cf2abc94138",
+      "normalized": "89ed701cf8c380f63ce05299edbc6db7559fa722fef2205a3929b69f1c3aa13a",
+      "object": "67e056b8d0761a8548bba385d700e4646f76a3d1c5a2ff31558da7d7f1566e8a",
+      "times": [
+        0.042,
+        0.047,
+        0.203
+      ]
+    },
+    "parts": {
+      "total": 155940,
+      "code": 78504,
+      "data": 60456,
+      "reloc": 1952
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "34",
+      "disk": "ecef8de49160ea59f8630a6043544fe8204b3428acf96f98e9ac3cf2abc94138",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41272,
+        "late": 60938,
+        "second": 43387
+      },
+      "wall": 5.9926130510284565
+    }
+  },
+  "35": {
+    "record": {
+      "application": "c122b07f6da1e35c85a9ba7aeec33bc2b6534ba1fcf7e180fdff54235bf9eca9",
+      "resource_bytes": 155972,
+      "hfs_dates": [
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c"
+      ],
+      "disk": "0d62aff04f1ececace6e2342eec1911a30ae752e551b557840daba325d526680",
+      "normalized": "8aadb5197925a81e8405e02309891406324cd315e805d858245e9a77f10fcbbb",
+      "object": "ebf5b1bc6f3d2d518c89d90eba42be4d7dc8d05abdf8b21de1fd8f1e234e46f8",
+      "times": [
+        0.046,
+        0.041,
+        0.142
+      ]
+    },
+    "parts": {
+      "total": 155972,
+      "code": 78516,
+      "data": 60476,
+      "reloc": 1952
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "35",
+      "disk": "0d62aff04f1ececace6e2342eec1911a30ae752e551b557840daba325d526680",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41272,
+        "late": 60938,
+        "second": 43387
+      },
+      "wall": 6.023564123024698
+    }
+  },
+  "36": {
+    "record": {
+      "application": "6164d26918127fdef1bcff831e8ab1f8e5f8c09a3410b3c18100e68acac679f9",
+      "resource_bytes": 155880,
+      "hfs_dates": [
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c"
+      ],
+      "disk": "9b731f8c6765af346d59639651fbbb23a469d288999eec89a7456535f10cdadb",
+      "normalized": "e1dd5617190cc363a441aafbba7bf0de42683ebdf0c49611b7022834523cf08f",
+      "object": "d0e60044b023ce2f4145c49c837886f49e4e5f3c9733e71b334db38ef1cea744",
+      "times": [
+        0.045,
+        0.044,
+        0.149
+      ]
+    },
+    "parts": {
+      "total": 155880,
+      "code": 78416,
+      "data": 60480,
+      "reloc": 1956
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "36",
+      "disk": "9b731f8c6765af346d59639651fbbb23a469d288999eec89a7456535f10cdadb",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41418,
+        "late": 61252,
+        "second": 43536
+      },
+      "wall": 6.0019868279923685
+    }
+  },
+  "37": {
+    "record": {
+      "application": "e07b011f266e9bc2b4061f8bff5dcf81605d3353926605cea910fd12987dd10a",
+      "resource_bytes": 155880,
+      "hfs_dates": [
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c"
+      ],
+      "disk": "0829eb0b6b545d3b2a51f5e822d2fe31bbe79ebcfbd3d91b307e918e52a61fed",
+      "normalized": "4fed7ee4e131e4d612ba8525639e350e6fa7fcbb8d334394dd96fc11903085d8",
+      "object": "d50c68925d7aae3c9f1710de1ae70ebbcbc732aa7e8908c0c691be631dc9761e",
+      "times": [
+        0.044,
+        0.046,
+        0.184
+      ]
+    },
+    "parts": {
+      "total": 155880,
+      "code": 78428,
+      "data": 60468,
+      "reloc": 1956
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "37",
+      "disk": "0829eb0b6b545d3b2a51f5e822d2fe31bbe79ebcfbd3d91b307e918e52a61fed",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41418,
+        "late": 61252,
+        "second": 43536
+      },
+      "wall": 5.987427730986383
+    }
+  },
+  "43": {
+    "record": {
+      "application": "7d1498b7969fb7d31d0397fa299530a7595e6bd51e579cd736091c7816dbef65",
+      "resource_bytes": 155724,
+      "hfs_dates": [
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c"
+      ],
+      "disk": "ec08ccd5338fd838fd1134d702e187a7653114ba47c5324cdd4751186cf337e8",
+      "normalized": "29a289c049666a06b0db4f3fe99d8c6020db5c3092301daa285af7aaa89dad77",
+      "object": "0c8595c351a56a9144d7038f4392f8ebf6c923388f847856134d6ca81255e3f6",
+      "times": [
+        0.048,
+        0.039,
+        0.159
+      ]
+    },
+    "parts": {
+      "total": 155724,
+      "code": 78280,
+      "data": 60456,
+      "reloc": 1960
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "43",
+      "disk": "ec08ccd5338fd838fd1134d702e187a7653114ba47c5324cdd4751186cf337e8",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41577,
+        "late": 61442,
+        "second": 43687
+      },
+      "wall": 6.070280403015204
+    }
+  },
+  "46": {
+    "record": {
+      "application": "28de1bc0d07d429967853a221f8af4cae319321c5146d3dcd4e738e7c5a48f87",
+      "resource_bytes": 155756,
+      "hfs_dates": [
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c"
+      ],
+      "disk": "7114310e93c01f7d6addbd974894def1e17a9aafdd4ebfe0a772328869850cfe",
+      "normalized": "719837c7aa9ad32278f2dea08a8d053e9ee854877edf94f893428900af15a66e",
+      "object": "a3ccc8b96df902bd5d6b1c40066da3ff8c89e179e63f7a83fd46765962df90f9",
+      "times": [
+        0.043,
+        0.045,
+        0.148
+      ]
+    },
+    "parts": {
+      "total": 155756,
+      "code": 78288,
+      "data": 60480,
+      "reloc": 1960
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "46",
+      "disk": "7114310e93c01f7d6addbd974894def1e17a9aafdd4ebfe0a772328869850cfe",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41604,
+        "late": 61477,
+        "second": 43736
+      },
+      "wall": 6.036296278994996
+    }
+  },
+  "47": {
+    "record": {
+      "application": "c8a7527b5e517078facf6bb3716c5b98fcfb462053b7af3741ce7f4d54327b2e",
+      "resource_bytes": 155595,
+      "hfs_dates": [
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c",
+        "e74dd33c"
+      ],
+      "disk": "7cf8d2c04f2bbb63e2a2c25ce424087a31dc37e87d55e8a400841d32b73d73d1",
+      "normalized": "48686ac000b3a5815ff769f954ef1e0dc097a7942f9fa017124e5d5320ba44c4",
+      "object": "ff6610228c8364200a1944fa5da88ce4967ce45ebdb40eb837d949d1ccefbc57",
+      "times": [
+        0.044,
+        0.043,
+        0.143
+      ]
+    },
+    "parts": {
+      "total": 155595,
+      "code": 78144,
+      "data": 60464,
+      "reloc": 1959
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "47",
+      "disk": "7cf8d2c04f2bbb63e2a2c25ce424087a31dc37e87d55e8a400841d32b73d73d1",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41519,
+        "late": 61334,
+        "second": 43609
+      },
+      "wall": 6.054768303991295
+    }
+  },
+  "53": {
+    "record": {
+      "application": "bc3651ad61cd6ca517444c00c4a5a228b6eb69546a68f1cb5409b5fa0d61e182",
+      "resource_bytes": 155824,
+      "hfs_dates": [
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d"
+      ],
+      "disk": "5781f721a3fcf93557b525f3461b8cf3d4279a615f238d580cfb5d31314d40f6",
+      "normalized": "146ac0affab4e98d51c4dc46d5150cfbfccfb7080801b4eb38d40622cc70001d",
+      "object": "becdd770842e3c8c02df81787ec3f7447d641884ad01c2e7883c3176621d9351",
+      "times": [
+        0.047,
+        0.041,
+        0.15
+      ]
+    },
+    "parts": {
+      "total": 155824,
+      "code": 78352,
+      "data": 60480,
+      "reloc": 1964
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "53",
+      "disk": "5781f721a3fcf93557b525f3461b8cf3d4279a615f238d580cfb5d31314d40f6",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41598,
+        "late": 61498,
+        "second": 43745
+      },
+      "wall": 6.099864866991993
+    }
+  },
+  "56": {
+    "record": {
+      "application": "6a727b06c17280a6570b12961466f29a1a61fd045ebeefe5d9cf196bb92e8226",
+      "resource_bytes": 155825,
+      "hfs_dates": [
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d"
+      ],
+      "disk": "c74a43a978acf4377d878520234bd5f7610d74abd1f07c99da36eaaeef995a3a",
+      "normalized": "7aedd9a91937b68efd3d7aae2f382ba507778553b4d0542631e8dfde9f9e294c",
+      "object": "79c7f20ef3a974ef30d70d625540983c0fac1d61febb5498817c9e9e99358ef4",
+      "times": [
+        0.047,
+        0.041,
+        0.149
+      ]
+    },
+    "parts": {
+      "total": 155825,
+      "code": 78368,
+      "data": 60464,
+      "reloc": 1965
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "56",
+      "disk": "c74a43a978acf4377d878520234bd5f7610d74abd1f07c99da36eaaeef995a3a",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41643,
+        "late": 61560,
+        "second": 43807
+      },
+      "wall": 6.031540421012323
+    }
+  },
+  "57": {
+    "record": {
+      "application": "d53763a8e6a73c99dcaeb5e62d09b40f64cd7bb7a595e808a60a62eb38f2373e",
+      "resource_bytes": 155696,
+      "hfs_dates": [
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d"
+      ],
+      "disk": "67e6c627a2999d98fa7e21c08e32e079334398f2d718826dccffde59e64f7847",
+      "normalized": "61ea7e0c3bfcb3d0f304c660010e439c3c566919266b96a0f7cabf947d168de7",
+      "object": "ee1fc7e46338b82ad23dfd2c0d63b90244e032a9eec543fe7ca6c7a7d41a9cba",
+      "times": [
+        0.042,
+        0.046,
+        0.143
+      ]
+    },
+    "parts": {
+      "total": 155696,
+      "code": 78220,
+      "data": 60484,
+      "reloc": 1964
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "57",
+      "disk": "67e6c627a2999d98fa7e21c08e32e079334398f2d718826dccffde59e64f7847",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41551,
+        "late": 61407,
+        "second": 43672
+      },
+      "wall": 6.006593920988962
+    }
+  },
+  "61": {
+    "record": {
+      "application": "b587cd9b59fe2bb1e163debada09b6bc0d72482360023cf5acb78a87ed04030f",
+      "resource_bytes": 155929,
+      "hfs_dates": [
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d"
+      ],
+      "disk": "d1dadac316f4e6146cbb51c467981b5374780938e45fa180b25fcee16329db7d",
+      "normalized": "f9e12e1a1a69c9ef5ad50af5248746a26289dbcbbbec83ecf8f716e96c6491e9",
+      "object": "8967e8b32f54bed8561d9394f5ca71d0694849107f444f63810181c1b0c48bef",
+      "times": [
+        0.048,
+        0.04,
+        0.145
+      ]
+    },
+    "parts": {
+      "total": 155929,
+      "code": 78480,
+      "data": 60480,
+      "reloc": 1941
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "61",
+      "disk": "d1dadac316f4e6146cbb51c467981b5374780938e45fa180b25fcee16329db7d",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41945,
+        "late": 61857,
+        "second": 43942
+      },
+      "wall": 6.033072277030442
+    }
+  },
+  "63": {
+    "record": {
+      "application": "c3373d80e49f89f86a8515b89603ff6ad1981e82ac5d0b141cf85c5667ff565f",
+      "resource_bytes": 155876,
+      "hfs_dates": [
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d"
+      ],
+      "disk": "32bf4c1c25bc26a048103b9b8de99a597f8715cf496e9637d3a859f1b3f1ad6a",
+      "normalized": "1a2efd284dfbd93bb0ce02c679e2b4b6956306baae38870bfbcafc3775ea2e1f",
+      "object": "0e67ce0dc201e423625ea43c118b98aa2830c065ddb1b6123a30f40988fe822b",
+      "times": [
+        0.051,
+        0.036,
+        0.144
+      ]
+    },
+    "parts": {
+      "total": 155876,
+      "code": 78412,
+      "data": 60484,
+      "reloc": 1952
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "63",
+      "disk": "32bf4c1c25bc26a048103b9b8de99a597f8715cf496e9637d3a859f1b3f1ad6a",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 42143,
+        "late": 62249,
+        "second": 44150
+      },
+      "wall": 5.474319499975536
+    }
+  },
+  "64": {
+    "record": {
+      "application": "4074b533b58fb21a5f94e85b2e64e923da1d88d4e5a026f050524d8a0f887934",
+      "resource_bytes": 155929,
+      "hfs_dates": [
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d",
+        "e74dd33d"
+      ],
+      "disk": "36d3b30c5cab3b2aecafa52688ba6856af97cccb606ace7ba580fc4c575045fd",
+      "normalized": "45513b3da1002d5bb9f4ef345b74a4d12015708d31a9b37d5736d30d54cc016a",
+      "object": "eb893a93e714e4abe2588c282c5a9b340ff62b8d025fe96e8178acab42a57c1d",
+      "times": [
+        0.045,
+        0.043,
+        0.146
+      ]
+    },
+    "parts": {
+      "total": 155929,
+      "code": 78488,
+      "data": 60472,
+      "reloc": 1941
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "64",
+      "disk": "36d3b30c5cab3b2aecafa52688ba6856af97cccb606ace7ba580fc4c575045fd",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41972,
+        "late": 61892,
+        "second": 43991
+      },
+      "wall": 5.044155296985991
+    }
+  },
+  "65": {
+    "record": {
+      "application": "8a1c6b659fb84cc4f343ba764adafdc651e57b1d02f7998f3ea4eac14f5124a0",
+      "resource_bytes": 155768,
+      "hfs_dates": [
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e"
+      ],
+      "disk": "758f9bc0dbdb41c72b1448c4576694874497202cd2ec99b2a16c0caa2d6ddfdd",
+      "normalized": "f18be408802e06f877fdcc1b0f706a6e59989f10b1893f5e7d4a084e53269ae7",
+      "object": "fbfb1581cc894c7cc35284609cc04aecd8be23cbf0b936ebd82b1f7ccabf11b6",
+      "times": [
+        0.05,
+        0.037,
+        0.145
+      ]
+    },
+    "parts": {
+      "total": 155768,
+      "code": 78344,
+      "data": 60456,
+      "reloc": 1940
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "65",
+      "disk": "758f9bc0dbdb41c72b1448c4576694874497202cd2ec99b2a16c0caa2d6ddfdd",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41888,
+        "late": 61749,
+        "second": 43862
+      },
+      "wall": 6.06138267298229
+    }
+  },
+  "66": {
+    "record": {
+      "application": "1fb8477bed816856a44d1395a34695e991b716b5c913a66834f421104338d72a",
+      "resource_bytes": 155876,
+      "hfs_dates": [
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e"
+      ],
+      "disk": "f2d51ca2d67dc84f33c5b4f9fa12add281237a954b4e7d4bfdbf5c9483c862e1",
+      "normalized": "bab24d8e257ce0a3d1065531697a9c131d6270c64f951d56f57933b8c51027fb",
+      "object": "fc81853ed6b33bd602a7da2c32073eca1c05033cb3e917696b40a35834821f3b",
+      "times": [
+        0.047,
+        0.041,
+        0.151
+      ]
+    },
+    "parts": {
+      "total": 155876,
+      "code": 78420,
+      "data": 60476,
+      "reloc": 1952
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "66",
+      "disk": "f2d51ca2d67dc84f33c5b4f9fa12add281237a954b4e7d4bfdbf5c9483c862e1",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 42173,
+        "late": 62284,
+        "second": 44198
+      },
+      "wall": 6.053241057030391
+    }
+  },
+  "67": {
+    "record": {
+      "application": "b8873e32a0c0b558b00b7a0064ed8f76bc836272b06689c570db4e147e1f9a88",
+      "resource_bytes": 155715,
+      "hfs_dates": [
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e"
+      ],
+      "disk": "759b5ee90d3bfa58849222801c4307221849de7b0baec25b38683dd5c534cb2c",
+      "normalized": "52cd19c8a7bce1a8caf1164b1894f7a210cf601dddb6771db127a3645c515032",
+      "object": "07c8728685c72c8a9ab8b39b7ede1e393677456cc22d769bed6180e3511b1007",
+      "times": [
+        0.049,
+        0.04,
+        0.148
+      ]
+    },
+    "parts": {
+      "total": 155715,
+      "code": 78276,
+      "data": 60460,
+      "reloc": 1951
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "67",
+      "disk": "759b5ee90d3bfa58849222801c4307221849de7b0baec25b38683dd5c534cb2c",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 42087,
+        "late": 62142,
+        "second": 44069
+      },
+      "wall": 6.027060021995567
+    }
+  },
+  "71": {
+    "record": {
+      "application": "e4599fb787aea5695d014949166ddf453778d5c00f05e43e9c1442a3f5a985e4",
+      "resource_bytes": 155997,
+      "hfs_dates": [
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e"
+      ],
+      "disk": "8dd201ed4b4140752cf8ced149eddc1aa9259d085449bc55b90b201378d3d231",
+      "normalized": "4bb4464b682191674c30825572994a96ea9649e9d99f23a8aaf02a634ca43f9b",
+      "object": "19e02df9de5179d559ce1189693584c48ecb2784d04352d0fb23f086c5984a55",
+      "times": [
+        0.048,
+        0.04,
+        0.147
+      ]
+    },
+    "parts": {
+      "total": 155997,
+      "code": 78556,
+      "data": 60468,
+      "reloc": 1945
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "71",
+      "disk": "8dd201ed4b4140752cf8ced149eddc1aa9259d085449bc55b90b201378d3d231",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41967,
+        "late": 61911,
+        "second": 44001
+      },
+      "wall": 6.05066219199216
+    }
+  },
+  "73": {
+    "record": {
+      "application": "3eb355789ce923e55c118e8472237cb480536e87af0aff515f351d63d69b2e44",
+      "resource_bytes": 155918,
+      "hfs_dates": [
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e"
+      ],
+      "disk": "22bf0c6e3ea95efe0c370b7c90501e22d0f9291260229fb55f9a1c0c127f6bd9",
+      "normalized": "ca0ed6f3200045b9adde4fe36aaffd3cf0f2497fd2944625a120b0e4a98de850",
+      "object": "ca875c325dfc5a8e8ee013a78b9b9280116705506ac80226df51ab34a946d87b",
+      "times": [
+        0.044,
+        0.044,
+        0.143
+      ]
+    },
+    "parts": {
+      "total": 155918,
+      "code": 78448,
+      "data": 60480,
+      "reloc": 1962
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "73",
+      "disk": "22bf0c6e3ea95efe0c370b7c90501e22d0f9291260229fb55f9a1c0c127f6bd9",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41624,
+        "late": 61544,
+        "second": 43776
+      },
+      "wall": 6.030046558997128
+    }
+  },
+  "74": {
+    "record": {
+      "application": "c2b1619123e2d6f6768ce211f965b49d8a2b52187ccec2d717e37299cf9dce01",
+      "resource_bytes": 156030,
+      "hfs_dates": [
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e",
+        "e74dd33e"
+      ],
+      "disk": "d5a724e7402f8f027276f979404d1c9d8f91e6e6e5ff14e44dc411c469a73b52",
+      "normalized": "06988d1237a9c33d8b27279de10b28bb1919c9392e835c459d97ab2936484441",
+      "object": "0ab7629ccddd1afc469f298d42070cab01ffd984aec02ed1da2d2b6b09007f7f",
+      "times": [
+        0.049,
+        0.039,
+        0.145
+      ]
+    },
+    "parts": {
+      "total": 156030,
+      "code": 78572,
+      "data": 60484,
+      "reloc": 1946
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "74",
+      "disk": "d5a724e7402f8f027276f979404d1c9d8f91e6e6e5ff14e44dc411c469a73b52",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 42011,
+        "late": 61974,
+        "second": 44062
+      },
+      "wall": 6.787995088030584
+    }
+  },
+  "75": {
+    "record": {
+      "application": "cf4738cf425141b9e38fa2fa0df2b16fd27c9265ef8ed3f30e505103175e4a18",
+      "resource_bytes": 155869,
+      "hfs_dates": [
+        "e74dd33f",
+        "e74dd33f",
+        "e74dd33f",
+        "e74dd33f",
+        "e74dd33f"
+      ],
+      "disk": "26aeb56db43d461a79d61d585fe8ae64242371c0fbaa3ce2a3c3298b0eb555de",
+      "normalized": "d2300fc8de34d9d5819debab2d3c96240b808b259d06d3d238cf02523b5abdc4",
+      "object": "c9e7a816373730ffbd8e7d3a3f37efac0ebaba3263d1b2ee3f60e11edc36e9fe",
+      "times": [
+        0.043,
+        0.045,
+        0.151
+      ]
+    },
+    "parts": {
+      "total": 155869,
+      "code": 78424,
+      "data": 60472,
+      "reloc": 1945
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "75",
+      "disk": "26aeb56db43d461a79d61d585fe8ae64242371c0fbaa3ce2a3c3298b0eb555de",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41918,
+        "late": 61821,
+        "second": 43926
+      },
+      "wall": 6.414663087984081
+    }
+  },
+  "76": {
+    "record": {
+      "application": "a2da51e7ad0931bfd83c518caa642506489f5bab3b5f9d6ddddec667280e34aa",
+      "resource_bytes": 155919,
+      "hfs_dates": [
+        "e74dd33f",
+        "e74dd33f",
+        "e74dd33f",
+        "e74dd33f",
+        "e74dd33f"
+      ],
+      "disk": "238c4c30b74b3578c3e6aaf3532d8e96dda28df823dae8b1636ca799c5ed9074",
+      "normalized": "763901cf534b1dd347474865094c573230a1b7437a5aa16b33af88112e4091fd",
+      "object": "7eb9f780ce002b5c208872355a60a7d631b34495fc1d125681ed164715ff4eca",
+      "times": [
+        0.047,
+        0.042,
+        0.152
+      ]
+    },
+    "parts": {
+      "total": 155919,
+      "code": 78468,
+      "data": 60460,
+      "reloc": 1963
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "76",
+      "disk": "238c4c30b74b3578c3e6aaf3532d8e96dda28df823dae8b1636ca799c5ed9074",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41670,
+        "late": 61607,
+        "second": 43838
+      },
+      "wall": 6.0222489180159755
+    }
+  },
+  "77": {
+    "record": {
+      "application": "deddefa72e8a402fc1714f6bd973ed4d92d304566a734312cf385c806a1d1be1",
+      "resource_bytes": 155790,
+      "hfs_dates": [
+        "e74dd33f",
+        "e74dd33f",
+        "e74dd33f",
+        "e74dd33f",
+        "e74dd33f"
+      ],
+      "disk": "36553fc9659081a73bb4d46efab9a5bfe071c1a0fb3c49c3fedf2bbe8ac8c8c8",
+      "normalized": "02630535fb1eb7f23d3a576bde8aa9d7de7817dd7df5e561e801731234ca4e8a",
+      "object": "73f6ba9b4507d8158f28d9e92529234022e4e3713bc3e95f5b8b363a085e1313",
+      "times": [
+        0.045,
+        0.043,
+        0.145
+      ]
+    },
+    "parts": {
+      "total": 155790,
+      "code": 78316,
+      "data": 60484,
+      "reloc": 1962
+    },
+    "panel": {
+      "protocol": "3252da330895048d7990470c7647fe13b18d85540fb35253564ae4074e753451",
+      "key": "77",
+      "disk": "36553fc9659081a73bb4d46efab9a5bfe071c1a0fb3c49c3fedf2bbe8ac8c8c8",
+      "tt": 2097152,
+      "prices": {
+        "ordinary": 41576,
+        "late": 61453,
+        "second": 43702
+      },
+      "wall": 6.044569336983841
+    }
+  }
+}

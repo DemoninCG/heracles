@@ -1,0 +1,2623 @@
+{
+  "links": {
+    "calls": {
+      "q_entry/p8_regs_see_ge": 3,
+      "q_entry/p8_regs_make_move_search": 4,
+      "q_entry/p8_regs_unmake_move": 4,
+      "ab_entry/p8_regs_see_ge": 3,
+      "ab_entry/p8_regs_make_move_search": 1,
+      "ab_entry/p8_regs_unmake_move": 1,
+      "search_go/p8_regs_unmake_move": 1
+    },
+    "body": {
+      "ab_entry": {
+        "size": 10034,
+        "code": "94e5788402c42dba5e6199b289dd5a2f893a11910e3815cd614e8ad724b254fb",
+        "refs": [
+          [
+            46,
+            "pulse_phase"
+          ],
+          [
+            238,
+            ".bss",
+            "g_ctx",
+            49850
+          ],
+          [
+            290,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            302,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            312,
+            "g_tt"
+          ],
+          [
+            334,
+            "g_mask"
+          ],
+          [
+            412,
+            "eval_position"
+          ],
+          [
+            426,
+            ".bss",
+            "correction",
+            0
+          ],
+          [
+            834,
+            "SQ64_TBL"
+          ],
+          [
+            912,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            922,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            954,
+            ".code00002",
+            "ab_entry",
+            1730
+          ],
+          [
+            1040,
+            "pulse_phase"
+          ],
+          [
+            1048,
+            ".bss",
+            "g_ctx",
+            36
+          ],
+          [
+            1058,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            1290,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            1300,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            1332,
+            ".code00002",
+            "ab_entry",
+            1730
+          ],
+          [
+            1626,
+            ".data",
+            "LAZY_PAD",
+            0
+          ],
+          [
+            1750,
+            "n1_gen"
+          ],
+          [
+            1764,
+            ".code00002",
+            "ab_entry",
+            1770
+          ],
+          [
+            1932,
+            "p8_regs_see_ge"
+          ],
+          [
+            2056,
+            ".data",
+            "LMP_IMP",
+            0
+          ],
+          [
+            2074,
+            ".data",
+            "FUT_MARGIN",
+            0
+          ],
+          [
+            2320,
+            "movegen_quiet"
+          ],
+          [
+            2460,
+            ".code00002",
+            "ab_entry",
+            2466
+          ],
+          [
+            2654,
+            "is_pseudo_legal"
+          ],
+          [
+            2672,
+            ".code00002",
+            "ab_entry",
+            1976
+          ],
+          [
+            2778,
+            ".bss",
+            "g_ctx",
+            36
+          ],
+          [
+            2786,
+            "pulse_phase"
+          ],
+          [
+            2810,
+            "p8_regs_make_move_search"
+          ],
+          [
+            2856,
+            "SQ64_TBL"
+          ],
+          [
+            2870,
+            ".bss",
+            "correction",
+            0
+          ],
+          [
+            2964,
+            ".bss",
+            "LMR_TBL",
+            0
+          ],
+          [
+            3054,
+            "SQ64_TBL"
+          ],
+          [
+            3206,
+            "via_gate"
+          ],
+          [
+            3230,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            3246,
+            "p8_regs_unmake_move"
+          ],
+          [
+            3252,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            3302,
+            ".bss",
+            "g_ctx",
+            36
+          ],
+          [
+            3310,
+            "pulse_phase"
+          ],
+          [
+            3436,
+            "movegen_quiet"
+          ],
+          [
+            3464,
+            ".code00002",
+            "ab_entry",
+            3470
+          ],
+          [
+            3642,
+            "is_pseudo_legal"
+          ],
+          [
+            3660,
+            ".code00002",
+            "ab_entry",
+            1738
+          ],
+          [
+            3726,
+            ".code00002",
+            "ab_entry",
+            2466
+          ],
+          [
+            3746,
+            ".code00002",
+            "ab_entry",
+            2466
+          ],
+          [
+            3864,
+            ".data",
+            "LMP_IMP",
+            0
+          ],
+          [
+            3884,
+            ".data",
+            "FUT_MARGIN",
+            0
+          ],
+          [
+            3944,
+            "SQ64_TBL"
+          ],
+          [
+            4002,
+            ".data",
+            "HIST_PRUNE_LIM",
+            0
+          ],
+          [
+            4018,
+            ".data",
+            "SEE_Q_MARGIN",
+            0
+          ],
+          [
+            4030,
+            "p8_regs_see_ge"
+          ],
+          [
+            4124,
+            "is_pseudo_legal"
+          ],
+          [
+            4142,
+            ".code00002",
+            "ab_entry",
+            3736
+          ],
+          [
+            4158,
+            "is_pseudo_legal"
+          ],
+          [
+            4176,
+            ".code00002",
+            "ab_entry",
+            3716
+          ],
+          [
+            4228,
+            "via_gate"
+          ],
+          [
+            4270,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            4518,
+            "via_gate"
+          ],
+          [
+            4580,
+            "via_gate"
+          ],
+          [
+            4856,
+            "via_gate"
+          ],
+          [
+            5198,
+            ".bss",
+            "g_ctx",
+            16684
+          ],
+          [
+            5254,
+            ".code00002",
+            "ab_entry",
+            3470
+          ],
+          [
+            5354,
+            ".code00002",
+            "ab_entry",
+            3470
+          ],
+          [
+            5516,
+            "__mulsi3"
+          ],
+          [
+            5566,
+            ".bss",
+            "correction",
+            0
+          ],
+          [
+            5730,
+            "imprint"
+          ],
+          [
+            5782,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            5792,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            5824,
+            ".code00002",
+            "ab_entry",
+            1730
+          ],
+          [
+            6152,
+            ".data",
+            "SEE_C_MARGIN",
+            0
+          ],
+          [
+            6164,
+            "p8_regs_see_ge"
+          ],
+          [
+            6220,
+            "q_entry"
+          ],
+          [
+            6468,
+            "eval_position"
+          ],
+          [
+            6496,
+            ".bss",
+            "LMR_TBL",
+            0
+          ],
+          [
+            6892,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            6902,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            6934,
+            ".code00002",
+            "ab_entry",
+            1730
+          ],
+          [
+            7044,
+            ".data",
+            "HIST_BONUS",
+            0
+          ],
+          [
+            7060,
+            ".bss",
+            "g_ctx",
+            44
+          ],
+          [
+            7136,
+            "SQ64_TBL"
+          ],
+          [
+            7256,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            7290,
+            "SQ64_TBL"
+          ],
+          [
+            7340,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            7410,
+            ".code00002",
+            "ab_entry",
+            2466
+          ],
+          [
+            7530,
+            "movegen_quiet"
+          ],
+          [
+            7562,
+            ".code00002",
+            "ab_entry",
+            2466
+          ],
+          [
+            7602,
+            "movegen_quiet"
+          ],
+          [
+            7830,
+            "movegen_quiet"
+          ],
+          [
+            8130,
+            ".bss",
+            "g_ctx",
+            16684
+          ],
+          [
+            8218,
+            "SQ64_TBL"
+          ],
+          [
+            8270,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            8282,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            8342,
+            ".data",
+            "HIST_BONUS",
+            0
+          ],
+          [
+            8436,
+            ".data",
+            "RFP_MARGIN",
+            0
+          ],
+          [
+            8498,
+            ".data",
+            "RAZOR_MARGIN",
+            0
+          ],
+          [
+            8542,
+            "q_entry"
+          ],
+          [
+            8552,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            8586,
+            ".data",
+            "LMP_NOIMP",
+            0
+          ],
+          [
+            8694,
+            ".data",
+            "NMP_BASE_R",
+            0
+          ],
+          [
+            8740,
+            ".bss",
+            "correction",
+            0
+          ],
+          [
+            8818,
+            "ZOB_EP"
+          ],
+          [
+            8830,
+            "ZOB_EP_HI"
+          ],
+          [
+            8856,
+            "ZOB_SIDE"
+          ],
+          [
+            8868,
+            "ZOB_SIDE_HI"
+          ],
+          [
+            8966,
+            "via_gate"
+          ],
+          [
+            9000,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            9176,
+            ".code00002",
+            "ab_entry",
+            3470
+          ],
+          [
+            9252,
+            ".data",
+            "LMP_NOIMP",
+            0
+          ],
+          [
+            9326,
+            ".data",
+            "RFP_MARGIN",
+            0
+          ],
+          [
+            9444,
+            "is_pseudo_legal"
+          ],
+          [
+            9506,
+            "ab_entry"
+          ],
+          [
+            9516,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            9828,
+            "imprint"
+          ],
+          [
+            9846,
+            ".data",
+            "HIST_PRUNE_LIM",
+            0
+          ],
+          [
+            10006,
+            "imprint"
+          ],
+          [
+            1054,
+            "jsr.pc",
+            "check_time_slow"
+          ],
+          [
+            1712,
+            "jsr.pc",
+            "p3_again"
+          ],
+          [
+            5216,
+            "jsr.pc",
+            "order_quiets"
+          ],
+          [
+            7210,
+            "jsr.pc",
+            "learn_quiets"
+          ],
+          [
+            8148,
+            "jsr.pc",
+            "order_quiets"
+          ]
+        ]
+      },
+      "q_entry": {
+        "size": 3274,
+        "code": "9e5c8e7777ad31a15f079cd9ad3d67024510d8e9267a46f7bc76d0f08ec49d1d",
+        "refs": [
+          [
+            34,
+            "pulse_phase"
+          ],
+          [
+            224,
+            "pulse_phase"
+          ],
+          [
+            242,
+            "g_tt"
+          ],
+          [
+            258,
+            "g_mask"
+          ],
+          [
+            356,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            456,
+            "movegen_all"
+          ],
+          [
+            484,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            504,
+            "SQ64_TBL"
+          ],
+          [
+            830,
+            "PIECE_VAL_MG"
+          ],
+          [
+            884,
+            "p8_regs_see_ge"
+          ],
+          [
+            908,
+            "p8_regs_make_move_search"
+          ],
+          [
+            942,
+            "q_entry"
+          ],
+          [
+            956,
+            "p8_regs_unmake_move"
+          ],
+          [
+            966,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            1060,
+            "imprint"
+          ],
+          [
+            1086,
+            "pulse_phase"
+          ],
+          [
+            1116,
+            "eval_position"
+          ],
+          [
+            1124,
+            "pulse_phase"
+          ],
+          [
+            1132,
+            ".bss",
+            "g_ctx",
+            36
+          ],
+          [
+            1142,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            1178,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            1200,
+            "pulse_phase"
+          ],
+          [
+            1208,
+            ".bss",
+            "g_ctx",
+            36
+          ],
+          [
+            1218,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            1338,
+            "g_eval_tt"
+          ],
+          [
+            1360,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            1526,
+            "eval_position"
+          ],
+          [
+            1638,
+            "movegen_tactical_q"
+          ],
+          [
+            1674,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            1860,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            1986,
+            "p8_regs_make_move_search"
+          ],
+          [
+            2022,
+            "q_entry"
+          ],
+          [
+            2036,
+            "p8_regs_unmake_move"
+          ],
+          [
+            2046,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            2106,
+            "imprint"
+          ],
+          [
+            2212,
+            "PIECE_VAL_MG"
+          ],
+          [
+            2266,
+            "p8_regs_see_ge"
+          ],
+          [
+            2288,
+            "p8_regs_make_move_search"
+          ],
+          [
+            2324,
+            "q_entry"
+          ],
+          [
+            2338,
+            "p8_regs_unmake_move"
+          ],
+          [
+            2348,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            2410,
+            "is_pseudo_legal"
+          ],
+          [
+            2486,
+            "PIECE_VAL_MG"
+          ],
+          [
+            2548,
+            "p8_regs_see_ge"
+          ],
+          [
+            2572,
+            "p8_regs_make_move_search"
+          ],
+          [
+            2622,
+            "q_entry"
+          ],
+          [
+            2636,
+            "p8_regs_unmake_move"
+          ],
+          [
+            2650,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            2766,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            2834,
+            "SQ64_TBL"
+          ],
+          [
+            2866,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            2984,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            3020,
+            "SQ64_TBL"
+          ],
+          [
+            3052,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            3140,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            3202,
+            "imprint"
+          ],
+          [
+            3252,
+            "imprint"
+          ],
+          [
+            122,
+            "jsr.pc",
+            "p3_again"
+          ],
+          [
+            1138,
+            "jsr.pc",
+            "check_time_slow"
+          ],
+          [
+            1214,
+            "jsr.pc",
+            "check_time_slow"
+          ],
+          [
+            1506,
+            "jsr.pc",
+            "p3_again"
+          ]
+        ]
+      },
+      "p3_again": {
+        "size": 178,
+        "code": "6940057cce47fcb047899f4252be429349ef9fae50d7dacb7dd8cb9462e1eac6",
+        "refs": []
+      }
+    },
+    "kernels": {
+      "unmake_move": {
+        "size": 432,
+        "refs": [],
+        "code": "bb32959a7b4d81b5eedde573a4474635d0caccbbcdd303f1c8e87966c24fec4a"
+      },
+      "make_move_search": {
+        "size": 24,
+        "refs": [],
+        "code": "4f7c9aa5bb03c509d456b485b7a18742f5eaf50ca21d952281b742a59c4f08b9"
+      },
+      "make_move_fast": {
+        "size": 1628,
+        "refs": [
+          [
+            194,
+            "ZOB_EP_HI"
+          ],
+          [
+            208,
+            "ZOB_EP"
+          ],
+          [
+            236,
+            "PCSQ_ROW"
+          ],
+          [
+            420,
+            "ZOB_EP_HI"
+          ],
+          [
+            434,
+            "ZOB_EP"
+          ],
+          [
+            454,
+            "CASTLE_MASK"
+          ],
+          [
+            484,
+            "ZOB_CASTLE_HI"
+          ],
+          [
+            506,
+            "ZOB_CASTLE"
+          ],
+          [
+            628,
+            "DELTA_ATK",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            706,
+            "DELTA_ATK",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            756,
+            "DELTA_STEP",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            780,
+            "DELTA_ATK",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            918,
+            "DELTA_ATK",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            930,
+            "PC_ATK_BIT"
+          ],
+          [
+            950,
+            "DELTA_STEP",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            1090,
+            "DELTA_ATK",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            1142,
+            "DELTA_STEP",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            1166,
+            "DELTA_ATK",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            1286,
+            "MAT_SKIP_PC"
+          ],
+          [
+            1306,
+            "PCSQ_ROW"
+          ],
+          [
+            1362,
+            "PHASE_WT"
+          ],
+          [
+            1528,
+            "make_move_promo"
+          ],
+          [
+            1606,
+            "make_move_castle"
+          ]
+        ],
+        "code": "bdb9c784d15eed00b1cedbb9b63fdb50947d15fecdd56a3088587133234eb3ad"
+      },
+      "see_ge": {
+        "size": 722,
+        "refs": [
+          [
+            74,
+            "DELTA_ATK",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            234,
+            "DELTA_STEP",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            534,
+            "DELTA_STEP",
+            "R_68K_32",
+            "80"
+          ]
+        ],
+        "code": "ccee20d900bfab14613a56d33ad9123aef4b111cde4c62f9da17e63211179014"
+      }
+    }
+  },
+  "certificates": {
+    "entry": {
+      "ab_entry": {
+        "size": 10034,
+        "code": "94e5788402c42dba5e6199b289dd5a2f893a11910e3815cd614e8ad724b254fb",
+        "refs": [
+          [
+            46,
+            "pulse_phase"
+          ],
+          [
+            238,
+            ".bss",
+            "g_ctx",
+            49850
+          ],
+          [
+            290,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            302,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            312,
+            "g_tt"
+          ],
+          [
+            334,
+            "g_mask"
+          ],
+          [
+            412,
+            "eval_position"
+          ],
+          [
+            426,
+            ".bss",
+            "correction",
+            0
+          ],
+          [
+            834,
+            "SQ64_TBL"
+          ],
+          [
+            912,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            922,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            954,
+            ".code00002",
+            "ab_entry",
+            1730
+          ],
+          [
+            1040,
+            "pulse_phase"
+          ],
+          [
+            1048,
+            ".bss",
+            "g_ctx",
+            36
+          ],
+          [
+            1058,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            1290,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            1300,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            1332,
+            ".code00002",
+            "ab_entry",
+            1730
+          ],
+          [
+            1626,
+            ".data",
+            "LAZY_PAD",
+            0
+          ],
+          [
+            1750,
+            "n1_gen"
+          ],
+          [
+            1764,
+            ".code00002",
+            "ab_entry",
+            1770
+          ],
+          [
+            1932,
+            "p8_regs_see_ge"
+          ],
+          [
+            2056,
+            ".data",
+            "LMP_IMP",
+            0
+          ],
+          [
+            2074,
+            ".data",
+            "FUT_MARGIN",
+            0
+          ],
+          [
+            2320,
+            "movegen_quiet"
+          ],
+          [
+            2460,
+            ".code00002",
+            "ab_entry",
+            2466
+          ],
+          [
+            2654,
+            "is_pseudo_legal"
+          ],
+          [
+            2672,
+            ".code00002",
+            "ab_entry",
+            1976
+          ],
+          [
+            2778,
+            ".bss",
+            "g_ctx",
+            36
+          ],
+          [
+            2786,
+            "pulse_phase"
+          ],
+          [
+            2810,
+            "p8_regs_make_move_search"
+          ],
+          [
+            2856,
+            "SQ64_TBL"
+          ],
+          [
+            2870,
+            ".bss",
+            "correction",
+            0
+          ],
+          [
+            2964,
+            ".bss",
+            "LMR_TBL",
+            0
+          ],
+          [
+            3054,
+            "SQ64_TBL"
+          ],
+          [
+            3206,
+            "via_gate"
+          ],
+          [
+            3230,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            3246,
+            "p8_regs_unmake_move"
+          ],
+          [
+            3252,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            3302,
+            ".bss",
+            "g_ctx",
+            36
+          ],
+          [
+            3310,
+            "pulse_phase"
+          ],
+          [
+            3436,
+            "movegen_quiet"
+          ],
+          [
+            3464,
+            ".code00002",
+            "ab_entry",
+            3470
+          ],
+          [
+            3642,
+            "is_pseudo_legal"
+          ],
+          [
+            3660,
+            ".code00002",
+            "ab_entry",
+            1738
+          ],
+          [
+            3726,
+            ".code00002",
+            "ab_entry",
+            2466
+          ],
+          [
+            3746,
+            ".code00002",
+            "ab_entry",
+            2466
+          ],
+          [
+            3864,
+            ".data",
+            "LMP_IMP",
+            0
+          ],
+          [
+            3884,
+            ".data",
+            "FUT_MARGIN",
+            0
+          ],
+          [
+            3944,
+            "SQ64_TBL"
+          ],
+          [
+            4002,
+            ".data",
+            "HIST_PRUNE_LIM",
+            0
+          ],
+          [
+            4018,
+            ".data",
+            "SEE_Q_MARGIN",
+            0
+          ],
+          [
+            4030,
+            "p8_regs_see_ge"
+          ],
+          [
+            4124,
+            "is_pseudo_legal"
+          ],
+          [
+            4142,
+            ".code00002",
+            "ab_entry",
+            3736
+          ],
+          [
+            4158,
+            "is_pseudo_legal"
+          ],
+          [
+            4176,
+            ".code00002",
+            "ab_entry",
+            3716
+          ],
+          [
+            4228,
+            "via_gate"
+          ],
+          [
+            4270,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            4518,
+            "via_gate"
+          ],
+          [
+            4580,
+            "via_gate"
+          ],
+          [
+            4856,
+            "via_gate"
+          ],
+          [
+            5198,
+            ".bss",
+            "g_ctx",
+            16684
+          ],
+          [
+            5254,
+            ".code00002",
+            "ab_entry",
+            3470
+          ],
+          [
+            5354,
+            ".code00002",
+            "ab_entry",
+            3470
+          ],
+          [
+            5516,
+            "__mulsi3"
+          ],
+          [
+            5566,
+            ".bss",
+            "correction",
+            0
+          ],
+          [
+            5730,
+            "imprint"
+          ],
+          [
+            5782,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            5792,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            5824,
+            ".code00002",
+            "ab_entry",
+            1730
+          ],
+          [
+            6152,
+            ".data",
+            "SEE_C_MARGIN",
+            0
+          ],
+          [
+            6164,
+            "p8_regs_see_ge"
+          ],
+          [
+            6220,
+            "q_entry"
+          ],
+          [
+            6468,
+            "eval_position"
+          ],
+          [
+            6496,
+            ".bss",
+            "LMR_TBL",
+            0
+          ],
+          [
+            6892,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            6902,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            6934,
+            ".code00002",
+            "ab_entry",
+            1730
+          ],
+          [
+            7044,
+            ".data",
+            "HIST_BONUS",
+            0
+          ],
+          [
+            7060,
+            ".bss",
+            "g_ctx",
+            44
+          ],
+          [
+            7136,
+            "SQ64_TBL"
+          ],
+          [
+            7256,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            7290,
+            "SQ64_TBL"
+          ],
+          [
+            7340,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            7410,
+            ".code00002",
+            "ab_entry",
+            2466
+          ],
+          [
+            7530,
+            "movegen_quiet"
+          ],
+          [
+            7562,
+            ".code00002",
+            "ab_entry",
+            2466
+          ],
+          [
+            7602,
+            "movegen_quiet"
+          ],
+          [
+            7830,
+            "movegen_quiet"
+          ],
+          [
+            8130,
+            ".bss",
+            "g_ctx",
+            16684
+          ],
+          [
+            8218,
+            "SQ64_TBL"
+          ],
+          [
+            8270,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            8282,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            8342,
+            ".data",
+            "HIST_BONUS",
+            0
+          ],
+          [
+            8436,
+            ".data",
+            "RFP_MARGIN",
+            0
+          ],
+          [
+            8498,
+            ".data",
+            "RAZOR_MARGIN",
+            0
+          ],
+          [
+            8542,
+            "q_entry"
+          ],
+          [
+            8552,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            8586,
+            ".data",
+            "LMP_NOIMP",
+            0
+          ],
+          [
+            8694,
+            ".data",
+            "NMP_BASE_R",
+            0
+          ],
+          [
+            8740,
+            ".bss",
+            "correction",
+            0
+          ],
+          [
+            8818,
+            "ZOB_EP"
+          ],
+          [
+            8830,
+            "ZOB_EP_HI"
+          ],
+          [
+            8856,
+            "ZOB_SIDE"
+          ],
+          [
+            8868,
+            "ZOB_SIDE_HI"
+          ],
+          [
+            8966,
+            "via_gate"
+          ],
+          [
+            9000,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            9176,
+            ".code00002",
+            "ab_entry",
+            3470
+          ],
+          [
+            9252,
+            ".data",
+            "LMP_NOIMP",
+            0
+          ],
+          [
+            9326,
+            ".data",
+            "RFP_MARGIN",
+            0
+          ],
+          [
+            9444,
+            "is_pseudo_legal"
+          ],
+          [
+            9506,
+            "ab_entry"
+          ],
+          [
+            9516,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            9828,
+            "imprint"
+          ],
+          [
+            9846,
+            ".data",
+            "HIST_PRUNE_LIM",
+            0
+          ],
+          [
+            10006,
+            "imprint"
+          ],
+          [
+            1054,
+            "jsr.pc",
+            "check_time_slow"
+          ],
+          [
+            1712,
+            "jsr.pc",
+            "p3_again"
+          ],
+          [
+            5216,
+            "jsr.pc",
+            "order_quiets"
+          ],
+          [
+            7210,
+            "jsr.pc",
+            "learn_quiets"
+          ],
+          [
+            8148,
+            "jsr.pc",
+            "order_quiets"
+          ]
+        ]
+      },
+      "q_entry": {
+        "size": 3274,
+        "code": "9e5c8e7777ad31a15f079cd9ad3d67024510d8e9267a46f7bc76d0f08ec49d1d",
+        "refs": [
+          [
+            34,
+            "pulse_phase"
+          ],
+          [
+            224,
+            "pulse_phase"
+          ],
+          [
+            242,
+            "g_tt"
+          ],
+          [
+            258,
+            "g_mask"
+          ],
+          [
+            356,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            456,
+            "movegen_all"
+          ],
+          [
+            484,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            504,
+            "SQ64_TBL"
+          ],
+          [
+            830,
+            "PIECE_VAL_MG"
+          ],
+          [
+            884,
+            "p8_regs_see_ge"
+          ],
+          [
+            908,
+            "p8_regs_make_move_search"
+          ],
+          [
+            942,
+            "q_entry"
+          ],
+          [
+            956,
+            "p8_regs_unmake_move"
+          ],
+          [
+            966,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            1060,
+            "imprint"
+          ],
+          [
+            1086,
+            "pulse_phase"
+          ],
+          [
+            1116,
+            "eval_position"
+          ],
+          [
+            1124,
+            "pulse_phase"
+          ],
+          [
+            1132,
+            ".bss",
+            "g_ctx",
+            36
+          ],
+          [
+            1142,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            1178,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            1200,
+            "pulse_phase"
+          ],
+          [
+            1208,
+            ".bss",
+            "g_ctx",
+            36
+          ],
+          [
+            1218,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            1338,
+            "g_eval_tt"
+          ],
+          [
+            1360,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            1526,
+            "eval_position"
+          ],
+          [
+            1638,
+            "movegen_tactical_q"
+          ],
+          [
+            1674,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            1860,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            1986,
+            "p8_regs_make_move_search"
+          ],
+          [
+            2022,
+            "q_entry"
+          ],
+          [
+            2036,
+            "p8_regs_unmake_move"
+          ],
+          [
+            2046,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            2106,
+            "imprint"
+          ],
+          [
+            2212,
+            "PIECE_VAL_MG"
+          ],
+          [
+            2266,
+            "p8_regs_see_ge"
+          ],
+          [
+            2288,
+            "p8_regs_make_move_search"
+          ],
+          [
+            2324,
+            "q_entry"
+          ],
+          [
+            2338,
+            "p8_regs_unmake_move"
+          ],
+          [
+            2348,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            2410,
+            "is_pseudo_legal"
+          ],
+          [
+            2486,
+            "PIECE_VAL_MG"
+          ],
+          [
+            2548,
+            "p8_regs_see_ge"
+          ],
+          [
+            2572,
+            "p8_regs_make_move_search"
+          ],
+          [
+            2622,
+            "q_entry"
+          ],
+          [
+            2636,
+            "p8_regs_unmake_move"
+          ],
+          [
+            2650,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            2766,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            2834,
+            "SQ64_TBL"
+          ],
+          [
+            2866,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            2984,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            3020,
+            "SQ64_TBL"
+          ],
+          [
+            3052,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            3140,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            3202,
+            "imprint"
+          ],
+          [
+            3252,
+            "imprint"
+          ],
+          [
+            122,
+            "jsr.pc",
+            "p3_again"
+          ],
+          [
+            1138,
+            "jsr.pc",
+            "check_time_slow"
+          ],
+          [
+            1214,
+            "jsr.pc",
+            "check_time_slow"
+          ],
+          [
+            1506,
+            "jsr.pc",
+            "p3_again"
+          ]
+        ]
+      },
+      "p3_again": {
+        "size": 178,
+        "code": "6940057cce47fcb047899f4252be429349ef9fae50d7dacb7dd8cb9462e1eac6",
+        "refs": []
+      }
+    },
+    "readers": {
+      "nnue_eval_m68k": {
+        "body": "baf9be9e35c1f615a8b12e099a6d7876e347e341c3c47d8c01d8fe4e26e23946",
+        "paths": 504,
+        "pairs": 56,
+        "advance": 28672,
+        "solver": "4.13.4",
+        "signature": {
+          "size": 4112,
+          "refs": [],
+          "code": "dfe984e201a964e831c42ae5fb00453890125beb1d4f9ae47158c3e01445f6e5"
+        },
+        "image": "48e73830206f0018246f001c226f0020266f0024363c01fc383c03f8740120186a0cb04463386f3ad6e903f860344a406a0c4840b0446e20d6f100036024b0446e10d6f100004840b0446e0cd6f100026010d6e903f860eed6e903fa6004d6f1000020186a0cb044633c6f3ed6e903fc60384a406a0e4840b0436e24d040d6f100086026b0446e12d6f100044840b0436e0ed040d6f100066010d6e903fc60ecd6e903fe6004d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb04463386f3ad6e903fc60344a406a0c4840b0446e20d6f100076024b0446e10d6f100044840b0446e0cd6f100066010d6e903fc60eed6e903fe6004d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb04463386f3ad6e903fc60344a406a0c4840b0446e20d6f100076024b0446e10d6f100044840b0446e0cd6f100066010d6e903fc60eed6e903fe6004d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb044633c6f3ed6e903fc60384a406a0e4840b0436e24d040d6f100086026b0446e12d6f100044840b0436e0ed040d6f100066010d6e903fc60ecd6e903fe6004d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb043633a6f3ed6e903fc60384a406a0c4840b0446e22d6f100076028b0436e12d040d6f100044840b0446e0cd6f100066012d6e903fc60eed6e903fe6006d040d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb043633a6f3ed6e903fc60384a406a0c4840b0446e22d6f100076028b0436e12d040d6f100044840b0446e0cd6f100066012d6e903fc60eed6e903fe6006d040d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb04463386f3ad6e903fc60344a406a0c4840b0446e20d6f100076024b0446e10d6f100044840b0446e0cd6f100066010d6e903fc60eed6e903fe6004d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb044633c6f3ed6e903fc60384a406a0e4840b0436e24d040d6f100086026b0446e12d6f100044840b0436e0ed040d6f100066010d6e903fc60ecd6e903fe6004d6f1000443e9040020186a0cb04463386f3ad6e903f860344a406a0c4840b0446e20d6f100036024b0446e10d6f100004840b0446e0cd6f100026010d6e903f860eed6e903fa6004d6f1000020186a0cb044633c6f3ed6e903fc60384a406a0e4840b0436e24d040d6f100086026b0446e12d6f100044840b0436e0ed040d6f100066010d6e903fc60ecd6e903fe6004d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb043633e6f42d6e903fc603c4a406a0e4840b0436e26d040d6f10008602ab0436e14d040d6f100044840b0436e0ed040d6f100066012d6e903fc60ecd6e903fe6006d040d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb044633c6f3ed6e903fc60384a406a0e4840b0436e24d040d6f100086026b0446e12d6f100044840b0436e0ed040d6f100066010d6e903fc60ecd6e903fe6004d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb044633c6f3ed6e903fc60384a406a0e4840b0436e24d040d6f100086026b0446e12d6f100044840b0436e0ed040d6f100066010d6e903fc60ecd6e903fe6004d6f1000443e9040020186a0cb04463386f3ad6e903f860344a406a0c4840b0446e20d6f100036024b0446e10d6f100004840b0446e0cd6f100026010d6e903f860eed6e903fa6004d6f1000020186a0cb043633a6f3ed6e903fc60384a406a0c4840b0446e22d6f100076028b0436e12d040d6f100044840b0446e0cd6f100066012d6e903fc60eed6e903fe6006d040d6f1000443e9040020186a0cb043633a6f3ed6e903f860384a406a0c4840b0446e22d6f100036028b0436e12d040d6f100004840b0446e0cd6f100026012d6e903f860eed6e903fa6006d040d6f1000020186a0cb044633c6f3ed6e903fc60384a406a0e4840b0436e24d040d6f100086026b0446e12d6f100044840b0436e0ed040d6f100066010d6e903fc60ecd6e903fe6004d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb04463386f3ad6e903fc60344a406a0c4840b0446e20d6f100076024b0446e10d6f100044840b0446e0cd6f100066010d6e903fc60eed6e903fe6004d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb044633c6f3ed6e903fc60384a406a0e4840b0436e24d040d6f100086026b0446e12d6f100044840b0436e0ed040d6f100066010d6e903fc60ecd6e903fe6004d6f1000443e9040020186a0cb04463386f3ad6e903f860344a406a0c4840b0446e20d6f100036024b0446e10d6f100004840b0446e0cd6f100026010d6e903f860eed6e903fa6004d6f1000020186a0cb04463386f3ad6e903fc60344a406a0c4840b0446e20d6f100076024b0446e10d6f100044840b0446e0cd6f100066010d6e903fc60eed6e903fe6004d6f1000443e9040020186a0cb04463386f3ad6e903f860344a406a0c4840b0446e20d6f100036024b0446e10d6f100004840b0446e0cd6f100026010d6e903f860eed6e903fa6004d6f1000020186a0cb04463386f3ad6e903fc60344a406a0c4840b0446e20d6f100076024b0446e10d6f100044840b0446e0cd6f100066010d6e903fc60eed6e903fe6004d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb044633c6f3ed6e903fc60384a406a0e4840b0436e24d040d6f100086026b0446e12d6f100044840b0436e0ed040d6f100066010d6e903fc60ecd6e903fe6004d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb04463386f3ad6e903fc60344a406a0c4840b0446e20d6f100076024b0446e10d6f100044840b0446e0cd6f100066010d6e903fc60eed6e903fe6004d6f1000443e9040020186a0cb04463386f3ad6e903f860344a406a0c4840b0446e20d6f100036024b0446e10d6f100004840b0446e0cd6f100026010d6e903f860eed6e903fa6004d6f1000020186a0cb043633a6f3ed6e903fc60384a406a0c4840b0446e22d6f100076028b0436e12d040d6f100044840b0446e0cd6f100066012d6e903fc60eed6e903fe6006d040d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb04463386f3ad6e903fc60344a406a0c4840b0446e20d6f100076024b0446e10d6f100044840b0446e0cd6f100066010d6e903fc60eed6e903fe6004d6f1000443e9040020186a0cb04463386f3ad6e903f860344a406a0c4840b0446e20d6f100036024b0446e10d6f100004840b0446e0cd6f100026010d6e903f860eed6e903fa6004d6f1000020186a0cb04463386f3ad6e903fc60344a406a0c4840b0446e20d6f100076024b0446e10d6f100044840b0446e0cd6f100066010d6e903fc60eed6e903fe6004d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb04463386f3ad6e903fc60344a406a0c4840b0446e20d6f100076024b0446e10d6f100044840b0446e0cd6f100066010d6e903fc60eed6e903fe6004d6f1000443e9040020186a0cb043633a6f3ed6e903f860384a406a0c4840b0446e22d6f100036028b0436e12d040d6f100004840b0446e0cd6f100026012d6e903f860eed6e903fa6006d040d6f1000020186a0cb044633c6f3ed6e903fc60384a406a0e4840b0436e24d040d6f100086026b0446e12d6f100044840b0436e0ed040d6f100066010d6e903fc60ecd6e903fe6004d6f1000443e9040020186a0cb04463386f3ad6e903f860344a406a0c4840b0446e20d6f100036024b0446e10d6f100004840b0446e0cd6f100026010d6e903f860eed6e903fa6004d6f1000020186a0cb044633c6f3ed6e903fc60384a406a0e4840b0436e24d040d6f100086026b0446e12d6f100044840b0436e0ed040d6f100066010d6e903fc60ecd6e903fe6004d6f1000443e9040020186a0cb044633c6f3ed6e903f860384a406a0e4840b0436e24d040d6f100046026b0446e12d6f100004840b0436e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f1000020186a0cb04463386f3ad6e903fc60344a406a0c4840b0446e20d6f100076024b0446e10d6f100044840b0446e0cd6f100066010d6e903fc60eed6e903fe6004d6f1000443e9040020186a0cb04463386f3ad6e903f860344a406a0c4840b0446e20d6f100036024b0446e10d6f100004840b0446e0cd6f100026010d6e903f860eed6e903fa6004d6f1000020186a0cb044633c6f3ed6e903fc60384a406a0e4840b0436e24d040d6f100086026b0446e12d6f100044840b0436e0ed040d6f100066010d6e903fc60ecd6e903fe6004d6f1000443e90400c14a51caf018200b4cdf0c1c4e75"
+      },
+      "n1_sync": {
+        "body": "16760b64a09b43945783f80b9b6f081e2919df31c0d8012253a26d68053977db",
+        "paths": 504,
+        "pairs": 56,
+        "advance": 28672,
+        "solver": "4.13.4",
+        "signature": {
+          "size": 4528,
+          "refs": [
+            [
+              28,
+              "NNUE_PHASE_BKT"
+            ],
+            [
+              40,
+              "g_nnue_b1"
+            ],
+            [
+              56,
+              "g_nnue_lut_bkt"
+            ],
+            [
+              98,
+              "edge_direct"
+            ]
+          ],
+          "code": "e0a3aa6d794259491a94363db8c519d0e283ede70dc534b0a5231630903929d2"
+        },
+        "image": "48e73f3e246f0030286f00347000102a01be0c4000186f02701841f90000000010300000d04041f9000000003230000048c12641d04043f9000000002271000041ecfe30396801c001c0426c01c21e2a01b4670443e97000383c01fc3a3c03f84bf9000000007200122c01c0302c01c4342c01c6610000284a07670693fc0000e000323c0800122c00e1302c00e4342c00e66100000a200b4cdf7cfc4e75b340d040d04024750000b342d442d4422c7520004cd8000f909ad09e28c06a0cb04563386f3ad6e903f860344a406a0c4840b0456e20d6f100036024b0456e10d6f100004840b0456e0cd6f100026010d6e903f860eed6e903fa6004d6f10000929ad29e28c16a0cb245633c6f3ed6e903fc60384a416a0e4841b2446e24d241d6f110086026b2456e12d6f110044841b2446e0ed241d6f110066010d6e903fc60ecd6e903fe6004d6f1100443e90400949ad49e28c26a0cb445633c6f3ed6e903f860384a426a0e4842b4446e24d442d6f120046026b4456e12d6f120004842b4446e0ed442d6f120026010d6e903f860ecd6e903fa6004d6f12000969ad69e28c36a0cb64563386f3ad6e903fc60344a436a0c4843b6456e20d6f130076024b6456e10d6f130044843b6456e0cd6f130066010d6e903fc60eed6e903fe6004d6f1300443e904004cd8000f909ad09e28c06a0cb045633c6f3ed6e903f860384a406a0e4840b0446e24d040d6f100046026b0456e12d6f100004840b0446e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f10000929ad29e28c16a0cb24563386f3ad6e903fc60344a416a0c4841b2456e20d6f110076024b2456e10d6f110044841b2456e0cd6f110066010d6e903fc60eed6e903fe6004d6f1100443e90400949ad49e28c26a0cb445633c6f3ed6e903f860384a426a0e4842b4446e24d442d6f120046026b4456e12d6f120004842b4446e0ed442d6f120026010d6e903f860ecd6e903fa6004d6f12000969ad69e28c36a0cb645633c6f3ed6e903fc60384a436a0e4843b6446e24d643d6f130086026b6456e12d6f130044843b6446e0ed643d6f130066010d6e903fc60ecd6e903fe6004d6f1300443e904004cd8000f909ad09e28c06a0cb045633c6f3ed6e903f860384a406a0e4840b0446e24d040d6f100046026b0456e12d6f100004840b0446e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f10000929ad29e28c16a0cb244633a6f3ed6e903fc60384a416a0c4841b2456e22d6f110076028b2446e12d241d6f110044841b2456e0cd6f110066012d6e903fc60eed6e903fe6006d241d6f1100443e90400949ad49e28c26a0cb445633c6f3ed6e903f860384a426a0e4842b4446e24d442d6f120046026b4456e12d6f120004842b4446e0ed442d6f120026010d6e903f860ecd6e903fa6004d6f12000969ad69e28c36a0cb644633a6f3ed6e903fc60384a436a0c4843b6456e22d6f130076028b6446e12d643d6f130044843b6456e0cd6f130066012d6e903fc60eed6e903fe6006d643d6f1300443e904004cd8000f909ad09e28c06a0cb045633c6f3ed6e903f860384a406a0e4840b0446e24d040d6f100046026b0456e12d6f100004840b0446e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f10000929ad29e28c16a0cb24563386f3ad6e903fc60344a416a0c4841b2456e20d6f110076024b2456e10d6f110044841b2456e0cd6f110066010d6e903fc60eed6e903fe6004d6f1100443e90400949ad49e28c26a0cb445633c6f3ed6e903f860384a426a0e4842b4446e24d442d6f120046026b4456e12d6f120004842b4446e0ed442d6f120026010d6e903f860ecd6e903fa6004d6f12000969ad69e28c36a0cb645633c6f3ed6e903fc60384a436a0e4843b6446e24d643d6f130086026b6456e12d6f130044843b6446e0ed643d6f130066010d6e903fc60ecd6e903fe6004d6f1300443e904004cd8000f909ad09e28c06a0cb04563386f3ad6e903f860344a406a0c4840b0456e20d6f100036024b0456e10d6f100004840b0456e0cd6f100026010d6e903f860eed6e903fa6004d6f10000929ad29e28c16a0cb245633c6f3ed6e903fc60384a416a0e4841b2446e24d241d6f110086026b2456e12d6f110044841b2446e0ed241d6f110066010d6e903fc60ecd6e903fe6004d6f1100443e90400949ad49e28c26a0cb445633c6f3ed6e903f860384a426a0e4842b4446e24d442d6f120046026b4456e12d6f120004842b4446e0ed442d6f120026010d6e903f860ecd6e903fa6004d6f12000969ad69e28c36a0cb644633e6f42d6e903fc603c4a436a0e4843b6446e26d643d6f13008602ab6446e14d643d6f130044843b6446e0ed643d6f130066012d6e903fc60ecd6e903fe6006d643d6f1300443e904004cd8000f909ad09e28c06a0cb045633c6f3ed6e903f860384a406a0e4840b0446e24d040d6f100046026b0456e12d6f100004840b0446e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f10000929ad29e28c16a0cb245633c6f3ed6e903fc60384a416a0e4841b2446e24d241d6f110086026b2456e12d6f110044841b2446e0ed241d6f110066010d6e903fc60ecd6e903fe6004d6f1100443e90400949ad49e28c26a0cb445633c6f3ed6e903f860384a426a0e4842b4446e24d442d6f120046026b4456e12d6f120004842b4446e0ed442d6f120026010d6e903f860ecd6e903fa6004d6f12000969ad69e28c36a0cb645633c6f3ed6e903fc60384a436a0e4843b6446e24d643d6f130086026b6456e12d6f130044843b6446e0ed643d6f130066010d6e903fc60ecd6e903fe6004d6f1300443e904004cd8000f909ad09e28c06a0cb04563386f3ad6e903f860344a406a0c4840b0456e20d6f100036024b0456e10d6f100004840b0456e0cd6f100026010d6e903f860eed6e903fa6004d6f10000929ad29e28c16a0cb244633a6f3ed6e903fc60384a416a0c4841b2456e22d6f110076028b2446e12d241d6f110044841b2456e0cd6f110066012d6e903fc60eed6e903fe6006d241d6f1100443e90400949ad49e28c26a0cb444633a6f3ed6e903f860384a426a0c4842b4456e22d6f120036028b4446e12d442d6f120004842b4456e0cd6f120026012d6e903f860eed6e903fa6006d442d6f12000969ad69e28c36a0cb645633c6f3ed6e903fc60384a436a0e4843b6446e24d643d6f130086026b6456e12d6f130044843b6446e0ed643d6f130066010d6e903fc60ecd6e903fe6004d6f1300443e904004cd8000f909ad09e28c06a0cb045633c6f3ed6e903f860384a406a0e4840b0446e24d040d6f100046026b0456e12d6f100004840b0446e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f10000929ad29e28c16a0cb24563386f3ad6e903fc60344a416a0c4841b2456e20d6f110076024b2456e10d6f110044841b2456e0cd6f110066010d6e903fc60eed6e903fe6004d6f1100443e90400949ad49e28c26a0cb445633c6f3ed6e903f860384a426a0e4842b4446e24d442d6f120046026b4456e12d6f120004842b4446e0ed442d6f120026010d6e903f860ecd6e903fa6004d6f12000969ad69e28c36a0cb645633c6f3ed6e903fc60384a436a0e4843b6446e24d643d6f130086026b6456e12d6f130044843b6446e0ed643d6f130066010d6e903fc60ecd6e903fe6004d6f1300443e904004cd8000f909ad09e28c06a0cb04563386f3ad6e903f860344a406a0c4840b0456e20d6f100036024b0456e10d6f100004840b0456e0cd6f100026010d6e903f860eed6e903fa6004d6f10000929ad29e28c16a0cb24563386f3ad6e903fc60344a416a0c4841b2456e20d6f110076024b2456e10d6f110044841b2456e0cd6f110066010d6e903fc60eed6e903fe6004d6f1100443e90400949ad49e28c26a0cb44563386f3ad6e903f860344a426a0c4842b4456e20d6f120036024b4456e10d6f120004842b4456e0cd6f120026010d6e903f860eed6e903fa6004d6f12000969ad69e28c36a0cb64563386f3ad6e903fc60344a436a0c4843b6456e20d6f130076024b6456e10d6f130044843b6456e0cd6f130066010d6e903fc60eed6e903fe6004d6f1300443e904004cd8000f909ad09e28c06a0cb045633c6f3ed6e903f860384a406a0e4840b0446e24d040d6f100046026b0456e12d6f100004840b0446e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f10000929ad29e28c16a0cb245633c6f3ed6e903fc60384a416a0e4841b2446e24d241d6f110086026b2456e12d6f110044841b2446e0ed241d6f110066010d6e903fc60ecd6e903fe6004d6f1100443e90400949ad49e28c26a0cb445633c6f3ed6e903f860384a426a0e4842b4446e24d442d6f120046026b4456e12d6f120004842b4446e0ed442d6f120026010d6e903f860ecd6e903fa6004d6f12000969ad69e28c36a0cb64563386f3ad6e903fc60344a436a0c4843b6456e20d6f130076024b6456e10d6f130044843b6456e0cd6f130066010d6e903fc60eed6e903fe6004d6f1300443e904004cd8000f909ad09e28c06a0cb04563386f3ad6e903f860344a406a0c4840b0456e20d6f100036024b0456e10d6f100004840b0456e0cd6f100026010d6e903f860eed6e903fa6004d6f10000929ad29e28c16a0cb244633a6f3ed6e903fc60384a416a0c4841b2456e22d6f110076028b2446e12d241d6f110044841b2456e0cd6f110066012d6e903fc60eed6e903fe6006d241d6f1100443e90400949ad49e28c26a0cb445633c6f3ed6e903f860384a426a0e4842b4446e24d442d6f120046026b4456e12d6f120004842b4446e0ed442d6f120026010d6e903f860ecd6e903fa6004d6f12000969ad69e28c36a0cb64563386f3ad6e903fc60344a436a0c4843b6456e20d6f130076024b6456e10d6f130044843b6456e0cd6f130066010d6e903fc60eed6e903fe6004d6f1300443e904004cd8000f909ad09e28c06a0cb04563386f3ad6e903f860344a406a0c4840b0456e20d6f100036024b0456e10d6f100004840b0456e0cd6f100026010d6e903f860eed6e903fa6004d6f10000929ad29e28c16a0cb24563386f3ad6e903fc60344a416a0c4841b2456e20d6f110076024b2456e10d6f110044841b2456e0cd6f110066010d6e903fc60eed6e903fe6004d6f1100443e90400949ad49e28c26a0cb445633c6f3ed6e903f860384a426a0e4842b4446e24d442d6f120046026b4456e12d6f120004842b4446e0ed442d6f120026010d6e903f860ecd6e903fa6004d6f12000969ad69e28c36a0cb64563386f3ad6e903fc60344a436a0c4843b6456e20d6f130076024b6456e10d6f130044843b6456e0cd6f130066010d6e903fc60eed6e903fe6004d6f1300443e904004cd8000f909ad09e28c06a0cb044633a6f3ed6e903f860384a406a0c4840b0456e22d6f100036028b0446e12d040d6f100004840b0456e0cd6f100026012d6e903f860eed6e903fa6006d040d6f10000929ad29e28c16a0cb245633c6f3ed6e903fc60384a416a0e4841b2446e24d241d6f110086026b2456e12d6f110044841b2446e0ed241d6f110066010d6e903fc60ecd6e903fe6004d6f1100443e90400949ad49e28c26a0cb44563386f3ad6e903f860344a426a0c4842b4456e20d6f120036024b4456e10d6f120004842b4456e0cd6f120026010d6e903f860eed6e903fa6004d6f12000969ad69e28c36a0cb645633c6f3ed6e903fc60384a436a0e4843b6446e24d643d6f130086026b6456e12d6f130044843b6446e0ed643d6f130066010d6e903fc60ecd6e903fe6004d6f1300443e904004cd8000f909ad09e28c06a0cb045633c6f3ed6e903f860384a406a0e4840b0446e24d040d6f100046026b0456e12d6f100004840b0446e0ed040d6f100026010d6e903f860ecd6e903fa6004d6f10000929ad29e28c16a0cb24563386f3ad6e903fc60344a416a0c4841b2456e20d6f110076024b2456e10d6f110044841b2456e0cd6f110066010d6e903fc60eed6e903fe6004d6f1100443e90400949ad49e28c26a0cb44563386f3ad6e903f860344a426a0c4842b4456e20d6f120036024b4456e10d6f120004842b4456e0cd6f120026010d6e903f860eed6e903fa6004d6f12000969ad69e28c36a0cb645633c6f3ed6e903fc60384a436a0e4843b6446e24d643d6f130086026b6456e12d6f130044843b6446e0ed643d6f130066010d6e903fc60ecd6e903fe6004d6f1300443e904004e75"
+      }
+    },
+    "updates": {
+      "nnue_refresh_m68k": {
+        "size": 310,
+        "refs": [],
+        "code": "a0cdb054ee6e18172f8ffecda8fc54a5e05a308994da9db2d60eb3a17547a702"
+      },
+      "nnue_apply_both_m68k": {
+        "size": 1612,
+        "refs": [
+          [
+            14,
+            "edge_direct"
+          ]
+        ],
+        "code": "ef472ea18e6b4e6304fbecb2fc1929a352266a34fcf394d42e723f64c4585acd"
+      },
+      "nnue_upd_cap_m68k": {
+        "size": 434,
+        "refs": [],
+        "code": "263447dec1f56e4e2e61047b8cc360c0ecc1b722b8b118fa511304a79cf0baa5"
+      },
+      "nnue_upd_quiet_m68k": {
+        "size": 318,
+        "refs": [],
+        "code": "b862513e9c6c6d23dad1871fefeccec3a3bc0bb15108fb7c814501b8dde6d774"
+      }
+    },
+    "hits": {
+      "ab_entry": false,
+      "q_entry": false,
+      "p3_again": true,
+      "nnue_eval_m68k": true,
+      "n1_sync": true,
+      "nnue_refresh_m68k": true,
+      "nnue_apply_both_m68k": true,
+      "nnue_upd_cap_m68k": true,
+      "nnue_upd_quiet_m68k": true
+    }
+  },
+  "live": {
+    "bytes": 631024,
+    "tables": "bf125c1ec150cfc78cbf5b7bfbcf66387d403a2123b2aaa04112681412566b67",
+    "normalized": "748dd6b5a599dc6ff149353253f2f589dc74b5ae9bdd225802b280c6aa665a94",
+    "screen": "51e3749434d1ce133bcee38899ae2668156075704e47d9f28690644e08fb57e4",
+    "bank": {
+      "disk": "4a5f91881dac3ede71b6748f41dc79bdc7d827eb64a0bf54d3e838299461e746",
+      "direct_rows": 768,
+      "stored": 0,
+      "deltas": null,
+      "paths": {
+        "direct": 7616
+      }
+    },
+    "runtime": {
+      "eval_bytes": 262144,
+      "n1_pair": "87f2d2c935d91bf8ea549de115e639c526c61e0dded5923f5d963fee42c713bd",
+      "n1_to": "74dd7c4f9b8c1fccdcc98b9c2e951e77817e7eff2b916696b27571f54b1a7319",
+      "history_offset": 33068
+    }
+  },
+  "panel": {
+    "build": {
+      "player": "W112_s2-loop",
+      "arm": "p1-P13-rv",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "mac_flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "application": "8147fd4e6edf1407fec154e65608cfbb7854b40ab2731d4c28c5718c8842e531",
+      "disk": "4a5f91881dac3ede71b6748f41dc79bdc7d827eb64a0bf54d3e838299461e746",
+      "free": 2560,
+      "bytes": 154322,
+      "patch": "b52c0315fd990dd5457073a44c9b2cc9f09a6251d6f10ce5f3c9c8b9a26d9c66",
+      "uci": "7be82ab07172e58c14294a1c664e0db773286c24c4e8fee536b20e03a7399145"
+    },
+    "inputs": {
+      "ordinary": [
+        102400,
+        "e3221eef6fa245eb9802b7485a2afed079563812883503ca50037ed51658e336"
+      ],
+      "late": [
+        102400,
+        "869e5fb196381bb3bde842f15130f30382678a9e8a32f3f1a71b30a4959488aa"
+      ],
+      "second": [
+        65536,
+        "fffe4c065f25341bcfea519170785a9867f4138048662a35c0ca0f05a0a797a8"
+      ]
+    },
+    "suites": {
+      "ordinary": {
+        "trace": "2e2774c65f0b6a6d97425b6161ca81af2c14a8b83db8225b3f3210ad0595a271",
+        "ticks": 47106,
+        "nodes": 409600
+      },
+      "late": {
+        "trace": "e2812483083e6a0f247e53d1c91d5951a3146cbc88fc0392dea98bb3df0e9aad",
+        "ticks": 68435,
+        "nodes": 614400
+      },
+      "second": {
+        "trace": "bedd4329ce1902f4acefeb8302250500460010347c202c8a14c41f9a45b50f03",
+        "ticks": 50302,
+        "nodes": 393216
+      }
+    },
+    "host": "1395db98e7fa8673306ad02307ad72a5d71a421e34868ade524b6fcf5f9bb319",
+    "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+    "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "s3": "6a0c7d9e8fb647e82f3ac72d27248314bdc13834a645a34a9b3fab8631824afb",
+    "gcc": "14.2.1",
+    "retro68": "sha256:4209fcd19d391ea8b5323f8e74453ec4e12f8e1c1b496070e77b009c43e70096",
+    "p1": "115c56f1d961314dd5028bb62d131b70708974a8a19235a69fb4d8e87fd0c8b0",
+    "ticks": 165843
+  },
+  "oracle": {
+    "build": {
+      "player": "W112_s2-loop",
+      "arm": "p1-P13-rv-test",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "mac_flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "application": "5bc818b3cb8c8922929dededa2f64ad3a4da28a34687d66da479a99e0fb78c56",
+      "disk": "1e788affc9e93113c7ab793b6753b2d5c2be595a96500b82d1827a6d1e28d16c",
+      "free": 10240,
+      "bytes": 146566,
+      "patch": "e38252e485e98bef5e332558008e55d53d347722751f511f8af075497e4c8784",
+      "uci": "99c7aa8aa929af242329ab84b2564abc5c1873530a89e7ad345ba7fc69f7c23b"
+    },
+    "kernels": {
+      "unmake_move": {
+        "size": 432,
+        "refs": [],
+        "code": "bb32959a7b4d81b5eedde573a4474635d0caccbbcdd303f1c8e87966c24fec4a"
+      },
+      "make_move_search": {
+        "size": 24,
+        "refs": [],
+        "code": "4f7c9aa5bb03c509d456b485b7a18742f5eaf50ca21d952281b742a59c4f08b9"
+      },
+      "make_move_fast": {
+        "size": 1628,
+        "refs": [
+          [
+            194,
+            "ZOB_EP_HI"
+          ],
+          [
+            208,
+            "ZOB_EP"
+          ],
+          [
+            236,
+            "PCSQ_ROW"
+          ],
+          [
+            420,
+            "ZOB_EP_HI"
+          ],
+          [
+            434,
+            "ZOB_EP"
+          ],
+          [
+            454,
+            "CASTLE_MASK"
+          ],
+          [
+            484,
+            "ZOB_CASTLE_HI"
+          ],
+          [
+            506,
+            "ZOB_CASTLE"
+          ],
+          [
+            628,
+            "DELTA_ATK",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            706,
+            "DELTA_ATK",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            756,
+            "DELTA_STEP",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            780,
+            "DELTA_ATK",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            918,
+            "DELTA_ATK",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            930,
+            "PC_ATK_BIT"
+          ],
+          [
+            950,
+            "DELTA_STEP",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            1090,
+            "DELTA_ATK",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            1142,
+            "DELTA_STEP",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            1166,
+            "DELTA_ATK",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            1286,
+            "MAT_SKIP_PC"
+          ],
+          [
+            1306,
+            "PCSQ_ROW"
+          ],
+          [
+            1362,
+            "PHASE_WT"
+          ],
+          [
+            1528,
+            "make_move_promo"
+          ],
+          [
+            1606,
+            "make_move_castle"
+          ]
+        ],
+        "code": "bdb9c784d15eed00b1cedbb9b63fdb50947d15fecdd56a3088587133234eb3ad"
+      },
+      "see_ge": {
+        "size": 722,
+        "refs": [
+          [
+            74,
+            "DELTA_ATK",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            234,
+            "DELTA_STEP",
+            "R_68K_32",
+            "80"
+          ],
+          [
+            534,
+            "DELTA_STEP",
+            "R_68K_32",
+            "80"
+          ]
+        ],
+        "code": "ccee20d900bfab14613a56d33ad9123aef4b111cde4c62f9da17e63211179014"
+      }
+    },
+    "cases": {
+      "moves": [
+        [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          2,
+          500,
+          130
+        ],
+        [
+          "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          2,
+          2284,
+          183
+        ],
+        [
+          "r2k3r/ppp1pppp/8/8/8/8/PPP1PPPP/R3K2R b - - 0 1",
+          2,
+          594,
+          134
+        ],
+        [
+          "r3k2r/1P6/8/3pP3/8/8/6p1/R2K3R w - d6 0 1",
+          2,
+          1142,
+          223
+        ],
+        [
+          "4k3/8/8/r4pPK/8/8/8/8 w - f6 0 1",
+          2,
+          98,
+          151
+        ],
+        [
+          "k7/2N5/8/5pP1/8/8/8/7K w - f6 0 1",
+          1,
+          55,
+          22
+        ],
+        [
+          "7k/8/5N2/8/8/8/8/K6R w - - 0 1",
+          1,
+          120,
+          6
+        ],
+        [
+          "4k3/8/8/8/4N3/8/8/4R2K w - - 0 1",
+          2,
+          190,
+          199
+        ],
+        [
+          "4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1",
+          2,
+          219,
+          199
+        ],
+        [
+          "8/8/8/8/8/4k3/8/4K3 w - - 0 1",
+          2,
+          41,
+          131
+        ],
+        [
+          "4k3/8/8/8/1b6/8/4r3/4K3 w - - 0 1",
+          2,
+          93,
+          199
+        ],
+        [
+          "3k4/8/8/8/8/8/1p6/R3K3 b - - 0 1",
+          2,
+          212,
+          207
+        ],
+        [
+          "7k/8/8/8/8/8/8/K6R w - - 0 1",
+          1,
+          80,
+          6
+        ],
+        [
+          "7k/8/8/8/8/8/2n5/K6R w - - 0 1",
+          1,
+          80,
+          71
+        ],
+        [
+          "7k/8/8/8/8/8/n7/K6R w - - 0 1",
+          1,
+          80,
+          6
+        ],
+        [
+          "4r1k1/8/8/8/8/4R3/8/4K3 w - - 0 1",
+          1,
+          90,
+          7
+        ],
+        [
+          "7k/8/8/8/8/8/1n6/K6R w - - 0 1",
+          1,
+          80,
+          6
+        ],
+        [
+          "7k/8/8/8/8/8/8/K2r3R w - - 0 1",
+          1,
+          70,
+          71
+        ],
+        [
+          "4k3/8/8/2n5/8/4p3/4r3/4K3 w - - 0 1",
+          1,
+          25,
+          67
+        ],
+        [
+          "r3k3/8/1b6/8/3P4/8/8/6K1 b - - 0 1",
+          1,
+          105,
+          6
+        ],
+        [
+          "4k1n1/8/5N2/8/8/8/8/r3K3 w - - 0 1",
+          1,
+          65,
+          71
+        ],
+        [
+          "4r3/8/8/8/8/8/k3R3/4K3 w - - 0 1",
+          1,
+          85,
+          3
+        ],
+        [
+          "2r1k3/1P6/8/8/8/8/r7/K7 w - - 0 1",
+          1,
+          55,
+          75
+        ],
+        [
+          "4k3/8/8/8/3K3r/8/6n1/3r4 w - - 0 1",
+          1,
+          40,
+          67
+        ]
+      ],
+      "seen": 255,
+      "exchanges": [
+        260,
+        624,
+        286,
+        442,
+        78,
+        143,
+        312,
+        247,
+        221,
+        65,
+        65,
+        169,
+        208,
+        208,
+        208,
+        234,
+        208,
+        182,
+        65,
+        273,
+        169,
+        221,
+        143,
+        104
+      ],
+      "cascade": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "pairs": 6403,
+      "thresholds": 5135
+    },
+    "alias": [
+      65536,
+      69905,
+      69905,
+      69905
+    ]
+  },
+  "sources": {
+    "heracles/engine/Makefile": "ab9e3a80a0ff23d30aeab9c8120c3afb10060e1439140160ee0bdd274f137575",
+    "heracles/engine/board.h": "b62c99bad53ddb3bab249416768f15a0383d608801e7f962568c4cc5e9613676",
+    "heracles/engine/book.c": "4c58290496eba15ce7690c91545a19776ced69450672a11ef75a05ae075f25b2",
+    "heracles/engine/book.h": "e84c114eeb7fe79f8e7bac58791d3ef7b3138d740fb27b866028d21208cec16b",
+    "heracles/engine/book_data.h": "001aed295acaeef85061efbaca6e00a4d0563fed6697a86685e023c2bf32a980",
+    "heracles/engine/engine_unity.c": "058bc0c44a04f8e1e8dbcfa96d9a5c62e306e7878d4c6bb25839c5c4d01c6936",
+    "heracles/engine/eval.c": "2a86ea75197077989f40d2ce4bb316668de1870735cb5b3e18a42b2f10c26bc6",
+    "heracles/engine/eval.h": "c3de91131b02370ee26af5661a144e0ab85e611fc41590b3722f0512af15943f",
+    "heracles/engine/eval_weights.h": "936805f6e3fcc27243352943d6170168bc79a452ce9c88800fa488737ade7521",
+    "heracles/engine/kpk_data.h": "a1785a2c1238401ee0e30e7900b35954a285bdf21d647dbb49023b606b0f7442",
+    "heracles/engine/movegen.c": "2a2f93214f67c10d2bdef95da7f4118323e5761b7c4c39dc7df87e0c9b3e6a6e",
+    "heracles/engine/movegen.h": "2f78796ff9145154e6a5dc11aaed413d84794f8ba2eca53edc7c6d01fb73c95e",
+    "heracles/engine/nnue_config.h": "f3a49a5c837a210a967727be9c79b66579e7fc28208b3119e5f8a678d4730719",
+    "heracles/engine/nnue_data.h": "dfad66ca63d5aa88224ff1dc1b645621e47f9803f0c2b10b53daba72613d6234",
+    "heracles/engine/nnue_data_v33.h": "bf5c3767e83f63335d123f40d364df1d650d83c94680236927ff12341e188f44",
+    "heracles/engine/search.h": "9ae316f07c9f19e0bb883235a50726c10fbb820b9d676daf09ca6a000f6ba6f9",
+    "heracles/engine/tt.h": "ec238255f6cac50cc206aee99f4273afeb74ece8a741f338940b0805402b1177",
+    "heracles/engine/tune_params.h": "635fc9873f5a596c587cbbe4f4e5a89c628722fb52fe65f869bc12d3307ab4c4",
+    "heracles/engine/types.h": "3c704bbe15c363f3ece074667ce0858c6277ea0a3c00b14d587642f25d784040",
+    "heracles/engine/uci.c": "f5e8ab48c9529704004b781fd015469c3e9f5e78239d6d94c427dd4a7fc6dcc3",
+    "heracles/engine/version.h": "6f0195d6250ba427a762b38eca199467b959efd18364b7f7732a6115e760bda5",
+    "heracles/engine/nnue.h": "2d89d1656961f01c7ecd51beb0c1d38f38edeb0fe33899421ed5e879b9e284b8",
+    "heracles/engine/quiet.h": "642ac6541668f0e101514afc6076f8f293532c2830c60f5c3a2aa51465bb3afe",
+    "heracles/engine/continuation.h": "f712f2c9ad95e598fe30351308be8641ad54420ecc1c42a35abd508976e9fdf6",
+    "heracles/engine/correction.h": "7a0ad3db1937887c0360472956e8fa17617a31cb8f74004ef90d04503f5101b4",
+    "heracles/engine/board.c": "6f711245d9647226b0b7cf676870748da870e9373d312914987308fd1308bcb7",
+    "heracles/engine/nnue.c": "c3f5a5a5370662dd002937e9720c40a63bd5e4bf32ff76cc1e57a82893720a27",
+    "heracles/engine/rice.h": "e0af2c70eb633bfda87bdfcde9f0776d1db4a047f7ce46adfdc31264183fc0e6",
+    "heracles/engine/tt.c": "57b92d161cdae25a47ab1704052a6b3d45ab64107ab3ebc587b825dee38c049f",
+    "heracles/engine/search.c": "70b606a39fa9cfb220ad16af680515dd5e20f38b277a55e220abfacca7bc5895",
+    "heracles/mac/ab_entry.S": "95b676db2b779f283de55947a88415917d8672bb606fbd9a1b568a5e09dec7e2",
+    "heracles/mac/build_mac.sh": "09dd0901f9a87b7ae27d309d0c9c4c032674981f1c4ae5f9d1137e5882852a2c",
+    "heracles/mac/heracles.r": "001b2ae86201c70fb44ca1cde9391e762f1b2dd6529df7a451dcd26f5389d737",
+    "heracles/mac/mailbox.h": "92dc85fd63b803b2eb5658626de717f04b9ca16685505ed5836a068f88f07331",
+    "heracles/mac/main_mac.c": "5080e48badc7b64e796ef2e8c940ea5abe689b46b0783cce55be904078c5b2bc",
+    "heracles/mac/make_dc42.py": "cf9be041d2bdb2a6e9262f5bb363ba617d821a1d37f75933a710c9f368e8bb3f",
+    "heracles/mac/segs.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "heracles/mac/CMakeLists.txt": "922fd1c728f5d16b31b331611e5f56a14633ef3dad600f0070ce930114cbb455",
+    "heracles/mac/crt_inflate.c": "5919fc4797b8ae102c99092140fb2b1061fba8f7ab68361360898c66bf60383c",
+    "heracles/mac/m68k_hot.S": "34b9571dcab2240034726084fdf50e8c14a2073a331fb2d5da4b837d506a606c"
+  },
+  "hunk": "3835286cc9fd0e4ed5c4c4ea485c4f0c5aba7428aa664f66992b753c8a8f9a34",
+  "wins": {
+    "p1-P9-77": true,
+    "p1-P10-route": true,
+    "p1-P11-virtual": true
+  }
+}

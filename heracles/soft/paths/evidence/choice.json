@@ -1,0 +1,49 @@
+{
+  "transfer": [
+    "local",
+    "dual"
+  ],
+  "order": [
+    "local",
+    "dual",
+    "pair",
+    "stack"
+  ],
+  "general": [
+    "dual",
+    "stack"
+  ],
+  "wins": {
+    "stack": {
+      "stack": false,
+      "dual": false,
+      "pair": false,
+      "local": false
+    },
+    "dual": {
+      "stack": true,
+      "dual": false,
+      "pair": true,
+      "local": false
+    },
+    "pair": {
+      "stack": true,
+      "dual": false,
+      "pair": false,
+      "local": false
+    },
+    "local": {
+      "stack": true,
+      "dual": true,
+      "pair": true,
+      "local": false
+    }
+  },
+  "hunks": {
+    "stack": "9e9f04ab8688e91c31a4a074ef8274e6e1b6426d626f359022ccb29f13ca49ee",
+    "dual": "9135ddbc3829cd2c7570a284a31b40383f1f5e6d02e55a2c988ef5fe9a666fac",
+    "pair": "449a39c6efee9e797d0c7b8c7af8a8717d0d162c8000528ff879f84464b1df32",
+    "local": "3043484da3a31bb7c1ea7d2f20cae539347419c4be656d850ca0d94f9d8ae294"
+  },
+  "plans": "414c3cb5e64ee6eef690ad4f186fbd049d2174b397e70ea575a34f29911c3417"
+}

@@ -1,0 +1,18 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -1375,9 +1375,15 @@
+     /* Staged move loop */
+     for (;;) {
+         HMove m = MV_NONE;
++#if defined(__m68k__) || defined(P6_NATIVE)
++        sint is_bad_cap = 0;
++        int16_t m_hist;
++        sint have_hist = 0;
++#else
+         sint is_bad_cap = 0;
+         int16_t m_hist = 0;
+         sint have_hist = 0;
++#endif
+ 
+         /* Pick next move from current stage */
+ #if defined(__m68k__) || defined(P6_NATIVE)

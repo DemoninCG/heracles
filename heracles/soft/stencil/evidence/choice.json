@@ -1,0 +1,18 @@
+{
+  "protocol": "78db085c1c68f668677297edb41e90f197fc4289a94087d24eab3a1a9dd04c4d",
+  "ranked": [
+    "search",
+    "eager",
+    "direct"
+  ],
+  "advance": [
+    "search",
+    "direct"
+  ],
+  "hunks": {
+    "direct": "d2852ee988b0e6c24cdfdb9af172f50107c298f9d73ae376eca2879ac0cc4b47",
+    "eager": "0abe618a654a588b3f955b3008c1a697e2a5e6b9fa0d19e8fdebf3492cf5543b",
+    "search": "3e78b269bdf29994bc27681b6a453dc628ffe0db02617556c054f2553b26df52"
+  },
+  "search_over_eager": false
+}

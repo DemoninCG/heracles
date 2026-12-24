@@ -1,0 +1,70 @@
+{
+  "build": {
+    "player": "W64_s2-unroll",
+    "arm": "list-check",
+    "patch": "f01d0846c5ddd769bcf2f2919e427e97bce9e6b090e6cde81bda252857cad239",
+    "bytes": 142747,
+    "application": "a0a9facd0fa3d6acd9cbdef7097b2f817f4e8ab543efd7594ab85078b5515609",
+    "free": 14336,
+    "disk": "66a6d7360ad8ec414224dd4533805806c25fc668e3c63d71f5a021ccb74e1384",
+    "uci": "09ac7113b21278f1707ca20d4f12302df347eba219ea713014dfa017d0af8da2"
+  },
+  "source": "d5143fc551ec7d037dca791b7f4d40e8912e28364420fbe4739d6ac3b8966851",
+  "kernel": {
+    "bytes": 170,
+    "quiet_mid": 30,
+    "normalized": "546ef63c5d6d1d87bef7edbee536b1cddb8b26bf5ed11737ca453915362c2a64"
+  },
+  "disks": {
+    "dev-quiet-joint": "597ec1dc5d614d9543618cb74fb1f8908a48a289511e560cdc5be27bd150a891",
+    "wide-quiet-joint": "6a0c7d9e8fb647e82f3ac72d27248314bdc13834a645a34a9b3fab8631824afb",
+    "h96-quiet-joint": "c10ed7e7136c9f8fa43865c5ba6ca3df0ce21aac6f56ea28d026acac12129425",
+    "h128-quiet-joint": "c8d5f514de53f6cf243d718e7e828bbcba7280d03cc57178e8a2fefd16f0f8b8"
+  },
+  "banks": {
+    "dev-quiet-joint": {
+      "disk": "597ec1dc5d614d9543618cb74fb1f8908a48a289511e560cdc5be27bd150a891",
+      "direct_rows": 768,
+      "stored": 2168,
+      "deltas": "839000493f9db64b84c80cbbcc0322675cf2868ace79ea1a586addb0a5c061fe",
+      "paths": {
+        "forward": 2168,
+        "promotion": 44,
+        "reverse": 1932,
+        "direct": 3472
+      }
+    },
+    "wide-quiet-joint": {
+      "disk": "6a0c7d9e8fb647e82f3ac72d27248314bdc13834a645a34a9b3fab8631824afb",
+      "direct_rows": 768,
+      "stored": 0,
+      "deltas": null,
+      "paths": {
+        "direct": 7616
+      }
+    },
+    "h96-quiet-joint": {
+      "disk": "c10ed7e7136c9f8fa43865c5ba6ca3df0ce21aac6f56ea28d026acac12129425",
+      "direct_rows": 768,
+      "stored": 572,
+      "deltas": "5ac62e3121aa9136617181fb638bf66310261e69a395d8c6d7989cd2e0f74b38",
+      "paths": {
+        "forward": 572,
+        "promotion": 44,
+        "reverse": 336,
+        "direct": 6664
+      }
+    },
+    "h128-quiet-joint": {
+      "disk": "c8d5f514de53f6cf243d718e7e828bbcba7280d03cc57178e8a2fefd16f0f8b8",
+      "direct_rows": 768,
+      "stored": 0,
+      "deltas": null,
+      "paths": {
+        "direct": 7616
+      }
+    }
+  },
+  "installed": 1718,
+  "fallback": 1718
+}

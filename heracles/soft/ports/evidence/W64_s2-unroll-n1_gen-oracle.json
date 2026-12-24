@@ -1,0 +1,115 @@
+{
+  "build": {
+    "player": "W64_s2-unroll",
+    "arm": "p1-P8-n1_gen-test",
+    "flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "mac_flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "application": "cacf655c0baf083a71acd128490959ac87189b35bf5d6fe5f114b7953ecc0107",
+    "disk": "5e319341b0b819ed9c1b9319028451d9de3c8faa2b74ca5b6030c0dd46e18905",
+    "free": 15872,
+    "bytes": 140845,
+    "patch": "1649f01d92b4d109ff9bc90142268d4d63ac9b91b6264adb0fe43c7c2cadc085",
+    "uci": "6779cdbc982f46366c8d43a1011b74b71a9f0eb189ef731c6d338dfd36c57dc5"
+  },
+  "kernels": {
+    "n1_gen": {
+      "size": 718,
+      "refs": [
+        [
+          710,
+          "n1_score",
+          "R_68K_PC16",
+          "0"
+        ]
+      ],
+      "code": "e77f647cf8b581694ea6b8a5f67e8ef11a11583653e1d960e2c64ed1ff6ce937"
+    },
+    "movegen_tactical_q": {
+      "size": 540,
+      "refs": [
+        [
+          8,
+          "n1_gen",
+          "R_68K_PC16",
+          "0"
+        ],
+        [
+          288,
+          "PC_ATK_BIT"
+        ],
+        [
+          420,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          476,
+          "DELTA_STEP",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          488,
+          "PC_ATK_BIT"
+        ]
+      ],
+      "code": "222a8d0a4a5d75e60667b2dea627e53dcac0c68d248e2e9db75a3c93ece78dc7"
+    },
+    "n1_score": {
+      "size": 176,
+      "refs": [
+        [
+          16,
+          "n1_history"
+        ],
+        [
+          22,
+          "n1_pair"
+        ],
+        [
+          28,
+          "n1_to"
+        ]
+      ],
+      "code": "378b610598f6f863f7dc166a8ce3ef201212d9baa3c892260d10e941f9085463"
+    }
+  },
+  "cases": {
+    "generator": [
+      [
+        21,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        49
+      ],
+      [
+        23,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        34
+      ]
+    ],
+    "totals": [
+      44,
+      1,
+      83
+    ]
+  }
+}

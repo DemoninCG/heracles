@@ -1,0 +1,4 @@
+{
+  "stage": "production",
+  "failure": "Command '['bash', '../mac/build_mac.sh']' returned non-zero exit status 1."
+}

@@ -1,0 +1,425 @@
+{
+  "R_count_0": {
+    "tree": [
+      "if",
+      [
+        "ult",
+        "h",
+        4
+      ],
+      "no",
+      [
+        "if",
+        [
+          "ule",
+          100,
+          "h"
+        ],
+        "slow",
+        [
+          "if",
+          [
+            "ule",
+            512,
+            [
+              "sub",
+              "p",
+              4
+            ]
+          ],
+          "slow",
+          [
+            "filter",
+            [
+              "sub",
+              "p",
+              4
+            ],
+            [
+              "shr",
+              [
+                "sub",
+                "h",
+                2
+              ],
+              1
+            ],
+            2,
+            "hi"
+          ]
+        ]
+      ]
+    ],
+    "proof": "sat",
+    "witness_u16": {
+      "h": 96,
+      "p": 94,
+      "i": 0
+    },
+    "example": {
+      "first": 90,
+      "last": -2,
+      "count": 47,
+      "reason": "unsafe loop"
+    }
+  },
+  "R_count_1": {
+    "tree": [
+      "if",
+      [
+        "ult",
+        "h",
+        4
+      ],
+      "no",
+      [
+        "if",
+        [
+          "ule",
+          100,
+          "h"
+        ],
+        "slow",
+        [
+          "if",
+          [
+            "ule",
+            512,
+            [
+              "sub",
+              "p",
+              4
+            ]
+          ],
+          "slow",
+          [
+            "filter",
+            [
+              "sub",
+              "p",
+              4
+            ],
+            [
+              "shr",
+              [
+                "sub",
+                [
+                  "umin",
+                  "p",
+                  "h"
+                ],
+                3
+              ],
+              1
+            ],
+            2,
+            "hi"
+          ]
+        ]
+      ]
+    ],
+    "proof": "sat",
+    "witness_u16": {
+      "h": 4,
+      "p": 509,
+      "i": 509
+    },
+    "example": {
+      "first": 505,
+      "last": 507,
+      "count": 0,
+      "reason": "unsafe loop"
+    }
+  },
+  "R_parity": {
+    "tree": [
+      "if",
+      [
+        "ult",
+        "h",
+        4
+      ],
+      "no",
+      [
+        "if",
+        [
+          "ule",
+          100,
+          "h"
+        ],
+        "slow",
+        [
+          "if",
+          [
+            "ule",
+            512,
+            [
+              "sub",
+              "p",
+              4
+            ]
+          ],
+          "slow",
+          [
+            "filter",
+            [
+              "sub",
+              "p",
+              3
+            ],
+            [
+              "shr",
+              [
+                "sub",
+                [
+                  "umin",
+                  "p",
+                  "h"
+                ],
+                2
+              ],
+              1
+            ],
+            2,
+            "hi"
+          ]
+        ]
+      ]
+    ],
+    "proof": "sat",
+    "witness_u16": {
+      "h": 68,
+      "p": 515,
+      "i": 495
+    },
+    "example": {
+      "first": 512,
+      "last": 448,
+      "count": 33,
+      "reason": "unsafe loop"
+    }
+  },
+  "R_stride": {
+    "tree": [
+      "if",
+      [
+        "ult",
+        "h",
+        4
+      ],
+      "no",
+      [
+        "if",
+        [
+          "ule",
+          100,
+          "h"
+        ],
+        "slow",
+        [
+          "if",
+          [
+            "ule",
+            512,
+            [
+              "sub",
+              "p",
+              4
+            ]
+          ],
+          "slow",
+          [
+            "filter",
+            [
+              "sub",
+              "p",
+              4
+            ],
+            [
+              "shr",
+              [
+                "sub",
+                [
+                  "umin",
+                  "p",
+                  "h"
+                ],
+                2
+              ],
+              1
+            ],
+            1,
+            "hi"
+          ]
+        ]
+      ]
+    ],
+    "proof": "sat",
+    "witness_u16": {
+      "h": 67,
+      "p": 174,
+      "i": 128
+    },
+    "example": {
+      "match": 108,
+      "reason": "missed slot"
+    }
+  },
+  "R_stored": {
+    "tree": [
+      "if",
+      [
+        "ult",
+        515,
+        "p"
+      ],
+      [
+        "if",
+        [
+          "ult",
+          "h",
+          100
+        ],
+        "no",
+        "slow"
+      ],
+      "slow"
+    ],
+    "proof": "sat",
+    "witness_u16": {
+      "h": 98,
+      "p": 546,
+      "i": 448
+    },
+    "example": {
+      "match": 448,
+      "reason": "missed repetition"
+    }
+  },
+  "W_wrap": {
+    "tree": [
+      "if",
+      [
+        "eq",
+        [
+          "add",
+          "a",
+          1
+        ],
+        "b"
+      ],
+      "keep",
+      "slow"
+    ],
+    "proof": "sat",
+    "witness_u16": {
+      "a": 32767,
+      "b": 32768,
+      "d": 33
+    },
+    "example": {
+      "reference": [
+        32767
+      ],
+      "observed": [
+        32767,
+        -32768
+      ]
+    }
+  },
+  "W_open": {
+    "tree": [
+      "if",
+      [
+        "all",
+        [
+          "sle",
+          -28937,
+          "a"
+        ],
+        [
+          "sle",
+          "b",
+          28936
+        ]
+      ],
+      "keep",
+      "slow"
+    ],
+    "proof": "sat",
+    "witness_u16": {
+      "a": 40698,
+      "b": 32795,
+      "d": 49
+    },
+    "example": {
+      "reference": [
+        -24838
+      ],
+      "observed": [
+        -24838,
+        -32741
+      ]
+    }
+  },
+  "W_order": {
+    "tree": [
+      "bounds",
+      "a",
+      [
+        "smin",
+        "b",
+        [
+          "sub",
+          28999,
+          "d"
+        ]
+      ]
+    ],
+    "proof": "sat",
+    "witness_u16": {
+      "a": 33223,
+      "b": 12161,
+      "d": 0
+    },
+    "example": {
+      "reference": [
+        -29000,
+        12161
+      ],
+      "observed": [
+        -32313,
+        12161
+      ]
+    }
+  },
+  "W_equal": {
+    "tree": [
+      "if",
+      [
+        "sle",
+        "b",
+        "a"
+      ],
+      [
+        "exit",
+        "a"
+      ],
+      "slow"
+    ],
+    "proof": "sat",
+    "witness_u16": {
+      "a": 35549,
+      "b": 34197,
+      "d": 4
+    },
+    "example": {
+      "reference": [
+        -28996
+      ],
+      "observed": [
+        -29987
+      ]
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "prompt": "Design ONE faster exact decision contract for the Heracles 7.83 MHz 68000 chess engine.\nReturn ONLY a single compact JSON value: the tree itself, no object wrapper, no markdown or prose.\nThe verifier rejects any counterexample (including unobserved inputs). Codegen uses inline C and\nan optimizing GCC backend, with fixed machine scan templates. Avoid extra work in frequent cases.\nBig-endian, no cache, 16-bit math cheaper than long. Whole H64 panel: 154313 guest ticks,\n123728 clocks/tick. Need >=309 ticks saved and faster in each subset. H112 diagnostic has\n126 available bytes before any savings. Large decision trees risk spills and code growth.\n\nGrammar: tree = [\"if\",test,treeTrue,treeFalse] or one terminal below. test = [op,x,y] where\nop is \"eq\" \"ne\" \"ult\" \"ule\" \"slt\" \"sle\" (u unsigned, s signed), or [\"all\",test,test] or\n[\"any\",test,test]. x,y are words. A word is a quoted variable, integer -32768..65535 or\n[op,x,y] with op \"add\" \"sub\" \"and\" \"or\" \"xor\" \"shr\" \"shl\" \"umin\" \"umax\" \"smin\" \"smax\".\nShifts are logical by literal 1..15, all word results wrap mod 65536. No other operators or\nnames. Limit 128 expression nodes, 10 leaves, depth 14 and 2400 characters. A terminal \"slow\"\nperforms the unmodified reference decision; use it for rare cases if useful.\nR: repetition over arbitrary histories. Variables \"h\" (unsigned halfmove 0..255)\nand \"p\" (unsigned recorded ply 0..65535) are independent. Return true if h>=100 OR if any\nhistory slot i (0..511) at distance p-i = 4,6,8,... <= h has the exact current 48-bit key.\nNo other slot may affect the answer. Separate arrays of 16-bit hi and 32-bit lo; collisions\nin either part possible. Terminals \"yes\", \"no\", \"slow\", [\"scan\",first,count,stride,plane],\n[\"filter\",first,count,stride,plane]. first and count are words, count is the number of\nslots (at least 1). Visit first, first-stride, ...; stride literal 1 or 2. Every index must\nbe in 0..511. plane = \"hi\", \"lo\" or \"auto\" for primary comparison. At most two scan/filter\nleaves. scan checks both fields for equality and requires the exact set. filter tests just\nthe primary field, falls back to slow on any hit and returns false otherwise; the scanned\nset may be a superset. Both use DBcc templates, stride 2 filter costs ~26 clocks/miss,\nexact scan ~44 when high first. \"slow\" can cost 60+ clocks of call and repeats the reference loop.\nOriginal: unsigned 32-bit promoted h>=100, h<4, compute limit=max(0,p-h), i=p-4, reduce\ni by twos while >=512. Then walk both pointers comparing low long first, ~58 clocks/slot.\n\nMeasured counts by caller (brief=h<4, tight=b-a==1; not preconditions):\n{\"ab\": {\"brief\": 415741, \"fifty\": 0, \"hi_match\": 5106, \"lo_match\": 5084, \"no_index\": 2893, \"p_over\": 0, \"p_under_h\": 7128, \"rep\": 663969, \"scans\": 245335, \"true_rep\": 5084, \"visited\": 2728785}, \"checked\": {\"brief\": 4145, \"fifty\": 0, \"hi_match\": 0, \"lo_match\": 0, \"no_index\": 0, \"p_over\": 0, \"p_under_h\": 0, \"rep\": 4183, \"scans\": 38, \"true_rep\": 0, \"visited\": 59}, \"horizon\": {\"brief\": 214396, \"fifty\": 0, \"hi_match\": 2070, \"lo_match\": 2060, \"no_index\": 669, \"p_over\": 0, \"p_under_h\": 1468, \"rep\": 344965, \"scans\": 129900, \"true_rep\": 2060, \"visited\": 1204428}}\nSecond and final attempt. Your previous contract and diagnostic are below. Witness words\nare unsigned bit patterns; i is an arbitrary history slot. Fix the rejection if any.\nIf correct, target a DIFFERENT, cheaper common route or representation. No explanation.\n{\"failure\": \"no response within budget\", \"previous\": \"\", \"proof\": \"transport\"}",
+  "protocol": "99c2d01f0fde003f1018e358bfbbe96f9c0a9a873b840afce420487f1b7c3c47",
+  "proposal": {
+    "model": {
+      "providerID": "openai",
+      "id": "gpt-6.3-astra",
+      "variant": "medium"
+    },
+    "started": "2026-12-20T15:23:38.683863+00:00",
+    "sha": "908d987df3770182b0ec8000a996f7d8920904efb860171622d49fd77ffe18f4",
+    "raw": "[\"if\",[\"ult\",\"h\",4],\"no\",[\"if\",[\"ule\",100,\"h\"],\"yes\",[\"if\",[\"ult\",[\"sub\",\"p\",4],512],[\"if\",[\"ule\",\"h\",\"p\"],[\"filter\",[\"sub\",\"p\",4],[\"shr\",[\"sub\",\"h\",2],1],2,\"hi\"],\"slow\"],\"slow\"]]]",
+    "tokens": null,
+    "usd": null,
+    "seconds": 8.202001602970995
+  },
+  "test": {
+    "tree": [
+      "if",
+      [
+        "ult",
+        "h",
+        4
+      ],
+      "no",
+      [
+        "if",
+        [
+          "ule",
+          100,
+          "h"
+        ],
+        "yes",
+        [
+          "if",
+          [
+            "ult",
+            [
+              "sub",
+              "p",
+              4
+            ],
+            512
+          ],
+          [
+            "if",
+            [
+              "ule",
+              "h",
+              "p"
+            ],
+            [
+              "filter",
+              [
+                "sub",
+                "p",
+                4
+              ],
+              [
+                "shr",
+                [
+                  "sub",
+                  "h",
+                  2
+                ],
+                1
+              ],
+              2,
+              "hi"
+            ],
+            "slow"
+          ],
+          "slow"
+        ]
+      ]
+    ],
+    "proof": "unsat",
+    "solver": "4.13.4"
+  },
+  "proof_seconds": 0.09444197197444737,
+  "measured": "a0558843811d625a0fe9b6cdd77d33768e5a422499f3bb8ac3c6acd12ef4512e",
+  "price": {
+    "ticks": 152777,
+    "saved": 1536,
+    "subset_saved": {
+      "ordinary": 202,
+      "late": 1174,
+      "second": 160
+    },
+    "bytes": 154864,
+    "extra_bytes": -194,
+    "passes": true
+  },
+  "check_seconds": 46.37148852396058,
+  "charge": 46.37148852396058
+}

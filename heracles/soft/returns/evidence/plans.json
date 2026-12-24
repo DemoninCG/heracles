@@ -1,0 +1,887 @@
+{
+  "plan": {
+    "leaf": ".l1_scan",
+    "symbol": "make_move_fast",
+    "pc": 87804,
+    "calls": [
+      {
+        "pc": 87152,
+        "weights": [
+          380392,
+          524001,
+          308640
+        ]
+      },
+      {
+        "pc": 87366,
+        "weights": [
+          75055,
+          114313,
+          64579
+        ]
+      }
+    ],
+    "recursive": false,
+    "visits": 1466980,
+    "guards": [
+      {
+        "site": {
+          "pc": 87126,
+          "symbol": "make_move_fast",
+          "mask": 34952,
+          "temp": "%d0",
+          "tests": [
+            32776
+          ],
+          "dest": ".mm_chk_leg",
+          "weights": [
+            139498,
+            259369,
+            217733
+          ]
+        },
+        "menu": [
+          {
+            "mask": 8,
+            "bytes": 6,
+            "saved": [
+              962194,
+              1992038,
+              1459790
+            ]
+          },
+          {
+            "mask": 2056,
+            "bytes": 8,
+            "saved": [
+              675476,
+              1471090,
+              1024116
+            ]
+          },
+          {
+            "mask": 136,
+            "bytes": 8,
+            "saved": [
+              667728,
+              1468698,
+              1023960
+            ]
+          },
+          {
+            "mask": 2184,
+            "bytes": 8,
+            "saved": [
+              667728,
+              1468698,
+              1023960
+            ]
+          },
+          {
+            "mask": 32768,
+            "bytes": 6,
+            "saved": [
+              492946,
+              1427708,
+              -271862
+            ]
+          },
+          {
+            "mask": 34816,
+            "bytes": 8,
+            "saved": [
+              152382,
+              889964,
+              -711176
+            ]
+          },
+          {
+            "mask": 32896,
+            "bytes": 8,
+            "saved": [
+              136860,
+              885258,
+              -711462
+            ]
+          },
+          {
+            "mask": 34944,
+            "bytes": 8,
+            "saved": [
+              136860,
+              885258,
+              -711462
+            ]
+          },
+          {
+            "mask": 0,
+            "bytes": 0,
+            "saved": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "mask": 32776,
+            "bytes": 8,
+            "saved": [
+              61382,
+              826212,
+              -986724
+            ]
+          },
+          {
+            "mask": 34824,
+            "bytes": 8,
+            "saved": [
+              53660,
+              824002,
+              -986906
+            ]
+          },
+          {
+            "mask": 32904,
+            "bytes": 8,
+            "saved": [
+              45912,
+              821610,
+              -987036
+            ]
+          },
+          {
+            "mask": 34952,
+            "bytes": 8,
+            "saved": [
+              45912,
+              821610,
+              -987036
+            ]
+          }
+        ],
+        "winner": {
+          "mask": 8,
+          "bytes": 6,
+          "saved": [
+            962194,
+            1992038,
+            1459790
+          ]
+        }
+      },
+      {
+        "site": {
+          "pc": 87336,
+          "symbol": "make_move_fast",
+          "mask": 34952,
+          "temp": "%d1",
+          "tests": [
+            32776,
+            2048,
+            2056
+          ],
+          "dest": ".mm_gc_full",
+          "weights": [
+            209543,
+            274438,
+            202654
+          ]
+        },
+        "menu": [
+          {
+            "mask": 2056,
+            "bytes": 8,
+            "saved": [
+              7780340,
+              10317052,
+              7254774
+            ]
+          },
+          {
+            "mask": 2184,
+            "bytes": 8,
+            "saved": [
+              7776106,
+              10317052,
+              7254484
+            ]
+          },
+          {
+            "mask": 34816,
+            "bytes": 8,
+            "saved": [
+              6451734,
+              8803542,
+              4142204
+            ]
+          },
+          {
+            "mask": 34944,
+            "bytes": 8,
+            "saved": [
+              6446398,
+              8803542,
+              4141740
+            ]
+          },
+          {
+            "mask": 34824,
+            "bytes": 8,
+            "saved": [
+              6285332,
+              8694850,
+              3700476
+            ]
+          },
+          {
+            "mask": 34952,
+            "bytes": 8,
+            "saved": [
+              6281098,
+              8694850,
+              3700244
+            ]
+          },
+          {
+            "mask": 0,
+            "bytes": 0,
+            "saved": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "winner": {
+          "mask": 2056,
+          "bytes": 8,
+          "saved": [
+            7780340,
+            10317052,
+            7254774
+          ]
+        }
+      }
+    ]
+  },
+  "proofs": {
+    "clone": {
+      "leaf": {
+        "body": [
+          ".l1_scan:",
+          "tst.b %d1",
+          "bne.s .l1_white",
+          "moveq #9,%d0",
+          "cmp.b 17(%a3,%d6.w),%d0",
+          "beq.s .l1_pawn",
+          "cmp.b 15(%a3,%d6.w),%d0",
+          "beq.s .l1_pawn",
+          "moveq #0,%d7",
+          "move.b 33(%a2),%d7",
+          "lea 16(%a2),%a2",
+          "bra.s .l1_np",
+          ".l1_pawn:",
+          "moveq #1,%d0",
+          "rts",
+          ".l1_white:",
+          "moveq #1,%d0",
+          "cmp.b -17(%a3,%d6.w),%d0",
+          "beq.s .l1_pawn",
+          "cmp.b -15(%a3,%d6.w),%d0",
+          "beq.s .l1_pawn",
+          "moveq #0,%d7",
+          "move.b 32(%a2),%d7",
+          ".l1_np:",
+          "move.l %d2,%a1",
+          "moveq #0,%d2",
+          "moveq #0,%d0",
+          "lea DELTA_ATK+128,%a0",
+          "suba.w %d6,%a0",
+          "subq.w #1,%d7",
+          "bmi.s .l1_miss",
+          ".l1_loop:",
+          "move.b (%a2)+,%d0",
+          "move.b (%a0,%d0.w),%d1",
+          "bne.s .l1_cand",
+          ".l1_next:",
+          "dbra %d7,.l1_loop",
+          ".l1_miss:",
+          "move.l %a1,%d2",
+          "moveq #0,%d0",
+          "rts",
+          ".l1_cand:",
+          "move.b (%a3,%d0.w),%d2",
+          "and.b .l1_bits(%pc,%d2.w),%d1",
+          "beq.s .l1_next",
+          "and.b #0x38,%d1",
+          "beq.s .l1_hit",
+          "move.w %d6,%d1",
+          "sub.w %d0,%d1",
+          "lea DELTA_STEP+128,%a0",
+          "move.b (%a0,%d1.w),%d1",
+          "ext.w %d1",
+          ".l1_ray:",
+          "add.w %d1,%d0",
+          "cmp.w %d6,%d0",
+          "beq.s .l1_hit",
+          "tst.b (%a3,%d0.w)",
+          "beq.s .l1_ray",
+          "lea DELTA_ATK+128,%a0",
+          "suba.w %d6,%a0",
+          "dbra %d7,.l1_loop",
+          "bra.s .l1_miss",
+          ".l1_hit:",
+          "move.l %a1,%d2",
+          "moveq #1,%d0",
+          "rts",
+          ".l1_bits:",
+          ".byte 0,1,4,8,16,32,64,0,0,2,4,8,16,32,64,0"
+        ],
+        "exits": [
+          {
+            "index": 13,
+            "reg": "%d0",
+            "answer": 1
+          },
+          {
+            "index": 39,
+            "reg": "%d0",
+            "answer": 0
+          },
+          {
+            "index": 64,
+            "reg": "%d0",
+            "answer": 1
+          }
+        ],
+        "sites": [
+          {
+            "index": 224,
+            "kind": "opaque",
+            "deleted": [],
+            "kills": {},
+            "removed": [
+              "bsr.w .l1_scan"
+            ],
+            "terminals": [
+              [
+                "moveq #1,%d0",
+                "bra.w .p10_0_after"
+              ],
+              [
+                "moveq #0,%d0",
+                "bra.w .p10_0_after"
+              ],
+              [
+                "moveq #1,%d0",
+                "bra.w .p10_0_after"
+              ]
+            ],
+            "labels": {
+              ".l1_scan": ".p10_0_l1_scan",
+              ".l1_pawn": ".p10_0_l1_pawn",
+              ".l1_white": ".p10_0_l1_white",
+              ".l1_np": ".p10_0_l1_np",
+              ".l1_loop": ".p10_0_l1_loop",
+              ".l1_next": ".p10_0_l1_next",
+              ".l1_miss": ".p10_0_l1_miss",
+              ".l1_cand": ".p10_0_l1_cand",
+              ".l1_ray": ".p10_0_l1_ray",
+              ".l1_hit": ".p10_0_l1_hit",
+              ".l1_bits": ".p10_0_l1_bits"
+            }
+          },
+          {
+            "index": 301,
+            "kind": "opaque",
+            "deleted": [],
+            "kills": {},
+            "removed": [
+              "bsr.w .l1_scan"
+            ],
+            "terminals": [
+              [
+                "moveq #1,%d0",
+                "bra.w .p10_1_after"
+              ],
+              [
+                "moveq #0,%d0",
+                "bra.w .p10_1_after"
+              ],
+              [
+                "moveq #1,%d0",
+                "bra.w .p10_1_after"
+              ]
+            ],
+            "labels": {
+              ".l1_scan": ".p10_1_l1_scan",
+              ".l1_pawn": ".p10_1_l1_pawn",
+              ".l1_white": ".p10_1_l1_white",
+              ".l1_np": ".p10_1_l1_np",
+              ".l1_loop": ".p10_1_l1_loop",
+              ".l1_next": ".p10_1_l1_next",
+              ".l1_miss": ".p10_1_l1_miss",
+              ".l1_cand": ".p10_1_l1_cand",
+              ".l1_ray": ".p10_1_l1_ray",
+              ".l1_hit": ".p10_1_l1_hit",
+              ".l1_bits": ".p10_1_l1_bits"
+            }
+          }
+        ],
+        "widened": [
+          "beq.s .mm_legal",
+          "beq.s .mm_ret2",
+          "beq.s .mm_ret2"
+        ]
+      },
+      "before": "416358454d142b811a39ac5c6f3c48bda43eb2f9c8c1d080599c8901b018b183",
+      "after": "63912a375294f8af317ca140b3e56279f5d1019e370474b393edc1f69411c2bb"
+    },
+    "route": {
+      "leaf": {
+        "body": [
+          ".l1_scan:",
+          "tst.b %d1",
+          "bne.s .l1_white",
+          "moveq #9,%d0",
+          "cmp.b 17(%a3,%d6.w),%d0",
+          "beq.s .l1_pawn",
+          "cmp.b 15(%a3,%d6.w),%d0",
+          "beq.s .l1_pawn",
+          "moveq #0,%d7",
+          "move.b 33(%a2),%d7",
+          "lea 16(%a2),%a2",
+          "bra.s .l1_np",
+          ".l1_pawn:",
+          "moveq #1,%d0",
+          "rts",
+          ".l1_white:",
+          "moveq #1,%d0",
+          "cmp.b -17(%a3,%d6.w),%d0",
+          "beq.s .l1_pawn",
+          "cmp.b -15(%a3,%d6.w),%d0",
+          "beq.s .l1_pawn",
+          "moveq #0,%d7",
+          "move.b 32(%a2),%d7",
+          ".l1_np:",
+          "move.l %d2,%a1",
+          "moveq #0,%d2",
+          "moveq #0,%d0",
+          "lea DELTA_ATK+128,%a0",
+          "suba.w %d6,%a0",
+          "subq.w #1,%d7",
+          "bmi.s .l1_miss",
+          ".l1_loop:",
+          "move.b (%a2)+,%d0",
+          "move.b (%a0,%d0.w),%d1",
+          "bne.s .l1_cand",
+          ".l1_next:",
+          "dbra %d7,.l1_loop",
+          ".l1_miss:",
+          "move.l %a1,%d2",
+          "moveq #0,%d0",
+          "rts",
+          ".l1_cand:",
+          "move.b (%a3,%d0.w),%d2",
+          "and.b .l1_bits(%pc,%d2.w),%d1",
+          "beq.s .l1_next",
+          "and.b #0x38,%d1",
+          "beq.s .l1_hit",
+          "move.w %d6,%d1",
+          "sub.w %d0,%d1",
+          "lea DELTA_STEP+128,%a0",
+          "move.b (%a0,%d1.w),%d1",
+          "ext.w %d1",
+          ".l1_ray:",
+          "add.w %d1,%d0",
+          "cmp.w %d6,%d0",
+          "beq.s .l1_hit",
+          "tst.b (%a3,%d0.w)",
+          "beq.s .l1_ray",
+          "lea DELTA_ATK+128,%a0",
+          "suba.w %d6,%a0",
+          "dbra %d7,.l1_loop",
+          "bra.s .l1_miss",
+          ".l1_hit:",
+          "move.l %a1,%d2",
+          "moveq #1,%d0",
+          "rts",
+          ".l1_bits:",
+          ".byte 0,1,4,8,16,32,64,0,0,2,4,8,16,32,64,0"
+        ],
+        "exits": [
+          {
+            "index": 13,
+            "reg": "%d0",
+            "answer": 1
+          },
+          {
+            "index": 39,
+            "reg": "%d0",
+            "answer": 0
+          },
+          {
+            "index": 64,
+            "reg": "%d0",
+            "answer": 1
+          }
+        ],
+        "sites": [
+          {
+            "index": 224,
+            "kind": "branch",
+            "deleted": [],
+            "kills": {
+              ".mm_legal": [
+                "tst.l %d4",
+                "bmi.s .mm_gives_chk",
+                [
+                  "lea 256(%a5),%a2",
+                  "moveq #0,%d0"
+                ],
+                [
+                  "moveq #1,%d0"
+                ]
+              ],
+              ".ur_entry": [
+                "subq.w #1,454(%a5)",
+                "move.l 450(%a5),%d0"
+              ]
+            },
+            "removed": [
+              "bsr.w .l1_scan",
+              "beq.s .mm_legal"
+            ],
+            "terminals": [
+              [
+                "bra.w .ur_entry"
+              ],
+              [
+                "bra.w .mm_legal"
+              ],
+              [
+                "bra.w .ur_entry"
+              ]
+            ],
+            "labels": {
+              ".l1_scan": ".p10_0_l1_scan",
+              ".l1_pawn": ".p10_0_l1_pawn",
+              ".l1_white": ".p10_0_l1_white",
+              ".l1_np": ".p10_0_l1_np",
+              ".l1_loop": ".p10_0_l1_loop",
+              ".l1_next": ".p10_0_l1_next",
+              ".l1_miss": ".p10_0_l1_miss",
+              ".l1_cand": ".p10_0_l1_cand",
+              ".l1_ray": ".p10_0_l1_ray",
+              ".l1_hit": ".p10_0_l1_hit",
+              ".l1_bits": ".p10_0_l1_bits"
+            }
+          },
+          {
+            "index": 301,
+            "kind": "return",
+            "deleted": [
+              24,
+              38,
+              63
+            ],
+            "kills": {},
+            "removed": [
+              "bsr.w .l1_scan",
+              "addq.l #1,%d0",
+              "movem.l (%sp)+,%d2-%d7/%a2-%a5",
+              "rts"
+            ],
+            "terminals": [
+              [
+                "moveq #2,%d0",
+                "movem.l (%sp)+,%d2-%d7/%a2-%a5",
+                "rts"
+              ],
+              [
+                "moveq #1,%d0",
+                "movem.l (%sp)+,%d2-%d7/%a2-%a5",
+                "rts"
+              ],
+              [
+                "moveq #2,%d0",
+                "movem.l (%sp)+,%d2-%d7/%a2-%a5",
+                "rts"
+              ]
+            ],
+            "labels": {
+              ".l1_scan": ".p10_1_l1_scan",
+              ".l1_pawn": ".p10_1_l1_pawn",
+              ".l1_white": ".p10_1_l1_white",
+              ".l1_np": ".p10_1_l1_np",
+              ".l1_loop": ".p10_1_l1_loop",
+              ".l1_next": ".p10_1_l1_next",
+              ".l1_miss": ".p10_1_l1_miss",
+              ".l1_cand": ".p10_1_l1_cand",
+              ".l1_ray": ".p10_1_l1_ray",
+              ".l1_hit": ".p10_1_l1_hit",
+              ".l1_bits": ".p10_1_l1_bits"
+            }
+          }
+        ],
+        "widened": [
+          "beq.s .mm_legal",
+          "beq.s .mm_ret2",
+          "beq.s .mm_ret2"
+        ]
+      },
+      "before": "416358454d142b811a39ac5c6f3c48bda43eb2f9c8c1d080599c8901b018b183",
+      "after": "3748d8bcc128a72d14e98d9ffeac92ffe31d86459660e0bc6f7feb846e3bca37"
+    },
+    "guard": {
+      "guards": [
+        {
+          "index": 213,
+          "bypass": 217,
+          "test": [
+            "btst #3,%d4"
+          ],
+          "killed": [
+            "move.w %d2,%d0"
+          ]
+        },
+        {
+          "index": 288,
+          "bypass": 296,
+          "test": [
+            "move.w %d4,%d1",
+            "and.w #2056,%d1"
+          ],
+          "killed": [
+            "moveq #1,%d0",
+            "movem.l (%sp)+,%d2-%d7/%a2-%a5",
+            "rts"
+          ]
+        }
+      ],
+      "before": "416358454d142b811a39ac5c6f3c48bda43eb2f9c8c1d080599c8901b018b183",
+      "after": "6f6a219633132ae802c51d48273aad66e50474717ebcf27f522eeea5e6831101"
+    },
+    "both": {
+      "guards": [
+        {
+          "index": 213,
+          "bypass": 217,
+          "test": [
+            "btst #3,%d4"
+          ],
+          "killed": [
+            "move.w %d2,%d0"
+          ]
+        },
+        {
+          "index": 288,
+          "bypass": 296,
+          "test": [
+            "move.w %d4,%d1",
+            "and.w #2056,%d1"
+          ],
+          "killed": [
+            "moveq #1,%d0",
+            "movem.l (%sp)+,%d2-%d7/%a2-%a5",
+            "rts"
+          ]
+        }
+      ],
+      "leaf": {
+        "body": [
+          ".l1_scan:",
+          "tst.b %d1",
+          "bne.s .l1_white",
+          "moveq #9,%d0",
+          "cmp.b 17(%a3,%d6.w),%d0",
+          "beq.s .l1_pawn",
+          "cmp.b 15(%a3,%d6.w),%d0",
+          "beq.s .l1_pawn",
+          "moveq #0,%d7",
+          "move.b 33(%a2),%d7",
+          "lea 16(%a2),%a2",
+          "bra.s .l1_np",
+          ".l1_pawn:",
+          "moveq #1,%d0",
+          "rts",
+          ".l1_white:",
+          "moveq #1,%d0",
+          "cmp.b -17(%a3,%d6.w),%d0",
+          "beq.s .l1_pawn",
+          "cmp.b -15(%a3,%d6.w),%d0",
+          "beq.s .l1_pawn",
+          "moveq #0,%d7",
+          "move.b 32(%a2),%d7",
+          ".l1_np:",
+          "move.l %d2,%a1",
+          "moveq #0,%d2",
+          "moveq #0,%d0",
+          "lea DELTA_ATK+128,%a0",
+          "suba.w %d6,%a0",
+          "subq.w #1,%d7",
+          "bmi.s .l1_miss",
+          ".l1_loop:",
+          "move.b (%a2)+,%d0",
+          "move.b (%a0,%d0.w),%d1",
+          "bne.s .l1_cand",
+          ".l1_next:",
+          "dbra %d7,.l1_loop",
+          ".l1_miss:",
+          "move.l %a1,%d2",
+          "moveq #0,%d0",
+          "rts",
+          ".l1_cand:",
+          "move.b (%a3,%d0.w),%d2",
+          "and.b .l1_bits(%pc,%d2.w),%d1",
+          "beq.s .l1_next",
+          "and.b #0x38,%d1",
+          "beq.s .l1_hit",
+          "move.w %d6,%d1",
+          "sub.w %d0,%d1",
+          "lea DELTA_STEP+128,%a0",
+          "move.b (%a0,%d1.w),%d1",
+          "ext.w %d1",
+          ".l1_ray:",
+          "add.w %d1,%d0",
+          "cmp.w %d6,%d0",
+          "beq.s .l1_hit",
+          "tst.b (%a3,%d0.w)",
+          "beq.s .l1_ray",
+          "lea DELTA_ATK+128,%a0",
+          "suba.w %d6,%a0",
+          "dbra %d7,.l1_loop",
+          "bra.s .l1_miss",
+          ".l1_hit:",
+          "move.l %a1,%d2",
+          "moveq #1,%d0",
+          "rts",
+          ".l1_bits:",
+          ".byte 0,1,4,8,16,32,64,0,0,2,4,8,16,32,64,0"
+        ],
+        "exits": [
+          {
+            "index": 13,
+            "reg": "%d0",
+            "answer": 1
+          },
+          {
+            "index": 39,
+            "reg": "%d0",
+            "answer": 0
+          },
+          {
+            "index": 64,
+            "reg": "%d0",
+            "answer": 1
+          }
+        ],
+        "sites": [
+          {
+            "index": 227,
+            "kind": "branch",
+            "deleted": [],
+            "kills": {
+              ".mm_legal": [
+                "tst.l %d4",
+                "bmi.s .mm_gives_chk",
+                [
+                  "lea 256(%a5),%a2",
+                  "moveq #0,%d0"
+                ],
+                [
+                  "moveq #1,%d0"
+                ]
+              ],
+              ".ur_entry": [
+                "subq.w #1,454(%a5)",
+                "move.l 450(%a5),%d0"
+              ]
+            },
+            "removed": [
+              "bsr.w .l1_scan",
+              "beq.s .mm_legal"
+            ],
+            "terminals": [
+              [
+                "bra.w .ur_entry"
+              ],
+              [
+                "bra.w .mm_legal"
+              ],
+              [
+                "bra.w .ur_entry"
+              ]
+            ],
+            "labels": {
+              ".l1_scan": ".p10_0_l1_scan",
+              ".l1_pawn": ".p10_0_l1_pawn",
+              ".l1_white": ".p10_0_l1_white",
+              ".l1_np": ".p10_0_l1_np",
+              ".l1_loop": ".p10_0_l1_loop",
+              ".l1_next": ".p10_0_l1_next",
+              ".l1_miss": ".p10_0_l1_miss",
+              ".l1_cand": ".p10_0_l1_cand",
+              ".l1_ray": ".p10_0_l1_ray",
+              ".l1_hit": ".p10_0_l1_hit",
+              ".l1_bits": ".p10_0_l1_bits"
+            }
+          },
+          {
+            "index": 308,
+            "kind": "return",
+            "deleted": [
+              24,
+              38,
+              63
+            ],
+            "kills": {},
+            "removed": [
+              "bsr.w .l1_scan",
+              "addq.l #1,%d0",
+              "movem.l (%sp)+,%d2-%d7/%a2-%a5",
+              "rts"
+            ],
+            "terminals": [
+              [
+                "moveq #2,%d0",
+                "movem.l (%sp)+,%d2-%d7/%a2-%a5",
+                "rts"
+              ],
+              [
+                "moveq #1,%d0",
+                "movem.l (%sp)+,%d2-%d7/%a2-%a5",
+                "rts"
+              ],
+              [
+                "moveq #2,%d0",
+                "movem.l (%sp)+,%d2-%d7/%a2-%a5",
+                "rts"
+              ]
+            ],
+            "labels": {
+              ".l1_scan": ".p10_1_l1_scan",
+              ".l1_pawn": ".p10_1_l1_pawn",
+              ".l1_white": ".p10_1_l1_white",
+              ".l1_np": ".p10_1_l1_np",
+              ".l1_loop": ".p10_1_l1_loop",
+              ".l1_next": ".p10_1_l1_next",
+              ".l1_miss": ".p10_1_l1_miss",
+              ".l1_cand": ".p10_1_l1_cand",
+              ".l1_ray": ".p10_1_l1_ray",
+              ".l1_hit": ".p10_1_l1_hit",
+              ".l1_bits": ".p10_1_l1_bits"
+            }
+          }
+        ],
+        "widened": [
+          "beq.s .mm_legal",
+          "beq.s .mm_ret2",
+          "beq.s .mm_ret2"
+        ]
+      },
+      "before": "416358454d142b811a39ac5c6f3c48bda43eb2f9c8c1d080599c8901b018b183",
+      "after": "9f4b2d54907e2a366e5f2e4b7280c7843f31b0a6a8df8d786a7859008dd93b9c"
+    }
+  }
+}

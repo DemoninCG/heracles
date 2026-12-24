@@ -1,0 +1,119 @@
+{
+  "W112_s2-loop": {
+    "application": "2c5d671c881c11c0f0325c47d84dfe5c612d14414d024d32cd3eba5e5a1d59b2",
+    "disassembled": 13879,
+    "symbols": 81,
+    "covered": 56,
+    "window_symbols": 9,
+    "counts": {
+      "instructions": 897,
+      "length2": 22,
+      "length3": 1
+    },
+    "barriers": 12982,
+    "frequent_barriers": [
+      [
+        "movel",
+        1021
+      ],
+      [
+        "movew",
+        953
+      ],
+      [
+        "addl",
+        901
+      ],
+      [
+        "moveb",
+        809
+      ],
+      [
+        "moveq",
+        767
+      ],
+      [
+        "lea",
+        631
+      ],
+      [
+        "subl",
+        568
+      ],
+      [
+        "moveal",
+        558
+      ],
+      [
+        "bnes",
+        310
+      ],
+      [
+        "addql",
+        281
+      ]
+    ],
+    "families": 11,
+    "hits": 12,
+    "new": 11,
+    "shorter": []
+  },
+  "W64_s2-unroll": {
+    "application": "c1a722063ea5c81cabc3b6369b853135d66722813eab95ecec21a893f6271bbc",
+    "disassembled": 19682,
+    "symbols": 75,
+    "covered": 48,
+    "window_symbols": 12,
+    "counts": {
+      "instructions": 1664,
+      "length2": 92
+    },
+    "barriers": 18018,
+    "frequent_barriers": [
+      [
+        "moveb",
+        1474
+      ],
+      [
+        "movel",
+        1425
+      ],
+      [
+        "movew",
+        1099
+      ],
+      [
+        "moveq",
+        1083
+      ],
+      [
+        "addl",
+        1046
+      ],
+      [
+        "lea",
+        799
+      ],
+      [
+        "moveal",
+        740
+      ],
+      [
+        "subl",
+        623
+      ],
+      [
+        "beqw",
+        458
+      ],
+      [
+        "braw",
+        436
+      ]
+    ],
+    "families": 14,
+    "hits": 88,
+    "new": 4,
+    "shorter": []
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "size": 170,
+  "refs": [
+    [
+      62,
+      "DELTA_ATK",
+      "R_68K_32",
+      "80"
+    ],
+    [
+      112,
+      "DELTA_STEP",
+      "R_68K_32",
+      "80"
+    ],
+    [
+      136,
+      "DELTA_ATK",
+      "R_68K_32",
+      "80"
+    ]
+  ],
+  "code": "9a14431f8aafba218f0b91ffea9c9c31474ef4c1fef2772f6c4ccaee31f0cd46"
+}

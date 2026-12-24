@@ -1,0 +1,71 @@
+{
+  "build": {
+    "player": "W112_s2-loop",
+    "arm": "p1-P4-lean-mixed-chains",
+    "flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "mac_flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "application": "f2c7d96fb354b48510a3e5f39dddd27cec820ee81fdf275402b3c97536c599d8",
+    "disk": "d2c7213df5646c53f158a10644b13d84f89b5d8b4d72bdd9cef80aa2160535ec",
+    "free": 14336,
+    "bytes": 142398,
+    "patch": "d84d11db34168a345cda0471a9c21c3a26d18b0a3e40946b3a72b5fad1a647b6",
+    "uci": "99c7aa8aa929af242329ab84b2564abc5c1873530a89e7ad345ba7fc69f7c23b"
+  },
+  "body": "62711a37cba4470f347cecec8ee429e46d095e153c6c8942eadf3a12421cf5e1",
+  "cases": [
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": "e2e4 c7c5 e4e5 d7d5 e5d6 e7d6 g1f3 g8f6 f1b5 b8c6 e1g1 f8e7 d2d4 e8g8",
+      "intervals": 105,
+      "checks": 665
+    },
+    {
+      "fen": "r3k2r/ppp2ppp/8/3pP3/8/8/PPP2PPP/R3K2R w KQkq d6 0 1",
+      "moves": "e1c1 e8d7 d1d5 d7e6 h1e1 e6d5 e1d1 d5e4",
+      "intervals": 36,
+      "checks": 156
+    },
+    {
+      "fen": "r3k2r/1P6/8/3pP3/8/8/6p1/R2K3R w kq d6 0 1",
+      "moves": "d1e1 e8d7 b7a8q g2h1q e1d2 h1a1 a8d5 d7e7",
+      "intervals": 36,
+      "checks": 156
+    }
+  ],
+  "signatures": {
+    "nnue_refresh_m68k": {
+      "size": 310,
+      "refs": [],
+      "code": "a0cdb054ee6e18172f8ffecda8fc54a5e05a308994da9db2d60eb3a17547a702"
+    },
+    "nnue_apply_both_m68k": {
+      "size": 1612,
+      "refs": [
+        [
+          14,
+          "edge_direct"
+        ]
+      ],
+      "code": "ef472ea18e6b4e6304fbecb2fc1929a352266a34fcf394d42e723f64c4585acd"
+    },
+    "nnue_upd_cap_m68k": {
+      "size": 434,
+      "refs": [],
+      "code": "263447dec1f56e4e2e61047b8cc360c0ecc1b722b8b118fa511304a79cf0baa5"
+    },
+    "nnue_upd_quiet_m68k": {
+      "size": 318,
+      "refs": [],
+      "code": "b862513e9c6c6d23dad1871fefeccec3a3bc0bb15108fb7c814501b8dde6d774"
+    }
+  },
+  "production": "e99898344f497c8ef44325421c6e5b158a7ec41d536ca8614c9e828479e7d527"
+}

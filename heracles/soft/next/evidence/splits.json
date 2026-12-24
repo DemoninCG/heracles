@@ -1,0 +1,2347 @@
+{
+  "tactical": {
+    "grow": {
+      "task": "tactical",
+      "arm": "grow",
+      "tests": 648,
+      "stats": {
+        "rounds": 1,
+        "states": 169,
+        "clauses": 3888,
+        "tables": 648,
+        "joins": 1412,
+        "parent_hits": 1244,
+        "fact_hits": 3243
+      },
+      "failures": [],
+      "checked": 16384,
+      "clocks": 450560,
+      "size": 12,
+      "code": [
+        [
+          "word",
+          "ge",
+          "promote"
+        ],
+        [
+          "byte",
+          "lt",
+          "both"
+        ],
+        [
+          "bit3",
+          "eq",
+          "capture"
+        ],
+        [
+          "",
+          "",
+          "ep"
+        ]
+      ],
+      "proof_wall_ns": 305145812,
+      "first_wall_ns": 887783766,
+      "cpu_ns": 215122807,
+      "rss_kib": 17504
+    },
+    "directed": {
+      "task": "tactical",
+      "arm": "directed",
+      "tests": 648,
+      "stats": {
+        "rounds": 9,
+        "states": 3837,
+        "clauses": 53136,
+        "evaluations": 4901,
+        "joins": 292627,
+        "tables": 11,
+        "parent_hits": 288799,
+        "fact_hits": 184743
+      },
+      "failures": [
+        [
+          "byte",
+          "eq",
+          "capture",
+          "capture",
+          32769
+        ],
+        [
+          "cmp2",
+          "mi",
+          "ep",
+          "capture",
+          32770
+        ],
+        [
+          "cmp3",
+          "mi",
+          "ep",
+          "capture",
+          32771
+        ],
+        [
+          "cmp4",
+          "mi",
+          "ep",
+          "capture",
+          32772
+        ],
+        [
+          "cmp5",
+          "mi",
+          "ep",
+          "capture",
+          32773
+        ],
+        [
+          "cmp6",
+          "mi",
+          "ep",
+          "capture",
+          32774
+        ],
+        [
+          "cmp7",
+          "mi",
+          "ep",
+          "capture",
+          32775
+        ],
+        [
+          "cmp8",
+          "mi",
+          "ep",
+          "capture",
+          32784
+        ]
+      ],
+      "checked": 16384,
+      "clocks": 450560,
+      "size": 12,
+      "code": [
+        [
+          "word",
+          "ge",
+          "promote"
+        ],
+        [
+          "byte",
+          "lt",
+          "both"
+        ],
+        [
+          "bit3",
+          "eq",
+          "capture"
+        ],
+        [
+          "",
+          "",
+          "ep"
+        ]
+      ],
+      "proof_wall_ns": 392945722,
+      "first_wall_ns": 22199940250,
+      "cpu_ns": 4450140618,
+      "rss_kib": 13996
+    },
+    "hybrid": {
+      "task": "tactical",
+      "arm": "hybrid",
+      "tests": 648,
+      "stats": {
+        "rounds": 1,
+        "states": 169,
+        "clauses": 3888,
+        "evaluations": 5627,
+        "tables": 236,
+        "joins": 1412,
+        "parent_hits": 1244,
+        "fact_hits": 10517
+      },
+      "failures": [
+        [
+          "byte",
+          "ls",
+          "capture",
+          "capture",
+          32769
+        ],
+        [
+          "cmp-28873",
+          "gt",
+          "promote",
+          "capture",
+          36864
+        ],
+        [
+          "cmp-1",
+          "pl",
+          "promote",
+          "promote",
+          32767
+        ],
+        [
+          "cmp-1",
+          "ge",
+          "promote",
+          "both",
+          65535
+        ],
+        [
+          "cmp9",
+          "mi",
+          "both",
+          "ep",
+          32777
+        ],
+        [
+          "cmp10",
+          "mi",
+          "both",
+          "ep",
+          32778
+        ],
+        [
+          "cmp11",
+          "mi",
+          "both",
+          "ep",
+          32779
+        ],
+        [
+          "cmp12",
+          "mi",
+          "both",
+          "ep",
+          32780
+        ],
+        [
+          "cmp13",
+          "mi",
+          "both",
+          "ep",
+          32781
+        ],
+        [
+          "cmp14",
+          "mi",
+          "both",
+          "ep",
+          32782
+        ],
+        [
+          "cmp15",
+          "mi",
+          "both",
+          "ep",
+          32783
+        ],
+        [
+          "cmp16",
+          "mi",
+          "both",
+          "ep",
+          32792
+        ],
+        [
+          "cmp94",
+          "mi",
+          "both",
+          "ep",
+          32862
+        ],
+        [
+          "cmp95",
+          "mi",
+          "both",
+          "ep",
+          32863
+        ],
+        [
+          "cmp96",
+          "mi",
+          "both",
+          "ep",
+          32872
+        ],
+        [
+          "cmp399",
+          "mi",
+          "both",
+          "ep",
+          33288
+        ],
+        [
+          "cmp1019",
+          "mi",
+          "both",
+          "ep",
+          33800
+        ]
+      ],
+      "checked": 16384,
+      "clocks": 450560,
+      "size": 12,
+      "code": [
+        [
+          "word",
+          "ge",
+          "promote"
+        ],
+        [
+          "byte",
+          "lt",
+          "both"
+        ],
+        [
+          "bit3",
+          "eq",
+          "capture"
+        ],
+        [
+          "",
+          "",
+          "ep"
+        ]
+      ],
+      "proof_wall_ns": 587451643,
+      "first_wall_ns": 1299049889,
+      "cpu_ns": 242138636,
+      "rss_kib": 15940
+    }
+  },
+  "clip": {
+    "grow": {
+      "task": "clip",
+      "arm": "grow",
+      "tests": 648,
+      "stats": {
+        "rounds": 1,
+        "states": 97,
+        "clauses": 2592,
+        "tables": 648,
+        "joins": 410,
+        "parent_hits": 314,
+        "fact_hits": 1946
+      },
+      "failures": [],
+      "checked": 65536,
+      "clocks": 1377274,
+      "size": 10,
+      "code": [
+        [
+          "word",
+          "lt",
+          "skip"
+        ],
+        [
+          "cmp508",
+          "le",
+          "lookup"
+        ],
+        [
+          "",
+          "",
+          "clip"
+        ]
+      ],
+      "proof_wall_ns": 1006145101,
+      "first_wall_ns": 1403787036,
+      "cpu_ns": 347600421,
+      "rss_kib": 17476
+    },
+    "directed": {
+      "task": "clip",
+      "arm": "directed",
+      "tests": 648,
+      "stats": {
+        "rounds": 23,
+        "states": 3695,
+        "clauses": 59616,
+        "evaluations": 7890,
+        "joins": 159286,
+        "tables": 24,
+        "parent_hits": 155614,
+        "fact_hits": 301258
+      },
+      "failures": [
+        [
+          "word",
+          "eq",
+          "lookup",
+          "lookup",
+          1
+        ],
+        [
+          "byte",
+          "ge",
+          "lookup",
+          "lookup",
+          128
+        ],
+        [
+          "cmp399",
+          "vs",
+          "skip",
+          "skip",
+          33167
+        ],
+        [
+          "cmp400",
+          "vs",
+          "skip",
+          "skip",
+          33168
+        ],
+        [
+          "cmp401",
+          "vs",
+          "skip",
+          "skip",
+          33169
+        ],
+        [
+          "cmp499",
+          "vs",
+          "skip",
+          "skip",
+          33267
+        ],
+        [
+          "cmp500",
+          "vs",
+          "skip",
+          "skip",
+          33268
+        ],
+        [
+          "cmp501",
+          "vs",
+          "skip",
+          "skip",
+          33269
+        ],
+        [
+          "cmp507",
+          "vs",
+          "skip",
+          "skip",
+          33275
+        ],
+        [
+          "cmp508",
+          "vs",
+          "skip",
+          "skip",
+          33276
+        ],
+        [
+          "cmp509",
+          "hi",
+          "skip",
+          "clip",
+          510
+        ],
+        [
+          "cmp509",
+          "vs",
+          "skip",
+          "skip",
+          33277
+        ],
+        [
+          "cmp399",
+          "cs",
+          "lookup",
+          "lookup",
+          399
+        ],
+        [
+          "cmp399",
+          "le",
+          "lookup",
+          "lookup",
+          400
+        ],
+        [
+          "cmp400",
+          "le",
+          "lookup",
+          "lookup",
+          401
+        ],
+        [
+          "cmp401",
+          "le",
+          "lookup",
+          "lookup",
+          402
+        ],
+        [
+          "cmp499",
+          "cs",
+          "lookup",
+          "lookup",
+          499
+        ],
+        [
+          "cmp499",
+          "le",
+          "lookup",
+          "lookup",
+          500
+        ],
+        [
+          "cmp500",
+          "le",
+          "lookup",
+          "lookup",
+          501
+        ],
+        [
+          "cmp501",
+          "le",
+          "lookup",
+          "lookup",
+          502
+        ],
+        [
+          "cmp507",
+          "cs",
+          "lookup",
+          "lookup",
+          507
+        ],
+        [
+          "cmp507",
+          "le",
+          "lookup",
+          "lookup",
+          508
+        ]
+      ],
+      "checked": 65536,
+      "clocks": 1377274,
+      "size": 10,
+      "code": [
+        [
+          "word",
+          "lt",
+          "skip"
+        ],
+        [
+          "cmp508",
+          "le",
+          "lookup"
+        ],
+        [
+          "",
+          "",
+          "clip"
+        ]
+      ],
+      "proof_wall_ns": 835416240,
+      "first_wall_ns": 11433632547,
+      "cpu_ns": 2360880404,
+      "rss_kib": 14244
+    },
+    "hybrid": {
+      "task": "clip",
+      "arm": "hybrid",
+      "tests": 648,
+      "stats": {
+        "rounds": 1,
+        "states": 97,
+        "clauses": 2592,
+        "evaluations": 5583,
+        "tables": 184,
+        "joins": 410,
+        "parent_hits": 314,
+        "fact_hits": 7539
+      },
+      "failures": [
+        [
+          "word",
+          "ls",
+          "lookup",
+          "lookup",
+          1
+        ],
+        [
+          "byte",
+          "mi",
+          "clip",
+          "lookup",
+          128
+        ],
+        [
+          "cmp-28873",
+          "le",
+          "skip",
+          "skip",
+          36664
+        ],
+        [
+          "cmp-28872",
+          "le",
+          "skip",
+          "skip",
+          36665
+        ],
+        [
+          "cmp-28871",
+          "le",
+          "skip",
+          "skip",
+          36666
+        ],
+        [
+          "cmp-1",
+          "mi",
+          "skip",
+          "clip",
+          32767
+        ],
+        [
+          "cmp-1",
+          "lt",
+          "skip",
+          "skip",
+          65535
+        ],
+        [
+          "cmp399",
+          "ls",
+          "lookup",
+          "lookup",
+          400
+        ],
+        [
+          "cmp400",
+          "ls",
+          "lookup",
+          "lookup",
+          401
+        ],
+        [
+          "cmp401",
+          "ls",
+          "lookup",
+          "lookup",
+          402
+        ],
+        [
+          "cmp499",
+          "ls",
+          "lookup",
+          "lookup",
+          500
+        ],
+        [
+          "cmp500",
+          "ls",
+          "lookup",
+          "lookup",
+          501
+        ],
+        [
+          "cmp501",
+          "ls",
+          "lookup",
+          "lookup",
+          502
+        ],
+        [
+          "cmp507",
+          "ls",
+          "lookup",
+          "lookup",
+          508
+        ]
+      ],
+      "checked": 65536,
+      "clocks": 1377274,
+      "size": 10,
+      "code": [
+        [
+          "word",
+          "lt",
+          "skip"
+        ],
+        [
+          "cmp508",
+          "le",
+          "lookup"
+        ],
+        [
+          "",
+          "",
+          "clip"
+        ]
+      ],
+      "proof_wall_ns": 1186515657,
+      "first_wall_ns": 1792425569,
+      "cpu_ns": 348985403,
+      "rss_kib": 15472
+    }
+  },
+  "tt": {
+    "grow": {
+      "task": "tt",
+      "arm": "grow",
+      "tests": 648,
+      "stats": {
+        "rounds": 1,
+        "states": 13,
+        "clauses": 1944,
+        "tables": 648,
+        "joins": 20,
+        "parent_hits": 8,
+        "fact_hits": 1298
+      },
+      "failures": [],
+      "checked": 65536,
+      "clocks": 2050398,
+      "size": 12,
+      "code": [
+        [
+          "cmp-28872",
+          "lt",
+          "add"
+        ],
+        [
+          "cmp28872",
+          "gt",
+          "sub"
+        ],
+        [
+          "",
+          "",
+          "pass"
+        ]
+      ],
+      "proof_wall_ns": 1410395539,
+      "first_wall_ns": 1908535250,
+      "cpu_ns": 432840459,
+      "rss_kib": 17376
+    },
+    "directed": {
+      "task": "tt",
+      "arm": "directed",
+      "tests": 648,
+      "stats": {
+        "rounds": 6,
+        "states": 1302,
+        "clauses": 14904,
+        "evaluations": 3694,
+        "joins": 99254,
+        "tables": 7,
+        "parent_hits": 97958,
+        "fact_hits": 52357
+      },
+      "failures": [
+        [
+          "word",
+          "eq",
+          "pass",
+          "pass",
+          1
+        ],
+        [
+          "cmp-28871",
+          "pl",
+          "pass",
+          "pass",
+          3897
+        ],
+        [
+          "cmp28871",
+          "cs",
+          "pass",
+          "pass",
+          28871
+        ],
+        [
+          "cmp28871",
+          "ls",
+          "pass",
+          "pass",
+          28872
+        ],
+        [
+          "cmp28872",
+          "ls",
+          "pass",
+          "pass",
+          36664
+        ]
+      ],
+      "checked": 65536,
+      "clocks": 2050398,
+      "size": 12,
+      "code": [
+        [
+          "cmp-28872",
+          "lt",
+          "add"
+        ],
+        [
+          "cmp28872",
+          "gt",
+          "sub"
+        ],
+        [
+          "",
+          "",
+          "pass"
+        ]
+      ],
+      "proof_wall_ns": 1697114511,
+      "first_wall_ns": 8196850638,
+      "cpu_ns": 1637955499,
+      "rss_kib": 13996
+    },
+    "hybrid": {
+      "task": "tt",
+      "arm": "hybrid",
+      "tests": 648,
+      "stats": {
+        "rounds": 1,
+        "states": 13,
+        "clauses": 1944,
+        "evaluations": 3824,
+        "tables": 17,
+        "joins": 20,
+        "parent_hits": 8,
+        "fact_hits": 5112
+      },
+      "failures": [
+        [
+          "word",
+          "ls",
+          "pass",
+          "pass",
+          1
+        ],
+        [
+          "word",
+          "mi",
+          "add",
+          "pass",
+          36664
+        ],
+        [
+          "byte",
+          "mi",
+          "sub",
+          "pass",
+          128
+        ],
+        [
+          "cmp-28873",
+          "pl",
+          "pass",
+          "pass",
+          3895
+        ],
+        [
+          "cmp-28873",
+          "lt",
+          "add",
+          "add",
+          36663
+        ],
+        [
+          "cmp-28872",
+          "pl",
+          "pass",
+          "pass",
+          3896
+        ],
+        [
+          "cmp-28871",
+          "vs",
+          "sub",
+          "pass",
+          3897
+        ],
+        [
+          "cmp28871",
+          "gt",
+          "sub",
+          "pass",
+          28872
+        ],
+        [
+          "cmp28873",
+          "eq",
+          "sub",
+          "sub",
+          28874
+        ]
+      ],
+      "checked": 65536,
+      "clocks": 2050398,
+      "size": 12,
+      "code": [
+        [
+          "cmp-28872",
+          "lt",
+          "add"
+        ],
+        [
+          "cmp28872",
+          "gt",
+          "sub"
+        ],
+        [
+          "",
+          "",
+          "pass"
+        ]
+      ],
+      "proof_wall_ns": 1787771051,
+      "first_wall_ns": 2294551962,
+      "cpu_ns": 429891346,
+      "rss_kib": 13864
+    }
+  },
+  "delta": {
+    "grow": {
+      "task": "delta",
+      "arm": "grow",
+      "tests": 648,
+      "stats": {
+        "rounds": 1,
+        "states": 41,
+        "clauses": 6480,
+        "tables": 648,
+        "joins": 208,
+        "parent_hits": 168,
+        "fact_hits": 5836
+      },
+      "failures": [],
+      "checked": 65536,
+      "clocks": 1723070,
+      "size": 24,
+      "code": [
+        [
+          "cmp95",
+          "le",
+          "pawn"
+        ],
+        [
+          "cmp1020",
+          "gt",
+          "king"
+        ],
+        [
+          "cmp500",
+          "gt",
+          "queen"
+        ],
+        [
+          "cmp400",
+          "gt",
+          "rook"
+        ],
+        [
+          "",
+          "",
+          "knight"
+        ]
+      ],
+      "proof_wall_ns": 1184733625,
+      "first_wall_ns": 1695565613,
+      "cpu_ns": 404118306,
+      "rss_kib": 17392
+    },
+    "directed": {
+      "task": "delta",
+      "arm": "directed",
+      "tests": 648,
+      "stats": {
+        "rounds": 26,
+        "states": 8590,
+        "clauses": 369360,
+        "evaluations": 8159,
+        "joins": 422911,
+        "tables": 29,
+        "parent_hits": 414347,
+        "fact_hits": 1605523
+      },
+      "failures": [
+        [
+          "byte",
+          "eq",
+          "pawn",
+          "pawn",
+          1
+        ],
+        [
+          "cmp1",
+          "le",
+          "pawn",
+          "pawn",
+          2
+        ],
+        [
+          "cmp10",
+          "cs",
+          "pawn",
+          "pawn",
+          10
+        ],
+        [
+          "cmp10",
+          "le",
+          "pawn",
+          "pawn",
+          11
+        ],
+        [
+          "cmp11",
+          "le",
+          "pawn",
+          "pawn",
+          12
+        ],
+        [
+          "cmp12",
+          "le",
+          "pawn",
+          "pawn",
+          13
+        ],
+        [
+          "cmp13",
+          "le",
+          "pawn",
+          "pawn",
+          14
+        ],
+        [
+          "cmp14",
+          "le",
+          "pawn",
+          "pawn",
+          15
+        ],
+        [
+          "cmp15",
+          "le",
+          "pawn",
+          "pawn",
+          16
+        ],
+        [
+          "cmp16",
+          "le",
+          "pawn",
+          "pawn",
+          17
+        ],
+        [
+          "cmp18",
+          "cs",
+          "pawn",
+          "pawn",
+          18
+        ],
+        [
+          "cmp18",
+          "le",
+          "pawn",
+          "pawn",
+          19
+        ],
+        [
+          "cmp19",
+          "le",
+          "pawn",
+          "pawn",
+          20
+        ],
+        [
+          "cmp20",
+          "le",
+          "pawn",
+          "pawn",
+          21
+        ],
+        [
+          "cmp94",
+          "cs",
+          "pawn",
+          "pawn",
+          94
+        ],
+        [
+          "cmp94",
+          "le",
+          "pawn",
+          "pawn",
+          95
+        ],
+        [
+          "cmp501",
+          "gt",
+          "king",
+          "queen",
+          502
+        ],
+        [
+          "cmp1019",
+          "cc",
+          "king",
+          "queen",
+          1019
+        ],
+        [
+          "cmp1019",
+          "gt",
+          "king",
+          "queen",
+          1020
+        ],
+        [
+          "cmp401",
+          "gt",
+          "queen",
+          "rook",
+          402
+        ],
+        [
+          "cmp499",
+          "cc",
+          "queen",
+          "rook",
+          499
+        ],
+        [
+          "cmp499",
+          "gt",
+          "queen",
+          "rook",
+          500
+        ],
+        [
+          "byte",
+          "le",
+          "rook",
+          "knight",
+          128
+        ],
+        [
+          "cmp399",
+          "cc",
+          "rook",
+          "knight",
+          399
+        ],
+        [
+          "cmp399",
+          "gt",
+          "rook",
+          "knight",
+          400
+        ]
+      ],
+      "checked": 65536,
+      "clocks": 1723070,
+      "size": 24,
+      "code": [
+        [
+          "cmp95",
+          "le",
+          "pawn"
+        ],
+        [
+          "cmp1020",
+          "gt",
+          "king"
+        ],
+        [
+          "cmp500",
+          "gt",
+          "queen"
+        ],
+        [
+          "cmp400",
+          "gt",
+          "rook"
+        ],
+        [
+          "",
+          "",
+          "knight"
+        ]
+      ],
+      "proof_wall_ns": 1599215717,
+      "first_wall_ns": 38215705038,
+      "cpu_ns": 7268512090,
+      "rss_kib": 14892
+    },
+    "hybrid": {
+      "task": "delta",
+      "arm": "hybrid",
+      "tests": 648,
+      "stats": {
+        "rounds": 1,
+        "states": 41,
+        "clauses": 6480,
+        "evaluations": 8116,
+        "tables": 67,
+        "joins": 208,
+        "parent_hits": 168,
+        "fact_hits": 22112
+      },
+      "failures": [
+        [
+          "word",
+          "ls",
+          "pawn",
+          "pawn",
+          1
+        ],
+        [
+          "cmp1",
+          "ls",
+          "pawn",
+          "pawn",
+          2
+        ],
+        [
+          "cmp2",
+          "ls",
+          "pawn",
+          "pawn",
+          3
+        ],
+        [
+          "cmp3",
+          "ls",
+          "pawn",
+          "pawn",
+          4
+        ],
+        [
+          "cmp4",
+          "ls",
+          "pawn",
+          "pawn",
+          5
+        ],
+        [
+          "cmp5",
+          "ls",
+          "pawn",
+          "pawn",
+          6
+        ],
+        [
+          "cmp6",
+          "ls",
+          "pawn",
+          "pawn",
+          7
+        ],
+        [
+          "cmp7",
+          "ls",
+          "pawn",
+          "pawn",
+          8
+        ],
+        [
+          "cmp8",
+          "ls",
+          "pawn",
+          "pawn",
+          9
+        ],
+        [
+          "cmp9",
+          "ls",
+          "pawn",
+          "pawn",
+          10
+        ],
+        [
+          "cmp10",
+          "ls",
+          "pawn",
+          "pawn",
+          11
+        ],
+        [
+          "cmp11",
+          "ls",
+          "pawn",
+          "pawn",
+          12
+        ],
+        [
+          "cmp12",
+          "ls",
+          "pawn",
+          "pawn",
+          13
+        ],
+        [
+          "cmp13",
+          "ls",
+          "pawn",
+          "pawn",
+          14
+        ],
+        [
+          "cmp14",
+          "ls",
+          "pawn",
+          "pawn",
+          15
+        ],
+        [
+          "cmp15",
+          "ls",
+          "pawn",
+          "pawn",
+          16
+        ],
+        [
+          "cmp16",
+          "ls",
+          "pawn",
+          "pawn",
+          17
+        ],
+        [
+          "cmp18",
+          "ls",
+          "pawn",
+          "pawn",
+          19
+        ],
+        [
+          "cmp19",
+          "ls",
+          "pawn",
+          "pawn",
+          20
+        ],
+        [
+          "cmp20",
+          "ls",
+          "pawn",
+          "pawn",
+          21
+        ],
+        [
+          "cmp94",
+          "ls",
+          "pawn",
+          "pawn",
+          95
+        ],
+        [
+          "cmp95",
+          "ls",
+          "pawn",
+          "pawn",
+          32768
+        ],
+        [
+          "cmp96",
+          "eq",
+          "knight",
+          "knight",
+          97
+        ],
+        [
+          "cmp401",
+          "eq",
+          "rook",
+          "rook",
+          402
+        ],
+        [
+          "cmp501",
+          "gt",
+          "king",
+          "queen",
+          502
+        ],
+        [
+          "cmp507",
+          "gt",
+          "king",
+          "queen",
+          508
+        ],
+        [
+          "cmp508",
+          "gt",
+          "king",
+          "queen",
+          509
+        ],
+        [
+          "cmp509",
+          "gt",
+          "king",
+          "queen",
+          510
+        ],
+        [
+          "cmp1019",
+          "gt",
+          "king",
+          "queen",
+          1020
+        ],
+        [
+          "cmp1021",
+          "eq",
+          "king",
+          "king",
+          1022
+        ],
+        [
+          "byte",
+          "gt",
+          "knight",
+          "knight",
+          128
+        ],
+        [
+          "cmp399",
+          "ls",
+          "knight",
+          "knight",
+          400
+        ],
+        [
+          "cmp499",
+          "ls",
+          "rook",
+          "rook",
+          500
+        ]
+      ],
+      "checked": 65536,
+      "clocks": 1723070,
+      "size": 24,
+      "code": [
+        [
+          "cmp95",
+          "le",
+          "pawn"
+        ],
+        [
+          "cmp1020",
+          "gt",
+          "king"
+        ],
+        [
+          "cmp500",
+          "gt",
+          "queen"
+        ],
+        [
+          "cmp400",
+          "gt",
+          "rook"
+        ],
+        [
+          "",
+          "",
+          "knight"
+        ]
+      ],
+      "proof_wall_ns": 1200890581,
+      "first_wall_ns": 1997569138,
+      "cpu_ns": 392465323,
+      "rss_kib": 14252
+    }
+  },
+  "phase": {
+    "grow": {
+      "task": "phase",
+      "arm": "grow",
+      "tests": 648,
+      "stats": {
+        "rounds": 1,
+        "states": 144,
+        "clauses": 18144,
+        "tables": 648,
+        "joins": 1227,
+        "parent_hits": 1084,
+        "fact_hits": 17503
+      },
+      "failures": [],
+      "checked": 256,
+      "clocks": 5706,
+      "size": 40,
+      "code": [
+        [
+          "cmp19",
+          "gt",
+          "7"
+        ],
+        [
+          "cmp15",
+          "gt",
+          "6"
+        ],
+        [
+          "cmp12",
+          "gt",
+          "5"
+        ],
+        [
+          "cmp10",
+          "cc",
+          "4"
+        ],
+        [
+          "cmp6",
+          "gt",
+          "3"
+        ],
+        [
+          "cmp3",
+          "gt",
+          "2"
+        ],
+        [
+          "byte",
+          "eq",
+          "0"
+        ],
+        [
+          "",
+          "",
+          "1"
+        ]
+      ],
+      "proof_wall_ns": 100537934,
+      "first_wall_ns": 610444369,
+      "cpu_ns": 153353478,
+      "rss_kib": 17476
+    },
+    "directed": {
+      "task": "phase",
+      "arm": "directed",
+      "tests": 648,
+      "stats": {
+        "rounds": 13,
+        "states": 13287,
+        "clauses": 965520,
+        "evaluations": 7441,
+        "joins": 612015,
+        "tables": 19,
+        "parent_hits": 598741,
+        "fact_hits": 4345761
+      },
+      "failures": [
+        [
+          "cmp16",
+          "gt",
+          "7",
+          "6",
+          17
+        ],
+        [
+          "cmp18",
+          "cc",
+          "7",
+          "6",
+          18
+        ],
+        [
+          "cmp18",
+          "gt",
+          "7",
+          "6",
+          19
+        ],
+        [
+          "cmp13",
+          "gt",
+          "6",
+          "5",
+          14
+        ],
+        [
+          "cmp14",
+          "gt",
+          "6",
+          "5",
+          15
+        ],
+        [
+          "cmp10",
+          "eq",
+          "4",
+          "4",
+          11
+        ],
+        [
+          "cmp11",
+          "gt",
+          "5",
+          "4",
+          12
+        ],
+        [
+          "cmp7",
+          "eq",
+          "3",
+          "3",
+          8
+        ],
+        [
+          "cmp4",
+          "eq",
+          "2",
+          "2",
+          5
+        ],
+        [
+          "cmp5",
+          "gt",
+          "3",
+          "2",
+          6
+        ],
+        [
+          "cmp1",
+          "eq",
+          "1",
+          "1",
+          2
+        ],
+        [
+          "cmp2",
+          "gt",
+          "2",
+          "1",
+          3
+        ]
+      ],
+      "checked": 256,
+      "clocks": 5706,
+      "size": 40,
+      "code": [
+        [
+          "cmp19",
+          "gt",
+          "7"
+        ],
+        [
+          "cmp15",
+          "gt",
+          "6"
+        ],
+        [
+          "cmp12",
+          "gt",
+          "5"
+        ],
+        [
+          "cmp10",
+          "cc",
+          "4"
+        ],
+        [
+          "cmp6",
+          "gt",
+          "3"
+        ],
+        [
+          "cmp3",
+          "gt",
+          "2"
+        ],
+        [
+          "byte",
+          "eq",
+          "0"
+        ],
+        [
+          "",
+          "",
+          "1"
+        ]
+      ],
+      "proof_wall_ns": 96770837,
+      "first_wall_ns": 31303875365,
+      "cpu_ns": 6880268488,
+      "rss_kib": 16428
+    },
+    "hybrid": {
+      "task": "phase",
+      "arm": "hybrid",
+      "tests": 648,
+      "stats": {
+        "rounds": 1,
+        "states": 144,
+        "clauses": 18144,
+        "evaluations": 6538,
+        "tables": 102,
+        "joins": 1227,
+        "parent_hits": 1084,
+        "fact_hits": 73501
+      },
+      "failures": [
+        [
+          "byte",
+          "le",
+          "0",
+          "7",
+          128
+        ],
+        [
+          "cmp1",
+          "eq",
+          "1",
+          "1",
+          2
+        ],
+        [
+          "cmp4",
+          "eq",
+          "2",
+          "2",
+          5
+        ],
+        [
+          "cmp7",
+          "eq",
+          "3",
+          "3",
+          8
+        ],
+        [
+          "cmp10",
+          "eq",
+          "4",
+          "4",
+          11
+        ],
+        [
+          "cmp13",
+          "eq",
+          "5",
+          "5",
+          14
+        ],
+        [
+          "cmp16",
+          "hi",
+          "7",
+          "6",
+          17
+        ],
+        [
+          "cmp18",
+          "hi",
+          "7",
+          "6",
+          19
+        ],
+        [
+          "cmp2",
+          "ls",
+          "1",
+          "1",
+          3
+        ],
+        [
+          "cmp5",
+          "ls",
+          "2",
+          "2",
+          6
+        ],
+        [
+          "cmp8",
+          "ls",
+          "3",
+          "3",
+          9
+        ],
+        [
+          "cmp11",
+          "ls",
+          "4",
+          "4",
+          12
+        ],
+        [
+          "cmp14",
+          "ls",
+          "5",
+          "5",
+          15
+        ],
+        [
+          "bit3",
+          "ne",
+          "5",
+          "7",
+          24
+        ]
+      ],
+      "checked": 256,
+      "clocks": 5706,
+      "size": 40,
+      "code": [
+        [
+          "cmp19",
+          "gt",
+          "7"
+        ],
+        [
+          "cmp15",
+          "gt",
+          "6"
+        ],
+        [
+          "cmp12",
+          "gt",
+          "5"
+        ],
+        [
+          "cmp10",
+          "cc",
+          "4"
+        ],
+        [
+          "cmp6",
+          "gt",
+          "3"
+        ],
+        [
+          "cmp3",
+          "gt",
+          "2"
+        ],
+        [
+          "byte",
+          "eq",
+          "0"
+        ],
+        [
+          "",
+          "",
+          "1"
+        ]
+      ],
+      "proof_wall_ns": 103177844,
+      "first_wall_ns": 898625146,
+      "cpu_ns": 161799775,
+      "rss_kib": 14380
+    }
+  },
+  "evasion": {
+    "grow": {
+      "task": "evasion",
+      "arm": "grow",
+      "tests": 648,
+      "stats": {
+        "rounds": 1,
+        "states": 9,
+        "clauses": 1944,
+        "tables": 648,
+        "joins": 27,
+        "parent_hits": 19,
+        "fact_hits": 1299
+      },
+      "failures": [],
+      "checked": 57344,
+      "clocks": 1236992,
+      "size": 14,
+      "code": [
+        [
+          "byte",
+          "lt",
+          "promo"
+        ],
+        [
+          "word",
+          "ge",
+          "quiet"
+        ],
+        [
+          "bit3",
+          "eq",
+          "capture"
+        ],
+        [
+          "",
+          "",
+          "ep"
+        ]
+      ],
+      "proof_wall_ns": 883887739,
+      "first_wall_ns": 1385474110,
+      "cpu_ns": 293085458,
+      "rss_kib": 17360
+    },
+    "directed": {
+      "task": "evasion",
+      "arm": "directed",
+      "tests": 648,
+      "stats": {
+        "rounds": 10,
+        "states": 4133,
+        "clauses": 69336,
+        "evaluations": 6354,
+        "joins": 455340,
+        "tables": 12,
+        "parent_hits": 451217,
+        "fact_hits": 285163
+      },
+      "failures": [
+        [
+          "word",
+          "gt",
+          "promo",
+          "quiet",
+          1
+        ],
+        [
+          "byte",
+          "eq",
+          "capture",
+          "capture",
+          32769
+        ],
+        [
+          "cmp2",
+          "mi",
+          "ep",
+          "capture",
+          32770
+        ],
+        [
+          "cmp3",
+          "mi",
+          "ep",
+          "capture",
+          32771
+        ],
+        [
+          "cmp4",
+          "mi",
+          "ep",
+          "capture",
+          32772
+        ],
+        [
+          "cmp5",
+          "mi",
+          "ep",
+          "capture",
+          32773
+        ],
+        [
+          "cmp6",
+          "mi",
+          "ep",
+          "capture",
+          32774
+        ],
+        [
+          "cmp7",
+          "mi",
+          "ep",
+          "capture",
+          32775
+        ],
+        [
+          "cmp8",
+          "mi",
+          "ep",
+          "capture",
+          32784
+        ]
+      ],
+      "checked": 57344,
+      "clocks": 1236992,
+      "size": 14,
+      "code": [
+        [
+          "byte",
+          "lt",
+          "promo"
+        ],
+        [
+          "word",
+          "ge",
+          "quiet"
+        ],
+        [
+          "bit3",
+          "eq",
+          "capture"
+        ],
+        [
+          "",
+          "",
+          "ep"
+        ]
+      ],
+      "proof_wall_ns": 901828684,
+      "first_wall_ns": 34401554935,
+      "cpu_ns": 6820764043,
+      "rss_kib": 14508
+    },
+    "hybrid": {
+      "task": "evasion",
+      "arm": "hybrid",
+      "tests": 648,
+      "stats": {
+        "rounds": 1,
+        "states": 9,
+        "clauses": 1944,
+        "evaluations": 6841,
+        "tables": 49,
+        "joins": 27,
+        "parent_hits": 19,
+        "fact_hits": 4598
+      },
+      "failures": [
+        [
+          "word",
+          "ls",
+          "quiet",
+          "quiet",
+          1
+        ],
+        [
+          "cmp1",
+          "ls",
+          "quiet",
+          "quiet",
+          2
+        ],
+        [
+          "cmp1",
+          "vs",
+          "capture",
+          "capture",
+          32769
+        ],
+        [
+          "cmp2",
+          "ls",
+          "quiet",
+          "quiet",
+          3
+        ],
+        [
+          "cmp2",
+          "vs",
+          "capture",
+          "capture",
+          32770
+        ],
+        [
+          "cmp3",
+          "ls",
+          "quiet",
+          "quiet",
+          4
+        ],
+        [
+          "cmp3",
+          "vs",
+          "capture",
+          "capture",
+          32771
+        ],
+        [
+          "cmp4",
+          "ls",
+          "quiet",
+          "quiet",
+          5
+        ],
+        [
+          "cmp4",
+          "vs",
+          "capture",
+          "capture",
+          32772
+        ],
+        [
+          "cmp5",
+          "ls",
+          "quiet",
+          "quiet",
+          6
+        ],
+        [
+          "cmp5",
+          "vs",
+          "capture",
+          "capture",
+          32773
+        ],
+        [
+          "cmp6",
+          "ls",
+          "quiet",
+          "quiet",
+          7
+        ],
+        [
+          "cmp6",
+          "vs",
+          "capture",
+          "capture",
+          32774
+        ],
+        [
+          "cmp7",
+          "ls",
+          "quiet",
+          "quiet",
+          8
+        ],
+        [
+          "cmp7",
+          "vs",
+          "capture",
+          "capture",
+          32775
+        ],
+        [
+          "cmp8",
+          "ls",
+          "quiet",
+          "quiet",
+          9
+        ],
+        [
+          "cmp8",
+          "vs",
+          "capture",
+          "capture",
+          32784
+        ],
+        [
+          "cmp9",
+          "ls",
+          "quiet",
+          "quiet",
+          10
+        ],
+        [
+          "cmp10",
+          "ls",
+          "quiet",
+          "quiet",
+          11
+        ],
+        [
+          "cmp11",
+          "ls",
+          "quiet",
+          "quiet",
+          12
+        ],
+        [
+          "cmp12",
+          "ls",
+          "quiet",
+          "quiet",
+          13
+        ],
+        [
+          "cmp13",
+          "ls",
+          "quiet",
+          "quiet",
+          14
+        ],
+        [
+          "cmp14",
+          "ls",
+          "quiet",
+          "quiet",
+          15
+        ],
+        [
+          "cmp15",
+          "ls",
+          "quiet",
+          "quiet",
+          16
+        ],
+        [
+          "cmp16",
+          "ls",
+          "quiet",
+          "quiet",
+          17
+        ],
+        [
+          "cmp18",
+          "ls",
+          "quiet",
+          "quiet",
+          19
+        ],
+        [
+          "cmp19",
+          "ls",
+          "quiet",
+          "quiet",
+          20
+        ],
+        [
+          "cmp20",
+          "ls",
+          "quiet",
+          "quiet",
+          21
+        ],
+        [
+          "cmp94",
+          "ls",
+          "quiet",
+          "quiet",
+          95
+        ],
+        [
+          "cmp95",
+          "ls",
+          "quiet",
+          "quiet",
+          96
+        ],
+        [
+          "cmp96",
+          "ls",
+          "quiet",
+          "quiet",
+          97
+        ],
+        [
+          "cmp-28873",
+          "gt",
+          "quiet",
+          "capture",
+          36864
+        ],
+        [
+          "cmp399",
+          "ls",
+          "quiet",
+          "quiet",
+          512
+        ],
+        [
+          "cmp1019",
+          "ls",
+          "quiet",
+          "quiet",
+          1024
+        ],
+        [
+          "cmp28871",
+          "ls",
+          "quiet",
+          "quiet",
+          28928
+        ],
+        [
+          "cmp28871",
+          "vc",
+          "quiet",
+          "capture",
+          61696
+        ]
+      ],
+      "checked": 57344,
+      "clocks": 1236992,
+      "size": 14,
+      "code": [
+        [
+          "byte",
+          "lt",
+          "promo"
+        ],
+        [
+          "word",
+          "ge",
+          "quiet"
+        ],
+        [
+          "bit3",
+          "eq",
+          "capture"
+        ],
+        [
+          "",
+          "",
+          "ep"
+        ]
+      ],
+      "proof_wall_ns": 872119967,
+      "first_wall_ns": 1392001176,
+      "cpu_ns": 316604960,
+      "rss_kib": 14684
+    },
+    "reuse": {
+      "task": "evasion",
+      "arm": "reuse",
+      "tests": 30,
+      "stats": {
+        "rounds": 1,
+        "states": 5,
+        "clauses": 90,
+        "tables": 30,
+        "joins": 6,
+        "parent_hits": 2,
+        "fact_hits": 63
+      },
+      "failures": [],
+      "checked": 57344,
+      "clocks": 1236992,
+      "size": 14,
+      "code": [
+        [
+          "byte",
+          "lt",
+          "promo"
+        ],
+        [
+          "word",
+          "ge",
+          "quiet"
+        ],
+        [
+          "bit3",
+          "eq",
+          "capture"
+        ],
+        [
+          "",
+          "",
+          "ep"
+        ]
+      ],
+      "proof_wall_ns": 978567141,
+      "first_wall_ns": 1187838894,
+      "cpu_ns": 249541999,
+      "rss_kib": 13328
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "files": {
+    "plan.md": "2c8899c2695a3021fb0b4704331957e5f529d778c3b627a692a152fe0a43cbe1",
+    "play_both.py": "de35dff2075b3ac4388935579f6bf4a0ccedd305fbbb44b651d52587e9aa35e3",
+    "check20.py": "4706fea09b7a5f7ff78eca439c5a62dadf7214e544eb833a26780192f87a5409",
+    "words21.py": "ba5470d7fe6f7ebe1ccd7c40aa54510e21990785ef9a1c87f5a1d1422b11024b",
+    "play19.py": "05136326154f7adca52786249e5afe426fef3c704f0bad3b09e18b6c052458e5",
+    "bundle.py": "9995c90194cb283faea4c30b365fa0a25ba289628d95b0213d9a272de14b7b4e",
+    "gates.py": "7eec7da1c688979c8037b94644098f754c97f5d9b5d743926d2b5c467f3a4ca0"
+  },
+  "parent": "0edfdc0c377c396104e9451b697126ce98c9e7df8cf1b0e59e6819559c2e6563",
+  "parts": {
+    "joint": "3eb83af1a0c35753157ea6a6bb3066c817996ec4def682e3f6e9c198159e4b68",
+    "split": "dd98c1cb2e0a283e802c6d273ad227a946f03bbf1b3c9d0efe62d681d01e754e"
+  },
+  "forecasts": {
+    "W64_s2-unroll": {
+      "panel": 141354,
+      "full": 2139240,
+      "production": 156890,
+      "diagnostic": 157070,
+      "ordinary": 624168,
+      "late": 841886,
+      "second": 673186
+    },
+    "W112_s2-loop": {
+      "panel": 162939,
+      "full": 2494014,
+      "production": 155820,
+      "diagnostic": 155961,
+      "ordinary": 733104,
+      "late": 969812,
+      "second": 791098
+    }
+  }
+}

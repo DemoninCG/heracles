@@ -1,0 +1,27 @@
+{
+  "suites": {
+    "ordinary": {
+      "calls": 28835,
+      "directions": 154252,
+      "writes": 326260,
+      "filled": 118324,
+      "trace": "3c76cbc7f96386d59855fc61e20c43d51dcfe2a4b549bb2466aa755f10f3f137"
+    },
+    "late": {
+      "calls": 90279,
+      "directions": 361128,
+      "writes": 837366,
+      "filled": 288095,
+      "trace": "475ea153db2df33ac86947981f558b9c7019918d96b9415c608248cbef328072"
+    },
+    "second": {
+      "calls": 57538,
+      "directions": 269740,
+      "writes": 357748,
+      "filled": 153003,
+      "trace": "aa7764030bd86c65e18dedef361b97541acc8899945e834d695066c1b7c11422"
+    }
+  },
+  "probe": "308e24116417ceaa02f249b084897810ec624cd4ba2d5bc89464d28fd9204077",
+  "index": 2
+}

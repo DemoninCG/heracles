@@ -1,0 +1,47 @@
+--- a/heracles/engine/movegen.c
++++ b/heracles/engine/movegen.c
+@@ -543,6 +543,36 @@
+                 else if (pt == PT_ROOK) { dirs = ROOK_OFF;   ndirs = 4; }
+                 else                    { dirs = QUEEN_OFF;  ndirs = 8; }
+ 
++#ifdef __m68k__
++                {
++                    int16_t p20_y;
++                    int16_t p20_step;
++                    const int8_t *p20_dirs = dirs;
++                    int16_t p20_n = ndirs-1;
++                    __asm__ volatile (
++                        "p20_2_%=_begin:\n\t"
++                        ".Ldir%=:\n\t"
++                        "move.b (%[dirs])+,%[step]\n\t"
++                        "ext.w %[step]\n\t"
++                        "move.w %[x],%[y]\n\t"
++                        ".Ltest%=:\n\t"
++                        "add.w %[step],%[y]\n\t"
++                        "tst.b (%[sq],%[y].w)\n\t"
++                        "bne.s .Lnext%=\n\t"
++                        ".Lhit%=:\n\t"
++                        "move.b %[y],(%[dst])+\n\t"
++                        "move.b %[x],(%[dst])+\n\t"
++                        "add.w %[step],%[y]\n\t"
++                        "tst.b (%[sq],%[y].w)\n\t"
++                        "beq.s .Lhit%=\n\t"
++                        ".Lnext%=:\n\t"
++                        "dbra %[n],.Ldir%=\n\t"
++                        "p20_2_%=_end:\n\t"
++                        : [dst] "+&a"(out), [y] "=&d"(p20_y), [step] "=&d"(p20_step), [dirs] "+&a"(p20_dirs), [n] "+&d"(p20_n)
++                        : [x] "d"(from), [sq] "a"(sq)
++                        : "cc", "memory");
++                }
++#else
+                 for (d = 0; d < ndirs; d++) {
+                     int16_t step = (int16_t)dirs[d];
+                     int16_t to = (int16_t)(from + step);
+@@ -551,6 +581,7 @@
+                         to = (int16_t)(to + step);
+                     }
+                 }
++#endif
+             }
+         }
+     }

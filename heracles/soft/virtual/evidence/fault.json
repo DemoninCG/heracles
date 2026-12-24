@@ -1,0 +1,163 @@
+{
+  "build": {
+    "player": "W64_s2-unroll",
+    "arm": "p1-P11-fault-test",
+    "flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "mac_flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "application": "d5f6e10646187ea820d8a529651ae6233b02ae79deeacec77aab9ec82ef1706a",
+    "disk": "a98f66936ac5f8032d1e04ad87703a59be1b57e5e47c63ba98135da9b154445d",
+    "free": 10240,
+    "bytes": 146615,
+    "patch": "2250341072b68fd503512a0a4a28b7d1a4f7b8308bcca309defdad710f0095d9",
+    "uci": "6779cdbc982f46366c8d43a1011b74b71a9f0eb189ef731c6d338dfd36c57dc5"
+  },
+  "kernels": {
+    "unmake_move": {
+      "size": 432,
+      "refs": [],
+      "code": "4d32ed236cb03e8de3b21570fa1cce1e5f10b6aade259d2aae20161ae7a64ecf"
+    },
+    "make_move_search": {
+      "size": 24,
+      "refs": [],
+      "code": "4f7c9aa5bb03c509d456b485b7a18742f5eaf50ca21d952281b742a59c4f08b9"
+    },
+    "make_move_fast": {
+      "size": 1464,
+      "refs": [
+        [
+          194,
+          "ZOB_EP_HI"
+        ],
+        [
+          208,
+          "ZOB_EP"
+        ],
+        [
+          236,
+          "PCSQ_ROW"
+        ],
+        [
+          420,
+          "ZOB_EP_HI"
+        ],
+        [
+          434,
+          "ZOB_EP"
+        ],
+        [
+          454,
+          "CASTLE_MASK"
+        ],
+        [
+          484,
+          "ZOB_CASTLE_HI"
+        ],
+        [
+          506,
+          "ZOB_CASTLE"
+        ],
+        [
+          628,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          752,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          764,
+          "PC_ATK_BIT"
+        ],
+        [
+          782,
+          "DELTA_STEP",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          952,
+          "MAT_SKIP_PC"
+        ],
+        [
+          972,
+          "PCSQ_ROW"
+        ],
+        [
+          1028,
+          "PHASE_WT"
+        ],
+        [
+          1194,
+          "make_move_promo"
+        ],
+        [
+          1272,
+          "make_move_castle"
+        ],
+        [
+          1356,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          1406,
+          "DELTA_STEP",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          1430,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ]
+      ],
+      "code": "72bdb9ccac14e90ef5a5272106ec806dec5c4d78ef343e7651838a2e1797b5a1"
+    },
+    "see_ge": {
+      "size": 718,
+      "refs": [
+        [
+          74,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          234,
+          "DELTA_STEP",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          530,
+          "DELTA_STEP",
+          "R_68K_32",
+          "80"
+        ]
+      ],
+      "code": "963cc44042899f216e62ab315a2dc40532f224e2cdcfce49b10970a69974bd28"
+    }
+  },
+  "cases": null,
+  "alias": [
+    65809,
+    69905,
+    69905,
+    69905
+  ]
+}

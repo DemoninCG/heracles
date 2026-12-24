@@ -1,0 +1,82 @@
+--- a/heracles/engine/tt.c
++++ b/heracles/engine/tt.c
+@@ -33,9 +33,11 @@
+     uint32_t nb = 1;
+     if (!buf || bytes < sizeof(TTBucket)) return 0;
+ 
++#ifndef __m68k__
+     if (g_owned && g_tt) {
+         free(g_tt);
+     }
++#endif
+     g_owned = 0;
+ 
+     while ((nb << 1) * (uint32_t)sizeof(TTBucket) <= bytes && nb < 0x1000000u) {
+@@ -50,6 +52,7 @@
+     return 1;
+ }
+ 
++#ifndef __m68k__
+ int tt_init(uint32_t bytes)
+ {
+     uint32_t nb = 1;
+@@ -85,6 +88,7 @@
+     g_mask = 0;
+     g_owned = 0;
+ }
++#endif
+ 
+ void tt_clear(void)
+ {
+--- a/heracles/mac/CMakeLists.txt
++++ b/heracles/mac/CMakeLists.txt
+@@ -25,6 +25,15 @@
+     m68k_hot.S
+     heracles.r
+ )
++add_library(s19crt STATIC crt_inflate.c)
++set_target_properties(s19crt PROPERTIES OUTPUT_NAME retrocrt ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/s19")
++target_compile_options(s19crt PRIVATE -Os)
++target_link_libraries(Heracles PRIVATE "-Wl,--whole-archive" s19crt "-Wl,--no-whole-archive")
++target_link_options(Heracles PRIVATE
++    "LINKER:--mac-strip-macsbug"
++    "LINKER:--mac-segments"
++    "LINKER:${CMAKE_CURRENT_SOURCE_DIR}/segs.txt"
++)
+ 
+ # Hand-written ab_entry (mac/ab_entry.S) only when -DAB_ASM is requested; default
+ # builds stay byte-identical to X01.
+--- a/heracles/mac/crt_inflate.c
++++ b/heracles/mac/crt_inflate.c
+@@ -0,0 +1,31 @@
++/* Heracles 3.5 §19: Fast, compact boot-time RFC-1951 raw DEFLATE decompressor
++ * for CODE 2 + dead newlib stdio/atexit/exit pruning.
++ *
++ * Linked into CODE 1 (Runtime segment) via local libretrocrt.a.
++ * Uses local register variables + 8-bit fast LUT (~512 B on stack) + -O2 on
++ * the inner decode loop only (~6.3 KB CODE 1 total, ~40-60 Mac ticks boot cost!).
++ */
++#include <stdint.h>
++#include <stddef.h>
++
++#ifdef __m68k__
++#include <Resources.h>
++#include <Memory.h>
++#include <Processes.h>
++#endif
++
++#ifdef __m68k__
++int atexit(void (*fn)(void))
++{
++    (void)fn;
++    return 0;
++}
++
++void exit(int code)
++{
++    (void)code;
++    ExitToShell();
++    for (;;) {}
++}
++
++#endif

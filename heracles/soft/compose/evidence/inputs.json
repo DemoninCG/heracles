@@ -1,0 +1,13 @@
+{
+  "components": [
+    "bf826c90b65d2bc9231c809184c185c383a634a494dd243d23d66bcfb8521840",
+    "8f46aca803026eb208deeb33fb82e5062e39b2afa22cb0f26e9c178a6a3ac6ef",
+    "7c6b28efc51ff877a864eaacd3835afe8239e0bf86ce618f8dbf560f35228993"
+  ],
+  "local": {
+    "plan.md": "d707ed2d90f46d71d5e6fccacd2d3d19ed2067f30fcb1d9321e983a70a7834d1",
+    "lean.md": "598a6371efb32d074e55f3404e5a582dae7c5788a08f235964fe70a724b1dda6",
+    "assemble.py": "fd6f73ed499fa0153e9e0f6756f3f6dd38de0801cac57f7e6e4dd0ed4c7b7bcc",
+    "overlap.py": "057b63c9f9577d7f2b9e0f0b68396fdd446c2b6daa6e7d9f339598c948b594de"
+  }
+}

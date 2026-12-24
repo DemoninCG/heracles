@@ -1,0 +1,83 @@
+{
+  "rotations": {
+    "groups": 32,
+    "consumers": 17,
+    "marks": 9248,
+    "children": 88741,
+    "retained_over_first": {
+      "all": 1508597,
+      "one": 544,
+      "suffix": 9265,
+      "ends": 157522,
+      "depth": 157522,
+      "beam": 157522,
+      "known": 17986,
+      "short": 17986
+    },
+    "missing": {
+      "one": 3556,
+      "suffix": 322,
+      "ends": 0,
+      "depth": 0,
+      "beam": 282,
+      "known": 0,
+      "short": 772
+    },
+    "example": {
+      "x": "L1",
+      "y": "L8",
+      "suffix": {
+        "child": [
+          "R5",
+          "swap",
+          "L7"
+        ],
+        "first": [
+          "R5",
+          "swap",
+          "L8"
+        ],
+        "second": [
+          "R5",
+          "swap",
+          "swap"
+        ],
+        "price": [
+          26,
+          6
+        ]
+      },
+      "exposed": {
+        "child": [
+          "R5",
+          "R8",
+          "R1"
+        ],
+        "first": [
+          "R5",
+          "R8"
+        ],
+        "second": [
+          "R5"
+        ],
+        "price": [
+          18,
+          2
+        ]
+      }
+    }
+  },
+  "shifts": {
+    "trees": 70,
+    "direct_misses_k1": 22,
+    "depth_misses_k1": 0,
+    "one_misses_k1": 22,
+    "suffix_misses_k1": 0,
+    "ends_misses_k1": 0,
+    "direct_misses_k2": 0,
+    "depth_misses_k2": 0,
+    "one_misses_k2": 0,
+    "suffix_misses_k2": 0,
+    "ends_misses_k2": 0
+  }
+}

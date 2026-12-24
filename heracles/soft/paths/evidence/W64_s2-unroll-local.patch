@@ -1,0 +1,55 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -472,7 +472,51 @@
+ #ifdef __m68k__
+ extern HMove    pick_best_move_m68k(HMove *moves, int16_t *scores, int n, int start);
+ extern uint32_t score_quiets_part_m68k(HMove *moves, int16_t *scores, int cnt, const int16_t *hist_us);
+-#define pick_best_move pick_best_move_m68k
++/* P2: only the four SearchCtx sites. The public routine remains independent. */
++static __inline__ __attribute__((always_inline))
++HMove pick_best_move(HMove *moves, int16_t *scores, int n, int start)
++{
++    HMove * m = moves;
++    int16_t r = (int16_t)start;
++    int16_t c = (int16_t)n;
++    uint32_t w;
++    int16_t * s;
++    (void)scores;
++    __asm__ volatile (
++        "sub.w %[r],%[c]\n\t"
++        "add.w %[r],%[r]\n\t"
++        "adda.w %[r],%[m]\n\t"
++        "subq.w #2,%[c]\n\t"
++        "bmi.s .P%=keep\n\t"
++        "lea -32768(%[m]),%[s]\n\t"
++        "move.w (%[s])+,%[r]\n\t"
++        "moveq #0,%[w]\n\t"
++        ".P%=loop:\n\t"
++        "cmp.w (%[s])+,%[r]\n\t"
++        "dblt %[c],.P%=loop\n\t"
++        "bge.s .P%=done\n\t"
++        "move.w -2(%[s]),%[r]\n\t"
++        "move.l %[s],%[w]\n\t"
++        "dbra %[c],.P%=loop\n\t"
++        ".P%=done:\n\t"
++        "tst.l %[w]\n\t"
++        "bne.s .P%=change\n\t"
++        ".P%=keep:\n\t"
++        "move.w (%[m]),%[r]\n\t"
++        "bra.s .P%=exit\n\t"
++        ".P%=change:\n\t"
++        "move.l %[w],%[s]\n\t"
++        "lea 32766(%[s]),%[s]\n\t"
++        "move.w -32768(%[m]),-32768(%[s])\n\t"
++        "move.w %[r],-32768(%[m])\n\t"
++        "move.w (%[s]),%[r]\n\t"
++        "move.w (%[m]),(%[s])\n\t"
++        "move.w %[r],(%[m])\n\t"
++        ".P%=exit:"
++        : [m] "+&a"(m), [r] "+&d"(r), [c] "+&d"(c), [w] "=&d"(w), [s] "=&a"(s)
++        : : "cc", "memory");
++    return (HMove)r;
++}
+ #define score_quiets_part score_quiets_part_m68k
+ #else
+ static inline HMove pick_best_move(HMove *moves, int16_t *scores, int n, int start)

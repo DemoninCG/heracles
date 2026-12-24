@@ -1,0 +1,28 @@
+{
+  "build": {
+    "player": "W64_s2-unroll",
+    "arm": "p1-L1-scan",
+    "flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "mac_flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "application": "e8376a3f2caf3475c7f2d133592da6565905f2db2f76a9ddc64b2cb162320380",
+    "disk": "324021cdd60650edba5f10eeef72368af282d6cfe6606f67b9d9fa257c15204b",
+    "free": 15872,
+    "bytes": 140895,
+    "patch": "aa941214e2b4ae835de0d1dfae9779594c1dace2729af9708fd09d95107219ff",
+    "uci": "6779cdbc982f46366c8d43a1011b74b71a9f0eb189ef731c6d338dfd36c57dc5"
+  },
+  "source": "3ab6d31c35c1fc922f1376bfb690406928093e6fcb99d695bc50e83dd23a5416",
+  "counts": [
+    49152,
+    2176,
+    10304
+  ]
+}

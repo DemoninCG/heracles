@@ -1,0 +1,66 @@
+{
+  "tests": {
+    "reg": {
+      "N1": true
+    },
+    "R": {
+      "N1": true
+    },
+    "alloc": {
+      "N1": true
+    },
+    "safeM": {
+      "N1": true
+    },
+    "M-opt": {
+      "N1": true
+    },
+    "safeF": {
+      "N1": true
+    },
+    "repair": {
+      "N1": true
+    },
+    "cold": {
+      "N1": true,
+      "safeM": true
+    },
+    "directed": {
+      "N1": true,
+      "safeM": true
+    },
+    "both": {
+      "N1": true,
+      "safeM": true,
+      "M-opt": true,
+      "cold": true,
+      "directed": true,
+      "cold-opt": false
+    },
+    "packed": {
+      "N1": true,
+      "safeM": true,
+      "M-opt": true,
+      "cold": true,
+      "directed": true,
+      "cold-opt": false
+    },
+    "cold-opt": {
+      "N1": true,
+      "safeM": true,
+      "M-opt": true
+    }
+  },
+  "chosen": "cold-opt",
+  "patch": "244e517ce4e2577a630abacb17ff2ab97fcef7ac62028798d2ff8f2b8750e15d",
+  "vs_alloc": true,
+  "directed_vs_opt": true,
+  "hunks": "8bfcd363a2e5e32046617c2010a463686b829a942417bf9a854826a097c9bbb2",
+  "tables": {
+    "geometry": 65536,
+    "ray_steps": 14448,
+    "guard_exits": 1024,
+    "packed_size": 462,
+    "offset": 14
+  }
+}

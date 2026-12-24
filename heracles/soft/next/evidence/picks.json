@@ -1,0 +1,42 @@
+{
+  "build": {
+    "player": "W64_s2-unroll",
+    "arm": "picks",
+    "flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "mac_flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "application": "f237683c6ea6ac62711889ecbbe3653e77a26834dc3085b98cb71416bf8a9261",
+    "disk": "e865a23b4fd2c56d402408ee8a32f060c184708a9bbd45cd4dfaae08964be4e8",
+    "free": 15360,
+    "bytes": 141595,
+    "patch": "025f8dd657d3abd00dfa15367d3fc3c565d920131b374990a6dd58db20c46b05",
+    "uci": "7506fd5019a32746b5fc78cf2c19ea2e94a8d361d954a4a1dffd27c0ce761898"
+  },
+  "source": "8e1ecbf7018193115c9baf51025d2466c8b5f858ff45eccfcf5bb46521aba3df",
+  "signature": {
+    "size": 176,
+    "refs": [
+      [
+        16,
+        "n1_history"
+      ],
+      [
+        22,
+        "n1_pair"
+      ],
+      [
+        28,
+        "n1_to"
+      ]
+    ],
+    "code": "378b610598f6f863f7dc166a8ce3ef201212d9baa3c892260d10e941f9085463"
+  },
+  "lists": 1152
+}

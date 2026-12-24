@@ -1,0 +1,147 @@
+{
+  "counts": "2bdde62598a9d6c94089fff74c3f3a1845564b08d3ca0b4cca329253b6c9a508",
+  "programs": 16300,
+  "local_programs": 992,
+  "leaves": 50,
+  "local_leaves": 26,
+  "fit": 3341340,
+  "check": 3449993,
+  "rules": {
+    "current": {
+      "rule": [
+        "corrected",
+        32
+      ],
+      "c": "score >= beta + 32",
+      "fit": {
+        "skips": 1135925,
+        "wrong": 3786,
+        "severe": 24,
+        "loss": 4002
+      },
+      "check": {
+        "skips": 1135411,
+        "wrong": 3264,
+        "severe": 6,
+        "loss": 3318
+      }
+    },
+    "raw32": {
+      "rule": [
+        "raw",
+        32
+      ],
+      "c": "-raw_parent[ply-1] >= beta + 32",
+      "fit": {
+        "skips": 1005013,
+        "wrong": 450,
+        "severe": 5,
+        "loss": 495
+      },
+      "check": {
+        "skips": 1010352,
+        "wrong": 530,
+        "severe": 5,
+        "loss": 575
+      }
+    },
+    "local": {
+      "rule": [
+        "and",
+        [
+          "raw",
+          20
+        ],
+        [
+          "corrected",
+          8
+        ]
+      ],
+      "c": "(-raw_parent[ply-1] >= beta + 20 && score >= beta + 8)",
+      "fit": {
+        "skips": 1145856,
+        "wrong": 993,
+        "severe": 5,
+        "loss": 1038
+      },
+      "check": {
+        "skips": 1161568,
+        "wrong": 1177,
+        "severe": 8,
+        "loss": 1249
+      }
+    },
+    "full": {
+      "rule": [
+        "or",
+        [
+          "raw",
+          36
+        ],
+        [
+          "and",
+          [
+            "raw",
+            16
+          ],
+          [
+            "corrected",
+            24
+          ]
+        ]
+      ],
+      "c": "(-raw_parent[ply-1] >= beta + 36 || (-raw_parent[ply-1] >= beta + 16 && score >= beta + 24))",
+      "fit": {
+        "skips": 1137852,
+        "wrong": 891,
+        "severe": 5,
+        "loss": 936
+      },
+      "check": {
+        "skips": 1149552,
+        "wrong": 996,
+        "severe": 7,
+        "loss": 1059
+      }
+    },
+    "raw": {
+      "rule": [
+        "raw",
+        20
+      ],
+      "c": "-raw_parent[ply-1] >= beta + 20",
+      "fit": {
+        "skips": 1162025,
+        "wrong": 1149,
+        "severe": 5,
+        "loss": 1194
+      },
+      "check": {
+        "skips": 1171822,
+        "wrong": 1382,
+        "severe": 8,
+        "loss": 1454
+      }
+    },
+    "corrected": {
+      "rule": [
+        "corrected",
+        32
+      ],
+      "c": "score >= beta + 32",
+      "fit": {
+        "skips": 1135925,
+        "wrong": 3786,
+        "severe": 24,
+        "loss": 4002
+      },
+      "check": {
+        "skips": 1135411,
+        "wrong": 3264,
+        "severe": 6,
+        "loss": 3318
+      }
+    }
+  },
+  "passes": true
+}

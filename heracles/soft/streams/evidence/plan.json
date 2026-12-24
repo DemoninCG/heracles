@@ -1,0 +1,257 @@
+{
+  "sites": [
+    {
+      "kind": "leap",
+      "out": "out",
+      "x": "from",
+      "y": "to",
+      "tab": "TO88_Q",
+      "i": "d",
+      "bound": "8",
+      "src": "sq",
+      "table": "QUEEN_OFF",
+      "tables": {
+        "QUEEN_OFF": [
+          -17,
+          -16,
+          -15,
+          -1,
+          1,
+          15,
+          16,
+          17
+        ]
+      },
+      "limit": {
+        "-17": 1,
+        "-16": 1,
+        "-15": 1,
+        "-1": 1,
+        "1": 1,
+        "15": 1,
+        "16": 1,
+        "17": 1
+      },
+      "span": [
+        18675,
+        18875
+      ],
+      "store": [
+        18805,
+        18851
+      ],
+      "before": "5a3515df7c04b236fad6fbfe4cf819c2697be70dc1aae85669eebf412570ca94",
+      "file": "movegen.c",
+      "function": "movegen_quiet",
+      "line": 481,
+      "wire": {
+        "rule": [
+          "y",
+          "x"
+        ],
+        "pairs": 4096,
+        "reversed_errors": 4032
+      }
+    },
+    {
+      "kind": "leap",
+      "out": "out",
+      "x": "from",
+      "y": "to",
+      "tab": "TO88_Q",
+      "i": "d",
+      "bound": "8",
+      "src": "sq",
+      "table": "KNIGHT_OFF",
+      "tables": {
+        "KNIGHT_OFF": [
+          -33,
+          -31,
+          -18,
+          -14,
+          14,
+          18,
+          31,
+          33
+        ]
+      },
+      "limit": {
+        "-33": 1,
+        "-31": 1,
+        "-18": 1,
+        "-14": 1,
+        "14": 1,
+        "18": 1,
+        "31": 1,
+        "33": 1
+      },
+      "span": [
+        21182,
+        21423
+      ],
+      "store": [
+        21337,
+        21383
+      ],
+      "before": "dca1b6679a6d6431e29a1c9c7fab6aa185a418458f0e66a614dd5471dc2224ee",
+      "file": "movegen.c",
+      "function": "movegen_quiet",
+      "line": 536,
+      "wire": {
+        "rule": [
+          "y",
+          "x"
+        ],
+        "pairs": 4096,
+        "reversed_errors": 4032
+      }
+    },
+    {
+      "kind": "ray",
+      "out": "out",
+      "x": "from",
+      "y": "to",
+      "tab": "TO88_Q",
+      "i": "d",
+      "bound": "ndirs",
+      "src": "sq",
+      "table": "dirs",
+      "tables": {
+        "BISHOP_OFF": [
+          -17,
+          -15,
+          15,
+          17
+        ],
+        "ROOK_OFF": [
+          -16,
+          -1,
+          1,
+          16
+        ],
+        "QUEEN_OFF": [
+          -17,
+          -16,
+          -15,
+          -1,
+          1,
+          15,
+          16,
+          17
+        ]
+      },
+      "limit": {
+        "-17": 8,
+        "-16": 8,
+        "-15": 8,
+        "-1": 8,
+        "1": 8,
+        "15": 8,
+        "16": 8,
+        "17": 8
+      },
+      "span": [
+        21754,
+        22097
+      ],
+      "store": [
+        21960,
+        22006
+      ],
+      "before": "675c62f5aaf69531e0b9bd2752b63d382501514c6283ae06d1d5a7b26fb610b2",
+      "file": "movegen.c",
+      "function": "movegen_quiet",
+      "line": 550,
+      "wire": {
+        "rule": [
+          "y",
+          "x"
+        ],
+        "pairs": 4096,
+        "reversed_errors": 4032
+      }
+    }
+  ],
+  "original": "dbc1e683b686e6956508ef8cb4923b3da9e68ad188b06e1c6cbc7404a0e85ba0",
+  "order": [
+    2,
+    0,
+    1
+  ],
+  "costs": [
+    {
+      "directions": 1139920,
+      "reads": 1139920,
+      "stores": 803594,
+      "word": 30,
+      "split": 16,
+      "saved": 11250316,
+      "schedule": "displaced",
+      "prices": {
+        "index": 25078240,
+        "displaced": 21817672
+      }
+    },
+    {
+      "directions": 326688,
+      "reads": 326688,
+      "stores": 248156,
+      "word": 30,
+      "split": 16,
+      "saved": 3474184,
+      "schedule": "displaced",
+      "prices": {
+        "index": 7187136,
+        "displaced": 6395536
+      }
+    },
+    {
+      "directions": 785120,
+      "reads": 2306494,
+      "stores": 1521374,
+      "word": 34,
+      "split": 16,
+      "saved": 27384732,
+      "schedule": "rotated",
+      "prices": {
+        "top": 35235932,
+        "rotated": 23064940
+      }
+    }
+  ],
+  "arms": {
+    "leaf": [
+      0,
+      1,
+      2
+    ],
+    "walk": [
+      0,
+      1,
+      2
+    ],
+    "joint": [
+      0,
+      1,
+      2
+    ],
+    "one2": [
+      2
+    ],
+    "one0": [
+      0
+    ],
+    "one1": [
+      1
+    ]
+  },
+  "files": {
+    "leaf": "0a9914ccfedc5b93d1d124c68c5083b6e8eb603891707a031932384a654378ab",
+    "walk": "9cd66de6a70bd1f0888aaa8600f256f8c91ac5538463495dcbcb854538610689",
+    "joint": "e45d29ae764448a0e370501832d333062cc211c6f116ce68eb49bb1eefd2c9c7",
+    "one2": "76b3cbb208f8370ffde222275420569e14ff9675e185ebc6e3116d5481dbbc94",
+    "one0": "3d2c595fda4e8690e3149f2f5c729b49a18cf14fbc2711e92aef3efed5de6881",
+    "one1": "78b81d805ec8054b132100d253c08f22253d14adb733e646fd52d49ce1fac931"
+  },
+  "native": "a99c87a719ca0212c60c7ea40d46390d757b979fa46cac99bedd4610e79fd0da"
+}

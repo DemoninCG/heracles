@@ -1,0 +1,24 @@
+{
+  "qualified": {
+    "W64_s2-unroll": [
+      "unmake_move",
+      "three"
+    ],
+    "W112_s2-loop": [
+      "unmake_move",
+      "three"
+    ]
+  },
+  "increments": {
+    "W64_s2-unroll": {
+      "panel": true,
+      "full": true,
+      "passed": true
+    },
+    "W112_s2-loop": {
+      "panel": true,
+      "full": true,
+      "passed": true
+    }
+  }
+}

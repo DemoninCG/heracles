@@ -1,0 +1,393 @@
+{
+  "parent": "683e72d762d32729962a95e2187ec3451f7c99aaa1e60ecc8b29647bbd4891e0",
+  "files": {
+    "arena.py": "38baa1592c8c6b5521b20418262cc9f954d8d648df9eae9afb8bd7517fa84035",
+    "trace_entry.py": "49160a798d32311f6cba66141d48f3fffe12acb00fc37e612cae2dd1281fe50a",
+    "plan.md": "e008c1bbc34516d8bbcae4ce779797043d8b242e9eaae919ced309f736add0c3",
+    "language.py": "cbdcef484ceb1636e47166a4e4ff58b29d09d25f2e5ee8ad01fbe87b9840026b",
+    "lower.py": "4fced90f7801a88d059a232815a70d7f635ec1cbce1d2e091a619421c1d6f8f5",
+    "packets.py": "9e28458c4dedb9d6bc8286e9b81e119bb36491f7515ca800b070074003a68265",
+    "link.py": "1861f2ce46ba67eda179cbbf76199ed227ec27937b941d850f25799e7202b9f7",
+    "price_entry.py": "2d34dff31ed32628e80e61eedf211e7b28d70ec1d754cbefe6435b37c344535c",
+    "probe.c": "0c2f10a07beec3b2d9615eeb0258c1d63cd32f0ae33766e2c6bdab1b9d919b74",
+    "round3.py": "5940d507e1e586da924be148b76fe0e4578371eef01eae31871b2c67e81f5901",
+    "advance.py": "7606894d5b47ecf5d90a3cef54e0e3e905727a541d8f5005f7106149570c144b",
+    "entry_witness.py": "edf354e62b6d830c37507408e206b003bd9f119c98cff1241eff9434ff79a10b"
+  },
+  "trace": "4098a2f4762488fe7856b3220be7aeeb2245956dbfd7b4fec64f37e314a98117",
+  "faults": "79ac08579b21c7ab04659c2ac7cf2ecf7479fd23e09a051370713847a5eee193",
+  "model": {
+    "providerID": "openai",
+    "id": "gpt-6.3-astra",
+    "variant": "medium"
+  },
+  "budget": 180,
+  "preflight": {
+    "RA1": 47,
+    "WA1": 44
+  },
+  "controls": {
+    "R": {
+      "RA1": {
+        "tree": [
+          "if",
+          [
+            "ule",
+            100,
+            "h"
+          ],
+          "yes",
+          [
+            "if",
+            [
+              "ult",
+              "h",
+              4
+            ],
+            "no",
+            [
+              "if",
+              [
+                "ult",
+                511,
+                [
+                  "sub",
+                  "p",
+                  4
+                ]
+              ],
+              "slow",
+              [
+                "scan",
+                [
+                  "sub",
+                  "p",
+                  4
+                ],
+                [
+                  "shr",
+                  [
+                    "sub",
+                    [
+                      "umin",
+                      "p",
+                      "h"
+                    ],
+                    2
+                  ],
+                  1
+                ],
+                2,
+                "lo"
+              ]
+            ]
+          ]
+        ],
+        "measured": "f263eda0f9477d80504a33eb22c0f6527fddeb48eadfb012b9e624fbf7940b3e",
+        "generation": 2.3047963622957468e-05,
+        "proof": 0.20095745503203943,
+        "charge": 75.8676109360531
+      },
+      "RA2": {
+        "tree": [
+          "if",
+          [
+            "ule",
+            100,
+            "h"
+          ],
+          "yes",
+          [
+            "if",
+            [
+              "ult",
+              "h",
+              4
+            ],
+            "no",
+            [
+              "if",
+              [
+                "ult",
+                511,
+                [
+                  "sub",
+                  "p",
+                  4
+                ]
+              ],
+              "slow",
+              [
+                "scan",
+                [
+                  "sub",
+                  "p",
+                  4
+                ],
+                [
+                  "shr",
+                  [
+                    "sub",
+                    [
+                      "umin",
+                      "p",
+                      "h"
+                    ],
+                    2
+                  ],
+                  1
+                ],
+                2,
+                "hi"
+              ]
+            ]
+          ]
+        ],
+        "measured": "c7201efd9146002a56d0b7649631dc8f3a468f5fefe2c1950be4e2394da90ec0",
+        "generation": 2.3047963622957468e-05,
+        "proof": 0.12786001001950353,
+        "charge": 68.35226519103162
+      },
+      "RB1": {
+        "tree": [
+          "if",
+          [
+            "ult",
+            "h",
+            4
+          ],
+          "no",
+          [
+            "if",
+            [
+              "ule",
+              100,
+              "h"
+            ],
+            "slow",
+            [
+              "if",
+              [
+                "ule",
+                512,
+                [
+                  "sub",
+                  "p",
+                  4
+                ]
+              ],
+              "slow",
+              [
+                "filter",
+                [
+                  "sub",
+                  "p",
+                  4
+                ],
+                [
+                  "shr",
+                  [
+                    "sub",
+                    [
+                      "umin",
+                      "p",
+                      "h"
+                    ],
+                    2
+                  ],
+                  1
+                ],
+                2,
+                "hi"
+              ]
+            ]
+          ]
+        ],
+        "measured": "dd1cad1f05d9e43a421b5704036febbf28a7ab54443bb24da0e431d80eb47151",
+        "generation": 2.3047963622957468e-05,
+        "proof": 0.11317222903016955,
+        "charge": 68.47663985699182
+      },
+      "RB2": {
+        "tree": [
+          "if",
+          [
+            "ult",
+            "h",
+            4
+          ],
+          "no",
+          [
+            "if",
+            [
+              "ule",
+              100,
+              "h"
+            ],
+            "slow",
+            [
+              "if",
+              [
+                "ule",
+                512,
+                [
+                  "sub",
+                  "p",
+                  4
+                ]
+              ],
+              "slow",
+              [
+                "filter",
+                [
+                  "sub",
+                  "p",
+                  4
+                ],
+                [
+                  "shr",
+                  [
+                    "sub",
+                    [
+                      "umin",
+                      "p",
+                      "h"
+                    ],
+                    2
+                  ],
+                  1
+                ],
+                2,
+                "lo"
+              ]
+            ]
+          ]
+        ],
+        "measured": "d66195786a3d380ef71fb465a905013041ccc4abd76775a7ba246cc3c3235a91",
+        "generation": 2.3047963622957468e-05,
+        "proof": 0.09917616803431883,
+        "charge": 65.82232243899489
+      }
+    },
+    "W": {
+      "WA1": {
+        "tree": [
+          "bounds",
+          [
+            "smax",
+            "a",
+            [
+              "sub",
+              "d",
+              29000
+            ]
+          ],
+          [
+            "smin",
+            "b",
+            [
+              "sub",
+              28999,
+              "d"
+            ]
+          ]
+        ],
+        "measured": "71504d242fc586b42798a9dc85ff18ecb4eb3f1831e25c9f926be3fddbd26895",
+        "generation": 1.0965042747557163e-05,
+        "proof": 0.0623092430178076,
+        "charge": 70.67574220802635
+      },
+      "WA2": {
+        "tree": [
+          "bounds",
+          [
+            "smax",
+            [
+              "sub",
+              "d",
+              29000
+            ],
+            "a"
+          ],
+          [
+            "smin",
+            [
+              "sub",
+              28999,
+              "d"
+            ],
+            "b"
+          ]
+        ],
+        "measured": "fd768e5e0ab26548850d6b4c141dd75a1d91a85359efb29e60f337d764920ad0",
+        "generation": 1.0965042747557163e-05,
+        "proof": 0.02257026097504422,
+        "charge": 66.68215445696842
+      },
+      "WB1": {
+        "tree": [
+          "if",
+          [
+            "all",
+            [
+              "sle",
+              -28937,
+              "a"
+            ],
+            [
+              "sle",
+              "b",
+              28936
+            ]
+          ],
+          [
+            "bounds",
+            "a",
+            "b"
+          ],
+          "slow"
+        ],
+        "measured": "73df091e4d50c48dbdd0cccc09bf9fa7503f0f2aa5a4871a5ef2628542ab2703",
+        "generation": 1.0965042747557163e-05,
+        "proof": 0.022139542968943715,
+        "charge": 69.42090173496399
+      },
+      "WB2": {
+        "tree": [
+          "if",
+          [
+            "all",
+            [
+              "eq",
+              [
+                "add",
+                "a",
+                1
+              ],
+              "b"
+            ],
+            [
+              "ult",
+              [
+                "add",
+                "a",
+                28937
+              ],
+              57873
+            ]
+          ],
+          "keep",
+          "slow"
+        ],
+        "measured": "320b99f694f4a43448566f9077057e7c1a8642745c2a689de0377df0912d419b",
+        "generation": 1.0965042747557163e-05,
+        "proof": 0.04292875400278717,
+        "charge": 68.52813470800174
+      }
+    }
+  },
+  "prompts": {
+    "R": "Design ONE faster exact decision contract for the Heracles 7.83 MHz 68000 chess engine.\nReturn ONLY a single compact JSON value: the tree itself, no object wrapper, no markdown or prose.\nThe verifier rejects any counterexample (including unobserved inputs). Codegen uses inline C and\nan optimizing GCC backend, with fixed machine scan templates. Avoid extra work in frequent cases.\nBig-endian, no cache, 16-bit math cheaper than long. Whole H64 panel: 154313 guest ticks,\n123728 clocks/tick. Need >=309 ticks saved and faster in each subset. H112 diagnostic has\n126 available bytes before any savings. Large decision trees risk spills and code growth.\n\nGrammar: tree = [\"if\",test,treeTrue,treeFalse] or one terminal below. test = [op,x,y] where\nop is \"eq\" \"ne\" \"ult\" \"ule\" \"slt\" \"sle\" (u unsigned, s signed), or [\"all\",test,test] or\n[\"any\",test,test]. x,y are words. A word is a quoted variable, integer -32768..65535 or\n[op,x,y] with op \"add\" \"sub\" \"and\" \"or\" \"xor\" \"shr\" \"shl\" \"umin\" \"umax\" \"smin\" \"smax\".\nShifts are logical by literal 1..15, all word results wrap mod 65536. No other operators or\nnames. Limit 128 expression nodes, 10 leaves, depth 14 and 2400 characters. A terminal \"slow\"\nperforms the unmodified reference decision; use it for rare cases if useful.\nR: repetition over arbitrary histories. Variables \"h\" (unsigned halfmove 0..255)\nand \"p\" (unsigned recorded ply 0..65535) are independent. Return true if h>=100 OR if any\nhistory slot i (0..511) at distance p-i = 4,6,8,... <= h has the exact current 48-bit key.\nNo other slot may affect the answer. Separate arrays of 16-bit hi and 32-bit lo; collisions\nin either part possible. Terminals \"yes\", \"no\", \"slow\", [\"scan\",first,count,stride,plane],\n[\"filter\",first,count,stride,plane]. first and count are words, count is the number of\nslots (at least 1). Visit first, first-stride, ...; stride literal 1 or 2. Every index must\nbe in 0..511. plane = \"hi\", \"lo\" or \"auto\" for primary comparison. At most two scan/filter\nleaves. scan checks both fields for equality and requires the exact set. filter tests just\nthe primary field, falls back to slow on any hit and returns false otherwise; the scanned\nset may be a superset. Both use DBcc templates, stride 2 filter costs ~26 clocks/miss,\nexact scan ~44 when high first. \"slow\" can cost 60+ clocks of call and repeats the reference loop.\nOriginal: unsigned 32-bit promoted h>=100, h<4, compute limit=max(0,p-h), i=p-4, reduce\ni by twos while >=512. Then walk both pointers comparing low long first, ~58 clocks/slot.\n\nMeasured counts by caller (brief=h<4, tight=b-a==1; not preconditions):\n{\"ab\": {\"brief\": 415741, \"fifty\": 0, \"hi_match\": 5106, \"lo_match\": 5084, \"no_index\": 2893, \"p_over\": 0, \"p_under_h\": 7128, \"rep\": 663969, \"scans\": 245335, \"true_rep\": 5084, \"visited\": 2728785}, \"checked\": {\"brief\": 4145, \"fifty\": 0, \"hi_match\": 0, \"lo_match\": 0, \"no_index\": 0, \"p_over\": 0, \"p_under_h\": 0, \"rep\": 4183, \"scans\": 38, \"true_rep\": 0, \"visited\": 59}, \"horizon\": {\"brief\": 214396, \"fifty\": 0, \"hi_match\": 2070, \"lo_match\": 2060, \"no_index\": 669, \"p_over\": 0, \"p_under_h\": 1468, \"rep\": 344965, \"scans\": 129900, \"true_rep\": 2060, \"visited\": 1204428}}",
+    "W": "Design ONE faster exact decision contract for the Heracles 7.83 MHz 68000 chess engine.\nReturn ONLY a single compact JSON value: the tree itself, no object wrapper, no markdown or prose.\nThe verifier rejects any counterexample (including unobserved inputs). Codegen uses inline C and\nan optimizing GCC backend, with fixed machine scan templates. Avoid extra work in frequent cases.\nBig-endian, no cache, 16-bit math cheaper than long. Whole H64 panel: 154313 guest ticks,\n123728 clocks/tick. Need >=309 ticks saved and faster in each subset. H112 diagnostic has\n126 available bytes before any savings. Large decision trees risk spills and code growth.\n\nGrammar: tree = [\"if\",test,treeTrue,treeFalse] or one terminal below. test = [op,x,y] where\nop is \"eq\" \"ne\" \"ult\" \"ule\" \"slt\" \"sle\" (u unsigned, s signed), or [\"all\",test,test] or\n[\"any\",test,test]. x,y are words. A word is a quoted variable, integer -32768..65535 or\n[op,x,y] with op \"add\" \"sub\" \"and\" \"or\" \"xor\" \"shr\" \"shl\" \"umin\" \"umax\" \"smin\" \"smax\".\nShifts are logical by literal 1..15, all word results wrap mod 65536. No other operators or\nnames. Limit 128 expression nodes, 10 leaves, depth 14 and 2400 characters. A terminal \"slow\"\nperforms the unmodified reference decision; use it for rare cases if useful.\nW: mate-distance bounds on every non-root search entry. Variables \"a\" and \"b\" are\narbitrary SIGNED 16-bit alpha and beta (also allow a>=b); \"d\" is unsigned search ply 0..63.\nReference: x=max_signed(a,d-29000), y=min_signed(b,28999-d); if x>=y return x and stop,\nelse continue with updated a=x and b=y. Terminal \"keep\" means continue unchanged with NO test.\n[\"exit\",value] stops immediately and returns that word. [\"bounds\",v,w] applies the two\nwords simultaneously as x,y, then performs the mandatory signed x>=y check, stopping with\nx or continuing with both. \"slow\" is the exact reference, inline. GCC currently materializes\nboth clamps separately with spills and reloads in AB and multiple stack accesses in horizon Q.\nTry replacing the decisions, proving fast routes and exploiting the common distribution.\n\nMeasured counts by caller (brief=h<4, tight=b-a==1; not preconditions):\n{\"ab\": {\"change_hi\": 67, \"change_lo\": 61, \"cut\": 0, \"tight\": 647645, \"wide\": 9409, \"window\": 657054}, \"checked\": {\"change_hi\": 0, \"change_lo\": 0, \"cut\": 0, \"tight\": 0, \"wide\": 0, \"window\": 0}, \"horizon\": {\"change_hi\": 88, \"change_lo\": 38, \"cut\": 0, \"tight\": 338099, \"wide\": 3569, \"window\": 341668}}"
+  }
+}

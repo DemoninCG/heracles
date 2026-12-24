@@ -1,0 +1,295 @@
+{
+  "inputs": {
+    "plan.md": "a95d09c10ff37d68d8d54c1fecd5edc8119783ce2341e2b5d210da8b56a6a5c0",
+    "contracts22.py": "c312e63e7604e69234390ddc857a12535e1b3fbb4990f45bab9d2823085dd41e",
+    "observe22.py": "b5910fc14d68ec506ffa361865a4d85933dd39c6eb12092f6145a835674e65cf",
+    "check22.py": "7bd8fae3e42183f573ff01e6e57ca801af2abe4588738bc1210a90610687a131"
+  },
+  "totals": {
+    "entries": 3358369,
+    "exits": 1835940,
+    "nonempty": 1718667,
+    "bad": 78316,
+    "stale": 267,
+    "clear_clocks": 44062560,
+    "consumers": [
+      95385,
+      272799,
+      67700
+    ],
+    "clear_ticks": 356.124
+  },
+  "contracts": {
+    "original": {
+      "states": 11,
+      "outcomes": 14,
+      "reads": {
+        "is_bad_cap": [
+          [
+            "T"
+          ]
+        ],
+        "m_hist": [
+          [
+            "Q",
+            "have_hist"
+          ],
+          [
+            "Q",
+            "have_hist"
+          ]
+        ],
+        "have_hist": [
+          [
+            "Q"
+          ],
+          [
+            "Q"
+          ]
+        ]
+      },
+      "results": {
+        "is_bad_cap": {
+          "all": {
+            "minimal": [
+              [
+                "entry"
+              ],
+              [
+                "next"
+              ]
+            ],
+            "next_true": [
+              "P6_STG_BAD_TACT"
+            ],
+            "conflict": null
+          },
+          "used": {
+            "minimal": [
+              [
+                "entry"
+              ],
+              [
+                "next"
+              ]
+            ],
+            "next_true": [
+              "P6_STG_BAD_TACT"
+            ],
+            "conflict": null
+          }
+        },
+        "m_hist": {
+          "written_on_every_read": true
+        },
+        "have_hist": {
+          "all": {
+            "minimal": [],
+            "next_true": null,
+            "conflict": [
+              {
+                "path": [
+                  "P6_STG_TT",
+                  "P6_STG_GEN_TACT",
+                  "P6_STG_GOOD_TACT",
+                  "P6_STG_KILLER0",
+                  "P6_STG_KILLER1",
+                  "P6_STG_COUNTERMOVE",
+                  "P6_STG_GEN_QUIET",
+                  "P6_STG_BAD_TACT"
+                ],
+                "successor": "P6_STG_BAD_TACT",
+                "kind": "T",
+                "written": [
+                  "is_bad_cap"
+                ]
+              },
+              {
+                "path": [
+                  "P6_STG_TT",
+                  "P6_STG_GEN_TACT",
+                  "P6_STG_GOOD_TACT",
+                  "P6_STG_KILLER0",
+                  "P6_STG_KILLER1",
+                  "P6_STG_COUNTERMOVE",
+                  "P6_STG_GEN_QUIET",
+                  "P6_STG_QUIET",
+                  "P6_STG_QUIET",
+                  "P6_STG_BAD_TACT"
+                ],
+                "successor": "P6_STG_BAD_TACT",
+                "kind": "T",
+                "written": [
+                  "have_hist",
+                  "is_bad_cap",
+                  "m_hist"
+                ]
+              }
+            ]
+          },
+          "used": {
+            "minimal": [
+              [
+                "entry"
+              ],
+              [
+                "next"
+              ]
+            ],
+            "next_true": [
+              "P6_STG_QUIET"
+            ],
+            "conflict": null
+          }
+        }
+      }
+    },
+    "untyped": {
+      "minimal": [],
+      "next_true": null,
+      "conflict": [
+        {
+          "path": [
+            "P6_STG_TT",
+            "P6_STG_GEN_TACT",
+            "P6_STG_GOOD_TACT",
+            "P6_STG_KILLER0",
+            "P6_STG_KILLER1",
+            "P6_STG_COUNTERMOVE",
+            "P6_STG_GEN_QUIET",
+            "P6_STG_BAD_TACT"
+          ],
+          "successor": "P6_STG_BAD_TACT",
+          "kind": "Q",
+          "written": [
+            "is_bad_cap"
+          ]
+        },
+        {
+          "path": [
+            "P6_STG_TT",
+            "P6_STG_GEN_TACT",
+            "P6_STG_GOOD_TACT",
+            "P6_STG_KILLER0",
+            "P6_STG_KILLER1",
+            "P6_STG_COUNTERMOVE",
+            "P6_STG_GEN_QUIET",
+            "P6_STG_QUIET",
+            "P6_STG_QUIET",
+            "P6_STG_BAD_TACT"
+          ],
+          "successor": "P6_STG_BAD_TACT",
+          "kind": "Q",
+          "written": [
+            "have_hist",
+            "is_bad_cap",
+            "m_hist"
+          ]
+        }
+      ]
+    },
+    "extra": {
+      "minimal": [],
+      "next_true": null,
+      "conflict": [
+        {
+          "path": [
+            "P6_STG_TT",
+            "P6_STG_GEN_TACT",
+            "P6_STG_GOOD_TACT",
+            "P6_STG_KILLER0",
+            "P6_STG_KILLER1",
+            "P6_STG_COUNTERMOVE",
+            "P6_STG_GEN_QUIET",
+            "P6_STG_BAD_TACT"
+          ],
+          "successor": "P6_STG_BAD_TACT",
+          "kind": "T",
+          "written": [
+            "is_bad_cap"
+          ]
+        },
+        {
+          "path": [
+            "P6_STG_TT",
+            "P6_STG_GEN_TACT",
+            "P6_STG_GOOD_TACT",
+            "P6_STG_KILLER0",
+            "P6_STG_KILLER1",
+            "P6_STG_COUNTERMOVE",
+            "P6_STG_GEN_QUIET",
+            "P6_STG_QUIET",
+            "P6_STG_QUIET",
+            "P6_STG_BAD_TACT"
+          ],
+          "successor": "P6_STG_BAD_TACT",
+          "kind": "T",
+          "written": [
+            "have_hist",
+            "is_bad_cap",
+            "m_hist"
+          ]
+        }
+      ]
+    },
+    "renamed": {
+      "is_bad_cap": "x22",
+      "have_hist": "y22",
+      "m_hist": "z22",
+      "stage": "resume22"
+    }
+  },
+  "observations": {
+    "parent": "0edfdc0c377c396104e9451b697126ce98c9e7df8cf1b0e59e6819559c2e6563",
+    "reference": "7c6b28efc51ff877a864eaacd3835afe8239e0bf86ce618f8dbf560f35228993",
+    "prices": "95594458b7fb4ef612cd0d9cff9c65ae263d1ebb93805eb4daa9063ed2561684",
+    "probe": "d4125340d3f576cedc30fa6cbd399ccb983bbb66456b3873a2a85aa448eada72",
+    "suites": {
+      "ordinary": {
+        "trace": "3c76cbc7f96386d59855fc61e20c43d51dcfe2a4b549bb2466aa755f10f3f137",
+        "stream": "c38a6b6481ed4ecfaa923efc818d4f70a6c7af43c6fc9a72310970c4b4fe8d09",
+        "entries": 1055999,
+        "exits": 538945,
+        "nonempty": 498395,
+        "bad": 12022,
+        "stale": 65,
+        "consumers": [
+          25242,
+          83014,
+          9736
+        ],
+        "clear_clocks": 12934680
+      },
+      "late": {
+        "trace": "475ea153db2df33ac86947981f558b9c7019918d96b9415c608248cbef328072",
+        "stream": "61bf8b918a33fe18199691a4eb53f0658850c70b42eb11332e940a4b1365805e",
+        "entries": 1490121,
+        "exits": 831166,
+        "nonempty": 780956,
+        "bad": 37695,
+        "stale": 158,
+        "consumers": [
+          39079,
+          114777,
+          27943
+        ],
+        "clear_clocks": 19947984
+      },
+      "second": {
+        "trace": "aa7764030bd86c65e18dedef361b97541acc8899945e834d695066c1b7c11422",
+        "stream": "e207d595adf97f0a16608fd75afdd442c0d542a88128d9415b851967a8848548",
+        "entries": 812249,
+        "exits": 465829,
+        "nonempty": 439316,
+        "bad": 28599,
+        "stale": 44,
+        "consumers": [
+          31064,
+          75008,
+          30021
+        ],
+        "clear_clocks": 11179896
+      }
+    }
+  }
+}

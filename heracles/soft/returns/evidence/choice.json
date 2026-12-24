@@ -1,0 +1,46 @@
+{
+  "ranked": [
+    "both",
+    "route",
+    "clone",
+    "guard"
+  ],
+  "wins": {
+    "clone": {
+      "route": false,
+      "guard": false,
+      "both": false
+    },
+    "route": {
+      "clone": false,
+      "guard": false,
+      "both": false
+    },
+    "guard": {
+      "clone": false,
+      "route": false,
+      "both": false
+    },
+    "both": {
+      "clone": true,
+      "route": false,
+      "guard": true
+    }
+  },
+  "advance": [
+    "route"
+  ],
+  "hunks": {
+    "clone": "93001ffa6596372bfee88d03ebda5590216208e2ff63b02347f0076f7723008b",
+    "route": "ced1b46d01b6d4592b968a53476584849c713df8eb3d3617983c1a3e5d216462",
+    "guard": "498c311d0d1e4826c307026f8efa92ad761c51aea2cb730edf0eddf9412fb000",
+    "both": "220d59e961e1ccb56c1a5e039b2abc17e9ee1bd094de17607d677e66624e2cd7"
+  },
+  "panels": {
+    "clone": "1cfb5aeac23bcf81e8bb204f555ff28651b811d7b54ef1e60c12e4f216a13d4f",
+    "route": "16d3527911c46f7ad746c7db13023619fcdffd018cede99cd3c9ddd1fdaaaef6",
+    "guard": "9d21014d069c00313160e34909c0b1790fe311829dfa2ded9ad387662c3c0754",
+    "both": "2bbead74fb5cf006eb21c8bcd303ef9a995b6e4128352d61b9847259e9f78872"
+  },
+  "protocol": "4182c7c5fe1fa4254453426162fb7e790e91a88e57c16dbc4b447a568441cf59"
+}

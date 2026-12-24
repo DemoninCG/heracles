@@ -1,0 +1,626 @@
+{
+  "01": {
+    "key": "01",
+    "disk": "aaf9f589f7a7867e391c3d7377e0408dc72b5c4fd6de5ddd75ea831d56ab41f1",
+    "prices": {
+      "ordinary": 41904,
+      "late": 61966,
+      "second": 44020
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.060634128982201,
+    "tt": 2097152
+  },
+  "02": {
+    "key": "02",
+    "disk": "7a6276dcee01ab453532c0ae2270e579363cf31db370022b05491fa932e586d9",
+    "prices": {
+      "ordinary": 41842,
+      "late": 61851,
+      "second": 43919
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.036234497965779,
+    "tt": 2097152
+  },
+  "03": {
+    "key": "03",
+    "disk": "300bb40dc68ae31acba827bb7276ab302c0b8a37253babc439d55ff96d523d25",
+    "prices": {
+      "ordinary": 41813,
+      "late": 61816,
+      "second": 43871
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.523646104964428,
+    "tt": 2097152
+  },
+  "04": {
+    "key": "04",
+    "disk": "a4de5b68f6f7293aba5ba6f0be07bb465b57cf6edd78b9e910a716dbf290ad7e",
+    "prices": {
+      "ordinary": 41840,
+      "late": 61842,
+      "second": 43913
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.108248792996164,
+    "tt": 2097152
+  },
+  "05": {
+    "key": "05",
+    "disk": "946185615b8aa39b97e79ece45be07ac460cc2ed805d475ca5cce12ae40bf815",
+    "prices": {
+      "ordinary": 41898,
+      "late": 61951,
+      "second": 43993
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 5.991406271990854,
+    "tt": 2097152
+  },
+  "06": {
+    "key": "06",
+    "disk": "e48366882e440dd8ea25462f6f5e2b5916deb7ab3d30b00868dfdc8d6aa48e7e",
+    "prices": {
+      "ordinary": 41835,
+      "late": 61837,
+      "second": 43894
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 5.109551300993189,
+    "tt": 2097152
+  },
+  "07": {
+    "key": "07",
+    "disk": "1328fa8b5116fceaef8828e37082a3f2deed85e69747d3afc784631fcee95fac",
+    "prices": {
+      "ordinary": 41806,
+      "late": 61800,
+      "second": 43843
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.0473910750006326,
+    "tt": 2097152
+  },
+  "10": {
+    "key": "10",
+    "disk": "f0a4aa9ec497f0dce4f9980d9d66f27cbddf794521df471b27ae1c0a630b9829",
+    "prices": {
+      "ordinary": 42193,
+      "late": 62234,
+      "second": 44163
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.004839715955313,
+    "tt": 2097152
+  },
+  "12": {
+    "key": "12",
+    "disk": "62d66fd9999601691aab029a2ad39cc8d53dd2288b69c2666dd22f63afad6e4d",
+    "prices": {
+      "ordinary": 42183,
+      "late": 62218,
+      "second": 44143
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.0358440080308355,
+    "tt": 2097152
+  },
+  "13": {
+    "key": "13",
+    "disk": "1b71680f061ea1d5134dcd4464eb30ae522f9ca9cd83e1ceb407007393f23313",
+    "prices": {
+      "ordinary": 42154,
+      "late": 62183,
+      "second": 44092
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.062167102994863,
+    "tt": 2097152
+  },
+  "14": {
+    "key": "14",
+    "disk": "9a0b6d292adaff47fb17a19d3ce11c03bf6d8e2123fe8d37cdd8deeacf4a9a85",
+    "prices": {
+      "ordinary": 42183,
+      "late": 62210,
+      "second": 44136
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.063972253003158,
+    "tt": 2097152
+  },
+  "16": {
+    "key": "16",
+    "disk": "49c457d81f53d5f93e05f5334611f92bd48aeef91905501fb39c627157583a46",
+    "prices": {
+      "ordinary": 42178,
+      "late": 62203,
+      "second": 44119
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.094559794000816,
+    "tt": 2097152
+  },
+  "17": {
+    "key": "17",
+    "disk": "2aae2f15e8aab72e57f3a4661db2bd8965dac294291324f8daa66c6b59ec4919",
+    "prices": {
+      "ordinary": 42149,
+      "late": 62167,
+      "second": 44066
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.020836381998379,
+    "tt": 2097152
+  },
+  "20": {
+    "key": "20",
+    "disk": "3b39d14ddb6f7b5db3ebd169ad6fec766ed99081654e571a07c4ba49d1e1e6c1",
+    "prices": {
+      "ordinary": 41703,
+      "late": 61683,
+      "second": 43796
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.015772659040522,
+    "tt": 2097152
+  },
+  "21": {
+    "key": "21",
+    "disk": "d704e557c58a0f2e001bd26bcea044f6608a8fb9184d8cd0ee25efbb46abfe2d",
+    "prices": {
+      "ordinary": 41757,
+      "late": 61781,
+      "second": 43872
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.026715658023022,
+    "tt": 2097152
+  },
+  "23": {
+    "key": "23",
+    "disk": "b61e79971a01e17dccf2b4d88655c401436c3bf2f55b6ee4da94c4b661a4db6a",
+    "prices": {
+      "ordinary": 41666,
+      "late": 61631,
+      "second": 43725
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.029987152025569,
+    "tt": 2097152
+  },
+  "24": {
+    "key": "24",
+    "disk": "05528ba5e197097be0a504add1229357dbd2c3a93b5c2b2a8f0ee3caa8f097f1",
+    "prices": {
+      "ordinary": 41693,
+      "late": 61657,
+      "second": 43769
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 5.843368441041093,
+    "tt": 2097152
+  },
+  "26": {
+    "key": "26",
+    "disk": "2b199413da7ae39231919cc3bc56b4b4f27d2933fa842a029aee2ea0d499205f",
+    "prices": {
+      "ordinary": 41687,
+      "late": 61650,
+      "second": 43749
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 5.37556345097255,
+    "tt": 2097152
+  },
+  "27": {
+    "key": "27",
+    "disk": "8d22abbdb0a489deac0f9b70541715db7fd2069767c0ea50b31f785a3dc11944",
+    "prices": {
+      "ordinary": 41658,
+      "late": 61616,
+      "second": 43698
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 4.45264665299328,
+    "tt": 2097152
+  },
+  "30": {
+    "key": "30",
+    "disk": "7530a1fe53523726245053875c5d85ef6d96eb0577934c0a6e76d29243926d2d",
+    "prices": {
+      "ordinary": 41555,
+      "late": 61368,
+      "second": 43644
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 5.972233306965791,
+    "tt": 2097152
+  },
+  "31": {
+    "key": "31",
+    "disk": "0ebc8a34eeada38450d114a9ebfa5bf07c77312dd0f0a3c6d52a2bc1f1ae210f",
+    "prices": {
+      "ordinary": 41609,
+      "late": 61467,
+      "second": 43724
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.0364070780342445,
+    "tt": 2097152
+  },
+  "32": {
+    "key": "32",
+    "disk": "945620faf8cdd3364c7a0e7d656b5213ad550a64d891af7e65ce5ca217c2570b",
+    "prices": {
+      "ordinary": 41547,
+      "late": 61352,
+      "second": 43625
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 5.989073671051301,
+    "tt": 2097152
+  },
+  "34": {
+    "key": "34",
+    "disk": "f3c6efec7d8d4ffcbb80c4c4367eecd364772701cf976199b8f3bfc736963a53",
+    "prices": {
+      "ordinary": 41546,
+      "late": 61344,
+      "second": 43619
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.025244213989936,
+    "tt": 2097152
+  },
+  "35": {
+    "key": "35",
+    "disk": "80bd6adda1f59c5735568219ff7a3c7abc80db780697eae66f3724a5d27ff893",
+    "prices": {
+      "ordinary": 41603,
+      "late": 61451,
+      "second": 43697
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.058272124035284,
+    "tt": 2097152
+  },
+  "36": {
+    "key": "36",
+    "disk": "97e3e3d5918b70344eed2db6367029f565f11837796b10fc683f8fa79f8ff2d9",
+    "prices": {
+      "ordinary": 41540,
+      "late": 61337,
+      "second": 43600
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 5.992614268034231,
+    "tt": 2097152
+  },
+  "37": {
+    "key": "37",
+    "disk": "56cd78f57e101e8edd35d167370d544aa00bd597f332254499c94d58b0235f0f",
+    "prices": {
+      "ordinary": 41512,
+      "late": 61301,
+      "second": 43549
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 5.945458120957483,
+    "tt": 2097152
+  },
+  "40": {
+    "key": "40",
+    "disk": "f444680205e3049f0784c6710a12ef748d35f8126aa8ef967758c9966e1d97c8",
+    "prices": {
+      "ordinary": 41803,
+      "late": 61772,
+      "second": 43872
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.225488994969055,
+    "tt": 2097152
+  },
+  "41": {
+    "key": "41",
+    "disk": "d910fe91380d225b2dcbb0619691c5573ceb3711f8ef206a1fea42ab5ef486ec",
+    "prices": {
+      "ordinary": 41856,
+      "late": 61872,
+      "second": 43950
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.012700984021649,
+    "tt": 2097152
+  },
+  "42": {
+    "key": "42",
+    "disk": "27c07c450cfc7cb2f85ee9d2e555d462cb935e9017e933c08900bd8bd77aa3fd",
+    "prices": {
+      "ordinary": 41793,
+      "late": 61755,
+      "second": 43850
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.06989678600803,
+    "tt": 2097152
+  },
+  "43": {
+    "key": "43",
+    "disk": "e6a8d95c06800685f469baff6766927cb19162f18f393b42ae8d225288f066fd",
+    "prices": {
+      "ordinary": 41766,
+      "late": 61722,
+      "second": 43802
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.052923092967831,
+    "tt": 2097152
+  },
+  "45": {
+    "key": "45",
+    "disk": "309b5c96d1c6484c03b0b1e7ebae110801978108bb92e082a91c7fc46de6f321",
+    "prices": {
+      "ordinary": 41851,
+      "late": 61856,
+      "second": 43923
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.156552032975014,
+    "tt": 2097152
+  },
+  "46": {
+    "key": "46",
+    "disk": "eacb6d1502ca393233a869c125c3a88eb090cba087d5249c317208c7730b573a",
+    "prices": {
+      "ordinary": 41788,
+      "late": 61741,
+      "second": 43826
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.0316587630077265,
+    "tt": 2097152
+  },
+  "47": {
+    "key": "47",
+    "disk": "c6db086ab2e7b70468c10c37a4a9c38fc3b72e19edd44b2ba6645705477e29a4",
+    "prices": {
+      "ordinary": 41759,
+      "late": 61705,
+      "second": 43775
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.047064770013094,
+    "tt": 2097152
+  },
+  "50": {
+    "key": "50",
+    "disk": "11231216472f3c512dce5fb034652a98b3dabbbc272879c5b2ebd2957bf50d21",
+    "prices": {
+      "ordinary": 41454,
+      "late": 61250,
+      "second": 43592
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 5.9842648030025885,
+    "tt": 2097152
+  },
+  "51": {
+    "key": "51",
+    "disk": "9f7eacb16ae24ff0410619ba5e1a599ec8cf22a8e4d39af39b4113f0047858f4",
+    "prices": {
+      "ordinary": 41507,
+      "late": 61349,
+      "second": 43671
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 6.041435671038926,
+    "tt": 2097152
+  },
+  "53": {
+    "key": "53",
+    "disk": "a0bad1a1414b89344c22a737bc7d1a70540194da4d92b4c57f9e71df7a008c67",
+    "prices": {
+      "ordinary": 41415,
+      "late": 61200,
+      "second": 43522
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 5.962074430019129,
+    "tt": 2097152
+  },
+  "54": {
+    "key": "54",
+    "disk": "e19b0bff82e40835499601b80e1e6519b467c5e8cb5c12e8f93804486883af21",
+    "prices": {
+      "ordinary": 41444,
+      "late": 61226,
+      "second": 43565
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 5.7915167099563405,
+    "tt": 2097152
+  },
+  "56": {
+    "key": "56",
+    "disk": "566cc051d37b9d7fb85787c88561c20fecb069bf61d0add02db1385885d18e67",
+    "prices": {
+      "ordinary": 41440,
+      "late": 61219,
+      "second": 43546
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 5.611471928015817,
+    "tt": 2097152
+  },
+  "57": {
+    "key": "57",
+    "disk": "7bb6014535b9749ef6ccf626b3f78d73622cc0625bae1b576f4b9db835abaf6c",
+    "prices": {
+      "ordinary": 41410,
+      "late": 61183,
+      "second": 43495
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 4.420658769027796,
+    "tt": 2097152
+  },
+  "60": {
+    "key": "60",
+    "disk": "e4d385d495f6bf5c0dc09d34ff5ea4f2919763124ba7663e4c7a85e783ddd323",
+    "prices": {
+      "ordinary": 41793,
+      "late": 61709,
+      "second": 43808
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 5.970555619976949,
+    "tt": 2097152
+  },
+  "61": {
+    "key": "61",
+    "disk": "c812ef8ee10e80ab8befbbabe871ebf4d6848f3d9e71f55165177dd117be4789",
+    "prices": {
+      "ordinary": 41846,
+      "late": 61809,
+      "second": 43887
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 4.466381678008474,
+    "tt": 2097152
+  },
+  "62": {
+    "key": "62",
+    "disk": "3623e7e78a8a01afab5fa3efd83ca1fd220edaa65f83a11c5f91d87cc51c17b1",
+    "prices": {
+      "ordinary": 41783,
+      "late": 61693,
+      "second": 43786
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 4.461807620013133,
+    "tt": 2097152
+  },
+  "63": {
+    "key": "63",
+    "disk": "69c3bacd1ab2890d6ddee946e724b984714f8538511d2ebf5a401a43d009aa0c",
+    "prices": {
+      "ordinary": 41755,
+      "late": 61660,
+      "second": 43739
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 4.467065785021987,
+    "tt": 2097152
+  },
+  "64": {
+    "key": "64",
+    "disk": "9913cbe448971abae2d7ec19f543a22d33ea3061f6944f54f7e3b2805339c8a6",
+    "prices": {
+      "ordinary": 41783,
+      "late": 61684,
+      "second": 43781
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 4.480135211022571,
+    "tt": 2097152
+  },
+  "65": {
+    "key": "65",
+    "disk": "add94ee8f52fa762187de2cc87cf9285cc5cf8aabd9473656187b37888a099f0",
+    "prices": {
+      "ordinary": 41841,
+      "late": 61793,
+      "second": 43860
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 4.536544865986798,
+    "tt": 2097152
+  },
+  "67": {
+    "key": "67",
+    "disk": "7a73003f146f4000ea1e397c63738cc968d1f15a1096aecb13d52cfaf848c51a",
+    "prices": {
+      "ordinary": 41749,
+      "late": 61642,
+      "second": 43710
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 4.505607134022284,
+    "tt": 2097152
+  },
+  "70": {
+    "key": "70",
+    "disk": "a6199135cd7804682c44d5a1420f65fee078d920aaaa650ee66b2ccd6330ec5e",
+    "prices": {
+      "ordinary": 41173,
+      "late": 60828,
+      "second": 43329
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 5.958994863030966,
+    "tt": 2097152
+  },
+  "71": {
+    "key": "71",
+    "disk": "0a67a2f7f1ab09c57a84a25ad36577f7d3fa21719461ef68a11c0bd288a2da50",
+    "prices": {
+      "ordinary": 41227,
+      "late": 60927,
+      "second": 43408
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 4.516878044989426,
+    "tt": 2097152
+  },
+  "72": {
+    "key": "72",
+    "disk": "92011c54821054930544fcbd5782ada8f9cfe02ec9cbeb29f5d4229e3e39db39",
+    "prices": {
+      "ordinary": 41162,
+      "late": 60812,
+      "second": 43309
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 4.540499141032342,
+    "tt": 2097152
+  },
+  "74": {
+    "key": "74",
+    "disk": "fdde32b42d580b360751faf7b1e2bb38e65fa4522e7bad6c8bc3534ce413d695",
+    "prices": {
+      "ordinary": 41163,
+      "late": 60802,
+      "second": 43302
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 4.464262655004859,
+    "tt": 2097152
+  },
+  "75": {
+    "key": "75",
+    "disk": "724c185830acbafbd8d08fc61c2734f3e31eca59dd75c895f8aea66ac2a38eaa",
+    "prices": {
+      "ordinary": 41221,
+      "late": 60911,
+      "second": 43382
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 4.496045551029965,
+    "tt": 2097152
+  },
+  "76": {
+    "key": "76",
+    "disk": "b8ff2344710de28e42f9c11968cd26769de6becb503786a223cc0d412b8424e4",
+    "prices": {
+      "ordinary": 41157,
+      "late": 60797,
+      "second": 43285
+    },
+    "protocol": "b4c28d3eb9914ea2aa64d4c26da66539576d8668b36f39c45c63e2539c092a41",
+    "wall": 4.42429113999242,
+    "tt": 2097152
+  }
+}

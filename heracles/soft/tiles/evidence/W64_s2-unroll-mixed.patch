@@ -1,0 +1,1732 @@
+--- a/heracles/engine/nnue.c
++++ b/heracles/engine/nnue.c
+@@ -57,7 +57,11 @@
+ static int16_t        g_nnue_lut[NNUE_N_BUCKETS][2 * NNUE_H][128];
+ #elif NNUE_QA128
+ /* Interleaved pair LUT: [bucket][pair 0..H-1][q 0..127][0=lo, 1=hi] (512 B/pair, 0 extra 68k cycles!) */
++#ifdef __m68k__
++static int16_t g_nnue_lut[NNUE_N_BUCKETS][NNUE_H/2][128][4];
++#else
+ static int16_t        g_nnue_lut[NNUE_N_BUCKETS][NNUE_H][128][2];
++#endif
+ #else
+ static int16_t        g_nnue_lut[NNUE_N_BUCKETS][2 * NNUE_H][64];
+ #endif
+@@ -105,6 +109,10 @@
+                               const int16_t *lut_bkt, int32_t bias);
+ #endif
+ 
++#ifdef __m68k__
++_Static_assert(NNUE_H == 64 && NNUE_QA128 && !NNUE_BIPOLAR, "tile layout");
++static const uint8_t p4_eight[NNUE_H] = {1,1,1,0,1,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,0,1,0,1,0,0,0,1,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0,1,1,1,0,1,0};
++#endif
+ #include "rice.h"
+ 
+ void nnue_init(void)
+@@ -126,6 +134,10 @@
+ #if NNUE_QA128
+         int16_t lo = (int16_t)(NNUE_B0[j * 2] * 4);
+         int16_t hi = (int16_t)(NNUE_B0[j * 2 + 1] * 4);
++#ifdef __m68k__
++        if (p4_eight[j*2]) lo += lo;
++        if (p4_eight[j*2+1]) hi += hi;
++#endif
+ #else
+         int16_t lo = (int16_t)(NNUE_B0[j * 2] << 1);
+         int16_t hi = (int16_t)(NNUE_B0[j * 2 + 1] << 1);
+@@ -139,8 +151,12 @@
+         g_nnue_b1[b] = NNUE_B1[b];
+         for (n = 0; n < 2 * NNUE_H; n++) {
+             int32_t w1 = (int32_t)NNUE_W1[b * (2 * NNUE_H) + n];
++#ifdef __m68k__
++            int pk = n >> 2, ph = n & 3;
++#else
+             int pk = n >> 1;
+             int ph = n & 1;
++#endif
+             for (q = 0; q < 128; q++) {
+                 int32_t num = w1 * (int32_t)(q * q);
+                 int32_t val = (num >= 0) ? ((num + 8192) >> 14) : -((-num + 8192) >> 14);
+--- a/heracles/engine/rice.h
++++ b/heracles/engine/rice.h
+@@ -43,6 +43,9 @@
+                 uint8_t ix = (uint8_t)(pred + ((z >> 1) ^ (0u - (z & 1u))));
+                 plane[s] = ix;
+                 int32_t w = 4 * (int32_t)NNUE_CODEBOOK[ix];
++#ifdef __m68k__
++                if (p4_eight[j]) w += w;
++#endif
+                 int32_t *p = &g_nnue_w0[i][s][j >> 1];
+                 if (j & 1) *p = NNUE_PACK(*p, w);
+                 else *p = w;
+--- a/heracles/mac/m68k_hot.S
++++ b/heracles/mac/m68k_hot.S
+@@ -1122,8 +1122,8 @@
+ 	movem.l	(%sp)+, %d2-%d6/%a2-%a3
+ 	rts
+ #elif defined(NNUE_QA128) && NNUE_QA128
+-	| Zero-cycle QA=128 interleaved pair RAM-LUT: [pair][q 0..127][lo=0, hi=2] (512 B/pair).
+-	| Pre-quadrupled SWAR-32 accumulators (4*w) -> even 4-byte offsets 0,4,...,508!
++	| P4: four 16-bit lanes per 8-byte slot. Scale by four or eight at boot.
++	| Double only unresolved indices; high-lane borrow correction follows scaling.
+ 	movem.l	%d2-%d4/%a2-%a3, -(%sp)	| 5 regs = 20 bytes
+ 	move.l	24(%sp), %a0		| a0 = acc_us
+ 	move.l	28(%sp), %a2		| a2 = acc_th
+@@ -1131,7 +1131,7 @@
+ 	move.l	36(%sp), %a3		| a3 = 32-bit running sum = bias
+ 
+ 	move.w	#508, %d3
+-	move.w	#512, %d4
++	move.w	#1016, %d4
+ 
+ 	moveq #1,%d2
+ .Lview:
+@@ -1139,55 +1139,54 @@
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj0_upper
+ .Lj0_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj0_one
+ .Lj0_lowerOut:
+ 	ble.s .Lj0_end
+ .Lj0_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj0_end
+ .Lj0_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj0_check2
+ .Lj0_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj0_hiSat
+ .Lj0_hiBorrow:
+ 	adda.w 3(%a1,%d0.w),%a3
+ 	bra.s .Lj0_end
+ .Lj0_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj0_twoSat
+ .Lj0_two:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj0_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj0_hiSat
+ .Lj0_hi:
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj0_end
+ .Lj0_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj0_both
+ .Lj0_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj0_end
+ .Lj0_one:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj0_end:
+-	adda.w %d4,%a1
+ .Lj1_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj1_upper
+ .Lj1_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj1_one
+ .Lj1_lowerOut:
+ 	ble.s .Lj1_end
+ .Lj1_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj1_end
+ .Lj1_upper:
+ 	tst.w %d0
+@@ -1197,126 +1196,127 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj1_hiSat
+ .Lj1_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 8(%a1,%d0.w),%a3
+ 	bra.s .Lj1_end
+ .Lj1_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj1_twoSat
+ .Lj1_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj1_both:
+ 	swap %d0
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj1_hiSat
+ .Lj1_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj1_end
+ .Lj1_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj1_both
+ .Lj1_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj1_end
+ .Lj1_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj1_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ .Lj2_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj2_upper
+ .Lj2_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj2_one
+ .Lj2_lowerOut:
+ 	ble.s .Lj2_end
+ .Lj2_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj2_end
+ .Lj2_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj2_check2
+ .Lj2_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj2_hiSat
+ .Lj2_hiBorrow:
+ 	adda.w 3(%a1,%d0.w),%a3
+ 	bra.s .Lj2_end
+ .Lj2_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj2_twoSat
+ .Lj2_two:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj2_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj2_hiSat
+ .Lj2_hi:
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj2_end
+ .Lj2_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj2_both
+ .Lj2_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj2_end
+ .Lj2_one:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj2_end:
+-	adda.w %d4,%a1
+ .Lj3_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj3_upper
+ .Lj3_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj3_one
+ .Lj3_lowerOut:
+ 	ble.s .Lj3_end
+ .Lj3_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj3_end
+ .Lj3_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj3_check2
+ .Lj3_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj3_hiSat
+ .Lj3_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	adda.w 7(%a1,%d0.w),%a3
+ 	bra.s .Lj3_end
+ .Lj3_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj3_twoSat
+ .Lj3_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj3_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj3_hiSat
+ .Lj3_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj3_end
+ .Lj3_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj3_both
+ .Lj3_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj3_end
+ .Lj3_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj3_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ .Lj4_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj4_upper
+ .Lj4_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj4_one
+ .Lj4_lowerOut:
+ 	ble.s .Lj4_end
+ .Lj4_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj4_end
+ .Lj4_upper:
+ 	tst.w %d0
+@@ -1326,10 +1326,11 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj4_hiSat
+ .Lj4_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
+ 	bra.s .Lj4_end
+ .Lj4_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj4_twoSat
+ .Lj4_two:
+ 	adda.w 0(%a1,%d0.w),%a3
+@@ -1338,28 +1339,28 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj4_hiSat
+ .Lj4_hi:
++	add.w %d0,%d0
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj4_end
+ .Lj4_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj4_both
+ .Lj4_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj4_end
+ .Lj4_one:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj4_end:
+-	adda.w %d4,%a1
+ .Lj5_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj5_upper
+ .Lj5_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj5_one
+ .Lj5_lowerOut:
+ 	ble.s .Lj5_end
+ .Lj5_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj5_end
+ .Lj5_upper:
+ 	tst.w %d0
+@@ -1369,40 +1370,42 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj5_hiSat
+ .Lj5_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 8(%a1,%d0.w),%a3
+ 	bra.s .Lj5_end
+ .Lj5_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj5_twoSat
+ .Lj5_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj5_both:
+ 	swap %d0
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj5_hiSat
+ .Lj5_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj5_end
+ .Lj5_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj5_both
+ .Lj5_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj5_end
+ .Lj5_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj5_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ .Lj6_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj6_upper
+ .Lj6_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj6_one
+ .Lj6_lowerOut:
+ 	ble.s .Lj6_end
+ .Lj6_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj6_end
+ .Lj6_upper:
+ 	tst.w %d0
+@@ -1412,10 +1415,11 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj6_hiSat
+ .Lj6_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
+ 	bra.s .Lj6_end
+ .Lj6_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj6_twoSat
+ .Lj6_two:
+ 	adda.w 0(%a1,%d0.w),%a3
+@@ -1424,157 +1428,156 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj6_hiSat
+ .Lj6_hi:
++	add.w %d0,%d0
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj6_end
+ .Lj6_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj6_both
+ .Lj6_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj6_end
+ .Lj6_one:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj6_end:
+-	adda.w %d4,%a1
+ .Lj7_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj7_upper
+ .Lj7_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj7_one
+ .Lj7_lowerOut:
+ 	ble.s .Lj7_end
+ .Lj7_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj7_end
+ .Lj7_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj7_check2
+ .Lj7_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj7_hiSat
+ .Lj7_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	adda.w 7(%a1,%d0.w),%a3
+ 	bra.s .Lj7_end
+ .Lj7_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj7_twoSat
+ .Lj7_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj7_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj7_hiSat
+ .Lj7_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj7_end
+ .Lj7_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj7_both
+ .Lj7_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj7_end
+ .Lj7_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj7_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ .Lj8_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj8_upper
+ .Lj8_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj8_one
+ .Lj8_lowerOut:
+ 	ble.s .Lj8_end
+ .Lj8_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj8_end
+ .Lj8_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj8_check2
+ .Lj8_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj8_hiSat
+ .Lj8_hiBorrow:
+ 	adda.w 3(%a1,%d0.w),%a3
+ 	bra.s .Lj8_end
+ .Lj8_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj8_twoSat
+ .Lj8_two:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj8_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj8_hiSat
+ .Lj8_hi:
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj8_end
+ .Lj8_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj8_both
+ .Lj8_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj8_end
+ .Lj8_one:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj8_end:
+-	adda.w %d4,%a1
+ .Lj9_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj9_upper
+ .Lj9_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj9_one
+ .Lj9_lowerOut:
+ 	ble.s .Lj9_end
+ .Lj9_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj9_end
+ .Lj9_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj9_check2
+ .Lj9_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj9_hiSat
+ .Lj9_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	adda.w 7(%a1,%d0.w),%a3
+ 	bra.s .Lj9_end
+ .Lj9_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj9_twoSat
+ .Lj9_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj9_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj9_hiSat
+ .Lj9_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj9_end
+ .Lj9_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj9_both
+ .Lj9_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj9_end
+ .Lj9_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj9_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ .Lj10_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj10_upper
+ .Lj10_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj10_one
+ .Lj10_lowerOut:
+ 	ble.s .Lj10_end
+ .Lj10_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj10_end
+ .Lj10_upper:
+ 	tst.w %d0
+@@ -1584,10 +1587,11 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj10_hiSat
+ .Lj10_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
+ 	bra.s .Lj10_end
+ .Lj10_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj10_twoSat
+ .Lj10_two:
+ 	adda.w 0(%a1,%d0.w),%a3
+@@ -1596,114 +1600,113 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj10_hiSat
+ .Lj10_hi:
++	add.w %d0,%d0
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj10_end
+ .Lj10_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj10_both
+ .Lj10_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj10_end
+ .Lj10_one:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj10_end:
+-	adda.w %d4,%a1
+ .Lj11_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj11_upper
+ .Lj11_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj11_one
+ .Lj11_lowerOut:
+ 	ble.s .Lj11_end
+ .Lj11_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj11_end
+ .Lj11_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj11_check2
+ .Lj11_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj11_hiSat
+ .Lj11_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	adda.w 7(%a1,%d0.w),%a3
+ 	bra.s .Lj11_end
+ .Lj11_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj11_twoSat
+ .Lj11_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj11_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj11_hiSat
+ .Lj11_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj11_end
+ .Lj11_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj11_both
+ .Lj11_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj11_end
+ .Lj11_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj11_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ .Lj12_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj12_upper
+ .Lj12_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj12_one
+ .Lj12_lowerOut:
+ 	ble.s .Lj12_end
+ .Lj12_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj12_end
+ .Lj12_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj12_check2
+ .Lj12_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj12_hiSat
+ .Lj12_hiBorrow:
+ 	adda.w 3(%a1,%d0.w),%a3
+ 	bra.s .Lj12_end
+ .Lj12_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj12_twoSat
+ .Lj12_two:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj12_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj12_hiSat
+ .Lj12_hi:
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj12_end
+ .Lj12_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj12_both
+ .Lj12_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj12_end
+ .Lj12_one:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj12_end:
+-	adda.w %d4,%a1
+ .Lj13_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj13_upper
+ .Lj13_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj13_one
+ .Lj13_lowerOut:
+ 	ble.s .Lj13_end
+ .Lj13_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj13_end
+ .Lj13_upper:
+ 	tst.w %d0
+@@ -1713,126 +1716,127 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj13_hiSat
+ .Lj13_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 8(%a1,%d0.w),%a3
+ 	bra.s .Lj13_end
+ .Lj13_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj13_twoSat
+ .Lj13_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj13_both:
+ 	swap %d0
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj13_hiSat
+ .Lj13_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj13_end
+ .Lj13_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj13_both
+ .Lj13_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj13_end
+ .Lj13_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj13_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ .Lj14_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj14_upper
+ .Lj14_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj14_one
+ .Lj14_lowerOut:
+ 	ble.s .Lj14_end
+ .Lj14_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj14_end
+ .Lj14_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj14_check2
+ .Lj14_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj14_hiSat
+ .Lj14_hiBorrow:
+ 	adda.w 3(%a1,%d0.w),%a3
+ 	bra.s .Lj14_end
+ .Lj14_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj14_twoSat
+ .Lj14_two:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj14_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj14_hiSat
+ .Lj14_hi:
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj14_end
+ .Lj14_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj14_both
+ .Lj14_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj14_end
+ .Lj14_one:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj14_end:
+-	adda.w %d4,%a1
+ .Lj15_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj15_upper
+ .Lj15_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj15_one
+ .Lj15_lowerOut:
+ 	ble.s .Lj15_end
+ .Lj15_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj15_end
+ .Lj15_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj15_check2
+ .Lj15_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj15_hiSat
+ .Lj15_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	adda.w 7(%a1,%d0.w),%a3
+ 	bra.s .Lj15_end
+ .Lj15_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj15_twoSat
+ .Lj15_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj15_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj15_hiSat
+ .Lj15_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj15_end
+ .Lj15_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj15_both
+ .Lj15_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj15_end
+ .Lj15_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj15_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ .Lj16_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj16_upper
+ .Lj16_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj16_one
+ .Lj16_lowerOut:
+ 	ble.s .Lj16_end
+ .Lj16_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj16_end
+ .Lj16_upper:
+ 	tst.w %d0
+@@ -1842,10 +1846,11 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj16_hiSat
+ .Lj16_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
+ 	bra.s .Lj16_end
+ .Lj16_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj16_twoSat
+ .Lj16_two:
+ 	adda.w 0(%a1,%d0.w),%a3
+@@ -1854,28 +1859,28 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj16_hiSat
+ .Lj16_hi:
++	add.w %d0,%d0
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj16_end
+ .Lj16_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj16_both
+ .Lj16_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj16_end
+ .Lj16_one:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj16_end:
+-	adda.w %d4,%a1
+ .Lj17_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj17_upper
+ .Lj17_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj17_one
+ .Lj17_lowerOut:
+ 	ble.s .Lj17_end
+ .Lj17_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj17_end
+ .Lj17_upper:
+ 	tst.w %d0
+@@ -1885,40 +1890,42 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj17_hiSat
+ .Lj17_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 8(%a1,%d0.w),%a3
+ 	bra.s .Lj17_end
+ .Lj17_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj17_twoSat
+ .Lj17_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj17_both:
+ 	swap %d0
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj17_hiSat
+ .Lj17_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj17_end
+ .Lj17_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj17_both
+ .Lj17_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj17_end
+ .Lj17_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj17_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ .Lj18_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj18_upper
+ .Lj18_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj18_one
+ .Lj18_lowerOut:
+ 	ble.s .Lj18_end
+ .Lj18_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj18_end
+ .Lj18_upper:
+ 	tst.w %d0
+@@ -1928,10 +1935,11 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj18_hiSat
+ .Lj18_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
+ 	bra.s .Lj18_end
+ .Lj18_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj18_twoSat
+ .Lj18_two:
+ 	adda.w 0(%a1,%d0.w),%a3
+@@ -1940,28 +1948,28 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj18_hiSat
+ .Lj18_hi:
++	add.w %d0,%d0
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj18_end
+ .Lj18_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj18_both
+ .Lj18_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj18_end
+ .Lj18_one:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj18_end:
+-	adda.w %d4,%a1
+ .Lj19_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj19_upper
+ .Lj19_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj19_one
+ .Lj19_lowerOut:
+ 	ble.s .Lj19_end
+ .Lj19_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj19_end
+ .Lj19_upper:
+ 	tst.w %d0
+@@ -1971,30 +1979,32 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj19_hiSat
+ .Lj19_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 8(%a1,%d0.w),%a3
+ 	bra.s .Lj19_end
+ .Lj19_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj19_twoSat
+ .Lj19_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj19_both:
+ 	swap %d0
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj19_hiSat
+ .Lj19_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj19_end
+ .Lj19_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj19_both
+ .Lj19_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj19_end
+ .Lj19_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj19_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ .Lj20_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj20_upper
+@@ -2004,7 +2014,7 @@
+ .Lj20_lowerOut:
+ 	ble.s .Lj20_end
+ .Lj20_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj20_end
+ .Lj20_upper:
+ 	tst.w %d0
+@@ -2014,126 +2024,128 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj20_hiSat
+ .Lj20_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
+ 	bra.s .Lj20_end
+ .Lj20_check2:
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj20_twoSat
+ .Lj20_two:
++	add.w %d0,%d0
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj20_both:
+ 	swap %d0
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj20_hiSat
+ .Lj20_hi:
++	add.w %d0,%d0
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj20_end
+ .Lj20_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj20_both
+ .Lj20_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj20_end
+ .Lj20_one:
++	add.w %d0,%d0
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj20_end:
+-	adda.w %d4,%a1
+ .Lj21_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj21_upper
+ .Lj21_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj21_one
+ .Lj21_lowerOut:
+ 	ble.s .Lj21_end
+ .Lj21_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj21_end
+ .Lj21_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj21_check2
+ .Lj21_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj21_hiSat
+ .Lj21_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	adda.w 7(%a1,%d0.w),%a3
+ 	bra.s .Lj21_end
+ .Lj21_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj21_twoSat
+ .Lj21_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj21_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj21_hiSat
+ .Lj21_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj21_end
+ .Lj21_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj21_both
+ .Lj21_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj21_end
+ .Lj21_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj21_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ .Lj22_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj22_upper
+ .Lj22_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj22_one
+ .Lj22_lowerOut:
+ 	ble.s .Lj22_end
+ .Lj22_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj22_end
+ .Lj22_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj22_check2
+ .Lj22_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj22_hiSat
+ .Lj22_hiBorrow:
+ 	adda.w 3(%a1,%d0.w),%a3
+ 	bra.s .Lj22_end
+ .Lj22_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj22_twoSat
+ .Lj22_two:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj22_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj22_hiSat
+ .Lj22_hi:
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj22_end
+ .Lj22_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj22_both
+ .Lj22_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj22_end
+ .Lj22_one:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj22_end:
+-	adda.w %d4,%a1
+ .Lj23_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj23_upper
+ .Lj23_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj23_one
+ .Lj23_lowerOut:
+ 	ble.s .Lj23_end
+ .Lj23_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj23_end
+ .Lj23_upper:
+ 	tst.w %d0
+@@ -2143,116 +2155,117 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj23_hiSat
+ .Lj23_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 8(%a1,%d0.w),%a3
+ 	bra.s .Lj23_end
+ .Lj23_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj23_twoSat
+ .Lj23_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj23_both:
+ 	swap %d0
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj23_hiSat
+ .Lj23_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj23_end
+ .Lj23_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj23_both
+ .Lj23_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj23_end
+ .Lj23_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj23_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ .Lj24_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj24_upper
+ .Lj24_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj24_one
+ .Lj24_lowerOut:
+ 	ble.s .Lj24_end
+ .Lj24_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj24_end
+ .Lj24_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj24_check2
+ .Lj24_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj24_hiSat
+ .Lj24_hiBorrow:
+ 	adda.w 3(%a1,%d0.w),%a3
+ 	bra.s .Lj24_end
+ .Lj24_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj24_twoSat
+ .Lj24_two:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj24_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj24_hiSat
+ .Lj24_hi:
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj24_end
+ .Lj24_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj24_both
+ .Lj24_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj24_end
+ .Lj24_one:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj24_end:
+-	adda.w %d4,%a1
+ .Lj25_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj25_upper
+ .Lj25_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj25_one
+ .Lj25_lowerOut:
+ 	ble.s .Lj25_end
+ .Lj25_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj25_end
+ .Lj25_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj25_check2
+ .Lj25_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj25_hiSat
+ .Lj25_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	adda.w 7(%a1,%d0.w),%a3
+ 	bra.s .Lj25_end
+ .Lj25_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj25_twoSat
+ .Lj25_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj25_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj25_hiSat
+ .Lj25_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj25_end
+ .Lj25_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj25_both
+ .Lj25_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj25_end
+ .Lj25_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj25_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ .Lj26_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj26_upper
+@@ -2262,14 +2275,14 @@
+ .Lj26_lowerOut:
+ 	ble.s .Lj26_end
+ .Lj26_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj26_end
+ .Lj26_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj26_check2
+ .Lj26_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj26_hiSat
+ .Lj26_hiBorrow:
+ 	adda.w 3(%a1,%d0.w),%a3
+@@ -2278,77 +2291,78 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj26_twoSat
+ .Lj26_two:
++	add.w %d0,%d0
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj26_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj26_hiSat
+ .Lj26_hi:
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj26_end
+ .Lj26_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj26_both
+ .Lj26_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj26_end
+ .Lj26_one:
++	add.w %d0,%d0
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj26_end:
+-	adda.w %d4,%a1
+ .Lj27_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj27_upper
+ .Lj27_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj27_one
+ .Lj27_lowerOut:
+ 	ble.s .Lj27_end
+ .Lj27_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj27_end
+ .Lj27_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj27_check2
+ .Lj27_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj27_hiSat
+ .Lj27_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	adda.w 7(%a1,%d0.w),%a3
+ 	bra.s .Lj27_end
+ .Lj27_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj27_twoSat
+ .Lj27_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj27_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj27_hiSat
+ .Lj27_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj27_end
+ .Lj27_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj27_both
+ .Lj27_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj27_end
+ .Lj27_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj27_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ .Lj28_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj28_upper
+ .Lj28_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj28_one
+ .Lj28_lowerOut:
+ 	ble.s .Lj28_end
+ .Lj28_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj28_end
+ .Lj28_upper:
+ 	tst.w %d0
+@@ -2358,10 +2372,11 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj28_hiSat
+ .Lj28_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
+ 	bra.s .Lj28_end
+ .Lj28_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj28_twoSat
+ .Lj28_two:
+ 	adda.w 0(%a1,%d0.w),%a3
+@@ -2370,71 +2385,71 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj28_hiSat
+ .Lj28_hi:
++	add.w %d0,%d0
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj28_end
+ .Lj28_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj28_both
+ .Lj28_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj28_end
+ .Lj28_one:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj28_end:
+-	adda.w %d4,%a1
+ .Lj29_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj29_upper
+ .Lj29_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj29_one
+ .Lj29_lowerOut:
+ 	ble.s .Lj29_end
+ .Lj29_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj29_end
+ .Lj29_upper:
+ 	tst.w %d0
+ 	bpl.s .Lj29_check2
+ .Lj29_only:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj29_hiSat
+ .Lj29_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	adda.w 7(%a1,%d0.w),%a3
+ 	bra.s .Lj29_end
+ .Lj29_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj29_twoSat
+ .Lj29_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj29_both:
+ 	swap %d0
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj29_hiSat
+ .Lj29_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj29_end
+ .Lj29_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj29_both
+ .Lj29_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj29_end
+ .Lj29_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj29_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ .Lj30_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj30_upper
+ .Lj30_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj30_one
+ .Lj30_lowerOut:
+ 	ble.s .Lj30_end
+ .Lj30_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj30_end
+ .Lj30_upper:
+ 	tst.w %d0
+@@ -2444,10 +2459,11 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj30_hiSat
+ .Lj30_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 4(%a1,%d0.w),%a3
+ 	bra.s .Lj30_end
+ .Lj30_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj30_twoSat
+ .Lj30_two:
+ 	adda.w 0(%a1,%d0.w),%a3
+@@ -2456,28 +2472,28 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj30_hiSat
+ .Lj30_hi:
++	add.w %d0,%d0
+ 	adda.w 2(%a1,%d0.w),%a3
+ 	bra.s .Lj30_end
+ .Lj30_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1016(%a1),%a3
+ 	bra.s .Lj30_both
+ .Lj30_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1018(%a1),%a3
+ 	bra.s .Lj30_end
+ .Lj30_one:
+ 	adda.w 0(%a1,%d0.w),%a3
+ .Lj30_end:
+-	adda.w %d4,%a1
+ .Lj31_in:
+ 	move.l (%a0)+,%d0
+ 	bpl.s .Lj31_upper
+ .Lj31_lower:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bls.s .Lj31_one
+ .Lj31_lowerOut:
+ 	ble.s .Lj31_end
+ .Lj31_oneSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj31_end
+ .Lj31_upper:
+ 	tst.w %d0
+@@ -2487,30 +2503,32 @@
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj31_hiSat
+ .Lj31_hiBorrow:
+-	adda.w 3(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 8(%a1,%d0.w),%a3
+ 	bra.s .Lj31_end
+ .Lj31_check2:
+-	cmp.w %d3,%d0
++	cmp.w %d4,%d0
+ 	bgt.s .Lj31_twoSat
+ .Lj31_two:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj31_both:
+ 	swap %d0
+ 	cmp.w %d3,%d0
+ 	bgt.s .Lj31_hiSat
+ .Lj31_hi:
+-	adda.w 2(%a1,%d0.w),%a3
++	add.w %d0,%d0
++	adda.w 6(%a1,%d0.w),%a3
+ 	bra.s .Lj31_end
+ .Lj31_twoSat:
+-	adda.w 508(%a1),%a3
++	adda.w 1020(%a1),%a3
+ 	bra.s .Lj31_both
+ .Lj31_hiSat:
+-	adda.w 510(%a1),%a3
++	adda.w 1022(%a1),%a3
+ 	bra.s .Lj31_end
+ .Lj31_one:
+-	adda.w 0(%a1,%d0.w),%a3
++	adda.w 4(%a1,%d0.w),%a3
+ .Lj31_end:
+-	adda.w %d4,%a1
++	lea 1024(%a1),%a1
+ 	exg %a0,%a2
+ 	dbra %d2,.Lview
+ 	move.l	%a3, %d0

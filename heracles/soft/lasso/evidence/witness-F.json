@@ -1,0 +1,223 @@
+{
+  "build": {
+    "player": "W64_s2-unroll",
+    "arm": "p1-L1-F-witness",
+    "flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "mac_flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "application": "bf8fc24d82d85f8513e9f0fef86424c5b27515cc0cf9766fb5d246c78916b1ca",
+    "disk": "effa311d2e4a89d2c6f9c5b1b58cc0d863ef5c280f27994f1381d6799932e168",
+    "free": 15360,
+    "bytes": 141543,
+    "patch": "7b38d0dea347d70abfa76cbfb4ba434cab30df33fba72af0953ac73ed05e1451",
+    "uci": "6779cdbc982f46366c8d43a1011b74b71a9f0eb189ef731c6d338dfd36c57dc5"
+  },
+  "cases": [
+    [
+      "7k/8/5N2/8/8/8/8/K6R w - - 0 1",
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "7k/8/5N2/8/8/8/8/K6R w - - 0 1",
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      "7k/8/8/8/8/8/8/K6R w - - 0 1",
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      "7k/8/8/8/8/8/8/K6R w - - 0 1",
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      "7k/8/8/8/8/8/2n5/K6R w - - 0 1",
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      "7k/8/8/8/8/8/2n5/K6R w - - 0 1",
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      "7k/8/8/8/8/8/n7/K6R w - - 0 1",
+      0,
+      2,
+      0,
+      1
+    ],
+    [
+      "7k/8/8/8/8/8/n7/K6R w - - 0 1",
+      1,
+      2,
+      0,
+      1
+    ]
+  ],
+  "signatures": {
+    "is_square_attacked": {
+      "size": 200,
+      "refs": [
+        [
+          82,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          90,
+          "PC_ATK_BIT"
+        ],
+        [
+          150,
+          "DELTA_STEP",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          176,
+          "PC_ATK_BIT"
+        ]
+      ],
+      "code": "8f82b8b5456057aa83c0bd3c99004d30b93690aedf96b32120da4a3abf5eafd2"
+    },
+    "unmake_move": {
+      "size": 442,
+      "refs": [],
+      "code": "bd266a37f82770218be91a111cdd46c80bd82c49187aeec6b05a145334315e3f"
+    },
+    "make_move_search": {
+      "size": 8,
+      "refs": [],
+      "code": "82c99c47b257f9629fabf52c55148f2e538a4d755a126b94644bda3c94e6f68b"
+    },
+    "make_move_fast": {
+      "size": 1414,
+      "refs": [
+        [
+          190,
+          "ZOB_EP_HI"
+        ],
+        [
+          204,
+          "ZOB_EP"
+        ],
+        [
+          232,
+          "PCSQ_ROW"
+        ],
+        [
+          416,
+          "ZOB_EP_HI"
+        ],
+        [
+          430,
+          "ZOB_EP"
+        ],
+        [
+          450,
+          "CASTLE_MASK"
+        ],
+        [
+          480,
+          "ZOB_CASTLE_HI"
+        ],
+        [
+          502,
+          "ZOB_CASTLE"
+        ],
+        [
+          624,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          656,
+          "unmake_move"
+        ],
+        [
+          702,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          714,
+          "PC_ATK_BIT"
+        ],
+        [
+          732,
+          "DELTA_STEP",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          898,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          924,
+          "PC_ATK_BIT"
+        ],
+        [
+          960,
+          "DELTA_STEP",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          984,
+          "PC_ATK_BIT"
+        ],
+        [
+          1072,
+          "MAT_SKIP_PC"
+        ],
+        [
+          1092,
+          "PCSQ_ROW"
+        ],
+        [
+          1148,
+          "PHASE_WT"
+        ],
+        [
+          1314,
+          "make_move_promo"
+        ],
+        [
+          1392,
+          "make_move_castle"
+        ]
+      ],
+      "code": "8a9466282ba202823fdff11fabbc037c1c8bd9248810f7ae9fd533c3972f3123"
+    }
+  },
+  "patch": "9b79c7a05f0534e16e83a19bb2572163c2320e37bf91fffbc481a5b66eea03bf"
+}

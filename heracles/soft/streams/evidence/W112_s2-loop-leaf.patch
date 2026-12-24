@@ -1,0 +1,65 @@
+--- a/heracles/engine/movegen.c
++++ b/heracles/engine/movegen.c
+@@ -481,7 +481,20 @@
+         for (d = 0; d < 8; d++) {
+             int16_t to = (int16_t)(from + QUEEN_OFF[d]);
+             if (sq[to] == 0) {
++#ifdef __m68k__
++                {
++                    __asm__ volatile (
++                        "p20_0_%=_begin:\n\t"
++                        "move.b %[y],(%[dst])+\n\t"
++                        "move.b %[x],(%[dst])+\n\t"
++                        "p20_0_%=_end:\n\t"
++                        : [dst] "+&a"(out)
++                        : [x] "d"(from), [y] "d"(to)
++                        : "cc", "memory");
++                }
++#else
+                 *out++ = (HMove)((uint16_t)from | TO88_Q[to]);
++#endif
+             }
+         }
+         if (b->castle) {
+@@ -536,7 +549,20 @@
+                 for (d = 0; d < 8; d++) {
+                     int16_t to = (int16_t)(from + KNIGHT_OFF[d]);
+                     if (sq[to] == 0) {
++#ifdef __m68k__
++                        {
++                            __asm__ volatile (
++                                "p20_1_%=_begin:\n\t"
++                                "move.b %[y],(%[dst])+\n\t"
++                                "move.b %[x],(%[dst])+\n\t"
++                                "p20_1_%=_end:\n\t"
++                                : [dst] "+&a"(out)
++                                : [x] "d"(from), [y] "d"(to)
++                                : "cc", "memory");
++                        }
++#else
+                         *out++ = (HMove)((uint16_t)from | TO88_Q[to]);
++#endif
+                     }
+                 }
+             } else {
+@@ -550,7 +576,20 @@
+                     int16_t step = (int16_t)dirs[d];
+                     int16_t to = (int16_t)(from + step);
+                     while (sq[to] == 0) {
++#ifdef __m68k__
++                        {
++                            __asm__ volatile (
++                                "p20_2_%=_begin:\n\t"
++                                "move.b %[y],(%[dst])+\n\t"
++                                "move.b %[x],(%[dst])+\n\t"
++                                "p20_2_%=_end:\n\t"
++                                : [dst] "+&a"(out)
++                                : [x] "d"(from), [y] "d"(to)
++                                : "cc", "memory");
++                        }
++#else
+                         *out++ = (HMove)((uint16_t)from | TO88_Q[to]);
++#endif
+                         to = (int16_t)(to + step);
+                     }
+                 }

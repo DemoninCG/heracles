@@ -1,0 +1,18 @@
+{
+  "sizes": {
+    "shared": -4,
+    "open": 390,
+    "merged": 44,
+    "compact": 38
+  },
+  "passes": {
+    "shared": true,
+    "open": true,
+    "merged": true,
+    "compact": true
+  },
+  "standalone": "open",
+  "compact_choice": "compact",
+  "vs_shared": true,
+  "open_vs_shared": true
+}

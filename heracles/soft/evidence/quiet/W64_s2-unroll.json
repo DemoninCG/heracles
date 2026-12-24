@@ -1,0 +1,219 @@
+{
+  "jit": {
+    "player": "W64_s2-unroll",
+    "arm": "quiet-joint",
+    "patch": "815803b6f4e518db3a703a5617034b86ba853950833c26437af159dbaefbc775",
+    "bytes": 154506,
+    "application": "c1a722063ea5c81cabc3b6369b853135d66722813eab95ecec21a893f6271bbc",
+    "free": 2560,
+    "disk": "597ec1dc5d614d9543618cb74fb1f8908a48a289511e560cdc5be27bd150a891",
+    "uci": "7f332cde6078d431b013fc1681db67856352c07124a58f54c3ae1631016a33b7",
+    "flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "host": "5b6387870af9313b8db0ae6e1b18be5b05c2cf6424e32d299348ba900c932bb4",
+    "audit": "615cac1d31f6a97b09daea7acc66b60a117ba91bd44e222e23b651859d4f8f2d",
+    "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+    "suites": {
+      "ordinary": {
+        "searches": 56,
+        "nodes": 5734400,
+        "trace": "fcd121789aa00fb0f158f2cac3649043262b41f7061300cd20470468fe598fbe",
+        "ticks": 719075
+      },
+      "late": {
+        "searches": 96,
+        "nodes": 8567801,
+        "trace": "18fe5ed4650a2e3c7a1c2d18f3eba2db5f619097984312f9b5b4a9129318be51",
+        "ticks": 970247
+      },
+      "second": {
+        "searches": 96,
+        "nodes": 6162638,
+        "trace": "bbc0a41cd235b9ddd4053b2f1f1d020ccaa574c5cdd74eff89b2992667e6eefc",
+        "ticks": 774453
+      },
+      "special-64": {
+        "searches": 17,
+        "nodes": 1086,
+        "trace": "fa53546e0a9842f24426ae4f0c63b09e27521b73b92e6716694ce98517ed96ff",
+        "ticks": 129
+      },
+      "special-1024": {
+        "searches": 17,
+        "nodes": 16446,
+        "trace": "7ed9c4344b61e6476019604d77d42e7e0b7a61f35da155e75ec86cf275750ccd",
+        "ticks": 1386
+      },
+      "special-16384": {
+        "searches": 17,
+        "nodes": 233226,
+        "trace": "2f5b2377b2fdc3ea162fbba4a49690db9b0004c6727d28991d7c8be631c30846",
+        "ticks": 22860
+      }
+    },
+    "remaining": {
+      "ordinary": 36856,
+      "late": 33864,
+      "second": 40248,
+      "special-64": 49136,
+      "special-1024": 49136,
+      "special-16384": 44776
+    },
+    "tt_bytes": 2097152,
+    "decoder": {
+      "quiet": 20480,
+      "packed": 0,
+      "transpose": true,
+      "prefixes": 1024
+    },
+    "marked": 49136
+  },
+  "interp": {
+    "mode": "interp",
+    "flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "disk": "597ec1dc5d614d9543618cb74fb1f8908a48a289511e560cdc5be27bd150a891",
+    "free": 2560,
+    "application": "c1a722063ea5c81cabc3b6369b853135d66722813eab95ecec21a893f6271bbc",
+    "host": "5b6387870af9313b8db0ae6e1b18be5b05c2cf6424e32d299348ba900c932bb4",
+    "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+    "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "suites": {
+      "special-64": {
+        "searches": 17,
+        "nodes": 1086,
+        "trace": "fa53546e0a9842f24426ae4f0c63b09e27521b73b92e6716694ce98517ed96ff",
+        "ticks": 131
+      },
+      "special-1024": {
+        "searches": 17,
+        "nodes": 16446,
+        "trace": "7ed9c4344b61e6476019604d77d42e7e0b7a61f35da155e75ec86cf275750ccd",
+        "ticks": 1385
+      },
+      "special-16384": {
+        "searches": 17,
+        "nodes": 233226,
+        "trace": "2f5b2377b2fdc3ea162fbba4a49690db9b0004c6727d28991d7c8be631c30846",
+        "ticks": 22863
+      }
+    },
+    "tt_bytes": 2097152
+  },
+  "memory": {
+    "disk": "597ec1dc5d614d9543618cb74fb1f8908a48a289511e560cdc5be27bd150a891",
+    "diagnostic": "dd848a0c26dabb0dd89afab8cdce6857c3847f7697364cbd18ba7b5b0ac81816",
+    "free_heap": 167566,
+    "max_block": 167468,
+    "accelerator_mask": 3,
+    "tt": 2097152,
+    "allocations": [
+      2669158,
+      2667668,
+      2603870,
+      2602380,
+      506710,
+      506516,
+      170462,
+      170268,
+      3,
+      167566,
+      167468
+    ],
+    "guest_perft": [
+      [
+        "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        4,
+        197281
+      ],
+      [
+        "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+        3,
+        97862
+      ],
+      [
+        "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1",
+        3,
+        9467
+      ]
+    ]
+  },
+  "total": {
+    "ticks": 2463775,
+    "nodes": 20464839
+  },
+  "screen": "51e3749434d1ce133bcee38899ae2668156075704e47d9f28690644e08fb57e4",
+  "guest_tables": "c346340e3de837d63dabba3a19948a1e92ef178a76cd073113776b782b970cca",
+  "reference": "25100c73a2622ebc5126fb10f2bc62b82bdc86cd647e388d86740ebe04068650",
+  "baseline": {
+    "ticks": 2489591,
+    "nodes": 20464839
+  },
+  "installed": {
+    "resource_bytes": 154506,
+    "hfs_dates": [
+      "e74d1dc6",
+      "e74d1dc6",
+      "e74d1dc6",
+      "e74d1dc6",
+      "e74d1dc6"
+    ]
+  },
+  "faster": true,
+  "speed_pct": 1.04782,
+  "beats_joint": true,
+  "startup": {
+    "jit": 1560,
+    "interp": 1560
+  },
+  "changed": {
+    "heracles/engine/board.c": "dc24ce28a2e8e053f2aed27306622acceaf7d8c4eae0472584700bb54db4042c",
+    "heracles/engine/continuation.h": "f712f2c9ad95e598fe30351308be8641ad54420ecc1c42a35abd508976e9fdf6",
+    "heracles/engine/correction.h": "7a0ad3db1937887c0360472956e8fa17617a31cb8f74004ef90d04503f5101b4",
+    "heracles/engine/search.c": "249d3906a0388739ce4b2ade1942bc58c6515f2e9fc7cf0989e41da670e7d298",
+    "heracles/mac/m68k_hot.S": "bacce24b7004f5bd9087fc2d31772d74397bccfea6eee1edffbb1078e185ba9c"
+  },
+  "symbols": {
+    "order_quiets": {
+      "bytes": 832,
+      "sites": {}
+    },
+    "learn_quiets": {
+      "bytes": 1100,
+      "sites": {
+        "0xa0aa": "cbc34845",
+        "0xa12a": "c9c34844",
+        "0xa178": "cbc34845",
+        "0xa1ae": "c5c34842",
+        "0xa242": "cfc34847",
+        "0xa280": "cfc34847",
+        "0xa2ca": "c1c34840",
+        "0xa32e": "c5c34842",
+        "0xa3ba": "cfc34847",
+        "0xa3fe": "c3c34841"
+      }
+    },
+    "ab_entry": {
+      "bytes": 10262,
+      "sites": {
+        "0x11568": "c5c14842",
+        "0x11598": "c5c14842",
+        "0x11b4e": "c7c14843",
+        "0x11f0e": "c5c04842",
+        "0x12384": "c5c14842"
+      }
+    }
+  },
+  "partition": {
+    "bytes": 170,
+    "quiet_mid": 30,
+    "normalized": "546ef63c5d6d1d87bef7edbee536b1cddb8b26bf5ed11737ca453915362c2a64"
+  }
+}

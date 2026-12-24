@@ -1,0 +1,3094 @@
+{
+  "choices": {
+    "is_square_attacked": {
+      "result": "int",
+      "args": [
+        [
+          "const Board *",
+          4
+        ],
+        [
+          "int",
+          4
+        ],
+        [
+          "int",
+          4
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "search_go",
+          "pc": 75548,
+          "calls": [
+            4,
+            6,
+            6
+          ],
+          "stack": [
+            [
+              75546,
+              "movel %a1,%sp@-",
+              192,
+              64
+            ],
+            [
+              75544,
+              "movel %d0,%sp@-",
+              192,
+              64
+            ],
+            [
+              75520,
+              "movel %d1,%sp@-",
+              192,
+              64
+            ]
+          ],
+          "cleanup": 0,
+          "savings": 384
+        },
+        {
+          "caller": "search_go",
+          "pc": 76400,
+          "calls": [
+            59,
+            75,
+            52
+          ],
+          "stack": [
+            [
+              76390,
+              "movel %a0,%sp@-",
+              2232,
+              744
+            ],
+            [
+              76388,
+              "movel %d0,%sp@-",
+              2232,
+              744
+            ],
+            [
+              76364,
+              "movel %d2,%sp@-",
+              2232,
+              744
+            ]
+          ],
+          "cleanup": 1488,
+          "savings": 5952
+        },
+        {
+          "caller": "search_go",
+          "pc": 77132,
+          "calls": [
+            12,
+            18,
+            18
+          ],
+          "stack": [
+            [
+              77122,
+              "movel %a0,%sp@-",
+              576,
+              192
+            ],
+            [
+              77120,
+              "movel %d0,%sp@-",
+              576,
+              192
+            ],
+            [
+              77096,
+              "movel %d2,%sp@-",
+              576,
+              192
+            ]
+          ],
+          "cleanup": 384,
+          "savings": 1536
+        }
+      ],
+      "total": [
+        75,
+        99,
+        76
+      ],
+      "source": {
+        "board.c": [
+          472,
+          649,
+          650,
+          651,
+          655,
+          656,
+          657,
+          664,
+          665,
+          666,
+          670,
+          671,
+          672,
+          980,
+          1003
+        ],
+        "movegen.c": [
+          129,
+          130,
+          131,
+          136,
+          137,
+          138,
+          146,
+          147,
+          148,
+          153,
+          154,
+          155,
+          489,
+          490,
+          491,
+          496,
+          497,
+          498,
+          506,
+          507,
+          508,
+          513,
+          514,
+          515
+        ]
+      },
+      "callee": {
+        "via": [
+          "is_square_attacked"
+        ],
+        "reads": [
+          {
+            "pc": 78904,
+            "ins": "moveal %sp@(4),%a1",
+            "slot": 0,
+            "offset": 0,
+            "site": 297,
+            "each": 16
+          },
+          {
+            "pc": 78908,
+            "ins": "movew %sp@(10),%d0",
+            "slot": 1,
+            "offset": 2,
+            "site": 297,
+            "each": 12
+          },
+          {
+            "pc": 78912,
+            "ins": "movew %sp@(14),%d1",
+            "slot": 2,
+            "offset": 2,
+            "site": 297,
+            "each": 12
+          }
+        ],
+        "frame": 20
+      },
+      "estimate": 14872,
+      "problems": [
+        "outside search.c"
+      ]
+    },
+    "n1_gen": {
+      "result": "int",
+      "args": [
+        [
+          "const Board *",
+          4
+        ],
+        [
+          "HMove *",
+          4
+        ],
+        [
+          "int",
+          4
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "ab_entry",
+          "pc": 68028,
+          "calls": [
+            88225,
+            106742,
+            60219
+          ],
+          "stack": [
+            [
+              68026,
+              "movel %a2,%sp@-",
+              3062232,
+              1020744
+            ],
+            [
+              68022,
+              "movel %fp@(-460),%sp@-",
+              6124464,
+              4082976
+            ],
+            [
+              68018,
+              "pea 2 <_MULTISEG_APP+0x1>",
+              4082976,
+              2041488
+            ]
+          ],
+          "cleanup": 2041488,
+          "savings": 8165952
+        }
+      ],
+      "total": [
+        88225,
+        106742,
+        60219
+      ],
+      "source": {
+        "search.c": [
+          445,
+          1281
+        ]
+      },
+      "callee": {
+        "via": [
+          "n1_gen"
+        ],
+        "reads": [
+          {
+            "pc": 79132,
+            "ins": "moveal %sp@(48),%a5",
+            "slot": 0,
+            "offset": 0,
+            "site": 345863,
+            "each": 16
+          },
+          {
+            "pc": 79136,
+            "ins": "moveal %sp@(52),%a0",
+            "slot": 1,
+            "offset": 0,
+            "site": 345863,
+            "each": 16
+          },
+          {
+            "pc": 79810,
+            "ins": "moveal %sp@(52),%a0",
+            "slot": 1,
+            "offset": 0,
+            "site": 345863,
+            "each": 16
+          },
+          {
+            "pc": 79820,
+            "ins": "cmpiw #2,%sp@(58)",
+            "slot": 2,
+            "offset": 2,
+            "site": 215501,
+            "each": 16
+          }
+        ],
+        "frame": 44
+      },
+      "estimate": 16876428,
+      "problems": []
+    },
+    "movegen_tactical_q": {
+      "result": "int",
+      "args": [
+        [
+          "const Board *",
+          4
+        ],
+        [
+          "HMove *",
+          4
+        ],
+        [
+          "int",
+          4
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "q_entry",
+          "pc": 62738,
+          "calls": [
+            32004,
+            45513,
+            43922
+          ],
+          "stack": [
+            [
+              62732,
+              "movel %fp,%sp@-",
+              1457268,
+              485756
+            ],
+            [
+              62728,
+              "movel %sp@(52),%sp@-",
+              2914536,
+              1943024
+            ],
+            [
+              62726,
+              "movel %d0,%sp@-",
+              1457268,
+              485756
+            ]
+          ],
+          "cleanup": 971512,
+          "savings": 3886048
+        }
+      ],
+      "total": [
+        32004,
+        45513,
+        43922
+      ],
+      "source": {
+        "search.c": [
+          938
+        ]
+      },
+      "callee": {
+        "via": [
+          "movegen_tactical_q"
+        ],
+        "reads": [
+          {
+            "pc": 79840,
+            "ins": "cmpiw #1,%sp@(14)",
+            "slot": 2,
+            "offset": 2,
+            "site": 121439,
+            "each": 16
+          },
+          {
+            "pc": 79854,
+            "ins": "moveal %sp@(48),%a5",
+            "slot": 0,
+            "offset": 0,
+            "site": 30762,
+            "each": 16
+          },
+          {
+            "pc": 79858,
+            "ins": "moveal %sp@(52),%a0",
+            "slot": 1,
+            "offset": 0,
+            "site": 30762,
+            "each": 16
+          },
+          {
+            "pc": 80144,
+            "ins": "cmpb %sp@(59),%d1",
+            "slot": 2,
+            "offset": 3,
+            "site": 71163,
+            "each": 12
+          },
+          {
+            "pc": 80368,
+            "ins": "subl %sp@(52),%d0",
+            "slot": 1,
+            "offset": 0,
+            "site": 30762,
+            "each": 18
+          }
+        ],
+        "frame": 44
+      },
+      "estimate": 6081604,
+      "problems": []
+    },
+    "n1_score": {
+      "skip": "no supported prototype"
+    },
+    "nnue_upd_quiet_m68k": {
+      "result": "void",
+      "args": [
+        [
+          "int32_t *",
+          4
+        ],
+        [
+          "const int32_t *",
+          4
+        ],
+        [
+          "const int32_t *",
+          4
+        ],
+        [
+          "const int32_t *",
+          4
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "nnue_sync_slow",
+          "pc": 53906,
+          "calls": [
+            7438,
+            6095,
+            1116
+          ],
+          "stack": [
+            [
+              53904,
+              "movel %d3,%sp@-",
+              175788,
+              58596
+            ],
+            [
+              53902,
+              "movel %a1,%sp@-",
+              175788,
+              58596
+            ],
+            [
+              53900,
+              "movel %a0,%sp@-",
+              175788,
+              58596
+            ],
+            [
+              53898,
+              "movel %d1,%sp@-",
+              175788,
+              58596
+            ]
+          ],
+          "cleanup": 117192,
+          "savings": 585960
+        }
+      ],
+      "total": [
+        7438,
+        6095,
+        1116
+      ],
+      "source": {
+        "nnue.c": [
+          342,
+          372
+        ]
+      },
+      "callee": {
+        "via": [
+          "nnue_upd_quiet_m68k"
+        ],
+        "reads": [
+          {
+            "pc": 80560,
+            "ins": "moveal %sp@(36),%a3",
+            "slot": 0,
+            "offset": 0,
+            "site": 36352,
+            "each": 16
+          },
+          {
+            "pc": 80564,
+            "ins": "moveal %sp@(40),%a0",
+            "slot": 1,
+            "offset": 0,
+            "site": 36352,
+            "each": 16
+          },
+          {
+            "pc": 80568,
+            "ins": "moveal %sp@(44),%a1",
+            "slot": 2,
+            "offset": 0,
+            "site": 36352,
+            "each": 16
+          },
+          {
+            "pc": 80572,
+            "ins": "moveal %sp@(48),%a2",
+            "slot": 3,
+            "offset": 0,
+            "site": 36352,
+            "each": 16
+          }
+        ],
+        "frame": 32
+      },
+      "estimate": 1289112,
+      "problems": [
+        "outside search.c",
+        "unmapped caller",
+        "register budget"
+      ]
+    },
+    "nnue_upd_cap_m68k": {
+      "result": "void",
+      "args": [
+        [
+          "int32_t *",
+          4
+        ],
+        [
+          "const int32_t *",
+          4
+        ],
+        [
+          "const int32_t *",
+          4
+        ],
+        [
+          "const int32_t *",
+          4
+        ],
+        [
+          "const int32_t *",
+          4
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "nnue_sync_slow",
+          "pc": 53666,
+          "calls": [
+            1569,
+            670,
+            292
+          ],
+          "stack": [
+            [
+              53664,
+              "movel %d6,%sp@-",
+              30372,
+              10124
+            ],
+            [
+              53662,
+              "movel %a1,%sp@-",
+              30372,
+              10124
+            ],
+            [
+              53660,
+              "movel %a0,%sp@-",
+              30372,
+              10124
+            ],
+            [
+              53658,
+              "movel %d1,%sp@-",
+              30372,
+              10124
+            ],
+            [
+              53656,
+              "movel %d2,%sp@-",
+              30372,
+              10124
+            ]
+          ],
+          "cleanup": 20248,
+          "savings": 121488
+        },
+        {
+          "caller": "nnue_sync_slow",
+          "pc": 54186,
+          "calls": [
+            789,
+            733,
+            200
+          ],
+          "stack": [
+            [
+              54184,
+              "movel %d3,%sp@-",
+              20664,
+              6888
+            ],
+            [
+              54182,
+              "movel %a1,%sp@-",
+              20664,
+              6888
+            ],
+            [
+              54180,
+              "movel %a0,%sp@-",
+              20664,
+              6888
+            ],
+            [
+              54178,
+              "movel %d1,%sp@-",
+              20664,
+              6888
+            ],
+            [
+              54176,
+              "movel %d2,%sp@-",
+              20664,
+              6888
+            ]
+          ],
+          "cleanup": 13776,
+          "savings": 82656
+        }
+      ],
+      "total": [
+        2358,
+        1403,
+        492
+      ],
+      "source": {
+        "nnue.c": [
+          354,
+          384
+        ]
+      },
+      "callee": {
+        "via": [
+          "nnue_upd_cap_m68k"
+        ],
+        "reads": [
+          {
+            "pc": 80752,
+            "ins": "moveal %sp@(40),%a3",
+            "slot": 0,
+            "offset": 0,
+            "site": 4253,
+            "each": 16
+          },
+          {
+            "pc": 80756,
+            "ins": "moveal %sp@(44),%a0",
+            "slot": 1,
+            "offset": 0,
+            "site": 4253,
+            "each": 16
+          },
+          {
+            "pc": 80760,
+            "ins": "moveal %sp@(48),%a1",
+            "slot": 2,
+            "offset": 0,
+            "site": 4253,
+            "each": 16
+          },
+          {
+            "pc": 80764,
+            "ins": "moveal %sp@(52),%a2",
+            "slot": 3,
+            "offset": 0,
+            "site": 4253,
+            "each": 16
+          },
+          {
+            "pc": 80768,
+            "ins": "moveal %sp@(56),%a4",
+            "slot": 4,
+            "offset": 0,
+            "site": 4253,
+            "each": 16
+          }
+        ],
+        "frame": 36
+      },
+      "estimate": 459324,
+      "problems": [
+        "outside search.c",
+        "unmapped caller",
+        "register budget"
+      ]
+    },
+    "nnue_eval_m68k": {
+      "result": "int32_t",
+      "args": [
+        [
+          "const int32_t *",
+          4
+        ],
+        [
+          "const int32_t *",
+          4
+        ],
+        [
+          "const int16_t *",
+          4
+        ],
+        [
+          "int32_t",
+          4
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "nnue_eval_board",
+          "pc": 55642,
+          "calls": [
+            79199,
+            84834,
+            66846
+          ],
+          "stack": [
+            [
+              55640,
+              "movel %a0,%sp@-",
+              2770548,
+              923516
+            ],
+            [
+              55638,
+              "movel %d1,%sp@-",
+              2770548,
+              923516
+            ],
+            [
+              55634,
+              "movel %a1@(0,%d0:l),%sp@-",
+              6002854,
+              4155822
+            ],
+            [
+              55624,
+              "movel %a1,%sp@-",
+              2770548,
+              923516
+            ]
+          ],
+          "cleanup": 1847032,
+          "savings": 9235160
+        },
+        {
+          "caller": "eval_position",
+          "pc": 83494,
+          "calls": [
+            16699,
+            52603,
+            50811
+          ],
+          "partial": [
+            4,
+            4
+          ]
+        },
+        {
+          "caller": "eval_position",
+          "pc": 83516,
+          "calls": [
+            14521,
+            42764,
+            56837
+          ],
+          "partial": [
+            4,
+            4
+          ]
+        }
+      ],
+      "total": [
+        79199,
+        84834,
+        66846
+      ],
+      "source": {
+        "nnue.c": [
+          622
+        ]
+      },
+      "callee": {
+        "via": [
+          "nnue_eval_m68k"
+        ],
+        "reads": [
+          {
+            "pc": 81012,
+            "ins": "moveal %sp@(24),%a0",
+            "slot": 0,
+            "offset": 0,
+            "site": 465114,
+            "each": 16
+          },
+          {
+            "pc": 81016,
+            "ins": "moveal %sp@(28),%a2",
+            "slot": 1,
+            "offset": 0,
+            "site": 465114,
+            "each": 16
+          },
+          {
+            "pc": 81020,
+            "ins": "moveal %sp@(32),%a1",
+            "slot": 2,
+            "offset": 0,
+            "site": 465114,
+            "each": 16
+          },
+          {
+            "pc": 81024,
+            "ins": "moveal %sp@(36),%a3",
+            "slot": 3,
+            "offset": 0,
+            "site": 465114,
+            "each": 16
+          }
+        ],
+        "frame": 20
+      },
+      "estimate": 20317352,
+      "problems": [
+        "incomplete call prefix",
+        "outside search.c",
+        "unmapped caller",
+        "register budget"
+      ]
+    },
+    "eval_position": {
+      "result": "Score",
+      "args": [
+        [
+          "const Board *",
+          4
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "q_entry",
+          "pc": 62620,
+          "calls": [
+            80243,
+            117415,
+            103480
+          ],
+          "stack": [
+            [
+              62618,
+              "movel %fp,%sp@-",
+              3613656,
+              1204552
+            ]
+          ],
+          "cleanup": 2409104,
+          "savings": 4818208
+        },
+        {
+          "caller": "ab_entry",
+          "pc": 65290,
+          "calls": [
+            147363,
+            176001,
+            137334
+          ],
+          "stack": [
+            [
+              65288,
+              "movel %a2,%sp@-",
+              5528376,
+              1842792
+            ]
+          ],
+          "cleanup": 0,
+          "savings": 3685584
+        }
+      ],
+      "total": [
+        227606,
+        293416,
+        240814
+      ],
+      "source": {
+        "eval.c": [
+          366
+        ],
+        "search.c": [
+          836,
+          841,
+          1082,
+          1128,
+          1726
+        ],
+        "uci.c": [
+          251
+        ]
+      },
+      "callee": {
+        "via": [
+          "eval_position"
+        ],
+        "reads": [
+          {
+            "pc": 83292,
+            "ins": "moveal %sp@(4),%a0",
+            "slot": 0,
+            "offset": 0,
+            "site": 761836,
+            "each": 16
+          }
+        ],
+        "frame": 16
+      },
+      "estimate": 17645824,
+      "problems": [
+        "external tail"
+      ]
+    },
+    "nnue_refresh_m68k": {
+      "result": "void",
+      "args": [
+        [
+          "int32_t *",
+          4
+        ],
+        [
+          "const int32_t *",
+          4
+        ],
+        [
+          "const int32_t **",
+          4
+        ],
+        [
+          "int",
+          4
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "nnue_refresh_white",
+          "pc": 30744,
+          "calls": [
+            5894,
+            3114,
+            1701
+          ],
+          "stack": [
+            [
+              30742,
+              "movel %a3,%sp@-",
+              128508,
+              42836
+            ],
+            [
+              30736,
+              "pea 122eb6 <g_nnue_b0>",
+              214180,
+              128508
+            ],
+            [
+              30734,
+              "movel %d6,%sp@-",
+              128508,
+              42836
+            ],
+            [
+              30732,
+              "movel %d2,%sp@-",
+              128508,
+              42836
+            ]
+          ],
+          "cleanup": 85672,
+          "savings": 428360
+        },
+        {
+          "caller": "nnue_refresh_black",
+          "pc": 31190,
+          "calls": [
+            3495,
+            3305,
+            429
+          ],
+          "stack": [
+            [
+              31186,
+              "pea %a4@(128)",
+              115664,
+              57832
+            ],
+            [
+              31180,
+              "pea 122eb6 <g_nnue_b0>",
+              144580,
+              86748
+            ],
+            [
+              31178,
+              "movel %d6,%sp@-",
+              86748,
+              28916
+            ],
+            [
+              31176,
+              "movel %d2,%sp@-",
+              86748,
+              28916
+            ]
+          ],
+          "cleanup": 57832,
+          "savings": 289160
+        }
+      ],
+      "total": [
+        9389,
+        6419,
+        2130
+      ],
+      "source": {
+        "nnue.c": [
+          250,
+          300
+        ]
+      },
+      "callee": {
+        "via": [
+          "nnue_refresh_m68k"
+        ],
+        "reads": [
+          {
+            "pc": 83550,
+            "ins": "moveal %sp@(44),%a3",
+            "slot": 0,
+            "offset": 0,
+            "site": 17938,
+            "each": 16
+          },
+          {
+            "pc": 83554,
+            "ins": "moveal %sp@(48),%a2",
+            "slot": 1,
+            "offset": 0,
+            "site": 17938,
+            "each": 16
+          },
+          {
+            "pc": 83558,
+            "ins": "moveal %sp@(52),%a4",
+            "slot": 2,
+            "offset": 0,
+            "site": 17938,
+            "each": 16
+          },
+          {
+            "pc": 83562,
+            "ins": "movew %sp@(58),%d0",
+            "slot": 3,
+            "offset": 2,
+            "site": 17938,
+            "each": 12
+          }
+        ],
+        "frame": 40
+      },
+      "estimate": 1506792,
+      "problems": [
+        "outside search.c",
+        "unmapped caller",
+        "register budget"
+      ]
+    },
+    "score_quiets_part_m68k": {
+      "skip": "no executed direct call"
+    },
+    "pick_best_move_m68k": {
+      "skip": "no executed direct call"
+    },
+    "nnue_apply_both_m68k": {
+      "result": "void",
+      "args": [
+        [
+          "const NnueAcc *",
+          4
+        ],
+        [
+          "NnueAcc *",
+          4
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "nnue_eval_board",
+          "pc": 55724,
+          "calls": [
+            58074,
+            61995,
+            55589
+          ],
+          "stack": [
+            [
+              55716,
+              "pea %a0@(-272)",
+              2810528,
+              1405264
+            ],
+            [
+              55714,
+              "movel %a0,%sp@-",
+              2107896,
+              702632
+            ]
+          ],
+          "cleanup": 1405264,
+          "savings": 4215792
+        },
+        {
+          "caller": "eval_position",
+          "pc": 83406,
+          "calls": [
+            23868,
+            77014,
+            93598
+          ],
+          "stack": [
+            [
+              83402,
+              "pea %a3@(-272)",
+              3111680,
+              1555840
+            ],
+            [
+              83400,
+              "movel %a3,%sp@-",
+              2333760,
+              777920
+            ]
+          ],
+          "cleanup": 1555840,
+          "savings": 4667520
+        }
+      ],
+      "total": [
+        81942,
+        139009,
+        149187
+      ],
+      "source": {
+        "nnue.c": [
+          473,
+          515
+        ]
+      },
+      "callee": {
+        "via": [
+          "nnue_apply_both_m68k"
+        ],
+        "reads": [
+          {
+            "pc": 84070,
+            "ins": "moveal %sp@(48),%a0",
+            "slot": 0,
+            "offset": 0,
+            "site": 537487,
+            "each": 16
+          },
+          {
+            "pc": 84074,
+            "ins": "moveal %sp@(52),%a3",
+            "slot": 1,
+            "offset": 0,
+            "site": 537487,
+            "each": 16
+          }
+        ],
+        "frame": 44
+      },
+      "estimate": 17766624,
+      "problems": [
+        "outside search.c",
+        "unmapped caller"
+      ]
+    },
+    "unmake_move": {
+      "result": "void",
+      "args": [
+        [
+          "Board *",
+          4
+        ],
+        [
+          "const Undo *",
+          4
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "q_entry",
+          "pc": 63042,
+          "calls": [
+            6520,
+            6345,
+            27102
+          ],
+          "stack": [
+            [
+              63036,
+              "movel %fp,%sp@-",
+              479604,
+              159868
+            ],
+            [
+              63032,
+              "pea %sp@(104)",
+              639472,
+              319736
+            ]
+          ],
+          "cleanup": 0,
+          "savings": 639472
+        },
+        {
+          "caller": "q_entry",
+          "pc": 63428,
+          "calls": [
+            4424,
+            5681,
+            6229
+          ],
+          "stack": [
+            [
+              63426,
+              "movel %fp,%sp@-",
+              196008,
+              65336
+            ],
+            [
+              63422,
+              "pea %sp@(104)",
+              261344,
+              130672
+            ]
+          ],
+          "cleanup": 0,
+          "savings": 261344
+        },
+        {
+          "caller": "q_entry",
+          "pc": 63992,
+          "calls": [
+            136,
+            259,
+            467
+          ],
+          "stack": [
+            [
+              63986,
+              "movel %fp,%sp@-",
+              10344,
+              3448
+            ],
+            [
+              63982,
+              "pea %sp@(104)",
+              13792,
+              6896
+            ]
+          ],
+          "cleanup": 0,
+          "savings": 13792
+        },
+        {
+          "caller": "ab_entry",
+          "pc": 67274,
+          "calls": [
+            292585,
+            402220,
+            244526
+          ],
+          "stack": [
+            [
+              67268,
+              "movel %a2,%sp@-",
+              11271972,
+              3757324
+            ],
+            [
+              67266,
+              "movel %d5,%sp@-",
+              11271972,
+              3757324
+            ]
+          ],
+          "cleanup": 7514648,
+          "savings": 22543944
+        },
+        {
+          "caller": "search_go",
+          "pc": 77854,
+          "calls": [
+            4,
+            6,
+            6
+          ],
+          "stack": [
+            [
+              77850,
+              "movel %sp@(984),%sp@-",
+              384,
+              256
+            ],
+            [
+              77846,
+              "pea %sp@(540)",
+              256,
+              128
+            ]
+          ],
+          "cleanup": 128,
+          "savings": 384
+        }
+      ],
+      "total": [
+        303669,
+        414511,
+        278330
+      ],
+      "source": {
+        "board.c": [
+          981,
+          1158
+        ],
+        "book.c": [
+          203
+        ],
+        "movegen.c": [
+          572,
+          592,
+          601
+        ],
+        "search.c": [
+          912,
+          978,
+          988,
+          1561,
+          1864
+        ]
+      },
+      "callee": {
+        "via": [
+          "unmake_move"
+        ],
+        "reads": [
+          {
+            "pc": 86370,
+            "ins": "moveal %sp@(24),%a0",
+            "slot": 0,
+            "offset": 0,
+            "site": 1000567,
+            "each": 16
+          },
+          {
+            "pc": 86374,
+            "ins": "moveal %sp@(28),%a1",
+            "slot": 1,
+            "offset": 0,
+            "site": 1000567,
+            "each": 16
+          }
+        ],
+        "frame": 20
+      },
+      "estimate": 47375176,
+      "problems": []
+    },
+    "make_move_search": {
+      "result": "int",
+      "args": [
+        [
+          "Board *",
+          4
+        ],
+        [
+          "HMove",
+          2
+        ],
+        [
+          "Undo *",
+          4
+        ],
+        [
+          "int",
+          4
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "q_entry",
+          "pc": 62006,
+          "calls": [
+            18121,
+            17305,
+            42553
+          ],
+          "stack": [
+            [
+              62004,
+              "movel %fp,%sp@-",
+              935748,
+              311916
+            ],
+            [
+              62002,
+              "movew %d5,%sp@-",
+              623832,
+              311916
+            ],
+            [
+              61998,
+              "pea %sp@(92)",
+              1247664,
+              623832
+            ],
+            [
+              61994,
+              "movel %sp@(64),%sp@-",
+              1871496,
+              1247664
+            ]
+          ],
+          "cleanup": 623832,
+          "savings": 2807244
+        },
+        {
+          "caller": "q_entry",
+          "pc": 63140,
+          "calls": [
+            1706,
+            1892,
+            11603
+          ],
+          "stack": [
+            [
+              63138,
+              "movel %fp,%sp@-",
+              182412,
+              60804
+            ],
+            [
+              63136,
+              "movew %d5,%sp@-",
+              121608,
+              60804
+            ],
+            [
+              63132,
+              "pea %sp@(92)",
+              243216,
+              121608
+            ],
+            [
+              63128,
+              "movel %sp@(64),%sp@-",
+              364824,
+              243216
+            ]
+          ],
+          "cleanup": 121608,
+          "savings": 547236
+        },
+        {
+          "caller": "q_entry",
+          "pc": 63372,
+          "calls": [
+            2437,
+            1596,
+            3285
+          ],
+          "stack": [
+            [
+              63370,
+              "movel %fp,%sp@-",
+              87816,
+              29272
+            ],
+            [
+              63366,
+              "movew %sp@(42),%sp@-",
+              117088,
+              87816
+            ],
+            [
+              63362,
+              "pea %sp@(92)",
+              117088,
+              58544
+            ],
+            [
+              63360,
+              "clrl %sp@-",
+              160996,
+              102452
+            ]
+          ],
+          "cleanup": 58544,
+          "savings": 263448
+        },
+        {
+          "caller": "q_entry",
+          "pc": 63722,
+          "calls": [
+            2003,
+            4129,
+            2960
+          ],
+          "stack": [
+            [
+              63720,
+              "movel %fp,%sp@-",
+              109104,
+              36368
+            ],
+            [
+              63716,
+              "movew %sp@(42),%sp@-",
+              145472,
+              109104
+            ],
+            [
+              63712,
+              "pea %sp@(92)",
+              145472,
+              72736
+            ],
+            [
+              63710,
+              "clrl %sp@-",
+              200024,
+              127288
+            ]
+          ],
+          "cleanup": 72736,
+          "savings": 327312
+        },
+        {
+          "caller": "q_entry",
+          "pc": 63898,
+          "calls": [
+            136,
+            259,
+            467
+          ],
+          "stack": [
+            [
+              63892,
+              "movel %fp,%sp@-",
+              10344,
+              3448
+            ],
+            [
+              63888,
+              "movew %sp@(62),%sp@-",
+              13792,
+              10344
+            ],
+            [
+              63884,
+              "pea %sp@(92)",
+              13792,
+              6896
+            ],
+            [
+              63882,
+              "clrl %sp@-",
+              18964,
+              12068
+            ]
+          ],
+          "cleanup": 6896,
+          "savings": 31032
+        },
+        {
+          "caller": "ab_entry",
+          "pc": 66824,
+          "calls": [
+            432826,
+            663469,
+            369679
+          ],
+          "stack": [
+            [
+              66822,
+              "movel %a2,%sp@-",
+              17591688,
+              5863896
+            ],
+            [
+              66820,
+              "movew %d3,%sp@-",
+              11727792,
+              5863896
+            ],
+            [
+              66818,
+              "movel %d5,%sp@-",
+              17591688,
+              5863896
+            ],
+            [
+              66808,
+              "movel %a0,%sp@-",
+              17591688,
+              5863896
+            ]
+          ],
+          "cleanup": 11727792,
+          "savings": 52775064
+        }
+      ],
+      "total": [
+        457229,
+        688650,
+        430547
+      ],
+      "source": {
+        "search.c": [
+          898,
+          966,
+          1494
+        ]
+      },
+      "callee": {
+        "via": [
+          "make_move_search",
+          "make_move_fast"
+        ],
+        "reads": [
+          {
+            "pc": 86812,
+            "ins": "moveal %sp@(44),%a5",
+            "slot": 0,
+            "offset": 0,
+            "site": 1581110,
+            "each": 16
+          },
+          {
+            "pc": 86816,
+            "ins": "moveal %sp@(50),%a4",
+            "slot": 2,
+            "offset": 0,
+            "site": 1581110,
+            "each": 16
+          },
+          {
+            "pc": 86828,
+            "ins": "movew %sp@(48),%d4",
+            "slot": 1,
+            "offset": 0,
+            "site": 1581110,
+            "each": 12
+          },
+          {
+            "pc": 86836,
+            "ins": "moveb %sp@(49),%d2",
+            "slot": 1,
+            "offset": 1,
+            "site": 1581110,
+            "each": 12
+          },
+          {
+            "pc": 86842,
+            "ins": "moveb %sp@(48),%d3",
+            "slot": 1,
+            "offset": 0,
+            "site": 1581110,
+            "each": 12
+          },
+          {
+            "pc": 87394,
+            "ins": "tstw %sp@(56)",
+            "slot": 3,
+            "offset": 2,
+            "site": 1581110,
+            "each": 12
+          }
+        ],
+        "frame": 40
+      },
+      "estimate": 119808376,
+      "problems": []
+    },
+    "make_move_fast": {
+      "result": "int",
+      "args": [
+        [
+          "Board *",
+          4
+        ],
+        [
+          "HMove",
+          2
+        ],
+        [
+          "Undo *",
+          4
+        ],
+        [
+          "int",
+          4
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "make_move",
+          "pc": 47170,
+          "calls": [
+            0,
+            263,
+            0
+          ],
+          "stack": [
+            [
+              47166,
+              "movel %sp@(14),%sp@-",
+              6312,
+              4208
+            ],
+            [
+              47162,
+              "movew %sp@(16),%sp@-",
+              4208,
+              3156
+            ],
+            [
+              47158,
+              "movel %sp@(14),%sp@-",
+              6312,
+              4208
+            ],
+            [
+              47154,
+              "pea 1 <_MULTISEG_APP>",
+              4208,
+              2104
+            ]
+          ],
+          "cleanup": 2104,
+          "savings": 9468
+        },
+        {
+          "caller": "search_go",
+          "pc": 75606,
+          "calls": [
+            88,
+            132,
+            177
+          ],
+          "stack": [
+            [
+              75602,
+              "movel %sp@(990),%sp@-",
+              9528,
+              6352
+            ],
+            [
+              75600,
+              "movew %d7,%sp@-",
+              3176,
+              1588
+            ],
+            [
+              75598,
+              "movel %d3,%sp@-",
+              4764,
+              1588
+            ],
+            [
+              75596,
+              "movel %d4,%sp@-",
+              4764,
+              1588
+            ]
+          ],
+          "cleanup": 3176,
+          "savings": 14292
+        },
+        {
+          "caller": "search_go",
+          "pc": 77758,
+          "calls": [
+            4,
+            6,
+            6
+          ],
+          "stack": [
+            [
+              77754,
+              "movel %sp@(990),%sp@-",
+              384,
+              256
+            ],
+            [
+              77752,
+              "movew %d0,%sp@-",
+              128,
+              64
+            ],
+            [
+              77748,
+              "pea %sp@(544)",
+              256,
+              128
+            ],
+            [
+              77744,
+              "pea 1 <_MULTISEG_APP>",
+              256,
+              128
+            ]
+          ],
+          "cleanup": 128,
+          "savings": 576
+        }
+      ],
+      "total": [
+        92,
+        401,
+        183
+      ],
+      "source": {
+        "board.c": [
+          994,
+          1010,
+          1071
+        ],
+        "movegen.c": [
+          570,
+          590,
+          599
+        ]
+      },
+      "callee": {
+        "via": [
+          "make_move_fast"
+        ],
+        "reads": [
+          {
+            "pc": 86812,
+            "ins": "moveal %sp@(44),%a5",
+            "slot": 0,
+            "offset": 0,
+            "site": 1581110,
+            "each": 16
+          },
+          {
+            "pc": 86816,
+            "ins": "moveal %sp@(50),%a4",
+            "slot": 2,
+            "offset": 0,
+            "site": 1581110,
+            "each": 16
+          },
+          {
+            "pc": 86828,
+            "ins": "movew %sp@(48),%d4",
+            "slot": 1,
+            "offset": 0,
+            "site": 1581110,
+            "each": 12
+          },
+          {
+            "pc": 86836,
+            "ins": "moveb %sp@(49),%d2",
+            "slot": 1,
+            "offset": 1,
+            "site": 1581110,
+            "each": 12
+          },
+          {
+            "pc": 86842,
+            "ins": "moveb %sp@(48),%d3",
+            "slot": 1,
+            "offset": 0,
+            "site": 1581110,
+            "each": 12
+          },
+          {
+            "pc": 87394,
+            "ins": "tstw %sp@(56)",
+            "slot": 3,
+            "offset": 2,
+            "site": 1581110,
+            "each": 12
+          }
+        ],
+        "frame": 40
+      },
+      "estimate": 51376,
+      "problems": [
+        "outside search.c",
+        "unmapped caller"
+      ]
+    },
+    "via_gate": {
+      "result": "Score",
+      "args": [
+        [
+          "Board *",
+          4
+        ],
+        [
+          "Score",
+          2
+        ],
+        [
+          "Score",
+          2
+        ],
+        [
+          "int",
+          4
+        ],
+        [
+          "int16_t",
+          2
+        ],
+        [
+          "int16_t",
+          2
+        ],
+        [
+          "int",
+          4
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "ab_entry",
+          "pc": 69476,
+          "calls": [
+            70732,
+            80610,
+            51144
+          ],
+          "stack": [
+            [
+              69474,
+              "movel %a2,%sp@-",
+              2429832,
+              809944
+            ],
+            [
+              69472,
+              "movew %d1,%sp@-",
+              1619888,
+              809944
+            ],
+            [
+              69464,
+              "movew %d2,%sp@-",
+              1619888,
+              809944
+            ],
+            [
+              69454,
+              "movel %fp@(-400),%sp@-",
+              4859664,
+              3239776
+            ],
+            [
+              69452,
+              "movew %a0,%sp@-",
+              1619888,
+              809944
+            ],
+            [
+              69442,
+              "movew %d0,%sp@-",
+              1619888,
+              809944
+            ],
+            [
+              69438,
+              "pea 1 <_MULTISEG_APP>",
+              3239776,
+              1619888
+            ]
+          ],
+          "cleanup": 1619888,
+          "savings": 9719328
+        },
+        {
+          "caller": "ab_entry",
+          "pc": 70170,
+          "calls": [
+            37408,
+            49747,
+            18557
+          ],
+          "stack": [
+            [
+              70168,
+              "movel %a2,%sp@-",
+              1268544,
+              422848
+            ],
+            [
+              70166,
+              "movew %d1,%sp@-",
+              845696,
+              422848
+            ],
+            [
+              70158,
+              "movew %d2,%sp@-",
+              845696,
+              422848
+            ],
+            [
+              70148,
+              "movel %fp@(-400),%sp@-",
+              2537088,
+              1691392
+            ],
+            [
+              70146,
+              "movew %a0,%sp@-",
+              845696,
+              422848
+            ],
+            [
+              70136,
+              "movew %d0,%sp@-",
+              845696,
+              422848
+            ],
+            [
+              70132,
+              "pea 1 <_MULTISEG_APP>",
+              1691392,
+              845696
+            ]
+          ],
+          "cleanup": 845696,
+          "savings": 5074176
+        },
+        {
+          "caller": "ab_entry",
+          "pc": 73876,
+          "calls": [
+            7736,
+            27887,
+            12158
+          ],
+          "stack": [
+            [
+              73874,
+              "movel %a2,%sp@-",
+              573372,
+              191124
+            ],
+            [
+              73872,
+              "movew %d2,%sp@-",
+              382248,
+              191124
+            ],
+            [
+              73864,
+              "movew %d1,%sp@-",
+              382248,
+              191124
+            ],
+            [
+              73854,
+              "movel %fp@(-400),%sp@-",
+              1146744,
+              764496
+            ],
+            [
+              73852,
+              "movew %a1,%sp@-",
+              382248,
+              191124
+            ],
+            [
+              73850,
+              "clrw %sp@-",
+              668934,
+              477810
+            ],
+            [
+              73848,
+              "clrl %sp@-",
+              1051182,
+              668934
+            ]
+          ],
+          "cleanup": 0,
+          "savings": 1911240
+        },
+        {
+          "caller": "search_go",
+          "pc": 76460,
+          "calls": [
+            86,
+            105,
+            93
+          ],
+          "stack": [
+            [
+              76456,
+              "movel %sp@(996),%sp@-",
+              6816,
+              4544
+            ],
+            [
+              76454,
+              "movew %d7,%sp@-",
+              2272,
+              1136
+            ],
+            [
+              76452,
+              "movew %d5,%sp@-",
+              2272,
+              1136
+            ],
+            [
+              76450,
+              "clrl %sp@-",
+              6248,
+              3976
+            ],
+            [
+              76446,
+              "movew %sp@(74),%sp@-",
+              4544,
+              3408
+            ],
+            [
+              76442,
+              "movew %sp@(56),%sp@-",
+              4544,
+              3408
+            ],
+            [
+              76438,
+              "pea 1 <_MULTISEG_APP>",
+              4544,
+              2272
+            ]
+          ],
+          "cleanup": 2272,
+          "savings": 13632
+        }
+      ],
+      "total": [
+        115962,
+        158349,
+        81952
+      ],
+      "source": {
+        "search.c": [
+          1204,
+          1510,
+          1513,
+          1539,
+          1550,
+          1553,
+          1556,
+          1764
+        ]
+      },
+      "callee": {
+        "via": [
+          "via_gate"
+        ],
+        "reads": [
+          {
+            "pc": 88266,
+            "ins": "tstl %sp@(16)",
+            "slot": 4,
+            "offset": 0,
+            "site": 998398,
+            "each": 16
+          }
+        ],
+        "frame": 0
+      },
+      "estimate": 20993532,
+      "problems": [
+        "missing consumer",
+        "external tail",
+        "register budget"
+      ]
+    },
+    "see_ge": {
+      "result": "int",
+      "args": [
+        [
+          "const Board *",
+          4
+        ],
+        [
+          "HMove",
+          2
+        ],
+        [
+          "int16_t",
+          2
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "q_entry",
+          "pc": 63114,
+          "calls": [
+            4077,
+            10990,
+            33237
+          ],
+          "stack": [
+            [
+              63112,
+              "movel %fp,%sp@-",
+              579648,
+              193216
+            ],
+            [
+              63110,
+              "movew %d5,%sp@-",
+              386432,
+              193216
+            ],
+            [
+              63108,
+              "clrw %sp@-",
+              676256,
+              483040
+            ]
+          ],
+          "cleanup": 386432,
+          "savings": 1159296
+        },
+        {
+          "caller": "q_entry",
+          "pc": 63696,
+          "calls": [
+            5019,
+            13905,
+            7610
+          ],
+          "stack": [
+            [
+              63694,
+              "movel %fp,%sp@-",
+              318408,
+              106136
+            ],
+            [
+              63690,
+              "movew %sp@(36),%sp@-",
+              424544,
+              318408
+            ],
+            [
+              63688,
+              "clrw %sp@-",
+              371476,
+              265340
+            ]
+          ],
+          "cleanup": 212272,
+          "savings": 636816
+        },
+        {
+          "caller": "q_entry",
+          "pc": 64074,
+          "calls": [
+            114,
+            247,
+            237
+          ],
+          "stack": [
+            [
+              64068,
+              "movel %fp,%sp@-",
+              7176,
+              2392
+            ],
+            [
+              64064,
+              "movew %sp@(56),%sp@-",
+              9568,
+              7176
+            ],
+            [
+              64062,
+              "clrw %sp@-",
+              8372,
+              5980
+            ]
+          ],
+          "cleanup": 4784,
+          "savings": 14352
+        },
+        {
+          "caller": "ab_entry",
+          "pc": 67972,
+          "calls": [
+            38206,
+            83544,
+            64928
+          ],
+          "stack": [
+            [
+              67970,
+              "movel %a2,%sp@-",
+              2240136,
+              746712
+            ],
+            [
+              67968,
+              "movew %d3,%sp@-",
+              1493424,
+              746712
+            ],
+            [
+              67966,
+              "clrw %sp@-",
+              2613492,
+              1866780
+            ]
+          ],
+          "cleanup": 1493424,
+          "savings": 4480272
+        },
+        {
+          "caller": "ab_entry",
+          "pc": 68740,
+          "calls": [
+            133783,
+            204820,
+            109074
+          ],
+          "stack": [
+            [
+              68738,
+              "movel %a2,%sp@-",
+              5372124,
+              1790708
+            ],
+            [
+              68736,
+              "movew %d3,%sp@-",
+              3581416,
+              1790708
+            ],
+            [
+              68732,
+              "movew %a0@(0,%d5:l),%sp@-",
+              8058186,
+              6267478
+            ]
+          ],
+          "cleanup": 3581416,
+          "savings": 10744248
+        },
+        {
+          "caller": "ab_entry",
+          "pc": 69304,
+          "calls": [
+            6602,
+            23590,
+            20616
+          ],
+          "stack": [
+            [
+              69302,
+              "movel %a2,%sp@-",
+              609696,
+              203232
+            ],
+            [
+              69300,
+              "movew %d3,%sp@-",
+              406464,
+              203232
+            ],
+            [
+              69296,
+              "movew %a0@(0,%a1:l),%sp@-",
+              914544,
+              711312
+            ]
+          ],
+          "cleanup": 406464,
+          "savings": 1219392
+        }
+      ],
+      "total": [
+        187801,
+        337096,
+        235702
+      ],
+      "source": {
+        "search.c": [
+          891,
+          958,
+          1299,
+          1479,
+          1484
+        ]
+      },
+      "callee": {
+        "via": [
+          "see_ge"
+        ],
+        "reads": [
+          {
+            "pc": 88284,
+            "ins": "movew %sp@(8),%d0",
+            "slot": 1,
+            "offset": 0,
+            "site": 760599,
+            "each": 12
+          },
+          {
+            "pc": 88304,
+            "ins": "moveal %sp@(48),%a0",
+            "slot": 0,
+            "offset": 0,
+            "site": 760599,
+            "each": 16
+          },
+          {
+            "pc": 88348,
+            "ins": "addw %sp@(54),%d7",
+            "slot": 2,
+            "offset": 0,
+            "site": 760599,
+            "each": 12
+          }
+        ],
+        "frame": 44
+      },
+      "estimate": 39551148,
+      "problems": []
+    },
+    "imprint": {
+      "result": "void",
+      "args": [
+        [
+          "const Board *",
+          4
+        ],
+        [
+          "HMove",
+          2
+        ],
+        [
+          "Score",
+          2
+        ],
+        [
+          "uint16_t",
+          2
+        ],
+        [
+          "uint16_t",
+          2
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "q_entry",
+          "pc": 62076,
+          "calls": [
+            260,
+            690,
+            675
+          ],
+          "stack": [
+            [
+              62074,
+              "movel %fp,%sp@-",
+              19500,
+              6500
+            ],
+            [
+              62070,
+              "movew %sp@(74),%sp@-",
+              26000,
+              19500
+            ],
+            [
+              62066,
+              "movew %sp@(60),%sp@-",
+              26000,
+              19500
+            ],
+            [
+              62062,
+              "movew #1,%sp@-",
+              19500,
+              13000
+            ],
+            [
+              62060,
+              "movew %d3,%sp@-",
+              13000,
+              6500
+            ]
+          ],
+          "cleanup": 13000,
+          "savings": 52000
+        },
+        {
+          "caller": "q_entry",
+          "pc": 63662,
+          "calls": [
+            1202,
+            2492,
+            2168
+          ],
+          "stack": [
+            [
+              63656,
+              "movel %fp,%sp@-",
+              70344,
+              23448
+            ],
+            [
+              63652,
+              "movew %sp@(40),%sp@-",
+              93792,
+              70344
+            ],
+            [
+              63650,
+              "movew %d0,%sp@-",
+              46896,
+              23448
+            ],
+            [
+              63646,
+              "movew #2,%sp@-",
+              70344,
+              46896
+            ],
+            [
+              63644,
+              "movew %d3,%sp@-",
+              46896,
+              23448
+            ]
+          ],
+          "cleanup": 46896,
+          "savings": 187584
+        },
+        {
+          "caller": "q_entry",
+          "pc": 64708,
+          "calls": [
+            2136,
+            2454,
+            7954
+          ],
+          "stack": [
+            [
+              64702,
+              "movel %fp,%sp@-",
+              150528,
+              50176
+            ],
+            [
+              64698,
+              "movew %sp@(40),%sp@-",
+              200704,
+              150528
+            ],
+            [
+              64696,
+              "movew %d0,%sp@-",
+              100352,
+              50176
+            ],
+            [
+              64692,
+              "movew #2,%sp@-",
+              150528,
+              100352
+            ],
+            [
+              64690,
+              "movew %d3,%sp@-",
+              100352,
+              50176
+            ]
+          ],
+          "cleanup": 100352,
+          "savings": 401408
+        },
+        {
+          "caller": "q_entry",
+          "pc": 64768,
+          "calls": [
+            53,
+            101,
+            93
+          ],
+          "stack": [
+            [
+              64766,
+              "movel %fp,%sp@-",
+              2964,
+              988
+            ],
+            [
+              64762,
+              "movew %sp@(60),%sp@-",
+              3952,
+              2964
+            ],
+            [
+              64760,
+              "movew %d0,%sp@-",
+              1976,
+              988
+            ],
+            [
+              64756,
+              "movew #2,%sp@-",
+              2964,
+              1976
+            ],
+            [
+              64754,
+              "movew %d3,%sp@-",
+              1976,
+              988
+            ]
+          ],
+          "cleanup": 1976,
+          "savings": 7904
+        },
+        {
+          "caller": "ab_entry",
+          "pc": 71394,
+          "calls": [
+            72554,
+            94586,
+            60631
+          ],
+          "stack": [
+            [
+              71392,
+              "movel %a2,%sp@-",
+              2733252,
+              911084
+            ],
+            [
+              71388,
+              "movew %fp@(-360),%sp@-",
+              3644336,
+              2733252
+            ],
+            [
+              71384,
+              "movew %fp@(-420),%sp@-",
+              3644336,
+              2733252
+            ],
+            [
+              71382,
+              "movew %d0,%sp@-",
+              1822168,
+              911084
+            ],
+            [
+              71370,
+              "movew %fp@(-472),%sp@-",
+              3644336,
+              2733252
+            ]
+          ],
+          "cleanup": 1822168,
+          "savings": 7288672
+        },
+        {
+          "caller": "ab_entry",
+          "pc": 74594,
+          "calls": [
+            29270,
+            30031,
+            7411
+          ],
+          "stack": [
+            [
+              74592,
+              "movel %a2,%sp@-",
+              800544,
+              266848
+            ],
+            [
+              74588,
+              "movew %fp@(-360),%sp@-",
+              1067392,
+              800544
+            ],
+            [
+              74584,
+              "movew %fp@(-420),%sp@-",
+              1067392,
+              800544
+            ],
+            [
+              74582,
+              "movew %d0,%sp@-",
+              533696,
+              266848
+            ],
+            [
+              74570,
+              "movew %fp@(-472),%sp@-",
+              1067392,
+              800544
+            ]
+          ],
+          "cleanup": 533696,
+          "savings": 2134784
+        },
+        {
+          "caller": "ab_entry",
+          "pc": 74810,
+          "calls": [
+            471,
+            2160,
+            336
+          ],
+          "stack": [
+            [
+              74808,
+              "movel %a2,%sp@-",
+              35604,
+              11868
+            ],
+            [
+              74804,
+              "movew %fp@(-360),%sp@-",
+              47472,
+              35604
+            ],
+            [
+              74800,
+              "movew %fp@(-420),%sp@-",
+              47472,
+              35604
+            ],
+            [
+              74798,
+              "movew %d0,%sp@-",
+              23736,
+              11868
+            ],
+            [
+              74786,
+              "movew %fp@(-472),%sp@-",
+              47472,
+              35604
+            ]
+          ],
+          "cleanup": 23736,
+          "savings": 94944
+        }
+      ],
+      "total": [
+        105946,
+        132514,
+        79268
+      ],
+      "source": {
+        "search.c": [
+          361
+        ]
+      },
+      "callee": {
+        "via": [
+          "imprint"
+        ],
+        "reads": [
+          {
+            "pc": 88712,
+            "ins": "moveal %sp@(4),%a1",
+            "slot": 0,
+            "offset": 0,
+            "site": 317728,
+            "each": 16
+          },
+          {
+            "pc": 88736,
+            "ins": "movew %sp@(12),%d1",
+            "slot": 3,
+            "offset": 0,
+            "site": 317728,
+            "each": 12
+          },
+          {
+            "pc": 88822,
+            "ins": "movel %sp@(8),%d0",
+            "slot": 1,
+            "offset": 0,
+            "site": 210721,
+            "each": 16
+          },
+          {
+            "pc": 88860,
+            "ins": "movew %sp@(8),%d0",
+            "slot": 1,
+            "offset": 0,
+            "site": 12246,
+            "each": 12
+          },
+          {
+            "pc": 88874,
+            "ins": "movel %sp@(8),%d0",
+            "slot": 1,
+            "offset": 0,
+            "site": 94761,
+            "each": 16
+          },
+          {
+            "pc": 88878,
+            "ins": "tstw %sp@(8)",
+            "slot": 1,
+            "offset": 0,
+            "site": 94761,
+            "each": 12
+          },
+          {
+            "pc": 88902,
+            "ins": "subw %sp@(14),%d0",
+            "slot": 4,
+            "offset": 0,
+            "site": 23,
+            "each": 12
+          },
+          {
+            "pc": 88908,
+            "ins": "addw %sp@(14),%d0",
+            "slot": 4,
+            "offset": 0,
+            "site": 341,
+            "each": 12
+          }
+        ],
+        "frame": 0
+      },
+      "estimate": 19050692,
+      "problems": [
+        "missing consumer",
+        "register budget"
+      ]
+    },
+    "partition_ch": {
+      "result": "uint32_t",
+      "args": [
+        [
+          "HMove *",
+          4
+        ],
+        [
+          "int16_t *",
+          4
+        ],
+        [
+          "int",
+          4
+        ],
+        [
+          "const int16_t *",
+          4
+        ],
+        [
+          "const uint8_t *",
+          4
+        ],
+        [
+          "const int16_t *",
+          4
+        ],
+        [
+          "int",
+          4
+        ],
+        [
+          "int",
+          4
+        ]
+      ],
+      "calls": [
+        {
+          "caller": "order_quiets",
+          "pc": 31736,
+          "calls": [
+            50645,
+            62672,
+            28895
+          ],
+          "stack": [
+            [
+              31734,
+              "movel %d4,%sp@-",
+              1706544,
+              568848
+            ],
+            [
+              31730,
+              "movel %sp@(80),%sp@-",
+              3413088,
+              2275392
+            ],
+            [
+              31728,
+              "movel %d0,%sp@-",
+              1706544,
+              568848
+            ],
+            [
+              31724,
+              "movel %sp@(80),%sp@-",
+              3413088,
+              2275392
+            ],
+            [
+              31720,
+              "pea %a0@(64)",
+              2275392,
+              1137696
+            ],
+            [
+              31710,
+              "pea 94696 <continuation>",
+              2844240,
+              1706544
+            ],
+            [
+              31708,
+              "movel %a3,%sp@-",
+              1706544,
+              568848
+            ],
+            [
+              31698,
+              "movel %d6,%sp@-",
+              1706544,
+              568848
+            ]
+          ],
+          "cleanup": 1137696,
+          "savings": 10239264
+        }
+      ],
+      "total": [
+        50645,
+        62672,
+        28895
+      ],
+      "source": {},
+      "callee": {
+        "via": [
+          "partition_ch"
+        ],
+        "reads": [
+          {
+            "pc": 88922,
+            "ins": "moveal %sp@(48),%a0",
+            "slot": 0,
+            "offset": 0,
+            "site": 142212,
+            "each": 16
+          },
+          {
+            "pc": 88928,
+            "ins": "movew %sp@(58),%d6",
+            "slot": 2,
+            "offset": 2,
+            "site": 142212,
+            "each": 12
+          },
+          {
+            "pc": 88942,
+            "ins": "moveal %sp@(60),%a3",
+            "slot": 3,
+            "offset": 0,
+            "site": 142212,
+            "each": 16
+          },
+          {
+            "pc": 88952,
+            "ins": "moveal %sp@(64),%a5",
+            "slot": 4,
+            "offset": 0,
+            "site": 142212,
+            "each": 16
+          },
+          {
+            "pc": 88956,
+            "ins": "moveal %sp@(68),%fp",
+            "slot": 5,
+            "offset": 0,
+            "site": 142212,
+            "each": 16
+          },
+          {
+            "pc": 88960,
+            "ins": "movew %sp@(74),%d3",
+            "slot": 6,
+            "offset": 2,
+            "site": 142212,
+            "each": 12
+          },
+          {
+            "pc": 88964,
+            "ins": "movew %sp@(78),%d4",
+            "slot": 7,
+            "offset": 2,
+            "site": 142212,
+            "each": 12
+          },
+          {
+            "pc": 89064,
+            "ins": "subl %sp@(48),%d0",
+            "slot": 0,
+            "offset": 0,
+            "site": 142212,
+            "each": 18
+          },
+          {
+            "pc": 89074,
+            "ins": "subl %sp@(48),%d1",
+            "slot": 0,
+            "offset": 0,
+            "site": 142212,
+            "each": 18
+          }
+        ],
+        "frame": 44
+      },
+      "estimate": 20478528,
+      "problems": [
+        "missing consumer",
+        "outside search.c",
+        "unmapped caller",
+        "register budget"
+      ]
+    }
+  },
+  "rank": [
+    "make_move_search",
+    "unmake_move",
+    "see_ge",
+    "n1_gen",
+    "movegen_tactical_q"
+  ],
+  "profile": "8a9a7d0a38f3f93cf24b2d315e06ad93e3c4daf90e479bf013bfeea9b7b70318",
+  "disk": "6c88300dd940ce6bded5a7bbce9b381dabfa35f2483b2fabf0f32ff51efcb4a6"
+}

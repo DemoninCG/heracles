@@ -1,0 +1,537 @@
+{
+  "stack": {
+    "key": "stack",
+    "stats": {
+      "addresses": 1,
+      "shapes": 1,
+      "searches": [
+        {
+          "setup": [
+            "sub.l @b,@w"
+          ],
+          "operands": [
+            "(@m)",
+            "(@b)",
+            "-2(@m,@w.w)",
+            "-2(@s)"
+          ],
+          "states": 476,
+          "attempts": 2328,
+          "front": [
+            [
+              68,
+              18,
+              [
+                "move.w (@b),-2(@s)",
+                "move.w @r,(@b)",
+                "moveq #0,@r",
+                "move.w -2(@m,@w.w),@r",
+                "move.w (@m),-2(@m,@w.w)",
+                "move.w @r,(@m)"
+              ]
+            ]
+          ]
+        }
+      ],
+      "no_swap": {
+        "states": 2,
+        "attempts": 2
+      }
+    },
+    "front": [
+      [
+        75177388,
+        24,
+        [
+          [],
+          [
+            "sub.l @b,@w",
+            "move.w (@b),-2(@s)",
+            "move.w @r,(@b)",
+            "moveq #0,@r",
+            "move.w -2(@m,@w.w),@r",
+            "move.w (@m),-2(@m,@w.w)",
+            "move.w @r,(@m)"
+          ],
+          [
+            "moveq #0,@r",
+            "move.w (@m),@r"
+          ]
+        ]
+      ]
+    ],
+    "body": [
+      "move.l 4(%sp),@m",
+      "move.w 14(%sp),@c",
+      "move.w 18(%sp),@r",
+      "sub.w @r,@c",
+      "add.w @r,@r",
+      "adda.w @r,@m",
+      "subq.w #2,@c",
+      "bmi.s .Pkeep",
+      "movem.l @w/@b,-(%sp)",
+      "move.l 16(%sp),@s",
+      "adda.w @r,@s",
+      "move.l @s,@b",
+      "move.w (@s)+,@r",
+      "moveq #0,@w",
+      ".Ploop:",
+      "cmp.w (@s)+,@r",
+      "dblt @c,.Ploop",
+      "bge.s .Pdone",
+      "move.w -2(@s),@r",
+      "move.l @s,@w",
+      "dbra @c,.Ploop",
+      ".Pdone:",
+      "tst.l @w",
+      "beq.s .Ppop",
+      "move.l @w,@s",
+      "sub.l @b,@w",
+      "move.w (@b),-2(@s)",
+      "move.w @r,(@b)",
+      "moveq #0,@r",
+      "move.w -2(@m,@w.w),@r",
+      "move.w (@m),-2(@m,@w.w)",
+      "move.w @r,(@m)",
+      "movem.l (%sp)+,@w/@b",
+      "rts",
+      ".Ppop:",
+      "movem.l (%sp)+,@w/@b",
+      ".Pkeep:",
+      "moveq #0,@r",
+      "move.w (@m),@r",
+      "rts"
+    ],
+    "cpu_ns": 4680359
+  },
+  "dual": {
+    "key": "dual",
+    "stats": {
+      "addresses": 1,
+      "shapes": 1,
+      "searches": [
+        {
+          "setup": [
+            "sub.l @b,@w"
+          ],
+          "operands": [
+            "(@m)",
+            "(@b)",
+            "-2(@m,@w.w)",
+            "-2(@s)"
+          ],
+          "states": 452,
+          "attempts": 2280,
+          "front": [
+            [
+              64,
+              16,
+              [
+                "move.w (@b),-2(@s)",
+                "move.w @r,(@b)",
+                "move.w -2(@m,@w.w),@r",
+                "move.w (@m),-2(@m,@w.w)",
+                "move.w @r,(@m)"
+              ]
+            ]
+          ]
+        }
+      ],
+      "no_swap": {
+        "states": 2,
+        "attempts": 2
+      }
+    },
+    "front": [
+      [
+        69550408,
+        20,
+        [
+          [],
+          [
+            "sub.l @b,@w",
+            "move.w (@b),-2(@s)",
+            "move.w @r,(@b)",
+            "move.w -2(@m,@w.w),@r",
+            "move.w (@m),-2(@m,@w.w)",
+            "move.w @r,(@m)"
+          ],
+          [
+            "move.w (@m),@r"
+          ]
+        ]
+      ]
+    ],
+    "body": [
+      "sub.w @r,@c",
+      "add.w @r,@r",
+      "adda.w @r,@m",
+      "adda.w @r,@s",
+      "subq.w #2,@c",
+      "bmi.s .Pkeep",
+      "move.l @s,@b",
+      "move.w (@s)+,@r",
+      "moveq #0,@w",
+      ".Ploop:",
+      "cmp.w (@s)+,@r",
+      "dblt @c,.Ploop",
+      "bge.s .Pdone",
+      "move.w -2(@s),@r",
+      "move.l @s,@w",
+      "dbra @c,.Ploop",
+      ".Pdone:",
+      "tst.l @w",
+      "bne.s .Pchange",
+      ".Pkeep:",
+      "move.w (@m),@r",
+      "bra.s .Pexit",
+      ".Pchange:",
+      "move.l @w,@s",
+      "sub.l @b,@w",
+      "move.w (@b),-2(@s)",
+      "move.w @r,(@b)",
+      "move.w -2(@m,@w.w),@r",
+      "move.w (@m),-2(@m,@w.w)",
+      "move.w @r,(@m)",
+      ".Pexit:"
+    ],
+    "cpu_ns": 6081408
+  },
+  "pair": {
+    "key": "pair",
+    "stats": {
+      "addresses": 110,
+      "shapes": 4,
+      "searches": [
+        {
+          "setup": [
+            "subq.l #1,@m"
+          ],
+          "operands": [
+            "1(@m)",
+            "-32767(@m)",
+            "32766(@s)",
+            "-2(@s)"
+          ],
+          "states": 452,
+          "attempts": 2280,
+          "front": [
+            [
+              76,
+              24,
+              [
+                "move.w -32767(@m),-2(@s)",
+                "move.w @r,-32767(@m)",
+                "move.w 32766(@s),@r",
+                "move.w 1(@m),32766(@s)",
+                "move.w @r,1(@m)"
+              ]
+            ]
+          ]
+        },
+        {
+          "setup": [
+            "subq.l #1,@m",
+            "lea 32766(@s),@s"
+          ],
+          "operands": [
+            "1(@m)",
+            "-32767(@m)",
+            "(@s)",
+            "-32768(@s)"
+          ],
+          "states": 452,
+          "attempts": 2280,
+          "front": [
+            [
+              68,
+              20,
+              [
+                "move.w -32767(@m),-32768(@s)",
+                "move.w @r,-32767(@m)",
+                "move.w (@s),@r",
+                "move.w 1(@m),(@s)",
+                "move.w @r,1(@m)"
+              ]
+            ]
+          ]
+        },
+        {
+          "setup": [],
+          "operands": [
+            "(@m)",
+            "-32768(@m)",
+            "32766(@s)",
+            "-2(@s)"
+          ],
+          "states": 452,
+          "attempts": 2280,
+          "front": [
+            [
+              68,
+              20,
+              [
+                "move.w -32768(@m),-2(@s)",
+                "move.w @r,-32768(@m)",
+                "move.w 32766(@s),@r",
+                "move.w (@m),32766(@s)",
+                "move.w @r,(@m)"
+              ]
+            ]
+          ]
+        },
+        {
+          "setup": [
+            "lea 32766(@s),@s"
+          ],
+          "operands": [
+            "(@m)",
+            "-32768(@m)",
+            "(@s)",
+            "-32768(@s)"
+          ],
+          "states": 452,
+          "attempts": 2280,
+          "front": [
+            [
+              60,
+              16,
+              [
+                "move.w -32768(@m),-32768(@s)",
+                "move.w @r,-32768(@m)",
+                "move.w (@s),@r",
+                "move.w (@m),(@s)",
+                "move.w @r,(@m)"
+              ]
+            ]
+          ]
+        }
+      ],
+      "no_swap": {
+        "states": 2,
+        "attempts": 2
+      }
+    },
+    "front": [
+      [
+        65906880,
+        22,
+        [
+          [],
+          [
+            "lea 32766(@s),@s",
+            "move.w -32768(@m),-32768(@s)",
+            "move.w @r,-32768(@m)",
+            "move.w (@s),@r",
+            "move.w (@m),(@s)",
+            "move.w @r,(@m)"
+          ],
+          [
+            "move.w (@m),@r"
+          ]
+        ]
+      ]
+    ],
+    "body": [
+      "sub.w @r,@c",
+      "add.w @r,@r",
+      "adda.w @r,@m",
+      "subq.w #2,@c",
+      "bmi.s .Pkeep",
+      "lea -32768(@m),@s",
+      "move.w (@s)+,@r",
+      "moveq #0,@w",
+      ".Ploop:",
+      "cmp.w (@s)+,@r",
+      "dblt @c,.Ploop",
+      "bge.s .Pdone",
+      "move.w -2(@s),@r",
+      "move.l @s,@w",
+      "dbra @c,.Ploop",
+      ".Pdone:",
+      "tst.l @w",
+      "beq.s .Pkeep",
+      "move.l @w,@s",
+      "lea 32766(@s),@s",
+      "move.w -32768(@m),-32768(@s)",
+      "move.w @r,-32768(@m)",
+      "move.w (@s),@r",
+      "move.w (@m),(@s)",
+      "move.w @r,(@m)",
+      "rts",
+      ".Pkeep:",
+      "move.w (@m),@r",
+      "rts"
+    ],
+    "cpu_ns": 18354826
+  },
+  "local": {
+    "key": "local",
+    "stats": {
+      "addresses": 110,
+      "shapes": 4,
+      "searches": [
+        {
+          "setup": [
+            "subq.l #1,@m"
+          ],
+          "operands": [
+            "1(@m)",
+            "-32767(@m)",
+            "32766(@s)",
+            "-2(@s)"
+          ],
+          "states": 452,
+          "attempts": 2280,
+          "front": [
+            [
+              76,
+              24,
+              [
+                "move.w -32767(@m),-2(@s)",
+                "move.w @r,-32767(@m)",
+                "move.w 32766(@s),@r",
+                "move.w 1(@m),32766(@s)",
+                "move.w @r,1(@m)"
+              ]
+            ]
+          ]
+        },
+        {
+          "setup": [
+            "subq.l #1,@m",
+            "lea 32766(@s),@s"
+          ],
+          "operands": [
+            "1(@m)",
+            "-32767(@m)",
+            "(@s)",
+            "-32768(@s)"
+          ],
+          "states": 452,
+          "attempts": 2280,
+          "front": [
+            [
+              68,
+              20,
+              [
+                "move.w -32767(@m),-32768(@s)",
+                "move.w @r,-32767(@m)",
+                "move.w (@s),@r",
+                "move.w 1(@m),(@s)",
+                "move.w @r,1(@m)"
+              ]
+            ]
+          ]
+        },
+        {
+          "setup": [],
+          "operands": [
+            "(@m)",
+            "-32768(@m)",
+            "32766(@s)",
+            "-2(@s)"
+          ],
+          "states": 452,
+          "attempts": 2280,
+          "front": [
+            [
+              68,
+              20,
+              [
+                "move.w -32768(@m),-2(@s)",
+                "move.w @r,-32768(@m)",
+                "move.w 32766(@s),@r",
+                "move.w (@m),32766(@s)",
+                "move.w @r,(@m)"
+              ]
+            ]
+          ]
+        },
+        {
+          "setup": [
+            "lea 32766(@s),@s"
+          ],
+          "operands": [
+            "(@m)",
+            "-32768(@m)",
+            "(@s)",
+            "-32768(@s)"
+          ],
+          "states": 452,
+          "attempts": 2280,
+          "front": [
+            [
+              60,
+              16,
+              [
+                "move.w -32768(@m),-32768(@s)",
+                "move.w @r,-32768(@m)",
+                "move.w (@s),@r",
+                "move.w (@m),(@s)",
+                "move.w @r,(@m)"
+              ]
+            ]
+          ]
+        }
+      ],
+      "no_swap": {
+        "states": 2,
+        "attempts": 2
+      }
+    },
+    "front": [
+      [
+        65906880,
+        22,
+        [
+          [],
+          [
+            "lea 32766(@s),@s",
+            "move.w -32768(@m),-32768(@s)",
+            "move.w @r,-32768(@m)",
+            "move.w (@s),@r",
+            "move.w (@m),(@s)",
+            "move.w @r,(@m)"
+          ],
+          [
+            "move.w (@m),@r"
+          ]
+        ]
+      ]
+    ],
+    "body": [
+      "sub.w @r,@c",
+      "add.w @r,@r",
+      "adda.w @r,@m",
+      "subq.w #2,@c",
+      "bmi.s .Pkeep",
+      "lea -32768(@m),@s",
+      "move.w (@s)+,@r",
+      "moveq #0,@w",
+      ".Ploop:",
+      "cmp.w (@s)+,@r",
+      "dblt @c,.Ploop",
+      "bge.s .Pdone",
+      "move.w -2(@s),@r",
+      "move.l @s,@w",
+      "dbra @c,.Ploop",
+      ".Pdone:",
+      "tst.l @w",
+      "bne.s .Pchange",
+      ".Pkeep:",
+      "move.w (@m),@r",
+      "bra.s .Pexit",
+      ".Pchange:",
+      "move.l @w,@s",
+      "lea 32766(@s),@s",
+      "move.w -32768(@m),-32768(@s)",
+      "move.w @r,-32768(@m)",
+      "move.w (@s),@r",
+      "move.w (@m),(@s)",
+      "move.w @r,(@m)",
+      ".Pexit:"
+    ],
+    "cpu_ns": 19211027
+  }
+}

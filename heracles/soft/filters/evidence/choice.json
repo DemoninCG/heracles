@@ -1,0 +1,28 @@
+{
+  "protocol": "3b67e3b0e7f06905c5954f1f02765c11adba84d4782df19d5003b6b6b3ffab95",
+  "ranked": [
+    "split",
+    "flat",
+    "bytes"
+  ],
+  "passed": [
+    "split"
+  ],
+  "advance": [
+    "split"
+  ],
+  "saved": {
+    "bytes": 7,
+    "flat": 178,
+    "split": 391
+  },
+  "split_over": {
+    "flat": false,
+    "bytes": true
+  },
+  "hunks": {
+    "bytes": "47c69cf8da1367e5e6f8e42c649479bbf5a61744f0cae28d947073397f6401e5",
+    "flat": "7400589500e23273942674d0849e14959864653c8f902767fae2ce2c3e1716d7",
+    "split": "29452a9af24d9addb8ffde36878b5c71cbb6b05d86887458cf7e452d45264148"
+  }
+}

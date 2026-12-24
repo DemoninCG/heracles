@@ -1,0 +1,62 @@
+{
+  "observer": {
+    "wall": 678.5304004119826,
+    "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+  },
+  "panel-00": {
+    "wall": 25.320995314978063,
+    "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+  },
+  "panel-11": {
+    "wall": 25.464292818971444,
+    "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+  },
+  "panel-22": {
+    "wall": 38.70825003500795,
+    "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+  },
+  "panel-33": {
+    "wall": 37.505954266991466,
+    "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+  },
+  "panel-44": {
+    "wall": 37.36973949702224,
+    "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+  },
+  "panel-55": {
+    "wall": 33.91588917101035,
+    "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+  },
+  "panel-66": {
+    "wall": 22.78584814100759,
+    "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+  },
+  "panel-77": {
+    "wall": 26.091110670007765,
+    "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+  },
+  "panel-73": {
+    "wall": 27.71656556898961,
+    "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+  },
+  "panel-15": {
+    "wall": 27.504365033004433,
+    "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+  },
+  "panel-25": {
+    "wall": 27.886199931032024,
+    "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+  },
+  "panel-52": {
+    "wall": 33.797322495956905,
+    "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+  },
+  "W64_s2-unroll-77": {
+    "wall": 364.8748605540022,
+    "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+  },
+  "W112_s2-loop-77": {
+    "wall": 840.199349498027,
+    "protocol": "c925d4edca5ddf59561c2560a2556d60274380745a7f2968ae88261f9bdafb59"
+  }
+}

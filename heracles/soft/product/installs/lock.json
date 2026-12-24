@@ -1,0 +1,20 @@
+{
+  "protocol": {
+    "files": {
+      "plan.md": "63e08c615af01e1995efdc1c50e16b24a88980b2234c30a380d836baf578cd60",
+      "size.md": "39849ceeedd8381faec7d45ca9fd70472ec2167e899cf081a9b831a38cdfc3a6",
+      "capacity.py": "86c5268c47373977dced69b5b9f9979a4fe468215737ea05425cedd5cd3bc39e"
+    },
+    "inputs": {
+      "ports": "76da1b0a0867b7c3458ec20e5788b6255e8bcee5d7a20071b3f127e96e6d15da",
+      "callers": "503a3d3f4308f874565d0e8902cdaa345418c6aa4e5f20022dae6f240f2042c9",
+      "returns": "def6c5f91194b0d82a229fba8b57af409ef028e8377c8e0188fd24d43c124413",
+      "virtual": "af845c181eaaa1dcaf99a584f44e3c9692f1c0b6ada96bc1d2fd3316c44f8c90"
+    },
+    "emitted": "0c7c9dfbfaf8bff503fc071a508774bbc3cb7203ebe9d83f2fccacb3bb4962ee",
+    "unity": "6899f5a1ddec4aabb08b10baea377e96f638281ea4f4f711c71d1b596d4f7757",
+    "parser": "19f1d4728a487306402bd466778bdeebbf6721aeb96862d3b27a15b4c6970309"
+  },
+  "data": "738ecca9a0666620d5314edc2769ab5979d65549d02384b0d6e85bdd071218c9",
+  "forecast": "6e76217a7905468e061da04600c5753f3a2314b810bf2b3dad61cd53f63e2a94"
+}

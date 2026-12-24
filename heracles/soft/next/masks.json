@@ -1,0 +1,6578 @@
+{
+  "W112_s2-loop": {
+    "rings": {
+      "0": {
+        "sites": 217,
+        "improved": 51,
+        "static_clocks": 204
+      },
+      "1": {
+        "sites": 217,
+        "improved": 55,
+        "static_clocks": 220
+      },
+      "2": {
+        "sites": 217,
+        "improved": 59,
+        "static_clocks": 284
+      },
+      "4": {
+        "sites": 217,
+        "improved": 67,
+        "static_clocks": 392
+      },
+      "8": {
+        "sites": 217,
+        "improved": 74,
+        "static_clocks": 468
+      }
+    },
+    "stats": {
+      "compared": 52225,
+      "early": 4033
+    },
+    "recipe": {
+      "engine": {
+        "input": "ce7e55fd0731bf4b87ef3e3702a6425597bc97ae58237432714f6df7e58cb573",
+        "applied": [
+          {
+            "pc": 17128,
+            "line": 86,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 18606,
+            "line": 675,
+            "code": []
+          },
+          {
+            "pc": 19422,
+            "line": 975,
+            "code": []
+          },
+          {
+            "pc": 19448,
+            "line": 983,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 19518,
+            "line": 1006,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 19586,
+            "line": 1031,
+            "code": []
+          },
+          {
+            "pc": 19612,
+            "line": 1039,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 19694,
+            "line": 1066,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 19898,
+            "line": 1127,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 20126,
+            "line": 1200,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 20250,
+            "line": 1244,
+            "code": [
+              "andi.w #255,%d0"
+            ]
+          },
+          {
+            "pc": 20270,
+            "line": 1251,
+            "code": [
+              "andi.w #255,%d0"
+            ]
+          },
+          {
+            "pc": 20438,
+            "line": 1316,
+            "code": []
+          },
+          {
+            "pc": 20462,
+            "line": 1323,
+            "code": [
+              "swap %d4",
+              "clr.w %d4",
+              "swap %d4"
+            ]
+          },
+          {
+            "pc": 20532,
+            "line": 1346,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 20604,
+            "line": 1372,
+            "code": []
+          },
+          {
+            "pc": 20628,
+            "line": 1379,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 20710,
+            "line": 1406,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 20954,
+            "line": 1475,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 21130,
+            "line": 1528,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 21262,
+            "line": 1572,
+            "code": [
+              "swap %d4",
+              "clr.w %d4",
+              "swap %d4"
+            ]
+          },
+          {
+            "pc": 21286,
+            "line": 1578,
+            "code": [
+              "swap %d5",
+              "clr.w %d5",
+              "swap %d5"
+            ]
+          },
+          {
+            "pc": 21478,
+            "line": 1645,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 21546,
+            "line": 1664,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 21572,
+            "line": 1671,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 21794,
+            "line": 1746,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 21840,
+            "line": 1758,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 21922,
+            "line": 1781,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 21948,
+            "line": 1788,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 22170,
+            "line": 1864,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 22380,
+            "line": 1941,
+            "code": []
+          },
+          {
+            "pc": 22410,
+            "line": 1950,
+            "code": [
+              "swap %d4",
+              "clr.w %d4",
+              "swap %d4"
+            ]
+          },
+          {
+            "pc": 22428,
+            "line": 1956,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 22542,
+            "line": 2002,
+            "code": [
+              "swap %d6",
+              "clr.w %d6",
+              "swap %d6"
+            ]
+          },
+          {
+            "pc": 22698,
+            "line": 2054,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 22828,
+            "line": 2100,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 23226,
+            "line": 2250,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 23428,
+            "line": 2320,
+            "code": []
+          },
+          {
+            "pc": 23528,
+            "line": 2358,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 23800,
+            "line": 2462,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 23866,
+            "line": 2489,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 24176,
+            "line": 2605,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 24770,
+            "line": 2842,
+            "code": [],
+            "insert": [
+              2837,
+              "moveq #0,%d0"
+            ]
+          },
+          {
+            "pc": 25686,
+            "line": 3158,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 25914,
+            "line": 3236,
+            "code": []
+          },
+          {
+            "pc": 26572,
+            "line": 3461,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 27466,
+            "line": 3792,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 29024,
+            "line": 4352,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 29058,
+            "line": 4363,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 29092,
+            "line": 4374,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 29126,
+            "line": 4385,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 29714,
+            "line": 4601,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 29742,
+            "line": 4611,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 29770,
+            "line": 4621,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 29798,
+            "line": 4631,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 30406,
+            "line": 4830,
+            "code": [],
+            "insert": [
+              4825,
+              "moveq #0,%d1"
+            ]
+          },
+          {
+            "pc": 33864,
+            "line": 6151,
+            "code": [
+              "swap %d7",
+              "clr.w %d7",
+              "swap %d7"
+            ]
+          },
+          {
+            "pc": 33888,
+            "line": 6159,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 35144,
+            "line": 6651,
+            "code": [
+              "swap %d3",
+              "clr.w %d3",
+              "swap %d3"
+            ]
+          },
+          {
+            "pc": 39036,
+            "line": 8125,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 40514,
+            "line": 8603,
+            "code": [
+              "andi.w #119,%d0"
+            ],
+            "insert": [
+              8602,
+              "moveq #0,%d0"
+            ]
+          },
+          {
+            "pc": 42390,
+            "line": 9207,
+            "code": [
+              "andi.w #119,%d1"
+            ],
+            "insert": [
+              9206,
+              "moveq #0,%d1"
+            ]
+          },
+          {
+            "pc": 42416,
+            "line": 9214,
+            "code": [
+              "andi.w #119,%d1"
+            ]
+          },
+          {
+            "pc": 43098,
+            "line": 9422,
+            "code": [
+              "andi.b #3,%d0"
+            ],
+            "insert": [
+              9421,
+              "moveq #0,%d0"
+            ]
+          },
+          {
+            "pc": 43738,
+            "line": 9617,
+            "code": [
+              "andi.w #119,%d1"
+            ]
+          },
+          {
+            "pc": 46810,
+            "line": 10613,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 49876,
+            "line": 11613,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 50800,
+            "line": 11902,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          }
+        ]
+      },
+      "hot": {
+        "input": "99b77ac85a50dafa30febe491d72451a0d76d308f242226b9da7fda3594f9944",
+        "applied": []
+      }
+    },
+    "proofs": [
+      {
+        "pc": 17128,
+        "symbol": "probe_kpk",
+        "program": [
+          [
+            17128,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 18606,
+        "symbol": "apply_endgame_scaling",
+        "program": [
+          [
+            18592,
+            "andil #255,%d2"
+          ],
+          [
+            18598,
+            "moveal %sp@(48),%a2"
+          ],
+          [
+            18602,
+            "moveb %a2@(0,%d2:l),%d2"
+          ],
+          [
+            18606,
+            "andil #255,%d2"
+          ],
+          [
+            18612,
+            "cmpib #1,%a0@(436)"
+          ]
+        ],
+        "cut": 3,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 19422,
+        "symbol": "nnue_refresh_white",
+        "program": [
+          [
+            19414,
+            "moveq #0,%d6"
+          ],
+          [
+            19416,
+            "moveb %d1,%d6"
+          ],
+          [
+            19418,
+            "moveb %a0@(40,%d6:l),%d6"
+          ],
+          [
+            19422,
+            "andil #255,%d6"
+          ],
+          [
+            19428,
+            "moveal %d6,%a1"
+          ],
+          [
+            19430,
+            "addal %d6,%a1"
+          ],
+          [
+            19432,
+            "addal %a1,%a1"
+          ],
+          [
+            19434,
+            "eorb %d3,%d1"
+          ]
+        ],
+        "cut": 3,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 19448,
+        "symbol": "nnue_refresh_white",
+        "program": [
+          [
+            19448,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 19518,
+        "symbol": "nnue_refresh_white",
+        "program": [
+          [
+            19518,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 19586,
+        "symbol": "nnue_refresh_white",
+        "program": [
+          [
+            19578,
+            "moveq #0,%d6"
+          ],
+          [
+            19580,
+            "moveb %d1,%d6"
+          ],
+          [
+            19582,
+            "moveb %a0@(40,%d6:l),%d6"
+          ],
+          [
+            19586,
+            "andil #255,%d6"
+          ],
+          [
+            19592,
+            "moveal %d6,%a1"
+          ],
+          [
+            19594,
+            "addal %d6,%a1"
+          ],
+          [
+            19596,
+            "addal %a1,%a1"
+          ],
+          [
+            19598,
+            "eorb %d3,%d1"
+          ]
+        ],
+        "cut": 3,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 19612,
+        "symbol": "nnue_refresh_white",
+        "program": [
+          [
+            19612,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 19694,
+        "symbol": "nnue_refresh_white",
+        "program": [
+          [
+            19694,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 19898,
+        "symbol": "backfill_white",
+        "program": [
+          [
+            19898,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 20126,
+        "symbol": "backfill_white",
+        "program": [
+          [
+            20126,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 20250,
+        "symbol": "backfill_white",
+        "program": [
+          [
+            20234,
+            "moveq #0,%d0"
+          ],
+          [
+            20236,
+            "movew %a0@(0,%d6:l),%d0"
+          ],
+          [
+            20240,
+            "moveal %d0,%a2"
+          ],
+          [
+            20242,
+            "moveal %d2,%a1"
+          ],
+          [
+            20244,
+            "moveb %a1@(8),%d0"
+          ],
+          [
+            20248,
+            "eorb %d5,%d0"
+          ],
+          [
+            20250,
+            "andil #255,%d0"
+          ]
+        ],
+        "cut": 6,
+        "clocks": 8,
+        "early": null,
+        "replacement": [
+          "andiw #255,%d0"
+        ]
+      },
+      {
+        "pc": 20270,
+        "symbol": "backfill_white",
+        "program": [
+          [
+            20260,
+            "moveq #0,%d0"
+          ],
+          [
+            20262,
+            "movew %a0@(0,%d6:l),%d0"
+          ],
+          [
+            20266,
+            "moveal %d0,%a3"
+          ],
+          [
+            20268,
+            "movew %fp,%d0"
+          ],
+          [
+            20270,
+            "andil #255,%d0"
+          ]
+        ],
+        "cut": 4,
+        "clocks": 8,
+        "early": null,
+        "replacement": [
+          "andiw #255,%d0"
+        ]
+      },
+      {
+        "pc": 20438,
+        "symbol": "nnue_refresh_black",
+        "program": [
+          [
+            20426,
+            "moveq #0,%d1"
+          ],
+          [
+            20428,
+            "moveb %d4,%d1"
+          ],
+          [
+            20430,
+            "moveb %a0@(40,%d1:l),%d1"
+          ],
+          [
+            20434,
+            "eorib #8,%d1"
+          ],
+          [
+            20438,
+            "andil #255,%d1"
+          ],
+          [
+            20444,
+            "addl %d1,%d1"
+          ]
+        ],
+        "cut": 4,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 20462,
+        "symbol": "nnue_refresh_black",
+        "program": [
+          [
+            20462,
+            "andil #65535,%d4"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d4",
+          "clrw %d4",
+          "swap %d4"
+        ]
+      },
+      {
+        "pc": 20532,
+        "symbol": "nnue_refresh_black",
+        "program": [
+          [
+            20532,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 20604,
+        "symbol": "nnue_refresh_black",
+        "program": [
+          [
+            20592,
+            "moveq #0,%d1"
+          ],
+          [
+            20594,
+            "moveb %d2,%d1"
+          ],
+          [
+            20596,
+            "moveb %a0@(40,%d1:l),%d1"
+          ],
+          [
+            20600,
+            "eorib #8,%d1"
+          ],
+          [
+            20604,
+            "andil #255,%d1"
+          ],
+          [
+            20610,
+            "addl %d1,%d1"
+          ]
+        ],
+        "cut": 4,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 20628,
+        "symbol": "nnue_refresh_black",
+        "program": [
+          [
+            20628,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 20710,
+        "symbol": "nnue_refresh_black",
+        "program": [
+          [
+            20710,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 20954,
+        "symbol": "backfill_black",
+        "program": [
+          [
+            20954,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 21130,
+        "symbol": "backfill_black",
+        "program": [
+          [
+            21130,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 21262,
+        "symbol": "backfill_black",
+        "program": [
+          [
+            21262,
+            "andil #65535,%d4"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d4",
+          "clrw %d4",
+          "swap %d4"
+        ]
+      },
+      {
+        "pc": 21286,
+        "symbol": "backfill_black",
+        "program": [
+          [
+            21286,
+            "andil #65535,%d5"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d5",
+          "clrw %d5",
+          "swap %d5"
+        ]
+      },
+      {
+        "pc": 21478,
+        "symbol": "apply_step_w",
+        "program": [
+          [
+            21478,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 21546,
+        "symbol": "apply_step_w",
+        "program": [
+          [
+            21546,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 21572,
+        "symbol": "apply_step_w",
+        "program": [
+          [
+            21572,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 21794,
+        "symbol": "apply_step_b",
+        "program": [
+          [
+            21794,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 21840,
+        "symbol": "apply_step_b",
+        "program": [
+          [
+            21840,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 21922,
+        "symbol": "apply_step_b",
+        "program": [
+          [
+            21922,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 21948,
+        "symbol": "apply_step_b",
+        "program": [
+          [
+            21948,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 22170,
+        "symbol": "order_quiets",
+        "program": [
+          [
+            22170,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 22380,
+        "symbol": "order_quiets",
+        "program": [
+          [
+            22354,
+            "andil #119,%d1"
+          ],
+          [
+            22360,
+            "moveb %a2@(0,%d1:l),%d1"
+          ],
+          [
+            22364,
+            "moveal %sp@(44),%a3"
+          ],
+          [
+            22368,
+            "clrw %d4"
+          ],
+          [
+            22370,
+            "moveb %a3@(40,%d7:l),%d4"
+          ],
+          [
+            22374,
+            "movew %d1,%d2"
+          ],
+          [
+            22376,
+            "lslw #8,%d2"
+          ],
+          [
+            22378,
+            "orw %d4,%d2"
+          ],
+          [
+            22380,
+            "andil #255,%d1"
+          ],
+          [
+            22386,
+            "lsll #6,%d1"
+          ]
+        ],
+        "cut": 8,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 22410,
+        "symbol": "order_quiets",
+        "program": [
+          [
+            22410,
+            "andil #65535,%d4"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d4",
+          "clrw %d4",
+          "swap %d4"
+        ]
+      },
+      {
+        "pc": 22428,
+        "symbol": "order_quiets",
+        "program": [
+          [
+            22428,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 22542,
+        "symbol": "order_quiets",
+        "program": [
+          [
+            22542,
+            "andil #65535,%d6"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d6",
+          "clrw %d6",
+          "swap %d6"
+        ]
+      },
+      {
+        "pc": 22698,
+        "symbol": "order_quiets",
+        "program": [
+          [
+            22698,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 22828,
+        "symbol": "order_quiets",
+        "program": [
+          [
+            22828,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 23226,
+        "symbol": "learn_quiets",
+        "program": [
+          [
+            23226,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 23428,
+        "symbol": "learn_quiets",
+        "program": [
+          [
+            23418,
+            "andil #119,%d4"
+          ],
+          [
+            23424,
+            "moveb %a2@(0,%d4:l),%d4"
+          ],
+          [
+            23428,
+            "andil #255,%d4"
+          ],
+          [
+            23434,
+            "andil #119,%d2"
+          ]
+        ],
+        "cut": 2,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 23528,
+        "symbol": "learn_quiets",
+        "program": [
+          [
+            23528,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 23800,
+        "symbol": "learn_quiets",
+        "program": [
+          [
+            23800,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 23866,
+        "symbol": "learn_quiets",
+        "program": [
+          [
+            23866,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 24176,
+        "symbol": "learn_quiets",
+        "program": [
+          [
+            24176,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 24770,
+        "symbol": "in_check",
+        "program": [
+          [
+            24752,
+            "moveb %sp@(8),%d0"
+          ],
+          [
+            24756,
+            "moveb %d0,%d1"
+          ],
+          [
+            24758,
+            "eorib #1,%d1"
+          ],
+          [
+            24762,
+            "andil #255,%d1"
+          ],
+          [
+            24768,
+            "movel %d1,%sp@-"
+          ],
+          [
+            24770,
+            "andil #255,%d0"
+          ],
+          [
+            24776,
+            "moveq #16,%d1"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 4,
+        "early": 0,
+        "replacement": []
+      },
+      {
+        "pc": 25686,
+        "symbol": "is_pseudo_legal",
+        "program": [
+          [
+            25686,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 25914,
+        "symbol": "make_move_promo",
+        "program": [
+          [
+            25896,
+            "andil #255,%d4"
+          ],
+          [
+            25902,
+            "moveb %a4@(0,%d4:l),%d4"
+          ],
+          [
+            25906,
+            "moveq #0,%d7"
+          ],
+          [
+            25908,
+            "moveb %d5,%d7"
+          ],
+          [
+            25910,
+            "moveb %d4,%a4@(0,%d7:l)"
+          ],
+          [
+            25914,
+            "andil #255,%d4"
+          ],
+          [
+            25920,
+            "moveb %d5,%a3@(0,%d4:l)"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 26572,
+        "symbol": "make_null_move",
+        "program": [
+          [
+            26572,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 27466,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            27466,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 29024,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            29024,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 29058,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            29058,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 29092,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            29092,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 29126,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            29126,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 29714,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            29714,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 29742,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            29742,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 29770,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            29770,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 29798,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            29798,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 30406,
+        "symbol": "movegen_legal",
+        "program": [
+          [
+            30388,
+            "moveb %a2@(436),%d1"
+          ],
+          [
+            30392,
+            "moveb %d1,%d0"
+          ],
+          [
+            30394,
+            "eorib #1,%d0"
+          ],
+          [
+            30398,
+            "andil #255,%d0"
+          ],
+          [
+            30404,
+            "movel %d0,%sp@-"
+          ],
+          [
+            30406,
+            "andil #255,%d1"
+          ],
+          [
+            30412,
+            "moveq #16,%d0"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 4,
+        "early": 0,
+        "replacement": []
+      },
+      {
+        "pc": 33864,
+        "symbol": "board_init_tables",
+        "program": [
+          [
+            33864,
+            "andil #65535,%d7"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d7",
+          "clrw %d7",
+          "swap %d7"
+        ]
+      },
+      {
+        "pc": 33888,
+        "symbol": "board_init_tables",
+        "program": [
+          [
+            33888,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 35144,
+        "symbol": "eval_position_eg_c",
+        "program": [
+          [
+            35144,
+            "andil #65535,%d3"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d3",
+          "clrw %d3",
+          "swap %d3"
+        ]
+      },
+      {
+        "pc": 39036,
+        "symbol": "q_entry",
+        "program": [
+          [
+            39036,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 40514,
+        "symbol": "q_entry",
+        "program": [
+          [
+            40510,
+            "movew %sp@(42),%d0"
+          ],
+          [
+            40514,
+            "andil #119,%d0"
+          ]
+        ],
+        "cut": 1,
+        "clocks": 12,
+        "early": 0,
+        "replacement": [
+          "andiw #119,%d0"
+        ]
+      },
+      {
+        "pc": 42390,
+        "symbol": "ab_entry",
+        "program": [
+          [
+            42386,
+            "movew %fp@(-422),%d1"
+          ],
+          [
+            42390,
+            "andil #119,%d1"
+          ]
+        ],
+        "cut": 1,
+        "clocks": 12,
+        "early": 0,
+        "replacement": [
+          "andiw #119,%d1"
+        ]
+      },
+      {
+        "pc": 42416,
+        "symbol": "ab_entry",
+        "program": [
+          [
+            42400,
+            "andil #255,%d1"
+          ],
+          [
+            42406,
+            "lsll #6,%d0"
+          ],
+          [
+            42408,
+            "addl %d1,%d0"
+          ],
+          [
+            42410,
+            "movew %fp@(-422),%d1"
+          ],
+          [
+            42414,
+            "lsrw #8,%d1"
+          ],
+          [
+            42416,
+            "andil #119,%d1"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 8,
+        "early": null,
+        "replacement": [
+          "andiw #119,%d1"
+        ]
+      },
+      {
+        "pc": 43098,
+        "symbol": "ab_entry",
+        "program": [
+          [
+            43094,
+            "moveb %a2@(7),%d0"
+          ],
+          [
+            43098,
+            "andil #3,%d0"
+          ],
+          [
+            43104,
+            "subql #1,%d0"
+          ]
+        ],
+        "cut": 1,
+        "clocks": 12,
+        "early": 0,
+        "replacement": [
+          "andib #3,%d0"
+        ]
+      },
+      {
+        "pc": 43738,
+        "symbol": "ab_entry",
+        "program": [
+          [
+            43724,
+            "andil #255,%d1"
+          ],
+          [
+            43730,
+            "movel %d1,%fp@(-456)"
+          ],
+          [
+            43734,
+            "movew %d7,%d1"
+          ],
+          [
+            43736,
+            "lsrw #8,%d1"
+          ],
+          [
+            43738,
+            "andil #119,%d1"
+          ]
+        ],
+        "cut": 4,
+        "clocks": 8,
+        "early": null,
+        "replacement": [
+          "andiw #119,%d1"
+        ]
+      },
+      {
+        "pc": 46810,
+        "symbol": "ab_entry",
+        "program": [
+          [
+            46810,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 49876,
+        "symbol": "ab_entry",
+        "program": [
+          [
+            49876,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 50800,
+        "symbol": "ab_entry",
+        "program": [
+          [
+            50800,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      }
+    ],
+    "cpu_ns": 1411436154,
+    "rss_kib": 54580,
+    "metadata": [
+      [
+        19180,
+        "corr_rescan",
+        1,
+        "bles 4b60 <check_time_slow+0x68>"
+      ],
+      [
+        19188,
+        "corr_rescan",
+        9,
+        "bsrs 4b64 <check_time_slow+0x6c>"
+      ],
+      [
+        22912,
+        "order_quiets",
+        3,
+        "bcss 59f4 <init_lmr_table.part.0+0x68>"
+      ],
+      [
+        26216,
+        "make_move_castle",
+        3,
+        "bcss 66c9 <book_move_legal+0x29>"
+      ],
+      [
+        26218,
+        "make_move_castle",
+        5,
+        "blts 66db <book_move_legal+0x3b>"
+      ],
+      [
+        26224,
+        "make_move_castle",
+        11,
+        "bsrs 66e5 <book_move_legal+0x45>"
+      ],
+      [
+        26822,
+        "is_repetition_or_fifty",
+        11,
+        "bles 6936 <move_to_str+0x62>"
+      ],
+      [
+        26828,
+        "is_repetition_or_fifty",
+        17,
+        "bnes 6937 <move_to_str+0x63>"
+      ],
+      [
+        26830,
+        "is_repetition_or_fifty",
+        19,
+        "bnes 6944 <move_to_str+0x70>"
+      ],
+      [
+        28644,
+        "move_from_str",
+        3,
+        "bcss 7045 <movegen_quiet+0x55>"
+      ],
+      [
+        28646,
+        "move_from_str",
+        5,
+        "bnes 705a <movegen_quiet+0x6a>"
+      ],
+      [
+        28648,
+        "move_from_str",
+        7,
+        "bles 7057 <movegen_quiet+0x67>"
+      ],
+      [
+        30286,
+        "movegen_quiet",
+        3,
+        "bcss 76b7 <movegen_legal+0x5d>"
+      ],
+      [
+        30288,
+        "movegen_quiet",
+        5,
+        "bcss 76c0 <movegen_legal+0x66>"
+      ],
+      [
+        31738,
+        "nnue_refresh_slot",
+        3,
+        "bcss 7c5b <nnue_sync_slow+0x51>"
+      ],
+      [
+        31742,
+        "nnue_refresh_slot",
+        7,
+        "bnes 7c72 <nnue_sync_slow+0x68>"
+      ],
+      [
+        31744,
+        "nnue_refresh_slot",
+        9,
+        "bcss 7c75 <nnue_sync_slow+0x6b>"
+      ],
+      [
+        31746,
+        "nnue_refresh_slot",
+        11,
+        "bvcs 7c63 <nnue_sync_slow+0x59>"
+      ],
+      [
+        31750,
+        "nnue_refresh_slot",
+        15,
+        "bles 7c7c <nnue_sync_slow+0x72>"
+      ],
+      [
+        32328,
+        "nnue_eval_board",
+        3,
+        "bcss 7ea9 <init_edges+0x53>"
+      ],
+      [
+        32330,
+        "nnue_eval_board",
+        5,
+        "bcss 7ec2 <init_edges+0x6c>"
+      ],
+      [
+        32332,
+        "nnue_eval_board",
+        7,
+        "bsrs 7eba <init_edges+0x64>"
+      ],
+      [
+        32336,
+        "nnue_eval_board",
+        11,
+        "bles 7eb3 <init_edges+0x5d>"
+      ],
+      [
+        35334,
+        "eval_position_eg_c",
+        3,
+        "bges 8a67 <eval_position_lazy+0x4f>"
+      ],
+      [
+        35342,
+        "eval_position_eg_c",
+        11,
+        "bles 8a7e <eval_position_lazy+0x66>"
+      ],
+      [
+        35346,
+        "eval_position_eg_c",
+        15,
+        "beqs 8a73 <eval_position_lazy+0x5b>"
+      ],
+      [
+        35678,
+        "tt_init_buf",
+        3,
+        "bvss 8bce <tt_init+0x66>"
+      ],
+      [
+        35680,
+        "tt_init_buf",
+        5,
+        "bvss 8bd6 <tt_init+0x6e>"
+      ],
+      [
+        35892,
+        "tt_init",
+        3,
+        "bvss 8ca4 <tt_clear+0x2c>"
+      ],
+      [
+        35894,
+        "tt_init",
+        5,
+        "bvss 8cac <tt_new_age+0x2>"
+      ],
+      [
+        51692,
+        "ab_entry",
+        1,
+        "bhis ca4d <search_go+0x57>"
+      ],
+      [
+        51694,
+        "ab_entry",
+        3,
+        "bcss ca5e <search_go+0x68>"
+      ]
+    ],
+    "control": {
+      "player": "W112_s2-loop",
+      "arm": "pass-control",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "mac_flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "application": "2c5d671c881c11c0f0325c47d84dfe5c612d14414d024d32cd3eba5e5a1d59b2",
+      "disk": "5589f91d7e29a1331f24ec9a937966bc45a7032dec9acd36071ad36ae6002cdc",
+      "free": 1536,
+      "bytes": 155526,
+      "patch": "f53ef81df5d256bf22da0d697b5d97295c7f379b8ab0fb4b2c890f385ab3a8c9",
+      "uci": "2f786c7c4926947c636e7e858709a279c92ca3b8a9df0b9b9d347add71312951"
+    },
+    "panel": {
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "masks",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "b1604c858f1d47ebc9502020b4c462dc500718c002d66755bdd73e661bba43f8",
+        "disk": "d1417bf5b49eca107547b5c5812c5ebe84a0b24a191c3b71ecc4814661b30692",
+        "free": 1536,
+        "bytes": 155462,
+        "patch": "fabbe66939b659e69255f39c3063b05a3b1428bd2cbd5587c80fe87f89a47b2d",
+        "uci": "2f786c7c4926947c636e7e858709a279c92ca3b8a9df0b9b9d347add71312951"
+      },
+      "inputs": {
+        "ordinary": [
+          102400,
+          "e3221eef6fa245eb9802b7485a2afed079563812883503ca50037ed51658e336"
+        ],
+        "late": [
+          102400,
+          "869e5fb196381bb3bde842f15130f30382678a9e8a32f3f1a71b30a4959488aa"
+        ],
+        "second": [
+          65536,
+          "fffe4c065f25341bcfea519170785a9867f4138048662a35c0ca0f05a0a797a8"
+        ]
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "2e2774c65f0b6a6d97425b6161ca81af2c14a8b83db8225b3f3210ad0595a271",
+          "ticks": 52936,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "e2812483083e6a0f247e53d1c91d5951a3146cbc88fc0392dea98bb3df0e9aad",
+          "ticks": 77888,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "bedd4329ce1902f4acefeb8302250500460010347c202c8a14c41f9a45b50f03",
+          "ticks": 56550,
+          "nodes": 393216
+        }
+      },
+      "host": "1274e91e38867199303a9bbb3dfab237c059853f3cee6bc03286ec7bfa3bbf09",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "s3": "6a0c7d9e8fb647e82f3ac72d27248314bdc13834a645a34a9b3fab8631824afb",
+      "gcc": "14.2.1",
+      "retro68": "sha256:4209fcd19d391ea8b5323f8e74453ec4e12f8e1c1b496070e77b009c43e70096",
+      "ticks": 187374
+    }
+  },
+  "W64_s2-unroll": {
+    "rings": {
+      "0": {
+        "sites": 431,
+        "improved": 87,
+        "static_clocks": 348
+      },
+      "1": {
+        "sites": 431,
+        "improved": 91,
+        "static_clocks": 364
+      },
+      "2": {
+        "sites": 431,
+        "improved": 95,
+        "static_clocks": 428
+      },
+      "4": {
+        "sites": 431,
+        "improved": 103,
+        "static_clocks": 532
+      },
+      "8": {
+        "sites": 431,
+        "improved": 121,
+        "static_clocks": 724
+      }
+    },
+    "stats": {
+      "compared": 108184,
+      "early": 8022
+    },
+    "recipe": {
+      "engine": {
+        "input": "067f1a31eec46bdf8033eda00c7dcdb23b079ec23a093f2522a0f2f9e12a7a89",
+        "applied": [
+          {
+            "pc": 26200,
+            "line": 62,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 30444,
+            "line": 1596,
+            "code": []
+          },
+          {
+            "pc": 30468,
+            "line": 1603,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 30544,
+            "line": 1629,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 30614,
+            "line": 1655,
+            "code": []
+          },
+          {
+            "pc": 30638,
+            "line": 1662,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 30716,
+            "line": 1689,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 30884,
+            "line": 1747,
+            "code": []
+          },
+          {
+            "pc": 30908,
+            "line": 1754,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 30984,
+            "line": 1780,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 31058,
+            "line": 1807,
+            "code": []
+          },
+          {
+            "pc": 31082,
+            "line": 1814,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 31160,
+            "line": 1841,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 31318,
+            "line": 1895,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 31528,
+            "line": 1972,
+            "code": []
+          },
+          {
+            "pc": 31558,
+            "line": 1981,
+            "code": [
+              "swap %d4",
+              "clr.w %d4",
+              "swap %d4"
+            ]
+          },
+          {
+            "pc": 31576,
+            "line": 1987,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 31690,
+            "line": 2033,
+            "code": [
+              "swap %d6",
+              "clr.w %d6",
+              "swap %d6"
+            ]
+          },
+          {
+            "pc": 31846,
+            "line": 2085,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 31976,
+            "line": 2131,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 32302,
+            "line": 2242,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 34002,
+            "line": 2810,
+            "code": [
+              "andi.b #1,%d2"
+            ]
+          },
+          {
+            "pc": 34274,
+            "line": 2914,
+            "code": [
+              "andi.b #64,%d0"
+            ],
+            "insert": [
+              2913,
+              "moveq #0,%d0"
+            ]
+          },
+          {
+            "pc": 35460,
+            "line": 3397,
+            "code": [
+              "andi.b #1,%d1"
+            ]
+          },
+          {
+            "pc": 35542,
+            "line": 3428,
+            "code": [
+              "andi.b #1,%d1"
+            ]
+          },
+          {
+            "pc": 35876,
+            "line": 3555,
+            "code": [
+              "andi.b #1,%d3"
+            ]
+          },
+          {
+            "pc": 36050,
+            "line": 3619,
+            "code": [
+              "andi.b #1,%d2"
+            ]
+          },
+          {
+            "pc": 36144,
+            "line": 3654,
+            "code": [
+              "andi.b #1,%d3"
+            ]
+          },
+          {
+            "pc": 36392,
+            "line": 3739,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 40374,
+            "line": 5042,
+            "code": [
+              "swap %d4",
+              "clr.w %d4",
+              "swap %d4"
+            ]
+          },
+          {
+            "pc": 40476,
+            "line": 5075,
+            "code": [
+              "swap %d4",
+              "clr.w %d4",
+              "swap %d4"
+            ]
+          },
+          {
+            "pc": 40546,
+            "line": 5097,
+            "code": [
+              "swap %d4",
+              "clr.w %d4",
+              "swap %d4"
+            ]
+          },
+          {
+            "pc": 40680,
+            "line": 5139,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 40708,
+            "line": 5148,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 40726,
+            "line": 5153,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 40750,
+            "line": 5160,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 40846,
+            "line": 5193,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 40866,
+            "line": 5199,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 40886,
+            "line": 5205,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 40906,
+            "line": 5211,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 41012,
+            "line": 5241,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 41214,
+            "line": 5311,
+            "code": []
+          },
+          {
+            "pc": 41314,
+            "line": 5349,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 41586,
+            "line": 5453,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 41652,
+            "line": 5480,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 41962,
+            "line": 5596,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 44594,
+            "line": 6541,
+            "code": []
+          },
+          {
+            "pc": 45098,
+            "line": 6694,
+            "code": []
+          },
+          {
+            "pc": 46500,
+            "line": 7169,
+            "code": [],
+            "insert": [
+              7164,
+              "moveq #0,%d0"
+            ]
+          },
+          {
+            "pc": 46708,
+            "line": 7248,
+            "code": []
+          },
+          {
+            "pc": 47268,
+            "line": 7436,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 48106,
+            "line": 7749,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 48140,
+            "line": 7761,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 48174,
+            "line": 7773,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 48208,
+            "line": 7785,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 48906,
+            "line": 8030,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 48938,
+            "line": 8040,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 48970,
+            "line": 8050,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 49000,
+            "line": 8060,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 49088,
+            "line": 8088,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 49228,
+            "line": 8141,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 49294,
+            "line": 8161,
+            "code": [
+              "swap %d3",
+              "clr.w %d3",
+              "swap %d3"
+            ]
+          },
+          {
+            "pc": 49524,
+            "line": 8239,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 49560,
+            "line": 8250,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 49596,
+            "line": 8261,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 49632,
+            "line": 8272,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 51068,
+            "line": 8771,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 51102,
+            "line": 8782,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 51136,
+            "line": 8793,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 51170,
+            "line": 8804,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 51758,
+            "line": 9020,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 51786,
+            "line": 9030,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 51814,
+            "line": 9040,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 51842,
+            "line": 9050,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 52450,
+            "line": 9249,
+            "code": [],
+            "insert": [
+              9244,
+              "moveq #0,%d1"
+            ]
+          },
+          {
+            "pc": 52656,
+            "line": 9334,
+            "code": [],
+            "insert": [
+              9329,
+              "moveq #0,%d0"
+            ]
+          },
+          {
+            "pc": 53226,
+            "line": 9551,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 53274,
+            "line": 9564,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 53360,
+            "line": 9590,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 53474,
+            "line": 9627,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 53522,
+            "line": 9640,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 53576,
+            "line": 9655,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 53762,
+            "line": 9712,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 53804,
+            "line": 9725,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 53870,
+            "line": 9745,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 53896,
+            "line": 9752,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 54000,
+            "line": 9787,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 54042,
+            "line": 9800,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 54094,
+            "line": 9815,
+            "code": [
+              "swap %d2",
+              "clr.w %d2",
+              "swap %d2"
+            ]
+          },
+          {
+            "pc": 54344,
+            "line": 9891,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 54522,
+            "line": 9949,
+            "code": [
+              "andi.w #255,%d5"
+            ]
+          },
+          {
+            "pc": 54818,
+            "line": 10047,
+            "code": [
+              "swap %d6",
+              "clr.w %d6",
+              "swap %d6"
+            ]
+          },
+          {
+            "pc": 54870,
+            "line": 10062,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 54990,
+            "line": 10099,
+            "code": [
+              "swap %d6",
+              "clr.w %d6",
+              "swap %d6"
+            ]
+          },
+          {
+            "pc": 55042,
+            "line": 10114,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 55080,
+            "line": 10125,
+            "code": [
+              "swap %d6",
+              "clr.w %d6",
+              "swap %d6"
+            ]
+          },
+          {
+            "pc": 55168,
+            "line": 10156,
+            "code": [
+              "swap %d6",
+              "clr.w %d6",
+              "swap %d6"
+            ]
+          },
+          {
+            "pc": 55192,
+            "line": 10162,
+            "code": [
+              "swap %d7",
+              "clr.w %d7",
+              "swap %d7"
+            ]
+          },
+          {
+            "pc": 56020,
+            "line": 10441,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 56318,
+            "line": 10532,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 56452,
+            "line": 10576,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 56962,
+            "line": 10762,
+            "code": [
+              "swap %d3",
+              "clr.w %d3",
+              "swap %d3"
+            ]
+          },
+          {
+            "pc": 58800,
+            "line": 11462,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 62192,
+            "line": 12676,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 63668,
+            "line": 13154,
+            "code": [
+              "andi.w #119,%d0"
+            ],
+            "insert": [
+              13153,
+              "moveq #0,%d0"
+            ]
+          },
+          {
+            "pc": 65544,
+            "line": 13758,
+            "code": [
+              "andi.w #119,%d1"
+            ],
+            "insert": [
+              13757,
+              "moveq #0,%d1"
+            ]
+          },
+          {
+            "pc": 65570,
+            "line": 13765,
+            "code": [
+              "andi.w #119,%d1"
+            ]
+          },
+          {
+            "pc": 66254,
+            "line": 13974,
+            "code": [
+              "andi.b #3,%d0"
+            ],
+            "insert": [
+              13973,
+              "moveq #0,%d0"
+            ]
+          },
+          {
+            "pc": 66894,
+            "line": 14169,
+            "code": [
+              "andi.w #119,%d1"
+            ]
+          },
+          {
+            "pc": 69968,
+            "line": 15165,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 73036,
+            "line": 16165,
+            "code": [
+              "swap %d1",
+              "clr.w %d1",
+              "swap %d1"
+            ]
+          },
+          {
+            "pc": 73960,
+            "line": 16454,
+            "code": [
+              "swap %d0",
+              "clr.w %d0",
+              "swap %d0"
+            ]
+          },
+          {
+            "pc": 75338,
+            "line": 16890,
+            "code": [],
+            "insert": [
+              16885,
+              "moveq #0,%d0"
+            ]
+          },
+          {
+            "pc": 76182,
+            "line": 17163,
+            "code": [],
+            "insert": [
+              17158,
+              "moveq #0,%d0"
+            ]
+          },
+          {
+            "pc": 76914,
+            "line": 17405,
+            "code": [],
+            "insert": [
+              17400,
+              "moveq #0,%d0"
+            ]
+          },
+          {
+            "pc": 78176,
+            "line": 17817,
+            "code": [],
+            "insert": [
+              17812,
+              "moveq #0,%d0"
+            ]
+          }
+        ]
+      },
+      "hot": {
+        "input": "dd1f43c776aa46986b57be219a6ce8a56264eba7e50c70f6712b5c74491eb9dd",
+        "applied": []
+      }
+    },
+    "proofs": [
+      {
+        "pc": 26200,
+        "symbol": "probe_kpk",
+        "program": [
+          [
+            26200,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 30444,
+        "symbol": "nnue_refresh_white",
+        "program": [
+          [
+            30436,
+            "moveq #0,%d1"
+          ],
+          [
+            30438,
+            "moveb %d0,%d1"
+          ],
+          [
+            30440,
+            "moveb %a0@(40,%d1:l),%d1"
+          ],
+          [
+            30444,
+            "andil #255,%d1"
+          ],
+          [
+            30450,
+            "addl %d1,%d1"
+          ]
+        ],
+        "cut": 3,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 30468,
+        "symbol": "nnue_refresh_white",
+        "program": [
+          [
+            30468,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 30544,
+        "symbol": "nnue_refresh_white",
+        "program": [
+          [
+            30544,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 30614,
+        "symbol": "nnue_refresh_white",
+        "program": [
+          [
+            30606,
+            "moveq #0,%d1"
+          ],
+          [
+            30608,
+            "moveb %d0,%d1"
+          ],
+          [
+            30610,
+            "moveb %a0@(40,%d1:l),%d1"
+          ],
+          [
+            30614,
+            "andil #255,%d1"
+          ],
+          [
+            30620,
+            "addl %d1,%d1"
+          ]
+        ],
+        "cut": 3,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 30638,
+        "symbol": "nnue_refresh_white",
+        "program": [
+          [
+            30638,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 30716,
+        "symbol": "nnue_refresh_white",
+        "program": [
+          [
+            30716,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 30884,
+        "symbol": "nnue_refresh_black",
+        "program": [
+          [
+            30872,
+            "moveq #0,%d0"
+          ],
+          [
+            30874,
+            "moveb %d1,%d0"
+          ],
+          [
+            30876,
+            "moveb %a0@(40,%d0:l),%d0"
+          ],
+          [
+            30880,
+            "eorib #8,%d0"
+          ],
+          [
+            30884,
+            "andil #255,%d0"
+          ],
+          [
+            30890,
+            "addl %d0,%d0"
+          ]
+        ],
+        "cut": 4,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 30908,
+        "symbol": "nnue_refresh_black",
+        "program": [
+          [
+            30908,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 30984,
+        "symbol": "nnue_refresh_black",
+        "program": [
+          [
+            30984,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 31058,
+        "symbol": "nnue_refresh_black",
+        "program": [
+          [
+            31046,
+            "moveq #0,%d0"
+          ],
+          [
+            31048,
+            "moveb %d1,%d0"
+          ],
+          [
+            31050,
+            "moveb %a0@(40,%d0:l),%d0"
+          ],
+          [
+            31054,
+            "eorib #8,%d0"
+          ],
+          [
+            31058,
+            "andil #255,%d0"
+          ],
+          [
+            31064,
+            "addl %d0,%d0"
+          ]
+        ],
+        "cut": 4,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 31082,
+        "symbol": "nnue_refresh_black",
+        "program": [
+          [
+            31082,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 31160,
+        "symbol": "nnue_refresh_black",
+        "program": [
+          [
+            31160,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 31318,
+        "symbol": "order_quiets",
+        "program": [
+          [
+            31318,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 31528,
+        "symbol": "order_quiets",
+        "program": [
+          [
+            31502,
+            "andil #119,%d1"
+          ],
+          [
+            31508,
+            "moveb %a2@(0,%d1:l),%d1"
+          ],
+          [
+            31512,
+            "moveal %sp@(44),%a3"
+          ],
+          [
+            31516,
+            "clrw %d4"
+          ],
+          [
+            31518,
+            "moveb %a3@(40,%d7:l),%d4"
+          ],
+          [
+            31522,
+            "movew %d1,%d2"
+          ],
+          [
+            31524,
+            "lslw #8,%d2"
+          ],
+          [
+            31526,
+            "orw %d4,%d2"
+          ],
+          [
+            31528,
+            "andil #255,%d1"
+          ],
+          [
+            31534,
+            "lsll #6,%d1"
+          ]
+        ],
+        "cut": 8,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 31558,
+        "symbol": "order_quiets",
+        "program": [
+          [
+            31558,
+            "andil #65535,%d4"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d4",
+          "clrw %d4",
+          "swap %d4"
+        ]
+      },
+      {
+        "pc": 31576,
+        "symbol": "order_quiets",
+        "program": [
+          [
+            31576,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 31690,
+        "symbol": "order_quiets",
+        "program": [
+          [
+            31690,
+            "andil #65535,%d6"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d6",
+          "clrw %d6",
+          "swap %d6"
+        ]
+      },
+      {
+        "pc": 31846,
+        "symbol": "order_quiets",
+        "program": [
+          [
+            31846,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 31976,
+        "symbol": "order_quiets",
+        "program": [
+          [
+            31976,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 32302,
+        "symbol": "is_pseudo_legal.part.0",
+        "program": [
+          [
+            32302,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 34002,
+        "symbol": "nnue_init.part.0",
+        "program": [
+          [
+            33988,
+            "andil #1,%d2"
+          ],
+          [
+            33994,
+            "movel %d2,%d5"
+          ],
+          [
+            33996,
+            "orl %d1,%d5"
+          ],
+          [
+            33998,
+            "moveb %d0,%d2"
+          ],
+          [
+            34000,
+            "lsrb #5,%d2"
+          ],
+          [
+            34002,
+            "andil #1,%d2"
+          ],
+          [
+            34008,
+            "addl %d2,%d2"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 8,
+        "early": null,
+        "replacement": [
+          "andib #1,%d2"
+        ]
+      },
+      {
+        "pc": 34274,
+        "symbol": "nnue_init.part.0",
+        "program": [
+          [
+            34270,
+            "moveb %fp@(1),%d0"
+          ],
+          [
+            34274,
+            "andil #64,%d0"
+          ],
+          [
+            34280,
+            "moveq #32,%d4"
+          ]
+        ],
+        "cut": 1,
+        "clocks": 12,
+        "early": 0,
+        "replacement": [
+          "andib #64,%d0"
+        ]
+      },
+      {
+        "pc": 35460,
+        "symbol": "nnue_init.part.0",
+        "program": [
+          [
+            35446,
+            "andil #1,%d1"
+          ],
+          [
+            35452,
+            "orl %d1,%d5"
+          ],
+          [
+            35454,
+            "addl %d5,%d5"
+          ],
+          [
+            35456,
+            "moveb %d0,%d1"
+          ],
+          [
+            35458,
+            "lsrb #4,%d1"
+          ],
+          [
+            35460,
+            "andil #1,%d1"
+          ],
+          [
+            35466,
+            "orl %d1,%d5"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 8,
+        "early": null,
+        "replacement": [
+          "andib #1,%d1"
+        ]
+      },
+      {
+        "pc": 35542,
+        "symbol": "nnue_init.part.0",
+        "program": [
+          [
+            35530,
+            "andil #1,%d1"
+          ],
+          [
+            35536,
+            "orl %d1,%d2"
+          ],
+          [
+            35538,
+            "moveb %d0,%d1"
+          ],
+          [
+            35540,
+            "lsrb #5,%d1"
+          ],
+          [
+            35542,
+            "andil #1,%d1"
+          ],
+          [
+            35548,
+            "addl %d1,%d1"
+          ]
+        ],
+        "cut": 4,
+        "clocks": 8,
+        "early": null,
+        "replacement": [
+          "andib #1,%d1"
+        ]
+      },
+      {
+        "pc": 35876,
+        "symbol": "nnue_init.part.0",
+        "program": [
+          [
+            35862,
+            "andil #1,%d3"
+          ],
+          [
+            35868,
+            "orl %d3,%d1"
+          ],
+          [
+            35870,
+            "addl %d1,%d1"
+          ],
+          [
+            35872,
+            "moveb %d0,%d3"
+          ],
+          [
+            35874,
+            "lsrb #4,%d3"
+          ],
+          [
+            35876,
+            "andil #1,%d3"
+          ],
+          [
+            35882,
+            "orl %d3,%d1"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 8,
+        "early": null,
+        "replacement": [
+          "andib #1,%d3"
+        ]
+      },
+      {
+        "pc": 36050,
+        "symbol": "nnue_init.part.0",
+        "program": [
+          [
+            36036,
+            "andil #1,%d2"
+          ],
+          [
+            36042,
+            "orl %d2,%d1"
+          ],
+          [
+            36044,
+            "addl %d1,%d1"
+          ],
+          [
+            36046,
+            "moveb %d0,%d2"
+          ],
+          [
+            36048,
+            "lsrb #5,%d2"
+          ],
+          [
+            36050,
+            "andil #1,%d2"
+          ],
+          [
+            36056,
+            "movel %d2,%d5"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 8,
+        "early": null,
+        "replacement": [
+          "andib #1,%d2"
+        ]
+      },
+      {
+        "pc": 36144,
+        "symbol": "nnue_init.part.0",
+        "program": [
+          [
+            36130,
+            "andil #1,%d3"
+          ],
+          [
+            36136,
+            "orl %d3,%d1"
+          ],
+          [
+            36138,
+            "addl %d1,%d1"
+          ],
+          [
+            36140,
+            "moveb %d0,%d3"
+          ],
+          [
+            36142,
+            "lsrb #5,%d3"
+          ],
+          [
+            36144,
+            "andil #1,%d3"
+          ],
+          [
+            36150,
+            "orl %d3,%d1"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 8,
+        "early": null,
+        "replacement": [
+          "andib #1,%d3"
+        ]
+      },
+      {
+        "pc": 36392,
+        "symbol": "nnue_init.part.0",
+        "program": [
+          [
+            36392,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 40374,
+        "symbol": "board_init_tables.part.0",
+        "program": [
+          [
+            40374,
+            "andil #65535,%d4"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d4",
+          "clrw %d4",
+          "swap %d4"
+        ]
+      },
+      {
+        "pc": 40476,
+        "symbol": "board_init_tables.part.0",
+        "program": [
+          [
+            40476,
+            "andil #65535,%d4"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d4",
+          "clrw %d4",
+          "swap %d4"
+        ]
+      },
+      {
+        "pc": 40546,
+        "symbol": "board_init_tables.part.0",
+        "program": [
+          [
+            40546,
+            "andil #65535,%d4"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d4",
+          "clrw %d4",
+          "swap %d4"
+        ]
+      },
+      {
+        "pc": 40680,
+        "symbol": "board_init_tables.part.0",
+        "program": [
+          [
+            40680,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 40708,
+        "symbol": "board_init_tables.part.0",
+        "program": [
+          [
+            40708,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 40726,
+        "symbol": "board_init_tables.part.0",
+        "program": [
+          [
+            40726,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 40750,
+        "symbol": "board_init_tables.part.0",
+        "program": [
+          [
+            40750,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 40846,
+        "symbol": "board_init_tables.part.0",
+        "program": [
+          [
+            40846,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 40866,
+        "symbol": "board_init_tables.part.0",
+        "program": [
+          [
+            40866,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 40886,
+        "symbol": "board_init_tables.part.0",
+        "program": [
+          [
+            40886,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 40906,
+        "symbol": "board_init_tables.part.0",
+        "program": [
+          [
+            40906,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 41012,
+        "symbol": "learn_quiets",
+        "program": [
+          [
+            41012,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 41214,
+        "symbol": "learn_quiets",
+        "program": [
+          [
+            41204,
+            "andil #119,%d4"
+          ],
+          [
+            41210,
+            "moveb %a2@(0,%d4:l),%d4"
+          ],
+          [
+            41214,
+            "andil #255,%d4"
+          ],
+          [
+            41220,
+            "andil #119,%d2"
+          ]
+        ],
+        "cut": 2,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 41314,
+        "symbol": "learn_quiets",
+        "program": [
+          [
+            41314,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 41586,
+        "symbol": "learn_quiets",
+        "program": [
+          [
+            41586,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 41652,
+        "symbol": "learn_quiets",
+        "program": [
+          [
+            41652,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 41962,
+        "symbol": "learn_quiets",
+        "program": [
+          [
+            41962,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 44594,
+        "symbol": "board_to_fen",
+        "program": [
+          [
+            44580,
+            "moveq #0,%d2"
+          ],
+          [
+            44582,
+            "moveb %d0,%d2"
+          ],
+          [
+            44584,
+            "moveb %a2@(40,%d2:l),%d3"
+          ],
+          [
+            44588,
+            "moveb %d0,%d2"
+          ],
+          [
+            44590,
+            "orib #1,%d2"
+          ],
+          [
+            44594,
+            "andil #255,%d2"
+          ],
+          [
+            44600,
+            "tstb %d3"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 45098,
+        "symbol": "board_to_fen",
+        "program": [
+          [
+            45082,
+            "andil #255,%d2"
+          ],
+          [
+            45088,
+            "moveb %a4@(0,%d2:l),%a1@+"
+          ],
+          [
+            45092,
+            "moveb %d0,%d2"
+          ],
+          [
+            45094,
+            "orib #4,%d2"
+          ],
+          [
+            45098,
+            "andil #255,%d2"
+          ],
+          [
+            45104,
+            "moveb %a2@(40,%d2:l),%d2"
+          ]
+        ],
+        "cut": 4,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 46500,
+        "symbol": "in_check",
+        "program": [
+          [
+            46482,
+            "moveb %sp@(8),%d0"
+          ],
+          [
+            46486,
+            "moveb %d0,%d1"
+          ],
+          [
+            46488,
+            "eorib #1,%d1"
+          ],
+          [
+            46492,
+            "andil #255,%d1"
+          ],
+          [
+            46498,
+            "movel %d1,%sp@-"
+          ],
+          [
+            46500,
+            "andil #255,%d0"
+          ],
+          [
+            46506,
+            "moveq #16,%d1"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 4,
+        "early": 0,
+        "replacement": []
+      },
+      {
+        "pc": 46708,
+        "symbol": "make_move_promo",
+        "program": [
+          [
+            46690,
+            "andil #255,%d4"
+          ],
+          [
+            46696,
+            "moveb %a4@(0,%d4:l),%d4"
+          ],
+          [
+            46700,
+            "moveq #0,%d7"
+          ],
+          [
+            46702,
+            "moveb %d5,%d7"
+          ],
+          [
+            46704,
+            "moveb %d4,%a4@(0,%d7:l)"
+          ],
+          [
+            46708,
+            "andil #255,%d4"
+          ],
+          [
+            46714,
+            "moveb %d5,%a3@(0,%d4:l)"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 0,
+        "early": null,
+        "replacement": []
+      },
+      {
+        "pc": 47268,
+        "symbol": "make_null_move",
+        "program": [
+          [
+            47268,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 48106,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            48106,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 48140,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            48140,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 48174,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            48174,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 48208,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            48208,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 48906,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            48906,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 48938,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            48938,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 48970,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            48970,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 49000,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            49000,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 49088,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            49088,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 49228,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            49228,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 49294,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            49294,
+            "andil #65535,%d3"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d3",
+          "clrw %d3",
+          "swap %d3"
+        ]
+      },
+      {
+        "pc": 49524,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            49524,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 49560,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            49560,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 49596,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            49596,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 49632,
+        "symbol": "movegen_all",
+        "program": [
+          [
+            49632,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 51068,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            51068,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 51102,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            51102,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 51136,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            51136,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 51170,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            51170,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 51758,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            51758,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 51786,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            51786,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 51814,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            51814,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 51842,
+        "symbol": "movegen_quiet",
+        "program": [
+          [
+            51842,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 52450,
+        "symbol": "movegen_legal",
+        "program": [
+          [
+            52432,
+            "moveb %a2@(436),%d1"
+          ],
+          [
+            52436,
+            "moveb %d1,%d0"
+          ],
+          [
+            52438,
+            "eorib #1,%d0"
+          ],
+          [
+            52442,
+            "andil #255,%d0"
+          ],
+          [
+            52448,
+            "movel %d0,%sp@-"
+          ],
+          [
+            52450,
+            "andil #255,%d1"
+          ],
+          [
+            52456,
+            "moveq #16,%d0"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 4,
+        "early": 0,
+        "replacement": []
+      },
+      {
+        "pc": 52656,
+        "symbol": "perft",
+        "program": [
+          [
+            52638,
+            "moveb %fp@(436),%d0"
+          ],
+          [
+            52642,
+            "moveb %d0,%d1"
+          ],
+          [
+            52644,
+            "eorib #1,%d1"
+          ],
+          [
+            52648,
+            "andil #255,%d1"
+          ],
+          [
+            52654,
+            "movel %d1,%sp@-"
+          ],
+          [
+            52656,
+            "andil #255,%d0"
+          ],
+          [
+            52662,
+            "moveq #16,%d1"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 4,
+        "early": 0,
+        "replacement": []
+      },
+      {
+        "pc": 53226,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            53226,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 53274,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            53274,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 53360,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            53360,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 53474,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            53474,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 53522,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            53522,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 53576,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            53576,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 53762,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            53762,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 53804,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            53804,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 53870,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            53870,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 53896,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            53896,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 54000,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            54000,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 54042,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            54042,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 54094,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            54094,
+            "andil #65535,%d2"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d2",
+          "clrw %d2",
+          "swap %d2"
+        ]
+      },
+      {
+        "pc": 54344,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            54344,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 54522,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            54508,
+            "moveq #0,%d5"
+          ],
+          [
+            54510,
+            "movew %a0@(0,%d3:l),%d5"
+          ],
+          [
+            54514,
+            "moveal %d5,%a2"
+          ],
+          [
+            54516,
+            "moveb %a1@(8),%d5"
+          ],
+          [
+            54520,
+            "eorb %d2,%d5"
+          ],
+          [
+            54522,
+            "andil #255,%d5"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 8,
+        "early": null,
+        "replacement": [
+          "andiw #255,%d5"
+        ]
+      },
+      {
+        "pc": 54818,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            54818,
+            "andil #65535,%d6"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d6",
+          "clrw %d6",
+          "swap %d6"
+        ]
+      },
+      {
+        "pc": 54870,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            54870,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 54990,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            54990,
+            "andil #65535,%d6"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d6",
+          "clrw %d6",
+          "swap %d6"
+        ]
+      },
+      {
+        "pc": 55042,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            55042,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 55080,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            55080,
+            "andil #65535,%d6"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d6",
+          "clrw %d6",
+          "swap %d6"
+        ]
+      },
+      {
+        "pc": 55168,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            55168,
+            "andil #65535,%d6"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d6",
+          "clrw %d6",
+          "swap %d6"
+        ]
+      },
+      {
+        "pc": 55192,
+        "symbol": "nnue_sync_slow",
+        "program": [
+          [
+            55192,
+            "andil #65535,%d7"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d7",
+          "clrw %d7",
+          "swap %d7"
+        ]
+      },
+      {
+        "pc": 56020,
+        "symbol": "init_edges",
+        "program": [
+          [
+            56020,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 56318,
+        "symbol": "init_edges",
+        "program": [
+          [
+            56318,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 56452,
+        "symbol": "init_edges",
+        "program": [
+          [
+            56452,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 56962,
+        "symbol": "eval_position_eg_c",
+        "program": [
+          [
+            56962,
+            "andil #65535,%d3"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d3",
+          "clrw %d3",
+          "swap %d3"
+        ]
+      },
+      {
+        "pc": 58800,
+        "symbol": "book_probe_mode",
+        "program": [
+          [
+            58800,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 62192,
+        "symbol": "q_entry",
+        "program": [
+          [
+            62192,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 63668,
+        "symbol": "q_entry",
+        "program": [
+          [
+            63664,
+            "movew %sp@(42),%d0"
+          ],
+          [
+            63668,
+            "andil #119,%d0"
+          ]
+        ],
+        "cut": 1,
+        "clocks": 12,
+        "early": 0,
+        "replacement": [
+          "andiw #119,%d0"
+        ]
+      },
+      {
+        "pc": 65544,
+        "symbol": "ab_entry",
+        "program": [
+          [
+            65540,
+            "movew %fp@(-422),%d1"
+          ],
+          [
+            65544,
+            "andil #119,%d1"
+          ]
+        ],
+        "cut": 1,
+        "clocks": 12,
+        "early": 0,
+        "replacement": [
+          "andiw #119,%d1"
+        ]
+      },
+      {
+        "pc": 65570,
+        "symbol": "ab_entry",
+        "program": [
+          [
+            65554,
+            "andil #255,%d1"
+          ],
+          [
+            65560,
+            "lsll #6,%d0"
+          ],
+          [
+            65562,
+            "addl %d1,%d0"
+          ],
+          [
+            65564,
+            "movew %fp@(-422),%d1"
+          ],
+          [
+            65568,
+            "lsrw #8,%d1"
+          ],
+          [
+            65570,
+            "andil #119,%d1"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 8,
+        "early": null,
+        "replacement": [
+          "andiw #119,%d1"
+        ]
+      },
+      {
+        "pc": 66254,
+        "symbol": "ab_entry",
+        "program": [
+          [
+            66250,
+            "moveb %a2@(7),%d0"
+          ],
+          [
+            66254,
+            "andil #3,%d0"
+          ],
+          [
+            66260,
+            "subql #1,%d0"
+          ]
+        ],
+        "cut": 1,
+        "clocks": 12,
+        "early": 0,
+        "replacement": [
+          "andib #3,%d0"
+        ]
+      },
+      {
+        "pc": 66894,
+        "symbol": "ab_entry",
+        "program": [
+          [
+            66880,
+            "andil #255,%d1"
+          ],
+          [
+            66886,
+            "movel %d1,%fp@(-456)"
+          ],
+          [
+            66890,
+            "movew %d7,%d1"
+          ],
+          [
+            66892,
+            "lsrw #8,%d1"
+          ],
+          [
+            66894,
+            "andil #119,%d1"
+          ]
+        ],
+        "cut": 4,
+        "clocks": 8,
+        "early": null,
+        "replacement": [
+          "andiw #119,%d1"
+        ]
+      },
+      {
+        "pc": 69968,
+        "symbol": "ab_entry",
+        "program": [
+          [
+            69968,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 73036,
+        "symbol": "ab_entry",
+        "program": [
+          [
+            73036,
+            "andil #65535,%d1"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d1",
+          "clrw %d1",
+          "swap %d1"
+        ]
+      },
+      {
+        "pc": 73960,
+        "symbol": "ab_entry",
+        "program": [
+          [
+            73960,
+            "andil #65535,%d0"
+          ]
+        ],
+        "cut": 0,
+        "clocks": 12,
+        "early": null,
+        "replacement": [
+          "swap %d0",
+          "clrw %d0",
+          "swap %d0"
+        ]
+      },
+      {
+        "pc": 75338,
+        "symbol": "search_go",
+        "program": [
+          [
+            75320,
+            "moveb %a1@(436),%d0"
+          ],
+          [
+            75324,
+            "moveb %d0,%d1"
+          ],
+          [
+            75326,
+            "eorib #1,%d1"
+          ],
+          [
+            75330,
+            "andil #255,%d1"
+          ],
+          [
+            75336,
+            "movel %d1,%sp@-"
+          ],
+          [
+            75338,
+            "andil #255,%d0"
+          ],
+          [
+            75344,
+            "moveq #16,%d1"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 4,
+        "early": 0,
+        "replacement": []
+      },
+      {
+        "pc": 76182,
+        "symbol": "search_go",
+        "program": [
+          [
+            76164,
+            "moveb %a0@(436),%d0"
+          ],
+          [
+            76168,
+            "moveb %d0,%d2"
+          ],
+          [
+            76170,
+            "eorib #1,%d2"
+          ],
+          [
+            76174,
+            "andil #255,%d2"
+          ],
+          [
+            76180,
+            "movel %d2,%sp@-"
+          ],
+          [
+            76182,
+            "andil #255,%d0"
+          ],
+          [
+            76188,
+            "moveq #16,%d2"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 4,
+        "early": 0,
+        "replacement": []
+      },
+      {
+        "pc": 76914,
+        "symbol": "search_go",
+        "program": [
+          [
+            76896,
+            "moveb %a0@(436),%d0"
+          ],
+          [
+            76900,
+            "moveb %d0,%d2"
+          ],
+          [
+            76902,
+            "eorib #1,%d2"
+          ],
+          [
+            76906,
+            "andil #255,%d2"
+          ],
+          [
+            76912,
+            "movel %d2,%sp@-"
+          ],
+          [
+            76914,
+            "andil #255,%d0"
+          ],
+          [
+            76920,
+            "moveq #16,%d2"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 4,
+        "early": 0,
+        "replacement": []
+      },
+      {
+        "pc": 78176,
+        "symbol": "search_go",
+        "program": [
+          [
+            78158,
+            "moveb %a1@(436),%d0"
+          ],
+          [
+            78162,
+            "moveb %d0,%d1"
+          ],
+          [
+            78164,
+            "eorib #1,%d1"
+          ],
+          [
+            78168,
+            "andil #255,%d1"
+          ],
+          [
+            78174,
+            "movel %d1,%sp@-"
+          ],
+          [
+            78176,
+            "andil #255,%d0"
+          ],
+          [
+            78182,
+            "moveq #16,%d1"
+          ]
+        ],
+        "cut": 5,
+        "clocks": 4,
+        "early": 0,
+        "replacement": []
+      }
+    ],
+    "cpu_ns": 2290964387,
+    "rss_kib": 58788,
+    "metadata": [
+      [
+        27314,
+        "eval_pawnless_endgame",
+        3,
+        "bges 6b13 <apply_endgame_scaling+0x4d>"
+      ],
+      [
+        27320,
+        "eval_pawnless_endgame",
+        9,
+        "bges 6b1f <apply_endgame_scaling+0x59>"
+      ],
+      [
+        27326,
+        "eval_pawnless_endgame",
+        15,
+        "bgts 6b24 <apply_endgame_scaling+0x5e>"
+      ],
+      [
+        27328,
+        "eval_pawnless_endgame",
+        17,
+        "beqs 6b23 <apply_endgame_scaling+0x5d>"
+      ],
+      [
+        27330,
+        "eval_pawnless_endgame",
+        19,
+        "blts 6b29 <apply_endgame_scaling+0x63>"
+      ],
+      [
+        30774,
+        "nnue_refresh_white",
+        3,
+        "bcss 7897 <nnue_refresh_black+0x4f>"
+      ],
+      [
+        30778,
+        "nnue_refresh_white",
+        7,
+        "bnes 78ae <nnue_refresh_black+0x66>"
+      ],
+      [
+        30780,
+        "nnue_refresh_white",
+        9,
+        "bcss 78b1 <nnue_refresh_black+0x69>"
+      ],
+      [
+        30782,
+        "nnue_refresh_white",
+        11,
+        "bvcs 789f <nnue_refresh_black+0x57>"
+      ],
+      [
+        30786,
+        "nnue_refresh_white",
+        15,
+        "bvss 78b8 <nnue_refresh_black+0x70>"
+      ],
+      [
+        31222,
+        "nnue_refresh_black",
+        3,
+        "bcss 7a57 <order_quiets+0x4f>"
+      ],
+      [
+        31226,
+        "nnue_refresh_black",
+        7,
+        "bnes 7a6e <order_quiets+0x66>"
+      ],
+      [
+        31228,
+        "nnue_refresh_black",
+        9,
+        "bcss 7a71 <order_quiets+0x69>"
+      ],
+      [
+        31230,
+        "nnue_refresh_black",
+        11,
+        "bvcs 7a5f <order_quiets+0x57>"
+      ],
+      [
+        31232,
+        "nnue_refresh_black",
+        13,
+        "bhis 7a6e <order_quiets+0x66>"
+      ],
+      [
+        31234,
+        "nnue_refresh_black",
+        15,
+        "bsrs 7a67 <order_quiets+0x5f>"
+      ],
+      [
+        32072,
+        "order_quiets",
+        3,
+        "bcss 7dbc <is_pseudo_legal.part.0+0x68>"
+      ],
+      [
+        33436,
+        "is_pseudo_legal.part.0",
+        5,
+        "bcss 8313 <nnue_init.part.0+0x63>"
+      ],
+      [
+        33438,
+        "is_pseudo_legal.part.0",
+        7,
+        "bccs 830f <nnue_init.part.0+0x5f>"
+      ],
+      [
+        33444,
+        "is_pseudo_legal.part.0",
+        13,
+        "bsrs 8312 <nnue_init.part.0+0x62>"
+      ],
+      [
+        36586,
+        "nnue_init.part.0",
+        3,
+        "bcss 8f4b <eval_init_tables.part.0+0x51>"
+      ],
+      [
+        36588,
+        "nnue_init.part.0",
+        5,
+        "bvss 8f5c <eval_init_tables.part.0+0x62>"
+      ],
+      [
+        36590,
+        "nnue_init.part.0",
+        7,
+        "bvss 8f64 <eval_init_tables.part.0+0x6a>"
+      ],
+      [
+        40894,
+        "board_init_tables.part.0",
+        1,
+        "bles a021 <learn_quiets+0x49>"
+      ],
+      [
+        40906,
+        "board_init_tables.part.0",
+        13,
+        "bhis a038 <learn_quiets+0x60>"
+      ],
+      [
+        40908,
+        "board_init_tables.part.0",
+        15,
+        "bcss a041 <learn_quiets+0x69>"
+      ],
+      [
+        44438,
+        "board_set_fen",
+        1,
+        "bles adf9 <board_to_fen+0x2b>"
+      ],
+      [
+        46404,
+        "board_to_fen",
+        1,
+        "bles b5a7 <is_pseudo_legal+0x11>"
+      ],
+      [
+        46998,
+        "make_move_castle",
+        3,
+        "bcss b7f7 <make_null_move+0x29>"
+      ],
+      [
+        47000,
+        "make_move_castle",
+        5,
+        "blts b809 <make_null_move+0x3b>"
+      ],
+      [
+        47006,
+        "make_move_castle",
+        11,
+        "bsrs b813 <make_null_move+0x45>"
+      ],
+      [
+        47506,
+        "is_repetition_or_fifty",
+        11,
+        "bles ba02 <move_to_str+0x62>"
+      ],
+      [
+        47512,
+        "is_repetition_or_fifty",
+        17,
+        "bnes ba03 <move_to_str+0x63>"
+      ],
+      [
+        47514,
+        "is_repetition_or_fifty",
+        19,
+        "bnes ba10 <move_to_str+0x70>"
+      ],
+      [
+        50346,
+        "movegen_all",
+        3,
+        "bcss c513 <move_from_str+0x5f>"
+      ],
+      [
+        50348,
+        "movegen_all",
+        5,
+        "bcss c51c <move_from_str+0x68>"
+      ],
+      [
+        50352,
+        "movegen_all",
+        9,
+        "bges c51e <move_from_str+0x6a>"
+      ],
+      [
+        50676,
+        "move_from_str",
+        3,
+        "bcss c655 <movegen_quiet+0x55>"
+      ],
+      [
+        50678,
+        "move_from_str",
+        5,
+        "bnes c66a <movegen_quiet+0x6a>"
+      ],
+      [
+        50680,
+        "move_from_str",
+        7,
+        "bles c667 <movegen_quiet+0x67>"
+      ],
+      [
+        52318,
+        "movegen_quiet",
+        3,
+        "bcss ccc7 <movegen_legal+0x5d>"
+      ],
+      [
+        52320,
+        "movegen_quiet",
+        5,
+        "bcss ccd0 <movegen_legal+0x66>"
+      ],
+      [
+        52912,
+        "nnue_init",
+        3,
+        "bcss cf11 <nnue_sync_slow+0x1d>"
+      ],
+      [
+        52914,
+        "nnue_init",
+        5,
+        "bvss cf22 <nnue_sync_slow+0x2e>"
+      ],
+      [
+        52916,
+        "nnue_init",
+        7,
+        "bvss cf2a <nnue_sync_slow+0x36>"
+      ],
+      [
+        52964,
+        "nnue_refresh_slot",
+        3,
+        "bcss cf45 <nnue_sync_slow+0x51>"
+      ],
+      [
+        52968,
+        "nnue_refresh_slot",
+        7,
+        "bnes cf5c <nnue_sync_slow+0x68>"
+      ],
+      [
+        52970,
+        "nnue_refresh_slot",
+        9,
+        "bcss cf5f <nnue_sync_slow+0x6b>"
+      ],
+      [
+        52972,
+        "nnue_refresh_slot",
+        11,
+        "bvcs cf4d <nnue_sync_slow+0x59>"
+      ],
+      [
+        52976,
+        "nnue_refresh_slot",
+        15,
+        "bles cf66 <nnue_sync_slow+0x72>"
+      ],
+      [
+        55344,
+        "nnue_sync_slow",
+        3,
+        "bcss d891 <nnue_eval_board+0x53>"
+      ],
+      [
+        55348,
+        "nnue_sync_slow",
+        7,
+        "bgts d899 <nnue_eval_board+0x5b>"
+      ],
+      [
+        55596,
+        "nnue_eval_board",
+        3,
+        "bcss d98d <init_edges+0x53>"
+      ],
+      [
+        55598,
+        "nnue_eval_board",
+        5,
+        "bcss d9a6 <init_edges+0x6c>"
+      ],
+      [
+        55600,
+        "nnue_eval_board",
+        7,
+        "bsrs d99e <init_edges+0x64>"
+      ],
+      [
+        55604,
+        "nnue_eval_board",
+        11,
+        "bles d997 <init_edges+0x5d>"
+      ],
+      [
+        56784,
+        "init_edges",
+        5,
+        "bcss de36 <eval_position_eg_c+0x3c>"
+      ],
+      [
+        56786,
+        "init_edges",
+        7,
+        "beqs de39 <eval_position_eg_c+0x3f>"
+      ],
+      [
+        57134,
+        "eval_position_eg_c",
+        3,
+        "bges df8f <eval_position_lazy+0x4f>"
+      ],
+      [
+        57142,
+        "eval_position_eg_c",
+        11,
+        "bles dfa6 <eval_position_lazy+0x66>"
+      ],
+      [
+        57146,
+        "eval_position_eg_c",
+        15,
+        "beqs df9b <eval_position_lazy+0x5b>"
+      ],
+      [
+        57478,
+        "tt_init_buf",
+        3,
+        "bvss e0f6 <tt_init+0x66>"
+      ],
+      [
+        57480,
+        "tt_init_buf",
+        5,
+        "bvss e0fe <tt_init+0x6e>"
+      ],
+      [
+        57692,
+        "tt_init",
+        3,
+        "bvss e1cc <tt_clear+0x2c>"
+      ],
+      [
+        57694,
+        "tt_init",
+        5,
+        "bvss e1d4 <tt_new_age+0x2>"
+      ],
+      [
+        59946,
+        "book_probe_mode",
+        1,
+        "bles ea9b <search_clear_state+0x3f>"
+      ],
+      [
+        59948,
+        "book_probe_mode",
+        3,
+        "bmis ea8d <search_clear_state+0x31>"
+      ],
+      [
+        59952,
+        "book_probe_mode",
+        7,
+        "bles ea94 <search_clear_state+0x38>"
+      ],
+      [
+        59954,
+        "book_probe_mode",
+        9,
+        "bcss ea93 <search_clear_state+0x37>"
+      ],
+      [
+        59956,
+        "book_probe_mode",
+        11,
+        "blts eaa5 <search_clear_state+0x49>"
+      ],
+      [
+        59958,
+        "book_probe_mode",
+        13,
+        "bccs ea9d <search_clear_state+0x41>"
+      ],
+      [
+        60818,
+        "search_alloc_time",
+        5,
+        "bvcs edf3 <q_entry+0x53>"
+      ],
+      [
+        60820,
+        "search_alloc_time",
+        7,
+        "bsrs ee02 <q_entry+0x62>"
+      ],
+      [
+        60822,
+        "search_alloc_time",
+        9,
+        "bges ee07 <q_entry+0x67>"
+      ],
+      [
+        60824,
+        "search_alloc_time",
+        11,
+        "blss edf9 <q_entry+0x59>"
+      ],
+      [
+        60828,
+        "search_alloc_time",
+        15,
+        "blts ee03 <q_entry+0x63>"
+      ],
+      [
+        74782,
+        "ab_entry",
+        1,
+        "bhis 1247f <search_go+0x57>"
+      ],
+      [
+        74784,
+        "ab_entry",
+        3,
+        "bcss 12490 <search_go+0x68>"
+      ],
+      [
+        78614,
+        "search_go",
+        5,
+        "bvcs 13377 <.isa_np+0x21>"
+      ],
+      [
+        78616,
+        "search_go",
+        7,
+        "beqs 13389 <.isa_ret0+0x1>"
+      ]
+    ],
+    "control": {
+      "player": "W64_s2-unroll",
+      "arm": "pass-control",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "mac_flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "application": "c1a722063ea5c81cabc3b6369b853135d66722813eab95ecec21a893f6271bbc",
+      "disk": "9a5a078c605c775c92b92ad54d0693f71283ff2d45ea56b43a41191707ba6c6f",
+      "free": 2560,
+      "bytes": 154506,
+      "patch": "f53ef81df5d256bf22da0d697b5d97295c7f379b8ab0fb4b2c890f385ab3a8c9",
+      "uci": "7f332cde6078d431b013fc1681db67856352c07124a58f54c3ae1631016a33b7"
+    },
+    "panel": {
+      "build": {
+        "player": "W64_s2-unroll",
+        "arm": "masks",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "a9af59943017466d32df8870a0ccc6aba5546a8b5490b8da0392a98a5ce46a8e",
+        "disk": "ba1dc03f12fd5ba28711629d7ce4f2a465a1b50f25d64d4407753934cf258552",
+        "free": 2560,
+        "bytes": 154378,
+        "patch": "4f2e67854686db677972d6d7b79a398aaf1d44fb2416835d6a0fb97877f467b5",
+        "uci": "7f332cde6078d431b013fc1681db67856352c07124a58f54c3ae1631016a33b7"
+      },
+      "inputs": {
+        "ordinary": [
+          102400,
+          "e3221eef6fa245eb9802b7485a2afed079563812883503ca50037ed51658e336"
+        ],
+        "late": [
+          102400,
+          "869e5fb196381bb3bde842f15130f30382678a9e8a32f3f1a71b30a4959488aa"
+        ],
+        "second": [
+          65536,
+          "fffe4c065f25341bcfea519170785a9867f4138048662a35c0ca0f05a0a797a8"
+        ]
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "3c76cbc7f96386d59855fc61e20c43d51dcfe2a4b549bb2466aa755f10f3f137",
+          "ticks": 45897,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "475ea153db2df33ac86947981f558b9c7019918d96b9415c608248cbef328072",
+          "ticks": 69140,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "aa7764030bd86c65e18dedef361b97541acc8899945e834d695066c1b7c11422",
+          "ticks": 48219,
+          "nodes": 393216
+        }
+      },
+      "host": "5b6387870af9313b8db0ae6e1b18be5b05c2cf6424e32d299348ba900c932bb4",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "s3": "597ec1dc5d614d9543618cb74fb1f8908a48a289511e560cdc5be27bd150a891",
+      "gcc": "14.2.1",
+      "retro68": "sha256:4209fcd19d391ea8b5323f8e74453ec4e12f8e1c1b496070e77b009c43e70096",
+      "ticks": 163256
+    }
+  }
+}

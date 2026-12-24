@@ -1,0 +1,17 @@
+{
+  "chosen": "repair",
+  "eligible": {
+    "reg": true,
+    "R": true,
+    "alloc": true,
+    "safeM": true,
+    "M-opt": true,
+    "safeF": true,
+    "repair": true,
+    "directed": false
+  },
+  "patch": "0585213d277f58042dfd3f0a53ae66eb52eb82dd1bf999a77923fa4d7275862f",
+  "vs_alloc": true,
+  "code_growth": 136,
+  "hunks": "d1236367c221fc3139a3c4ca3836af92f157110fdf29a200dd410f0277f02a10"
+}

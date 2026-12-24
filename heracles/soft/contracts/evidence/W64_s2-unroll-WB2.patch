@@ -1,0 +1,57 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -805,6 +805,22 @@
+ #endif
+ 
+ #include "quiet.h"
++#ifdef __m68k__
++_Static_assert(MAX_PLY == 64 && SCORE_MATE == 29000 && sizeof(Score) == 2, "P3 limits");
++static inline __attribute__((always_inline)) int p3_window(Score *pa, Score *pb, uint16_t d)
++{
++    uint16_t a = (uint16_t)*pa, b = (uint16_t)*pb;
++    if (((((uint16_t)(a + ((uint16_t)1))) == b) && (((uint16_t)(a + ((uint16_t)28937))) < ((uint16_t)57873)))) {
++return 0;
++} else {
++Score lo = (Score)(d-29000), hi = (Score)(28999-d);
++    if (*pa < lo) *pa = lo;
++    if (*pb > hi) *pb = hi;
++    return *pa >= *pb;
++}
++}
++#else
++#endif
+ /* Modes 1 and 2 are make_move_search's legal / gives-check results. */
+ Score q_entry(Board *b, Score alpha, Score beta, int PLY_PARAM, int mode)
+ {
+@@ -828,11 +844,15 @@
+          * window starts AFTER the clamp, and Q still has its own poll. */
+         if (charge_node()) return 0;
+         if (is_repetition_or_fifty(b) || is_insufficient_material(b)) return RC_DRAW_SCORE;
++#ifdef __m68k__
++        if (p3_window(&alpha, &beta, ply)) return alpha;
++#else
+         Score mate_lo = (Score)(-SCORE_MATE + ply);
+         Score mate_hi = (Score)(SCORE_MATE - ply - 1);
+         if (alpha < mate_lo) alpha = mate_lo;
+         if (beta > mate_hi) beta = mate_hi;
+         if (alpha >= beta) return alpha;
++#endif
+         if (ply >= MAX_PLY - 1) return eval_position(b);
+         orig_alpha = alpha;
+     }
+@@ -1071,11 +1091,15 @@
+     if (ply > 0) {
+         if (is_repetition_or_fifty(b) || is_insufficient_material(b)) return RC_DRAW_SCORE;
+         {
++#ifdef __m68k__
++            if (p3_window(&alpha, &beta, ply)) return alpha;
++#else
+             Score mate_lo = (Score)(-SCORE_MATE + ply);
+             Score mate_hi = (Score)(SCORE_MATE - ply - 1);
+             if (alpha < mate_lo) alpha = mate_lo;
+             if (beta > mate_hi) beta = mate_hi;
+             if (alpha >= beta) return alpha;
++#endif
+         }
+     }
+ 

@@ -1,0 +1,31 @@
+{
+  "protocol": "869b93562cdbe9ce5e9ba14d379d04940669975ca391eea4f4c741310c249a8d",
+  "qualified": {
+    "W64_s2-unroll": [
+      "joint",
+      "leaf"
+    ],
+    "W112_s2-loop": [
+      "joint",
+      "leaf"
+    ]
+  },
+  "incremental": {
+    "W64_s2-unroll": {
+      "winner": "joint",
+      "control": "leaf",
+      "panel": true,
+      "full": true,
+      "saved": 5226,
+      "gain": 0.24332
+    },
+    "W112_s2-loop": {
+      "winner": "joint",
+      "control": "leaf",
+      "panel": false,
+      "full": true,
+      "saved": 5276,
+      "gain": 0.21083
+    }
+  }
+}

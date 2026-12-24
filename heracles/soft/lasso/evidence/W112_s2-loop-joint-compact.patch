@@ -1,0 +1,210 @@
+--- a/heracles/mac/m68k_hot.S
++++ b/heracles/mac/m68k_hot.S
+@@ -3058,18 +3058,16 @@
+ 	movem.l	%d0-%d2, 436(%a0)
+ 	move.w	18(%a1), 448(%a0)	| 2 bytes: mat
+ 
+-	moveq	#0, %d2
+-	move.b	1(%a1), %d2		| m_lo (bit 7 = PROMO)
+-	moveq	#0, %d3
+-	move.b	0(%a1), %d3		| m_hi (bit 7 = CAP, bit 3 = CASTLE if non-promo)
+-	move.w	%d2, %d0
+-	and.w	#0x77, %d0		| from
+-	move.w	%d3, %d1
+-	and.w	#0x77, %d1		| to
+-	lea	64(%a0), %a2		| b->sq
+-	lea	256(%a0), %a4		| nplist(+0), npcount(+32), pwlist(+34), pwcount(+50), pidx(+52)
+-
+-	tst.b	%d2
++	move.w (%a1),%d3
++	moveq #119,%d0
++	and.w %d3,%d0
++	moveq #119,%d1
++	and.b (%a1),%d1
++	lea 64(%a0),%a2
++	lea 256(%a0),%a4
++	lea .l2_public(%pc),%a0
++.l2_tail:
++	tst.b %d3
+ 	bmi.w	.um_promo
+ 
+ 	move.b	(%a2, %d1.w), %d4	| pc = sq[to]
+@@ -3089,7 +3087,7 @@
+ 	add.w	%d2, %d4
+ 	move.b	%d0, 0(%a4, %d4.w)	| nplist[us][idx] = from
+ 
+-	btst	#3, %d3
++	btst #11,%d3
+ 	bne.w	.um_castle
+ 
+ .um_cap_chk:
+@@ -3123,6 +3121,8 @@
+ 	move.b	%d0, (%a2, %d2.w)
+ 	move.b	%d2, 52(%a4, %d0.w)
+ .um_done:
++	jmp (%a0)
++.l2_public:
+ 	movem.l	(%sp)+, %d2-%d4/%a2/%a4
+ 	rts
+ 
+@@ -3149,8 +3149,7 @@
+ .um_cpw_put:
+ 	move.b	%d0, (%a2, %d2.w)
+ 	move.b	%d2, 52(%a4, %d0.w)
+-	movem.l	(%sp)+, %d2-%d4/%a2/%a4
+-	rts
++	jmp (%a0)
+ 
+ .um_castle:
+ 	move.w	%d0, %d1
+@@ -3204,7 +3203,7 @@
+ .um_pr_put:
+ 	move.b	%d0, (%a2, %d2.w)
+ 	move.b	%d2, 52(%a4, %d0.w)
+-	lea	64(%a0), %a2		| restore a2 = b->sq for cap_chk
++	lea	-192(%a4), %a2		| restore a2 = b->sq for cap_chk
+ 	bra.w	.um_cap_chk
+ 	.size	unmake_move, .-unmake_move
+ 
+@@ -3486,20 +3485,29 @@
+ 	beq.s	.mm_legal
+ 
+ .mm_chk_leg:
+-	moveq	#0, %d1
+-	move.b	436(%a5), %d1		| them
+-	move.l	%d1, -(%sp)
+-	move.l	%d6, -(%sp)		| ksq
+-	move.l	%a5, -(%sp)		| b
+-	jsr	is_square_attacked
+-	lea	12(%sp), %sp
+-	tst.l	%d0
++	bsr.w .l1_scan
+ 	beq.s	.mm_legal
+ 
+-	move.l	%a4, -(%sp)
+-	move.l	%a5, -(%sp)
+-	jsr	unmake_move
+-	addq.l	#8, %sp
++.ur_entry:
++	subq.w #1,454(%a5)
++	move.l 450(%a5),%d0
++	beq.s .ur_noacc
++	move.l %d0,%a2
++	lea -ACC_SIZE(%a2),%a2
++	move.l %a2,450(%a5)
++.ur_noacc:
++	movem.l 6(%a4),%d0-%d1/%d6
++	movem.l %d0-%d1/%d6,436(%a5)
++	move.w 18(%a4),448(%a5)
++	move.l %a4,%a1
++	move.l %a3,%a2
++	lea 256(%a5),%a4
++	move.w %d2,%d0
++	move.w %d3,%d1
++	move.w %d4,%d3
++	lea .l2_reject(%pc),%a0
++	bra.w .l2_tail
++.l2_reject:
+ 	moveq	#0, %d0
+ 	movem.l	(%sp)+, %d2-%d7/%a2-%a5
+ 	rts
+@@ -3513,6 +3521,7 @@
+ 
+ 	| ---- Fused move_gives_check() for make_move_search (returns 1 or 2) ----
+ .mm_gives_chk:
++	lea 256(%a5),%a2
+ 	moveq	#0, %d0
+ 	move.b	436(%a5), %d0		| them (0 or 1)
+ 	lsl.w	#4, %d0
+@@ -3561,14 +3570,8 @@
+ 	rts
+ 
+ .mm_gc_full:
+-	moveq	#0, %d1
+-	move.b	436(%a5), %d1
+-	eor.b	#1, %d1			| us = them ^ 1
+-	move.l	%d1, -(%sp)
+-	move.l	%d6, -(%sp)		| eks
+-	move.l	%a5, -(%sp)		| b
+-	jsr	is_square_attacked
+-	lea	12(%sp), %sp
++	move.b 436(%a5),%d1
++	bsr.w .l1_scan
+ 	addq.l	#1, %d0			| 0->1, 1->2
+ 	movem.l	(%sp)+, %d2-%d7/%a2-%a5
+ 	rts
+@@ -3744,6 +3747,74 @@
+ 	move.l	440(%a5), %d6		| reload hash
+ 	move.w	444(%a5), %d7
+ 	bra.w	.mm_post_place
++.l1_scan:
++	tst.b %d1
++	bne.s .l1_white
++	moveq #9,%d0
++	cmp.b 17(%a3,%d6.w),%d0
++	beq.s .l1_pawn
++	cmp.b 15(%a3,%d6.w),%d0
++	beq.s .l1_pawn
++	moveq #0,%d7
++	move.b 33(%a2),%d7
++	lea 16(%a2),%a2
++	bra.s .l1_np
++.l1_pawn:
++	moveq #1,%d0
++	rts
++.l1_white:
++	moveq #1,%d0
++	cmp.b -17(%a3,%d6.w),%d0
++	beq.s .l1_pawn
++	cmp.b -15(%a3,%d6.w),%d0
++	beq.s .l1_pawn
++	moveq #0,%d7
++	move.b 32(%a2),%d7
++.l1_np:
++	move.l %d2,%a1
++	moveq #0,%d2
++	moveq #0,%d0
++	lea DELTA_ATK+128,%a0
++	suba.w %d6,%a0
++	subq.w #1,%d7
++	bmi.s .l1_miss
++.l1_loop:
++	move.b (%a2)+,%d0
++	move.b (%a0,%d0.w),%d1
++	bne.s .l1_cand
++.l1_next:
++	dbra %d7,.l1_loop
++.l1_miss:
++	move.l %a1,%d2
++	moveq #0,%d0
++	rts
++.l1_cand:
++	move.b (%a3,%d0.w),%d2
++	and.b .l1_bits(%pc,%d2.w),%d1
++	beq.s .l1_next
++	and.b #0x38,%d1
++	beq.s .l1_hit
++	move.w %d6,%d1
++	sub.w %d0,%d1
++	lea DELTA_STEP+128,%a0
++	move.b (%a0,%d1.w),%d1
++	ext.w %d1
++.l1_ray:
++	add.w %d1,%d0
++	cmp.w %d6,%d0
++	beq.s .l1_hit
++	tst.b (%a3,%d0.w)
++	beq.s .l1_ray
++	lea DELTA_ATK+128,%a0
++	suba.w %d6,%a0
++	dbra %d7,.l1_loop
++	bra.s .l1_miss
++.l1_hit:
++	move.l %a1,%d2
++	moveq #1,%d0
++	rts
++.l1_bits:
++	.byte 0,1,4,8,16,32,64,0,0,2,4,8,16,32,64,0
+ 	.size	make_move_fast, .-make_move_fast
+ 
+ | Caller cleans up the full AB block in either case. Big endian:

@@ -1,0 +1,131 @@
+{
+  "graph": {
+    "states": [
+      "STG_TT",
+      "STG_GEN_TACT",
+      "STG_GOOD_TACT",
+      "STG_KILLER0",
+      "STG_KILLER1",
+      "STG_COUNTERMOVE",
+      "STG_GEN_QUIET",
+      "STG_QUIET",
+      "STG_BAD_TACT",
+      "STG_DONE"
+    ],
+    "edges": {
+      "STG_TT": [
+        "STG_GEN_TACT"
+      ],
+      "STG_GEN_TACT": [
+        "STG_GEN_TACT",
+        "STG_GOOD_TACT"
+      ],
+      "STG_GOOD_TACT": [
+        "STG_GOOD_TACT",
+        "STG_KILLER0"
+      ],
+      "STG_KILLER0": [
+        "STG_KILLER1"
+      ],
+      "STG_KILLER1": [
+        "STG_COUNTERMOVE"
+      ],
+      "STG_COUNTERMOVE": [
+        "STG_GEN_QUIET"
+      ],
+      "STG_GEN_QUIET": [
+        "STG_GEN_QUIET",
+        "STG_QUIET",
+        "STG_BAD_TACT"
+      ],
+      "STG_QUIET": [
+        "STG_QUIET",
+        "STG_BAD_TACT"
+      ],
+      "STG_BAD_TACT": [
+        "STG_BAD_TACT",
+        "STG_DONE"
+      ]
+    },
+    "body": "a8343bfcd9e4413d8ad0803e575c54f3cf3c939c1d85eecd7c088b42edc0a53a"
+  },
+  "traces": {
+    "ordinary": {
+      "sha": "28cbb07b7a60ecd90f047f838e1fd60598bee4df8875e957bedbf1af160af0c2",
+      "inner": 1064269,
+      "outer": 547009,
+      "counters": [
+        108820,
+        86991,
+        121885,
+        70429,
+        57134,
+        55843,
+        52189,
+        458382,
+        52596,
+        0
+      ],
+      "maxima": [
+        39,
+        40,
+        28,
+        37,
+        24
+      ]
+    },
+    "late": {
+      "sha": "9a8af6e0d1e8335ddbcbe2cc83b0e22e1684b5df5d0e3bd66b5776eaea4557f1",
+      "inner": 1396749,
+      "outer": 750270,
+      "counters": [
+        132490,
+        110189,
+        172948,
+        85324,
+        67274,
+        65839,
+        61032,
+        625012,
+        76641,
+        0
+      ],
+      "maxima": [
+        37,
+        40,
+        22,
+        33,
+        13
+      ]
+    },
+    "second": {
+      "sha": "0e083185b75877d89081e761620624cc17fec9dfdf2f10d3c205e09b25074eee",
+      "inner": 792883,
+      "outer": 445819,
+      "counters": [
+        70132,
+        60900,
+        123785,
+        37479,
+        33095,
+        32632,
+        30607,
+        351421,
+        52832,
+        0
+      ],
+      "maxima": [
+        54,
+        55,
+        18,
+        50,
+        13
+      ]
+    }
+  },
+  "probes": {
+    "base": "bc66b81a8011ff1eecb28997d1fc14b7dc0537b7bc0636a24bfe15d995b3ec10",
+    "thread": "7c641618032323db122a40fef7e4360c35b9cf223b28347a28f4ad688261c7df"
+  },
+  "generator": "66c336a97ca5087665b90b42ea6223d426156df7bc6d90a5ec0a8321ca6e819e"
+}

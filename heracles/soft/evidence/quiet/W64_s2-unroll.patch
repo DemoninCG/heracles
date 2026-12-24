@@ -1,0 +1,346 @@
+--- a/heracles/engine/board.c
++++ b/heracles/engine/board.c
+@@ -73,6 +73,7 @@
+ extern uint16_t *quiet_memory(void);
+ uint16_t *quiet_mid;
+ #endif
++uint16_t ch_prefix[1024];
+ static int tables_ready = 0;
+ 
+ void board_init_tables(void)
+@@ -80,6 +81,9 @@
+     int i, pc, s;
+     if (tables_ready) return;
+     tables_ready = 1;
++    /* Permute the previous-move XOR contribution once at startup. */
++    for (i = 0; i < 1024; ++i)
++        ch_prefix[i] = ((i & 1) << 13) | ((i & 510) >> 1) | ((i & 512) << 5);
+ 
+     for (i = 0; i < 128; i++) {
+         uint8_t s64 = (i & 0x88) ? 0u : SQ64_TBL[i];
+@@ -204,9 +208,9 @@
+                 for (int flags=0; flags<4; ++flags) {
+                     unsigned m = SQ88_TBL[f] | ((unsigned)SQ88_TBL[t] << 8)
+                                | ((flags & 1) << 3) | ((flags & 2) << 10);
+-                    raw[m ^ 0x4000] = 128*f + 2*t;
++                    raw[m ^ 0x4000] = 128*t + 2*f;
+                     if (t<8 || t>=56)
+-                        raw[m ^ 0x4080] = 128*f + 2*t;
++                        raw[m ^ 0x4080] = 128*t + 2*f;
+                 }
+         quiet_mid = raw + 0x4000;
+     }
+--- a/heracles/engine/continuation.h
++++ b/heracles/engine/continuation.h
+@@ -4,12 +4,13 @@
+ /* A null move pushes no accumulator. The stored destination is the piece
+  * AFTER promotion; reading b->sq instead would miss recaptures. There is
+  * no valid key 0, since every real piece has a nonzero code. */
++#ifdef SOFT_CHECK
+ static inline uint16_t previous_key(const NnueAcc *a)
+ {
+     return (a->mv_to_pc << 11) | (SQ64_TBL[a->mv_to] << 5);
+ }
+ 
+-static inline void previous_keys(const Board *b, int ply, uint16_t *one, uint16_t *two)
++static inline void old_keys(const Board *b, int ply, uint16_t *one, uint16_t *two)
+ {
+     const NnueAcc *a = b->acc;
+     *one = *two = 0;
+@@ -20,18 +21,32 @@
+     if (ply >= 2 && g_ctx.move_stack[ply-2]) *two = previous_key(a);
+ }
+ 
++#endif
++extern uint16_t ch_prefix[1024];
++static inline void previous_keys(const Board *b, int ply, uint16_t *one, uint16_t *two)
++{
++    (void)b;
++    *one = ch_prefix[correction.dest[ply+1]];
++    *two = ch_prefix[correction.dest[ply]];
++#ifdef SOFT_CHECK
++    uint16_t x, y;
++    old_keys(b, ply, &x, &y);
++    if (ch_prefix[x >> 5] != *one || ch_prefix[y >> 5] != *two) abort();
++#endif
++}
++
+ static inline uint16_t move_key(const Board *b, HMove m)
+ {
+-    return (b->sq[MV_FROM88(m)] << 6) | MV_TO64(m);
++    return b->sq[MV_FROM88(m)] | (MV_TO64(m) << 8);
+ }
+ 
+ static inline void reward_quiet(const Board *b, HMove m, int16_t bonus,
+-                                uint16_t one, uint16_t two)
++                                uint16_t one, uint16_t two, int16_t factor, int reward)
+ {
+     uint16_t k = move_key(b, m);
+-    update_history(&g_ctx.history[b->side][MV_FROM64(m)][MV_TO64(m)], bonus);
+-    if (one) update_history(&continuation[0][one ^ k], bonus);
+-    if (two) update_history(&continuation[1][two ^ k], bonus);
++    history_cell(&g_ctx.history[b->side][MV_TO64(m)][MV_FROM64(m)], bonus, factor, reward);
++    if (one) history_cell(&continuation[0][one ^ k], bonus, factor, reward);
++    if (two) history_cell(&continuation[1][two ^ k], bonus, factor, reward);
+ }
+ 
+ static S_NOINLINE void learn_quiets(const Board *b, int ply, HMove winner,
+@@ -39,9 +54,10 @@
+ {
+     uint16_t one, two;
+     previous_keys(b, ply, &one, &two);
+-    reward_quiet(b, winner, bonus, one, two);
++    int16_t factor = bonus << 3;
++    reward_quiet(b, winner, bonus, one, two, factor, 1);
+     for (int i = 0; i < n; i++)
+-        reward_quiet(b, tried[i], -bonus, one, two);
++        reward_quiet(b, tried[i], -bonus, one, two, factor, 0);
+ }
+ 
+ #ifdef __m68k__
+@@ -54,15 +70,21 @@
+ {
+     uint16_t one, two;
+     previous_keys(b, ply, &one, &two);
++#ifdef SOFT_CHECK
++    if (count <= 0 || count > MV_STRIDE || (uintptr_t)moves - (uintptr_t)scores != 32768) abort();
++#endif
+ #ifdef __m68k__
+-    if (quiet_mid && one && two)
++    if (quiet_mid)
+         return partition_ch(moves, scores, count, hist, b->sq, continuation[0], 2*one, 2*two);
+ #endif
+     int pos = 0, neg = count, i = 0;
+     while (i < neg) {
+         HMove m = moves[i];
+         uint16_t key = move_key(b, m);
+-        int16_t value = 2*hist[(MV_FROM64(m) << 6) | MV_TO64(m)];
++        int16_t value = 2*hist[(MV_TO64(m) << 6) | MV_FROM64(m)];
++        #ifdef SOFT_CHECK
++        if ((!one && continuation[0][key]) || (!two && continuation[1][key])) abort();
++#endif
+         if (one) value += continuation[0][one ^ key];
+         if (two) value += continuation[1][two ^ key];
+         /* Each term is in [-8000,8000]. Sum before shifting, including
+--- a/heracles/engine/correction.h
++++ b/heracles/engine/correction.h
+@@ -63,11 +63,27 @@
+ }
+ #endif
+ 
++static inline int16_t c_decay(int16_t h, int16_t factor)
++{
++#ifdef __m68k__
++    /* Scratch Dn only. MULS consumes the low word and defines all 32
++     * bits. The C result observes only the low word; CCR is dead. */
++    __asm__ ("muls.w %1,%0\n\tswap %0" : "+d"(h) : "d"(factor) : "cc");
++    return h;
++#else
++    return (int16_t)(((int32_t)h * factor) >> 16);
++#endif
++}
++
+ static inline void gravity(int16_t *cell, int16_t bonus, int16_t magnitude)
+ {
+     /* h + b - floor(h*|b|/1024) is monotone in h and maps both endpoints
+      * into [-1024,1024] for |b| <= 256. No extra saturation is needed. */
+-    *cell += bonus - (((int32_t)*cell * magnitude) >> 10);
++    int16_t value = *cell + bonus - c_decay(*cell, magnitude);
++#ifdef SOFT_CHECK
++    if (value != *cell + bonus - (((int32_t)*cell * abs(bonus)) >> 10)) abort();
++#endif
++    *cell = value;
+ }
+ 
+ static void corr_learn(const Board *b, int ply, int16_t depth, Score best, Score raw)
+@@ -83,7 +99,7 @@
+         bonus = scaled > 256 ? 256 : scaled < -256 ? -256 : (int16_t)scaled;
+     }
+     if (!bonus) return;
+-    int16_t magnitude = bonus < 0 ? -bonus : bonus;
++    int16_t magnitude = (bonus < 0 ? -bonus : bonus) << 6;
+     int16_t ci = corr_index(ply);
+     gravity(&correction.pawn[b->side][b->acc->pawn_key], bonus, magnitude);
+     if (ci >= 0) gravity(&correction.cont[b->side][ci], bonus, magnitude);
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -53,9 +53,11 @@
+     Score        root_score_ok;
+     uint32_t     root_best_nodes;
+     int          root_depth;
++    int16_t      sc_buf[MAX_PLY][MV_STRIDE];
+     HMove        mv_buf[MAX_PLY][MV_STRIDE];
+-    int16_t      sc_buf[MAX_PLY][MV_STRIDE];
+ } SearchCtx;
++_Static_assert(offsetof(SearchCtx, mv_buf) - offsetof(SearchCtx, sc_buf) == 32768,
++               "partition_ch signed score displacement");
+ 
+ #ifdef HERACLES_TUNE
+ /* Host-only SPSA build: every constant below becomes a variable rebuilt by
+@@ -363,6 +365,7 @@
+ }
+ 
+ /* History gravity update using 16-bit MULS.W on 68000 */
++#ifdef SOFT_CHECK
+ static inline void update_history(int16_t *h, int16_t bonus)
+ {
+     int16_t hv = *h;
+@@ -371,6 +374,33 @@
+     if (val > 8000) val = 8000;
+     else if (val < -8000) val = -8000;
+     *h = (int16_t)val;
++}
++
++#endif
++static inline int16_t h_decay(int16_t h, int16_t factor)
++{
++#ifdef __m68k__
++    /* Scratch Dn only. MULS consumes the low word and defines all 32
++     * bits. The C result observes only the low word; CCR is dead. */
++    __asm__ ("muls.w %1,%0\n\tswap %0" : "+d"(h) : "d"(factor) : "cc");
++    return h;
++#else
++    return (int16_t)(((int32_t)h * factor) >> 16);
++#endif
++}
++
++static inline void history_cell(int16_t *cell, int16_t bonus, int16_t factor, int reward)
++{
++    int16_t value = (int16_t)(*cell + bonus - h_decay(*cell, factor));
++    if (reward) {
++        if (value > 8000) value = 8000;
++    } else if (value < -8000) value = -8000;
++#ifdef SOFT_CHECK
++    int16_t expected = *cell;
++    update_history(&expected, bonus);
++    if (value != expected) abort();
++#endif
++    *cell = value;
+ }
+ 
+ static int is_insufficient_material(const Board *b)
+@@ -757,7 +787,7 @@
+                 HMove m = moves[i];
+                 if (m == tt_move) scores[i] = 30000;
+                 else if (MV_IS_TACTICAL(m)) scores[i] = (int16_t)(16000 + score_tactical(b, m));
+-                else scores[i] = g_ctx.history[us][MV_FROM64(m)][MV_TO64(m)];
++                else scores[i] = g_ctx.history[us][MV_TO64(m)][MV_FROM64(m)];
+             }
+         }
+     } else {
+@@ -1365,7 +1395,7 @@
+                             continue;
+                         }
+                         if (depth <= 3 && legal >= 4) {
+-                            int16_t hval = have_hist ? m_hist : g_ctx.history[b->side][MV_FROM64(m)][MV_TO64(m)];
++                            int16_t hval = have_hist ? m_hist : g_ctx.history[b->side][MV_TO64(m)][MV_FROM64(m)];
+                             if (hval < HIST_PRUNE_LIM[depth]) continue;
+                         }
+                         if (!see_ge(b, m, SEE_Q_MARGIN[depth])) {
+@@ -1417,7 +1447,7 @@
+                             if (m == k0 || m == k1 || m == cm) R--;
+                             /* History-modulated LMR (shift by 11 = /2048, zero division!) */
+                             {
+-                                int16_t hval = have_hist ? m_hist : g_ctx.history[b->side ^ 1u][MV_FROM64(m)][MV_TO64(m)];
++                                int16_t hval = have_hist ? m_hist : g_ctx.history[b->side ^ 1u][MV_TO64(m)][MV_FROM64(m)];
+                                 R -= (int)(hval >> 11);
+                             }
+                             if (child_chk) R--;
+@@ -1481,10 +1511,10 @@
+                                 }
+                                 learn_quiets(b, ply, m, quiets_tried, n_quiets, bonus);
+                             } else if (cap_vic >= PT_PAWN && cap_vic <= PT_KING) {
+-                                update_history(&g_ctx.cap_hist[moved_pc][MV_TO64(m)][cap_vic], bonus);
++                                history_cell(&g_ctx.cap_hist[moved_pc][MV_TO64(m)][cap_vic], bonus, bonus << 3, 1);
+                             }
+                             for (q = 0; q < n_tacts; q++) {
+-                                update_history(&g_ctx.cap_hist[tacts_att[q]][MV_TO64(tacts_tried[q])][tacts_vic[q]], (int16_t)(-bonus));
++                                history_cell(&g_ctx.cap_hist[tacts_att[q]][MV_TO64(tacts_tried[q])][tacts_vic[q]], -bonus, bonus << 3, 0);
+                             }
+                             break;
+                         }
+--- a/heracles/mac/m68k_hot.S
++++ b/heracles/mac/m68k_hot.S
+@@ -4806,7 +4806,7 @@
+ 	rts
+ 	.size	imprint, .-imprint
+ 
+-| Two real predecessors and the quiet decoder are available. Arguments:
++| Quiet decoder available. Absent keys address zero cells. Arguments:
+ | moves, scores, count, history, board squares, continuation, 2*k1, 2*k2.
+ | d0 and d1 keep long index high words 0 and 1 (tables are 64 KiB apart).
+ 	.text
+@@ -4817,9 +4817,9 @@
+ 	movem.l	%d2-%d7/%a2-%a6,-(%sp)
+ 	move.l	48(%sp),%a0
+ 	move.l	%a0,%a1
+-	move.l	52(%sp),%d6
+-	sub.l	%a0,%d6
+-	move.w	58(%sp),%d0
++	move.w	58(%sp),%d6		| count > 0; scores = moves - 32768
++	move.w	%d6,%d0
++	subq.w	#1,%d6
+ 	add.w	%d0,%d0
+ 	lea	(%a0,%d0.w),%a2
+ 	move.l	60(%sp),%a3
+@@ -4833,43 +4833,42 @@
+ 	moveq	#1,%d1
+ 	swap	%d1
+ .Lch_loop:
+-	cmpa.l	%a2,%a0
+-	bhs.s	.Lch_done
+ 	move.w	(%a0),%d5
+ 	move.w	%d5,%d0
+ 	add.w	%d0,%d0
+-	move.w	(%a4,%d0.w),%d0		| 128*from64 + 2*to64
++	move.w	(%a4,%d0.w),%d0		| 128*to64 + 2*from64
+ 	move.w	(%a3,%d0.w),%d2
+ 	add.w	%d2,%d2
+-	andi.w	#126,%d0
++	add.w	%d0,%d0			| destination in high byte
+ 	move.w	%d5,%d1
+ 	and.w	%d7,%d1
+-	move.b	(%a5,%d1.w),%d1
+-	lsl.w	#7,%d1
+-	or.w	%d1,%d0			| 128*piece + 2*to64
++	move.b	(%a5,%d1.w),%d0		| overwrite origin with piece
++	add.w	%d0,%d0			| 512*to64 + 2*piece
+ 	move.w	%d0,%d1
+ 	eor.w	%d3,%d0
+ 	eor.w	%d4,%d1
+ 	add.w	(%a6,%d0.l),%d2
+ 	add.w	(%a6,%d1.l),%d2
+ 	asr.w	#2,%d2
+-	bmi.s	.Lch_negative
+-	beq.s	.Lch_next
+-	cmpa.l	%a1,%a0
+-	beq.s	.Lch_store
++	bmi.s	.Lch_neg
++	beq.s	.Lch_zero
++.Lch_pos:
+ 	move.w	(%a1),(%a0)
+ 	move.w	%d5,(%a1)
+-.Lch_store:
+-	move.w	%d2,(%a1,%d6.l)
++	move.w	%d2,-32768(%a1)
+ 	addq.l	#2,%a1
+-.Lch_next:
+ 	addq.l	#2,%a0
+-	bra.s	.Lch_loop
+-.Lch_negative:
++	dbra	%d6,.Lch_loop
++	bra.s	.Lch_done
++.Lch_zero:
++	addq.l	#2,%a0
++	dbra	%d6,.Lch_loop
++	bra.s	.Lch_done
++.Lch_neg:
+ 	move.w	-(%a2),(%a0)
+ 	move.w	%d5,(%a2)
+-	move.w	%d2,(%a2,%d6.l)
+-	bra.s	.Lch_loop
++	move.w	%d2,-32768(%a2)
++	dbra	%d6,.Lch_loop
+ .Lch_done:
+ 	move.l	%a2,%d0
+ 	sub.l	48(%sp),%d0

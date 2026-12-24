@@ -1,0 +1,281 @@
+{
+  "input": "05321efc011ef110ff7daca924706303fad8cfe5786f769bc089e85eca990a58",
+  "recognition": {
+    "files": [
+      "board.c",
+      "book.c",
+      "engine_unity.c",
+      "eval.c",
+      "movegen.c",
+      "nnue.c",
+      "search.c",
+      "tt.c",
+      "uci.c"
+    ],
+    "units": {
+      "movegen.c": {
+        "sites": [
+          {
+            "kind": "leap",
+            "out": "out",
+            "x": "from",
+            "y": "to",
+            "tab": "TO88_Q",
+            "i": "d",
+            "bound": "8",
+            "src": "sq",
+            "table": "QUEEN_OFF",
+            "tables": {
+              "QUEEN_OFF": [
+                -17,
+                -16,
+                -15,
+                -1,
+                1,
+                15,
+                16,
+                17
+              ]
+            },
+            "limit": {
+              "-17": 1,
+              "-16": 1,
+              "-15": 1,
+              "-1": 1,
+              "1": 1,
+              "15": 1,
+              "16": 1,
+              "17": 1
+            },
+            "span": [
+              18675,
+              18875
+            ],
+            "store": [
+              18805,
+              18851
+            ],
+            "before": "5a3515df7c04b236fad6fbfe4cf819c2697be70dc1aae85669eebf412570ca94",
+            "file": "movegen.c",
+            "function": "movegen_quiet",
+            "line": 481,
+            "wire": {
+              "rule": [
+                "y",
+                "x"
+              ],
+              "pairs": 4096,
+              "reversed_errors": 4032
+            }
+          },
+          {
+            "kind": "leap",
+            "out": "out",
+            "x": "from",
+            "y": "to",
+            "tab": "TO88_Q",
+            "i": "d",
+            "bound": "8",
+            "src": "sq",
+            "table": "KNIGHT_OFF",
+            "tables": {
+              "KNIGHT_OFF": [
+                -33,
+                -31,
+                -18,
+                -14,
+                14,
+                18,
+                31,
+                33
+              ]
+            },
+            "limit": {
+              "-33": 1,
+              "-31": 1,
+              "-18": 1,
+              "-14": 1,
+              "14": 1,
+              "18": 1,
+              "31": 1,
+              "33": 1
+            },
+            "span": [
+              21182,
+              21423
+            ],
+            "store": [
+              21337,
+              21383
+            ],
+            "before": "dca1b6679a6d6431e29a1c9c7fab6aa185a418458f0e66a614dd5471dc2224ee",
+            "file": "movegen.c",
+            "function": "movegen_quiet",
+            "line": 536,
+            "wire": {
+              "rule": [
+                "y",
+                "x"
+              ],
+              "pairs": 4096,
+              "reversed_errors": 4032
+            }
+          },
+          {
+            "kind": "ray",
+            "out": "out",
+            "x": "from",
+            "y": "to",
+            "tab": "TO88_Q",
+            "i": "d",
+            "bound": "ndirs",
+            "src": "sq",
+            "table": "dirs",
+            "tables": {
+              "BISHOP_OFF": [
+                -17,
+                -15,
+                15,
+                17
+              ],
+              "ROOK_OFF": [
+                -16,
+                -1,
+                1,
+                16
+              ],
+              "QUEEN_OFF": [
+                -17,
+                -16,
+                -15,
+                -1,
+                1,
+                15,
+                16,
+                17
+              ]
+            },
+            "limit": {
+              "-17": 8,
+              "-16": 8,
+              "-15": 8,
+              "-1": 8,
+              "1": 8,
+              "15": 8,
+              "16": 8,
+              "17": 8
+            },
+            "span": [
+              21754,
+              22097
+            ],
+            "store": [
+              21960,
+              22006
+            ],
+            "before": "675c62f5aaf69531e0b9bd2752b63d382501514c6283ae06d1d5a7b26fb610b2",
+            "file": "movegen.c",
+            "function": "movegen_quiet",
+            "line": 550,
+            "wire": {
+              "rule": [
+                "y",
+                "x"
+              ],
+              "pairs": 4096,
+              "reversed_errors": 4032
+            }
+          }
+        ],
+        "declined": {
+          "open effects or different loop": 4,
+          "other expression": 4,
+          "no two-wire solution": 5,
+          "macro endpoint": 8
+        },
+        "tables": {
+          "TO88_Q": {
+            "rule": [
+              "y",
+              "x"
+            ],
+            "pairs": 4096,
+            "reversed_errors": 4032
+          },
+          "TO88_CAP": null
+        },
+        "original": "dbc1e683b686e6956508ef8cb4923b3da9e68ad188b06e1c6cbc7404a0e85ba0"
+      }
+    }
+  },
+  "tests": {
+    "renamed": 3,
+    "effect_rejected": 3
+  },
+  "traffic": {
+    "suites": {
+      "ordinary": {
+        "trace": "3c76cbc7f96386d59855fc61e20c43d51dcfe2a4b549bb2466aa755f10f3f137",
+        "rows": [
+          [
+            406072,
+            406072,
+            297473
+          ],
+          [
+            174784,
+            174784,
+            138562
+          ],
+          [
+            154252,
+            480512,
+            326260
+          ]
+        ]
+      },
+      "late": {
+        "trace": "475ea153db2df33ac86947981f558b9c7019918d96b9415c608248cbef328072",
+        "rows": [
+          [
+            501872,
+            501872,
+            389008
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            361128,
+            1198494,
+            837366
+          ]
+        ]
+      },
+      "second": {
+        "trace": "aa7764030bd86c65e18dedef361b97541acc8899945e834d695066c1b7c11422",
+        "rows": [
+          [
+            231976,
+            231976,
+            117113
+          ],
+          [
+            151904,
+            151904,
+            109594
+          ],
+          [
+            269740,
+            627488,
+            357748
+          ]
+        ]
+      }
+    },
+    "probe": "2e848e36a3f201366839f823d00d82cc03989eed30a65e2399f5d834a39ecfe6"
+  },
+  "clang": "clang version 18.1.8 (Fedora 18.1.8-2.fc40)"
+}

@@ -1,0 +1,217 @@
+{
+  "panel": {
+    "build": {
+      "player": "W112_s2-loop",
+      "arm": "p1-P8-three",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "mac_flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "application": "1df58fd790009591eaed18b24ed0221b79470d6972f4ec0dcffc710dd5aaf404",
+      "disk": "f52d21bfb406209305f377b63f8955f4492915fdeb00b88ccff298ce6d921dbf",
+      "free": 10752,
+      "bytes": 146412,
+      "patch": "dd617c7c5bf25d3d713bb5bdfec2f5c464b29275008b059108e1cf47374b086b",
+      "uci": "7be82ab07172e58c14294a1c664e0db773286c24c4e8fee536b20e03a7399145"
+    },
+    "inputs": {
+      "ordinary": [
+        102400,
+        "e3221eef6fa245eb9802b7485a2afed079563812883503ca50037ed51658e336"
+      ],
+      "late": [
+        102400,
+        "869e5fb196381bb3bde842f15130f30382678a9e8a32f3f1a71b30a4959488aa"
+      ],
+      "second": [
+        65536,
+        "fffe4c065f25341bcfea519170785a9867f4138048662a35c0ca0f05a0a797a8"
+      ]
+    },
+    "suites": {
+      "ordinary": {
+        "trace": "2e2774c65f0b6a6d97425b6161ca81af2c14a8b83db8225b3f3210ad0595a271",
+        "ticks": 49304,
+        "nodes": 409600
+      },
+      "late": {
+        "trace": "e2812483083e6a0f247e53d1c91d5951a3146cbc88fc0392dea98bb3df0e9aad",
+        "ticks": 72423,
+        "nodes": 614400
+      },
+      "second": {
+        "trace": "bedd4329ce1902f4acefeb8302250500460010347c202c8a14c41f9a45b50f03",
+        "ticks": 52511,
+        "nodes": 393216
+      }
+    },
+    "host": "1395db98e7fa8673306ad02307ad72a5d71a421e34868ade524b6fcf5f9bb319",
+    "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+    "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+    "s3": "6a0c7d9e8fb647e82f3ac72d27248314bdc13834a645a34a9b3fab8631824afb",
+    "gcc": "14.2.1",
+    "retro68": "sha256:4209fcd19d391ea8b5323f8e74453ec4e12f8e1c1b496070e77b009c43e70096",
+    "p1": "115c56f1d961314dd5028bb62d131b70708974a8a19235a69fb4d8e87fd0c8b0",
+    "ticks": 174238
+  },
+  "diagnostic": "three",
+  "oracle": "51f0608058af2b940148d23ee1a4e41ca0d83aa8b11322c8d52d6d70c2f317de",
+  "linked": {
+    "calls": {
+      "make_move_search": {
+        "q_entry": 4,
+        "ab_entry": 1
+      },
+      "unmake_move": {
+        "q_entry": 4,
+        "ab_entry": 1,
+        "search_go": 1
+      },
+      "see_ge": {
+        "q_entry": 3,
+        "ab_entry": 3
+      }
+    },
+    "sizes": {
+      "ab_entry": 10164,
+      "q_entry": 3588
+    }
+  },
+  "kernels": {
+    "unmake_move": {
+      "size": 432,
+      "refs": [],
+      "code": "bb32959a7b4d81b5eedde573a4474635d0caccbbcdd303f1c8e87966c24fec4a"
+    },
+    "make_move_search": {
+      "size": 24,
+      "refs": [],
+      "code": "4f7c9aa5bb03c509d456b485b7a18742f5eaf50ca21d952281b742a59c4f08b9"
+    },
+    "make_move_fast": {
+      "size": 1464,
+      "refs": [
+        [
+          194,
+          "ZOB_EP_HI"
+        ],
+        [
+          208,
+          "ZOB_EP"
+        ],
+        [
+          236,
+          "PCSQ_ROW"
+        ],
+        [
+          420,
+          "ZOB_EP_HI"
+        ],
+        [
+          434,
+          "ZOB_EP"
+        ],
+        [
+          454,
+          "CASTLE_MASK"
+        ],
+        [
+          484,
+          "ZOB_CASTLE_HI"
+        ],
+        [
+          506,
+          "ZOB_CASTLE"
+        ],
+        [
+          628,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          752,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          764,
+          "PC_ATK_BIT"
+        ],
+        [
+          782,
+          "DELTA_STEP",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          952,
+          "MAT_SKIP_PC"
+        ],
+        [
+          972,
+          "PCSQ_ROW"
+        ],
+        [
+          1028,
+          "PHASE_WT"
+        ],
+        [
+          1194,
+          "make_move_promo"
+        ],
+        [
+          1272,
+          "make_move_castle"
+        ],
+        [
+          1356,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          1406,
+          "DELTA_STEP",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          1430,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ]
+      ],
+      "code": "77b2b17d52835830b53c232b89802c8d286f7a22837c88e4ef288e917d0d8351"
+    },
+    "see_ge": {
+      "size": 420,
+      "refs": [
+        [
+          76,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          232,
+          "DELTA_STEP",
+          "R_68K_32",
+          "80"
+        ]
+      ],
+      "code": "927f5323fede360523e5b7664d8c5bfd55a690d831bf6d7994aac34e7aa23d55"
+    }
+  },
+  "hunk": "7d59ce00a7c2ac1abcd2a36b1e7cc3288fda107c5a683a80eb6c31ebb31c3398",
+  "passed": true,
+  "wall": 43.00031457998557
+}

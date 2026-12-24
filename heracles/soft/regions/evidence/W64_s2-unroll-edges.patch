@@ -1,0 +1,307 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -1270,13 +1270,30 @@
+         sint have_hist = 0;
+ 
+         /* Pick next move from current stage */
++#if defined(__m68k__) || defined(P6_NATIVE)
+         while (m == MV_NONE) {
+-            if (stage == STG_TT) {
++            switch (stage) {
++            case STG_TT: goto P6_STG_TT;
++            case STG_GEN_TACT: goto P6_STG_GEN_TACT;
++            case STG_GOOD_TACT: goto P6_STG_GOOD_TACT;
++            case STG_KILLER0: goto P6_STG_KILLER0;
++            case STG_KILLER1: goto P6_STG_KILLER1;
++            case STG_COUNTERMOVE: goto P6_STG_COUNTERMOVE;
++            case STG_GEN_QUIET: goto P6_STG_GEN_QUIET;
++            case STG_QUIET: goto P6_STG_QUIET;
++            case STG_BAD_TACT: goto P6_STG_BAD_TACT;
++            case STG_DONE: goto P6_STG_DONE;
++            }
++            break;
++        P6_STG_TT: {
+                 stage = STG_GEN_TACT;
+                 if (tt_move != MV_NONE && is_pseudo_legal(b, tt_move)) {
+                     m = tt_move;
+                 }
+-            } else if (stage == STG_GEN_TACT) {
++            }
++            if (m != MV_NONE) break;
++            goto P6_STG_GEN_TACT;
++        P6_STG_GEN_TACT: {
+ #ifdef __m68k__
+                 cnt = n1_gen(b, moves, 2);
+ #else
+@@ -1285,43 +1302,61 @@
+ #endif
+                 idx = 0;
+                 stage = STG_GOOD_TACT;
+-            } else if (stage == STG_GOOD_TACT) {
++            }
++            if (m != MV_NONE) break;
++            if (stage == STG_GEN_TACT) goto P6_STG_GEN_TACT;
++            goto P6_STG_GOOD_TACT;
++        P6_STG_GOOD_TACT: {
+                 if (idx >= cnt) {
+                     stage = STG_KILLER0;
+                 } else {
+                     HMove cand = idx ? pick_best_move(moves, scores, cnt, idx) : moves[0];
+                     ++idx;
+-                    if (cand == tt_move) continue;
++                    if (cand == tt_move) goto P6_end_STG_GOOD_TACT;
+                     /* Lazy SEE: only check when victim < attacker and not promotion */
+                     if (!MV_IS_PROMO(cand)) {
+                         uint8_t att_pt = PC_TYPE(b->sq[MV_FROM88(cand)]);
+                         uint8_t vic_pt = (MV_FLAGS(cand) == MF_EP) ? PT_PAWN : PC_TYPE(b->sq[MV_TO88(cand)]);
+                         if (vic_pt < att_pt && !see_ge(b, cand, 0)) {
+                             if (n_bad < 32) bad_caps[n_bad++] = cand;
+-                            continue;
++                            goto P6_end_STG_GOOD_TACT;
+                         }
+                     }
+                     m = cand;
+                 }
+-            } else if (stage == STG_KILLER0) {
++            }
++        P6_end_STG_GOOD_TACT:
++            if (m != MV_NONE) break;
++            if (stage == STG_GOOD_TACT) goto P6_STG_GOOD_TACT;
++            goto P6_STG_KILLER0;
++        P6_STG_KILLER0: {
+                 stage = STG_KILLER1;
+                 if (!skip_quiets && k0 != MV_NONE && k0 != tt_move &&
+                     !MV_IS_TACTICAL(k0) && is_pseudo_legal(b, k0)) {
+                     m = k0;
+                 }
+-            } else if (stage == STG_KILLER1) {
++            }
++            if (m != MV_NONE) break;
++            goto P6_STG_KILLER1;
++        P6_STG_KILLER1: {
+                 stage = STG_COUNTERMOVE;
+                 if (!skip_quiets && k1 != MV_NONE && k1 != tt_move && k1 != k0 &&
+                     !MV_IS_TACTICAL(k1) && is_pseudo_legal(b, k1)) {
+                     m = k1;
+                 }
+-            } else if (stage == STG_COUNTERMOVE) {
++            }
++            if (m != MV_NONE) break;
++            goto P6_STG_COUNTERMOVE;
++        P6_STG_COUNTERMOVE: {
+                 stage = STG_GEN_QUIET;
+                 if (!skip_quiets && cm != MV_NONE && cm != tt_move && cm != k0 && cm != k1 &&
+                     !MV_IS_TACTICAL(cm) && is_pseudo_legal(b, cm)) {
+                     m = cm;
+                 }
+-            } else if (stage == STG_GEN_QUIET) {
++            }
++            if (m != MV_NONE) break;
++            goto P6_STG_GEN_QUIET;
++        P6_STG_GEN_QUIET: {
+                 sint prune_quiets = 0;
+                 if (!skip_quiets && !pv_node && !in_chk && !mate_threat && legal > 0 &&
+                     depth <= 4 && best_score > -SCORE_MATE_IN_MAX) {
+@@ -1413,6 +1448,194 @@
+                     idx = 0;
+                     stage = STG_QUIET;
+                 }
++            }
++            if (m != MV_NONE) break;
++            if (stage == STG_GEN_QUIET) goto P6_STG_GEN_QUIET;
++            if (stage == STG_QUIET) goto P6_STG_QUIET;
++            goto P6_STG_BAD_TACT;
++        P6_STG_QUIET: {
++                if (idx >= cnt || skip_quiets) {
++                    stage = STG_BAD_TACT;
++                } else {
++                    HMove cand;
++                    if (idx < q_pos_end) {
++                        cand = pick_best_move(moves, scores, q_pos_end, idx);
++                        m_hist = scores[idx++];
++                    } else if (idx < q_neg_start) {
++                        cand = moves[idx++];
++                        m_hist = 0;
++                    } else {
++                        cand = pick_best_move(moves, scores, cnt, idx);
++                        m_hist = scores[idx++];
++                    }
++                    have_hist = 1;
++                    if (cand == tt_move || cand == k0 || cand == k1 || cand == cm) goto P6_end_STG_QUIET;
++                    m = cand;
++                }
++            }
++        P6_end_STG_QUIET:
++            if (m != MV_NONE) break;
++            if (stage == STG_QUIET) goto P6_STG_QUIET;
++            goto P6_STG_BAD_TACT;
++        P6_STG_BAD_TACT: {
++                if (bad_i >= n_bad) {
++                    stage = STG_DONE;
++                    break;
++                }
++                m = bad_caps[bad_i++];
++                is_bad_cap = 1;
++            }
++            if (m != MV_NONE) break;
++            if (stage == STG_BAD_TACT) goto P6_STG_BAD_TACT;
++            goto P6_STG_DONE;
++        P6_STG_DONE:
++            break;
++        }
++
++#else
++        while (m == MV_NONE) {
++            if (stage == STG_TT) {
++                stage = STG_GEN_TACT;
++                if (tt_move != MV_NONE && is_pseudo_legal(b, tt_move)) {
++                    m = tt_move;
++                }
++            } else if (stage == STG_GEN_TACT) {
++#ifdef __m68k__
++                cnt = n1_gen(b, moves, 2);
++#else
++                cnt = movegen_tactical(b, moves);
++                if (cnt) first_tactical(b, moves, scores, cnt, MV_NONE);
++#endif
++                idx = 0;
++                stage = STG_GOOD_TACT;
++            } else if (stage == STG_GOOD_TACT) {
++                if (idx >= cnt) {
++                    stage = STG_KILLER0;
++                } else {
++                    HMove cand = idx ? pick_best_move(moves, scores, cnt, idx) : moves[0];
++                    ++idx;
++                    if (cand == tt_move) continue;
++                    /* Lazy SEE: only check when victim < attacker and not promotion */
++                    if (!MV_IS_PROMO(cand)) {
++                        uint8_t att_pt = PC_TYPE(b->sq[MV_FROM88(cand)]);
++                        uint8_t vic_pt = (MV_FLAGS(cand) == MF_EP) ? PT_PAWN : PC_TYPE(b->sq[MV_TO88(cand)]);
++                        if (vic_pt < att_pt && !see_ge(b, cand, 0)) {
++                            if (n_bad < 32) bad_caps[n_bad++] = cand;
++                            continue;
++                        }
++                    }
++                    m = cand;
++                }
++            } else if (stage == STG_KILLER0) {
++                stage = STG_KILLER1;
++                if (!skip_quiets && k0 != MV_NONE && k0 != tt_move &&
++                    !MV_IS_TACTICAL(k0) && is_pseudo_legal(b, k0)) {
++                    m = k0;
++                }
++            } else if (stage == STG_KILLER1) {
++                stage = STG_COUNTERMOVE;
++                if (!skip_quiets && k1 != MV_NONE && k1 != tt_move && k1 != k0 &&
++                    !MV_IS_TACTICAL(k1) && is_pseudo_legal(b, k1)) {
++                    m = k1;
++                }
++            } else if (stage == STG_COUNTERMOVE) {
++                stage = STG_GEN_QUIET;
++                if (!skip_quiets && cm != MV_NONE && cm != tt_move && cm != k0 && cm != k1 &&
++                    !MV_IS_TACTICAL(cm) && is_pseudo_legal(b, cm)) {
++                    m = cm;
++                }
++            } else if (stage == STG_GEN_QUIET) {
++                sint prune_quiets = 0;
++                if (!skip_quiets && !pv_node && !in_chk && !mate_threat && legal > 0 &&
++                    depth <= 4 && best_score > -SCORE_MATE_IN_MAX) {
++                    sint lmp_lim = improving ? (int)LMP_IMP[depth] : (int)LMP_NOIMP[depth];
++                    if (n_quiets >= lmp_lim || static_eval + FUT_MARGIN[depth] <= alpha) {
++                        prune_quiets = 1;
++                    }
++                }
++                if (skip_quiets) {
++                    stage = STG_BAD_TACT;
++                } else if (prune_quiets) {
++                    /* Fast path: skip movegen_quiet unless a threat-escape or 7th-rank pawn push may exist */
++                    uint8_t us_c = b->side;
++                    uint8_t rank6 = (us_c == WHITE) ? 0x50u : 0x20u;
++                    sint pi, has_r6 = 0;
++                    for (pi = 0; pi < (int)b->pwcount[us_c]; pi++) {
++                        if ((b->pwlist[us_c][pi] & 0x70u) == rank6) { has_r6 = 1; break; }
++                    }
++                    if (threat_sq == SQ_NONE && !has_r6) {
++                        skip_quiets = 1;
++                        stage = STG_BAD_TACT;
++                    } else {
++                        sint ti, n_sp = 0;
++                        cnt = movegen_quiet(b, moves);
++                        for (ti = 0; ti < cnt; ti++) {
++                            HMove qm = moves[ti];
++                            uint8_t f88 = MV_FROM88(qm);
++                            uint8_t t88 = MV_TO88(qm);
++                            if ((threat_sq != SQ_NONE && f88 == threat_sq) ||
++                                (has_r6 && PC_TYPE(b->sq[f88]) == PT_PAWN && ((t88 & 0x70u) == 0x60u || (t88 & 0x70u) == 0x10u))) {
++                                moves[n_sp] = qm;
++                                scores[n_sp++] = 10000;
++                            }
++                        }
++                        cnt = n_sp;
++                        q_spec_end = n_sp;
++                        q_pos_end = n_sp;
++                        q_neg_start = n_sp;
++                        idx = 0;
++                        stage = (cnt > 0) ? STG_QUIET : STG_BAD_TACT;
++                    }
++                } else {
++                    uint8_t us = b->side;
++                    q_spec_end = 0;
++                    cnt = movegen_quiet(b, moves);
++                    if (cnt > 0) {
++                        uint8_t rank6 = (us == WHITE) ? 0x50u : 0x20u;
++                        sint pi, has_r6 = 0;
++                        for (pi = 0; pi < (int)b->pwcount[us]; pi++) {
++                            if ((b->pwlist[us][pi] & 0x70u) == rank6) { has_r6 = 1; break; }
++                        }
++                        if (threat_sq != SQ_NONE || has_r6) {
++                            /* Pull special quiets (threat-escape & 7th-rank pushes) to [0..q_spec_end-1] BEFORE DNF partition! */
++                            sint ti;
++                            for (ti = 0; ti < cnt; ti++) {
++                                HMove qm = moves[ti];
++                                uint8_t f88 = MV_FROM88(qm);
++                                uint8_t t88 = MV_TO88(qm);
++                                if ((threat_sq != SQ_NONE && f88 == threat_sq) ||
++                                    (has_r6 && PC_TYPE(b->sq[f88]) == PT_PAWN && ((t88 & 0x70u) == 0x60u || (t88 & 0x70u) == 0x10u))) {
++                                    moves[ti] = moves[q_spec_end];
++                                    moves[q_spec_end] = qm;
++                                    scores[q_spec_end++] = 10000;
++                                }
++                            }
++                        }
++                        if (cnt > q_spec_end) {
++#ifdef HERACLES_SB
++                            /* EXP_CONTH / EXP_THREAT: combined ordering value */
++                            uint32_t part = (SW_IS(SW_CONTH) || SW_IS(SW_THREAT))
++                                ? score_quiets_sb(b, ply, moves + q_spec_end, scores + q_spec_end,
++                                                  cnt - q_spec_end, &g_ctx.history[us][0][0])
++                                : score_quiets_part(moves + q_spec_end, scores + q_spec_end,
++                                                    cnt - q_spec_end, &g_ctx.history[us][0][0]);
++#else
++                            uint32_t part = order_quiets(b, ply, moves + q_spec_end, scores + q_spec_end,
++                                                              cnt - q_spec_end, &g_ctx.history[us][0][0]);
++#endif
++                            q_pos_end   = q_spec_end + (int)(part & 0xFFFFu);
++                            q_neg_start = q_spec_end + (int)(part >> 16);
++                        } else {
++                            q_pos_end   = q_spec_end;
++                            q_neg_start = q_spec_end;
++                        }
++                    } else {
++                        q_pos_end = 0;
++                        q_neg_start = 0;
++                    }
++                    idx = 0;
++                    stage = STG_QUIET;
++                }
+             } else if (stage == STG_QUIET) {
+                 if (idx >= cnt || skip_quiets) {
+                     stage = STG_BAD_TACT;
+@@ -1444,6 +1667,7 @@
+             }
+         }
+ 
++#endif
+         if (m == MV_NONE) break;
+         if (m == excl) continue;
+ #ifdef HERACLES_SB

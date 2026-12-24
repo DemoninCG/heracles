@@ -1,0 +1,302 @@
+{
+  "00": {
+    "hits": {
+      "ab_entry": true,
+      "q_entry": true
+    },
+    "exact": true,
+    "residuals": {
+      "ordinary": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "late": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "second": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      }
+    },
+    "bytes": 0
+  },
+  "11": {
+    "hits": {
+      "ab_entry": true,
+      "q_entry": true
+    },
+    "exact": true,
+    "residuals": {
+      "ordinary": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "late": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "second": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      }
+    },
+    "bytes": -10
+  },
+  "22": {
+    "hits": {
+      "ab_entry": true,
+      "q_entry": true
+    },
+    "exact": true,
+    "residuals": {
+      "ordinary": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "late": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "second": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      }
+    },
+    "bytes": 10
+  },
+  "33": {
+    "hits": {
+      "ab_entry": true,
+      "q_entry": true
+    },
+    "exact": true,
+    "residuals": {
+      "ordinary": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "late": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "second": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      }
+    },
+    "bytes": -22
+  },
+  "44": {
+    "hits": {
+      "ab_entry": true,
+      "q_entry": true
+    },
+    "exact": true,
+    "residuals": {
+      "ordinary": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "late": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "second": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      }
+    },
+    "bytes": 11
+  },
+  "55": {
+    "hits": {
+      "ab_entry": true,
+      "q_entry": true
+    },
+    "exact": true,
+    "residuals": {
+      "ordinary": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "late": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "second": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      }
+    },
+    "bytes": 1
+  },
+  "66": {
+    "hits": {
+      "ab_entry": true,
+      "q_entry": true
+    },
+    "exact": true,
+    "residuals": {
+      "ordinary": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "late": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "second": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      }
+    },
+    "bytes": -27
+  },
+  "77": {
+    "hits": {
+      "ab_entry": true,
+      "q_entry": true
+    },
+    "exact": true,
+    "residuals": {
+      "ordinary": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "late": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "second": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      }
+    },
+    "bytes": -26
+  },
+  "73": {
+    "hits": {
+      "ab_entry": true,
+      "q_entry": true
+    },
+    "exact": true,
+    "residuals": {
+      "ordinary": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "late": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "second": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      }
+    },
+    "bytes": -21
+  },
+  "15": {
+    "hits": {
+      "ab_entry": true,
+      "q_entry": true
+    },
+    "exact": true,
+    "residuals": {
+      "ordinary": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "late": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "second": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      }
+    },
+    "bytes": -15
+  },
+  "25": {
+    "hits": {
+      "ab_entry": true,
+      "q_entry": true
+    },
+    "exact": true,
+    "residuals": {
+      "ordinary": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "late": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "second": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      }
+    },
+    "bytes": -4
+  },
+  "52": {
+    "hits": {
+      "ab_entry": true,
+      "q_entry": true
+    },
+    "exact": true,
+    "residuals": {
+      "ordinary": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "late": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      },
+      "second": {
+        "ab_entry": 0,
+        "q_entry": 0,
+        "other": 0
+      }
+    },
+    "bytes": -17
+  }
+}

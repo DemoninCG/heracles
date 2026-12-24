@@ -1,0 +1,41 @@
+{
+  "actual": {
+    "panel": 162938,
+    "full": 2494018,
+    "production": 155820,
+    "diagnostic": 155961,
+    "ordinary": 733103,
+    "late": 969818,
+    "second": 791097
+  },
+  "errors": {
+    "panel": -1,
+    "full": 4,
+    "production": 0,
+    "diagnostic": 0,
+    "ordinary": -1,
+    "late": 6,
+    "second": -1
+  },
+  "comparisons": {
+    "search": {
+      "panel": true,
+      "full": true,
+      "saved": 22406,
+      "gain": 0.89839
+    },
+    "joint": {
+      "panel": true,
+      "full": true,
+      "saved": 8435,
+      "gain": 0.33821
+    },
+    "split": {
+      "panel": true,
+      "full": true,
+      "saved": 13967,
+      "gain": 0.56002
+    }
+  },
+  "passed": true
+}

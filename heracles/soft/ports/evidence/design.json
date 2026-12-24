@@ -1,0 +1,613 @@
+{
+  "order": {
+    "estimate": [
+      "make_move_search",
+      "unmake_move",
+      "see_ge",
+      "n1_gen",
+      "movegen_tactical_q"
+    ],
+    "symbol": [
+      "n1_gen",
+      "see_ge",
+      "unmake_move",
+      "make_move_search",
+      "movegen_tactical_q"
+    ],
+    "shared": [
+      "make_move_search",
+      "n1_gen",
+      "see_ge",
+      "unmake_move",
+      "movegen_tactical_q"
+    ]
+  },
+  "arms": {
+    "make_move_search": [
+      "make_move_search"
+    ],
+    "unmake_move": [
+      "unmake_move"
+    ],
+    "see_ge": [
+      "see_ge"
+    ],
+    "n1_gen": [
+      "n1_gen"
+    ],
+    "glue": [
+      "make_move_search"
+    ],
+    "two": [
+      "make_move_search",
+      "unmake_move"
+    ],
+    "three": [
+      "make_move_search",
+      "unmake_move",
+      "see_ge"
+    ]
+  },
+  "algebra": 6,
+  "routing": "e530a2c6d8baea43b52723bcee4639abb2614d0677b2952b8354de489f49225c",
+  "reports": {
+    "make_move_search": {
+      "make_move_search": {
+        "options": [
+          {
+            "regs": [
+              "a0",
+              "d0",
+              "a1",
+              "d1"
+            ],
+            "copies_avoided": 0
+          },
+          {
+            "regs": [
+              "a0",
+              "d1",
+              "a1",
+              "d0"
+            ],
+            "copies_avoided": 0
+          },
+          {
+            "regs": [
+              "a1",
+              "d0",
+              "a0",
+              "d1"
+            ],
+            "copies_avoided": 0
+          },
+          {
+            "regs": [
+              "a1",
+              "d1",
+              "a0",
+              "d0"
+            ],
+            "copies_avoided": 0
+          }
+        ],
+        "proof": {
+          "carrier": "%d4",
+          "uses": [
+            "move.w %d4,(%a4)",
+            "tst.w %d4",
+            "tst.b %d4",
+            "btst #11,%d4",
+            "btst #3,%d4",
+            "tst.w %d4",
+            "move.w %d4,%d0",
+            "move.w %d4,%d3",
+            "tst.l %d4",
+            "move.w %d4,%d1",
+            "move.b %d4,%d1",
+            "move.w %d4,%d0",
+            "move.w %d4,%d0"
+          ]
+        },
+        "stack": false,
+        "arguments": [
+          "move.l 4(%sp),%a0",
+          "move.w 8(%sp),%d0",
+          "move.l 10(%sp),%a1",
+          "move.w 16(%sp),%d1"
+        ],
+        "original": "4c1c5c8315af1a76d94d61d05127b7178750128c54d170524e76e3c0bf436ee6",
+        "rewritten": "f41a34db7889409020af64af5f80094f09b00174a76ad6be84e87b9727883a92",
+        "callers": [
+          "sint mk = make_move_search(b, tt_move, &u, 0);",
+          "sint mk = make_move_search(b, m, &u, q_in_chk);",
+          "sint mk = make_move_search(b, m, &u, in_chk);"
+        ]
+      }
+    },
+    "unmake_move": {
+      "unmake_move": {
+        "options": [
+          {
+            "regs": [
+              "a0",
+              "a1"
+            ],
+            "copies_avoided": 2
+          },
+          {
+            "regs": [
+              "a1",
+              "a0"
+            ],
+            "copies_avoided": 0
+          }
+        ],
+        "proof": {},
+        "stack": false,
+        "arguments": [
+          "move.l 4(%sp),%a0",
+          "move.l 8(%sp),%a1"
+        ],
+        "original": "d4996e6442b5204a65f175524925fe588cff9c26041b6008a6941f49926971dc",
+        "rewritten": "34bbf34e3916c3c534f5c8ac750ff431f054466a3c7330b7c0107f90f8ff8c2d",
+        "callers": [
+          "unmake_move(b, &u);",
+          "unmake_move(b, &u);",
+          "unmake_move(b, &u);",
+          "unmake_move(b, &u);",
+          "unmake_move(b, &u);"
+        ]
+      }
+    },
+    "see_ge": {
+      "see_ge": {
+        "options": [
+          {
+            "regs": [
+              "a0",
+              "d0",
+              "d1"
+            ],
+            "copies_avoided": 2
+          },
+          {
+            "regs": [
+              "a0",
+              "d1",
+              "d0"
+            ],
+            "copies_avoided": 1
+          },
+          {
+            "regs": [
+              "a1",
+              "d0",
+              "d1"
+            ],
+            "copies_avoided": 1
+          },
+          {
+            "regs": [
+              "a1",
+              "d1",
+              "d0"
+            ],
+            "copies_avoided": 0
+          }
+        ],
+        "proof": {},
+        "stack": false,
+        "arguments": [
+          "move.l 4(%sp),%a0",
+          "move.w 8(%sp),%d0",
+          "move.w 10(%sp),%d1"
+        ],
+        "original": "e7a3770acade1b4882862c177c8281389abeac48335d22d1b1ee552ee0ce923e",
+        "rewritten": "826ea738af51040415e1bdd1a67a79252396fc0f2f8366b0d4d8c0c7fd9cde55",
+        "callers": [
+          "if (vic_pt < att_pt && !see_ge(b, tt_move, 0)) ok_tt = 0;",
+          "if (vic_pt < att_pt && !see_ge(b, m, 0)) continue;",
+          "if (vic_pt < att_pt && !see_ge(b, cand, 0)) {",
+          "if (!see_ge(b, m, SEE_Q_MARGIN[depth])) {",
+          "if (!see_ge(b, m, SEE_C_MARGIN[depth])) continue;"
+        ]
+      }
+    },
+    "n1_gen": {
+      "n1_gen": {
+        "options": [
+          {
+            "regs": [
+              "a1",
+              "a0",
+              "d0"
+            ],
+            "copies_avoided": 1
+          },
+          {
+            "regs": [
+              "a1",
+              "a0",
+              "d1"
+            ],
+            "copies_avoided": 1
+          },
+          {
+            "regs": [
+              "a0",
+              "a1",
+              "d0"
+            ],
+            "copies_avoided": 0
+          },
+          {
+            "regs": [
+              "a0",
+              "a1",
+              "d1"
+            ],
+            "copies_avoided": 0
+          }
+        ],
+        "proof": {
+          "available": [
+            "%a4",
+            "%a6"
+          ]
+        },
+        "stack": false,
+        "arguments": [
+          "move.l 4(%sp),%a1",
+          "move.l 8(%sp),%a0",
+          "move.w 14(%sp),%d0"
+        ],
+        "original": "d1783c53e70e422e10c31693244e17bffc983b823ebe99b8b546d9c89b2a1fba",
+        "rewritten": "5d2efe21ed830b24e76f2963ac4d0b728335a04fe90ff53bb80febf67b274093",
+        "callers": [
+          "int movegen_tactical(const Board *b, HMove *moves) { return n1_gen(b, moves, -1); }",
+          "cnt = n1_gen(b, moves, 2);"
+        ]
+      }
+    },
+    "glue": {
+      "make_move_search": {
+        "options": [
+          {
+            "regs": [
+              "a0",
+              "d0",
+              "a1",
+              "d1"
+            ],
+            "copies_avoided": 0
+          },
+          {
+            "regs": [
+              "a0",
+              "d1",
+              "a1",
+              "d0"
+            ],
+            "copies_avoided": 0
+          },
+          {
+            "regs": [
+              "a1",
+              "d0",
+              "a0",
+              "d1"
+            ],
+            "copies_avoided": 0
+          },
+          {
+            "regs": [
+              "a1",
+              "d1",
+              "a0",
+              "d0"
+            ],
+            "copies_avoided": 0
+          }
+        ],
+        "proof": {
+          "carrier": "%d4",
+          "uses": [
+            "move.w %d4,(%a4)",
+            "tst.w %d4",
+            "tst.b %d4",
+            "btst #11,%d4",
+            "btst #3,%d4",
+            "tst.w %d4",
+            "move.w %d4,%d0",
+            "move.w %d4,%d3",
+            "tst.l %d4",
+            "move.w %d4,%d1",
+            "move.b %d4,%d1",
+            "move.w %d4,%d0",
+            "move.w %d4,%d0"
+          ]
+        },
+        "stack": true,
+        "arguments": [
+          "move.l 4(%sp),%a0",
+          "move.w 8(%sp),%d0",
+          "move.l 10(%sp),%a1"
+        ],
+        "original": "4c1c5c8315af1a76d94d61d05127b7178750128c54d170524e76e3c0bf436ee6",
+        "rewritten": "f7183673d32c4c3945c28faa4327842f86073507369a191a7e4d751b51d51b6c",
+        "callers": [
+          "sint mk = make_move_search(b, tt_move, &u, 0);",
+          "sint mk = make_move_search(b, m, &u, q_in_chk);",
+          "sint mk = make_move_search(b, m, &u, in_chk);"
+        ]
+      }
+    },
+    "two": {
+      "make_move_search": {
+        "options": [
+          {
+            "regs": [
+              "a0",
+              "d0",
+              "a1",
+              "d1"
+            ],
+            "copies_avoided": 0
+          },
+          {
+            "regs": [
+              "a0",
+              "d1",
+              "a1",
+              "d0"
+            ],
+            "copies_avoided": 0
+          },
+          {
+            "regs": [
+              "a1",
+              "d0",
+              "a0",
+              "d1"
+            ],
+            "copies_avoided": 0
+          },
+          {
+            "regs": [
+              "a1",
+              "d1",
+              "a0",
+              "d0"
+            ],
+            "copies_avoided": 0
+          }
+        ],
+        "proof": {
+          "carrier": "%d4",
+          "uses": [
+            "move.w %d4,(%a4)",
+            "tst.w %d4",
+            "tst.b %d4",
+            "btst #11,%d4",
+            "btst #3,%d4",
+            "tst.w %d4",
+            "move.w %d4,%d0",
+            "move.w %d4,%d3",
+            "tst.l %d4",
+            "move.w %d4,%d1",
+            "move.b %d4,%d1",
+            "move.w %d4,%d0",
+            "move.w %d4,%d0"
+          ]
+        },
+        "stack": false,
+        "arguments": [
+          "move.l 4(%sp),%a0",
+          "move.w 8(%sp),%d0",
+          "move.l 10(%sp),%a1",
+          "move.w 16(%sp),%d1"
+        ],
+        "original": "4c1c5c8315af1a76d94d61d05127b7178750128c54d170524e76e3c0bf436ee6",
+        "rewritten": "f41a34db7889409020af64af5f80094f09b00174a76ad6be84e87b9727883a92",
+        "callers": [
+          "sint mk = make_move_search(b, tt_move, &u, 0);",
+          "sint mk = make_move_search(b, m, &u, q_in_chk);",
+          "sint mk = make_move_search(b, m, &u, in_chk);"
+        ]
+      },
+      "unmake_move": {
+        "options": [
+          {
+            "regs": [
+              "a0",
+              "a1"
+            ],
+            "copies_avoided": 2
+          },
+          {
+            "regs": [
+              "a1",
+              "a0"
+            ],
+            "copies_avoided": 0
+          }
+        ],
+        "proof": {},
+        "stack": false,
+        "arguments": [
+          "move.l 4(%sp),%a0",
+          "move.l 8(%sp),%a1"
+        ],
+        "original": "d4996e6442b5204a65f175524925fe588cff9c26041b6008a6941f49926971dc",
+        "rewritten": "34bbf34e3916c3c534f5c8ac750ff431f054466a3c7330b7c0107f90f8ff8c2d",
+        "callers": [
+          "unmake_move(b, &u);",
+          "unmake_move(b, &u);",
+          "unmake_move(b, &u);",
+          "unmake_move(b, &u);",
+          "unmake_move(b, &u);"
+        ]
+      }
+    },
+    "three": {
+      "make_move_search": {
+        "options": [
+          {
+            "regs": [
+              "a0",
+              "d0",
+              "a1",
+              "d1"
+            ],
+            "copies_avoided": 0
+          },
+          {
+            "regs": [
+              "a0",
+              "d1",
+              "a1",
+              "d0"
+            ],
+            "copies_avoided": 0
+          },
+          {
+            "regs": [
+              "a1",
+              "d0",
+              "a0",
+              "d1"
+            ],
+            "copies_avoided": 0
+          },
+          {
+            "regs": [
+              "a1",
+              "d1",
+              "a0",
+              "d0"
+            ],
+            "copies_avoided": 0
+          }
+        ],
+        "proof": {
+          "carrier": "%d4",
+          "uses": [
+            "move.w %d4,(%a4)",
+            "tst.w %d4",
+            "tst.b %d4",
+            "btst #11,%d4",
+            "btst #3,%d4",
+            "tst.w %d4",
+            "move.w %d4,%d0",
+            "move.w %d4,%d3",
+            "tst.l %d4",
+            "move.w %d4,%d1",
+            "move.b %d4,%d1",
+            "move.w %d4,%d0",
+            "move.w %d4,%d0"
+          ]
+        },
+        "stack": false,
+        "arguments": [
+          "move.l 4(%sp),%a0",
+          "move.w 8(%sp),%d0",
+          "move.l 10(%sp),%a1",
+          "move.w 16(%sp),%d1"
+        ],
+        "original": "4c1c5c8315af1a76d94d61d05127b7178750128c54d170524e76e3c0bf436ee6",
+        "rewritten": "f41a34db7889409020af64af5f80094f09b00174a76ad6be84e87b9727883a92",
+        "callers": [
+          "sint mk = make_move_search(b, tt_move, &u, 0);",
+          "sint mk = make_move_search(b, m, &u, q_in_chk);",
+          "sint mk = make_move_search(b, m, &u, in_chk);"
+        ]
+      },
+      "unmake_move": {
+        "options": [
+          {
+            "regs": [
+              "a0",
+              "a1"
+            ],
+            "copies_avoided": 2
+          },
+          {
+            "regs": [
+              "a1",
+              "a0"
+            ],
+            "copies_avoided": 0
+          }
+        ],
+        "proof": {},
+        "stack": false,
+        "arguments": [
+          "move.l 4(%sp),%a0",
+          "move.l 8(%sp),%a1"
+        ],
+        "original": "d4996e6442b5204a65f175524925fe588cff9c26041b6008a6941f49926971dc",
+        "rewritten": "34bbf34e3916c3c534f5c8ac750ff431f054466a3c7330b7c0107f90f8ff8c2d",
+        "callers": [
+          "unmake_move(b, &u);",
+          "unmake_move(b, &u);",
+          "unmake_move(b, &u);",
+          "unmake_move(b, &u);",
+          "unmake_move(b, &u);"
+        ]
+      },
+      "see_ge": {
+        "options": [
+          {
+            "regs": [
+              "a0",
+              "d0",
+              "d1"
+            ],
+            "copies_avoided": 2
+          },
+          {
+            "regs": [
+              "a0",
+              "d1",
+              "d0"
+            ],
+            "copies_avoided": 1
+          },
+          {
+            "regs": [
+              "a1",
+              "d0",
+              "d1"
+            ],
+            "copies_avoided": 1
+          },
+          {
+            "regs": [
+              "a1",
+              "d1",
+              "d0"
+            ],
+            "copies_avoided": 0
+          }
+        ],
+        "proof": {},
+        "stack": false,
+        "arguments": [
+          "move.l 4(%sp),%a0",
+          "move.w 8(%sp),%d0",
+          "move.w 10(%sp),%d1"
+        ],
+        "original": "e7a3770acade1b4882862c177c8281389abeac48335d22d1b1ee552ee0ce923e",
+        "rewritten": "826ea738af51040415e1bdd1a67a79252396fc0f2f8366b0d4d8c0c7fd9cde55",
+        "callers": [
+          "if (vic_pt < att_pt && !see_ge(b, tt_move, 0)) ok_tt = 0;",
+          "if (vic_pt < att_pt && !see_ge(b, m, 0)) continue;",
+          "if (vic_pt < att_pt && !see_ge(b, cand, 0)) {",
+          "if (!see_ge(b, m, SEE_Q_MARGIN[depth])) {",
+          "if (!see_ge(b, m, SEE_C_MARGIN[depth])) continue;"
+        ]
+      }
+    }
+  }
+}

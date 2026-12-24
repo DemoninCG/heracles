@@ -1,0 +1,436 @@
+{
+  "before": {
+    "apply_call": 66,
+    "load_args": 32,
+    "capture_test": 24,
+    "push_head": 98,
+    "read_frame": 180,
+    "outer": 40,
+    "read_result": 4
+  },
+  "after": {
+    "call": 52,
+    "load_args": 40,
+    "head": 22,
+    "read_result": 4,
+    "views": 68,
+    "side": 16
+  },
+  "gate": 8817060,
+  "side": 5285944,
+  "original": 3756,
+  "menu": [
+    {
+      "unroll": 1,
+      "batch": 1,
+      "movem": false,
+      "body_bytes": 76,
+      "inner": 3816,
+      "program": [
+        "move.l (%a0)+,%d0",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          0,
+          0
+        ]
+      ],
+      "clocks": 12905432,
+      "pct": 0.05563
+    },
+    {
+      "unroll": 2,
+      "batch": 1,
+      "movem": false,
+      "body_bytes": 152,
+      "inner": 3256,
+      "program": [
+        "move.l (%a0)+,%d0",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          0,
+          0
+        ],
+        "move.l (%a0)+,%d0",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          1,
+          0
+        ]
+      ],
+      "clocks": 96008312,
+      "pct": 0.413851
+    },
+    {
+      "unroll": 4,
+      "batch": 1,
+      "movem": false,
+      "body_bytes": 304,
+      "inner": 2976,
+      "program": [
+        "move.l (%a0)+,%d0",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          0,
+          0
+        ],
+        "move.l (%a0)+,%d0",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          1,
+          0
+        ],
+        "move.l (%a0)+,%d0",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          2,
+          0
+        ],
+        "move.l (%a0)+,%d0",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          3,
+          0
+        ]
+      ],
+      "clocks": 137559752,
+      "pct": 0.592962
+    },
+    {
+      "unroll": 8,
+      "batch": 1,
+      "movem": false,
+      "body_bytes": 608,
+      "inner": 2836,
+      "program": [
+        "move.l (%a0)+,%d0",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          0,
+          0
+        ],
+        "move.l (%a0)+,%d0",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          1,
+          0
+        ],
+        "move.l (%a0)+,%d0",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          2,
+          0
+        ],
+        "move.l (%a0)+,%d0",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          3,
+          0
+        ],
+        "move.l (%a0)+,%d0",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          4,
+          0
+        ],
+        "move.l (%a0)+,%d0",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          5,
+          0
+        ],
+        "move.l (%a0)+,%d0",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          6,
+          0
+        ],
+        "move.l (%a0)+,%d0",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          7,
+          0
+        ]
+      ],
+      "clocks": 158335472,
+      "pct": 0.682517
+    },
+    {
+      "unroll": 2,
+      "batch": 2,
+      "movem": true,
+      "body_bytes": 152,
+      "inner": 3480,
+      "program": [
+        "movem.l (%a0)+,%d0-%d1",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          0,
+          0
+        ],
+        "sub.l (%a2)+,%d1",
+        "add.l (%a6)+,%d1",
+        "move.l %d1,(%a4)+",
+        [
+          1,
+          1
+        ]
+      ],
+      "clocks": 62767160,
+      "pct": 0.270563
+    },
+    {
+      "unroll": 4,
+      "batch": 2,
+      "movem": true,
+      "body_bytes": 304,
+      "inner": 3200,
+      "program": [
+        "movem.l (%a0)+,%d0-%d1",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          0,
+          0
+        ],
+        "sub.l (%a2)+,%d1",
+        "add.l (%a6)+,%d1",
+        "move.l %d1,(%a4)+",
+        [
+          1,
+          1
+        ],
+        "movem.l (%a0)+,%d0-%d1",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          2,
+          0
+        ],
+        "sub.l (%a2)+,%d1",
+        "add.l (%a6)+,%d1",
+        "move.l %d1,(%a4)+",
+        [
+          3,
+          1
+        ]
+      ],
+      "clocks": 104318600,
+      "pct": 0.449673
+    },
+    {
+      "unroll": 8,
+      "batch": 2,
+      "movem": true,
+      "body_bytes": 608,
+      "inner": 3060,
+      "program": [
+        "movem.l (%a0)+,%d0-%d1",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          0,
+          0
+        ],
+        "sub.l (%a2)+,%d1",
+        "add.l (%a6)+,%d1",
+        "move.l %d1,(%a4)+",
+        [
+          1,
+          1
+        ],
+        "movem.l (%a0)+,%d0-%d1",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          2,
+          0
+        ],
+        "sub.l (%a2)+,%d1",
+        "add.l (%a6)+,%d1",
+        "move.l %d1,(%a4)+",
+        [
+          3,
+          1
+        ],
+        "movem.l (%a0)+,%d0-%d1",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          4,
+          0
+        ],
+        "sub.l (%a2)+,%d1",
+        "add.l (%a6)+,%d1",
+        "move.l %d1,(%a4)+",
+        [
+          5,
+          1
+        ],
+        "movem.l (%a0)+,%d0-%d1",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          6,
+          0
+        ],
+        "sub.l (%a2)+,%d1",
+        "add.l (%a6)+,%d1",
+        "move.l %d1,(%a4)+",
+        [
+          7,
+          1
+        ]
+      ],
+      "clocks": 125094320,
+      "pct": 0.539229
+    },
+    {
+      "unroll": 4,
+      "batch": 4,
+      "movem": true,
+      "body_bytes": 300,
+      "inner": 2864,
+      "program": [
+        "movem.l (%a0)+,%d0-%d3",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          0,
+          0
+        ],
+        "sub.l (%a2)+,%d1",
+        "add.l (%a6)+,%d1",
+        "move.l %d1,(%a4)+",
+        [
+          1,
+          1
+        ],
+        "sub.l (%a2)+,%d2",
+        "add.l (%a6)+,%d2",
+        "move.l %d2,(%a4)+",
+        [
+          2,
+          2
+        ],
+        "sub.l (%a2)+,%d3",
+        "add.l (%a6)+,%d3",
+        "move.l %d3,(%a4)+",
+        [
+          3,
+          3
+        ]
+      ],
+      "clocks": 154180328,
+      "pct": 0.664606
+    },
+    {
+      "unroll": 8,
+      "batch": 4,
+      "movem": true,
+      "body_bytes": 600,
+      "inner": 2724,
+      "program": [
+        "movem.l (%a0)+,%d0-%d3",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          0,
+          0
+        ],
+        "sub.l (%a2)+,%d1",
+        "add.l (%a6)+,%d1",
+        "move.l %d1,(%a4)+",
+        [
+          1,
+          1
+        ],
+        "sub.l (%a2)+,%d2",
+        "add.l (%a6)+,%d2",
+        "move.l %d2,(%a4)+",
+        [
+          2,
+          2
+        ],
+        "sub.l (%a2)+,%d3",
+        "add.l (%a6)+,%d3",
+        "move.l %d3,(%a4)+",
+        [
+          3,
+          3
+        ],
+        "movem.l (%a0)+,%d0-%d3",
+        "sub.l (%a2)+,%d0",
+        "add.l (%a6)+,%d0",
+        "move.l %d0,(%a4)+",
+        [
+          4,
+          0
+        ],
+        "sub.l (%a2)+,%d1",
+        "add.l (%a6)+,%d1",
+        "move.l %d1,(%a4)+",
+        [
+          5,
+          1
+        ],
+        "sub.l (%a2)+,%d2",
+        "add.l (%a6)+,%d2",
+        "move.l %d2,(%a4)+",
+        [
+          6,
+          2
+        ],
+        "sub.l (%a2)+,%d3",
+        "add.l (%a6)+,%d3",
+        "move.l %d3,(%a4)+",
+        [
+          7,
+          3
+        ]
+      ],
+      "clocks": 174956048,
+      "pct": 0.754161
+    }
+  ],
+  "choice": 8
+}

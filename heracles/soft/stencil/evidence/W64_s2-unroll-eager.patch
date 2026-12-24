@@ -1,0 +1,815 @@
+--- a/heracles/mac/m68k_hot.S
++++ b/heracles/mac/m68k_hot.S
+@@ -370,95 +370,724 @@
+ 	move.b	(%a2)+, %d6		| d6.w = king sq
+ 	move.w	%d6, %d0
+ 	or.w	#0x8000, %d0		| d0.w = from | MF_CAPTURE
+-	lea	.mt_queen_off(%pc), %a3
+-	moveq	#7, %d4
+-.mt_k_loop:
+-	move.b	(%a3)+, %d2
+-	ext.w	%d2
+-	add.w	%d6, %d2
+-	move.b	(%a1, %d2.w), %d1
+-	ble.s	.mt_k_next
+-	and.b	#8, %d1
+-	cmp.b	%d5, %d1
+-	bne.s	.mt_k_next
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d0, %d1
+-	move.w	%d1, (%a0)+
+-.mt_k_next:
+-	dbra	%d4, .mt_k_loop
+-
+-	| ---- 3. Other non-pawns (nplist[us][1..npcount-1]) ----
+-	subq.w	#2, %d7			| remaining non-king pieces = npcount - 1; dbra count = npcount - 2
+-	bmi.w	.mt_done
+-
++	moveq #8,%d4
++	lea (%a1,%d6.w),%a4
++.Lp19_6:
++	move.b -17(%a4),%d1
++	ble.s .Lr6_0_out
++.Lr6_0_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr6_0_out
++	moveq #-17,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr6_0_out:
++	move.b -16(%a4),%d1
++	ble.s .Lr6_1_out
++.Lr6_1_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr6_1_out
++	moveq #-16,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr6_1_out:
++	move.b -15(%a4),%d1
++	ble.s .Lr6_2_out
++.Lr6_2_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr6_2_out
++	moveq #-15,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr6_2_out:
++	move.b -1(%a4),%d1
++	ble.s .Lr6_3_out
++.Lr6_3_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr6_3_out
++	moveq #-1,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr6_3_out:
++	move.b 1(%a4),%d1
++	ble.s .Lr6_4_out
++.Lr6_4_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr6_4_out
++	moveq #1,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr6_4_out:
++	move.b 15(%a4),%d1
++	ble.s .Lr6_5_out
++.Lr6_5_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr6_5_out
++	moveq #15,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr6_5_out:
++	move.b 16(%a4),%d1
++	ble.s .Lr6_6_out
++.Lr6_6_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr6_6_out
++	moveq #16,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr6_6_out:
++	move.b 17(%a4),%d1
++	ble.s .Lr6_7_out
++.Lr6_7_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr6_7_out
++	moveq #17,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr6_7_out:
++	subq.w #2,%d7
++	bmi.w .mt_done
+ .mt_np_loop:
+-	moveq	#0, %d6
+-	move.b	(%a2)+, %d6		| d6.w = from
+-	move.w	%d6, %d0
+-	or.w	#0x8000, %d0		| d0.w = from | MF_CAPTURE
+-	move.b	(%a1, %d6.w), %d1
+-	and.b	#7, %d1			| pt = PC_TYPE(sq[from])
+-	cmp.b	#2, %d1			| PT_KNIGHT?
+-	beq.s	.mt_knight
+-	cmp.b	#3, %d1			| PT_BISHOP?
+-	beq.s	.mt_bishop
+-	cmp.b	#4, %d1			| PT_ROOK?
+-	beq.s	.mt_rook
+-	| PT_QUEEN (8 dirs)
+-	lea	.mt_queen_off(%pc), %a3
+-	moveq	#7, %d4
+-	bra.s	.mt_slider
+-.mt_bishop:
+-	lea	.mt_bishop_off(%pc), %a3
+-	moveq	#3, %d4
+-	bra.s	.mt_slider
+-.mt_rook:
+-	lea	.mt_rook_off(%pc), %a3
+-	moveq	#3, %d4
+-
+-.mt_slider:
+-.mt_dir_loop:
+-	move.b	(%a3)+, %d3
+-	ext.w	%d3			| d3.w = step
+-	move.w	%d6, %d2		| to = from
+-.mt_ray:
+-	add.w	%d3, %d2		| 4 cyc: to += step
+-	move.b	(%a1, %d2.w), %d1	| 14 cyc: cap = sq[to] (sets Z & N)
+-	beq.s	.mt_ray			| 10 cyc: empty -> keep sliding!
+-	bmi.s	.mt_next_dir		| 8 cyc: 0x80 offboard -> next dir
+-	and.b	#8, %d1
+-	cmp.b	%d5, %d1
+-	bne.s	.mt_next_dir
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d0, %d1
+-	move.w	%d1, (%a0)+
+-.mt_next_dir:
+-	dbra	%d4, .mt_dir_loop
+-	dbra	%d7, .mt_np_loop
+-	bra.s	.mt_done
+-
+-.mt_knight:
+-	lea	.mt_knight_off(%pc), %a3
+-	moveq	#7, %d4
+-.mt_n_loop:
+-	move.b	(%a3)+, %d2
+-	ext.w	%d2
+-	add.w	%d6, %d2
+-	move.b	(%a1, %d2.w), %d1
+-	ble.s	.mt_n_next
+-	and.b	#8, %d1
+-	cmp.b	%d5, %d1
+-	bne.s	.mt_n_next
+-	move.w	%d2, %d1
+-	lsl.w	#8, %d1
+-	or.w	%d0, %d1
+-	move.w	%d1, (%a0)+
+-.mt_n_next:
+-	dbra	%d4, .mt_n_loop
+-	dbra	%d7, .mt_np_loop
+-
++	moveq #0,%d6
++	move.b (%a2)+,%d6
++	move.w %d6,%d0
++	or.w #0x8000,%d0
++	move.b (%a1,%d6.w),%d1
++	and.b #7,%d1
++	lea (%a1,%d6.w),%a4
++	cmp.b #2,%d1
++	beq.w .Lp19_2
++	cmp.b #3,%d1
++	beq.w .Lp19_3
++	cmp.b #4,%d1
++	beq.w .Lp19_4
++.Lp19_5:
++	moveq #-17,%d2
++	move.b -17(%a4),%d1
++	bne.s .Lr5_0_test
++	moveq #-34,%d2
++	move.b -34(%a4),%d1
++	bne.s .Lr5_0_test
++	moveq #-51,%d2
++	move.b -51(%a4),%d1
++	bne.s .Lr5_0_test
++	moveq #-68,%d2
++	move.b -68(%a4),%d1
++	bne.s .Lr5_0_test
++	moveq #-85,%d2
++	move.b -85(%a4),%d1
++	bne.s .Lr5_0_test
++	moveq #-102,%d2
++	move.b -102(%a4),%d1
++	bne.s .Lr5_0_test
++	moveq #-119,%d2
++	move.b -119(%a4),%d1
++.Lr5_0_test:
++	ble.s .Lr5_0_out
++.Lr5_0_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr5_0_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr5_0_out:
++	moveq #-16,%d2
++	move.b -16(%a4),%d1
++	bne.s .Lr5_1_test
++	moveq #-32,%d2
++	move.b -32(%a4),%d1
++	bne.s .Lr5_1_test
++	moveq #-48,%d2
++	move.b -48(%a4),%d1
++	bne.s .Lr5_1_test
++	moveq #-64,%d2
++	move.b -64(%a4),%d1
++	bne.s .Lr5_1_test
++	moveq #-80,%d2
++	move.b -80(%a4),%d1
++	bne.s .Lr5_1_test
++	moveq #-96,%d2
++	move.b -96(%a4),%d1
++	bne.s .Lr5_1_test
++	moveq #-112,%d2
++	move.b -112(%a4),%d1
++.Lr5_1_test:
++	ble.s .Lr5_1_out
++.Lr5_1_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr5_1_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr5_1_out:
++	moveq #-15,%d2
++	move.b -15(%a4),%d1
++	bne.s .Lr5_2_test
++	moveq #-30,%d2
++	move.b -30(%a4),%d1
++	bne.s .Lr5_2_test
++	moveq #-45,%d2
++	move.b -45(%a4),%d1
++	bne.s .Lr5_2_test
++	moveq #-60,%d2
++	move.b -60(%a4),%d1
++	bne.s .Lr5_2_test
++	moveq #-75,%d2
++	move.b -75(%a4),%d1
++	bne.s .Lr5_2_test
++	moveq #-90,%d2
++	move.b -90(%a4),%d1
++	bne.s .Lr5_2_test
++	moveq #-105,%d2
++	move.b -105(%a4),%d1
++.Lr5_2_test:
++	ble.s .Lr5_2_out
++.Lr5_2_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr5_2_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr5_2_out:
++	moveq #-1,%d2
++	move.b -1(%a4),%d1
++	bne.s .Lr5_3_test
++	moveq #-2,%d2
++	move.b -2(%a4),%d1
++	bne.s .Lr5_3_test
++	moveq #-3,%d2
++	move.b -3(%a4),%d1
++	bne.s .Lr5_3_test
++	moveq #-4,%d2
++	move.b -4(%a4),%d1
++	bne.s .Lr5_3_test
++	moveq #-5,%d2
++	move.b -5(%a4),%d1
++	bne.s .Lr5_3_test
++	moveq #-6,%d2
++	move.b -6(%a4),%d1
++	bne.s .Lr5_3_test
++	moveq #-7,%d2
++	move.b -7(%a4),%d1
++.Lr5_3_test:
++	ble.s .Lr5_3_out
++.Lr5_3_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr5_3_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr5_3_out:
++	moveq #1,%d2
++	move.b 1(%a4),%d1
++	bne.s .Lr5_4_test
++	moveq #2,%d2
++	move.b 2(%a4),%d1
++	bne.s .Lr5_4_test
++	moveq #3,%d2
++	move.b 3(%a4),%d1
++	bne.s .Lr5_4_test
++	moveq #4,%d2
++	move.b 4(%a4),%d1
++	bne.s .Lr5_4_test
++	moveq #5,%d2
++	move.b 5(%a4),%d1
++	bne.s .Lr5_4_test
++	moveq #6,%d2
++	move.b 6(%a4),%d1
++	bne.s .Lr5_4_test
++	moveq #7,%d2
++	move.b 7(%a4),%d1
++.Lr5_4_test:
++	ble.s .Lr5_4_out
++.Lr5_4_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr5_4_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr5_4_out:
++	moveq #15,%d2
++	move.b 15(%a4),%d1
++	bne.s .Lr5_5_test
++	moveq #30,%d2
++	move.b 30(%a4),%d1
++	bne.s .Lr5_5_test
++	moveq #45,%d2
++	move.b 45(%a4),%d1
++	bne.s .Lr5_5_test
++	moveq #60,%d2
++	move.b 60(%a4),%d1
++	bne.s .Lr5_5_test
++	moveq #75,%d2
++	move.b 75(%a4),%d1
++	bne.s .Lr5_5_test
++	moveq #90,%d2
++	move.b 90(%a4),%d1
++	bne.s .Lr5_5_test
++	moveq #105,%d2
++	move.b 105(%a4),%d1
++.Lr5_5_test:
++	ble.s .Lr5_5_out
++.Lr5_5_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr5_5_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr5_5_out:
++	moveq #16,%d2
++	move.b 16(%a4),%d1
++	bne.s .Lr5_6_test
++	moveq #32,%d2
++	move.b 32(%a4),%d1
++	bne.s .Lr5_6_test
++	moveq #48,%d2
++	move.b 48(%a4),%d1
++	bne.s .Lr5_6_test
++	moveq #64,%d2
++	move.b 64(%a4),%d1
++	bne.s .Lr5_6_test
++	moveq #80,%d2
++	move.b 80(%a4),%d1
++	bne.s .Lr5_6_test
++	moveq #96,%d2
++	move.b 96(%a4),%d1
++	bne.s .Lr5_6_test
++	moveq #112,%d2
++	move.b 112(%a4),%d1
++.Lr5_6_test:
++	ble.s .Lr5_6_out
++.Lr5_6_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr5_6_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr5_6_out:
++	moveq #17,%d2
++	move.b 17(%a4),%d1
++	bne.s .Lr5_7_test
++	moveq #34,%d2
++	move.b 34(%a4),%d1
++	bne.s .Lr5_7_test
++	moveq #51,%d2
++	move.b 51(%a4),%d1
++	bne.s .Lr5_7_test
++	moveq #68,%d2
++	move.b 68(%a4),%d1
++	bne.s .Lr5_7_test
++	moveq #85,%d2
++	move.b 85(%a4),%d1
++	bne.s .Lr5_7_test
++	moveq #102,%d2
++	move.b 102(%a4),%d1
++	bne.s .Lr5_7_test
++	moveq #119,%d2
++	move.b 119(%a4),%d1
++.Lr5_7_test:
++	ble.s .Lr5_7_out
++.Lr5_7_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr5_7_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr5_7_out:
++	dbra %d7,.mt_np_loop
++	bra.w .mt_done
++.Lp19_3:
++	moveq #-17,%d2
++	move.b -17(%a4),%d1
++	bne.s .Lr3_0_test
++	moveq #-34,%d2
++	move.b -34(%a4),%d1
++	bne.s .Lr3_0_test
++	moveq #-51,%d2
++	move.b -51(%a4),%d1
++	bne.s .Lr3_0_test
++	moveq #-68,%d2
++	move.b -68(%a4),%d1
++	bne.s .Lr3_0_test
++	moveq #-85,%d2
++	move.b -85(%a4),%d1
++	bne.s .Lr3_0_test
++	moveq #-102,%d2
++	move.b -102(%a4),%d1
++	bne.s .Lr3_0_test
++	moveq #-119,%d2
++	move.b -119(%a4),%d1
++.Lr3_0_test:
++	ble.s .Lr3_0_out
++.Lr3_0_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr3_0_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr3_0_out:
++	moveq #-15,%d2
++	move.b -15(%a4),%d1
++	bne.s .Lr3_1_test
++	moveq #-30,%d2
++	move.b -30(%a4),%d1
++	bne.s .Lr3_1_test
++	moveq #-45,%d2
++	move.b -45(%a4),%d1
++	bne.s .Lr3_1_test
++	moveq #-60,%d2
++	move.b -60(%a4),%d1
++	bne.s .Lr3_1_test
++	moveq #-75,%d2
++	move.b -75(%a4),%d1
++	bne.s .Lr3_1_test
++	moveq #-90,%d2
++	move.b -90(%a4),%d1
++	bne.s .Lr3_1_test
++	moveq #-105,%d2
++	move.b -105(%a4),%d1
++.Lr3_1_test:
++	ble.s .Lr3_1_out
++.Lr3_1_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr3_1_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr3_1_out:
++	moveq #15,%d2
++	move.b 15(%a4),%d1
++	bne.s .Lr3_2_test
++	moveq #30,%d2
++	move.b 30(%a4),%d1
++	bne.s .Lr3_2_test
++	moveq #45,%d2
++	move.b 45(%a4),%d1
++	bne.s .Lr3_2_test
++	moveq #60,%d2
++	move.b 60(%a4),%d1
++	bne.s .Lr3_2_test
++	moveq #75,%d2
++	move.b 75(%a4),%d1
++	bne.s .Lr3_2_test
++	moveq #90,%d2
++	move.b 90(%a4),%d1
++	bne.s .Lr3_2_test
++	moveq #105,%d2
++	move.b 105(%a4),%d1
++.Lr3_2_test:
++	ble.s .Lr3_2_out
++.Lr3_2_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr3_2_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr3_2_out:
++	moveq #17,%d2
++	move.b 17(%a4),%d1
++	bne.s .Lr3_3_test
++	moveq #34,%d2
++	move.b 34(%a4),%d1
++	bne.s .Lr3_3_test
++	moveq #51,%d2
++	move.b 51(%a4),%d1
++	bne.s .Lr3_3_test
++	moveq #68,%d2
++	move.b 68(%a4),%d1
++	bne.s .Lr3_3_test
++	moveq #85,%d2
++	move.b 85(%a4),%d1
++	bne.s .Lr3_3_test
++	moveq #102,%d2
++	move.b 102(%a4),%d1
++	bne.s .Lr3_3_test
++	moveq #119,%d2
++	move.b 119(%a4),%d1
++.Lr3_3_test:
++	ble.s .Lr3_3_out
++.Lr3_3_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr3_3_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr3_3_out:
++	dbra %d7,.mt_np_loop
++	bra.w .mt_done
++.Lp19_4:
++	moveq #-16,%d2
++	move.b -16(%a4),%d1
++	bne.s .Lr4_0_test
++	moveq #-32,%d2
++	move.b -32(%a4),%d1
++	bne.s .Lr4_0_test
++	moveq #-48,%d2
++	move.b -48(%a4),%d1
++	bne.s .Lr4_0_test
++	moveq #-64,%d2
++	move.b -64(%a4),%d1
++	bne.s .Lr4_0_test
++	moveq #-80,%d2
++	move.b -80(%a4),%d1
++	bne.s .Lr4_0_test
++	moveq #-96,%d2
++	move.b -96(%a4),%d1
++	bne.s .Lr4_0_test
++	moveq #-112,%d2
++	move.b -112(%a4),%d1
++.Lr4_0_test:
++	ble.s .Lr4_0_out
++.Lr4_0_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr4_0_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr4_0_out:
++	moveq #-1,%d2
++	move.b -1(%a4),%d1
++	bne.s .Lr4_1_test
++	moveq #-2,%d2
++	move.b -2(%a4),%d1
++	bne.s .Lr4_1_test
++	moveq #-3,%d2
++	move.b -3(%a4),%d1
++	bne.s .Lr4_1_test
++	moveq #-4,%d2
++	move.b -4(%a4),%d1
++	bne.s .Lr4_1_test
++	moveq #-5,%d2
++	move.b -5(%a4),%d1
++	bne.s .Lr4_1_test
++	moveq #-6,%d2
++	move.b -6(%a4),%d1
++	bne.s .Lr4_1_test
++	moveq #-7,%d2
++	move.b -7(%a4),%d1
++.Lr4_1_test:
++	ble.s .Lr4_1_out
++.Lr4_1_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr4_1_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr4_1_out:
++	moveq #1,%d2
++	move.b 1(%a4),%d1
++	bne.s .Lr4_2_test
++	moveq #2,%d2
++	move.b 2(%a4),%d1
++	bne.s .Lr4_2_test
++	moveq #3,%d2
++	move.b 3(%a4),%d1
++	bne.s .Lr4_2_test
++	moveq #4,%d2
++	move.b 4(%a4),%d1
++	bne.s .Lr4_2_test
++	moveq #5,%d2
++	move.b 5(%a4),%d1
++	bne.s .Lr4_2_test
++	moveq #6,%d2
++	move.b 6(%a4),%d1
++	bne.s .Lr4_2_test
++	moveq #7,%d2
++	move.b 7(%a4),%d1
++.Lr4_2_test:
++	ble.s .Lr4_2_out
++.Lr4_2_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr4_2_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr4_2_out:
++	moveq #16,%d2
++	move.b 16(%a4),%d1
++	bne.s .Lr4_3_test
++	moveq #32,%d2
++	move.b 32(%a4),%d1
++	bne.s .Lr4_3_test
++	moveq #48,%d2
++	move.b 48(%a4),%d1
++	bne.s .Lr4_3_test
++	moveq #64,%d2
++	move.b 64(%a4),%d1
++	bne.s .Lr4_3_test
++	moveq #80,%d2
++	move.b 80(%a4),%d1
++	bne.s .Lr4_3_test
++	moveq #96,%d2
++	move.b 96(%a4),%d1
++	bne.s .Lr4_3_test
++	moveq #112,%d2
++	move.b 112(%a4),%d1
++.Lr4_3_test:
++	ble.s .Lr4_3_out
++.Lr4_3_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr4_3_out
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr4_3_out:
++	dbra %d7,.mt_np_loop
++	bra.w .mt_done
++.Lp19_2:
++	move.b -33(%a4),%d1
++	ble.s .Lr2_0_out
++.Lr2_0_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr2_0_out
++	moveq #-33,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr2_0_out:
++	move.b -31(%a4),%d1
++	ble.s .Lr2_1_out
++.Lr2_1_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr2_1_out
++	moveq #-31,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr2_1_out:
++	move.b -18(%a4),%d1
++	ble.s .Lr2_2_out
++.Lr2_2_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr2_2_out
++	moveq #-18,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr2_2_out:
++	move.b -14(%a4),%d1
++	ble.s .Lr2_3_out
++.Lr2_3_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr2_3_out
++	moveq #-14,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr2_3_out:
++	move.b 14(%a4),%d1
++	ble.s .Lr2_4_out
++.Lr2_4_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr2_4_out
++	moveq #14,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr2_4_out:
++	move.b 18(%a4),%d1
++	ble.s .Lr2_5_out
++.Lr2_5_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr2_5_out
++	moveq #18,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr2_5_out:
++	move.b 31(%a4),%d1
++	ble.s .Lr2_6_out
++.Lr2_6_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr2_6_out
++	moveq #31,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr2_6_out:
++	move.b 33(%a4),%d1
++	ble.s .Lr2_7_out
++.Lr2_7_color:
++	and.b %d4,%d1
++	cmp.b %d5,%d1
++	bne.s .Lr2_7_out
++	moveq #33,%d2
++	add.w %d6,%d2
++	lsl.w #8,%d2
++	or.w %d0,%d2
++	move.w %d2,(%a0)+
++.Lr2_7_out:
++	dbra %d7,.mt_np_loop
+ .mt_done:
+ 	move.l %a0,%d0
+ 	move.l 52(%sp),%a0

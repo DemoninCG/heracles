@@ -1,0 +1,63 @@
+{
+  "passed": false,
+  "stop": "verification",
+  "failure": "Traceback (most recent call last):\n  File \"/home/corban/heracles/heracles/soft/contracts/advance.py\", line 73, in advance\n    result = qualify(player, key, trees, expected, parents)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/corban/heracles/heracles/soft/contracts/advance.py\", line 45, in qualify\n    full = gates.full(player, arm(key), lambda src: lower.install(src, trees))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/corban/heracles/heracles/soft/next/gates.py\", line 50, in full\n    diag = build(player, arm, transform, True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/corban/heracles/heracles/soft/next/lab_next.py\", line 62, in build\n    disks.compile_disk(src, folder, flags, mac+extra)\n  File \"/home/corban/heracles/heracles/soft/disks.py\", line 82, in compile_disk\n    macbuild.build.build(name, flags, True)\n  File \"/home/corban/heracles/heracles/trials/build.py\", line 45, in build\n    run([\"bash\", \"../mac/build_mac.sh\"], env=dict(os.environ, HERACLES_FLAGS=\" \".join(flags)))\n  File \"/home/corban/heracles/heracles/trials/build.py\", line 39, in run\n    subprocess.run(cmd, cwd=eng, stdout=log, stderr=subprocess.STDOUT, check=True, **kw)\n  File \"/usr/lib64/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['bash', '../mac/build_mac.sh']' returned non-zero exit status 1.\n",
+  "trees": {
+    "R": [
+      "if",
+      [
+        "ule",
+        100,
+        "h"
+      ],
+      "yes",
+      [
+        "if",
+        [
+          "ult",
+          "h",
+          4
+        ],
+        "no",
+        [
+          "if",
+          [
+            "ult",
+            511,
+            [
+              "sub",
+              "p",
+              4
+            ]
+          ],
+          "slow",
+          [
+            "scan",
+            [
+              "sub",
+              "p",
+              4
+            ],
+            [
+              "shr",
+              [
+                "sub",
+                [
+                  "umin",
+                  "p",
+                  "h"
+                ],
+                2
+              ],
+              1
+            ],
+            2,
+            "hi"
+          ]
+        ]
+      ]
+    ]
+  },
+  "expected": "8043ab30d2e1fe1617c88ca51cfc69181a5047581bbbb56b465b33e03cefb0dd",
+  "wall": 135.73950051004067
+}

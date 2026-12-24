@@ -1,0 +1,293 @@
+{
+  "choice": "joint",
+  "arms": {
+    "ref": {
+      "build": {
+        "player": "W64_s2-unroll",
+        "arm": "ref",
+        "patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 155370,
+        "application": "515dd9c6ac7f4943fc38ba2fd779f776b29aa88c6e93d87424aef7b8ec8f8d45",
+        "free": 1536,
+        "disk": "d6083152c0cd884529e5093fc65fb417d3623489717df81d2cf1fd2b48c1e0c9",
+        "uci": "e6199b5e88fdd4c0caed004c03b44a32ef966c98d4fef2232f3c674e87448a63"
+      },
+      "panel": {
+        "ordinary": 4,
+        "late": 6,
+        "second": 6
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "3c76cbc7f96386d59855fc61e20c43d51dcfe2a4b549bb2466aa755f10f3f137",
+          "ticks": 46550,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "475ea153db2df33ac86947981f558b9c7019918d96b9415c608248cbef328072",
+          "ticks": 70088,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "aa7764030bd86c65e18dedef361b97541acc8899945e834d695066c1b7c11422",
+          "ticks": 48663,
+          "nodes": 393216
+        }
+      },
+      "ticks": 165301,
+      "nodes": 1417216
+    },
+    "hand": {
+      "build": {
+        "player": "W64_s2-unroll",
+        "arm": "hand",
+        "patch": "2cbcf0be3e3758f7c6288a71d79a6f37d6d93d142a481e3af776a27bae3b8be8",
+        "bytes": 155274,
+        "application": "bb23977b3acbbb12cea4741aecc36398db473e84357db3c3b79cc1173fe9dbd7",
+        "free": 1536,
+        "disk": "a8410ff32b36eb5b8c2a338b46ef9ac13908034df0f2191559f954f7d6a456db",
+        "uci": "5f2644fe76e1328b27a240009c9ff7c027fa56bc31766562be63b0567bf8f85f"
+      },
+      "panel": {
+        "ordinary": 4,
+        "late": 6,
+        "second": 6
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "3c76cbc7f96386d59855fc61e20c43d51dcfe2a4b549bb2466aa755f10f3f137",
+          "ticks": 46488,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "475ea153db2df33ac86947981f558b9c7019918d96b9415c608248cbef328072",
+          "ticks": 70002,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "aa7764030bd86c65e18dedef361b97541acc8899945e834d695066c1b7c11422",
+          "ticks": 48631,
+          "nodes": 393216
+        }
+      },
+      "ticks": 165121,
+      "nodes": 1417216
+    },
+    "soft": {
+      "build": {
+        "player": "W64_s2-unroll",
+        "arm": "soft",
+        "patch": "49c45d038f03e5964a545e9673d590b22c2f64eb9a3ea03789e3c070a809da9d",
+        "bytes": 154773,
+        "application": "d449928f0a2bc70ab068197e25c28ae65055ff8b581bf84f5ff291838ac782f0",
+        "free": 2048,
+        "disk": "38d340197af9a326e47479fadf807417e847e5b8e50a33fe8419f94c3f503bfb",
+        "uci": "16c291f9363b10753ccc3700432c861942326d2b3bbc98016f0deb5099d2de56"
+      },
+      "panel": {
+        "ordinary": 4,
+        "late": 6,
+        "second": 6
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "3c76cbc7f96386d59855fc61e20c43d51dcfe2a4b549bb2466aa755f10f3f137",
+          "ticks": 46479,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "475ea153db2df33ac86947981f558b9c7019918d96b9415c608248cbef328072",
+          "ticks": 69997,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "aa7764030bd86c65e18dedef361b97541acc8899945e834d695066c1b7c11422",
+          "ticks": 48629,
+          "nodes": 393216
+        }
+      },
+      "ticks": 165105,
+      "nodes": 1417216
+    },
+    "lift": {
+      "build": {
+        "player": "W64_s2-unroll",
+        "arm": "lift",
+        "patch": "1f22a9725e3990e1e67e5c7f50b0f5bf2632577ed04197b6dbf1a884cce2f581",
+        "bytes": 154773,
+        "application": "f3ac225f0672bdf033a3769a1aad255df1b7b1605c4f7393d80a0219719a8f6c",
+        "free": 2048,
+        "disk": "66ae3248bfa9fbb476501bb896cdbd035b3726930d8281bea213501507fe5664",
+        "uci": "761dec7bbc222d906576b00cc9515e4975d46f29b736992ba56670717e0b0e35"
+      },
+      "panel": {
+        "ordinary": 4,
+        "late": 6,
+        "second": 6
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "3c76cbc7f96386d59855fc61e20c43d51dcfe2a4b549bb2466aa755f10f3f137",
+          "ticks": 46479,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "475ea153db2df33ac86947981f558b9c7019918d96b9415c608248cbef328072",
+          "ticks": 69994,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "aa7764030bd86c65e18dedef361b97541acc8899945e834d695066c1b7c11422",
+          "ticks": 48629,
+          "nodes": 393216
+        }
+      },
+      "ticks": 165102,
+      "nodes": 1417216
+    },
+    "keys": {
+      "build": {
+        "player": "W64_s2-unroll",
+        "arm": "keys",
+        "patch": "3a4e14d87ca39afa97ae8f9c76696d81ccf7cf7d25dea0416a59eab74f4f0afc",
+        "bytes": 154878,
+        "application": "8f3ddb1ac57a1a265fa54ef3fefc564d415410362bc03760f600726dd4ba3717",
+        "free": 2048,
+        "disk": "81b4663947b50e2f4d71527881f2d56c9e04b438400ec217e494d780020314d3",
+        "uci": "aaa10f027e2ad4e9b05ca0ceca3ac500e3ced1f8dc413318768b8858b3211670"
+      },
+      "panel": {
+        "ordinary": 4,
+        "late": 6,
+        "second": 6
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "3c76cbc7f96386d59855fc61e20c43d51dcfe2a4b549bb2466aa755f10f3f137",
+          "ticks": 46274,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "475ea153db2df33ac86947981f558b9c7019918d96b9415c608248cbef328072",
+          "ticks": 69704,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "aa7764030bd86c65e18dedef361b97541acc8899945e834d695066c1b7c11422",
+          "ticks": 48518,
+          "nodes": 393216
+        }
+      },
+      "ticks": 164496,
+      "nodes": 1417216
+    },
+    "joint": {
+      "build": {
+        "player": "W64_s2-unroll",
+        "arm": "joint",
+        "patch": "470cce44696efc94c5d29af3914ebf6f5b4e335d8236dcab9bef233638f2b573",
+        "bytes": 154414,
+        "application": "5815277a42e41552ba4df91ebe4b00b2a4609ba8f5c5beced56cb2775c902ed4",
+        "free": 2560,
+        "disk": "b3f2d0027f6da1425086ce3f181a5fc30bf7492935ecb40e9720fc02a5658682",
+        "uci": "2d0ddc20ea64bb048da7e91d24127f583eb20b827225a560e35b8f699ae30585"
+      },
+      "panel": {
+        "ordinary": 4,
+        "late": 6,
+        "second": 6
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "3c76cbc7f96386d59855fc61e20c43d51dcfe2a4b549bb2466aa755f10f3f137",
+          "ticks": 46199,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "475ea153db2df33ac86947981f558b9c7019918d96b9415c608248cbef328072",
+          "ticks": 69604,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "aa7764030bd86c65e18dedef361b97541acc8899945e834d695066c1b7c11422",
+          "ticks": 48481,
+          "nodes": 393216
+        }
+      },
+      "ticks": 164284,
+      "nodes": 1417216
+    },
+    "packed": {
+      "build": {
+        "player": "W64_s2-unroll",
+        "arm": "packed",
+        "patch": "e7faab2e886002e14eec69d50f0d46a561d70c0dee5b47305653c2c57613f01f",
+        "bytes": 154803,
+        "application": "79573b25452c8876313c68cf3502fa7f57a5a73ce350db2c722331c2d81ed2a6",
+        "free": 2048,
+        "disk": "cf2feae9faf5173330cec2538f2cf65793daf85471ab035feb87360b3ce455b7",
+        "uci": "2d0ddc20ea64bb048da7e91d24127f583eb20b827225a560e35b8f699ae30585"
+      },
+      "panel": {
+        "ordinary": 4,
+        "late": 6,
+        "second": 6
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "3c76cbc7f96386d59855fc61e20c43d51dcfe2a4b549bb2466aa755f10f3f137",
+          "ticks": 46243,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "475ea153db2df33ac86947981f558b9c7019918d96b9415c608248cbef328072",
+          "ticks": 69651,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "aa7764030bd86c65e18dedef361b97541acc8899945e834d695066c1b7c11422",
+          "ticks": 48511,
+          "nodes": 393216
+        }
+      },
+      "ticks": 164405,
+      "nodes": 1417216
+    },
+    "q": {
+      "build": {
+        "player": "W64_s2-unroll",
+        "arm": "q",
+        "patch": "591dfdf0977b448d17df57349350f948b9468923d2bb55c7cb3fed77aab8363b",
+        "bytes": 155438,
+        "application": "b6c6bb8876e87c5b4db6e458c8dbf4d72542f4e6f7e050923f672f416eed2f76",
+        "free": 1536,
+        "disk": "b63472ea08fdf85c7bf61ffe049172d685a25e0aed759e8bf6f426217685b77a",
+        "uci": "ec67fef6ceda4c726be5d5cf41ef38b5c5a3108de4854cc2b5209b658be542fc"
+      },
+      "panel": {
+        "ordinary": 4,
+        "late": 6,
+        "second": 6
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "22b3bffd8c417562d3554e270aabfb3ca1c094ac8ccdefcd4def9eb64564fb0b",
+          "ticks": 46366,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "be5213600f52ccf158d8659fd4111c3acec77df9834bf3f336178a7825d9160f",
+          "ticks": 70240,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "9aee971eb083a97f5c93f9e19db77167b9583afd4b83d31579a6ea2f0d798630",
+          "ticks": 48778,
+          "nodes": 393216
+        }
+      },
+      "ticks": 165384,
+      "nodes": 1417216
+    }
+  }
+}

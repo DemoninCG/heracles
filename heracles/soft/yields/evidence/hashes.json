@@ -1,0 +1,23 @@
+{
+  "W112_s2-loop-flags-decision.json": "8ff72f50d8af7ba249928a67e0df260ef4da77e19b56847a08dfef285549ba1f",
+  "W112_s2-loop-flags-full-time.json": "cb7728785927ddf81149b8e55bc7a887813f153606ae2f254c10bf99eeab517f",
+  "W112_s2-loop-flags-panel.json": "8cb43b169fd41b5970267d939d532acea0fbb82a5aa40fc5e81d96f9161a2188",
+  "W112_s2-loop-flags.json": "a46831cbc00d90f346f5f6cdc3c4ad61200d03ef2c89b4c71147c9c7a581dc3b",
+  "W112_s2-loop-flags.patch": "a7f13e98c97622cea02daba4b1c45279a56737d8d46ab2ff54ae1b5946023dfe",
+  "W112_s2-loop-native.json": "8c897cad3e9ed67a2287afd54f7457eab675e201ade5c810e1ed4a6a9b7c3aff",
+  "W112_s2-loop-parent-links.json": "86842cd46861e27656b9cc074848ee5f622ee6e41d1f6b772530e8755903fa6f",
+  "W64_s2-unroll-flags-decision.json": "d1a40af475f8f43e0add075d947aab7e74608ffbb16b88b423f995669feca718",
+  "W64_s2-unroll-flags-full-time.json": "8914d3638ef0099799da79df55d02355b1a3fc32f9e7255d3f3a90fcb3133960",
+  "W64_s2-unroll-flags-panel.json": "5e2d91b4363974ed2bab09d52f45f0a233eb9a0d33e87c0d7ec9e4dd237931c6",
+  "W64_s2-unroll-flags.json": "d0c9bfcd528cc33cbd3fc1c5adfc738bfb2d98dac9900f789e2f0fd543aa52bb",
+  "W64_s2-unroll-flags.patch": "74ccf3fe19592b93eade65f4fe3d74f10944035656a48937c6769b070ca741f3",
+  "W64_s2-unroll-joint-panel.json": "b9d1038b9fc80036ccf79827c5a0be44a51636ed7b6aa27c5bd053555308646f",
+  "W64_s2-unroll-joint.patch": "d0aae4860f89276f4ccb1877bec2dd92b7582d6f5e75c9f953df20df0c205bdc",
+  "W64_s2-unroll-native.json": "43c945b5622d7d90f416aad83671350be3ee436fab79695aff49249da8909abc",
+  "W64_s2-unroll-parent-links.json": "1c46d44a5eb40fd696f63e3809d88070bb300a84278d3cc254ff22fb94c47d38",
+  "W64_s2-unroll-payload-panel.json": "6b3613cc2d6e0fa1ec0b23b7e37b262e7dbfe93d59bf35115d3c62762a5e71f8",
+  "W64_s2-unroll-payload.patch": "8f7f4f4c6c00607f702c42dec5c27f14a61571dcaab00d19a9468b6221d6a7e3",
+  "choice.json": "2b867fb036410d45a334edf2235fbe4a465ceaf1e194cc8bdfaf4f4e11c93b50",
+  "protocol.json": "15675a92ba90f1c2072ad7411c78e8f17aaa5e9175bcdf61e9c40f0fb3f1f4bc",
+  "selection.json": "922a35c0ef66d79e06cc0be8a4790e1ae981ec17964c1e77cc581191bb89c974"
+}

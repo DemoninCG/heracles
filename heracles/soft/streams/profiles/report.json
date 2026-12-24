@@ -1,0 +1,717 @@
+{
+  "protocol": "869b93562cdbe9ce5e9ba14d379d04940669975ca391eea4f4c741310c249a8d",
+  "base": "95594458b7fb4ef612cd0d9cff9c65ae263d1ebb93805eb4daa9063ed2561684",
+  "table": {
+    "base": {
+      "ticks": 142672,
+      "total": {
+        "injected": 0,
+        "shell": 464489752,
+        "quiet": 464489752,
+        "other": 17008034094,
+        "engine": 17472523846,
+        "correction": 174670
+      },
+      "suites": {
+        "ordinary": {
+          "counts": {
+            "shell": [
+              14195176,
+              131003736
+            ],
+            "other": [
+              427224144,
+              4816823414
+            ]
+          },
+          "correction": {
+            "other": 59990
+          },
+          "instrument_ticks": 40435,
+          "stock_ticks": 40434
+        },
+        "late": {
+          "counts": {
+            "shell": [
+              22908477,
+              203762366
+            ],
+            "other": [
+              636402454,
+              7122588492
+            ]
+          },
+          "correction": {
+            "other": 103190
+          },
+          "instrument_ticks": 59774,
+          "stock_ticks": 59774
+        },
+        "second": {
+          "counts": {
+            "shell": [
+              15056679,
+              129723650
+            ],
+            "other": [
+              453067311,
+              5068622188
+            ]
+          },
+          "correction": {
+            "other": 11490
+          },
+          "instrument_ticks": 42464,
+          "stock_ticks": 42464
+        }
+      }
+    },
+    "leaf": {
+      "ticks": 142055,
+      "total": {
+        "injected": 41169984,
+        "shell": 347449844,
+        "quiet": 388619828,
+        "other": 17008034094,
+        "engine": 17396653922,
+        "correction": 174670
+      },
+      "suites": {
+        "ordinary": {
+          "counts": {
+            "0": [
+              594946,
+              4759568
+            ],
+            "2": [
+              652520,
+              5220160
+            ],
+            "1": [
+              277124,
+              2216992
+            ],
+            "shell": [
+              10285575,
+              95615878
+            ],
+            "other": [
+              427224144,
+              4816823414
+            ]
+          },
+          "correction": {
+            "other": 59990
+          },
+          "instrument_ticks": 40245,
+          "stock_ticks": 40245
+        },
+        "late": {
+          "counts": {
+            "0": [
+              778016,
+              6224128
+            ],
+            "2": [
+              1674732,
+              13397856
+            ],
+            "1": [
+              0,
+              0
+            ],
+            "shell": [
+              16234921,
+              148599738
+            ],
+            "other": [
+              636402454,
+              7122588492
+            ]
+          },
+          "correction": {
+            "other": 103190
+          },
+          "instrument_ticks": 59485,
+          "stock_ticks": 59485
+        },
+        "second": {
+          "counts": {
+            "0": [
+              234226,
+              1873808
+            ],
+            "2": [
+              715496,
+              5723968
+            ],
+            "1": [
+              219188,
+              1753504
+            ],
+            "shell": [
+              11835901,
+              103234228
+            ],
+            "other": [
+              453067311,
+              5068622188
+            ]
+          },
+          "correction": {
+            "other": 11490
+          },
+          "instrument_ticks": 42325,
+          "stock_ticks": 42325
+        }
+      }
+    },
+    "walk": {
+      "ticks": 142096,
+      "total": {
+        "injected": 207518876,
+        "shell": 186008002,
+        "quiet": 393526878,
+        "other": 17008034094,
+        "engine": 17401560972,
+        "correction": 174670
+      },
+      "suites": {
+        "ordinary": {
+          "counts": {
+            "0": [
+              2647741,
+              20251720
+            ],
+            "2": [
+              3689844,
+              28199772
+            ],
+            "1": [
+              1202788,
+              9095656
+            ],
+            "shell": [
+              4794647,
+              52162544
+            ],
+            "other": [
+              427224144,
+              4816823414
+            ]
+          },
+          "correction": {
+            "other": 59990
+          },
+          "instrument_ticks": 40261,
+          "stock_ticks": 40261
+        },
+        "late": {
+          "counts": {
+            "0": [
+              3400526,
+              25798280
+            ],
+            "2": [
+              9226824,
+              70626340
+            ],
+            "1": [
+              0,
+              0
+            ],
+            "shell": [
+              7259036,
+              76286422
+            ],
+            "other": [
+              636402454,
+              7122588492
+            ]
+          },
+          "correction": {
+            "other": 103190
+          },
+          "instrument_ticks": 59521,
+          "stock_ticks": 59521
+        },
+        "second": {
+          "counts": {
+            "0": [
+              1195627,
+              9667504
+            ],
+            "2": [
+              4750164,
+              36364476
+            ],
+            "1": [
+              980360,
+              7515128
+            ],
+            "shell": [
+              6041323,
+              57559036
+            ],
+            "other": [
+              453067311,
+              5068622188
+            ]
+          },
+          "correction": {
+            "other": 11490
+          },
+          "instrument_ticks": 42314,
+          "stock_ticks": 42314
+        }
+      }
+    },
+    "joint": {
+      "ticks": 141745,
+      "total": {
+        "injected": 165409644,
+        "shell": 185296942,
+        "quiet": 350706586,
+        "other": 17008034094,
+        "engine": 17358740680,
+        "correction": 174670
+      },
+      "suites": {
+        "ordinary": {
+          "counts": {
+            "0": [
+              2052795,
+              16087098
+            ],
+            "2": [
+              2711064,
+              22327092
+            ],
+            "1": [
+              925664,
+              7155788
+            ],
+            "shell": [
+              4743888,
+              51851156
+            ],
+            "other": [
+              427224144,
+              4816823414
+            ]
+          },
+          "correction": {
+            "other": 59990
+          },
+          "instrument_ticks": 40160,
+          "stock_ticks": 40160
+        },
+        "late": {
+          "counts": {
+            "0": [
+              2622510,
+              20352168
+            ],
+            "2": [
+              6714726,
+              55553752
+            ],
+            "1": [
+              0,
+              0
+            ],
+            "shell": [
+              7196302,
+              76002726
+            ],
+            "other": [
+              636402454,
+              7122588492
+            ]
+          },
+          "correction": {
+            "other": 103190
+          },
+          "instrument_ticks": 59351,
+          "stock_ticks": 59351
+        },
+        "second": {
+          "counts": {
+            "0": [
+              961401,
+              8027922
+            ],
+            "2": [
+              3676920,
+              29925012
+            ],
+            "1": [
+              761172,
+              5980812
+            ],
+            "shell": [
+              6012327,
+              57443060
+            ],
+            "other": [
+              453067311,
+              5068622188
+            ]
+          },
+          "correction": {
+            "other": 11490
+          },
+          "instrument_ticks": 42234,
+          "stock_ticks": 42234
+        }
+      }
+    },
+    "one2": {
+      "ticks": 142170,
+      "total": {
+        "injected": 107805856,
+        "shell": 294992742,
+        "quiet": 402798598,
+        "other": 17008034094,
+        "engine": 17410832692,
+        "correction": 174670
+      },
+      "suites": {
+        "ordinary": {
+          "counts": {
+            "2": [
+              2711064,
+              22327092
+            ],
+            "shell": [
+              9707035,
+              96526424
+            ],
+            "other": [
+              427224144,
+              4816823414
+            ]
+          },
+          "correction": {
+            "other": 59990
+          },
+          "instrument_ticks": 40335,
+          "stock_ticks": 40335
+        },
+        "late": {
+          "counts": {
+            "2": [
+              6714726,
+              55553752
+            ],
+            "shell": [
+              11525234,
+              114479214
+            ],
+            "other": [
+              636402454,
+              7122588492
+            ]
+          },
+          "correction": {
+            "other": 103190
+          },
+          "instrument_ticks": 59498,
+          "stock_ticks": 59498
+        },
+        "second": {
+          "counts": {
+            "2": [
+              3676920,
+              29925012
+            ],
+            "shell": [
+              8991617,
+              83987104
+            ],
+            "other": [
+              453067311,
+              5068622188
+            ]
+          },
+          "correction": {
+            "other": 11490
+          },
+          "instrument_ticks": 42337,
+          "stock_ticks": 42337
+        }
+      }
+    },
+    "one0": {
+      "ticks": 142330,
+      "total": {
+        "injected": 44467188,
+        "shell": 377835216,
+        "quiet": 422302404,
+        "other": 17008034094,
+        "engine": 17430336498,
+        "correction": 174670
+      },
+      "suites": {
+        "ordinary": {
+          "counts": {
+            "0": [
+              2052795,
+              16087098
+            ],
+            "shell": [
+              10778969,
+              99641684
+            ],
+            "other": [
+              427224144,
+              4816823414
+            ]
+          },
+          "correction": {
+            "other": 59990
+          },
+          "instrument_ticks": 40310,
+          "stock_ticks": 40310
+        },
+        "late": {
+          "counts": {
+            "0": [
+              2622510,
+              20352168
+            ],
+            "shell": [
+              18579545,
+              164061774
+            ],
+            "other": [
+              636402454,
+              7122588492
+            ]
+          },
+          "correction": {
+            "other": 103190
+          },
+          "instrument_ticks": 59617,
+          "stock_ticks": 59617
+        },
+        "second": {
+          "counts": {
+            "0": [
+              961401,
+              8027922
+            ],
+            "shell": [
+              13369228,
+              114131758
+            ],
+            "other": [
+              453067311,
+              5068622188
+            ]
+          },
+          "correction": {
+            "other": 11490
+          },
+          "instrument_ticks": 42404,
+          "stock_ticks": 42403
+        }
+      }
+    },
+    "one1": {
+      "ticks": 142574,
+      "total": {
+        "injected": 13136600,
+        "shell": 439061544,
+        "quiet": 452198144,
+        "other": 17008034094,
+        "engine": 17460232238,
+        "correction": 174670
+      },
+      "suites": {
+        "ordinary": {
+          "counts": {
+            "1": [
+              925664,
+              7155788
+            ],
+            "shell": [
+              12755245,
+              117824464
+            ],
+            "other": [
+              427224144,
+              4816823414
+            ]
+          },
+          "correction": {
+            "other": 59990
+          },
+          "instrument_ticks": 40385,
+          "stock_ticks": 40385
+        },
+        "late": {
+          "counts": {
+            "1": [
+              0,
+              0
+            ],
+            "shell": [
+              22941810,
+              202793000
+            ],
+            "other": [
+              636402454,
+              7122588492
+            ]
+          },
+          "correction": {
+            "other": 103190
+          },
+          "instrument_ticks": 59766,
+          "stock_ticks": 59766
+        },
+        "second": {
+          "counts": {
+            "1": [
+              761172,
+              5980812
+            ],
+            "shell": [
+              13819194,
+              118444080
+            ],
+            "other": [
+              453067311,
+              5068622188
+            ]
+          },
+          "correction": {
+            "other": 11490
+          },
+          "instrument_ticks": 42423,
+          "stock_ticks": 42423
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "savings": {
+      "leaf": {
+        "injected": -41169984,
+        "shell": 117039908,
+        "quiet": 75869924,
+        "other": 0,
+        "engine": 75869924,
+        "correction": 0,
+        "ticks": 617,
+        "residual": 3.801
+      },
+      "walk": {
+        "injected": -207518876,
+        "shell": 278481750,
+        "quiet": 70962874,
+        "other": 0,
+        "engine": 70962874,
+        "correction": 0,
+        "ticks": 576,
+        "residual": 2.461
+      },
+      "joint": {
+        "injected": -165409644,
+        "shell": 279192810,
+        "quiet": 113783166,
+        "other": 0,
+        "engine": 113783166,
+        "correction": 0,
+        "ticks": 927,
+        "residual": 7.377
+      },
+      "one2": {
+        "injected": -107805856,
+        "shell": 169497010,
+        "quiet": 61691154,
+        "other": 0,
+        "engine": 61691154,
+        "correction": 0,
+        "ticks": 502,
+        "residual": 3.397
+      },
+      "one0": {
+        "injected": -44467188,
+        "shell": 86654536,
+        "quiet": 42187348,
+        "other": 0,
+        "engine": 42187348,
+        "correction": 0,
+        "ticks": 342,
+        "residual": 1.032
+      },
+      "one1": {
+        "injected": -13136600,
+        "shell": 25428208,
+        "quiet": 12291608,
+        "other": 0,
+        "engine": 12291608,
+        "correction": 0,
+        "ticks": 98,
+        "residual": -1.344
+      }
+    },
+    "group_surplus": {
+      "injected": 0,
+      "shell": -2386944,
+      "quiet": -2386944,
+      "other": 0,
+      "engine": -2386944,
+      "correction": 0,
+      "ticks": -15,
+      "residual": 4.292
+    },
+    "permission_surplus": {
+      "injected": 83279216,
+      "shell": -116328848,
+      "quiet": -33049632,
+      "other": 0,
+      "engine": -33049632,
+      "correction": 0,
+      "ticks": -266,
+      "residual": 1.115
+    },
+    "write": {
+      "injected": 42109232,
+      "shell": 711060,
+      "quiet": 42820292,
+      "other": 0,
+      "engine": 42820292,
+      "correction": 0,
+      "ticks": 351,
+      "residual": 4.916
+    },
+    "negative_controls": {
+      "taken": 2237688,
+      "lost_copy": 6085496
+    },
+    "predicted": [
+      2,
+      0,
+      1
+    ],
+    "stock": [
+      2,
+      0,
+      1
+    ],
+    "function": [
+      2,
+      0,
+      1
+    ]
+  },
+  "checker": "2ca8993c1f72e1cae2e2831ae1ef70164e36db49fca6aed55dd2193e9e16fcbe",
+  "files": {
+    "attribution.md": "a331152d0b8303a05e36651169e6cdbc4d5bcfc05dffba72b0655e3ff65f1425",
+    "rays20.py": "e58a6adbc725a386f0affdc1d7213b1d04856c049cde62897d8905d8563757db",
+    "profile20.py": "7d9f4baff03a55373d5975bab8746b75ea8294bdba0d7d9e4e317124ca0e8f45"
+  }
+}

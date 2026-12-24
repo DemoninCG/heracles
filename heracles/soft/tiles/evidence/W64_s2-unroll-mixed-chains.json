@@ -1,0 +1,75 @@
+{
+  "build": {
+    "player": "W64_s2-unroll",
+    "arm": "p1-P4-mixed-chains",
+    "flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "mac_flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "application": "0c88cb949c46692be1c62d3be0ed1de282ff29d79d3e4dccea763de85f9105a9",
+    "disk": "cccdbd028c0bf5beb70232c8da4ff37943208377721873f1f752dbb2439ebc79",
+    "free": 14848,
+    "bytes": 142290,
+    "patch": "47f18db6e6503805857258488465cab0da8c5c020f2f93c1a21982774bf375f2",
+    "uci": "6779cdbc982f46366c8d43a1011b74b71a9f0eb189ef731c6d338dfd36c57dc5"
+  },
+  "body": "62711a37cba4470f347cecec8ee429e46d095e153c6c8942eadf3a12421cf5e1",
+  "cases": [
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": "e2e4 c7c5 e4e5 d7d5 e5d6 e7d6 g1f3 g8f6 f1b5 b8c6 e1g1 f8e7 d2d4 e8g8",
+      "intervals": 105,
+      "checks": 665
+    },
+    {
+      "fen": "r3k2r/ppp2ppp/8/3pP3/8/8/PPP2PPP/R3K2R w KQkq d6 0 1",
+      "moves": "e1c1 e8d7 d1d5 d7e6 h1e1 e6d5 e1d1 d5e4",
+      "intervals": 36,
+      "checks": 156
+    },
+    {
+      "fen": "r3k2r/1P6/8/3pP3/8/8/6p1/R2K3R w kq d6 0 1",
+      "moves": "d1e1 e8d7 b7a8q g2h1q e1d2 h1a1 a8d5 d7e7",
+      "intervals": 36,
+      "checks": 156
+    }
+  ],
+  "signatures": {
+    "nnue_refresh_m68k": {
+      "size": 190,
+      "refs": [],
+      "code": "2f350b05a692615a19d20f627a6bd4c5e30014982f088e7eacf646cf7d6900b1"
+    },
+    "nnue_apply_both_m68k": {
+      "size": 2300,
+      "refs": [
+        [
+          14,
+          "edge_direct"
+        ],
+        [
+          30,
+          "edge_bank"
+        ]
+      ],
+      "code": "bc79139d7110710b1dd3f97c13c0886cb9d019a26d9424ce993fbf4ac8bc2e4b"
+    },
+    "nnue_upd_cap_m68k": {
+      "size": 260,
+      "refs": [],
+      "code": "8a64781721b2aa449acbefb7fa221fa499f1532af65285311f698a37ac74de4f"
+    },
+    "nnue_upd_quiet_m68k": {
+      "size": 192,
+      "refs": [],
+      "code": "e789cd5c8cb2ea7a3e750e3f7465db44b1f874b2941fe039c55bb6e9f28f5ed6"
+    }
+  },
+  "production": "3cd0670d03e583094b6dd439cff76a9243c9fee9586c08a44feee33651066845"
+}

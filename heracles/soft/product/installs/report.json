@@ -1,0 +1,331 @@
+{
+  "layout": {
+    "accuracy": {
+      "held_out": {
+        "local": {
+          "min": -27,
+          "max": 49,
+          "matches": 44,
+          "false_fit": 12707,
+          "false_reject": 979
+        },
+        "sum": {
+          "min": 0,
+          "max": 64,
+          "matches": 334,
+          "false_fit": 18336,
+          "false_reject": 0
+        },
+        "aligned": {
+          "min": 0,
+          "max": 0,
+          "matches": 896,
+          "false_fit": 0,
+          "false_reject": 0
+        }
+      },
+      "components": {
+        "code": {
+          "misses": 0,
+          "errors": {},
+          "example": null
+        },
+        "data": {
+          "misses": 0,
+          "errors": {},
+          "example": null
+        },
+        "reloc": {
+          "misses": 0,
+          "errors": {},
+          "example": null
+        }
+      }
+    },
+    "axes": {
+      "eager": [
+        "7",
+        "7",
+        "gb",
+        "0pv"
+      ],
+      "residue": [
+        "01257",
+        "012347",
+        "0cgrb",
+        "0pv"
+      ]
+    },
+    "low": 154906,
+    "high": 156099,
+    "denominator": 2088571416,
+    "joint": {
+      "local": {
+        "menu": 960,
+        "counts": {
+          "missed": 26,
+          "infeasible": 30,
+          "same": 1138
+        },
+        "max_loss": 0,
+        "first": {
+          "cap": 154906,
+          "expected": "7700",
+          "selected": null,
+          "status": "missed"
+        }
+      },
+      "sum": {
+        "menu": 960,
+        "counts": {
+          "infeasible": 160,
+          "same": 1034
+        },
+        "max_loss": 0,
+        "first": {
+          "cap": 154906,
+          "expected": "7700",
+          "selected": "77g0",
+          "status": "infeasible"
+        }
+      },
+      "aligned": {
+        "menu": 960,
+        "counts": {
+          "same": 1194
+        },
+        "max_loss": 0,
+        "first": null
+      },
+      "eager": {
+        "menu": 6,
+        "counts": {
+          "missed": 32,
+          "same": 1162
+        },
+        "max_loss": 0,
+        "first": {
+          "cap": 154906,
+          "expected": "7700",
+          "selected": null,
+          "status": "missed"
+        }
+      },
+      "residue": {
+        "menu": 450,
+        "counts": {
+          "same": 1194
+        },
+        "max_loss": 0,
+        "first": null
+      }
+    },
+    "fixed": {
+      "local": {
+        "menu": 15,
+        "counts": {
+          "empty": 23490,
+          "same": 46854,
+          "infeasible": 5049,
+          "missed": 590,
+          "lost": 433
+        },
+        "max_loss": 948211422864,
+        "first": {
+          "cap": 155468,
+          "expected": "00r0",
+          "selected": "00b0",
+          "status": "infeasible"
+        }
+      },
+      "sum": {
+        "menu": 15,
+        "counts": {
+          "empty": 23608,
+          "same": 45480,
+          "infeasible": 7328
+        },
+        "max_loss": 0,
+        "first": {
+          "cap": 155468,
+          "expected": "00r0",
+          "selected": "00b0",
+          "status": "infeasible"
+        }
+      },
+      "aligned": {
+        "menu": 15,
+        "counts": {
+          "empty": 23608,
+          "same": 52808
+        },
+        "max_loss": 0,
+        "first": null
+      },
+      "eager": {
+        "menu": 6,
+        "counts": {
+          "empty": 23608,
+          "same": 50280,
+          "lost": 1696,
+          "missed": 832
+        },
+        "max_loss": 444865711608,
+        "first": {
+          "cap": 155468,
+          "expected": "00r0",
+          "selected": "00g0",
+          "status": "lost"
+        }
+      },
+      "residue": {
+        "menu": 15,
+        "counts": {
+          "empty": 23608,
+          "same": 52808
+        },
+        "max_loss": 0,
+        "first": null
+      }
+    },
+    "frontier": {
+      "154906": "7700",
+      "154938": "77g0",
+      "155102": "77b0",
+      "155228": "77gv",
+      "155360": "77bp",
+      "155392": "77bv"
+    }
+  },
+  "pruning": {
+    "checks": 33024,
+    "axes": [
+      "7",
+      "7",
+      "0grb",
+      "0pv"
+    ],
+    "selection": {
+      "joint": {
+        "menu": 12,
+        "counts": {
+          "same": 1194
+        },
+        "max_loss": 0,
+        "first": null
+      },
+      "fixed": {
+        "menu": 12,
+        "counts": {
+          "empty": 23608,
+          "same": 52808
+        },
+        "max_loss": 0,
+        "first": null
+      }
+    },
+    "levels": {
+      "0": {
+        "work": {
+          "pairs": 0,
+          "closed": 79,
+          "scored": 960
+        },
+        "objects": null
+      },
+      "1": {
+        "work": {
+          "pairs": 69,
+          "closed": 13,
+          "scored": 12
+        },
+        "objects": [
+          [
+            "77"
+          ],
+          [
+            "00",
+            "0p",
+            "0v",
+            "g0",
+            "gp",
+            "gv",
+            "r0",
+            "rp",
+            "rv",
+            "b0",
+            "bp",
+            "bv"
+          ]
+        ]
+      },
+      "2": {
+        "work": {
+          "pairs": 135,
+          "closed": 13,
+          "scored": 8
+        },
+        "objects": [
+          [
+            "77"
+          ],
+          [
+            "00",
+            "g0",
+            "gv",
+            "r0",
+            "rv",
+            "b0",
+            "bp",
+            "bv"
+          ]
+        ]
+      }
+    },
+    "domains": {
+      "4": {
+        "tasks": 1,
+        "all": 960,
+        "single": 12,
+        "nested": 8,
+        "prices": 6
+      },
+      "3": {
+        "tasks": 24,
+        "all": 3840,
+        "single": 219,
+        "nested": 155,
+        "prices": 114
+      },
+      "2": {
+        "tasks": 207,
+        "all": 5760,
+        "single": 1215,
+        "nested": 959,
+        "prices": 740
+      },
+      "1": {
+        "tasks": 752,
+        "all": 3840,
+        "single": 1968,
+        "nested": 1968,
+        "prices": 1711
+      },
+      "0": {
+        "tasks": 960,
+        "all": 960,
+        "single": 960,
+        "nested": 960,
+        "prices": 960
+      }
+    },
+    "calibrated": 22,
+    "exact": 960
+  },
+  "player": "0753488fbf7475dad4fef3091752d056e8b5831992ddb8aff8762567ba0932c6",
+  "methods": {
+    "frontier.py": "e115edbb998af0b8de4d5dab8f76f5011b188bbf7198db62b2b6b0eaa47db8c0",
+    "dominance.py": "84d8a2c17fdb5170ea297c02f091705d1956e03fbd6ad6a994b287ea10dcb022",
+    "dominance.md": "bb90fb7069a2362f2fef6fa55dfa1bb8c75f3e3f48005f1834304cc4e52d73ef"
+  }
+}

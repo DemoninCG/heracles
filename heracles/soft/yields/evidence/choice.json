@@ -1,0 +1,21 @@
+{
+  "protocol": "15675a92ba90f1c2072ad7411c78e8f17aaa5e9175bcdf61e9c40f0fb3f1f4bc",
+  "passed": [
+    "flags"
+  ],
+  "advance": [
+    "flags"
+  ],
+  "saved": {
+    "flags": 533,
+    "joint": 27
+  },
+  "joint_over": {
+    "flags": false
+  },
+  "hunks": {
+    "flags": "ebf9b01e1806d81f93e93e371a9df68caa6c0ecccbbad2bbc4b70cdd0dfda9a5",
+    "payload": "01ca820a92d3f23dcac2090aefea189e2e7a073f747a27ffd1fe7fde3f1a6f20",
+    "joint": "6f16d2cfab1456e7ba7a24368a5d003df528fa4d74aa98de7e49d9a1cdd2495d"
+  }
+}

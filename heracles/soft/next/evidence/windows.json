@@ -1,0 +1,7110 @@
+{
+  "controls": {
+    "add": [
+      0,
+      1
+    ],
+    "move": [
+      0,
+      0
+    ],
+    "rejected": 8
+  },
+  "summary": {
+    "0": {
+      "all": 32,
+      "one": 0,
+      "pareto": 0,
+      "exposed": 0,
+      "beam": 0
+    },
+    "1": {
+      "all": 8,
+      "one": 8,
+      "pareto": 8,
+      "exposed": 0,
+      "beam": 0
+    },
+    "2": {
+      "all": 0,
+      "one": 0,
+      "pareto": 0,
+      "exposed": 0,
+      "beam": 0
+    }
+  },
+  "examples": {
+    "all-0": {
+      "row": {
+        "width": 2,
+        "reg": 0,
+        "swap": false,
+        "tail": [
+          "reload"
+        ],
+        "k": 0,
+        "kept": {
+          "all": 241,
+          "one": 1,
+          "pareto": 1,
+          "exposed": 8,
+          "beam": 8
+        },
+        "direct": [
+          [
+            8,
+            2
+          ]
+        ],
+        "prices": {
+          "all": [
+            [
+              20,
+              6
+            ]
+          ],
+          "one": [
+            [
+              20,
+              6
+            ]
+          ],
+          "pareto": [
+            [
+              20,
+              6
+            ]
+          ],
+          "exposed": [
+            [
+              20,
+              6
+            ]
+          ],
+          "beam": [
+            [
+              20,
+              6
+            ]
+          ]
+        },
+        "subproblems": 2472,
+        "cache_hits": 10327
+      },
+      "reachable": [
+        "move.w %d0,(%a0)+"
+      ],
+      "surviving": [
+        "move.w %d0,(%a0)+",
+        "move.w -2(%a0),%d0"
+      ],
+      "consumer": [
+        "move.w -2(%a0),%d0"
+      ],
+      "evicted": null,
+      "rival": [
+        "move.w %d0,(%a0)+"
+      ]
+    },
+    "all-1": {
+      "row": {
+        "width": 2,
+        "reg": 0,
+        "swap": false,
+        "tail": [
+          "reload",
+          "test"
+        ],
+        "k": 1,
+        "kept": {
+          "all": 241,
+          "one": 1,
+          "pareto": 1,
+          "exposed": 85,
+          "beam": 85
+        },
+        "direct": [
+          [
+            8,
+            2
+          ]
+        ],
+        "prices": {
+          "all": [
+            [
+              12,
+              4
+            ]
+          ],
+          "one": [
+            [
+              12,
+              4
+            ]
+          ],
+          "pareto": [
+            [
+              12,
+              4
+            ]
+          ],
+          "exposed": [
+            [
+              12,
+              4
+            ]
+          ],
+          "beam": [
+            [
+              12,
+              4
+            ]
+          ]
+        },
+        "subproblems": 2472,
+        "cache_hits": 10327
+      },
+      "reachable": [
+        "move.w %d0,(%a0)+"
+      ],
+      "surviving": [
+        "move.w %d0,(%a0)+",
+        "tst.w %d0"
+      ],
+      "consumer": [
+        "move.w -2(%a0),%d0",
+        "tst.w %d0"
+      ],
+      "evicted": null,
+      "rival": [
+        "move.w %d0,(%a0)+"
+      ]
+    },
+    "one-1": {
+      "row": {
+        "width": 2,
+        "reg": 0,
+        "swap": true,
+        "tail": [
+          "reload"
+        ],
+        "k": 1,
+        "kept": {
+          "all": 53,
+          "one": 1,
+          "pareto": 1,
+          "exposed": 34,
+          "beam": 34
+        },
+        "direct": [
+          [
+            12,
+            4
+          ]
+        ],
+        "prices": {
+          "all": [
+            [
+              12,
+              4
+            ]
+          ],
+          "one": [
+            [
+              16,
+              6
+            ]
+          ],
+          "pareto": [
+            [
+              16,
+              6
+            ]
+          ],
+          "exposed": [
+            [
+              12,
+              4
+            ]
+          ],
+          "beam": [
+            [
+              12,
+              4
+            ]
+          ]
+        },
+        "subproblems": 2038,
+        "cache_hits": 6993
+      },
+      "reachable": [
+        "swap %d1",
+        "move.w %d0,(%a0)+"
+      ],
+      "surviving": [
+        "move.w %d0,(%a0)+",
+        "swap %d1",
+        "tst.w %d0"
+      ],
+      "consumer": [
+        "move.w -2(%a0),%d0"
+      ],
+      "evicted": [
+        "swap %d1",
+        "move.w %d0,(%a0)+"
+      ],
+      "rival": [
+        "move.w %d0,(%a0)+",
+        "swap %d1"
+      ]
+    },
+    "pareto-1": {
+      "row": {
+        "width": 2,
+        "reg": 0,
+        "swap": true,
+        "tail": [
+          "reload"
+        ],
+        "k": 1,
+        "kept": {
+          "all": 53,
+          "one": 1,
+          "pareto": 1,
+          "exposed": 34,
+          "beam": 34
+        },
+        "direct": [
+          [
+            12,
+            4
+          ]
+        ],
+        "prices": {
+          "all": [
+            [
+              12,
+              4
+            ]
+          ],
+          "one": [
+            [
+              16,
+              6
+            ]
+          ],
+          "pareto": [
+            [
+              16,
+              6
+            ]
+          ],
+          "exposed": [
+            [
+              12,
+              4
+            ]
+          ],
+          "beam": [
+            [
+              12,
+              4
+            ]
+          ]
+        },
+        "subproblems": 2038,
+        "cache_hits": 6993
+      },
+      "reachable": [
+        "swap %d1",
+        "move.w %d0,(%a0)+"
+      ],
+      "surviving": [
+        "move.w %d0,(%a0)+",
+        "swap %d1",
+        "tst.w %d0"
+      ],
+      "consumer": [
+        "move.w -2(%a0),%d0"
+      ],
+      "evicted": [
+        "swap %d1",
+        "move.w %d0,(%a0)+"
+      ],
+      "rival": [
+        "move.w %d0,(%a0)+",
+        "swap %d1"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            20,
+            6
+          ]
+        ],
+        "one": [
+          [
+            20,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            20,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            20,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            20,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 85,
+        "beam": 85
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            8,
+            2
+          ]
+        ],
+        "one": [
+          [
+            8,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            8,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            8,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            8,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 241,
+        "beam": 241
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            8,
+            2
+          ]
+        ],
+        "one": [
+          [
+            8,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            8,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            8,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            8,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            24,
+            8
+          ]
+        ],
+        "one": [
+          [
+            24,
+            8
+          ]
+        ],
+        "pareto": [
+          [
+            24,
+            8
+          ]
+        ],
+        "exposed": [
+          [
+            24,
+            8
+          ]
+        ],
+        "beam": [
+          [
+            24,
+            8
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 85,
+        "beam": 85
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 241,
+        "beam": 241
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            8,
+            2
+          ]
+        ],
+        "one": [
+          [
+            8,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            8,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            8,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            8,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 85,
+        "beam": 85
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            8,
+            2
+          ]
+        ],
+        "one": [
+          [
+            8,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            8,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            8,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            8,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 241,
+        "beam": 241
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            8,
+            2
+          ]
+        ],
+        "one": [
+          [
+            8,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            8,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            8,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            8,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            24,
+            8
+          ]
+        ],
+        "one": [
+          [
+            24,
+            8
+          ]
+        ],
+        "pareto": [
+          [
+            24,
+            8
+          ]
+        ],
+        "exposed": [
+          [
+            24,
+            8
+          ]
+        ],
+        "beam": [
+          [
+            24,
+            8
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 85,
+        "beam": 85
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 241,
+        "beam": 241
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 85,
+        "beam": 85
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 241,
+        "beam": 241
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            24,
+            8
+          ]
+        ],
+        "one": [
+          [
+            24,
+            8
+          ]
+        ],
+        "pareto": [
+          [
+            24,
+            8
+          ]
+        ],
+        "exposed": [
+          [
+            24,
+            8
+          ]
+        ],
+        "beam": [
+          [
+            24,
+            8
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            28,
+            10
+          ]
+        ],
+        "one": [
+          [
+            28,
+            10
+          ]
+        ],
+        "pareto": [
+          [
+            28,
+            10
+          ]
+        ],
+        "exposed": [
+          [
+            28,
+            10
+          ]
+        ],
+        "beam": [
+          [
+            28,
+            10
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            6
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            6
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          16,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            28,
+            10
+          ]
+        ],
+        "one": [
+          [
+            28,
+            10
+          ]
+        ],
+        "pareto": [
+          [
+            28,
+            10
+          ]
+        ],
+        "exposed": [
+          [
+            28,
+            10
+          ]
+        ],
+        "beam": [
+          [
+            28,
+            10
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          16,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            6
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          16,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            6
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          16,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            6
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          16,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            6
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          16,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            6
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            20,
+            6
+          ]
+        ],
+        "one": [
+          [
+            20,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            20,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            20,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            20,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 85,
+        "beam": 85
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            8,
+            2
+          ]
+        ],
+        "one": [
+          [
+            8,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            8,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            8,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            8,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 241,
+        "beam": 241
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            8,
+            2
+          ]
+        ],
+        "one": [
+          [
+            8,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            8,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            8,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            8,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            24,
+            8
+          ]
+        ],
+        "one": [
+          [
+            24,
+            8
+          ]
+        ],
+        "pareto": [
+          [
+            24,
+            8
+          ]
+        ],
+        "exposed": [
+          [
+            24,
+            8
+          ]
+        ],
+        "beam": [
+          [
+            24,
+            8
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 85,
+        "beam": 85
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 241,
+        "beam": 241
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            8,
+            2
+          ]
+        ],
+        "one": [
+          [
+            8,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            8,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            8,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            8,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 85,
+        "beam": 85
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            8,
+            2
+          ]
+        ],
+        "one": [
+          [
+            8,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            8,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            8,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            8,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 241,
+        "beam": 241
+      },
+      "direct": [
+        [
+          8,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            8,
+            2
+          ]
+        ],
+        "one": [
+          [
+            8,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            8,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            8,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            8,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            24,
+            8
+          ]
+        ],
+        "one": [
+          [
+            24,
+            8
+          ]
+        ],
+        "pareto": [
+          [
+            24,
+            8
+          ]
+        ],
+        "exposed": [
+          [
+            24,
+            8
+          ]
+        ],
+        "beam": [
+          [
+            24,
+            8
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 85,
+        "beam": 85
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 241,
+        "beam": 241
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 85,
+        "beam": 85
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 241,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 241,
+        "beam": 241
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2472,
+      "cache_hits": 10327
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            24,
+            8
+          ]
+        ],
+        "one": [
+          [
+            24,
+            8
+          ]
+        ],
+        "pareto": [
+          [
+            24,
+            8
+          ]
+        ],
+        "exposed": [
+          [
+            24,
+            8
+          ]
+        ],
+        "beam": [
+          [
+            24,
+            8
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            28,
+            10
+          ]
+        ],
+        "one": [
+          [
+            28,
+            10
+          ]
+        ],
+        "pareto": [
+          [
+            28,
+            10
+          ]
+        ],
+        "exposed": [
+          [
+            28,
+            10
+          ]
+        ],
+        "beam": [
+          [
+            28,
+            10
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            6
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            6
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          12,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            4
+          ]
+        ],
+        "one": [
+          [
+            12,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          16,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            28,
+            10
+          ]
+        ],
+        "one": [
+          [
+            28,
+            10
+          ]
+        ],
+        "pareto": [
+          [
+            28,
+            10
+          ]
+        ],
+        "exposed": [
+          [
+            28,
+            10
+          ]
+        ],
+        "beam": [
+          [
+            28,
+            10
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          16,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            6
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          16,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            6
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          16,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            6
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          16,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            6
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 2,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          16,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            6
+          ]
+        ],
+        "one": [
+          [
+            16,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2038,
+      "cache_hits": 6993
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            28,
+            6
+          ]
+        ],
+        "one": [
+          [
+            28,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            28,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            28,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            28,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 87,
+        "beam": 87
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            2
+          ]
+        ],
+        "one": [
+          [
+            12,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 243,
+        "beam": 243
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            2
+          ]
+        ],
+        "one": [
+          [
+            12,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            32,
+            8
+          ]
+        ],
+        "one": [
+          [
+            32,
+            8
+          ]
+        ],
+        "pareto": [
+          [
+            32,
+            8
+          ]
+        ],
+        "exposed": [
+          [
+            32,
+            8
+          ]
+        ],
+        "beam": [
+          [
+            32,
+            8
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 87,
+        "beam": 87
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            4
+          ]
+        ],
+        "one": [
+          [
+            16,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 243,
+        "beam": 243
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            2
+          ]
+        ],
+        "one": [
+          [
+            12,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            4
+          ]
+        ],
+        "one": [
+          [
+            16,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 87,
+        "beam": 87
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            2
+          ]
+        ],
+        "one": [
+          [
+            12,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 243,
+        "beam": 243
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            2
+          ]
+        ],
+        "one": [
+          [
+            12,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          18,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            34,
+            8
+          ]
+        ],
+        "one": [
+          [
+            34,
+            8
+          ]
+        ],
+        "pareto": [
+          [
+            34,
+            8
+          ]
+        ],
+        "exposed": [
+          [
+            34,
+            8
+          ]
+        ],
+        "beam": [
+          [
+            34,
+            8
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 87,
+        "beam": 87
+      },
+      "direct": [
+        [
+          18,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            18,
+            4
+          ]
+        ],
+        "one": [
+          [
+            18,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            18,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            18,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            18,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 243,
+        "beam": 243
+      },
+      "direct": [
+        [
+          18,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            18,
+            4
+          ]
+        ],
+        "one": [
+          [
+            18,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            18,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            18,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            18,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          18,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            18,
+            4
+          ]
+        ],
+        "one": [
+          [
+            18,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            18,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            18,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            18,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 87,
+        "beam": 87
+      },
+      "direct": [
+        [
+          18,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            18,
+            4
+          ]
+        ],
+        "one": [
+          [
+            18,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            18,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            18,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            18,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": false,
+      "tail": [
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 243,
+        "beam": 243
+      },
+      "direct": [
+        [
+          18,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            18,
+            4
+          ]
+        ],
+        "one": [
+          [
+            18,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            18,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            18,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            18,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            32,
+            8
+          ]
+        ],
+        "one": [
+          [
+            32,
+            8
+          ]
+        ],
+        "pareto": [
+          [
+            32,
+            8
+          ]
+        ],
+        "exposed": [
+          [
+            32,
+            8
+          ]
+        ],
+        "beam": [
+          [
+            32,
+            8
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            4
+          ]
+        ],
+        "one": [
+          [
+            20,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            20,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            4
+          ]
+        ],
+        "one": [
+          [
+            16,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            36,
+            10
+          ]
+        ],
+        "one": [
+          [
+            36,
+            10
+          ]
+        ],
+        "pareto": [
+          [
+            36,
+            10
+          ]
+        ],
+        "exposed": [
+          [
+            36,
+            10
+          ]
+        ],
+        "beam": [
+          [
+            36,
+            10
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            20,
+            6
+          ]
+        ],
+        "one": [
+          [
+            20,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            20,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            20,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            20,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            4
+          ]
+        ],
+        "one": [
+          [
+            16,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            20,
+            6
+          ]
+        ],
+        "one": [
+          [
+            20,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            20,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            20,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            20,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            4
+          ]
+        ],
+        "one": [
+          [
+            20,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            20,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            4
+          ]
+        ],
+        "one": [
+          [
+            16,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          22,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            38,
+            10
+          ]
+        ],
+        "one": [
+          [
+            38,
+            10
+          ]
+        ],
+        "pareto": [
+          [
+            38,
+            10
+          ]
+        ],
+        "exposed": [
+          [
+            38,
+            10
+          ]
+        ],
+        "beam": [
+          [
+            38,
+            10
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          22,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            22,
+            6
+          ]
+        ],
+        "one": [
+          [
+            22,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            22,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            22,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            22,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          22,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            22,
+            6
+          ]
+        ],
+        "one": [
+          [
+            22,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            22,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            22,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            22,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          22,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            22,
+            6
+          ]
+        ],
+        "one": [
+          [
+            22,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            22,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            22,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            22,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          22,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            22,
+            6
+          ]
+        ],
+        "one": [
+          [
+            22,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            22,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            22,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            22,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 0,
+      "swap": true,
+      "tail": [
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          22,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            22,
+            6
+          ]
+        ],
+        "one": [
+          [
+            22,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            22,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            22,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            22,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            28,
+            6
+          ]
+        ],
+        "one": [
+          [
+            28,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            28,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            28,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            28,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 87,
+        "beam": 87
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            2
+          ]
+        ],
+        "one": [
+          [
+            12,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 243,
+        "beam": 243
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            2
+          ]
+        ],
+        "one": [
+          [
+            12,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            32,
+            8
+          ]
+        ],
+        "one": [
+          [
+            32,
+            8
+          ]
+        ],
+        "pareto": [
+          [
+            32,
+            8
+          ]
+        ],
+        "exposed": [
+          [
+            32,
+            8
+          ]
+        ],
+        "beam": [
+          [
+            32,
+            8
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 87,
+        "beam": 87
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            4
+          ]
+        ],
+        "one": [
+          [
+            16,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 243,
+        "beam": 243
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            2
+          ]
+        ],
+        "one": [
+          [
+            12,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            4
+          ]
+        ],
+        "one": [
+          [
+            16,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 87,
+        "beam": 87
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            2
+          ]
+        ],
+        "one": [
+          [
+            12,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 243,
+        "beam": 243
+      },
+      "direct": [
+        [
+          12,
+          2
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            12,
+            2
+          ]
+        ],
+        "one": [
+          [
+            12,
+            2
+          ]
+        ],
+        "pareto": [
+          [
+            12,
+            2
+          ]
+        ],
+        "exposed": [
+          [
+            12,
+            2
+          ]
+        ],
+        "beam": [
+          [
+            12,
+            2
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          18,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            34,
+            8
+          ]
+        ],
+        "one": [
+          [
+            34,
+            8
+          ]
+        ],
+        "pareto": [
+          [
+            34,
+            8
+          ]
+        ],
+        "exposed": [
+          [
+            34,
+            8
+          ]
+        ],
+        "beam": [
+          [
+            34,
+            8
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 87,
+        "beam": 87
+      },
+      "direct": [
+        [
+          18,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            18,
+            4
+          ]
+        ],
+        "one": [
+          [
+            18,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            18,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            18,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            18,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 243,
+        "beam": 243
+      },
+      "direct": [
+        [
+          18,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            18,
+            4
+          ]
+        ],
+        "one": [
+          [
+            18,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            18,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            18,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            18,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          18,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            18,
+            4
+          ]
+        ],
+        "one": [
+          [
+            18,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            18,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            18,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            18,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 87,
+        "beam": 87
+      },
+      "direct": [
+        [
+          18,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            18,
+            4
+          ]
+        ],
+        "one": [
+          [
+            18,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            18,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            18,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            18,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": false,
+      "tail": [
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 243,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 243,
+        "beam": 243
+      },
+      "direct": [
+        [
+          18,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            18,
+            4
+          ]
+        ],
+        "one": [
+          [
+            18,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            18,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            18,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            18,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2579,
+      "cache_hits": 10656
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            32,
+            8
+          ]
+        ],
+        "one": [
+          [
+            32,
+            8
+          ]
+        ],
+        "pareto": [
+          [
+            32,
+            8
+          ]
+        ],
+        "exposed": [
+          [
+            32,
+            8
+          ]
+        ],
+        "beam": [
+          [
+            32,
+            8
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            4
+          ]
+        ],
+        "one": [
+          [
+            20,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            20,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            4
+          ]
+        ],
+        "one": [
+          [
+            16,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            36,
+            10
+          ]
+        ],
+        "one": [
+          [
+            36,
+            10
+          ]
+        ],
+        "pareto": [
+          [
+            36,
+            10
+          ]
+        ],
+        "exposed": [
+          [
+            36,
+            10
+          ]
+        ],
+        "beam": [
+          [
+            36,
+            10
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            20,
+            6
+          ]
+        ],
+        "one": [
+          [
+            20,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            20,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            20,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            20,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload",
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            4
+          ]
+        ],
+        "one": [
+          [
+            16,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "test"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            20,
+            6
+          ]
+        ],
+        "one": [
+          [
+            20,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            20,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            20,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            20,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "test"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            4
+          ]
+        ],
+        "one": [
+          [
+            20,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            20,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "test"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          16,
+          4
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            16,
+            4
+          ]
+        ],
+        "one": [
+          [
+            16,
+            4
+          ]
+        ],
+        "pareto": [
+          [
+            16,
+            4
+          ]
+        ],
+        "exposed": [
+          [
+            16,
+            4
+          ]
+        ],
+        "beam": [
+          [
+            16,
+            4
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          22,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            38,
+            10
+          ]
+        ],
+        "one": [
+          [
+            38,
+            10
+          ]
+        ],
+        "pareto": [
+          [
+            38,
+            10
+          ]
+        ],
+        "exposed": [
+          [
+            38,
+            10
+          ]
+        ],
+        "beam": [
+          [
+            38,
+            10
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          22,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            22,
+            6
+          ]
+        ],
+        "one": [
+          [
+            22,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            22,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            22,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            22,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "reload",
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          22,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            22,
+            6
+          ]
+        ],
+        "one": [
+          [
+            22,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            22,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            22,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            22,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "cmp"
+      ],
+      "k": 0,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 8,
+        "beam": 8
+      },
+      "direct": [
+        [
+          22,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            22,
+            6
+          ]
+        ],
+        "one": [
+          [
+            22,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            22,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            22,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            22,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "cmp"
+      ],
+      "k": 1,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 34,
+        "beam": 34
+      },
+      "direct": [
+        [
+          22,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            22,
+            6
+          ]
+        ],
+        "one": [
+          [
+            22,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            22,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            22,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            22,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    },
+    {
+      "width": 4,
+      "reg": 1,
+      "swap": true,
+      "tail": [
+        "cmp"
+      ],
+      "k": 2,
+      "kept": {
+        "all": 53,
+        "one": 1,
+        "pareto": 1,
+        "exposed": 53,
+        "beam": 53
+      },
+      "direct": [
+        [
+          22,
+          6
+        ]
+      ],
+      "prices": {
+        "all": [
+          [
+            22,
+            6
+          ]
+        ],
+        "one": [
+          [
+            22,
+            6
+          ]
+        ],
+        "pareto": [
+          [
+            22,
+            6
+          ]
+        ],
+        "exposed": [
+          [
+            22,
+            6
+          ]
+        ],
+        "beam": [
+          [
+            22,
+            6
+          ]
+        ]
+      },
+      "subproblems": 2070,
+      "cache_hits": 7057
+    }
+  ]
+}

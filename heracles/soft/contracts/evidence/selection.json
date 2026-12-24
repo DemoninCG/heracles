@@ -1,0 +1,188 @@
+{
+  "routes": {
+    "RB1_filters": 375273,
+    "RC2_filters": 370239,
+    "RC2_extra_fallbacks": {
+      "horizon": 799,
+      "ab": 4235,
+      "checked": 0
+    },
+    "identical_on_intersection": true
+  },
+  "leaders": [
+    "RC2",
+    "WB2"
+  ],
+  "qualified": {
+    "W64_s2-unroll": [
+      "RB1",
+      "RC2",
+      "WB2",
+      "joint"
+    ],
+    "W112_s2-loop": [
+      "RC2",
+      "RB1",
+      "WB2",
+      "joint"
+    ]
+  },
+  "both": [
+    "RB1",
+    "RC2",
+    "WB2",
+    "joint"
+  ],
+  "comparisons": {
+    "W64_s2-unroll": {
+      "RA2": {
+        "RB1": {
+          "panel": false,
+          "full": false
+        },
+        "RC2": {
+          "panel": false,
+          "full": false
+        },
+        "WB2": {
+          "panel": false,
+          "full": false
+        },
+        "joint": {
+          "panel": false,
+          "full": false
+        }
+      },
+      "RB1": {
+        "RA2": {
+          "panel": true,
+          "full": true
+        },
+        "RC2": {
+          "panel": false,
+          "full": false
+        },
+        "WB2": {
+          "panel": false,
+          "full": false
+        },
+        "joint": {
+          "panel": false,
+          "full": false
+        }
+      },
+      "RC2": {
+        "RA2": {
+          "panel": true,
+          "full": true
+        },
+        "RB1": {
+          "panel": false,
+          "full": false
+        },
+        "WB2": {
+          "panel": false,
+          "full": false
+        },
+        "joint": {
+          "panel": false,
+          "full": false
+        }
+      },
+      "WB2": {
+        "RA2": {
+          "panel": false,
+          "full": true
+        },
+        "RB1": {
+          "panel": false,
+          "full": false
+        },
+        "RC2": {
+          "panel": false,
+          "full": false
+        },
+        "joint": {
+          "panel": false,
+          "full": false
+        }
+      },
+      "joint": {
+        "RA2": {
+          "panel": true,
+          "full": true
+        },
+        "RB1": {
+          "panel": true,
+          "full": true
+        },
+        "RC2": {
+          "panel": true,
+          "full": true
+        },
+        "WB2": {
+          "panel": true,
+          "full": true
+        }
+      }
+    },
+    "W112_s2-loop": {
+      "RC2": {
+        "RB1": {
+          "panel": false,
+          "full": false
+        },
+        "WB2": {
+          "panel": false,
+          "full": false
+        },
+        "joint": {
+          "panel": false,
+          "full": false
+        }
+      },
+      "RB1": {
+        "RC2": {
+          "panel": false,
+          "full": false
+        },
+        "WB2": {
+          "panel": false,
+          "full": false
+        },
+        "joint": {
+          "panel": false,
+          "full": false
+        }
+      },
+      "WB2": {
+        "RC2": {
+          "panel": false,
+          "full": false
+        },
+        "RB1": {
+          "panel": false,
+          "full": false
+        },
+        "joint": {
+          "panel": false,
+          "full": false
+        }
+      },
+      "joint": {
+        "RC2": {
+          "panel": true,
+          "full": true
+        },
+        "RB1": {
+          "panel": true,
+          "full": true
+        },
+        "WB2": {
+          "panel": true,
+          "full": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -1051,9 +1051,16 @@
+     uint8_t tacts_att[32];
+     uint8_t tacts_vic[32];
+     sint n_tacts = 0;
++#if defined(__m68k__) || defined(P6_NATIVE)
++    sint stage = STG_TT;
++    _Static_assert(MAX_MOVES < 32768, "P6 cursor");
++    int16_t idx = 0, cnt = 0;
++    int16_t q_pos_end = 0, q_neg_start = 0, q_spec_end = 0;
++#else
+     sint stage = STG_TT;
+     sint idx = 0, cnt = 0;
+     sint q_pos_end = 0, q_neg_start = 0, q_spec_end = 0;
++#endif
+     sint legal = 0;
+     sint skip_quiets = 0;
+     uint8_t threat_sq = SQ_NONE;

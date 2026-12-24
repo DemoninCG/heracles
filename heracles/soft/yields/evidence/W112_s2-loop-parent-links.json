@@ -1,0 +1,873 @@
+{
+  "ab": {
+    "size": 10034,
+    "code": "94e5788402c42dba5e6199b289dd5a2f893a11910e3815cd614e8ad724b254fb",
+    "refs": [
+      [
+        46,
+        "pulse_phase"
+      ],
+      [
+        238,
+        ".bss",
+        "g_ctx",
+        49850
+      ],
+      [
+        290,
+        ".bss",
+        "g_ctx",
+        0
+      ],
+      [
+        302,
+        ".bss",
+        "g_ctx",
+        0
+      ],
+      [
+        312,
+        "g_tt"
+      ],
+      [
+        334,
+        "g_mask"
+      ],
+      [
+        412,
+        "eval_position"
+      ],
+      [
+        426,
+        ".bss",
+        "correction",
+        0
+      ],
+      [
+        834,
+        "SQ64_TBL"
+      ],
+      [
+        912,
+        ".bss",
+        "g_ctx",
+        82622
+      ],
+      [
+        922,
+        ".bss",
+        "g_ctx",
+        49854
+      ],
+      [
+        954,
+        ".code00002",
+        "ab_entry",
+        1730
+      ],
+      [
+        1040,
+        "pulse_phase"
+      ],
+      [
+        1048,
+        ".bss",
+        "g_ctx",
+        36
+      ],
+      [
+        1058,
+        ".bss",
+        "g_ctx",
+        40
+      ],
+      [
+        1290,
+        ".bss",
+        "g_ctx",
+        82622
+      ],
+      [
+        1300,
+        ".bss",
+        "g_ctx",
+        49854
+      ],
+      [
+        1332,
+        ".code00002",
+        "ab_entry",
+        1730
+      ],
+      [
+        1626,
+        ".data",
+        "LAZY_PAD",
+        0
+      ],
+      [
+        1750,
+        "n1_gen"
+      ],
+      [
+        1764,
+        ".code00002",
+        "ab_entry",
+        1770
+      ],
+      [
+        1932,
+        "p8_regs_see_ge"
+      ],
+      [
+        2056,
+        ".data",
+        "LMP_IMP",
+        0
+      ],
+      [
+        2074,
+        ".data",
+        "FUT_MARGIN",
+        0
+      ],
+      [
+        2320,
+        "movegen_quiet"
+      ],
+      [
+        2460,
+        ".code00002",
+        "ab_entry",
+        2466
+      ],
+      [
+        2654,
+        "is_pseudo_legal"
+      ],
+      [
+        2672,
+        ".code00002",
+        "ab_entry",
+        1976
+      ],
+      [
+        2778,
+        ".bss",
+        "g_ctx",
+        36
+      ],
+      [
+        2786,
+        "pulse_phase"
+      ],
+      [
+        2810,
+        "p8_regs_make_move_search"
+      ],
+      [
+        2856,
+        "SQ64_TBL"
+      ],
+      [
+        2870,
+        ".bss",
+        "correction",
+        0
+      ],
+      [
+        2964,
+        ".bss",
+        "LMR_TBL",
+        0
+      ],
+      [
+        3054,
+        "SQ64_TBL"
+      ],
+      [
+        3206,
+        "via_gate"
+      ],
+      [
+        3230,
+        ".bss",
+        "g_ctx",
+        40
+      ],
+      [
+        3246,
+        "p8_regs_unmake_move"
+      ],
+      [
+        3252,
+        ".bss",
+        "g_ctx",
+        40
+      ],
+      [
+        3302,
+        ".bss",
+        "g_ctx",
+        36
+      ],
+      [
+        3310,
+        "pulse_phase"
+      ],
+      [
+        3436,
+        "movegen_quiet"
+      ],
+      [
+        3464,
+        ".code00002",
+        "ab_entry",
+        3470
+      ],
+      [
+        3642,
+        "is_pseudo_legal"
+      ],
+      [
+        3660,
+        ".code00002",
+        "ab_entry",
+        1738
+      ],
+      [
+        3726,
+        ".code00002",
+        "ab_entry",
+        2466
+      ],
+      [
+        3746,
+        ".code00002",
+        "ab_entry",
+        2466
+      ],
+      [
+        3864,
+        ".data",
+        "LMP_IMP",
+        0
+      ],
+      [
+        3884,
+        ".data",
+        "FUT_MARGIN",
+        0
+      ],
+      [
+        3944,
+        "SQ64_TBL"
+      ],
+      [
+        4002,
+        ".data",
+        "HIST_PRUNE_LIM",
+        0
+      ],
+      [
+        4018,
+        ".data",
+        "SEE_Q_MARGIN",
+        0
+      ],
+      [
+        4030,
+        "p8_regs_see_ge"
+      ],
+      [
+        4124,
+        "is_pseudo_legal"
+      ],
+      [
+        4142,
+        ".code00002",
+        "ab_entry",
+        3736
+      ],
+      [
+        4158,
+        "is_pseudo_legal"
+      ],
+      [
+        4176,
+        ".code00002",
+        "ab_entry",
+        3716
+      ],
+      [
+        4228,
+        "via_gate"
+      ],
+      [
+        4270,
+        ".bss",
+        "g_ctx",
+        40
+      ],
+      [
+        4518,
+        "via_gate"
+      ],
+      [
+        4580,
+        "via_gate"
+      ],
+      [
+        4856,
+        "via_gate"
+      ],
+      [
+        5198,
+        ".bss",
+        "g_ctx",
+        16684
+      ],
+      [
+        5254,
+        ".code00002",
+        "ab_entry",
+        3470
+      ],
+      [
+        5354,
+        ".code00002",
+        "ab_entry",
+        3470
+      ],
+      [
+        5516,
+        "__mulsi3"
+      ],
+      [
+        5566,
+        ".bss",
+        "correction",
+        0
+      ],
+      [
+        5730,
+        "imprint"
+      ],
+      [
+        5782,
+        ".bss",
+        "g_ctx",
+        82622
+      ],
+      [
+        5792,
+        ".bss",
+        "g_ctx",
+        49854
+      ],
+      [
+        5824,
+        ".code00002",
+        "ab_entry",
+        1730
+      ],
+      [
+        6152,
+        ".data",
+        "SEE_C_MARGIN",
+        0
+      ],
+      [
+        6164,
+        "p8_regs_see_ge"
+      ],
+      [
+        6220,
+        "q_entry"
+      ],
+      [
+        6468,
+        "eval_position"
+      ],
+      [
+        6496,
+        ".bss",
+        "LMR_TBL",
+        0
+      ],
+      [
+        6892,
+        ".bss",
+        "g_ctx",
+        82622
+      ],
+      [
+        6902,
+        ".bss",
+        "g_ctx",
+        49854
+      ],
+      [
+        6934,
+        ".code00002",
+        "ab_entry",
+        1730
+      ],
+      [
+        7044,
+        ".data",
+        "HIST_BONUS",
+        0
+      ],
+      [
+        7060,
+        ".bss",
+        "g_ctx",
+        44
+      ],
+      [
+        7136,
+        "SQ64_TBL"
+      ],
+      [
+        7256,
+        ".bss",
+        "g_ctx",
+        0
+      ],
+      [
+        7290,
+        "SQ64_TBL"
+      ],
+      [
+        7340,
+        ".bss",
+        "g_ctx",
+        0
+      ],
+      [
+        7410,
+        ".code00002",
+        "ab_entry",
+        2466
+      ],
+      [
+        7530,
+        "movegen_quiet"
+      ],
+      [
+        7562,
+        ".code00002",
+        "ab_entry",
+        2466
+      ],
+      [
+        7602,
+        "movegen_quiet"
+      ],
+      [
+        7830,
+        "movegen_quiet"
+      ],
+      [
+        8130,
+        ".bss",
+        "g_ctx",
+        16684
+      ],
+      [
+        8218,
+        "SQ64_TBL"
+      ],
+      [
+        8270,
+        ".bss",
+        "g_ctx",
+        0
+      ],
+      [
+        8282,
+        ".bss",
+        "g_ctx",
+        0
+      ],
+      [
+        8342,
+        ".data",
+        "HIST_BONUS",
+        0
+      ],
+      [
+        8436,
+        ".data",
+        "RFP_MARGIN",
+        0
+      ],
+      [
+        8498,
+        ".data",
+        "RAZOR_MARGIN",
+        0
+      ],
+      [
+        8542,
+        "q_entry"
+      ],
+      [
+        8552,
+        ".bss",
+        "g_ctx",
+        40
+      ],
+      [
+        8586,
+        ".data",
+        "LMP_NOIMP",
+        0
+      ],
+      [
+        8694,
+        ".data",
+        "NMP_BASE_R",
+        0
+      ],
+      [
+        8740,
+        ".bss",
+        "correction",
+        0
+      ],
+      [
+        8818,
+        "ZOB_EP"
+      ],
+      [
+        8830,
+        "ZOB_EP_HI"
+      ],
+      [
+        8856,
+        "ZOB_SIDE"
+      ],
+      [
+        8868,
+        "ZOB_SIDE_HI"
+      ],
+      [
+        8966,
+        "via_gate"
+      ],
+      [
+        9000,
+        ".bss",
+        "g_ctx",
+        40
+      ],
+      [
+        9176,
+        ".code00002",
+        "ab_entry",
+        3470
+      ],
+      [
+        9252,
+        ".data",
+        "LMP_NOIMP",
+        0
+      ],
+      [
+        9326,
+        ".data",
+        "RFP_MARGIN",
+        0
+      ],
+      [
+        9444,
+        "is_pseudo_legal"
+      ],
+      [
+        9506,
+        "ab_entry"
+      ],
+      [
+        9516,
+        ".bss",
+        "g_ctx",
+        40
+      ],
+      [
+        9828,
+        "imprint"
+      ],
+      [
+        9846,
+        ".data",
+        "HIST_PRUNE_LIM",
+        0
+      ],
+      [
+        10006,
+        "imprint"
+      ],
+      [
+        1054,
+        "jsr.pc",
+        "check_time_slow"
+      ],
+      [
+        1712,
+        "jsr.pc",
+        "p3_again"
+      ],
+      [
+        5216,
+        "jsr.pc",
+        "order_quiets"
+      ],
+      [
+        7210,
+        "jsr.pc",
+        "learn_quiets"
+      ],
+      [
+        8148,
+        "jsr.pc",
+        "order_quiets"
+      ]
+    ]
+  },
+  "callers": {
+    "sites": [
+      {
+        "edge": "ab_entry/p8_regs_see_ge",
+        "offset": 1930,
+        "demand": 134217727
+      },
+      {
+        "edge": "ab_entry/p8_regs_make_move_search",
+        "offset": 2808,
+        "demand": 134189055
+      },
+      {
+        "edge": "ab_entry/p8_regs_unmake_move",
+        "offset": 3244,
+        "demand": 134189055
+      },
+      {
+        "edge": "ab_entry/p8_regs_see_ge",
+        "offset": 4028,
+        "demand": 134217727
+      },
+      {
+        "edge": "ab_entry/p8_regs_see_ge",
+        "offset": 6162,
+        "demand": 134217727
+      },
+      {
+        "edge": "q_entry/p8_regs_see_ge",
+        "offset": 882,
+        "demand": 134217727
+      },
+      {
+        "edge": "q_entry/p8_regs_make_move_search",
+        "offset": 906,
+        "demand": 134217727
+      },
+      {
+        "edge": "q_entry/p8_regs_unmake_move",
+        "offset": 954,
+        "demand": 134217727
+      },
+      {
+        "edge": "q_entry/p8_regs_make_move_search",
+        "offset": 1984,
+        "demand": 134217727
+      },
+      {
+        "edge": "q_entry/p8_regs_unmake_move",
+        "offset": 2034,
+        "demand": 134217727
+      },
+      {
+        "edge": "q_entry/p8_regs_see_ge",
+        "offset": 2264,
+        "demand": 134217727
+      },
+      {
+        "edge": "q_entry/p8_regs_make_move_search",
+        "offset": 2286,
+        "demand": 134217727
+      },
+      {
+        "edge": "q_entry/p8_regs_unmake_move",
+        "offset": 2336,
+        "demand": 134217727
+      },
+      {
+        "edge": "q_entry/p8_regs_see_ge",
+        "offset": 2546,
+        "demand": 134217727
+      },
+      {
+        "edge": "q_entry/p8_regs_make_move_search",
+        "offset": 2570,
+        "demand": 134217727
+      },
+      {
+        "edge": "q_entry/p8_regs_unmake_move",
+        "offset": 2634,
+        "demand": 134217720
+      },
+      {
+        "edge": "search_go/p8_regs_unmake_move",
+        "offset": 1614,
+        "demand": 7
+      }
+    ],
+    "frame": [
+      [
+        0,
+        "linkw %fp,#-484"
+      ],
+      [
+        1034,
+        "jmp %a0@"
+      ],
+      [
+        1080,
+        "unlk %fp"
+      ],
+      [
+        1148,
+        "unlk %fp"
+      ],
+      [
+        1412,
+        "jmp %a0@"
+      ],
+      [
+        1974,
+        "jmp %a0@"
+      ],
+      [
+        2522,
+        "unlk %fp"
+      ],
+      [
+        3422,
+        "jmp %a0@"
+      ],
+      [
+        3632,
+        "jmp %a0@"
+      ],
+      [
+        3688,
+        "jmp %a0@"
+      ],
+      [
+        4466,
+        "jmp %a0@"
+      ],
+      [
+        4746,
+        "jmp %a0@"
+      ],
+      [
+        5374,
+        "jmp %a0@"
+      ],
+      [
+        5768,
+        "unlk %fp"
+      ],
+      [
+        5904,
+        "jmp %a0@"
+      ],
+      [
+        6216,
+        "unlk %fp"
+      ],
+      [
+        6218,
+        "jmp 7176 <q_entry>"
+      ],
+      [
+        6464,
+        "unlk %fp"
+      ],
+      [
+        6466,
+        "jmp cb58 <eval_position>"
+      ],
+      [
+        7014,
+        "jmp %a0@"
+      ],
+      [
+        9208,
+        "jmp %a0@"
+      ],
+      [
+        9670,
+        "jmp %a0@"
+      ],
+      [
+        9718,
+        "unlk %fp"
+      ]
+    ]
+  },
+  "picks": {
+    "q_entry": [
+      {
+        "offset": 704,
+        "regs": [
+          4,
+          0,
+          1,
+          0,
+          1
+        ],
+        "code": "9044d844d0c455406b1e43e8800038197200b8595dc8fffc6c0a3829fffe220951c8fff04a81660438106016224143e97ffe33688000800031448000381132903084"
+      }
+    ],
+    "ab_entry": [
+      {
+        "offset": 1792,
+        "regs": [
+          3,
+          0,
+          1,
+          0,
+          1
+        ],
+        "code": "9043d643d0c355406b1e43e8800036197200b6595dc8fffc6c0a3629fffe220951c8fff04a81660436106016224143e97ffe33688000800031438000361132903083"
+      },
+      {
+        "offset": 3502,
+        "regs": [
+          3,
+          0,
+          1,
+          0,
+          1
+        ],
+        "code": "9043d643d0c355406b1e43e8800036197200b6595dc8fffc6c0a3629fffe220951c8fff04a81660436106016224143e97ffe33688000800031438000361132903083"
+      },
+      {
+        "offset": 4886,
+        "regs": [
+          3,
+          0,
+          1,
+          0,
+          1
+        ],
+        "code": "9043d643d0c355406b1e43e8800036197200b6595dc8fffc6c0a3629fffe220951c8fff04a81660436106016224143e97ffe33688000800031438000361132903083"
+      }
+    ]
+  },
+  "inherited": "e9de2d8616bea5824f4946c0473a74fa2c2f152891473d6e7bb866d268621904"
+}

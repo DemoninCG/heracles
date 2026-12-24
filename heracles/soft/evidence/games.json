@@ -1,0 +1,66 @@
+{
+  "test": "Q",
+  "base": "H64",
+  "nodes": 98304,
+  "lines": [
+    24500,
+    24548
+  ],
+  "pairs": 48,
+  "wdl": [
+    21,
+    55,
+    20
+  ],
+  "penta": [
+    1,
+    13,
+    21,
+    10,
+    3
+  ],
+  "reasons": {
+    "tb": 22,
+    "resign": 30,
+    "adj-draw": 21,
+    "draw-claim": 23
+  },
+  "plies": 10557,
+  "score": 0.50521,
+  "elo": 3.62,
+  "ci95": [
+    -40.86,
+    48.21
+  ],
+  "pins": {
+    "rule": [
+      "or",
+      [
+        "raw",
+        36
+      ],
+      [
+        "and",
+        [
+          "raw",
+          16
+        ],
+        [
+          "corrected",
+          24
+        ]
+      ]
+    ],
+    "opponent": "e6199b5e88fdd4c0caed004c03b44a32ef966c98d4fef2232f3c674e87448a63",
+    "candidate": "ec67fef6ceda4c726be5d5cf41ef38b5c5a3108de4854cc2b5209b658be542fc",
+    "match": "52a6a291fbc405fad03fb2be68f54eeddd14695974a72452d84ef14c2ad27186",
+    "book": "56324c2ea3343753801a9c310486d5cb4f4e18cf2412a858b4010b757e7031bf",
+    "lines": [
+      24500,
+      24548
+    ],
+    "nodes": 98304,
+    "policy": "54eb20a0d5ab436f3b3150df0d2e7c0ac0b514b6f610a8ab79434db501c6d86a"
+  },
+  "ledger": "404edf343fb18be161125e667b9adef08a77d6cc9cd99fc6524daec08b6038e9"
+}

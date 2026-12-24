@@ -1,0 +1,2626 @@
+{
+  "table": {
+    "base": {
+      "ordinary": {
+        "hits": {
+          "other": 187553518,
+          "q_entry/memory": 4224966,
+          "q_entry/push/save": 592164,
+          "q_entry/branch": 3403052,
+          "q_entry/other": 6467645,
+          "q_entry/call": 176108,
+          "q_entry/pop": 264910,
+          "ab_entry/other": 52011661,
+          "ab_entry/push/save": 7283854,
+          "ab_entry/memory": 14489238,
+          "ab_entry/frame/other": 23641201,
+          "ab_entry/branch": 32562166,
+          "ab_entry/frame/copy": 19283968,
+          "ab_entry/call": 1839877,
+          "ab_entry/pop": 1836455,
+          "search_go/memory": 69694,
+          "search_go/push/save": 1307,
+          "search_go/other": 70854,
+          "search_go/branch": 34881,
+          "search_go/call": 427,
+          "search_go/pop": 340,
+          "kernel/unmake_move": 17297496,
+          "kernel/make_move_search": 1371687,
+          "kernel/make_move_fast": 81028098,
+          "kernel/see_ge": 15195851
+        },
+        "clocks": {
+          "other": 2091837384,
+          "q_entry/memory": 56579574,
+          "q_entry/push/save": 17340076,
+          "q_entry/branch": 37338192,
+          "q_entry/other": 53262992,
+          "q_entry/call": 3515924,
+          "q_entry/pop": 2119280,
+          "ab_entry/other": 405460232,
+          "ab_entry/push/save": 119730950,
+          "ab_entry/memory": 179653476,
+          "ab_entry/frame/other": 401536482,
+          "ab_entry/branch": 353667796,
+          "ab_entry/frame/copy": 273053004,
+          "ab_entry/call": 35960502,
+          "ab_entry/pop": 14691640,
+          "search_go/memory": 585058,
+          "search_go/push/save": 19592,
+          "search_go/other": 569272,
+          "search_go/branch": 348596,
+          "search_go/call": 7908,
+          "search_go/pop": 2720,
+          "kernel/unmake_move": 220197132,
+          "kernel/make_move_search": 46637358,
+          "kernel/make_move_fast": 838588750,
+          "kernel/see_ge": 175871380
+        },
+        "corrections": {
+          "nnue_eval_m68k": 343460
+        },
+        "ticks": 43543
+      },
+      "late": {
+        "hits": {
+          "other": 268768976,
+          "q_entry/memory": 7840665,
+          "q_entry/push/save": 868602,
+          "q_entry/branch": 7593020,
+          "q_entry/other": 14214377,
+          "q_entry/call": 250227,
+          "q_entry/pop": 408745,
+          "ab_entry/other": 81022990,
+          "ab_entry/push/save": 10204880,
+          "ab_entry/memory": 24863142,
+          "ab_entry/frame/other": 33266792,
+          "ab_entry/branch": 52706712,
+          "ab_entry/frame/copy": 27225281,
+          "ab_entry/call": 2592337,
+          "ab_entry/pop": 2587914,
+          "search_go/memory": 104029,
+          "search_go/push/save": 1787,
+          "search_go/other": 105433,
+          "search_go/branch": 52031,
+          "search_go/call": 595,
+          "search_go/pop": 478,
+          "kernel/unmake_move": 25045447,
+          "kernel/make_move_search": 2065950,
+          "kernel/make_move_fast": 121799481,
+          "kernel/see_ge": 29159945
+        },
+        "clocks": {
+          "other": 2987457894,
+          "q_entry/memory": 106200488,
+          "q_entry/push/save": 27550332,
+          "q_entry/branch": 83987834,
+          "q_entry/other": 114874538,
+          "q_entry/call": 4993664,
+          "q_entry/pop": 3269960,
+          "ab_entry/other": 618013012,
+          "ab_entry/push/save": 162816784,
+          "ab_entry/memory": 304228102,
+          "ab_entry/frame/other": 563919146,
+          "ab_entry/branch": 572812184,
+          "ab_entry/frame/copy": 385961008,
+          "ab_entry/call": 50633084,
+          "ab_entry/pop": 20703312,
+          "search_go/memory": 868764,
+          "search_go/push/save": 26988,
+          "search_go/other": 847226,
+          "search_go/branch": 519822,
+          "search_go/call": 10984,
+          "search_go/pop": 3824,
+          "kernel/unmake_move": 316015164,
+          "kernel/make_move_search": 70242300,
+          "kernel/make_move_fast": 1267537956,
+          "kernel/see_ge": 332394036
+        },
+        "corrections": {
+          "nnue_eval_m68k": 840630
+        },
+        "ticks": 65240
+      },
+      "second": {
+        "hits": {
+          "other": 221194423,
+          "q_entry/memory": 7375029,
+          "q_entry/push/save": 1114320,
+          "q_entry/branch": 5538718,
+          "q_entry/other": 11456981,
+          "q_entry/call": 333471,
+          "q_entry/pop": 428597,
+          "ab_entry/other": 42353482,
+          "ab_entry/push/save": 5741490,
+          "ab_entry/memory": 12906880,
+          "ab_entry/frame/other": 19361089,
+          "ab_entry/branch": 27718858,
+          "ab_entry/frame/copy": 16020875,
+          "ab_entry/call": 1478571,
+          "ab_entry/pop": 1475946,
+          "search_go/memory": 103404,
+          "search_go/push/save": 1950,
+          "search_go/other": 105199,
+          "search_go/branch": 51788,
+          "search_go/call": 644,
+          "search_go/pop": 550,
+          "kernel/unmake_move": 17328487,
+          "kernel/make_move_search": 1291641,
+          "kernel/make_move_fast": 81087653,
+          "kernel/see_ge": 23449618
+        },
+        "clocks": {
+          "other": 2449717014,
+          "q_entry/memory": 98137696,
+          "q_entry/push/save": 27102652,
+          "q_entry/branch": 60181176,
+          "q_entry/other": 94722520,
+          "q_entry/call": 6661424,
+          "q_entry/pop": 3428776,
+          "ab_entry/other": 326976718,
+          "ab_entry/push/save": 92378492,
+          "ab_entry/memory": 156056702,
+          "ab_entry/frame/other": 328893322,
+          "ab_entry/branch": 300263496,
+          "ab_entry/frame/copy": 226262964,
+          "ab_entry/call": 28834216,
+          "ab_entry/pop": 11807568,
+          "search_go/memory": 856530,
+          "search_go/push/save": 29856,
+          "search_go/other": 844642,
+          "search_go/branch": 517040,
+          "search_go/call": 11808,
+          "search_go/pop": 4400,
+          "kernel/unmake_move": 216538296,
+          "kernel/make_move_search": 43915794,
+          "kernel/make_move_fast": 839588522,
+          "kernel/see_ge": 259614618
+        },
+        "corrections": {
+          "nnue_eval_m68k": 157580
+        },
+        "ticks": 45526
+      }
+    },
+    "make_move_search": {
+      "ordinary": {
+        "hits": {
+          "other": 187553518,
+          "q_entry/other": 6254990,
+          "q_entry/push/save": 499128,
+          "q_entry/frame/other": 1392758,
+          "q_entry/memory": 2143462,
+          "q_entry/branch": 3403715,
+          "q_entry/frame/copy": 1489890,
+          "q_entry/call": 176108,
+          "q_entry/pop": 137647,
+          "ab_entry/other": 52485125,
+          "ab_entry/push/save": 5552550,
+          "ab_entry/memory": 14583886,
+          "ab_entry/frame/other": 24975133,
+          "ab_entry/branch": 32560156,
+          "ab_entry/frame/copy": 18105944,
+          "ab_entry/call": 1839877,
+          "ab_entry/pop": 1403629,
+          "search_go/memory": 69694,
+          "search_go/push/save": 1307,
+          "search_go/other": 70854,
+          "search_go/branch": 34881,
+          "search_go/call": 427,
+          "search_go/pop": 340,
+          "kernel/unmake_move": 17297496,
+          "kernel/make_move_search": 1371687,
+          "kernel/make_move_fast": 81485787,
+          "kernel/see_ge": 15195851
+        },
+        "clocks": {
+          "other": 2091837384,
+          "q_entry/other": 52965430,
+          "q_entry/push/save": 14743236,
+          "q_entry/frame/other": 23034836,
+          "q_entry/memory": 25036038,
+          "q_entry/branch": 37333246,
+          "q_entry/frame/copy": 21841736,
+          "q_entry/call": 3515924,
+          "q_entry/pop": 1101176,
+          "ab_entry/other": 393654756,
+          "ab_entry/push/save": 103332506,
+          "ab_entry/memory": 180459096,
+          "ab_entry/frame/other": 433182158,
+          "ab_entry/branch": 353437964,
+          "ab_entry/frame/copy": 256150240,
+          "ab_entry/call": 36698282,
+          "ab_entry/pop": 11229032,
+          "search_go/memory": 585058,
+          "search_go/push/save": 19592,
+          "search_go/other": 569272,
+          "search_go/branch": 348596,
+          "search_go/call": 7908,
+          "search_go/pop": 2720,
+          "kernel/unmake_move": 220197132,
+          "kernel/make_move_search": 46637358,
+          "kernel/make_move_fast": 816070406,
+          "kernel/see_ge": 175871380
+        },
+        "corrections": {
+          "nnue_eval_m68k": 343460
+        },
+        "ticks": 43308
+      },
+      "late": {
+        "hits": {
+          "other": 268768976,
+          "q_entry/other": 13775740,
+          "q_entry/push/save": 773862,
+          "q_entry/frame/other": 2333739,
+          "q_entry/memory": 4399479,
+          "q_entry/branch": 7600200,
+          "q_entry/frame/copy": 2514553,
+          "q_entry/call": 250227,
+          "q_entry/pop": 207584,
+          "ab_entry/other": 81902387,
+          "ab_entry/push/save": 7551004,
+          "ab_entry/memory": 25014787,
+          "ab_entry/frame/other": 35404462,
+          "ab_entry/branch": 52703426,
+          "ab_entry/frame/copy": 25113377,
+          "ab_entry/call": 2592337,
+          "ab_entry/pop": 1924445,
+          "search_go/memory": 104029,
+          "search_go/push/save": 1787,
+          "search_go/other": 105433,
+          "search_go/branch": 52031,
+          "search_go/call": 595,
+          "search_go/pop": 478,
+          "kernel/unmake_move": 25045447,
+          "kernel/make_move_search": 2065950,
+          "kernel/make_move_fast": 122510176,
+          "kernel/see_ge": 29159945
+        },
+        "clocks": {
+          "other": 2987457894,
+          "q_entry/other": 114273212,
+          "q_entry/push/save": 23544500,
+          "q_entry/frame/other": 38727538,
+          "q_entry/memory": 54299060,
+          "q_entry/branch": 84112460,
+          "q_entry/frame/copy": 36886952,
+          "q_entry/call": 4993664,
+          "q_entry/pop": 1660672,
+          "ab_entry/other": 601350234,
+          "ab_entry/push/save": 137407932,
+          "ab_entry/memory": 305592450,
+          "ab_entry/frame/other": 615387094,
+          "ab_entry/branch": 572495938,
+          "ab_entry/frame/copy": 355632072,
+          "ab_entry/call": 51720536,
+          "ab_entry/pop": 15395560,
+          "search_go/memory": 868764,
+          "search_go/push/save": 26988,
+          "search_go/other": 847226,
+          "search_go/branch": 519822,
+          "search_go/call": 10984,
+          "search_go/pop": 3824,
+          "kernel/unmake_move": 316015164,
+          "kernel/make_move_search": 70242300,
+          "kernel/make_move_fast": 1233732924,
+          "kernel/see_ge": 332394036
+        },
+        "corrections": {
+          "nnue_eval_m68k": 840630
+        },
+        "ticks": 64909
+      },
+      "second": {
+        "hits": {
+          "other": 221194423,
+          "q_entry/other": 10850725,
+          "q_entry/push/save": 877560,
+          "q_entry/frame/other": 2042625,
+          "q_entry/memory": 3632280,
+          "q_entry/branch": 5548682,
+          "q_entry/frame/copy": 3067339,
+          "q_entry/call": 333471,
+          "q_entry/pop": 235286,
+          "ab_entry/other": 42702391,
+          "ab_entry/push/save": 4262774,
+          "ab_entry/memory": 13009620,
+          "ab_entry/frame/other": 20477682,
+          "ab_entry/branch": 27717919,
+          "ab_entry/frame/copy": 14922549,
+          "ab_entry/call": 1478571,
+          "ab_entry/pop": 1106267,
+          "search_go/memory": 103404,
+          "search_go/push/save": 1950,
+          "search_go/other": 105199,
+          "search_go/branch": 51788,
+          "search_go/call": 644,
+          "search_go/pop": 550,
+          "kernel/unmake_move": 17328487,
+          "kernel/make_move_search": 1291641,
+          "kernel/make_move_fast": 81519115,
+          "kernel/see_ge": 23449618
+        },
+        "clocks": {
+          "other": 2449717014,
+          "q_entry/other": 92750326,
+          "q_entry/push/save": 22585560,
+          "q_entry/frame/other": 33575094,
+          "q_entry/memory": 41218796,
+          "q_entry/branch": 60462880,
+          "q_entry/frame/copy": 44193464,
+          "q_entry/call": 6661424,
+          "q_entry/pop": 1882288,
+          "ab_entry/other": 317318866,
+          "ab_entry/push/save": 78489320,
+          "ab_entry/memory": 156994590,
+          "ab_entry/frame/other": 355667326,
+          "ab_entry/branch": 300219220,
+          "ab_entry/frame/copy": 210250724,
+          "ab_entry/call": 29533516,
+          "ab_entry/pop": 8850136,
+          "search_go/memory": 856530,
+          "search_go/push/save": 29856,
+          "search_go/other": 844642,
+          "search_go/branch": 517040,
+          "search_go/call": 11808,
+          "search_go/pop": 4400,
+          "kernel/unmake_move": 216538296,
+          "kernel/make_move_search": 43915794,
+          "kernel/make_move_fast": 818409390,
+          "kernel/see_ge": 259614618
+        },
+        "corrections": {
+          "nnue_eval_m68k": 157580
+        },
+        "ticks": 45343
+      }
+    },
+    "unmake_move": {
+      "ordinary": {
+        "hits": {
+          "other": 187553518,
+          "q_entry/memory": 4369186,
+          "q_entry/push/save": 570004,
+          "q_entry/branch": 3403052,
+          "q_entry/other": 6260914,
+          "q_entry/call": 176108,
+          "q_entry/pop": 264910,
+          "ab_entry/other": 52859476,
+          "ab_entry/push/save": 6698684,
+          "ab_entry/memory": 14583886,
+          "ab_entry/frame/other": 24273514,
+          "ab_entry/branch": 32560157,
+          "ab_entry/frame/copy": 16279161,
+          "ab_entry/call": 1839877,
+          "ab_entry/pop": 1543870,
+          "search_go/memory": 69702,
+          "search_go/push/save": 1299,
+          "search_go/other": 70854,
+          "search_go/branch": 34881,
+          "search_go/call": 427,
+          "search_go/pop": 336,
+          "kernel/unmake_move": 16690158,
+          "kernel/make_move_search": 1371687,
+          "kernel/make_move_fast": 81028098,
+          "kernel/see_ge": 15195851
+        },
+        "clocks": {
+          "other": 2091837384,
+          "q_entry/memory": 57405058,
+          "q_entry/push/save": 17011532,
+          "q_entry/branch": 37338192,
+          "q_entry/other": 52248846,
+          "q_entry/call": 3515924,
+          "q_entry/pop": 2119280,
+          "ab_entry/other": 396411472,
+          "ab_entry/push/save": 114440214,
+          "ab_entry/memory": 180459096,
+          "ab_entry/frame/other": 423500070,
+          "ab_entry/branch": 353411332,
+          "ab_entry/frame/copy": 227786832,
+          "ab_entry/call": 36698282,
+          "ab_entry/pop": 12350960,
+          "search_go/memory": 585154,
+          "search_go/push/save": 19432,
+          "search_go/other": 569272,
+          "search_go/branch": 348596,
+          "search_go/call": 7908,
+          "search_go/pop": 2688,
+          "kernel/unmake_move": 210479724,
+          "kernel/make_move_search": 46637358,
+          "kernel/make_move_fast": 838588750,
+          "kernel/see_ge": 175871380
+        },
+        "corrections": {
+          "nnue_eval_m68k": 343460
+        },
+        "ticks": 43144
+      },
+      "late": {
+        "hits": {
+          "other": 268768976,
+          "q_entry/memory": 8156389,
+          "q_entry/push/save": 844032,
+          "q_entry/branch": 7593020,
+          "q_entry/other": 13761996,
+          "q_entry/call": 250227,
+          "q_entry/pop": 408745,
+          "ab_entry/other": 82384741,
+          "ab_entry/push/save": 9400440,
+          "ab_entry/memory": 25014787,
+          "ab_entry/frame/other": 34352776,
+          "ab_entry/branch": 52703442,
+          "ab_entry/frame/copy": 22500474,
+          "ab_entry/call": 2592337,
+          "ab_entry/pop": 2185694,
+          "search_go/memory": 104041,
+          "search_go/push/save": 1775,
+          "search_go/other": 105433,
+          "search_go/branch": 52031,
+          "search_go/call": 595,
+          "search_go/pop": 472,
+          "kernel/unmake_move": 24216425,
+          "kernel/make_move_search": 2065950,
+          "kernel/make_move_fast": 121799481,
+          "kernel/see_ge": 29159945
+        },
+        "clocks": {
+          "other": 2987457894,
+          "q_entry/memory": 109023508,
+          "q_entry/push/save": 27182416,
+          "q_entry/branch": 83987834,
+          "q_entry/other": 112848144,
+          "q_entry/call": 4993664,
+          "q_entry/pop": 3269960,
+          "ab_entry/other": 604888482,
+          "ab_entry/push/save": 155817380,
+          "ab_entry/memory": 305592450,
+          "ab_entry/frame/other": 601158922,
+          "ab_entry/branch": 572371264,
+          "ab_entry/frame/copy": 314868480,
+          "ab_entry/call": 51720536,
+          "ab_entry/pop": 17485552,
+          "search_go/memory": 868908,
+          "search_go/push/save": 26748,
+          "search_go/other": 847226,
+          "search_go/branch": 519822,
+          "search_go/call": 10984,
+          "search_go/pop": 3776,
+          "kernel/unmake_move": 302750812,
+          "kernel/make_move_search": 70242300,
+          "kernel/make_move_fast": 1267537956,
+          "kernel/see_ge": 332394036
+        },
+        "corrections": {
+          "nnue_eval_m68k": 840630
+        },
+        "ticks": 64683
+      },
+      "second": {
+        "hits": {
+          "other": 221194423,
+          "q_entry/memory": 7444215,
+          "q_entry/push/save": 1046724,
+          "q_entry/branch": 5538718,
+          "q_entry/other": 10975946,
+          "q_entry/call": 333471,
+          "q_entry/pop": 428597,
+          "ab_entry/other": 43015904,
+          "ab_entry/push/save": 5252438,
+          "ab_entry/memory": 13009620,
+          "ab_entry/frame/other": 19854983,
+          "ab_entry/branch": 27717920,
+          "ab_entry/frame/copy": 13407775,
+          "ab_entry/call": 1478571,
+          "ab_entry/pop": 1231420,
+          "search_go/memory": 103416,
+          "search_go/push/save": 1938,
+          "search_go/other": 105199,
+          "search_go/branch": 51788,
+          "search_go/call": 644,
+          "search_go/pop": 544,
+          "kernel/unmake_move": 16771827,
+          "kernel/make_move_search": 1291641,
+          "kernel/make_move_fast": 81087653,
+          "kernel/see_ge": 23449618
+        },
+        "clocks": {
+          "other": 2449717014,
+          "q_entry/memory": 96401830,
+          "q_entry/push/save": 26129460,
+          "q_entry/branch": 60181176,
+          "q_entry/other": 92057010,
+          "q_entry/call": 6661424,
+          "q_entry/pop": 3428776,
+          "ab_entry/other": 319264702,
+          "ab_entry/push/save": 87988584,
+          "ab_entry/memory": 156994590,
+          "ab_entry/frame/other": 346958674,
+          "ab_entry/branch": 300159668,
+          "ab_entry/frame/copy": 186571948,
+          "ab_entry/call": 29533516,
+          "ab_entry/pop": 9851360,
+          "search_go/memory": 856674,
+          "search_go/push/save": 29616,
+          "search_go/other": 844642,
+          "search_go/branch": 517040,
+          "search_go/call": 11808,
+          "search_go/pop": 4352,
+          "kernel/unmake_move": 207631736,
+          "kernel/make_move_search": 43915794,
+          "kernel/make_move_fast": 839588522,
+          "kernel/see_ge": 259614618
+        },
+        "corrections": {
+          "nnue_eval_m68k": 157580
+        },
+        "ticks": 45134
+      }
+    },
+    "see_ge": {
+      "ordinary": {
+        "hits": {
+          "other": 187553518,
+          "q_entry/memory": 4371454,
+          "q_entry/push/save": 573744,
+          "q_entry/branch": 3399356,
+          "q_entry/other": 6246839,
+          "q_entry/call": 176108,
+          "q_entry/pop": 255700,
+          "ab_entry/other": 52816287,
+          "ab_entry/push/save": 6786287,
+          "ab_entry/frame/other": 23416851,
+          "ab_entry/memory": 14762844,
+          "ab_entry/branch": 32653487,
+          "ab_entry/frame/copy": 18255811,
+          "ab_entry/call": 1839877,
+          "ab_entry/pop": 1657864,
+          "search_go/memory": 69694,
+          "search_go/push/save": 1307,
+          "search_go/other": 70854,
+          "search_go/branch": 34881,
+          "search_go/call": 427,
+          "search_go/pop": 340,
+          "kernel/unmake_move": 17297496,
+          "kernel/make_move_search": 1371687,
+          "kernel/make_move_fast": 81028098,
+          "kernel/see_ge": 14820249
+        },
+        "clocks": {
+          "other": 2091837384,
+          "q_entry/memory": 57492270,
+          "q_entry/push/save": 17113724,
+          "q_entry/branch": 37288220,
+          "q_entry/other": 52174786,
+          "q_entry/call": 3515924,
+          "q_entry/pop": 2045600,
+          "ab_entry/other": 397059588,
+          "ab_entry/push/save": 135570848,
+          "ab_entry/frame/other": 412036590,
+          "ab_entry/memory": 181982790,
+          "ab_entry/branch": 354621414,
+          "ab_entry/frame/copy": 259946784,
+          "ab_entry/call": 36698282,
+          "ab_entry/pop": 13262912,
+          "search_go/memory": 585058,
+          "search_go/push/save": 19592,
+          "search_go/other": 569272,
+          "search_go/branch": 348596,
+          "search_go/call": 7908,
+          "search_go/pop": 2720,
+          "kernel/unmake_move": 220197132,
+          "kernel/make_move_search": 46637358,
+          "kernel/make_move_fast": 838588750,
+          "kernel/see_ge": 169110544
+        },
+        "corrections": {
+          "nnue_eval_m68k": 343460
+        },
+        "ticks": 43544
+      },
+      "late": {
+        "hits": {
+          "other": 268768976,
+          "q_entry/memory": 8151351,
+          "q_entry/push/save": 818318,
+          "q_entry/branch": 7587012,
+          "q_entry/other": 13778334,
+          "q_entry/call": 250227,
+          "q_entry/pop": 383603,
+          "ab_entry/other": 82399708,
+          "ab_entry/push/save": 9352562,
+          "ab_entry/frame/other": 32851344,
+          "ab_entry/memory": 25383402,
+          "ab_entry/branch": 52816685,
+          "ab_entry/frame/copy": 25169578,
+          "ab_entry/call": 2592337,
+          "ab_entry/pop": 2275960,
+          "search_go/memory": 104029,
+          "search_go/push/save": 1787,
+          "search_go/other": 105433,
+          "search_go/branch": 52031,
+          "search_go/call": 595,
+          "search_go/pop": 478,
+          "kernel/unmake_move": 25045447,
+          "kernel/make_move_search": 2065950,
+          "kernel/make_move_fast": 121799481,
+          "kernel/see_ge": 28485753
+        },
+        "clocks": {
+          "other": 2987457894,
+          "q_entry/memory": 108989004,
+          "q_entry/push/save": 26932204,
+          "q_entry/branch": 83910184,
+          "q_entry/other": 112890596,
+          "q_entry/call": 4993664,
+          "q_entry/pop": 3068824,
+          "ab_entry/other": 606101896,
+          "ab_entry/push/save": 182815316,
+          "ab_entry/frame/other": 577501832,
+          "ab_entry/memory": 309231754,
+          "ab_entry/branch": 573966574,
+          "ab_entry/frame/copy": 358678496,
+          "ab_entry/call": 51720536,
+          "ab_entry/pop": 18207680,
+          "search_go/memory": 868764,
+          "search_go/push/save": 26988,
+          "search_go/other": 847226,
+          "search_go/branch": 519822,
+          "search_go/call": 10984,
+          "search_go/pop": 3824,
+          "kernel/unmake_move": 316015164,
+          "kernel/make_move_search": 70242300,
+          "kernel/make_move_fast": 1267537956,
+          "kernel/see_ge": 320258580
+        },
+        "corrections": {
+          "nnue_eval_m68k": 840630
+        },
+        "ticks": 65132
+      },
+      "second": {
+        "hits": {
+          "other": 221194423,
+          "q_entry/memory": 7437699,
+          "q_entry/push/save": 1032152,
+          "q_entry/branch": 5524189,
+          "q_entry/other": 10983348,
+          "q_entry/call": 333471,
+          "q_entry/pop": 387513,
+          "ab_entry/other": 43333982,
+          "ab_entry/push/save": 5222564,
+          "ab_entry/frame/other": 18936823,
+          "ab_entry/memory": 13177412,
+          "ab_entry/branch": 27769624,
+          "ab_entry/frame/copy": 14848673,
+          "ab_entry/call": 1478571,
+          "ab_entry/pop": 1281328,
+          "search_go/memory": 103404,
+          "search_go/push/save": 1950,
+          "search_go/other": 105199,
+          "search_go/branch": 51788,
+          "search_go/call": 644,
+          "search_go/pop": 550,
+          "kernel/unmake_move": 17328487,
+          "kernel/make_move_search": 1291641,
+          "kernel/make_move_fast": 81087653,
+          "kernel/see_ge": 22978214
+        },
+        "clocks": {
+          "other": 2449717014,
+          "q_entry/memory": 96568534,
+          "q_entry/push/save": 26214460,
+          "q_entry/branch": 60034096,
+          "q_entry/other": 92061638,
+          "q_entry/call": 6661424,
+          "q_entry/pop": 3100104,
+          "ab_entry/other": 322147616,
+          "ab_entry/push/save": 103457068,
+          "ab_entry/frame/other": 333193348,
+          "ab_entry/memory": 158476122,
+          "ab_entry/branch": 300742346,
+          "ab_entry/frame/copy": 210492616,
+          "ab_entry/call": 29533516,
+          "ab_entry/pop": 10250624,
+          "search_go/memory": 856530,
+          "search_go/push/save": 29856,
+          "search_go/other": 844642,
+          "search_go/branch": 517040,
+          "search_go/call": 11808,
+          "search_go/pop": 4400,
+          "kernel/unmake_move": 216538296,
+          "kernel/make_move_search": 43915794,
+          "kernel/make_move_fast": 839588522,
+          "kernel/see_ge": 251129346
+        },
+        "corrections": {
+          "nnue_eval_m68k": 157580
+        },
+        "ticks": 45386
+      }
+    },
+    "two": {
+      "ordinary": {
+        "hits": {
+          "other": 187553518,
+          "q_entry/memory": 4669505,
+          "q_entry/push/save": 476968,
+          "q_entry/branch": 3403715,
+          "q_entry/other": 6079469,
+          "q_entry/call": 176108,
+          "q_entry/pop": 240507,
+          "ab_entry/other": 55054161,
+          "ab_entry/push/save": 4967380,
+          "ab_entry/memory": 14583886,
+          "ab_entry/frame/other": 24245641,
+          "ab_entry/branch": 32560157,
+          "ab_entry/frame/copy": 16460331,
+          "ab_entry/call": 1839877,
+          "ab_entry/pop": 1111044,
+          "search_go/memory": 69702,
+          "search_go/push/save": 1299,
+          "search_go/other": 70854,
+          "search_go/branch": 34881,
+          "search_go/call": 427,
+          "search_go/pop": 336,
+          "kernel/unmake_move": 16690158,
+          "kernel/make_move_search": 1371687,
+          "kernel/make_move_fast": 81485787,
+          "kernel/see_ge": 15195851
+        },
+        "clocks": {
+          "other": 2091837384,
+          "q_entry/memory": 62121138,
+          "q_entry/push/save": 14071352,
+          "q_entry/branch": 37333246,
+          "q_entry/other": 50191770,
+          "q_entry/call": 3515924,
+          "q_entry/pop": 1924056,
+          "ab_entry/other": 404024528,
+          "ab_entry/push/save": 93664566,
+          "ab_entry/memory": 180459096,
+          "ab_entry/frame/other": 414928006,
+          "ab_entry/branch": 353411332,
+          "ab_entry/frame/copy": 231035864,
+          "ab_entry/call": 36698282,
+          "ab_entry/pop": 8888352,
+          "search_go/memory": 585154,
+          "search_go/push/save": 19432,
+          "search_go/other": 569272,
+          "search_go/branch": 348596,
+          "search_go/call": 7908,
+          "search_go/pop": 2688,
+          "kernel/unmake_move": 210479724,
+          "kernel/make_move_search": 46637358,
+          "kernel/make_move_fast": 816070406,
+          "kernel/see_ge": 175871380
+        },
+        "corrections": {
+          "nnue_eval_m68k": 343460
+        },
+        "ticks": 42776
+      },
+      "late": {
+        "hits": {
+          "other": 268768976,
+          "q_entry/memory": 8623969,
+          "q_entry/push/save": 749292,
+          "q_entry/branch": 7600200,
+          "q_entry/other": 13451282,
+          "q_entry/call": 250227,
+          "q_entry/pop": 383564,
+          "ab_entry/other": 85751815,
+          "ab_entry/push/save": 6746564,
+          "ab_entry/memory": 25014787,
+          "ab_entry/frame/other": 34279135,
+          "ab_entry/branch": 52703442,
+          "ab_entry/frame/copy": 22799165,
+          "ab_entry/call": 2592337,
+          "ab_entry/pop": 1522225,
+          "search_go/memory": 104041,
+          "search_go/push/save": 1775,
+          "search_go/other": 105433,
+          "search_go/branch": 52031,
+          "search_go/call": 595,
+          "search_go/pop": 472,
+          "kernel/unmake_move": 24216425,
+          "kernel/make_move_search": 2065950,
+          "kernel/make_move_fast": 122510176,
+          "kernel/see_ge": 29159945
+        },
+        "clocks": {
+          "other": 2987457894,
+          "q_entry/memory": 116380954,
+          "q_entry/push/save": 23051696,
+          "q_entry/branch": 84112460,
+          "q_entry/other": 109430320,
+          "q_entry/call": 4993664,
+          "q_entry/pop": 3068512,
+          "ab_entry/other": 616757822,
+          "ab_entry/push/save": 123970868,
+          "ab_entry/memory": 305592450,
+          "ab_entry/frame/other": 587535590,
+          "ab_entry/branch": 572371264,
+          "ab_entry/frame/copy": 320129272,
+          "ab_entry/call": 51720536,
+          "ab_entry/pop": 12177800,
+          "search_go/memory": 868908,
+          "search_go/push/save": 26748,
+          "search_go/other": 847226,
+          "search_go/branch": 519822,
+          "search_go/call": 10984,
+          "search_go/pop": 3776,
+          "kernel/unmake_move": 302750812,
+          "kernel/make_move_search": 70242300,
+          "kernel/make_move_fast": 1233732924,
+          "kernel/see_ge": 332394036
+        },
+        "corrections": {
+          "nnue_eval_m68k": 840630
+        },
+        "ticks": 64130
+      },
+      "second": {
+        "hits": {
+          "other": 221194423,
+          "q_entry/memory": 8216382,
+          "q_entry/push/save": 809964,
+          "q_entry/branch": 5548682,
+          "q_entry/other": 10689245,
+          "q_entry/call": 333471,
+          "q_entry/pop": 367729,
+          "ab_entry/other": 44982923,
+          "ab_entry/push/save": 3773722,
+          "ab_entry/memory": 13009620,
+          "ab_entry/frame/other": 19812217,
+          "ab_entry/branch": 27717920,
+          "ab_entry/frame/copy": 13556543,
+          "ab_entry/call": 1478571,
+          "ab_entry/pop": 861741,
+          "search_go/memory": 103416,
+          "search_go/push/save": 1938,
+          "search_go/other": 105199,
+          "search_go/branch": 51788,
+          "search_go/call": 644,
+          "search_go/pop": 544,
+          "kernel/unmake_move": 16771827,
+          "kernel/make_move_search": 1291641,
+          "kernel/make_move_fast": 81519115,
+          "kernel/see_ge": 23449618
+        },
+        "clocks": {
+          "other": 2449717014,
+          "q_entry/memory": 107826364,
+          "q_entry/push/save": 20817756,
+          "q_entry/branch": 60462880,
+          "q_entry/other": 89385444,
+          "q_entry/call": 6661424,
+          "q_entry/pop": 2941832,
+          "ab_entry/other": 326165078,
+          "ab_entry/push/save": 70243992,
+          "ab_entry/memory": 156994590,
+          "ab_entry/frame/other": 339256734,
+          "ab_entry/branch": 300159668,
+          "ab_entry/frame/copy": 189280288,
+          "ab_entry/call": 29533516,
+          "ab_entry/pop": 6893928,
+          "search_go/memory": 856674,
+          "search_go/push/save": 29616,
+          "search_go/other": 844642,
+          "search_go/branch": 517040,
+          "search_go/call": 11808,
+          "search_go/pop": 4352,
+          "kernel/unmake_move": 207631736,
+          "kernel/make_move_search": 43915794,
+          "kernel/make_move_fast": 818409390,
+          "kernel/see_ge": 259614618
+        },
+        "corrections": {
+          "nnue_eval_m68k": 157580
+        },
+        "ticks": 44830
+      }
+    },
+    "three": {
+      "ordinary": {
+        "hits": {
+          "other": 187553518,
+          "q_entry/memory": 4413127,
+          "q_entry/push/save": 458548,
+          "q_entry/branch": 3399346,
+          "q_entry/other": 6325801,
+          "q_entry/call": 176108,
+          "q_entry/pop": 231297,
+          "ab_entry/other": 55456151,
+          "ab_entry/push/save": 4469813,
+          "ab_entry/memory": 14686065,
+          "ab_entry/frame/other": 24245641,
+          "ab_entry/branch": 32585031,
+          "ab_entry/frame/copy": 16179561,
+          "ab_entry/call": 1839877,
+          "ab_entry/pop": 932453,
+          "search_go/memory": 69702,
+          "search_go/push/save": 1299,
+          "search_go/other": 70854,
+          "search_go/branch": 34881,
+          "search_go/call": 427,
+          "search_go/pop": 336,
+          "kernel/unmake_move": 16690158,
+          "kernel/make_move_search": 1371687,
+          "kernel/make_move_fast": 81485787,
+          "kernel/see_ge": 14820249
+        },
+        "clocks": {
+          "other": 2091837384,
+          "q_entry/memory": 57731670,
+          "q_entry/push/save": 15413608,
+          "q_entry/branch": 37255314,
+          "q_entry/other": 52480766,
+          "q_entry/call": 3515924,
+          "q_entry/pop": 1850376,
+          "ab_entry/other": 405632488,
+          "ab_entry/push/save": 87565816,
+          "ab_entry/memory": 181889602,
+          "ab_entry/frame/other": 414928006,
+          "ab_entry/branch": 353759502,
+          "ab_entry/frame/copy": 226543544,
+          "ab_entry/call": 36698282,
+          "ab_entry/pop": 7459624,
+          "search_go/memory": 585154,
+          "search_go/push/save": 19432,
+          "search_go/other": 569272,
+          "search_go/branch": 348596,
+          "search_go/call": 7908,
+          "search_go/pop": 2688,
+          "kernel/unmake_move": 210479724,
+          "kernel/make_move_search": 46637358,
+          "kernel/make_move_fast": 816070406,
+          "kernel/see_ge": 169110544
+        },
+        "corrections": {
+          "nnue_eval_m68k": 343460
+        },
+        "ticks": 42645
+      },
+      "late": {
+        "hits": {
+          "other": 268768976,
+          "q_entry/memory": 8194187,
+          "q_entry/push/save": 699008,
+          "q_entry/branch": 7586973,
+          "q_entry/other": 13853635,
+          "q_entry/call": 250227,
+          "q_entry/pop": 358422,
+          "ab_entry/other": 86482857,
+          "ab_entry/push/save": 5894246,
+          "ab_entry/memory": 25159653,
+          "ab_entry/frame/other": 34279135,
+          "ab_entry/branch": 52735998,
+          "ab_entry/frame/copy": 22342345,
+          "ab_entry/call": 2592337,
+          "ab_entry/pop": 1210271,
+          "search_go/memory": 104041,
+          "search_go/push/save": 1775,
+          "search_go/other": 105433,
+          "search_go/branch": 52031,
+          "search_go/call": 595,
+          "search_go/pop": 472,
+          "kernel/unmake_move": 24216425,
+          "kernel/make_move_search": 2065950,
+          "kernel/make_move_fast": 122510176,
+          "kernel/see_ge": 28485753
+        },
+        "clocks": {
+          "other": 2987457894,
+          "q_entry/memory": 109208060,
+          "q_entry/push/save": 25175180,
+          "q_entry/branch": 83902712,
+          "q_entry/other": 113175580,
+          "q_entry/call": 4993664,
+          "q_entry/pop": 2867376,
+          "ab_entry/other": 619681990,
+          "ab_entry/push/save": 113620408,
+          "ab_entry/memory": 307620574,
+          "ab_entry/frame/other": 587535590,
+          "ab_entry/branch": 572827048,
+          "ab_entry/frame/copy": 312820152,
+          "ab_entry/call": 51720536,
+          "ab_entry/pop": 9682168,
+          "search_go/memory": 868908,
+          "search_go/push/save": 26748,
+          "search_go/other": 847226,
+          "search_go/branch": 519822,
+          "search_go/call": 10984,
+          "search_go/pop": 3776,
+          "kernel/unmake_move": 302750812,
+          "kernel/make_move_search": 70242300,
+          "kernel/make_move_fast": 1233732924,
+          "kernel/see_ge": 320258580
+        },
+        "corrections": {
+          "nnue_eval_m68k": 840630
+        },
+        "ticks": 63898
+      },
+      "second": {
+        "hits": {
+          "other": 221194423,
+          "q_entry/memory": 7530356,
+          "q_entry/push/save": 727796,
+          "q_entry/branch": 5524093,
+          "q_entry/other": 11184714,
+          "q_entry/call": 333471,
+          "q_entry/pop": 326645,
+          "ab_entry/other": 45457703,
+          "ab_entry/push/save": 3254796,
+          "ab_entry/memory": 13074382,
+          "ab_entry/frame/other": 19812217,
+          "ab_entry/branch": 27726236,
+          "ab_entry/frame/copy": 13297163,
+          "ab_entry/call": 1478571,
+          "ab_entry/pop": 667123,
+          "search_go/memory": 103416,
+          "search_go/push/save": 1938,
+          "search_go/other": 105199,
+          "search_go/branch": 51788,
+          "search_go/call": 644,
+          "search_go/pop": 544,
+          "kernel/unmake_move": 16771827,
+          "kernel/make_move_search": 1291641,
+          "kernel/make_move_fast": 81519115,
+          "kernel/see_ge": 22978214
+        },
+        "clocks": {
+          "other": 2449717014,
+          "q_entry/memory": 96924334,
+          "q_entry/push/save": 21727164,
+          "q_entry/branch": 60036996,
+          "q_entry/other": 92822228,
+          "q_entry/call": 6661424,
+          "q_entry/pop": 2613160,
+          "ab_entry/other": 328064198,
+          "ab_entry/push/save": 64017212,
+          "ab_entry/memory": 157901258,
+          "ab_entry/frame/other": 339256734,
+          "ab_entry/branch": 300275958,
+          "ab_entry/frame/copy": 185130208,
+          "ab_entry/call": 29533516,
+          "ab_entry/pop": 5336984,
+          "search_go/memory": 856674,
+          "search_go/push/save": 29616,
+          "search_go/other": 844642,
+          "search_go/branch": 517040,
+          "search_go/call": 11808,
+          "search_go/pop": 4352,
+          "kernel/unmake_move": 207631736,
+          "kernel/make_move_search": 43915794,
+          "kernel/make_move_fast": 818409390,
+          "kernel/see_ge": 251129346
+        },
+        "corrections": {
+          "nnue_eval_m68k": 157580
+        },
+        "ticks": 44631
+      }
+    }
+  },
+  "savings": {
+    "make_move_search": {
+      "ordinary": {
+        "clocks": {
+          "total": 28712808,
+          "parts": {
+            "ab_entry/branch": 229832,
+            "ab_entry/call": -737780,
+            "ab_entry/frame/copy": 16902764,
+            "ab_entry/frame/other": -31645676,
+            "ab_entry/memory": -805620,
+            "ab_entry/other": 11805476,
+            "ab_entry/pop": 3462608,
+            "ab_entry/push/save": 16398444,
+            "kernel/make_move_fast": 22518344,
+            "q_entry/branch": 4946,
+            "q_entry/frame/copy": -21841736,
+            "q_entry/frame/other": -23034836,
+            "q_entry/memory": 31543536,
+            "q_entry/other": 297562,
+            "q_entry/pop": 1018104,
+            "q_entry/push/save": 2596840
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": -9415584,
+          "ab_entry": 15610048,
+          "search_go": 0,
+          "kernel": 22518344
+        },
+        "copies": -4938972,
+        "hits": {
+          "total": 615578,
+          "parts": {
+            "ab_entry/branch": 2010,
+            "ab_entry/frame/copy": 1178024,
+            "ab_entry/frame/other": -1333932,
+            "ab_entry/memory": -94648,
+            "ab_entry/other": -473464,
+            "ab_entry/pop": 432826,
+            "ab_entry/push/save": 1731304,
+            "kernel/make_move_fast": -457689,
+            "q_entry/branch": -663,
+            "q_entry/frame/copy": -1489890,
+            "q_entry/frame/other": -1392758,
+            "q_entry/memory": 2081504,
+            "q_entry/other": 212655,
+            "q_entry/pop": 127263,
+            "q_entry/push/save": 93036
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "late": {
+        "clocks": {
+          "total": 40288606,
+          "parts": {
+            "ab_entry/branch": 316246,
+            "ab_entry/call": -1087452,
+            "ab_entry/frame/copy": 30328936,
+            "ab_entry/frame/other": -51467948,
+            "ab_entry/memory": -1364348,
+            "ab_entry/other": 16662778,
+            "ab_entry/pop": 5307752,
+            "ab_entry/push/save": 25408852,
+            "kernel/make_move_fast": 33805032,
+            "q_entry/branch": -124626,
+            "q_entry/frame/copy": -36886952,
+            "q_entry/frame/other": -38727538,
+            "q_entry/memory": 51901428,
+            "q_entry/other": 601326,
+            "q_entry/pop": 1609288,
+            "q_entry/push/save": 4005832
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": -17621242,
+          "ab_entry": 24104816,
+          "search_go": 0,
+          "kernel": 33805032
+        },
+        "copies": -6558016,
+        "hits": {
+          "total": 873380,
+          "parts": {
+            "ab_entry/branch": 3286,
+            "ab_entry/frame/copy": 2111904,
+            "ab_entry/frame/other": -2137670,
+            "ab_entry/memory": -151645,
+            "ab_entry/other": -879397,
+            "ab_entry/pop": 663469,
+            "ab_entry/push/save": 2653876,
+            "kernel/make_move_fast": -710695,
+            "q_entry/branch": -7180,
+            "q_entry/frame/copy": -2514553,
+            "q_entry/frame/other": -2333739,
+            "q_entry/memory": 3441186,
+            "q_entry/other": 438637,
+            "q_entry/pop": 201161,
+            "q_entry/push/save": 94740
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "second": {
+        "clocks": {
+          "total": 22233324,
+          "parts": {
+            "ab_entry/branch": 44276,
+            "ab_entry/call": -699300,
+            "ab_entry/frame/copy": 16012240,
+            "ab_entry/frame/other": -26774004,
+            "ab_entry/memory": -937888,
+            "ab_entry/other": 9657852,
+            "ab_entry/pop": 2957432,
+            "ab_entry/push/save": 13889172,
+            "kernel/make_move_fast": 21179132,
+            "q_entry/branch": -281704,
+            "q_entry/frame/copy": -44193464,
+            "q_entry/frame/other": -33575094,
+            "q_entry/memory": 56918900,
+            "q_entry/other": 1972194,
+            "q_entry/pop": 1546488,
+            "q_entry/push/save": 4517092
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": -13095588,
+          "ab_entry": 14149780,
+          "search_go": 0,
+          "kernel": 21179132
+        },
+        "copies": -28181224,
+        "hits": {
+          "total": 607104,
+          "parts": {
+            "ab_entry/branch": 939,
+            "ab_entry/frame/copy": 1098326,
+            "ab_entry/frame/other": -1116593,
+            "ab_entry/memory": -102740,
+            "ab_entry/other": -348909,
+            "ab_entry/pop": 369679,
+            "ab_entry/push/save": 1478716,
+            "kernel/make_move_fast": -431462,
+            "q_entry/branch": -9964,
+            "q_entry/frame/copy": -3067339,
+            "q_entry/frame/other": -2042625,
+            "q_entry/memory": 3742749,
+            "q_entry/other": 606256,
+            "q_entry/pop": 193311,
+            "q_entry/push/save": 236760
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "aggregate": {
+        "clocks": {
+          "total": 91234738,
+          "parts": {
+            "ab_entry/branch": 590354,
+            "ab_entry/call": -2524532,
+            "ab_entry/frame/copy": 63243940,
+            "ab_entry/frame/other": -109887628,
+            "ab_entry/memory": -3107856,
+            "ab_entry/other": 38126106,
+            "ab_entry/pop": 11727792,
+            "ab_entry/push/save": 55696468,
+            "kernel/make_move_fast": 77502508,
+            "q_entry/branch": -401384,
+            "q_entry/frame/copy": -102922152,
+            "q_entry/frame/other": -95337468,
+            "q_entry/memory": 140363864,
+            "q_entry/other": 2871082,
+            "q_entry/pop": 4173880,
+            "q_entry/push/save": 11119764
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": -40132414,
+          "ab_entry": 53864644,
+          "search_go": 0,
+          "kernel": 77502508
+        },
+        "copies": -39678212,
+        "hits": {
+          "total": 2096062,
+          "parts": {
+            "ab_entry/branch": 6235,
+            "ab_entry/frame/copy": 4388254,
+            "ab_entry/frame/other": -4588195,
+            "ab_entry/memory": -349033,
+            "ab_entry/other": -1701770,
+            "ab_entry/pop": 1465974,
+            "ab_entry/push/save": 5863896,
+            "kernel/make_move_fast": -1599846,
+            "q_entry/branch": -17807,
+            "q_entry/frame/copy": -7071782,
+            "q_entry/frame/other": -5769122,
+            "q_entry/memory": 9265439,
+            "q_entry/other": 1257548,
+            "q_entry/pop": 521735,
+            "q_entry/push/save": 424536
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      }
+    },
+    "unmake_move": {
+      "ordinary": {
+        "clocks": {
+          "total": 48930534,
+          "parts": {
+            "ab_entry/branch": 256464,
+            "ab_entry/call": -737780,
+            "ab_entry/frame/copy": 45266172,
+            "ab_entry/frame/other": -21963588,
+            "ab_entry/memory": -805620,
+            "ab_entry/other": 9048760,
+            "ab_entry/pop": 2340680,
+            "ab_entry/push/save": 5290736,
+            "kernel/unmake_move": 9717408,
+            "q_entry/memory": -825484,
+            "q_entry/other": 1014146,
+            "q_entry/push/save": 328544,
+            "search_go/memory": -96,
+            "search_go/pop": 32,
+            "search_go/push/save": 160
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 517206,
+          "ab_entry": 38695824,
+          "search_go": 96,
+          "kernel": 9717408
+        },
+        "copies": 45266172,
+        "hits": {
+          "total": 3001808,
+          "parts": {
+            "ab_entry/branch": 2009,
+            "ab_entry/frame/copy": 3004807,
+            "ab_entry/frame/other": -632313,
+            "ab_entry/memory": -94648,
+            "ab_entry/other": -847815,
+            "ab_entry/pop": 292585,
+            "ab_entry/push/save": 585170,
+            "kernel/unmake_move": 607338,
+            "q_entry/memory": -144220,
+            "q_entry/other": 206731,
+            "q_entry/push/save": 22160,
+            "search_go/memory": -8,
+            "search_go/pop": 4,
+            "search_go/push/save": 8
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "late": {
+        "clocks": {
+          "total": 68019352,
+          "parts": {
+            "ab_entry/branch": 440920,
+            "ab_entry/call": -1087452,
+            "ab_entry/frame/copy": 71092528,
+            "ab_entry/frame/other": -37239776,
+            "ab_entry/memory": -1364348,
+            "ab_entry/other": 13124530,
+            "ab_entry/pop": 3217760,
+            "ab_entry/push/save": 6999404,
+            "kernel/unmake_move": 13264352,
+            "q_entry/memory": -2823020,
+            "q_entry/other": 2026394,
+            "q_entry/push/save": 367916,
+            "search_go/memory": -144,
+            "search_go/pop": 48,
+            "search_go/push/save": 240
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": -428710,
+          "ab_entry": 55183566,
+          "search_go": 144,
+          "kernel": 13264352
+        },
+        "copies": 71092528,
+        "hits": {
+          "total": 4325612,
+          "parts": {
+            "ab_entry/branch": 3270,
+            "ab_entry/frame/copy": 4724807,
+            "ab_entry/frame/other": -1085984,
+            "ab_entry/memory": -151645,
+            "ab_entry/other": -1361751,
+            "ab_entry/pop": 402220,
+            "ab_entry/push/save": 804440,
+            "kernel/unmake_move": 829022,
+            "q_entry/memory": -315724,
+            "q_entry/other": 452381,
+            "q_entry/push/save": 24570,
+            "search_go/memory": -12,
+            "search_go/pop": 6,
+            "search_go/push/save": 12
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "second": {
+        "clocks": {
+          "total": 48431708,
+          "parts": {
+            "ab_entry/branch": 103828,
+            "ab_entry/call": -699300,
+            "ab_entry/frame/copy": 39691016,
+            "ab_entry/frame/other": -18065352,
+            "ab_entry/memory": -937888,
+            "ab_entry/other": 7712016,
+            "ab_entry/pop": 1956208,
+            "ab_entry/push/save": 4389908,
+            "kernel/unmake_move": 8906560,
+            "q_entry/memory": 1735866,
+            "q_entry/other": 2665510,
+            "q_entry/push/save": 973192,
+            "search_go/memory": -144,
+            "search_go/pop": 48,
+            "search_go/push/save": 240
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 5374568,
+          "ab_entry": 34150436,
+          "search_go": 144,
+          "kernel": 8906560
+        },
+        "copies": 39691016,
+        "hits": {
+          "total": 3124671,
+          "parts": {
+            "ab_entry/branch": 938,
+            "ab_entry/frame/copy": 2613100,
+            "ab_entry/frame/other": -493894,
+            "ab_entry/memory": -102740,
+            "ab_entry/other": -662422,
+            "ab_entry/pop": 244526,
+            "ab_entry/push/save": 489052,
+            "kernel/unmake_move": 556660,
+            "q_entry/memory": -69186,
+            "q_entry/other": 481035,
+            "q_entry/push/save": 67596,
+            "search_go/memory": -12,
+            "search_go/pop": 6,
+            "search_go/push/save": 12
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "aggregate": {
+        "clocks": {
+          "total": 165381594,
+          "parts": {
+            "ab_entry/branch": 801212,
+            "ab_entry/call": -2524532,
+            "ab_entry/frame/copy": 156049716,
+            "ab_entry/frame/other": -77268716,
+            "ab_entry/memory": -3107856,
+            "ab_entry/other": 29885306,
+            "ab_entry/pop": 7514648,
+            "ab_entry/push/save": 16680048,
+            "kernel/unmake_move": 31888320,
+            "q_entry/memory": -1912638,
+            "q_entry/other": 5706050,
+            "q_entry/push/save": 1669652,
+            "search_go/memory": -384,
+            "search_go/pop": 128,
+            "search_go/push/save": 640
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 5463064,
+          "ab_entry": 128029826,
+          "search_go": 384,
+          "kernel": 31888320
+        },
+        "copies": 156049716,
+        "hits": {
+          "total": 10452091,
+          "parts": {
+            "ab_entry/branch": 6217,
+            "ab_entry/frame/copy": 10342714,
+            "ab_entry/frame/other": -2212191,
+            "ab_entry/memory": -349033,
+            "ab_entry/other": -2871988,
+            "ab_entry/pop": 939331,
+            "ab_entry/push/save": 1878662,
+            "kernel/unmake_move": 1993020,
+            "q_entry/memory": -529130,
+            "q_entry/other": 1140147,
+            "q_entry/push/save": 114326,
+            "search_go/memory": -32,
+            "search_go/pop": 16,
+            "search_go/push/save": 32
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      }
+    },
+    "see_ge": {
+      "ordinary": {
+        "clocks": {
+          "total": -138776,
+          "parts": {
+            "ab_entry/branch": -953618,
+            "ab_entry/call": -737780,
+            "ab_entry/frame/copy": 13106220,
+            "ab_entry/frame/other": -10500108,
+            "ab_entry/memory": -2329314,
+            "ab_entry/other": 8400644,
+            "ab_entry/pop": 1428728,
+            "ab_entry/push/save": -15839898,
+            "kernel/see_ge": 6760836,
+            "q_entry/branch": 49972,
+            "q_entry/memory": -912696,
+            "q_entry/other": 1088206,
+            "q_entry/pop": 73680,
+            "q_entry/push/save": 226352
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 525514,
+          "ab_entry": -7425126,
+          "search_go": 0,
+          "kernel": 6760836
+        },
+        "copies": 13106220,
+        "hits": {
+          "total": 1240358,
+          "parts": {
+            "ab_entry/branch": -91321,
+            "ab_entry/frame/copy": 1028157,
+            "ab_entry/frame/other": 224350,
+            "ab_entry/memory": -273606,
+            "ab_entry/other": -804626,
+            "ab_entry/pop": 178591,
+            "ab_entry/push/save": 497567,
+            "kernel/see_ge": 375602,
+            "q_entry/branch": 3696,
+            "q_entry/memory": -146488,
+            "q_entry/other": 220806,
+            "q_entry/pop": 9210,
+            "q_entry/push/save": 18420
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "late": {
+        "clocks": {
+          "total": 13090344,
+          "parts": {
+            "ab_entry/branch": -1154390,
+            "ab_entry/call": -1087452,
+            "ab_entry/frame/copy": 27282512,
+            "ab_entry/frame/other": -13582686,
+            "ab_entry/memory": -5003652,
+            "ab_entry/other": 11911116,
+            "ab_entry/pop": 2495632,
+            "ab_entry/push/save": -19998532,
+            "kernel/see_ge": 12135456,
+            "q_entry/branch": 77650,
+            "q_entry/memory": -2788516,
+            "q_entry/other": 1983942,
+            "q_entry/pop": 201136,
+            "q_entry/push/save": 618128
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 92340,
+          "ab_entry": 862548,
+          "search_go": 0,
+          "kernel": 12135456
+        },
+        "copies": 27282512,
+        "hits": {
+          "total": 2509455,
+          "parts": {
+            "ab_entry/branch": -109973,
+            "ab_entry/frame/copy": 2055703,
+            "ab_entry/frame/other": 415448,
+            "ab_entry/memory": -520260,
+            "ab_entry/other": -1376718,
+            "ab_entry/pop": 311954,
+            "ab_entry/push/save": 852318,
+            "kernel/see_ge": 674192,
+            "q_entry/branch": 6008,
+            "q_entry/memory": -310686,
+            "q_entry/other": 436043,
+            "q_entry/pop": 25142,
+            "q_entry/push/save": 50284
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "second": {
+        "clocks": {
+          "total": 17259482,
+          "parts": {
+            "ab_entry/branch": -478850,
+            "ab_entry/call": -699300,
+            "ab_entry/frame/copy": 15770348,
+            "ab_entry/frame/other": -4300026,
+            "ab_entry/memory": -2419420,
+            "ab_entry/other": 4829102,
+            "ab_entry/pop": 1556944,
+            "ab_entry/push/save": -11078576,
+            "kernel/see_ge": 8485272,
+            "q_entry/branch": 147080,
+            "q_entry/memory": 1569162,
+            "q_entry/other": 2660882,
+            "q_entry/pop": 328672,
+            "q_entry/push/save": 888192
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 5593988,
+          "ab_entry": 3180222,
+          "search_go": 0,
+          "kernel": 8485272
+        },
+        "copies": 15770348,
+        "hits": {
+          "total": 2028362,
+          "parts": {
+            "ab_entry/branch": -50766,
+            "ab_entry/frame/copy": 1172202,
+            "ab_entry/frame/other": 424266,
+            "ab_entry/memory": -270532,
+            "ab_entry/other": -980500,
+            "ab_entry/pop": 194618,
+            "ab_entry/push/save": 518926,
+            "kernel/see_ge": 471404,
+            "q_entry/branch": 14529,
+            "q_entry/memory": -62670,
+            "q_entry/other": 473633,
+            "q_entry/pop": 41084,
+            "q_entry/push/save": 82168
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "aggregate": {
+        "clocks": {
+          "total": 30211050,
+          "parts": {
+            "ab_entry/branch": -2586858,
+            "ab_entry/call": -2524532,
+            "ab_entry/frame/copy": 56159080,
+            "ab_entry/frame/other": -28382820,
+            "ab_entry/memory": -9752386,
+            "ab_entry/other": 25140862,
+            "ab_entry/pop": 5481304,
+            "ab_entry/push/save": -46917006,
+            "kernel/see_ge": 27381564,
+            "q_entry/branch": 274702,
+            "q_entry/memory": -2132050,
+            "q_entry/other": 5733030,
+            "q_entry/pop": 603488,
+            "q_entry/push/save": 1732672
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 6211842,
+          "ab_entry": -3382356,
+          "search_go": 0,
+          "kernel": 27381564
+        },
+        "copies": 56159080,
+        "hits": {
+          "total": 5778175,
+          "parts": {
+            "ab_entry/branch": -252060,
+            "ab_entry/frame/copy": 4256062,
+            "ab_entry/frame/other": 1064064,
+            "ab_entry/memory": -1064398,
+            "ab_entry/other": -3161844,
+            "ab_entry/pop": 685163,
+            "ab_entry/push/save": 1868811,
+            "kernel/see_ge": 1521198,
+            "q_entry/branch": 24233,
+            "q_entry/memory": -519844,
+            "q_entry/other": 1130482,
+            "q_entry/pop": 75436,
+            "q_entry/push/save": 150872
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      }
+    },
+    "two": {
+      "ordinary": {
+        "clocks": {
+          "total": 93878456,
+          "parts": {
+            "ab_entry/branch": 256464,
+            "ab_entry/call": -737780,
+            "ab_entry/frame/copy": 42017140,
+            "ab_entry/frame/other": -13391524,
+            "ab_entry/memory": -805620,
+            "ab_entry/other": 1435704,
+            "ab_entry/pop": 5803288,
+            "ab_entry/push/save": 26066384,
+            "kernel/make_move_fast": 22518344,
+            "kernel/unmake_move": 9717408,
+            "q_entry/branch": 4946,
+            "q_entry/memory": -5541564,
+            "q_entry/other": 3071222,
+            "q_entry/pop": 195224,
+            "q_entry/push/save": 3268724,
+            "search_go/memory": -96,
+            "search_go/pop": 32,
+            "search_go/push/save": 160
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 998552,
+          "ab_entry": 60644056,
+          "search_go": 96,
+          "kernel": 32235752
+        },
+        "copies": 42017140,
+        "hits": {
+          "total": 2358169,
+          "parts": {
+            "ab_entry/branch": 2009,
+            "ab_entry/frame/copy": 2823637,
+            "ab_entry/frame/other": -604440,
+            "ab_entry/memory": -94648,
+            "ab_entry/other": -3042500,
+            "ab_entry/pop": 725411,
+            "ab_entry/push/save": 2316474,
+            "kernel/make_move_fast": -457689,
+            "kernel/unmake_move": 607338,
+            "q_entry/branch": -663,
+            "q_entry/memory": -444539,
+            "q_entry/other": 388176,
+            "q_entry/pop": 24403,
+            "q_entry/push/save": 115196,
+            "search_go/memory": -8,
+            "search_go/pop": 4,
+            "search_go/push/save": 8
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "late": {
+        "clocks": {
+          "total": 135739768,
+          "parts": {
+            "ab_entry/branch": 440920,
+            "ab_entry/call": -1087452,
+            "ab_entry/frame/copy": 65831736,
+            "ab_entry/frame/other": -23616444,
+            "ab_entry/memory": -1364348,
+            "ab_entry/other": 1255190,
+            "ab_entry/pop": 8525512,
+            "ab_entry/push/save": 38845916,
+            "kernel/make_move_fast": 33805032,
+            "kernel/unmake_move": 13264352,
+            "q_entry/branch": -124626,
+            "q_entry/memory": -10180466,
+            "q_entry/other": 5444218,
+            "q_entry/pop": 201448,
+            "q_entry/push/save": 4498636,
+            "search_go/memory": -144,
+            "search_go/pop": 48,
+            "search_go/push/save": 240
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": -160790,
+          "ab_entry": 88831030,
+          "search_go": 144,
+          "kernel": 47069384
+        },
+        "copies": 65831736,
+        "hits": {
+          "total": 3296013,
+          "parts": {
+            "ab_entry/branch": 3270,
+            "ab_entry/frame/copy": 4426116,
+            "ab_entry/frame/other": -1012343,
+            "ab_entry/memory": -151645,
+            "ab_entry/other": -4728825,
+            "ab_entry/pop": 1065689,
+            "ab_entry/push/save": 3458316,
+            "kernel/make_move_fast": -710695,
+            "kernel/unmake_move": 829022,
+            "q_entry/branch": -7180,
+            "q_entry/memory": -783304,
+            "q_entry/other": 763095,
+            "q_entry/pop": 25181,
+            "q_entry/push/save": 119310,
+            "search_go/memory": -12,
+            "search_go/pop": 6,
+            "search_go/push/save": 12
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "second": {
+        "clocks": {
+          "total": 85170064,
+          "parts": {
+            "ab_entry/branch": 103828,
+            "ab_entry/call": -699300,
+            "ab_entry/frame/copy": 36982676,
+            "ab_entry/frame/other": -10363412,
+            "ab_entry/memory": -937888,
+            "ab_entry/other": 811640,
+            "ab_entry/pop": 4913640,
+            "ab_entry/push/save": 22134500,
+            "kernel/make_move_fast": 21179132,
+            "kernel/unmake_move": 8906560,
+            "q_entry/branch": -281704,
+            "q_entry/memory": -9688668,
+            "q_entry/other": 5337076,
+            "q_entry/pop": 486944,
+            "q_entry/push/save": 6284896,
+            "search_go/memory": -144,
+            "search_go/pop": 48,
+            "search_go/push/save": 240
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 2138544,
+          "ab_entry": 52945684,
+          "search_go": 144,
+          "kernel": 30085692
+        },
+        "copies": 36982676,
+        "hits": {
+          "total": 2270781,
+          "parts": {
+            "ab_entry/branch": 938,
+            "ab_entry/frame/copy": 2464332,
+            "ab_entry/frame/other": -451128,
+            "ab_entry/memory": -102740,
+            "ab_entry/other": -2629441,
+            "ab_entry/pop": 614205,
+            "ab_entry/push/save": 1967768,
+            "kernel/make_move_fast": -431462,
+            "kernel/unmake_move": 556660,
+            "q_entry/branch": -9964,
+            "q_entry/memory": -841353,
+            "q_entry/other": 767736,
+            "q_entry/pop": 60868,
+            "q_entry/push/save": 304356,
+            "search_go/memory": -12,
+            "search_go/pop": 6,
+            "search_go/push/save": 12
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "aggregate": {
+        "clocks": {
+          "total": 314788288,
+          "parts": {
+            "ab_entry/branch": 801212,
+            "ab_entry/call": -2524532,
+            "ab_entry/frame/copy": 144831552,
+            "ab_entry/frame/other": -47371380,
+            "ab_entry/memory": -3107856,
+            "ab_entry/other": 3502534,
+            "ab_entry/pop": 19242440,
+            "ab_entry/push/save": 87046800,
+            "kernel/make_move_fast": 77502508,
+            "kernel/unmake_move": 31888320,
+            "q_entry/branch": -401384,
+            "q_entry/memory": -25410698,
+            "q_entry/other": 13852516,
+            "q_entry/pop": 883616,
+            "q_entry/push/save": 14052256,
+            "search_go/memory": -384,
+            "search_go/pop": 128,
+            "search_go/push/save": 640
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 2976306,
+          "ab_entry": 202420770,
+          "search_go": 384,
+          "kernel": 109390828
+        },
+        "copies": 144831552,
+        "hits": {
+          "total": 7924963,
+          "parts": {
+            "ab_entry/branch": 6217,
+            "ab_entry/frame/copy": 9714085,
+            "ab_entry/frame/other": -2067911,
+            "ab_entry/memory": -349033,
+            "ab_entry/other": -10400766,
+            "ab_entry/pop": 2405305,
+            "ab_entry/push/save": 7742558,
+            "kernel/make_move_fast": -1599846,
+            "kernel/unmake_move": 1993020,
+            "q_entry/branch": -17807,
+            "q_entry/memory": -2069196,
+            "q_entry/other": 1919007,
+            "q_entry/pop": 110452,
+            "q_entry/push/save": 538862,
+            "search_go/memory": -32,
+            "search_go/pop": 16,
+            "search_go/push/save": 32
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      }
+    },
+    "three": {
+      "ordinary": {
+        "clocks": {
+          "total": 110182282,
+          "parts": {
+            "ab_entry/branch": -91706,
+            "ab_entry/call": -737780,
+            "ab_entry/frame/copy": 46509460,
+            "ab_entry/frame/other": -13391524,
+            "ab_entry/memory": -2236126,
+            "ab_entry/other": -172256,
+            "ab_entry/pop": 7232016,
+            "ab_entry/push/save": 32165134,
+            "kernel/make_move_fast": 22518344,
+            "kernel/see_ge": 6760836,
+            "kernel/unmake_move": 9717408,
+            "q_entry/branch": 82878,
+            "q_entry/memory": -1152096,
+            "q_entry/other": 782226,
+            "q_entry/pop": 268904,
+            "q_entry/push/save": 1926468,
+            "search_go/memory": -96,
+            "search_go/pop": 32,
+            "search_go/push/save": 160
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 1908380,
+          "ab_entry": 69277218,
+          "search_go": 96,
+          "kernel": 38996588
+        },
+        "copies": 46509460,
+        "hits": {
+          "total": 3203701,
+          "parts": {
+            "ab_entry/branch": -22865,
+            "ab_entry/frame/copy": 3104407,
+            "ab_entry/frame/other": -604440,
+            "ab_entry/memory": -196827,
+            "ab_entry/other": -3444490,
+            "ab_entry/pop": 904002,
+            "ab_entry/push/save": 2814041,
+            "kernel/make_move_fast": -457689,
+            "kernel/see_ge": 375602,
+            "kernel/unmake_move": 607338,
+            "q_entry/branch": 3706,
+            "q_entry/memory": -188161,
+            "q_entry/other": 141844,
+            "q_entry/pop": 33613,
+            "q_entry/push/save": 133616,
+            "search_go/memory": -8,
+            "search_go/pop": 4,
+            "search_go/push/save": 8
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "late": {
+        "clocks": {
+          "total": 164337394,
+          "parts": {
+            "ab_entry/branch": -14864,
+            "ab_entry/call": -1087452,
+            "ab_entry/frame/copy": 73140856,
+            "ab_entry/frame/other": -23616444,
+            "ab_entry/memory": -3392472,
+            "ab_entry/other": -1668978,
+            "ab_entry/pop": 11021144,
+            "ab_entry/push/save": 49196376,
+            "kernel/make_move_fast": 33805032,
+            "kernel/see_ge": 12135456,
+            "kernel/unmake_move": 13264352,
+            "q_entry/branch": 85122,
+            "q_entry/memory": -3007572,
+            "q_entry/other": 1698958,
+            "q_entry/pop": 402584,
+            "q_entry/push/save": 2375152,
+            "search_go/memory": -144,
+            "search_go/pop": 48,
+            "search_go/push/save": 240
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 1554244,
+          "ab_entry": 103578166,
+          "search_go": 144,
+          "kernel": 59204840
+        },
+        "copies": 73140856,
+        "hits": {
+          "total": 4798915,
+          "parts": {
+            "ab_entry/branch": -29286,
+            "ab_entry/frame/copy": 4882936,
+            "ab_entry/frame/other": -1012343,
+            "ab_entry/memory": -296511,
+            "ab_entry/other": -5459867,
+            "ab_entry/pop": 1377643,
+            "ab_entry/push/save": 4310634,
+            "kernel/make_move_fast": -710695,
+            "kernel/see_ge": 674192,
+            "kernel/unmake_move": 829022,
+            "q_entry/branch": 6047,
+            "q_entry/memory": -353522,
+            "q_entry/other": 360742,
+            "q_entry/pop": 50323,
+            "q_entry/push/save": 169594,
+            "search_go/memory": -12,
+            "search_go/pop": 6,
+            "search_go/push/save": 12
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "second": {
+        "clocks": {
+          "total": 109977456,
+          "parts": {
+            "ab_entry/branch": -12462,
+            "ab_entry/call": -699300,
+            "ab_entry/frame/copy": 41132756,
+            "ab_entry/frame/other": -10363412,
+            "ab_entry/memory": -1844556,
+            "ab_entry/other": -1087480,
+            "ab_entry/pop": 6470584,
+            "ab_entry/push/save": 28361280,
+            "kernel/make_move_fast": 21179132,
+            "kernel/see_ge": 8485272,
+            "kernel/unmake_move": 8906560,
+            "q_entry/branch": 144180,
+            "q_entry/memory": 1213362,
+            "q_entry/other": 1900292,
+            "q_entry/pop": 815616,
+            "q_entry/push/save": 5375488,
+            "search_go/memory": -144,
+            "search_go/pop": 48,
+            "search_go/push/save": 240
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 9448938,
+          "ab_entry": 61957410,
+          "search_go": 144,
+          "kernel": 38570964
+        },
+        "copies": 41132756,
+        "hits": {
+          "total": 3505649,
+          "parts": {
+            "ab_entry/branch": -7378,
+            "ab_entry/frame/copy": 2723712,
+            "ab_entry/frame/other": -451128,
+            "ab_entry/memory": -167502,
+            "ab_entry/other": -3104221,
+            "ab_entry/pop": 808823,
+            "ab_entry/push/save": 2486694,
+            "kernel/make_move_fast": -431462,
+            "kernel/see_ge": 471404,
+            "kernel/unmake_move": 556660,
+            "q_entry/branch": 14625,
+            "q_entry/memory": -155327,
+            "q_entry/other": 272267,
+            "q_entry/pop": 101952,
+            "q_entry/push/save": 386524,
+            "search_go/memory": -12,
+            "search_go/pop": 6,
+            "search_go/push/save": 12
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "aggregate": {
+        "clocks": {
+          "total": 384497132,
+          "parts": {
+            "ab_entry/branch": -119032,
+            "ab_entry/call": -2524532,
+            "ab_entry/frame/copy": 160783072,
+            "ab_entry/frame/other": -47371380,
+            "ab_entry/memory": -7473154,
+            "ab_entry/other": -2928714,
+            "ab_entry/pop": 24723744,
+            "ab_entry/push/save": 109722790,
+            "kernel/make_move_fast": 77502508,
+            "kernel/see_ge": 27381564,
+            "kernel/unmake_move": 31888320,
+            "q_entry/branch": 312180,
+            "q_entry/memory": -2946306,
+            "q_entry/other": 4381476,
+            "q_entry/pop": 1487104,
+            "q_entry/push/save": 9677108,
+            "search_go/memory": -384,
+            "search_go/pop": 128,
+            "search_go/push/save": 640
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 12911562,
+          "ab_entry": 234812794,
+          "search_go": 384,
+          "kernel": 136772392
+        },
+        "copies": 160783072,
+        "hits": {
+          "total": 11508265,
+          "parts": {
+            "ab_entry/branch": -59529,
+            "ab_entry/frame/copy": 10711055,
+            "ab_entry/frame/other": -2067911,
+            "ab_entry/memory": -660840,
+            "ab_entry/other": -12008578,
+            "ab_entry/pop": 3090468,
+            "ab_entry/push/save": 9611369,
+            "kernel/make_move_fast": -1599846,
+            "kernel/see_ge": 1521198,
+            "kernel/unmake_move": 1993020,
+            "q_entry/branch": 24378,
+            "q_entry/memory": -697010,
+            "q_entry/other": 774853,
+            "q_entry/pop": 185888,
+            "q_entry/push/save": 689734,
+            "search_go/memory": -32,
+            "search_go/pop": 16,
+            "search_go/push/save": 32
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      }
+    }
+  },
+  "surplus": {
+    "two": {
+      "ordinary": {
+        "clocks": {
+          "total": 16235114,
+          "parts": {
+            "ab_entry/branch": -229832,
+            "ab_entry/call": 737780,
+            "ab_entry/frame/copy": -20151796,
+            "ab_entry/frame/other": 40217740,
+            "ab_entry/memory": 805620,
+            "ab_entry/other": -19418532,
+            "ab_entry/push/save": 4377204,
+            "q_entry/frame/copy": 21841736,
+            "q_entry/frame/other": 23034836,
+            "q_entry/memory": -36259616,
+            "q_entry/other": 1759514,
+            "q_entry/pop": -822880,
+            "q_entry/push/save": 343340
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 9896930,
+          "ab_entry": 6338184,
+          "search_go": 0,
+          "kernel": 0
+        },
+        "copies": 1689940,
+        "hits": {
+          "total": -1259217,
+          "parts": {
+            "ab_entry/branch": -2010,
+            "ab_entry/frame/copy": -1359194,
+            "ab_entry/frame/other": 1361805,
+            "ab_entry/memory": 94648,
+            "ab_entry/other": -1721221,
+            "q_entry/frame/copy": 1489890,
+            "q_entry/frame/other": 1392758,
+            "q_entry/memory": -2381823,
+            "q_entry/other": -31210,
+            "q_entry/pop": -102860
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "late": {
+        "clocks": {
+          "total": 27431810,
+          "parts": {
+            "ab_entry/branch": -316246,
+            "ab_entry/call": 1087452,
+            "ab_entry/frame/copy": -35589728,
+            "ab_entry/frame/other": 65091280,
+            "ab_entry/memory": 1364348,
+            "ab_entry/other": -28532118,
+            "ab_entry/push/save": 6437660,
+            "q_entry/frame/copy": 36886952,
+            "q_entry/frame/other": 38727538,
+            "q_entry/memory": -59258874,
+            "q_entry/other": 2816498,
+            "q_entry/pop": -1407840,
+            "q_entry/push/save": 124888
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 17889162,
+          "ab_entry": 9542648,
+          "search_go": 0,
+          "kernel": 0
+        },
+        "copies": 1297224,
+        "hits": {
+          "total": -1902979,
+          "parts": {
+            "ab_entry/branch": -3286,
+            "ab_entry/frame/copy": -2410595,
+            "ab_entry/frame/other": 2211311,
+            "ab_entry/memory": 151645,
+            "ab_entry/other": -2487677,
+            "q_entry/frame/copy": 2514553,
+            "q_entry/frame/other": 2333739,
+            "q_entry/memory": -3908766,
+            "q_entry/other": -127923,
+            "q_entry/pop": -175980
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "second": {
+        "clocks": {
+          "total": 14505032,
+          "parts": {
+            "ab_entry/branch": -44276,
+            "ab_entry/call": 699300,
+            "ab_entry/frame/copy": -18720580,
+            "ab_entry/frame/other": 34475944,
+            "ab_entry/memory": 937888,
+            "ab_entry/other": -16558228,
+            "ab_entry/push/save": 3855420,
+            "q_entry/frame/copy": 44193464,
+            "q_entry/frame/other": 33575094,
+            "q_entry/memory": -68343434,
+            "q_entry/other": 699372,
+            "q_entry/pop": -1059544,
+            "q_entry/push/save": 794612
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 9859564,
+          "ab_entry": 4645468,
+          "search_go": 0,
+          "kernel": 0
+        },
+        "copies": 25472884,
+        "hits": {
+          "total": -1460994,
+          "parts": {
+            "ab_entry/branch": -939,
+            "ab_entry/frame/copy": -1247094,
+            "ab_entry/frame/other": 1159359,
+            "ab_entry/memory": 102740,
+            "ab_entry/other": -1618110,
+            "q_entry/frame/copy": 3067339,
+            "q_entry/frame/other": 2042625,
+            "q_entry/memory": -4514916,
+            "q_entry/other": -319555,
+            "q_entry/pop": -132443
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "aggregate": {
+        "clocks": {
+          "total": 58171956,
+          "parts": {
+            "ab_entry/branch": -590354,
+            "ab_entry/call": 2524532,
+            "ab_entry/frame/copy": -74462104,
+            "ab_entry/frame/other": 139784964,
+            "ab_entry/memory": 3107856,
+            "ab_entry/other": -64508878,
+            "ab_entry/push/save": 14670284,
+            "q_entry/frame/copy": 102922152,
+            "q_entry/frame/other": 95337468,
+            "q_entry/memory": -163861924,
+            "q_entry/other": 5275384,
+            "q_entry/pop": -3290264,
+            "q_entry/push/save": 1262840
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 37645656,
+          "ab_entry": 20526300,
+          "search_go": 0,
+          "kernel": 0
+        },
+        "copies": 28460048,
+        "hits": {
+          "total": -4623190,
+          "parts": {
+            "ab_entry/branch": -6235,
+            "ab_entry/frame/copy": -5016883,
+            "ab_entry/frame/other": 4732475,
+            "ab_entry/memory": 349033,
+            "ab_entry/other": -5827008,
+            "q_entry/frame/copy": 7071782,
+            "q_entry/frame/other": 5769122,
+            "q_entry/memory": -10805505,
+            "q_entry/other": -478688,
+            "q_entry/pop": -411283
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      }
+    },
+    "three": {
+      "ordinary": {
+        "clocks": {
+          "total": 32677716,
+          "parts": {
+            "ab_entry/branch": 375616,
+            "ab_entry/call": 1475560,
+            "ab_entry/frame/copy": -28765696,
+            "ab_entry/frame/other": 50717848,
+            "ab_entry/memory": 1704428,
+            "ab_entry/other": -29427136,
+            "ab_entry/push/save": 26315852,
+            "q_entry/branch": 27960,
+            "q_entry/frame/copy": 21841736,
+            "q_entry/frame/other": 23034836,
+            "q_entry/memory": -30957452,
+            "q_entry/other": -1617688,
+            "q_entry/pop": -822880,
+            "q_entry/push/save": -1225268
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 10281244,
+          "ab_entry": 22396472,
+          "search_go": 0,
+          "kernel": 0
+        },
+        "copies": -6923960,
+        "hits": {
+          "total": -1654043,
+          "parts": {
+            "ab_entry/branch": 64437,
+            "ab_entry/frame/copy": -2106581,
+            "ab_entry/frame/other": 1137455,
+            "ab_entry/memory": 266075,
+            "ab_entry/other": -1318585,
+            "q_entry/branch": 673,
+            "q_entry/frame/copy": 1489890,
+            "q_entry/frame/other": 1392758,
+            "q_entry/memory": -1978957,
+            "q_entry/other": -498348,
+            "q_entry/pop": -102860
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "late": {
+        "clocks": {
+          "total": 42939092,
+          "parts": {
+            "ab_entry/branch": 382360,
+            "ab_entry/call": 2174904,
+            "ab_entry/frame/copy": -55563120,
+            "ab_entry/frame/other": 78673966,
+            "ab_entry/memory": 4339876,
+            "ab_entry/other": -43367402,
+            "ab_entry/push/save": 36786652,
+            "q_entry/branch": 132098,
+            "q_entry/frame/copy": 36886952,
+            "q_entry/frame/other": 38727538,
+            "q_entry/memory": -49297464,
+            "q_entry/other": -2912704,
+            "q_entry/pop": -1407840,
+            "q_entry/push/save": -2616724
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 19511856,
+          "ab_entry": 23427236,
+          "search_go": 0,
+          "kernel": 0
+        },
+        "copies": -18676168,
+        "hits": {
+          "total": -2909532,
+          "parts": {
+            "ab_entry/branch": 74131,
+            "ab_entry/frame/copy": -4009478,
+            "ab_entry/frame/other": 1795863,
+            "ab_entry/memory": 527039,
+            "ab_entry/other": -1842001,
+            "q_entry/branch": 7219,
+            "q_entry/frame/copy": 2514553,
+            "q_entry/frame/other": 2333739,
+            "q_entry/memory": -3168298,
+            "q_entry/other": -966319,
+            "q_entry/pop": -175980
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "second": {
+        "clocks": {
+          "total": 22052942,
+          "parts": {
+            "ab_entry/branch": 318284,
+            "ab_entry/call": 1398600,
+            "ab_entry/frame/copy": -30340848,
+            "ab_entry/frame/other": 38775970,
+            "ab_entry/memory": 2450640,
+            "ab_entry/other": -23286450,
+            "ab_entry/push/save": 21160776,
+            "q_entry/branch": 278804,
+            "q_entry/frame/copy": 44193464,
+            "q_entry/frame/other": 33575094,
+            "q_entry/memory": -59010566,
+            "q_entry/other": -5398294,
+            "q_entry/pop": -1059544,
+            "q_entry/push/save": -1002988
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 11575970,
+          "ab_entry": 10476972,
+          "search_go": 0,
+          "kernel": 0
+        },
+        "copies": 13852616,
+        "hits": {
+          "total": -2254488,
+          "parts": {
+            "ab_entry/branch": 41511,
+            "ab_entry/frame/copy": -2159916,
+            "ab_entry/frame/other": 735093,
+            "ab_entry/memory": 308510,
+            "ab_entry/other": -1112390,
+            "q_entry/branch": 10060,
+            "q_entry/frame/copy": 3067339,
+            "q_entry/frame/other": 2042625,
+            "q_entry/memory": -3766220,
+            "q_entry/other": -1288657,
+            "q_entry/pop": -132443
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      },
+      "aggregate": {
+        "clocks": {
+          "total": 97669750,
+          "parts": {
+            "ab_entry/branch": 1076260,
+            "ab_entry/call": 5049064,
+            "ab_entry/frame/copy": -114669664,
+            "ab_entry/frame/other": 168167784,
+            "ab_entry/memory": 8494944,
+            "ab_entry/other": -96080988,
+            "ab_entry/push/save": 84263280,
+            "q_entry/branch": 438862,
+            "q_entry/frame/copy": 102922152,
+            "q_entry/frame/other": 95337468,
+            "q_entry/memory": -139265482,
+            "q_entry/other": -9928686,
+            "q_entry/pop": -3290264,
+            "q_entry/push/save": -4844980
+          }
+        },
+        "symbols": {
+          "other": 0,
+          "q_entry": 41369070,
+          "ab_entry": 56300680,
+          "search_go": 0,
+          "kernel": 0
+        },
+        "copies": -11747512,
+        "hits": {
+          "total": -6818063,
+          "parts": {
+            "ab_entry/branch": 180079,
+            "ab_entry/frame/copy": -8275975,
+            "ab_entry/frame/other": 3668411,
+            "ab_entry/memory": 1101624,
+            "ab_entry/other": -4272976,
+            "q_entry/branch": 17952,
+            "q_entry/frame/copy": 7071782,
+            "q_entry/frame/other": 5769122,
+            "q_entry/memory": -8913475,
+            "q_entry/other": -2753324,
+            "q_entry/pop": -411283
+          }
+        },
+        "corrections": {
+          "total": 0,
+          "parts": {}
+        }
+      }
+    }
+  }
+}

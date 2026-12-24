@@ -1,0 +1,12 @@
+{
+  "protocol": "15675a92ba90f1c2072ad7411c78e8f17aaa5e9175bcdf61e9c40f0fb3f1f4bc",
+  "qualified": {
+    "W64_s2-unroll": [
+      "flags"
+    ],
+    "W112_s2-loop": [
+      "flags"
+    ]
+  },
+  "incremental": {}
+}

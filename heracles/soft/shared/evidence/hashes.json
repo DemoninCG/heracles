@@ -1,0 +1,13 @@
+{
+  "W112_s2-loop-base-result.json": "208a9f007a5ff529f0c191ee9751b45f24c9386d6039bb54a2b38517b1d7729f",
+  "W112_s2-loop-base.json": "2a3ac50b2bbbaec2ad29a0c98a2b8b84dc86305d8d6e21a7869bddf98139aeed",
+  "W112_s2-loop-long-result.json": "70f084165e2446fea92bf4185f8fb2e7e1ff437fcd12f1540bb6cf00e4484f0d",
+  "W112_s2-loop-long.json": "c956a71b745ae382f3ee1f898cfd443213d8ba5cc5e2b32a0a86b8cb19a06d6c",
+  "W64_s2-unroll-base-result.json": "fa28e7d00504d1b88327e4144207edaafbccaca717299a71b5367de7caeeca00",
+  "W64_s2-unroll-base.json": "8b98d96ab1fab2db9241135e54ff31abbd56091e63bae67d7d535efed4d8c796",
+  "W64_s2-unroll-long-result.json": "1be26ad03e7f4d9698b1691e105f0f9b63e697cb77ea2728093bf06f308733bb",
+  "W64_s2-unroll-long.json": "095a408d3d84bfd9546a8b43a39d3aa60822319c29b317afdc03329a7e4d5d3a",
+  "charge.json": "1490bcac9fe8cd57fa7cd242386988f1f1931e9126c4f3019e64279d7ba2f3d4",
+  "inputs.json": "c39223a92f738bb2c0f66433050f5c5800c7a5090a076c3132bcb46de33cdc82",
+  "steps.json": "a97e2bbba1034142a7feb9ceb0108977823c4e6822875ca30fd85ef47096c899"
+}

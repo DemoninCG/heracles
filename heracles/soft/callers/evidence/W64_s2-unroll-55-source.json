@@ -1,0 +1,61 @@
+{
+  "sites": {
+    "make_move_search": {
+      "q_entry": 2,
+      "ab_entry": 1
+    },
+    "unmake_move": {
+      "q_entry": 3,
+      "ab_entry": 1,
+      "search_go": 1
+    },
+    "see_ge": {
+      "q_entry": 2,
+      "ab_entry": 4
+    }
+  },
+  "expanded": [
+    "b5cfb858a177b3f17d55d7f5d92676b9c405fb116450da06e63d037c4d3dd309",
+    "0a5dea99f20e6a6513e54bed5ba75470b506c99d639e77dd452e7d0ee06a4f62"
+  ],
+  "source": {
+    "heracles/engine/Makefile": "ab9e3a80a0ff23d30aeab9c8120c3afb10060e1439140160ee0bdd274f137575",
+    "heracles/engine/board.h": "b62c99bad53ddb3bab249416768f15a0383d608801e7f962568c4cc5e9613676",
+    "heracles/engine/book.c": "da2fa636c903eab79ab3cb8744823b721fdb78f6d858dacebe79e425bfe1ad20",
+    "heracles/engine/book.h": "e84c114eeb7fe79f8e7bac58791d3ef7b3138d740fb27b866028d21208cec16b",
+    "heracles/engine/book_data.h": "001aed295acaeef85061efbaca6e00a4d0563fed6697a86685e023c2bf32a980",
+    "heracles/engine/engine_unity.c": "058bc0c44a04f8e1e8dbcfa96d9a5c62e306e7878d4c6bb25839c5c4d01c6936",
+    "heracles/engine/eval.c": "c004ab226edbafe6b8de52af85a5a38cea849ea27d80d0d45359dda3a4ba4e28",
+    "heracles/engine/eval.h": "c3de91131b02370ee26af5661a144e0ab85e611fc41590b3722f0512af15943f",
+    "heracles/engine/eval_weights.h": "936805f6e3fcc27243352943d6170168bc79a452ce9c88800fa488737ade7521",
+    "heracles/engine/kpk_data.h": "a1785a2c1238401ee0e30e7900b35954a285bdf21d647dbb49023b606b0f7442",
+    "heracles/engine/movegen.c": "dbc1e683b686e6956508ef8cb4923b3da9e68ad188b06e1c6cbc7404a0e85ba0",
+    "heracles/engine/movegen.h": "2f78796ff9145154e6a5dc11aaed413d84794f8ba2eca53edc7c6d01fb73c95e",
+    "heracles/engine/nnue_config.h": "51481623680e545b935f4ca021c5e8945faa2ab97022276bacf82fa87191bb96",
+    "heracles/engine/nnue_data.h": "dfad66ca63d5aa88224ff1dc1b645621e47f9803f0c2b10b53daba72613d6234",
+    "heracles/engine/nnue_data_v33.h": "9aa03b2761cdc3086586a0ed287bbe032b92b99837495297120d3f18b9a764f0",
+    "heracles/engine/search.h": "9ae316f07c9f19e0bb883235a50726c10fbb820b9d676daf09ca6a000f6ba6f9",
+    "heracles/engine/tt.c": "6197720cbb60283480102f803c40be8fe187a95d9426b0590ed3ce5a47b1280d",
+    "heracles/engine/tt.h": "ec238255f6cac50cc206aee99f4273afeb74ece8a741f338940b0805402b1177",
+    "heracles/engine/tune_params.h": "635fc9873f5a596c587cbbe4f4e5a89c628722fb52fe65f869bc12d3307ab4c4",
+    "heracles/engine/types.h": "3c704bbe15c363f3ece074667ce0858c6277ea0a3c00b14d587642f25d784040",
+    "heracles/engine/uci.c": "f5e8ab48c9529704004b781fd015469c3e9f5e78239d6d94c427dd4a7fc6dcc3",
+    "heracles/engine/version.h": "6f0195d6250ba427a762b38eca199467b959efd18364b7f7732a6115e760bda5",
+    "heracles/engine/nnue.h": "2d89d1656961f01c7ecd51beb0c1d38f38edeb0fe33899421ed5e879b9e284b8",
+    "heracles/engine/quiet.h": "642ac6541668f0e101514afc6076f8f293532c2830c60f5c3a2aa51465bb3afe",
+    "heracles/engine/continuation.h": "f712f2c9ad95e598fe30351308be8641ad54420ecc1c42a35abd508976e9fdf6",
+    "heracles/engine/correction.h": "7a0ad3db1937887c0360472956e8fa17617a31cb8f74004ef90d04503f5101b4",
+    "heracles/engine/board.c": "40d7c4aa43c7513e1c18619608ddf689f7c72bd8360ec0df4a8058cecdffcf04",
+    "heracles/engine/nnue.c": "15cbc4b5f24a7d937fdf5dbdc568672389b48d09751fe727345834154c9fced1",
+    "heracles/engine/rice.h": "d5bfb3897cd08e609807c07689c5a4a52f41de786c9ad6420a9a5d97ad860f46",
+    "heracles/engine/search.c": "7056ad6996e6a53bc0ce6768d92e614ffadd43f86024b7a3f8c2989c7642b66c",
+    "heracles/mac/CMakeLists.txt": "8cf5fddceb598382b6d2409d8bb2a4afbc60479ba8ffad4301beef3058da6342",
+    "heracles/mac/ab_entry.S": "95b676db2b779f283de55947a88415917d8672bb606fbd9a1b568a5e09dec7e2",
+    "heracles/mac/build_mac.sh": "09dd0901f9a87b7ae27d309d0c9c4c032674981f1c4ae5f9d1137e5882852a2c",
+    "heracles/mac/heracles.r": "001b2ae86201c70fb44ca1cde9391e762f1b2dd6529df7a451dcd26f5389d737",
+    "heracles/mac/mailbox.h": "92dc85fd63b803b2eb5658626de717f04b9ca16685505ed5836a068f88f07331",
+    "heracles/mac/main_mac.c": "60b9a34b812c4b11b6c2d66f87664b8f7296763788d2630d191f646de1e32791",
+    "heracles/mac/make_dc42.py": "cf9be041d2bdb2a6e9262f5bb363ba617d821a1d37f75933a710c9f368e8bb3f",
+    "heracles/mac/m68k_hot.S": "2315bef5ba7ac151d3ecd952051d13df2c208b5f8457829e475b919676ef89f6"
+  }
+}

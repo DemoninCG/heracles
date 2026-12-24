@@ -1,0 +1,22 @@
+{
+  "local": {
+    "plan.md": "137b145b2c091e9e5091ba8ba9315da170f5a1323465ffbabf1749c4890e6d27",
+    "shape.py": "8934bb1396540ceb3624bf0b689b2cfc11cc3978708edda75314b7ad8c52bedd",
+    "ranges.py": "4e7c6956edd60fc2560e1772cb6c20784b67e5989ee4883d898496773544bdc0",
+    "read_proof.py": "2d9a4b9141b0de13f4176a0ac7761ce16bb730f4eba0a741f6653eb0fc82066d",
+    "oracle.c": "3b6e0b6d58ba6296076e03f9223bc07474de2aecdc1e0e6e075b975eccdfed13",
+    "lab_tiles.py": "1303163043401faf6844e8ebed0d8e8adb378f97b56eeb6913ffcbe07b14fa4b",
+    "check_tiles.py": "744c767bf99f9d134c365c43412da51fded86b1b870f03292ff9b4f82e5c3cb1",
+    "advance_tiles.py": "00a467d597e8a2b4ff09dd7e5b021ad3124124048fb5a47c432eef361fcb7a8a",
+    "mailboxes.py": "1965132b8c9387c830f3e953cdc7ed2a49f7f994bf07e7ed12606dea59ee03d1",
+    "stack_tiles.py": "4040b809b7b4f9ec4eb0b0d2da9d6753c8a84fb0a814dec63ba00a1ad603a267",
+    "stack.c": "62711a37cba4470f347cecec8ee429e46d095e153c6c8942eadf3a12421cf5e1"
+  },
+  "upstream": {
+    "build_s19.py": "483c4d454a9afc5eb8f2dab21a8d1f5187b4a7654d578c50c67aafd0951bfa06",
+    "crt_inflate.c": "8b33a17f2f2c8a1e3af1b13601e17e5d72c423aebcf94b4453cf815bee05f1c1",
+    "crt_wrap.S": "d8824313052e1f118a85609ad0803c87c0bd312051fc9a6403caf7918b0dea20",
+    "mac_rsrc.py": "19f1d4728a487306402bd466778bdeebbf6721aeb96862d3b27a15b4c6970309"
+  },
+  "views": "d46449b64a4cfb5298c33c5dd4b78e1fb7a63219af65c819f06b0c319ef3dcac"
+}

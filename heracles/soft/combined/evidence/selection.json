@@ -1,0 +1,23 @@
+{
+  "protocol": "1dc889e40fd5a34a4592dd8dae20adf93553217f8f00dfb70e008f67b08e8e20",
+  "qualified": [
+    "W64_s2-unroll",
+    "W112_s2-loop"
+  ],
+  "throughput_pct": {
+    "W64_s2-unroll": {
+      "W2": 16.37774,
+      "P2a": 8.70391,
+      "search": 1.0458,
+      "joint": 0.3979,
+      "split": 0.64822
+    },
+    "W112_s2-loop": {
+      "W2": 16.14014,
+      "P2a": 8.50222,
+      "search": 0.89839,
+      "joint": 0.33821,
+      "split": 0.56002
+    }
+  }
+}

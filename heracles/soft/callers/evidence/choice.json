@@ -1,0 +1,82 @@
+{
+  "ranks": [
+    "77",
+    "73",
+    "52",
+    "33",
+    "55",
+    "22",
+    "66",
+    "25",
+    "44",
+    "00",
+    "15",
+    "11"
+  ],
+  "advance": [
+    "77"
+  ],
+  "regret": {
+    "diagonal": {
+      "uniform": {
+        "key": "77",
+        "ticks": 145123,
+        "regret": 0
+      },
+      "actual": {
+        "key": "77",
+        "ticks": 145123,
+        "regret": 0
+      },
+      "clocks": {
+        "key": "77",
+        "ticks": 145123,
+        "regret": 0
+      },
+      "additive": {
+        "key": "66",
+        "ticks": 147218,
+        "regret": 2095
+      }
+    },
+    "measured": {
+      "uniform": {
+        "key": "77",
+        "ticks": 145123,
+        "regret": 0
+      },
+      "actual": {
+        "key": "77",
+        "ticks": 145123,
+        "regret": 0
+      },
+      "clocks": {
+        "key": "77",
+        "ticks": 145123,
+        "regret": 0
+      },
+      "additive": {
+        "key": "66",
+        "ticks": 147218,
+        "regret": 2095
+      }
+    }
+  },
+  "incremental": false,
+  "files": {
+    "00": "bafc370ba62ad43e329ddf92f47ce09378e7691c8152a6b67099ffe4c6ffc632",
+    "11": "8a4c26190ce81f035d425e22e02de5f3b551f9f0fea485f596b0d56b94149acd",
+    "22": "dc09f7034f7a8df21152183c3b35776dc6d9a2824452b826cd992fa71c5c7763",
+    "33": "1fb6502d87ffd6fa9acb2849de261935f6a993d96c6b3c5cb24239a408984807",
+    "44": "4f58999272b51c5d77da7a912b68c15d6a8ae0fdc620014b9c71381b56e65e93",
+    "55": "0b9edb1d60752eb73e1692a0cdbe42a6e0607deece33701ff604220c935a7114",
+    "66": "f80e93399e0f665617f19b783ece690add38d2e28b4843d618b8990a1a0426f3",
+    "77": "55a2229f92944e8b64c03bda52de3f06b9ba23d6291439c3d7dd830edeb19668",
+    "73": "50ed8923075b84ee7720cda99fa13c4ede5fb094b03b59bdbc13532aab9fa732",
+    "15": "ac590b4b5446650048be0bc265d9807790dac743789041532918e0f6fed1bf51",
+    "25": "e6e7a93ffc4c7b2f80ec5b6e25f4b2922beb1d875ebc0fa3b9e50fc4b2310976",
+    "52": "061a1e1ad14ba05861bae053949d116eb0447600822f72d2548bd1798808bb97"
+  },
+  "prediction": "54788e2eadd3112fe16d5a73fb395672a20fc90b45cffee08cb2b779fd0d630e",
+  "challenge": "4ba28974b0cd13cd3daf752796b92a73aaa331c5d075626cf3078cf4acb29487"
+}

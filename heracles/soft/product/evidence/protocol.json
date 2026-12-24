@@ -1,0 +1,20 @@
+{
+  "files": {
+    "plan.md": "63e08c615af01e1995efdc1c50e16b24a88980b2234c30a380d836baf578cd60",
+    "bundle.py": "9995c90194cb283faea4c30b365fa0a25ba289628d95b0213d9a272de14b7b4e",
+    "exit_plan.py": "3921e6ea08e9c1db7cd0d0da9e140ee144f38ea800827495addd4411bb3a04d6",
+    "machine.py": "b06d512cdb2d994c8425569b2d5e122253bad5c039fac4f40cf464c5433b625c",
+    "forward.py": "9627845e4dda26bc56646276835a61d4aeb5659ce3c0a07c293a51824759eb6f",
+    "words.py": "9f174056fb88dba9f004a8fc7e5f38611c3c8b3378411fba4691c86d72ee8895",
+    "play_virtual.py": "465f9cf14c4efb26a968762c76b5a44c5b5864c90f4fc2564ce700b0a7d4adff",
+    "play_exit.py": "a45c62d9d519526a8d054a15d94b12268ea6533c4dda7e53a00fb0701cd83ed4",
+    "weave.py": "f1bdcff78644df9bf1e04e45775aabe5293fdd8baf6d5ac735061d64b1236e84"
+  },
+  "forecast": "011d1ac8dc28f098c05fa1eda3e1fae7d6129b968f566d838940371974d9f23d",
+  "inputs": {
+    "ports": "76da1b0a0867b7c3458ec20e5788b6255e8bcee5d7a20071b3f127e96e6d15da",
+    "callers": "503a3d3f4308f874565d0e8902cdaa345418c6aa4e5f20022dae6f240f2042c9",
+    "returns": "def6c5f91194b0d82a229fba8b57af409ef028e8377c8e0188fd24d43c124413",
+    "virtual": "af845c181eaaa1dcaf99a584f44e3c9692f1c0b6ada96bc1d2fd3316c44f8c90"
+  }
+}

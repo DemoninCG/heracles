@@ -1,0 +1,144 @@
+{
+  "lean": {
+    "disk": "3ce46e2b1c9981cd81ec03706cda4843e002f2fe4749fcd0454cc6241c01eda2",
+    "resources": {
+      "linked": 146705,
+      "installed": 146705,
+      "code": 50276,
+      "stored": 50276,
+      "payload": "0186ee2a1a71be2a6a419f01ec0c13de375091b21f9722fd84a5f2780d1270a1"
+    },
+    "jit": [
+      [
+        2748416,
+        2097152
+      ]
+    ],
+    "interp": [
+      [
+        2748416,
+        2097152
+      ]
+    ]
+  },
+  "packed": {
+    "disk": "484f653a95133530ac04d31d576a329b7d3212b25b4bcceead29ea298de43fa3",
+    "resources": {
+      "linked": 150293,
+      "installed": 129189,
+      "code": 50276,
+      "stored": 29172,
+      "payload": "2dd39afd8010360ab426858008e4e9d126da77bbc4d3628e4d3e2a356b415a0a"
+    },
+    "jit": [
+      [
+        247826,
+        0
+      ],
+      [
+        2653868,
+        0
+      ],
+      [
+        2748420,
+        2097152
+      ]
+    ],
+    "interp": [
+      [
+        247826,
+        0
+      ],
+      [
+        2653868,
+        0
+      ],
+      [
+        2748420,
+        2097152
+      ]
+    ]
+  },
+  "packed-mem": {
+    "disk": "8a583a48461c946f4ac3478dbc623dc0ac51765c30772acca298426b0ba98f37",
+    "resources": {
+      "linked": 150434,
+      "installed": 129268,
+      "code": 50392,
+      "stored": 29226,
+      "payload": "a475378974230a149a4e9e04dec7ab47b4a5ffe5790d44ceb9aa099cf7a43d26"
+    },
+    "jit": [
+      [
+        247838,
+        0
+      ],
+      [
+        2653644,
+        0
+      ],
+      [
+        2748420,
+        2097152
+      ]
+    ],
+    "interp": [
+      [
+        247838,
+        0
+      ],
+      [
+        2653644,
+        0
+      ],
+      [
+        2748420,
+        2097152
+      ]
+    ]
+  },
+  "packed1": {
+    "disk": "39df1420a0f497e294a16e8e7663745b5e274f7b805a4a9737ffd4dfa280e574",
+    "resources": {
+      "linked": 150294,
+      "installed": 129189,
+      "code": 50284,
+      "stored": 29179,
+      "payload": "eac9106789da3d09d886fa7a3024bfcf2ec077a17109a0875e6233e943790a4a"
+    },
+    "jit": [
+      [
+        2748420,
+        2097152
+      ]
+    ],
+    "interp": [
+      [
+        2748420,
+        2097152
+      ]
+    ]
+  },
+  "packed1-mem": {
+    "disk": "7552ecbf2d7d2f0e32af96f8c33e53e9527d4d81d125f3ad5493dd9abe9f704d",
+    "resources": {
+      "linked": 150435,
+      "installed": 129268,
+      "code": 50400,
+      "stored": 29233,
+      "payload": "3a55e82d3d5095917da6b0057baf50f4ba4db8ebc37f6e8b1e9891cd2b80abfd"
+    },
+    "jit": [
+      [
+        2748420,
+        2097152
+      ]
+    ],
+    "interp": [
+      [
+        2748420,
+        2097152
+      ]
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "build": {
+    "player": "W112_s2-loop",
+    "arm": "p1-views32",
+    "flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "mac_flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "application": "151571ba996a92729ee414a17a751e3e32395eceaf3fc1be0bc46df85d6455fb",
+    "disk": "9eefe6c9f07344a1259217eabdc8fac1895375f705feaf174cb35d75b39653b8",
+    "free": 13312,
+    "bytes": 143842,
+    "patch": "bfca90370b4974ca2d9f98a5877127e51299c4adad503266fdd515b18f0fd54d",
+    "uci": "2f80bbcdca3bde315a34c4652964ad67a5fd1344c30161f1520779bab7fd3482"
+  },
+  "source": "d46449b64a4cfb5298c33c5dd4b78e1fb7a63219af65c819f06b0c319ef3dcac",
+  "signatures": {
+    "n1_sync": {
+      "size": 786,
+      "refs": [
+        [
+          28,
+          "NNUE_PHASE_BKT"
+        ],
+        [
+          40,
+          "g_nnue_b1"
+        ],
+        [
+          56,
+          "g_nnue_lut_bkt"
+        ],
+        [
+          98,
+          "edge_direct"
+        ]
+      ],
+      "code": "4266c85f3457e2e867463167fcd646404728c1719d71eb2fb0c59ed3d6d649be"
+    },
+    "eval_position": {
+      "size": 304,
+      "refs": [
+        [
+          14,
+          "eval_position_eg_c"
+        ],
+        [
+          28,
+          "g_eval_tt"
+        ],
+        [
+          88,
+          "g_nnue_acc"
+        ],
+        [
+          134,
+          "nnue_apply_both_m68k"
+        ],
+        [
+          146,
+          "nnue_sync_slow"
+        ],
+        [
+          170,
+          "NNUE_PHASE_BKT"
+        ],
+        [
+          182,
+          "g_nnue_b1"
+        ],
+        [
+          198,
+          "g_nnue_lut_bkt"
+        ],
+        [
+          222,
+          "nnue_eval_m68k"
+        ],
+        [
+          244,
+          "nnue_eval_m68k"
+        ],
+        [
+          278,
+          "n1_sync"
+        ]
+      ],
+      "code": "1be8ba41214e4e46023e9bd6767dcb5ee30e525c193eda1098b4af92b03c7db5"
+    }
+  },
+  "cases": {
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1": [
+      420,
+      0,
+      0
+    ],
+    "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1": [
+      1588,
+      94,
+      405
+    ],
+    "r2k3r/ppp1pppp/8/8/8/8/PPP1PPPP/R3K2R b - - 0 1": [
+      461,
+      45,
+      0
+    ],
+    "r3k2r/1P6/8/3pP3/8/8/6p1/R2K3R w - d6 0 1": [
+      549,
+      59,
+      201
+    ]
+  },
+  "totals": [
+    3018,
+    198,
+    606
+  ]
+}

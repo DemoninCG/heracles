@@ -1,0 +1,80 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -1381,9 +1381,13 @@
+     /* Staged move loop */
+     for (;;) {
+         HMove m = MV_NONE;
++#if defined(__m68k__) || defined(P6_NATIVE)
++        int16_t m_hist = 0;
++#else
+         sint is_bad_cap = 0;
+         int16_t m_hist = 0;
+         sint have_hist = 0;
++#endif
+ 
+         /* Pick next move from current stage */
+ #if defined(__m68k__) || defined(P6_NATIVE)
+@@ -1560,7 +1564,6 @@
+                         cand = pick_best_move(moves, scores, cnt, idx);
+                         m_hist = scores[idx++];
+                     }
+-                    have_hist = 1;
+                     if (cand == tt_move || cand == k0 || cand == k1 || cand == cm) continue;
+                     m = cand;
+                 }
+@@ -1572,7 +1575,6 @@
+                     break;
+                 }
+                 m = bad_caps[bad_i++];
+-                is_bad_cap = 1;
+             }
+             continue;
+         P6_STG_DONE:
+@@ -1757,8 +1759,12 @@
+ #endif
+ #if defined(__m68k__) || defined(P6_NATIVE)
+ #define P6_IN_QUIET (stage == &&P6_STG_QUIET)
++#define P22_HISTORY P6_IN_QUIET
++#define P22_DEFERRED (stage == &&P6_STG_BAD_TACT)
+ #else
+ #define P6_IN_QUIET (stage == STG_QUIET)
++#define P22_HISTORY have_hist
++#define P22_DEFERRED is_bad_cap
+ #endif
+         if (m == MV_NONE) break;
+         if (m == excl) continue;
+@@ -1789,14 +1795,14 @@
+                             continue;
+                         }
+                         if (depth <= 3 && legal >= 4) {
+-                            int16_t hval = have_hist ? m_hist : g_ctx.history[b->side][MV_TO64(m)][MV_FROM64(m)];
++                            int16_t hval = P22_HISTORY ? m_hist : g_ctx.history[b->side][MV_TO64(m)][MV_FROM64(m)];
+                             if (hval < HIST_PRUNE_LIM[depth]) continue;
+                         }
+                         if (!p8_call_see_ge(b, m, SEE_Q_MARGIN[depth])) {
+                             continue;
+                         }
+                     }
+-                } else if (is_bad_cap && depth <= 4) {
++                } else if (P22_DEFERRED && depth <= 4) {
+                     if (!p8_call_see_ge(b, m, SEE_C_MARGIN[depth])) continue;
+                 }
+             }
+@@ -1841,7 +1847,7 @@
+                             if (m == k0 || m == k1 || m == cm) R--;
+                             /* History-modulated LMR (shift by 11 = /2048, zero division!) */
+                             {
+-                                int16_t hval = have_hist ? m_hist : g_ctx.history[b->side ^ 1u][MV_TO64(m)][MV_FROM64(m)];
++                                int16_t hval = P22_HISTORY ? m_hist : g_ctx.history[b->side ^ 1u][MV_TO64(m)][MV_FROM64(m)];
+                                 R -= (int)(hval >> 11);
+                             }
+                             if (child_chk) R--;
+@@ -1932,6 +1938,8 @@
+         }
+     }
+ 
++#undef P22_HISTORY
++#undef P22_DEFERRED
+ #undef P6_IN_QUIET
+     if (legal == 0) {
+         if (excl) return alpha;

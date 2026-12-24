@@ -1,0 +1,52 @@
+{
+  "protocol": "869b93562cdbe9ce5e9ba14d379d04940669975ca391eea4f4c741310c249a8d",
+  "ranked": [
+    "joint",
+    "leaf",
+    "walk",
+    "one2",
+    "one0",
+    "one1"
+  ],
+  "passed": [
+    "joint",
+    "leaf",
+    "walk",
+    "one2",
+    "one0"
+  ],
+  "advance": [
+    "joint",
+    "leaf"
+  ],
+  "saved": {
+    "leaf": 617,
+    "walk": 576,
+    "joint": 927,
+    "one2": 502,
+    "one0": 342,
+    "one1": 98
+  },
+  "single_order": [
+    2,
+    0,
+    1
+  ],
+  "joint_over": {
+    "leaf": true,
+    "walk": true,
+    "one2": true,
+    "one0": true,
+    "one1": true
+  },
+  "group_surplus": -15,
+  "permission_surplus": -266,
+  "hunks": {
+    "leaf": "547b7ef88eef918b132143c16b22eaa1f8dc3a19b6651bf44d5928ecd4930805",
+    "walk": "8238e316d1fbee3c3bcdd93d50e629f31bffd3b1c647a6c0de000ae4bba36ef0",
+    "joint": "e057db65397cb5c91be7a8e697626f22368896cbe517ba83786da7dd0a534078",
+    "one2": "2fb01aea0be86bd0f1a9eac0ad7ccff79d389c6c9f87ce6af6fffad50b4174bc",
+    "one0": "8510abfa21010c06c04c87e2f3f38c8ee231d65ad7e4d0590597aca338431f6a",
+    "one1": "ed4712770641f15f6161cdedd217b9377e1b69413c4322ec5ab7591ed3bc8c50"
+  }
+}

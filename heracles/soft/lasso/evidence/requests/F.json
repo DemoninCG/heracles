@@ -1,0 +1,11 @@
+{
+  "model": {
+    "providerID": "openai",
+    "id": "gpt-6.3-astra",
+    "variant": "medium"
+  },
+  "request_sha": "148a0165922cf37dec60bd7505cffe8fd717004cb900c2f4200e43ddf7720e53",
+  "started": "2026-12-20T08:56:33.989019+00:00",
+  "error": "status 1: {\"_tag\":\"ModelNotFoundError\",\"providerID\":\"openai\",\"modelID\":\"gpt-6.3-astra\",\"message\":\"Model not found: openai/gpt-6.3-astra\"}\n",
+  "seconds": 1.09
+}

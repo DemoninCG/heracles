@@ -1,0 +1,14 @@
+{
+  "W64_s2-unroll-leaf-panel": 59.90429390803911,
+  "W64_s2-unroll-walk-panel": 55.66092276800191,
+  "W64_s2-unroll-joint-panel": 44.21642207802506,
+  "W64_s2-unroll-one2-panel": 43.774219153041486,
+  "W64_s2-unroll-one0-panel": 44.60614538099617,
+  "W64_s2-unroll-one1-panel": 48.193342174985446,
+  "W64_s2-unroll-joint-full": 234.6958140360075,
+  "W64_s2-unroll-leaf-full": 281.0888240140048,
+  "W112_s2-loop-joint-panel": 81.2152581870323,
+  "W112_s2-loop-leaf-panel": 78.04347299499204,
+  "W112_s2-loop-joint-full": 267.0496383039863,
+  "W112_s2-loop-leaf-full": 246.46686251094798
+}

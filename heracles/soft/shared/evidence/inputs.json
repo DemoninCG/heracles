@@ -1,0 +1,14 @@
+{
+  "grammar": "5447b56dd14fa72debe459b699e7eef482eafae96c4089b0f1994ecfcf2e7969",
+  "files": {
+    "plan.md": "c2941019175eb12837e5392fc0efcdc53692feac558c42520d3c3161d70cff78",
+    "library.py": "910a4f801363f76e3b03c50c02174ac45d0c4196e1306561692ddd6b93fd61e5",
+    "solve.py": "22a5abfee6b08bd189c4d3cbe6be279826892d711c1f942d1fcc1a78b6d82631",
+    "compare.py": "74cde2e65ebb7f5d7ec7ff99338bda65c7be27d89638821e0558eea9a7759f82",
+    "steps.py": "22fe79fb29bb5cea309d6d153f96e6c5076b54344523b9d938b6c9cb905b0781"
+  },
+  "visits": {
+    "W64_s2-unroll": "fe0b0f5cfdb4af5ab1a122d0ca27bdf48a34bc93b9cc2f9fd9d973e1683545f1",
+    "W112_s2-loop": "d03583939357ca6c1474e0dcc53f8129d4db5bb73423a410d6406c790341aa24"
+  }
+}

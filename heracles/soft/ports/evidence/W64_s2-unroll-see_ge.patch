@@ -1,0 +1,99 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -5,6 +5,22 @@
+ #include "tt.h"
+ #include "book.h"
+ #include <string.h>
++
++#ifdef __m68k__
++static __inline__ __attribute__((always_inline)) int p8_call_see_ge(const Board * x0, HMove x1, int16_t x2)
++{
++    register int result __asm__("d0");
++    register const Board * r0 __asm__("a0") = x0;
++    register uint16_t r2 __asm__("d1") = x2;
++    __asm__ volatile ("jsr p8_regs_see_ge"
++        : "=d"(result), "+a"(r0), "+d"(r2)
++        : "0"((uint16_t)x1)
++        : "cc", "memory", "a1");
++    return result;
++}
++#else
++#define p8_call_see_ge see_ge
++#endif
+ 
+ #if defined(__GNUC__)
+ #define S_NOINLINE __attribute__((noinline))
+@@ -888,7 +904,7 @@
+                     ok_tt = 0;
+                 } else {
+                     uint8_t att_pt = PC_TYPE(b->sq[MV_FROM88(tt_move)]);
+-                    if (vic_pt < att_pt && !see_ge(b, tt_move, 0)) ok_tt = 0;
++                    if (vic_pt < att_pt && !p8_call_see_ge(b, tt_move, 0)) ok_tt = 0;
+                 }
+             }
+             if (ok_tt) {
+@@ -955,7 +971,7 @@
+             if (stand_pat + PIECE_VAL_MG[vic_pt] + Q_DELTA < alpha) continue;
+             {
+                 uint8_t att_pt = PC_TYPE(b->sq[MV_FROM88(m)]);
+-                if (vic_pt < att_pt && !see_ge(b, m, 0)) continue;
++                if (vic_pt < att_pt && !p8_call_see_ge(b, m, 0)) continue;
+             }
+         }
+ 
+@@ -1296,7 +1312,7 @@
+                     if (!MV_IS_PROMO(cand)) {
+                         uint8_t att_pt = PC_TYPE(b->sq[MV_FROM88(cand)]);
+                         uint8_t vic_pt = (MV_FLAGS(cand) == MF_EP) ? PT_PAWN : PC_TYPE(b->sq[MV_TO88(cand)]);
+-                        if (vic_pt < att_pt && !see_ge(b, cand, 0)) {
++                        if (vic_pt < att_pt && !p8_call_see_ge(b, cand, 0)) {
+                             if (n_bad < 32) bad_caps[n_bad++] = cand;
+                             continue;
+                         }
+@@ -1476,12 +1492,12 @@
+                             int16_t hval = have_hist ? m_hist : g_ctx.history[b->side][MV_TO64(m)][MV_FROM64(m)];
+                             if (hval < HIST_PRUNE_LIM[depth]) continue;
+                         }
+-                        if (!see_ge(b, m, SEE_Q_MARGIN[depth])) {
++                        if (!p8_call_see_ge(b, m, SEE_Q_MARGIN[depth])) {
+                             continue;
+                         }
+                     }
+                 } else if (is_bad_cap && depth <= 4) {
+-                    if (!see_ge(b, m, SEE_C_MARGIN[depth])) continue;
++                    if (!p8_call_see_ge(b, m, SEE_C_MARGIN[depth])) continue;
+                 }
+             }
+ 
+--- a/heracles/mac/m68k_hot.S
++++ b/heracles/mac/m68k_hot.S
+@@ -4698,7 +4698,11 @@
+ 	.globl	see_ge
+ 	.type	see_ge, @function
+ see_ge:
+-	move.w	8(%sp), %d0
++	move.l 4(%sp),%a0
++	move.w 8(%sp),%d0
++	move.w 10(%sp),%d1
++	.globl p8_regs_see_ge
++p8_regs_see_ge:
+ 	btst	#11, %d0		| only castles have this bit at these sites
+ 	beq.s	.Lstart
+ 	moveq	#1, %d0
+@@ -4706,7 +4710,6 @@
+ .Lstart:
+ 	movem.l	%d2-%d7/%a2-%a6, -(%sp)
+ 	move.l	%sp, %a4
+-	move.l	48(%sp), %a0
+ 	lea	64(%a0), %a0
+ 	lea	.Lprices(%pc), %a6
+ 	moveq	#119, %d5
+@@ -4720,7 +4723,7 @@
+ 	move.b	(%a0,%d0.w), %d2
+ 	add.w	%d2, %d2
+ 	sub.w	(%a6,%d2.w), %d7
+-	add.w	54(%sp), %d7
++	add.w %d1,%d7
+ 	ble.w	.Lfree
+ 	lea	DELTA_ATK+128, %a3
+ 	sub.w	%d0, %a3

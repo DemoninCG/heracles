@@ -1,0 +1,17 @@
+{
+  "p7": "9d8a1da1f8d6c1143697d5dd072487f47fbd3014b26e4f4b5d15e6e90affea5f",
+  "p8": "76da1b0a0867b7c3458ec20e5788b6255e8bcee5d7a20071b3f127e96e6d15da",
+  "files": {
+    "plan.md": "95f9fad939a7c589e4b650b6f24c02e9986a906d1448a2f07cbd7df0f22350c0",
+    "weave.py": "f1bdcff78644df9bf1e04e45775aabe5293fdd8baf6d5ac735061d64b1236e84",
+    "factor.py": "06d9c03bc3a277738acb79316fc97b1737c51c6347ac69a0a15ecae6b404efce",
+    "price_callers.py": "0d25483d243afb8ad804a490b65aa08239a6820ff58bd41e7733175b55f9adf3",
+    "trial.py": "2103fca850e5ac25bb2fea173f949626bede33a894d949ea5b1ee550e759289a"
+  },
+  "observer": "321408d7a484fbee2b86e3cab481df658e7aa8bcd1fa8e8ed190200c61ca2d36",
+  "traces": {
+    "ordinary": "73be9575db57742995fd8a3bed6a597999cae37444ddb08fe3aa84dea58d357e",
+    "late": "28d2d3b7ec2fcce269481c71198d0a5a649bb8212cef7fa086b0079b79701368",
+    "second": "124a096ec1a07b105df46ca952662d6b1c555f9955be1c4092d1e26a8574c543"
+  }
+}

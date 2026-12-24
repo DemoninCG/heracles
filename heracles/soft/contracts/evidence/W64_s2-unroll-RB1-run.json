@@ -1,0 +1,68 @@
+{
+  "panel": 152803,
+  "hunk": "09d33470c8eb1c297ccd73f96dc25bedf7d75657f277ae0b6e9443689a82be73",
+  "bytes": 154825,
+  "passed": true,
+  "full": 2311867,
+  "speed_pct": 0.58667,
+  "diagnostic": 155037,
+  "disk": "356ba0a2381cde83300967040c7f3272e6665ac61801d19cda3d48e0272f1e50",
+  "trees": {
+    "R": [
+      "if",
+      [
+        "ult",
+        "h",
+        4
+      ],
+      "no",
+      [
+        "if",
+        [
+          "ule",
+          100,
+          "h"
+        ],
+        "slow",
+        [
+          "if",
+          [
+            "ule",
+            512,
+            [
+              "sub",
+              "p",
+              4
+            ]
+          ],
+          "slow",
+          [
+            "filter",
+            [
+              "sub",
+              "p",
+              4
+            ],
+            [
+              "shr",
+              [
+                "sub",
+                [
+                  "umin",
+                  "p",
+                  "h"
+                ],
+                2
+              ],
+              1
+            ],
+            2,
+            "hi"
+          ]
+        ]
+      ]
+    ]
+  },
+  "expected": "09d33470c8eb1c297ccd73f96dc25bedf7d75657f277ae0b6e9443689a82be73",
+  "wall": 255.7756792230066
+}

@@ -1,0 +1,281 @@
+--- a/heracles/engine/search.c
++++ b/heracles/engine/search.c
+@@ -5,6 +5,46 @@
+ #include "tt.h"
+ #include "book.h"
+ #include <string.h>
++
++#ifdef __m68k__
++static __inline__ __attribute__((always_inline)) int p8_call_make_move_search(Board * x0, HMove x1, Undo * x2, int x3)
++{
++    register int result __asm__("d0");
++    register Board * r0 __asm__("a0") = x0;
++    register Undo * r2 __asm__("a1") = x2;
++    register uint16_t r3 __asm__("d1") = x3;
++    __asm__ volatile ("jsr p8_regs_make_move_search"
++        : "=d"(result), "+a"(r0), "+a"(r2), "+d"(r3)
++        : "0"((uint16_t)x1)
++        : "cc", "memory");
++    return result;
++}
++static __inline__ __attribute__((always_inline)) void p8_call_unmake_move(Board * x0, const Undo * x1)
++{
++    register int result __asm__("d0");
++    register Board * r0 __asm__("a0") = x0;
++    register const Undo * r1 __asm__("a1") = x1;
++    __asm__ volatile ("jsr p8_regs_unmake_move"
++        : "=d"(result), "+a"(r0), "+a"(r1)
++        :
++        : "cc", "memory", "d1");
++}
++static __inline__ __attribute__((always_inline)) int p8_call_see_ge(const Board * x0, HMove x1, int16_t x2)
++{
++    register int result __asm__("d0");
++    register const Board * r0 __asm__("a0") = x0;
++    register uint16_t r2 __asm__("d1") = x2;
++    __asm__ volatile ("jsr p8_regs_see_ge"
++        : "=d"(result), "+a"(r0), "+d"(r2)
++        : "0"((uint16_t)x1)
++        : "cc", "memory", "a1");
++    return result;
++}
++#else
++#define p8_call_make_move_search make_move_search
++#define p8_call_unmake_move unmake_move
++#define p8_call_see_ge see_ge
++#endif
+ 
+ #if defined(__GNUC__)
+ #define S_NOINLINE __attribute__((noinline))
+@@ -948,14 +988,14 @@
+                     ok_tt = 0;
+                 } else {
+                     uint8_t att_pt = PC_TYPE(b->sq[MV_FROM88(tt_move)]);
+-                    if (vic_pt < att_pt && !see_ge(b, tt_move, 0)) ok_tt = 0;
++                    if (vic_pt < att_pt && !p8_call_see_ge(b, tt_move, 0)) ok_tt = 0;
+                 }
+             }
+             if (ok_tt) {
+ #ifdef HERACLES_SB
+                 PawnKey sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, tt_move, g_sb.pkey[ply]) : 0u;
+ #endif
+-                sint mk = make_move_search(b, tt_move, &u, 0);
++                sint mk = p8_call_make_move_search(b, tt_move, &u, 0);
+                 if (mk) {
+ #if defined(C3) && C3 != 3
+                     corr_push(b, ply);
+@@ -969,7 +1009,7 @@
+                     }
+ #endif
+                     sc = (Score)(-q_entry(b, (Score)(-beta), (Score)(-alpha), ply + 1, mk));
+-                    unmake_move(b, &u);
++                    p8_call_unmake_move(b, &u);
+                     if (g_ctx.stopped) return 0;
+                     if (sc > best) {
+                         best = sc;
+@@ -1015,7 +1055,7 @@
+             if (stand_pat + PIECE_VAL_MG[vic_pt] + Q_DELTA < alpha) continue;
+             {
+                 uint8_t att_pt = PC_TYPE(b->sq[MV_FROM88(m)]);
+-                if (vic_pt < att_pt && !see_ge(b, m, 0)) continue;
++                if (vic_pt < att_pt && !p8_call_see_ge(b, m, 0)) continue;
+             }
+         }
+ 
+@@ -1023,7 +1063,7 @@
+ #ifdef HERACLES_SB
+             PawnKey sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, m, g_sb.pkey[ply]) : 0u;
+ #endif
+-            sint mk = make_move_search(b, m, &u, q_in_chk);
++            sint mk = p8_call_make_move_search(b, m, &u, q_in_chk);
+             if (!mk) continue;
+             legal++;
+ #if defined(C3) && C3 != 3
+@@ -1035,7 +1075,7 @@
+             if (SW_IS(SW_QSMC) && !q_in_chk && legal + q_tt_done > 2 && mk != 2 &&
+                 best > -SCORE_MATE_IN_MAX &&
+                 (ply == 0 || MV_TO64(m) != MV_TO64(g_ctx.move_stack[ply - 1]))) {
+-                unmake_move(b, &u);
++                p8_call_unmake_move(b, &u);
+                 continue;
+             }
+             if (SW_IS(SW_QSMC) || SW_IS(SW_CORR)) {
+@@ -1045,7 +1085,7 @@
+ #endif
+             sc = (Score)(-q_entry(b, (Score)(-beta), (Score)(-alpha), ply + 1, mk));
+         }
+-        unmake_move(b, &u);
++        p8_call_unmake_move(b, &u);
+ 
+         if (g_ctx.stopped) return 0;
+         if (sc > best) {
+@@ -1372,7 +1412,7 @@
+                     if (!MV_IS_PROMO(cand)) {
+                         uint8_t att_pt = PC_TYPE(b->sq[MV_FROM88(cand)]);
+                         uint8_t vic_pt = (MV_FLAGS(cand) == MF_EP) ? PT_PAWN : PC_TYPE(b->sq[MV_TO88(cand)]);
+-                        if (vic_pt < att_pt && !see_ge(b, cand, 0)) {
++                        if (vic_pt < att_pt && !p8_call_see_ge(b, cand, 0)) {
+                             if (n_bad < 32) bad_caps[n_bad++] = cand;
+                             continue;
+                         }
+@@ -1560,7 +1600,7 @@
+                     if (!MV_IS_PROMO(cand)) {
+                         uint8_t att_pt = PC_TYPE(b->sq[MV_FROM88(cand)]);
+                         uint8_t vic_pt = (MV_FLAGS(cand) == MF_EP) ? PT_PAWN : PC_TYPE(b->sq[MV_TO88(cand)]);
+-                        if (vic_pt < att_pt && !see_ge(b, cand, 0)) {
++                        if (vic_pt < att_pt && !p8_call_see_ge(b, cand, 0)) {
+                             if (n_bad < 32) bad_caps[n_bad++] = cand;
+                             continue;
+                         }
+@@ -1746,12 +1786,12 @@
+                             int16_t hval = have_hist ? m_hist : g_ctx.history[b->side][MV_TO64(m)][MV_FROM64(m)];
+                             if (hval < HIST_PRUNE_LIM[depth]) continue;
+                         }
+-                        if (!see_ge(b, m, SEE_Q_MARGIN[depth])) {
++                        if (!p8_call_see_ge(b, m, SEE_Q_MARGIN[depth])) {
+                             continue;
+                         }
+                     }
+                 } else if (is_bad_cap && depth <= 4) {
+-                    if (!see_ge(b, m, SEE_C_MARGIN[depth])) continue;
++                    if (!p8_call_see_ge(b, m, SEE_C_MARGIN[depth])) continue;
+                 }
+             }
+ 
+@@ -1761,7 +1801,7 @@
+ #ifdef HERACLES_SB
+                 PawnKey sb_ck = SW_IS(SW_CORR) ? sb_pawn_key_after(b, m, g_sb.pkey[ply]) : 0u;
+ #endif
+-                sint mk = make_move_search(b, m, &u, in_chk);
++                sint mk = p8_call_make_move_search(b, m, &u, in_chk);
+                 if (!mk) continue;
+                 legal++;
+                 g_ctx.move_stack[ply] = m;
+@@ -1828,7 +1868,7 @@
+                     }
+                 }
+ 
+-                unmake_move(b, &u);
++                p8_call_unmake_move(b, &u);
+                 if (g_ctx.stopped) return 0;
+ 
+                 if (sc > best_score) {
+@@ -2132,7 +2172,7 @@
+             if (tte && tte->move != MV_NONE) {
+                 res->ponder_move = tte->move;
+             }
+-            unmake_move(b, &u);
+-        }
+-    }
+-}
++            p8_call_unmake_move(b, &u);
++        }
++    }
++}
+--- a/heracles/mac/m68k_hot.S
++++ b/heracles/mac/m68k_hot.S
+@@ -3920,9 +3920,11 @@
+ 	.globl	unmake_move
+ 	.type	unmake_move, @function
+ unmake_move:
++	move.l 4(%sp),%a0
++	move.l 8(%sp),%a1
++	.globl p8_regs_unmake_move
++p8_regs_unmake_move:
+ 	movem.l	%d2-%d4/%a2/%a4, -(%sp)	| 5 regs = 20 bytes
+-	move.l	24(%sp), %a0		| a0 = b
+-	move.l	28(%sp), %a1		| a1 = u
+ 
+ 	subq.w	#1, 454(%a0)		| b->ply--
+ 	move.l	450(%a0), %d0
+@@ -4102,6 +4104,12 @@
+ 	.globl	make_move_search
+ 	.type	make_move_search, @function
+ make_move_search:
++	move.l 4(%sp),%a0
++	move.w 8(%sp),%d0
++	move.l 10(%sp),%a1
++	move.w 16(%sp),%d1
++	.globl p8_regs_make_move_search
++p8_regs_make_move_search:
+ 	movem.l	%d2-%d7/%a2-%a5, -(%sp)	| 10 regs = 40 bytes
+ 	moveq	#-1, %d4		| bit 31 = 1 -> fuse check detection!
+ 	bra.s	.mm_entry
+@@ -4110,24 +4118,29 @@
+ 	.globl	make_move_fast
+ 	.type	make_move_fast, @function
+ make_move_fast:
++	move.l 4(%sp),%a0
++	move.w 8(%sp),%d0
++	move.l 10(%sp),%a1
++	move.w 16(%sp),%d1
+ 	movem.l	%d2-%d7/%a2-%a5, -(%sp)	| 10 regs = 40 bytes
+ 	moveq	#0, %d4			| bit 31 = 0 -> standard make_move_fast
+ 
+ .mm_entry:
+-	move.l	44(%sp), %a5		| a5 = b
+-	move.l	50(%sp), %a4		| a4 = u
++	tst.w %d1
++	sne %d4
++	swap %d4
++	move.l %a0,%a5
++	move.l %a1,%a4
+ 	lea	64(%a5), %a3		| a3 = b->sq
+ 	lea	256(%a5), %a2		| a2 = nplist(+0), npcount(+32), pwlist(+34), pwcount(+50), pidx(+52)
+ 
+ 	| Big-endian load of m, from, to (ZERO LSR.W #8!)
+-	move.w	48(%sp), %d4		| low 16 bits = m (high 16 bits preserved!)
++	move.w %d0,%d4
+ 	move.w	%d4, (%a4)		| u->move = m
+-	moveq	#0, %d2
+-	move.b	49(%sp), %d2		| m_lo
+-	moveq	#0, %d3
+-	move.b	48(%sp), %d3		| m_hi
+-	and.w	#0x77, %d2		| d2.w = from
+-	and.w	#0x77, %d3		| d3.w = to
++	moveq #119,%d2
++	and.w %d4,%d2
++	moveq #119,%d3
++	and.b (%a4),%d3
+ 
+ 	| Save Undo header + 14-byte contiguous Board[436..449] via MOVEM.L!
+ 	| Preloads d6 = b->hash and d7.w = b->hash_hi for register-only Zobrist XORs!
+@@ -4344,7 +4357,7 @@
+ 	moveq	#0, %d6
+ 	move.b	0(%a2, %d1.w), %d6	| d6.w = ksq = nplist[us][0]
+ 
+-	tst.w	56(%sp)			| in_chk != 0? (16+40 = 56)
++	btst #16,%d4
+ 	bne.s	.mm_chk_leg
+ 	move.w	%d5, %d0
+ 	and.w	#7, %d0
+@@ -4716,7 +4729,11 @@
+ 	.globl	see_ge
+ 	.type	see_ge, @function
+ see_ge:
+-	move.w	8(%sp), %d0
++	move.l 4(%sp),%a0
++	move.w 8(%sp),%d0
++	move.w 10(%sp),%d1
++	.globl p8_regs_see_ge
++p8_regs_see_ge:
+ 	btst	#11, %d0		| only castles have this bit at these sites
+ 	beq.s	.Lstart
+ 	moveq	#1, %d0
+@@ -4724,7 +4741,6 @@
+ .Lstart:
+ 	movem.l	%d2-%d7/%a2-%a6, -(%sp)
+ 	move.l	%sp, %a4
+-	move.l	48(%sp), %a0
+ 	lea	64(%a0), %a0
+ 	lea	.Lprices(%pc), %a6
+ 	moveq	#119, %d5
+@@ -4738,7 +4754,7 @@
+ 	move.b	(%a0,%d0.w), %d2
+ 	add.w	%d2, %d2
+ 	sub.w	(%a6,%d2.w), %d7
+-	add.w	54(%sp), %d7
++	add.w %d1,%d7
+ 	ble.w	.Lfree
+ 	lea	DELTA_ATK+128, %a3
+ 	sub.w	%d0, %a3

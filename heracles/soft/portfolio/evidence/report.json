@@ -1,0 +1,1163 @@
+{
+  "protocol": "a08312c1dc3ecad4aabff8590245babe5bee9ba63f3224968ba2e26b52af6d36",
+  "grid": "edf7e0dc17c1b78ecbe97aeca40aceaf23210487a7588379fd61849a7a13c57b",
+  "player": "0753488fbf7475dad4fef3091752d056e8b5831992ddb8aff8762567ba0932c6",
+  "results": {
+    "00": {
+      "low": 155304,
+      "high": 155790,
+      "opportunity": 265764,
+      "frontier": {
+        "155304": "00g0",
+        "155468": "00r0",
+        "155500": "00b0",
+        "155626": "00gv",
+        "155758": "00bp",
+        "155790": "00bv"
+      },
+      "scores": {
+        "eager": {
+          "1": {
+            "keys": [
+              "00b0"
+            ],
+            "regret": 63519,
+            "worst": 471,
+            "misses": 361,
+            "captured": 76.09947
+          },
+          "2": {
+            "keys": [
+              "00g0",
+              "00b0"
+            ],
+            "regret": 16283,
+            "worst": 471,
+            "misses": 197,
+            "captured": 93.87314
+          },
+          "3": {
+            "keys": [
+              "00g0",
+              "00b0",
+              "00bp"
+            ],
+            "regret": 9320,
+            "worst": 260,
+            "misses": 165,
+            "captured": 96.49313
+          },
+          "4": {
+            "keys": [
+              "00g0",
+              "00b0",
+              "00gv",
+              "00bp"
+            ],
+            "regret": 7076,
+            "worst": 260,
+            "misses": 33,
+            "captured": 97.33749
+          },
+          "5": {
+            "keys": [
+              "00g0",
+              "00b0",
+              "00gv",
+              "00bp",
+              "00bv"
+            ],
+            "regret": 6816,
+            "worst": 213,
+            "misses": 32,
+            "captured": 97.43532
+          },
+          "6": {
+            "keys": [
+              "00g0",
+              "00b0",
+              "00gv",
+              "00bp",
+              "00bv"
+            ],
+            "regret": 6816,
+            "worst": 213,
+            "misses": 32,
+            "captured": 97.43532
+          }
+        },
+        "nested": {
+          "1": {
+            "keys": [
+              "00b0"
+            ],
+            "regret": 63519,
+            "worst": 471,
+            "misses": 361,
+            "captured": 76.09947
+          },
+          "2": {
+            "keys": [
+              "00g0",
+              "00b0"
+            ],
+            "regret": 16283,
+            "worst": 471,
+            "misses": 197,
+            "captured": 93.87314
+          },
+          "3": {
+            "keys": [
+              "00g0",
+              "00b0",
+              "00bp"
+            ],
+            "regret": 9320,
+            "worst": 260,
+            "misses": 165,
+            "captured": 96.49313
+          },
+          "4": {
+            "keys": [
+              "00g0",
+              "00r0",
+              "00b0",
+              "00bp"
+            ],
+            "regret": 2504,
+            "worst": 260,
+            "misses": 133,
+            "captured": 99.05781
+          },
+          "5": {
+            "keys": [
+              "00g0",
+              "00r0",
+              "00b0",
+              "00gv",
+              "00bp"
+            ],
+            "regret": 260,
+            "worst": 260,
+            "misses": 1,
+            "captured": 99.90217
+          },
+          "6": {
+            "keys": [
+              "00g0",
+              "00r0",
+              "00b0",
+              "00gv",
+              "00bp",
+              "00bv"
+            ],
+            "regret": 0,
+            "worst": 0,
+            "misses": 0,
+            "captured": 100.0
+          }
+        },
+        "all": {
+          "1": {
+            "keys": [
+              "00b0"
+            ],
+            "regret": 63519,
+            "worst": 471,
+            "misses": 361,
+            "captured": 76.09947
+          },
+          "2": {
+            "keys": [
+              "00g0",
+              "00b0"
+            ],
+            "regret": 16283,
+            "worst": 471,
+            "misses": 197,
+            "captured": 93.87314
+          },
+          "3": {
+            "keys": [
+              "00g0",
+              "00b0",
+              "00bp"
+            ],
+            "regret": 9320,
+            "worst": 260,
+            "misses": 165,
+            "captured": 96.49313
+          },
+          "4": {
+            "keys": [
+              "00g0",
+              "00r0",
+              "00b0",
+              "00bp"
+            ],
+            "regret": 2504,
+            "worst": 260,
+            "misses": 133,
+            "captured": 99.05781
+          },
+          "5": {
+            "keys": [
+              "00g0",
+              "00r0",
+              "00b0",
+              "00gv",
+              "00bp"
+            ],
+            "regret": 260,
+            "worst": 260,
+            "misses": 1,
+            "captured": 99.90217
+          },
+          "6": {
+            "keys": [
+              "00g0",
+              "00r0",
+              "00b0",
+              "00gv",
+              "00bp",
+              "00bv"
+            ],
+            "regret": 0,
+            "worst": 0,
+            "misses": 0,
+            "captured": 100.0
+          }
+        },
+        "fast": {
+          "1": {
+            "keys": [
+              "00bv"
+            ],
+            "regret": 264598,
+            "worst": 906,
+            "misses": 486,
+            "captured": 0.43874
+          },
+          "2": {
+            "keys": [
+              "00bv",
+              "00rv"
+            ],
+            "regret": 264598,
+            "worst": 906,
+            "misses": 486,
+            "captured": 0.43874
+          },
+          "3": {
+            "keys": [
+              "00bv",
+              "00rv",
+              "00bp"
+            ],
+            "regret": 235606,
+            "worst": 712,
+            "misses": 454,
+            "captured": 11.34766
+          },
+          "4": {
+            "keys": [
+              "00bv",
+              "00rv",
+              "00bp",
+              "00cv"
+            ],
+            "regret": 235606,
+            "worst": 712,
+            "misses": 454,
+            "captured": 11.34766
+          },
+          "5": {
+            "keys": [
+              "00bv",
+              "00rv",
+              "00bp",
+              "00cv",
+              "00gv"
+            ],
+            "regret": 141622,
+            "worst": 695,
+            "misses": 322,
+            "captured": 46.71137
+          },
+          "6": {
+            "keys": [
+              "00bv",
+              "00rv",
+              "00bp",
+              "00cv",
+              "00gv",
+              "00b0"
+            ],
+            "regret": 54052,
+            "worst": 454,
+            "misses": 196,
+            "captured": 79.66165
+          }
+        },
+        "oracle": {
+          "1": {
+            "keys": [
+              "00b0"
+            ],
+            "regret": 63519,
+            "worst": 471,
+            "misses": 361,
+            "captured": 76.09947
+          },
+          "2": {
+            "keys": [
+              "00g0",
+              "00b0"
+            ],
+            "regret": 16283,
+            "worst": 471,
+            "misses": 197,
+            "captured": 93.87314
+          },
+          "3": {
+            "keys": [
+              "00g0",
+              "00b0",
+              "00bp"
+            ],
+            "regret": 9320,
+            "worst": 260,
+            "misses": 165,
+            "captured": 96.49313
+          },
+          "4": {
+            "keys": [
+              "00g0",
+              "00r0",
+              "00b0",
+              "00bp"
+            ],
+            "regret": 2504,
+            "worst": 260,
+            "misses": 133,
+            "captured": 99.05781
+          },
+          "5": {
+            "keys": [
+              "00g0",
+              "00r0",
+              "00b0",
+              "00gv",
+              "00bp"
+            ],
+            "regret": 260,
+            "worst": 260,
+            "misses": 1,
+            "captured": 99.90217
+          },
+          "6": {
+            "keys": [
+              "00g0",
+              "00r0",
+              "00b0",
+              "00gv",
+              "00bp",
+              "00bv"
+            ],
+            "regret": 0,
+            "worst": 0,
+            "misses": 0,
+            "captured": 100.0
+          }
+        }
+      },
+      "changed_caps": 0,
+      "reversals": [],
+      "retained": {
+        "eager": {
+          "keys": [
+            "00g0",
+            "00gp",
+            "00gv",
+            "00b0",
+            "00bp",
+            "00bv"
+          ],
+          "regret": 6816,
+          "worst": 213,
+          "misses": 32,
+          "captured": 97.43532
+        },
+        "nested": {
+          "keys": [
+            "0000",
+            "00g0",
+            "00gv",
+            "00r0",
+            "00rv",
+            "00b0",
+            "00bp",
+            "00bv"
+          ],
+          "regret": 0,
+          "worst": 0,
+          "misses": 0,
+          "captured": 100.0
+        }
+      }
+    },
+    "77": {
+      "low": 154906,
+      "high": 155392,
+      "opportunity": 252460,
+      "frontier": {
+        "154906": "7700",
+        "154938": "77g0",
+        "155102": "77b0",
+        "155228": "77gv",
+        "155360": "77bp",
+        "155392": "77bv"
+      },
+      "scores": {
+        "eager": {
+          "1": {
+            "keys": [
+              "77b0"
+            ],
+            "regret": 48760,
+            "worst": 468,
+            "misses": 329,
+            "captured": 80.68605
+          },
+          "2": {
+            "keys": [
+              "77g0",
+              "77b0"
+            ],
+            "regret": 9236,
+            "worst": 468,
+            "misses": 165,
+            "captured": 96.3416
+          },
+          "3": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77bp"
+            ],
+            "regret": 2372,
+            "worst": 260,
+            "misses": 133,
+            "captured": 99.06045
+          },
+          "4": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77gv",
+              "77bp"
+            ],
+            "regret": 260,
+            "worst": 260,
+            "misses": 1,
+            "captured": 99.89701
+          },
+          "5": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77gv",
+              "77bp",
+              "77bv"
+            ],
+            "regret": 0,
+            "worst": 0,
+            "misses": 0,
+            "captured": 100.0
+          },
+          "6": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77gv",
+              "77bp",
+              "77bv"
+            ],
+            "regret": 0,
+            "worst": 0,
+            "misses": 0,
+            "captured": 100.0
+          }
+        },
+        "nested": {
+          "1": {
+            "keys": [
+              "77b0"
+            ],
+            "regret": 48760,
+            "worst": 468,
+            "misses": 329,
+            "captured": 80.68605
+          },
+          "2": {
+            "keys": [
+              "77g0",
+              "77b0"
+            ],
+            "regret": 9236,
+            "worst": 468,
+            "misses": 165,
+            "captured": 96.3416
+          },
+          "3": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77bp"
+            ],
+            "regret": 2372,
+            "worst": 260,
+            "misses": 133,
+            "captured": 99.06045
+          },
+          "4": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77gv",
+              "77bp"
+            ],
+            "regret": 260,
+            "worst": 260,
+            "misses": 1,
+            "captured": 99.89701
+          },
+          "5": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77gv",
+              "77bp",
+              "77bv"
+            ],
+            "regret": 0,
+            "worst": 0,
+            "misses": 0,
+            "captured": 100.0
+          },
+          "6": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77gv",
+              "77bp",
+              "77bv"
+            ],
+            "regret": 0,
+            "worst": 0,
+            "misses": 0,
+            "captured": 100.0
+          }
+        },
+        "all": {
+          "1": {
+            "keys": [
+              "77b0"
+            ],
+            "regret": 48760,
+            "worst": 468,
+            "misses": 329,
+            "captured": 80.68605
+          },
+          "2": {
+            "keys": [
+              "77g0",
+              "77b0"
+            ],
+            "regret": 9236,
+            "worst": 468,
+            "misses": 165,
+            "captured": 96.3416
+          },
+          "3": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77bp"
+            ],
+            "regret": 2372,
+            "worst": 260,
+            "misses": 133,
+            "captured": 99.06045
+          },
+          "4": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77gv",
+              "77bp"
+            ],
+            "regret": 260,
+            "worst": 260,
+            "misses": 1,
+            "captured": 99.89701
+          },
+          "5": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77gv",
+              "77bp",
+              "77bv"
+            ],
+            "regret": 0,
+            "worst": 0,
+            "misses": 0,
+            "captured": 100.0
+          },
+          "6": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77gv",
+              "77bp",
+              "77bv"
+            ],
+            "regret": 0,
+            "worst": 0,
+            "misses": 0,
+            "captured": 100.0
+          }
+        },
+        "fast": {
+          "1": {
+            "keys": [
+              "77bv"
+            ],
+            "regret": 251292,
+            "worst": 908,
+            "misses": 454,
+            "captured": 0.46265
+          },
+          "2": {
+            "keys": [
+              "77bv",
+              "77rv"
+            ],
+            "regret": 251292,
+            "worst": 908,
+            "misses": 454,
+            "captured": 0.46265
+          },
+          "3": {
+            "keys": [
+              "77bv",
+              "77rv",
+              "77bp"
+            ],
+            "regret": 222236,
+            "worst": 716,
+            "misses": 422,
+            "captured": 11.9718
+          },
+          "4": {
+            "keys": [
+              "77bv",
+              "77rv",
+              "77bp",
+              "77cv"
+            ],
+            "regret": 222236,
+            "worst": 716,
+            "misses": 422,
+            "captured": 11.9718
+          },
+          "5": {
+            "keys": [
+              "77bv",
+              "77rv",
+              "77bp",
+              "77cv",
+              "77gv"
+            ],
+            "regret": 127724,
+            "worst": 700,
+            "misses": 290,
+            "captured": 49.40822
+          },
+          "6": {
+            "keys": [
+              "77bv",
+              "77rv",
+              "77bp",
+              "77cv",
+              "77gv",
+              "77b0"
+            ],
+            "regret": 39524,
+            "worst": 241,
+            "misses": 164,
+            "captured": 84.34445
+          }
+        },
+        "oracle": {
+          "1": {
+            "keys": [
+              "77b0"
+            ],
+            "regret": 48760,
+            "worst": 468,
+            "misses": 329,
+            "captured": 80.68605
+          },
+          "2": {
+            "keys": [
+              "77g0",
+              "77b0"
+            ],
+            "regret": 9236,
+            "worst": 468,
+            "misses": 165,
+            "captured": 96.3416
+          },
+          "3": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77bp"
+            ],
+            "regret": 2372,
+            "worst": 260,
+            "misses": 133,
+            "captured": 99.06045
+          },
+          "4": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77gv",
+              "77bp"
+            ],
+            "regret": 260,
+            "worst": 260,
+            "misses": 1,
+            "captured": 99.89701
+          },
+          "5": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77gv",
+              "77bp",
+              "77bv"
+            ],
+            "regret": 0,
+            "worst": 0,
+            "misses": 0,
+            "captured": 100.0
+          },
+          "6": {
+            "keys": [
+              "77g0",
+              "77b0",
+              "77gv",
+              "77bp",
+              "77bv"
+            ],
+            "regret": 0,
+            "worst": 0,
+            "misses": 0,
+            "captured": 100.0
+          }
+        }
+      },
+      "changed_caps": 0,
+      "reversals": [],
+      "retained": {
+        "eager": {
+          "keys": [
+            "77g0",
+            "77gp",
+            "77gv",
+            "77b0",
+            "77bp",
+            "77bv"
+          ],
+          "regret": 0,
+          "worst": 0,
+          "misses": 0,
+          "captured": 100.0
+        },
+        "nested": {
+          "keys": [
+            "7700",
+            "77g0",
+            "77gv",
+            "77r0",
+            "77rv",
+            "77b0",
+            "77bp",
+            "77bv"
+          ],
+          "regret": 0,
+          "worst": 0,
+          "misses": 0,
+          "captured": 100.0
+        }
+      }
+    }
+  },
+  "errors": {
+    "denominator": 2088571416,
+    "rows": {
+      "000p": {
+        "ticks": 147449,
+        "scaled_numerator": 13779386644,
+        "anchored": 4,
+        "subsets": {
+          "ordinary": 1,
+          "late": 0,
+          "second": 3
+        },
+        "interaction": 0
+      },
+      "770p": {
+        "ticks": 144914,
+        "scaled_numerator": 4177142832,
+        "anchored": 2,
+        "subsets": {
+          "ordinary": -1,
+          "late": -1,
+          "second": 4
+        },
+        "interaction": 0
+      },
+      "000v": {
+        "ticks": 147187,
+        "scaled_numerator": 9602243812,
+        "anchored": 2,
+        "subsets": {
+          "ordinary": 2,
+          "late": -1,
+          "second": 1
+        },
+        "interaction": 0
+      },
+      "770v": {
+        "ticks": 144651,
+        "scaled_numerator": -2088571416,
+        "anchored": -1,
+        "subsets": {
+          "ordinary": -1,
+          "late": 0,
+          "second": 0
+        },
+        "interaction": 0
+      },
+      "00c0": {
+        "ticks": 147385,
+        "scaled_numerator": 5425100980,
+        "anchored": 0,
+        "subsets": {
+          "ordinary": 1,
+          "late": -1,
+          "second": 0
+        },
+        "interaction": 0
+      },
+      "77c0": {
+        "ticks": 144849,
+        "scaled_numerator": -6265714248,
+        "anchored": -3,
+        "subsets": {
+          "ordinary": -1,
+          "late": 0,
+          "second": -2
+        },
+        "interaction": 0
+      },
+      "00cp": {
+        "ticks": 147179,
+        "scaled_numerator": 15867958060,
+        "anchored": 5,
+        "subsets": {
+          "ordinary": 1,
+          "late": 2,
+          "second": 2
+        },
+        "interaction": 1
+      },
+      "77cp": {
+        "ticks": 144641,
+        "scaled_numerator": 0,
+        "anchored": 0,
+        "subsets": {
+          "ordinary": -2,
+          "late": 2,
+          "second": 0
+        },
+        "interaction": 1
+      },
+      "00cv": {
+        "ticks": 146915,
+        "scaled_numerator": 7513672396,
+        "anchored": 1,
+        "subsets": {
+          "ordinary": 0,
+          "late": 1,
+          "second": 0
+        },
+        "interaction": -1
+      },
+      "77cv": {
+        "ticks": 144381,
+        "scaled_numerator": 0,
+        "anchored": 0,
+        "subsets": {
+          "ordinary": 0,
+          "late": 1,
+          "second": -1
+        },
+        "interaction": 4
+      },
+      "00g0": {
+        "ticks": 147415,
+        "scaled_numerator": 11690815228,
+        "anchored": 3,
+        "subsets": {
+          "ordinary": 3,
+          "late": 0,
+          "second": 0
+        },
+        "interaction": 0
+      },
+      "77g0": {
+        "ticks": 144882,
+        "scaled_numerator": 6265714248,
+        "anchored": 3,
+        "subsets": {
+          "ordinary": 1,
+          "late": 1,
+          "second": 1
+        },
+        "interaction": 0
+      },
+      "00gp": {
+        "ticks": 147207,
+        "scaled_numerator": 17956529476,
+        "anchored": 6,
+        "subsets": {
+          "ordinary": 1,
+          "late": 3,
+          "second": 2
+        },
+        "interaction": -1
+      },
+      "77gp": {
+        "ticks": 144674,
+        "scaled_numerator": 12531428496,
+        "anchored": 6,
+        "subsets": {
+          "ordinary": 1,
+          "late": 2,
+          "second": 3
+        },
+        "interaction": 1
+      },
+      "00gv": {
+        "ticks": 146944,
+        "scaled_numerator": 11690815228,
+        "anchored": 3,
+        "subsets": {
+          "ordinary": 2,
+          "late": 0,
+          "second": 1
+        },
+        "interaction": -2
+      },
+      "77gv": {
+        "ticks": 144407,
+        "scaled_numerator": -2088571416,
+        "anchored": -1,
+        "subsets": {
+          "ordinary": 0,
+          "late": 0,
+          "second": -1
+        },
+        "interaction": -3
+      },
+      "00r0": {
+        "ticks": 147202,
+        "scaled_numerator": 11690815228,
+        "anchored": 3,
+        "subsets": {
+          "ordinary": 1,
+          "late": 1,
+          "second": 1
+        },
+        "interaction": 0
+      },
+      "77r0": {
+        "ticks": 144668,
+        "scaled_numerator": 4177142832,
+        "anchored": 2,
+        "subsets": {
+          "ordinary": 1,
+          "late": 1,
+          "second": 0
+        },
+        "interaction": 0
+      },
+      "00rp": {
+        "ticks": 146996,
+        "scaled_numerator": 22133672308,
+        "anchored": 8,
+        "subsets": {
+          "ordinary": 1,
+          "late": 3,
+          "second": 4
+        },
+        "interaction": 1
+      },
+      "77rp": {
+        "ticks": 144460,
+        "scaled_numerator": 10442857080,
+        "anchored": 5,
+        "subsets": {
+          "ordinary": -2,
+          "late": 3,
+          "second": 4
+        },
+        "interaction": 1
+      },
+      "00rv": {
+        "ticks": 146731,
+        "scaled_numerator": 11690815228,
+        "anchored": 3,
+        "subsets": {
+          "ordinary": 2,
+          "late": 0,
+          "second": 1
+        },
+        "interaction": -2
+      },
+      "00b0": {
+        "ticks": 146961,
+        "scaled_numerator": 11690815228,
+        "anchored": 3,
+        "subsets": {
+          "ordinary": 1,
+          "late": 0,
+          "second": 2
+        },
+        "interaction": 0
+      },
+      "77b0": {
+        "ticks": 144423,
+        "scaled_numerator": -4177142832,
+        "anchored": -2,
+        "subsets": {
+          "ordinary": -2,
+          "late": -1,
+          "second": 1
+        },
+        "interaction": 0
+      },
+      "00bp": {
+        "ticks": 146750,
+        "scaled_numerator": 11690815228,
+        "anchored": 3,
+        "subsets": {
+          "ordinary": -2,
+          "late": 2,
+          "second": 3
+        },
+        "interaction": -4
+      },
+      "77bp": {
+        "ticks": 144215,
+        "scaled_numerator": 2088571416,
+        "anchored": 1,
+        "subsets": {
+          "ordinary": -2,
+          "late": 1,
+          "second": 2
+        },
+        "interaction": 1
+      },
+      "00bv": {
+        "ticks": 146490,
+        "scaled_numerator": 11690815228,
+        "anchored": 3,
+        "subsets": {
+          "ordinary": 1,
+          "late": 0,
+          "second": 2
+        },
+        "interaction": -2
+      },
+      "77bv": {
+        "ticks": 143955,
+        "scaled_numerator": 2088571416,
+        "anchored": 1,
+        "subsets": {
+          "ordinary": -2,
+          "late": 1,
+          "second": 2
+        },
+        "interaction": 4
+      },
+      "0000": {
+        "ticks": 147656,
+        "scaled_numerator": 5425100980,
+        "anchored": 0,
+        "subsets": {
+          "ordinary": 0,
+          "late": 0,
+          "second": 0
+        },
+        "interaction": 0
+      },
+      "7700": {
+        "ticks": 145123,
+        "scaled_numerator": 0,
+        "anchored": 0,
+        "subsets": {
+          "ordinary": 0,
+          "late": 0,
+          "second": 0
+        },
+        "interaction": 0
+      },
+      "77rv": {
+        "ticks": 144197,
+        "scaled_numerator": 4177142832,
+        "anchored": 2,
+        "subsets": {
+          "ordinary": 1,
+          "late": 0,
+          "second": 1
+        },
+        "interaction": 1
+      }
+    },
+    "new": {
+      "scaled_numerator": {
+        "low": -3.0,
+        "high": 10.59752,
+        "mae": 4.0876
+      },
+      "anchored": {
+        "low": -3.0,
+        "high": 8.0,
+        "mae": 2.74074
+      },
+      "interaction": {
+        "low": -4.0,
+        "high": 4.0,
+        "mae": 1.07407
+      }
+    }
+  },
+  "seconds": 190.09974062204128
+}

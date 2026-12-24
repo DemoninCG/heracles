@@ -1,0 +1,114 @@
+{
+  "build": {
+    "player": "W64_s2-unroll",
+    "arm": "entries",
+    "flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "mac_flags": [
+      "-DHERACLES_V33",
+      "-DC3=3",
+      "-DQ_MARGIN=32"
+    ],
+    "application": "5a54f39b67d50dbd1a7224c592a973c9a1ff2ccdd2237a59c899e8fe561551b2",
+    "disk": "b5637ec1d1227a13ee1efb185ed1dd8394dd508488d258bbba3277741b985673",
+    "free": 16384,
+    "bytes": 140564,
+    "patch": "89c8982369f32ff17cef93e16cbf275d53818e51d82a01b60227008538bce170",
+    "uci": "7506fd5019a32746b5fc78cf2c19ea2e94a8d361d954a4a1dffd27c0ce761898"
+  },
+  "source": "5267a62fd260c2b59b97df0a15f970ac096ab3c9156390ab767d56fdb74156ba",
+  "signatures": {
+    "n1_gen": {
+      "size": 712,
+      "refs": [
+        [
+          704,
+          "n1_score",
+          "R_68K_PC16",
+          "0"
+        ]
+      ],
+      "code": "6c33030771ff19e9f3372e08f649977f799a44f374322a524b89edd78b9a997c"
+    },
+    "movegen_tactical_q": {
+      "size": 540,
+      "refs": [
+        [
+          8,
+          "n1_gen",
+          "R_68K_PC16",
+          "0"
+        ],
+        [
+          288,
+          "PC_ATK_BIT"
+        ],
+        [
+          420,
+          "DELTA_ATK",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          476,
+          "DELTA_STEP",
+          "R_68K_32",
+          "80"
+        ],
+        [
+          488,
+          "PC_ATK_BIT"
+        ]
+      ],
+      "code": "931c9e0084e678a0f2e8472a8400af031d4ab145782bfc006bc2bb9458104583"
+    },
+    "n1_score": {
+      "size": 176,
+      "refs": [
+        [
+          16,
+          "n1_history"
+        ],
+        [
+          22,
+          "n1_pair"
+        ],
+        [
+          28,
+          "n1_to"
+        ]
+      ],
+      "code": "378b610598f6f863f7dc166a8ce3ef201212d9baa3c892260d10e941f9085463"
+    }
+  },
+  "cases": {
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1": [
+      21,
+      0,
+      0
+    ],
+    "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1": [
+      0,
+      0,
+      49
+    ],
+    "r2k3r/ppp1pppp/8/8/8/8/PPP1PPPP/R3K2R b - - 0 1": [
+      23,
+      0,
+      0
+    ],
+    "r3k2r/1P6/8/3pP3/8/8/6p1/R2K3R w - d6 0 1": [
+      0,
+      1,
+      34
+    ]
+  },
+  "totals": [
+    44,
+    1,
+    83
+  ]
+}

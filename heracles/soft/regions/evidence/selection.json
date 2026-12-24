@@ -1,0 +1,17 @@
+{
+  "qualified": {
+    "W64_s2-unroll": [
+      "thread"
+    ],
+    "W112_s2-loop": [
+      "lean-thread"
+    ]
+  },
+  "original_transfer": false,
+  "matched": {
+    "panel": true,
+    "full": true,
+    "passed": true,
+    "speed": 1.98308
+  }
+}

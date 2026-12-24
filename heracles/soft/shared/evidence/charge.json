@@ -1,0 +1,22 @@
+{
+  "W64_s2-unroll": {
+    "sites": 32,
+    "visits": 499636992,
+    "free": 91322234,
+    "pct": 0.03174,
+    "most_per_visit": 1.534351,
+    "calls_all": 16987657728,
+    "calls_optional": 0,
+    "least_bytes_for_gate": null
+  },
+  "W112_s2-loop": {
+    "sites": 56,
+    "visits": 873852224,
+    "free": 688678854,
+    "pct": 0.205689,
+    "most_per_visit": 3.709598,
+    "calls_all": 29710975616,
+    "calls_optional": 0,
+    "least_bytes_for_gate": 216
+  }
+}

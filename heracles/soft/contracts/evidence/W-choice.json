@@ -1,0 +1,150 @@
+{
+  "task": "W",
+  "rank": [
+    "WB2",
+    "WB1"
+  ],
+  "best": {
+    "A": null,
+    "B": "WB2",
+    "C": null
+  },
+  "transfer": [
+    "WB2"
+  ],
+  "comparisons": {
+    "WA1": {
+      "WA1": false,
+      "WA2": false,
+      "WB1": false,
+      "WB2": false
+    },
+    "WA2": {
+      "WA1": false,
+      "WA2": false,
+      "WB1": false,
+      "WB2": false
+    },
+    "WB1": {
+      "WA1": true,
+      "WA2": true,
+      "WB1": false,
+      "WB2": false
+    },
+    "WB2": {
+      "WA1": true,
+      "WA2": true,
+      "WB1": false,
+      "WB2": false
+    }
+  },
+  "protocol": "99c2d01f0fde003f1018e358bfbbe96f9c0a9a873b840afce420487f1b7c3c47",
+  "trees": {
+    "WA1": [
+      "bounds",
+      [
+        "smax",
+        "a",
+        [
+          "sub",
+          "d",
+          29000
+        ]
+      ],
+      [
+        "smin",
+        "b",
+        [
+          "sub",
+          28999,
+          "d"
+        ]
+      ]
+    ],
+    "WA2": [
+      "bounds",
+      [
+        "smax",
+        [
+          "sub",
+          "d",
+          29000
+        ],
+        "a"
+      ],
+      [
+        "smin",
+        [
+          "sub",
+          28999,
+          "d"
+        ],
+        "b"
+      ]
+    ],
+    "WB1": [
+      "if",
+      [
+        "all",
+        [
+          "sle",
+          -28937,
+          "a"
+        ],
+        [
+          "sle",
+          "b",
+          28936
+        ]
+      ],
+      [
+        "bounds",
+        "a",
+        "b"
+      ],
+      "slow"
+    ],
+    "WB2": [
+      "if",
+      [
+        "all",
+        [
+          "eq",
+          [
+            "add",
+            "a",
+            1
+          ],
+          "b"
+        ],
+        [
+          "ult",
+          [
+            "add",
+            "a",
+            28937
+          ],
+          57873
+        ]
+      ],
+      "keep",
+      "slow"
+    ]
+  },
+  "measurements": {
+    "WA1": "71504d242fc586b42798a9dc85ff18ecb4eb3f1831e25c9f926be3fddbd26895",
+    "WA2": "fd768e5e0ab26548850d6b4c141dd75a1d91a85359efb29e60f337d764920ad0",
+    "WB1": "73df091e4d50c48dbdd0cccc09bf9fa7503f0f2aa5a4871a5ef2628542ab2703",
+    "WB2": "320b99f694f4a43448566f9077057e7c1a8642745c2a689de0377df0912d419b"
+  },
+  "hunks": {
+    "WA1": "c46f56e97ae68373c0e32610d8da699e3db44c1c31145fcefed55738726e6f00",
+    "WA2": "dbf8231c067e7b7a4b399a5c8de998e4b49189271ea18b7bb5085813d3e0e0a6",
+    "WB1": "9f240afe8b9d209d3f7fda3b680ca894fe14312b605021b87dd1c55d73697edf",
+    "WB2": "7a71e1931f8090279031cd902847f0a3a32bb3f0cb9af4c97d0eee30b21061ee"
+  },
+  "attempts": [
+    "27845f5f806818a6af4092b5511cf6e1c086e013624789e5e41e84e7dc68bf22",
+    "9892ca584d4d3067e0761d9297e5506d0a76a8baec8572c186b26a18c4572478"
+  ]
+}

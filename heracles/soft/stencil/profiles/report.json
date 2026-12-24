@@ -1,0 +1,176 @@
+{
+  "arms": {
+    "direct": {
+      "suites": {
+        "ordinary": {
+          "executed_sites": 374,
+          "fixed": {
+            "clocks": 4865674968,
+            "hits": 432581096
+          },
+          "region": 99457712,
+          "exit_counts": {
+            "db": 202792,
+            "exits": 50698,
+            "bra": 506980
+          }
+        },
+        "late": {
+          "executed_sites": 311,
+          "fixed": {
+            "clocks": 7194443040,
+            "hits": 645345376
+          },
+          "region": 160196364,
+          "exit_counts": {
+            "db": 560596,
+            "exits": 140149,
+            "bra": 1401490
+          }
+        },
+        "second": {
+          "executed_sites": 374,
+          "fixed": {
+            "clocks": 5064126952,
+            "hits": 453126870
+          },
+          "region": 153675120,
+          "exit_counts": {
+            "db": 260936,
+            "exits": 65234,
+            "bra": 652340
+          }
+        }
+      },
+      "clocks": 413329196,
+      "ticks": 993,
+      "residual": 10.622
+    },
+    "eager": {
+      "suites": {
+        "ordinary": {
+          "executed_sites": 632,
+          "fixed": {
+            "clocks": 4865674968,
+            "hits": 432581096
+          },
+          "region": 83207634,
+          "exit_counts": {
+            "db": 202792,
+            "exits": 50698,
+            "bra": 506980
+          }
+        },
+        "late": {
+          "executed_sites": 518,
+          "fixed": {
+            "clocks": 7194443040,
+            "hits": 645345376
+          },
+          "region": 138430102,
+          "exit_counts": {
+            "db": 560596,
+            "exits": 140149,
+            "bra": 1401490
+          }
+        },
+        "second": {
+          "executed_sites": 632,
+          "fixed": {
+            "clocks": 5064126952,
+            "hits": 453126870
+          },
+          "region": 134558444,
+          "exit_counts": {
+            "db": 260936,
+            "exits": 65234,
+            "bra": 652340
+          }
+        }
+      },
+      "clocks": 356196180,
+      "ticks": 1459,
+      "residual": 14.859
+    },
+    "search": {
+      "suites": {
+        "ordinary": {
+          "executed_sites": 704,
+          "fixed": {
+            "clocks": 4865674968,
+            "hits": 432581096
+          },
+          "region": 82152182,
+          "exit_counts": {
+            "db": 202792,
+            "exits": 50698,
+            "bra": 506980
+          }
+        },
+        "late": {
+          "executed_sites": 602,
+          "fixed": {
+            "clocks": 7194443040,
+            "hits": 645345376
+          },
+          "region": 131907818,
+          "exit_counts": {
+            "db": 560596,
+            "exits": 140149,
+            "bra": 1401490
+          }
+        },
+        "second": {
+          "executed_sites": 704,
+          "fixed": {
+            "clocks": 5064126952,
+            "hits": 453126870
+          },
+          "region": 134218886,
+          "exit_counts": {
+            "db": 260936,
+            "exits": 65234,
+            "bra": 652340
+          }
+        }
+      },
+      "clocks": 348278886,
+      "ticks": 1525,
+      "residual": 16.869
+    }
+  },
+  "budgets": {
+    "low": 768,
+    "high": 1876,
+    "n": 1109,
+    "points": 344,
+    "exact_sizes": 511,
+    "results": {
+      "greedy": {
+        "lost": 478,
+        "regret": 80145740,
+        "max": 1246082,
+        "worst_budget": 954,
+        "frozen": 88106
+      },
+      "uniform": {
+        "lost": 1065,
+        "regret": 19164418000,
+        "max": 38885122,
+        "worst_budget": 1468,
+        "frozen": 6474936
+      }
+    },
+    "prices": {
+      "events": 23008,
+      "missed_transfers": 575694,
+      "underpriced": 8059716
+    }
+  },
+  "protocol": "78db085c1c68f668677297edb41e90f197fc4289a94087d24eab3a1a9dd04c4d",
+  "checker": "19b68d1f6915f280e06ba983f0a27e606f1131c8627fd21cc7c9b660aac714c5",
+  "files": {
+    "attribution.md": "d280254fd50c6bb64c34f8cfc83b76e89a7eb562d1a9ba6e3607258b041f09f4",
+    "profile19.py": "499877afbbe6384175746b16ac684a91fdf5e858c09fb0038881741be2adb3ea"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "arms": {
+    "hand": {
+      "build": {
+        "player": "W64_s2-unroll",
+        "arm": "hand",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "64404e8112ddce671ff974bbb04eb8941a26ee65e18dc5ad31d7ab9c5c7359d0",
+        "disk": "927e658fb5798984dd19b045a7dac8d75627096ba0a2ba358a4e1c7b4327f175",
+        "free": 2048,
+        "bytes": 154986,
+        "patch": "83bc9f96ad4cf5b1cd8e0254535aaa84c712ca89aa1643d425b57f5ffc6376cf",
+        "uci": "dacf6e1fcba657e4e4b90db86a3dde4c7220c25f7a47c2af2b4dbc5699554900"
+      },
+      "inputs": {
+        "ordinary": [
+          102400,
+          "e3221eef6fa245eb9802b7485a2afed079563812883503ca50037ed51658e336"
+        ],
+        "late": [
+          102400,
+          "869e5fb196381bb3bde842f15130f30382678a9e8a32f3f1a71b30a4959488aa"
+        ],
+        "second": [
+          65536,
+          "fffe4c065f25341bcfea519170785a9867f4138048662a35c0ca0f05a0a797a8"
+        ]
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "3c76cbc7f96386d59855fc61e20c43d51dcfe2a4b549bb2466aa755f10f3f137",
+          "ticks": 46428,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "475ea153db2df33ac86947981f558b9c7019918d96b9415c608248cbef328072",
+          "ticks": 69985,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "aa7764030bd86c65e18dedef361b97541acc8899945e834d695066c1b7c11422",
+          "ticks": 48759,
+          "nodes": 393216
+        }
+      },
+      "host": "a13f8ce974f9bca109cf17faa40095e7c32208d0400ccad51d400b7f3ff2f50c",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "s3": "597ec1dc5d614d9543618cb74fb1f8908a48a289511e560cdc5be27bd150a891",
+      "gcc": "14.2.1",
+      "retro68": "sha256:4209fcd19d391ea8b5323f8e74453ec4e12f8e1c1b496070e77b009c43e70096",
+      "ticks": 165172
+    },
+    "grown": {
+      "build": {
+        "player": "W64_s2-unroll",
+        "arm": "grown",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "1272d2f9ca5e9e3d8081fbe07a605f69ee919360c396f73826a293b3c2c0b255",
+        "disk": "c5228d218eab7c69fb88c76480dfa49e7f89fcab61dea9a3207e72c656acd5e0",
+        "free": 2048,
+        "bytes": 154647,
+        "patch": "5dc40eff490dbd9b91c6d9c10466cb8f86f9562411c2c012d70b80a8470f0d0f",
+        "uci": "dacf6e1fcba657e4e4b90db86a3dde4c7220c25f7a47c2af2b4dbc5699554900"
+      },
+      "inputs": {
+        "ordinary": [
+          102400,
+          "e3221eef6fa245eb9802b7485a2afed079563812883503ca50037ed51658e336"
+        ],
+        "late": [
+          102400,
+          "869e5fb196381bb3bde842f15130f30382678a9e8a32f3f1a71b30a4959488aa"
+        ],
+        "second": [
+          65536,
+          "fffe4c065f25341bcfea519170785a9867f4138048662a35c0ca0f05a0a797a8"
+        ]
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "3c76cbc7f96386d59855fc61e20c43d51dcfe2a4b549bb2466aa755f10f3f137",
+          "ticks": 45760,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "475ea153db2df33ac86947981f558b9c7019918d96b9415c608248cbef328072",
+          "ticks": 68984,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "aa7764030bd86c65e18dedef361b97541acc8899945e834d695066c1b7c11422",
+          "ticks": 48030,
+          "nodes": 393216
+        }
+      },
+      "host": "a13f8ce974f9bca109cf17faa40095e7c32208d0400ccad51d400b7f3ff2f50c",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "s3": "597ec1dc5d614d9543618cb74fb1f8908a48a289511e560cdc5be27bd150a891",
+      "gcc": "14.2.1",
+      "retro68": "sha256:4209fcd19d391ea8b5323f8e74453ec4e12f8e1c1b496070e77b009c43e70096",
+      "ticks": 162774
+    }
+  },
+  "choice": "grown",
+  "advances": true
+}

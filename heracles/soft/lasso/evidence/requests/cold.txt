@@ -1,0 +1,322 @@
+Invent ONE exact coordinated rewrite for Heracles, a 7.83 MHz Motorola MC68000
+chess engine. Permission: You may reconnect, modify or invent primitives, alter the algorithm, and change which questions are asked. Choose the most promising opportunity within this make/attack cut.
+
+Optimize WHOLE search time, not code size. Work at the join from make_move_fast /
+make_move_search into is_square_attacked. This is the actual current code, not GCC pseudo.
+Both public ABIs must remain. Private entries/labels OK. Maximum added code ~450 bytes,
+RAM 4 KiB. No 68020 instructions. A move is pseudo-legal; may be illegal due to check.
+in_chk is a real check indication, but can be conservatively 1; do not rely on
+the opponent not already being attacked in a loaded position. Preserve all results,
+all Board and Undo bytes including rejected moves and side effects, and saved registers.
+make already saved D2-D7/A2-A5, caller A6 unchanged. At .mm_nohist:
+A5=board, A4=undo, A3=square map, A2=nplist base, D1.w=original side 0/1,
+D2=from, D3=to, D4=high sign bit search flag + move.w, D5=placed piece,
+D6,D7 hashes already used and dead. Board.side already flipped. Square map is 0x88
+with 64 guard bytes on each end, all offboard bytes $80, empty 0, WP..WK 1..6,
+black +8. Each side's nonpawn list starts with king, count 1..16.
+DELTA_ATK = pawn bits 1,2, knight 4, bishop 8, rook 16, queen 32, king 64.
+PC_ATK_BIT is one-hot. Slider ray step is signed byte. Move flags mask $8888:
+quiet 0, double $8, castle $800/$808, capture $8000, EP $8008, promotion
+$80 with optional capture and either/both subtype bits $808.
+Total panel 19,928,868,960 clocks. A 0.2% improvement is worth building.
+Measured counts aggregated across move-making calls (own=legality, enemy=gives
+check, ask=full scan requests, pawn=immediate pawn hits, pieces=list visits,
+mask=nonzero geometry, match=piece match, ray=ray iterations,
+ordinary=asks excluding special causes, direct=checks already proved):
+{"calls": 1576426, "capture": 207037, "checked": 641057, "considered": 1871624, "direct": 55987, "enemy_ask": 253947, "enemy_mask": 233066, "enemy_match": 20779, "enemy_ordinary": 253834, "enemy_pieces": 668595, "enemy_ray": 47404, "ep": 124, "gives": 56927, "illegal": 579932, "king": 486467, "own_ask": 1208530, "own_mask": 1330144, "own_match": 567187, "own_ordinary": 248277, "own_pawn": 76076, "own_pieces": 2964746, "own_ray": 1229189, "promo": 5661, "q_direct": 21061, "q_see": 24882, "tt": 105712}
+Push long reg 12, d16(sp) load 12 word or 16 long, MOVEM.L push/pop
+8+8n/12+8n, JSR abs 20, RTS 16, BSR 18, Bcc.s 10/8 taken/not,
+indexed byte load 14, d16(An) byte load 12, reg MOVE 4 clocks.
+
+.mm_nohist:
+
+	| Fast legality check: skip is_square_attacked on ~82% of moves!
+	| Keep d2=from, d3=to, d4=flag|m, d5=pc intact for fused make_move_search!
+	lsl.w	#4, %d1			| us * 16
+	moveq	#0, %d6
+	move.b	0(%a2, %d1.w), %d6	| d6.w = ksq = nplist[us][0]
+
+	tst.w	56(%sp)			| in_chk != 0? (16+40 = 56)
+	bne.s	.mm_chk_leg
+	move.w	%d5, %d0
+	and.w	#7, %d0
+	cmp.b	#6, %d0			| pt == PT_KING?
+	beq.s	.mm_chk_leg
+	move.w	%d4, %d0
+	and.w	#0x8888, %d0
+	cmp.w	#0x8008, %d0		| fl == MF_EP?
+	beq.s	.mm_chk_leg
+	move.w	%d2, %d0
+	sub.w	%d6, %d0		| from - ksq
+	lea	DELTA_ATK+128, %a0
+	move.b	(%a0, %d0.w), %d0
+	and.b	#24, %d0		| ATK_B | ATK_R
+	beq.s	.mm_legal
+
+.mm_chk_leg:
+	moveq	#0, %d1
+	move.b	436(%a5), %d1		| them
+	move.l	%d1, -(%sp)
+	move.l	%d6, -(%sp)		| ksq
+	move.l	%a5, -(%sp)		| b
+	jsr	is_square_attacked
+	lea	12(%sp), %sp
+	tst.l	%d0
+	beq.s	.mm_legal
+
+	move.l	%a4, -(%sp)
+	move.l	%a5, -(%sp)
+	jsr	unmake_move
+	addq.l	#8, %sp
+	moveq	#0, %d0
+	movem.l	(%sp)+, %d2-%d7/%a2-%a5
+	rts
+
+.mm_legal:
+	tst.l	%d4			| make_move_search (bit 31 set)?
+	bmi.s	.mm_gives_chk
+	moveq	#1, %d0
+	movem.l	(%sp)+, %d2-%d7/%a2-%a5
+	rts
+
+	| ---- Fused move_gives_check() for make_move_search (returns 1 or 2) ----
+.mm_gives_chk:
+	moveq	#0, %d0
+	move.b	436(%a5), %d0		| them (0 or 1)
+	lsl.w	#4, %d0
+	moveq	#0, %d6
+	move.b	0(%a2, %d0.w), %d6	| d6.w = enemy king sq (eks)
+
+	move.w	%d6, %d0
+	sub.w	%d3, %d0		| eks - to
+	lea	DELTA_ATK+128, %a0
+	move.b	(%a0, %d0.w), %d1
+	beq.s	.mm_gc_disc
+	lea	PC_ATK_BIT, %a1
+	and.b	(%a1, %d5.w), %d1
+	beq.s	.mm_gc_disc
+	| Direct attack matches moved piece: non-slider (P/N) is GUARANTEED check!
+	and.b	#0x38, %d1		| ATK_B | ATK_R | ATK_Q
+	beq.s	.mm_ret2
+	| Direct slider ray walk from to (%d3) to eks (%d6):
+	lea	DELTA_STEP+128, %a1
+	move.b	(%a1, %d0.w), %d7
+	ext.w	%d7			| step (to -> eks)
+	move.w	%d3, %d0		| cur = to
+.mm_gc_ray:
+	add.w	%d7, %d0
+	cmp.w	%d6, %d0
+	beq.s	.mm_ret2
+	tst.b	(%a3, %d0.w)
+	beq.s	.mm_gc_ray
+
+.mm_gc_disc:
+	move.w	%d6, %d0
+	sub.w	%d2, %d0		| eks - from
+	move.b	(%a0, %d0.w), %d1
+	and.b	#24, %d1		| ATK_B | ATK_R
+	bne.s	.mm_gc_full
+	move.w	%d4, %d1
+	and.w	#0x8888, %d1
+	cmp.w	#0x8008, %d1		| MF_EP?
+	beq.s	.mm_gc_full
+	cmp.w	#0x0800, %d1		| MF_CASTLE_K?
+	beq.s	.mm_gc_full
+	cmp.w	#0x0808, %d1		| MF_CASTLE_Q?
+	beq.s	.mm_gc_full
+	moveq	#1, %d0
+	movem.l	(%sp)+, %d2-%d7/%a2-%a5
+	rts
+
+.mm_gc_full:
+	moveq	#0, %d1
+	move.b	436(%a5), %d1
+	eor.b	#1, %d1			| us = them ^ 1
+	move.l	%d1, -(%sp)
+	move.l	%d6, -(%sp)		| eks
+	move.l	%a5, -(%sp)		| b
+	jsr	is_square_attacked
+	lea	12(%sp), %sp
+	addq.l	#1, %d0			| 0->1, 1->2
+	movem.l	(%sp)+, %d2-%d7/%a2-%a5
+	rts
+
+.mm_ret2:
+	moveq	#2, %d0
+	movem.l	(%sp)+, %d2-%d7/%a2-%a5
+	rts
+
+
+is_square_attacked:
+	move.l	4(%sp), %a1		| a1 = b
+	move.w	10(%sp), %d0		| d0.w = sq
+	move.w	14(%sp), %d1		| d1.w = by_side (0 or 1)
+	lea	64(%a1), %a0		| a0 = b->sq
+
+	| 1. Direct pawn check (zero callee-saved regs pushed on hit!)
+	tst.w	%d1
+	bne.s	.isa_bpawn
+	cmp.b	#1, -17(%a0, %d0.w)	| sq_arr[sq - 17] == WP?
+	beq.s	.isa_hit0
+	cmp.b	#1, -15(%a0, %d0.w)	| sq_arr[sq - 15] == WP?
+	beq.s	.isa_hit0
+	bra.s	.isa_np
+.isa_bpawn:
+	cmp.b	#9, 17(%a0, %d0.w)	| sq_arr[sq + 17] == BP?
+	beq.s	.isa_hit0
+	cmp.b	#9, 15(%a0, %d0.w)	| sq_arr[sq + 15] == BP?
+	bne.s	.isa_np
+.isa_hit0:
+	moveq	#1, %d0
+	rts
+
+	| 2. Non-pawn piece list scan
+.isa_np:
+	movem.l	%d2-%d4/%a2-%a3, -(%sp)
+	lea	256(%a1), %a2		| a2 = b->nplist[0] (npcount at +32)
+	moveq	#0, %d3
+	move.b	32(%a2, %d1.w), %d3	| d3 = npcount[by_side]
+	subq.w	#1, %d3
+	bmi.s	.isa_ret0
+	lsl.w	#4, %d1
+	add.w	%d1, %a2		| a2 = &b->nplist[by_side][0]
+	lea	DELTA_ATK+128, %a3
+	sub.w	%d0, %a3		| a3 = DELTA_ATK + 128 - sq
+	lea	PC_ATK_BIT, %a1		| a1 = PC_ATK_BIT
+	moveq	#0, %d2			| keep upper bits of d2 zero
+
+.isa_loop:
+	move.b	(%a2)+, %d2		| d2.w = psq (0..119)
+	move.b	(%a3, %d2.w), %d1	| mask = atk_row[psq]
+	bne.s	.isa_cand
+.isa_next:
+	dbra	%d3, .isa_loop
+.isa_ret0:
+	moveq	#0, %d0
+	movem.l	(%sp)+, %d2-%d4/%a2-%a3
+	rts
+
+.isa_cand:
+	moveq	#0, %d4
+	move.b	(%a0, %d2.w), %d4	| d4 = pc (1..14)
+	and.b	(%a1, %d4.w), %d1	| mask & PC_ATK_BIT[pc]
+	beq.s	.isa_next
+	and.b	#7, %d4			| pt = pc & 7
+	cmp.b	#3, %d4			| pt < PT_BISHOP (N=2)?
+	blo.s	.isa_ret1
+	cmp.b	#5, %d4			| pt > PT_QUEEN (K=6)?
+	bhi.s	.isa_ret1
+
+	| Slider ray walk from psq (d2.w) to sq (d0.w)
+	move.w	%d0, %d1
+	sub.w	%d2, %d1		| d1.w = sq - psq
+	lea	DELTA_STEP+128, %a1
+	move.b	(%a1, %d1.w), %d4
+	ext.w	%d4			| d4.w = step
+	move.w	%d2, %d1		| cur = psq
+.isa_ray:
+	add.w	%d4, %d1
+	cmp.w	%d0, %d1
+	beq.s	.isa_ret1
+	tst.b	(%a0, %d1.w)
+	beq.s	.isa_ray
+	lea	PC_ATK_BIT, %a1		| restore PC_ATK_BIT
+	dbra	%d3, .isa_loop
+	moveq	#0, %d0
+	movem.l	(%sp)+, %d2-%d4/%a2-%a3
+	rts
+
+.isa_ret1:
+	moveq	#1, %d0
+	movem.l	(%sp)+, %d2-%d4/%a2-%a3
+	rts
+
+Answer in at most 550 words: specify the single proposal, exact pseudocode or key
+instruction sequences, physical interfaces (including exits), preconditions, a
+disproving case to test, and estimate net clocks. Include the primitive that remains
+expensive. No full source listing or alternative proposals.
+Follow-up. Assume this private scanner is ALREADY implemented:
+## Proposal: private, make-owned attack kernel with a specialized king iteration
+
+Keep the public `is_square_attacked` unchanged. Add one private kernel shared by both make-time questions. Exploit make’s existing register saves, live pointers, and the king-first list invariant. Preserve the existing legality filters, direct-check proof and discovered-check filters exactly.
+
+### Physical interface
+
+Private `.mm_attack`:
+
+- Input: A3=map, A2=nplist base, D6.w=target, D1.b=zero for black attackers, nonzero for white attackers.
+- Preserve D2–D6/A3–A6. Destroy D0,D1,D7,A0–A2.
+- Return D0.l=0/1, with Z corresponding to the result, via RTS.
+
+Replace `.mm_chk_leg` argument construction through `tst.l` with:
+
+```asm
+    bsr.w   .mm_attack
+    beq.s   .mm_legal
+```
+
+D1 still contains `us*16`, exactly the required inverted selector. Keep rejection unchanged.
+
+Insert `lea 256(%a5),%a2` at `.mm_gives_chk`, before reading the enemy king. Replace `.mm_gc_full` through its stack cleanup with:
+
+```asm
+    move.b  436(%a5),%d1
+    bsr.w   .mm_attack
+```
+
+Retain `addq.l #1,%d0` and the existing epilogue.
+
+### Private kernel
+
+Branch on `tst.b D1`. Emit separate black/white pawn prefixes using D0=9/1 and register-destination `cmp.b ±17(A3,D6.w),D0`, then ±15. Either hit returns `moveq #1,D0; rts`.
+
+On misses, load zero-extended D7 from 33(A2) or 32(A2); black additionally advances A2 by 16. Merge:
+
+```asm
+    move.l  %d2,-(%sp)
+    subq.w  #1,%d7
+    lea     DELTA_ATK+128,%a0
+    suba.w  %d6,%a0
+    moveq   #0,%d0
+    move.b  (%a2)+,%d0
+    moveq   #64,%d1
+    and.b   (%a0,%d0.w),%d1
+    bne.s   .hit
+    lea     PC_ATK_BIT,%a1
+    moveq   #0,%d2
+    bra.s   .next
+```
+
+Remaining loop, exact register pseudocode:
+
+```text
+loop: D0.b=*A2++; D1.b=A0[D0.w]
+      if zero goto next
+      D2.b=A3[D0.w]
+      D1.b &= A1[D2.w]
+      if zero goto next
+      if !(D1.b & $38) goto hit
+      D1.w=D6.w-D0.w
+      A1=DELTA_STEP+128
+      D1.w=signextend(A1[D1.w])
+ray:  D0.w+=D1.w
+      if D0.w==D6.w goto hit
+      if !A3[D0.w] goto ray
+      A1=PC_ATK_BIT
+next: DBRA D7,loop
+```
+
+Both exits restore D2 **before** `moveq #0/1,D0; rts`. Keep short branches in range with nearby exit stubs.
+
+### Cost and falsification
+
+Approximately 110 clocks saved/request plus 90/nonpawn scan, less ≤8M clocks rebuilding A2. King specialization and matched-piece classification save additional clocks. **Estimated net 285–325M clocks (1.43–1.63%)**, approximately 37–42 seconds; under 250 added bytes, no persistent RAM.
+
+The expensive primitive remains the indexed geometry/list scan and slider ray walk.
+
+Disprove with a loaded position where an unrelated stationary slider already attacks the enemy king, the moved piece fails direct proof, and discovery requests a full scan. Also test adjacent kings with count one: the specialized first iteration must reject without reading a second entry.
+Propose one further, different rewrite over that parent. Target the geometry
+and attack test itself. No change to timing of make, search or move order.
+Retain exact results on the entire stated domain. You can use initialized
+tables or new physical representations with a concrete update plan. Count
+costs paid outside the loop. Honor the same space limits INCLUDING parent.

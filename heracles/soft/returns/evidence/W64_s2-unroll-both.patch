@@ -1,0 +1,1070 @@
+--- a/heracles/mac/m68k_hot.S
++++ b/heracles/mac/m68k_hot.S
+@@ -4104,262 +4104,293 @@
+ 	move.w 8(%sp),%d0
+ 	move.l 10(%sp),%a1
+ 	move.w 16(%sp),%d1
+-	movem.l	%d2-%d7/%a2-%a5, -(%sp)	| 10 regs = 40 bytes
+-	moveq	#0, %d4			| bit 31 = 0 -> standard make_move_fast
+-
++	movem.l %d2-%d7/%a2-%a5,-(%sp)
++	moveq #0,%d4
+ .mm_entry:
+ 	tst.w %d1
+ 	sne %d4
+ 	swap %d4
+ 	move.l %a0,%a5
+ 	move.l %a1,%a4
+-	lea	64(%a5), %a3		| a3 = b->sq
+-	lea	256(%a5), %a2		| a2 = nplist(+0), npcount(+32), pwlist(+34), pwcount(+50), pidx(+52)
+-
+-	| Big-endian load of m, from, to (ZERO LSR.W #8!)
++	lea 64(%a5),%a3
++	lea 256(%a5),%a2
+ 	move.w %d0,%d4
+-	move.w	%d4, (%a4)		| u->move = m
++	move.w %d4,(%a4)
+ 	moveq #119,%d2
+ 	and.w %d4,%d2
+ 	moveq #119,%d3
+ 	and.b (%a4),%d3
+-
+-	| Save Undo header + 14-byte contiguous Board[436..449] via MOVEM.L!
+-	| Preloads d6 = b->hash and d7.w = b->hash_hi for register-only Zobrist XORs!
+-	move.w	%d3, 2(%a4)		| u->captured = 0, u->cap_sq = to (d3 high byte is 0!)
+-	clr.w	4(%a4)			| u->cap_idx = 0, u->promo_pidx = 0
+-	movem.l	436(%a5), %d0/%d6/%d7	| d0=side|castle|ep|hm, d6=hash, d7=hash_hi|phase|pad
+-	movem.l	%d0/%d6/%d7, 6(%a4)
+-	move.w	448(%a5), 18(%a4)	| u->mat = b->mat
+-	swap	%d7			| d7.w = hash_hi!
+-
+-	moveq	#0, %d5
+-	move.b	(%a3, %d2.w), %d5	| d5.w = pc
+-
+-	| Lazy NNUE delta push (lea ACC_SIZE(%a0), ZERO MULU!)
+-	move.l	450(%a5), %d0
+-	beq.s	.mm_noacc
+-	move.l	%d0, %a0
+-	lea	ACC_SIZE(%a0), %a0
+-	move.l	%a0, 450(%a5)
+-	move.w	#0x0101, ACC_DW_OFF(%a0)
+-	move.w	%d5, %d0
+-	and.w	#7, %d0
+-	cmp.b	#6, %d0			| pt == PT_KING?
+-	bne.s	.mm_acc_fill
+-	move.w	%d2, %d1
+-	eor.w	%d3, %d1
+-	btst	#2, %d1
+-	beq.s	.mm_acc_fill
+-	moveq	#0, %d0
+-	move.b	436(%a5), %d0		| us
+-	lea	ACC_DW_OFF(%a0), %a1
+-	move.b	#2, (%a1, %d0.w)
++	move.w %d3,2(%a4)
++	clr.w 4(%a4)
++	movem.l 436(%a5),%d0/%d6/%d7
++	movem.l %d0/%d6/%d7,6(%a4)
++	move.w 448(%a5),18(%a4)
++	swap %d7
++	moveq #0,%d5
++	move.b (%a3,%d2.w),%d5
++	move.l 450(%a5),%d0
++	beq.s .mm_noacc
++	move.l %d0,%a0
++	lea ACC_SIZE(%a0),%a0
++	move.l %a0,450(%a5)
++	move.w #0x0101,ACC_DW_OFF(%a0)
++	move.w %d5,%d0
++	and.w #7,%d0
++	cmp.b #6,%d0
++	bne.s .mm_acc_fill
++	move.w %d2,%d1
++	eor.w %d3,%d1
++	btst #2,%d1
++	beq.s .mm_acc_fill
++	moveq #0,%d0
++	move.b 436(%a5),%d0
++	lea ACC_DW_OFF(%a0),%a1
++	move.b #2,(%a1,%d0.w)
+ .mm_acc_fill:
+-	move.b	%d5, ACC_MVPC_OFF(%a0)
+-	move.b	%d2, ACC_MVFR_OFF(%a0)
+-	move.b	%d5, ACC_MVPR_OFF(%a0)
+-	move.b	%d3, ACC_MVTO_OFF(%a0)
+-	moveq	#0, %d0
+-	move.l	%d0, ACC_CAPPC_OFF(%a0)	| clears cap_pc, cap_sq, rk_pc, rk_from in 1 write!
++	move.b %d5,ACC_MVPC_OFF(%a0)
++	move.b %d2,ACC_MVFR_OFF(%a0)
++	move.b %d5,ACC_MVPR_OFF(%a0)
++	move.b %d3,ACC_MVTO_OFF(%a0)
++	moveq #0,%d0
++	move.l %d0,ACC_CAPPC_OFF(%a0)
+ #ifdef C3
+-	move.w	-2(%a0), ACC_SIZE-2(%a0)	| inherit previous real move's pawn key
++	move.w -2(%a0),ACC_SIZE-2(%a0)
+ #endif
+ .mm_noacc:
+-
+-	| Clear old EP if present
+-	move.b	438(%a5), %d0
+-	bmi.s	.mm_no_oldep
+-	and.w	#7, %d0
+-	move.b	#0x80, 438(%a5)
+-	add.w	%d0, %d0
+-	lea	ZOB_EP_HI, %a0
+-	move.w	(%a0, %d0.w), %d1
+-	eor.w	%d1, %d7
+-	add.w	%d0, %d0
+-	lea	ZOB_EP, %a0
+-	move.l	(%a0, %d0.w), %d1
+-	eor.l	%d1, %d6
++	move.b 438(%a5),%d0
++	bmi.s .mm_no_oldep
++	and.w #7,%d0
++	move.b #0x80,438(%a5)
++	add.w %d0,%d0
++	lea ZOB_EP_HI,%a0
++	move.w (%a0,%d0.w),%d1
++	eor.w %d1,%d7
++	add.w %d0,%d0
++	lea ZOB_EP,%a0
++	move.l (%a0,%d0.w),%d1
++	eor.l %d1,%d6
+ .mm_no_oldep:
+-
+-	addq.b	#1, 439(%a5)		| b->halfmove++
+-
+-	| Capture check (bit 15 of m -> tst.w %d4 < 0; quiet moves fall straight through!)
+-	tst.w	%d4
+-	bmi.w	.mm_cap
+-
++	addq.b #1,439(%a5)
++	tst.w %d4
++	bmi.w .mm_cap
+ .mm_nocap:
+-	| Remove moving piece from origin: a1 = prow = PCSQ_ROW[pc]
+-	move.w	%d5, %d0
+-	add.w	%d0, %d0
+-	add.w	%d0, %d0
+-	lea	PCSQ_ROW, %a0
+-	move.l	(%a0, %d0.w), %a1	| a1 = prow
+-	move.w	%d2, %d0
+-	lsl.w	#3, %d0
+-	lea	64(%a1, %d0.w), %a0
+-	clr.b	(%a3, %d2.w)
+-	move.l	(%a0)+, %d1
+-	eor.l	%d1, %d6
+-	move.w	(%a0), %d0
+-	eor.w	%d0, %d7
+-
+-	| Place piece at destination (check promo bit 7 of m_lo!)
+-	tst.b	%d4
+-	bmi.w	.mm_promo
+-
+-	move.b	%d5, (%a3, %d3.w)
+-	move.w	%d3, %d0
+-	lsl.w	#3, %d0
+-	lea	(%a1, %d0.w), %a0
+-	move.l	(%a0)+, %d0
+-	eor.l	%d0, %d6
+-	move.w	(%a0)+, %d0
+-	eor.w	%d0, %d7
+-
+-	moveq	#0, %d0
+-	move.b	52(%a2, %d2.w), %d0	| idx = pidx[from]
+-	move.b	%d0, 52(%a2, %d3.w)	| pidx[to] = idx
+-
+-	add.w	(%a0), %d0
+-	bpl.s	.mm_pawn_to
+-	move.b	%d3, 32(%a2, %d0.w)
+-	btst	#11, %d4
+-	bne.w	.mm_castle
++	move.w %d5,%d0
++	add.w %d0,%d0
++	add.w %d0,%d0
++	lea PCSQ_ROW,%a0
++	move.l (%a0,%d0.w),%a1
++	move.w %d2,%d0
++	lsl.w #3,%d0
++	lea 64(%a1,%d0.w),%a0
++	clr.b (%a3,%d2.w)
++	move.l (%a0)+,%d1
++	eor.l %d1,%d6
++	move.w (%a0),%d0
++	eor.w %d0,%d7
++	tst.b %d4
++	bmi.w .mm_promo
++	move.b %d5,(%a3,%d3.w)
++	move.w %d3,%d0
++	lsl.w #3,%d0
++	lea (%a1,%d0.w),%a0
++	move.l (%a0)+,%d0
++	eor.l %d0,%d6
++	move.w (%a0)+,%d0
++	eor.w %d0,%d7
++	moveq #0,%d0
++	move.b 52(%a2,%d2.w),%d0
++	move.b %d0,52(%a2,%d3.w)
++	add.w (%a0),%d0
++	bpl.s .mm_pawn_to
++	move.b %d3,32(%a2,%d0.w)
++	btst #11,%d4
++	bne.w .mm_castle
+ #ifdef C3
+-	bra.w	.mm_post_place
++	bra.w .mm_post_place
+ #else
+-	bra.s	.mm_post_place
++	bra.s .mm_post_place
+ #endif
+-
+ .mm_pawn_to:
+-	clr.b	439(%a5)
+-	move.b	%d3, 32(%a2, %d0.w)
++	clr.b 439(%a5)
++	move.b %d3,32(%a2,%d0.w)
+ #ifdef C3
+-	| a0 points to destination pad, a1 to piece row. Twins are +64 B.
+-	move.l	450(%a5), %d0
+-	beq.s	.Lno_push_key
+-	move.w	64(%a0), %d1
+-	move.l	%d0, %a0
+-	move.w	%d2, %d0
+-	lsl.w	#3, %d0
+-	move.w	70(%a1,%d0.w), %d0
+-	eor.w	%d1, %d0
+-	eor.w	%d0, ACC_SIZE-2(%a0)
++	move.l 450(%a5),%d0
++	beq.s .Lno_push_key
++	move.w 64(%a0),%d1
++	move.l %d0,%a0
++	move.w %d2,%d0
++	lsl.w #3,%d0
++	move.w 70(%a1,%d0.w),%d0
++	eor.w %d1,%d0
++	eor.w %d0,ACC_SIZE-2(%a0)
+ .Lno_push_key:
+ #endif
+-	btst	#3, %d4
+-	beq.s	.mm_post_place
+-	tst.w	%d4
+-	bmi.s	.mm_post_place
+-	move.b	436(%a5), %d1
+-	eor.b	#1, %d1
+-	lsl.b	#3, %d1
+-	or.b	#1, %d1			| ep_cap = MAKE_PC(them, PT_PAWN)
+-	cmp.b	-1(%a3, %d3.w), %d1
+-	beq.s	.mm_set_ep
+-	cmp.b	1(%a3, %d3.w), %d1
+-	bne.s	.mm_post_place
++	btst #3,%d4
++	beq.s .mm_post_place
++	tst.w %d4
++	bmi.s .mm_post_place
++	move.b 436(%a5),%d1
++	eor.b #1,%d1
++	lsl.b #3,%d1
++	or.b #1,%d1
++	cmp.b -1(%a3,%d3.w),%d1
++	beq.s .mm_set_ep
++	cmp.b 1(%a3,%d3.w),%d1
++	bne.s .mm_post_place
+ .mm_set_ep:
+-	move.w	%d2, %d0
+-	tst.b	436(%a5)
+-	bne.s	.mm_ep_blk
+-	add.w	#16, %d0
+-	bra.s	.mm_ep_do
++	move.w %d2,%d0
++	tst.b 436(%a5)
++	bne.s .mm_ep_blk
++	add.w #16,%d0
++	bra.s .mm_ep_do
+ .mm_ep_blk:
+-	sub.w	#16, %d0
++	sub.w #16,%d0
+ .mm_ep_do:
+-	move.b	%d0, 438(%a5)
+-	and.w	#7, %d0
+-	add.w	%d0, %d0
+-	lea	ZOB_EP_HI, %a0
+-	move.w	(%a0, %d0.w), %d1
+-	eor.w	%d1, %d7
+-	add.w	%d0, %d0
+-	lea	ZOB_EP, %a0
+-	move.l	(%a0, %d0.w), %d1
+-	eor.l	%d1, %d6
+-
++	move.b %d0,438(%a5)
++	and.w #7,%d0
++	add.w %d0,%d0
++	lea ZOB_EP_HI,%a0
++	move.w (%a0,%d0.w),%d1
++	eor.w %d1,%d7
++	add.w %d0,%d0
++	lea ZOB_EP,%a0
++	move.l (%a0,%d0.w),%d1
++	eor.l %d1,%d6
+ .mm_post_place:
+-	| Update castling rights if b->castle != 0
+-	moveq	#0, %d0
+-	move.b	437(%a5), %d0
+-	beq.s	.mm_nocastle_upd
+-	lea	CASTLE_MASK, %a0
+-	move.w	%d0, %d1
+-	and.b	(%a0, %d2.w), %d1
+-	and.b	(%a0, %d3.w), %d1
+-	cmp.b	%d0, %d1
+-	beq.s	.mm_nocastle_upd
+-	move.b	%d1, 437(%a5)
+-	move.l	%d5, -(%sp)
+-	add.w	%d0, %d0
+-	add.w	%d1, %d1
+-	lea	ZOB_CASTLE_HI, %a0
+-	move.w	(%a0, %d0.w), %d5
+-	eor.w	%d5, %d7
+-	move.w	(%a0, %d1.w), %d5
+-	eor.w	%d5, %d7
+-	add.w	%d0, %d0
+-	add.w	%d1, %d1
+-	lea	ZOB_CASTLE, %a0
+-	move.l	(%a0, %d0.w), %d5
+-	eor.l	%d5, %d6
+-	move.l	(%a0, %d1.w), %d5
+-	eor.l	%d5, %d6
+-	move.l	(%sp)+, %d5
++	moveq #0,%d0
++	move.b 437(%a5),%d0
++	beq.s .mm_nocastle_upd
++	lea CASTLE_MASK,%a0
++	move.w %d0,%d1
++	and.b (%a0,%d2.w),%d1
++	and.b (%a0,%d3.w),%d1
++	cmp.b %d0,%d1
++	beq.s .mm_nocastle_upd
++	move.b %d1,437(%a5)
++	move.l %d5,-(%sp)
++	add.w %d0,%d0
++	add.w %d1,%d1
++	lea ZOB_CASTLE_HI,%a0
++	move.w (%a0,%d0.w),%d5
++	eor.w %d5,%d7
++	move.w (%a0,%d1.w),%d5
++	eor.w %d5,%d7
++	add.w %d0,%d0
++	add.w %d1,%d1
++	lea ZOB_CASTLE,%a0
++	move.l (%a0,%d0.w),%d5
++	eor.l %d5,%d6
++	move.l (%a0,%d1.w),%d5
++	eor.l %d5,%d6
++	move.l (%sp)+,%d5
+ .mm_nocastle_upd:
+-
+-	move.l	%d6, 440(%a5)
+-	move.w	%d7, 444(%a5)
+-
+-	moveq	#0, %d1
+-	move.b	436(%a5), %d1		| d1.w = us
+-	move.b	%d1, %d0
+-	eor.b	#1, %d0
+-	move.b	%d0, 436(%a5)		| b->side = them
+-
+-	| Increment b->ply and record hist_hash / hist_hash_hi directly from d6/d7!
+-	move.w	454(%a5), %d0
+-	addq.w	#1, %d0
+-	move.w	%d0, 454(%a5)
+-	cmp.w	#512, %d0
+-	bhs.s	.mm_nohist
+-	add.w	%d0, %d0		| ply * 2
+-	lea	2504(%a5), %a0
+-	move.w	%d7, (%a0, %d0.w)
+-	add.w	%d0, %d0		| ply * 4
+-	lea	456(%a5), %a0
+-	move.l	%d6, (%a0, %d0.w)
++	move.l %d6,440(%a5)
++	move.w %d7,444(%a5)
++	moveq #0,%d1
++	move.b 436(%a5),%d1
++	move.b %d1,%d0
++	eor.b #1,%d0
++	move.b %d0,436(%a5)
++	move.w 454(%a5),%d0
++	addq.w #1,%d0
++	move.w %d0,454(%a5)
++	cmp.w #512,%d0
++	bhs.s .mm_nohist
++	add.w %d0,%d0
++	lea 2504(%a5),%a0
++	move.w %d7,(%a0,%d0.w)
++	add.w %d0,%d0
++	lea 456(%a5),%a0
++	move.l %d6,(%a0,%d0.w)
+ .mm_nohist:
+-
+-	| Fast legality check: skip is_square_attacked on ~82% of moves!
+-	| Keep d2=from, d3=to, d4=flag|m, d5=pc intact for fused make_move_search!
+-	lsl.w	#4, %d1			| us * 16
+-	moveq	#0, %d6
+-	move.b	0(%a2, %d1.w), %d6	| d6.w = ksq = nplist[us][0]
+-
++	lsl.w #4,%d1
++	moveq #0,%d6
++	move.b 0(%a2,%d1.w),%d6
+ 	btst #16,%d4
+-	bne.s	.mm_chk_leg
+-	move.w	%d5, %d0
+-	and.w	#7, %d0
+-	cmp.b	#6, %d0			| pt == PT_KING?
+-	beq.s	.mm_chk_leg
+-	move.w	%d4, %d0
+-	and.w	#0x8888, %d0
+-	cmp.w	#0x8008, %d0		| fl == MF_EP?
+-	beq.s	.mm_chk_leg
+-	move.w	%d2, %d0
+-	sub.w	%d6, %d0		| from - ksq
+-	lea	DELTA_ATK+128, %a0
+-	move.b	(%a0, %d0.w), %d0
+-	and.b	#24, %d0		| ATK_B | ATK_R
+-	beq.s	.mm_legal
+-
++	bne.s .mm_chk_leg
++	move.w %d5,%d0
++	and.w #7,%d0
++	cmp.b #6,%d0
++	beq.s .mm_chk_leg
++	btst #3,%d4
++	beq.s .p10_clear0
++	move.w %d4,%d0
++	and.w #0x8888,%d0
++	cmp.w #0x8008,%d0
++	beq.s .mm_chk_leg
++.p10_clear0:
++	move.w %d2,%d0
++	sub.w %d6,%d0
++	lea DELTA_ATK+128,%a0
++	move.b (%a0,%d0.w),%d0
++	and.b #24,%d0
++	beq.w .mm_legal
+ .mm_chk_leg:
+-	bsr.w .l1_scan
+-	beq.s	.mm_legal
+-
++.p10_0_l1_scan:
++	tst.b %d1
++	bne.s .p10_0_l1_white
++	moveq #9,%d0
++	cmp.b 17(%a3,%d6.w),%d0
++	beq.s .p10_0_l1_pawn
++	cmp.b 15(%a3,%d6.w),%d0
++	beq.s .p10_0_l1_pawn
++	moveq #0,%d7
++	move.b 33(%a2),%d7
++	lea 16(%a2),%a2
++	bra.s .p10_0_l1_np
++.p10_0_l1_pawn:
++	bra.w .ur_entry
++.p10_0_l1_white:
++	moveq #1,%d0
++	cmp.b -17(%a3,%d6.w),%d0
++	beq.s .p10_0_l1_pawn
++	cmp.b -15(%a3,%d6.w),%d0
++	beq.s .p10_0_l1_pawn
++	moveq #0,%d7
++	move.b 32(%a2),%d7
++.p10_0_l1_np:
++	move.l %d2,%a1
++	moveq #0,%d2
++	moveq #0,%d0
++	lea DELTA_ATK+128,%a0
++	suba.w %d6,%a0
++	subq.w #1,%d7
++	bmi.s .p10_0_l1_miss
++.p10_0_l1_loop:
++	move.b (%a2)+,%d0
++	move.b (%a0,%d0.w),%d1
++	bne.s .p10_0_l1_cand
++.p10_0_l1_next:
++	dbra %d7,.p10_0_l1_loop
++.p10_0_l1_miss:
++	move.l %a1,%d2
++	bra.w .mm_legal
++.p10_0_l1_cand:
++	move.b (%a3,%d0.w),%d2
++	and.b .p10_0_l1_bits(%pc,%d2.w),%d1
++	beq.s .p10_0_l1_next
++	and.b #0x38,%d1
++	beq.s .p10_0_l1_hit
++	move.w %d6,%d1
++	sub.w %d0,%d1
++	lea DELTA_STEP+128,%a0
++	move.b (%a0,%d1.w),%d1
++	ext.w %d1
++.p10_0_l1_ray:
++	add.w %d1,%d0
++	cmp.w %d6,%d0
++	beq.s .p10_0_l1_hit
++	tst.b (%a3,%d0.w)
++	beq.s .p10_0_l1_ray
++	lea DELTA_ATK+128,%a0
++	suba.w %d6,%a0
++	dbra %d7,.p10_0_l1_loop
++	bra.s .p10_0_l1_miss
++.p10_0_l1_hit:
++	move.l %a1,%d2
++	bra.w .ur_entry
++.p10_0_l1_bits:
++	.byte 0,1,4,8,16,32,64,0,0,2,4,8,16,32,64,0
+ .ur_entry:
+ 	subq.w #1,454(%a5)
+ 	move.l 450(%a5),%d0
+@@ -4380,313 +4411,287 @@
+ 	lea .l2_reject(%pc),%a0
+ 	bra.w .l2_tail
+ .l2_reject:
+-	moveq	#0, %d0
+-	movem.l	(%sp)+, %d2-%d7/%a2-%a5
++	moveq #0,%d0
++	movem.l (%sp)+,%d2-%d7/%a2-%a5
+ 	rts
+-
+ .mm_legal:
+-	tst.l	%d4			| make_move_search (bit 31 set)?
+-	bmi.s	.mm_gives_chk
+-	moveq	#1, %d0
+-	movem.l	(%sp)+, %d2-%d7/%a2-%a5
++	tst.l %d4
++	bmi.s .mm_gives_chk
++	moveq #1,%d0
++	movem.l (%sp)+,%d2-%d7/%a2-%a5
+ 	rts
+-
+-	| ---- Fused move_gives_check() for make_move_search (returns 1 or 2) ----
+ .mm_gives_chk:
+ 	lea 256(%a5),%a2
+-	moveq	#0, %d0
+-	move.b	436(%a5), %d0		| them (0 or 1)
+-	lsl.w	#4, %d0
+-	moveq	#0, %d6
+-	move.b	0(%a2, %d0.w), %d6	| d6.w = enemy king sq (eks)
+-
+-	move.w	%d6, %d0
+-	sub.w	%d3, %d0		| eks - to
+-	lea	DELTA_ATK+128, %a0
+-	move.b	(%a0, %d0.w), %d1
+-	beq.s	.mm_gc_disc
+-	lea	PC_ATK_BIT, %a1
+-	and.b	(%a1, %d5.w), %d1
+-	beq.s	.mm_gc_disc
+-	| Direct attack matches moved piece: non-slider (P/N) is GUARANTEED check!
+-	and.b	#0x38, %d1		| ATK_B | ATK_R | ATK_Q
+-	beq.s	.mm_ret2
+-	| Direct slider ray walk from to (%d3) to eks (%d6):
+-	lea	DELTA_STEP+128, %a1
+-	move.b	(%a1, %d0.w), %d7
+-	ext.w	%d7			| step (to -> eks)
+-	move.w	%d3, %d0		| cur = to
++	moveq #0,%d0
++	move.b 436(%a5),%d0
++	lsl.w #4,%d0
++	moveq #0,%d6
++	move.b 0(%a2,%d0.w),%d6
++	move.w %d6,%d0
++	sub.w %d3,%d0
++	lea DELTA_ATK+128,%a0
++	move.b (%a0,%d0.w),%d1
++	beq.s .mm_gc_disc
++	lea PC_ATK_BIT,%a1
++	and.b (%a1,%d5.w),%d1
++	beq.s .mm_gc_disc
++	and.b #0x38,%d1
++	beq.w .mm_ret2
++	lea DELTA_STEP+128,%a1
++	move.b (%a1,%d0.w),%d7
++	ext.w %d7
++	move.w %d3,%d0
+ .mm_gc_ray:
+-	add.w	%d7, %d0
+-	cmp.w	%d6, %d0
+-	beq.s	.mm_ret2
+-	tst.b	(%a3, %d0.w)
+-	beq.s	.mm_gc_ray
+-
++	add.w %d7,%d0
++	cmp.w %d6,%d0
++	beq.w .mm_ret2
++	tst.b (%a3,%d0.w)
++	beq.s .mm_gc_ray
+ .mm_gc_disc:
+-	move.w	%d6, %d0
+-	sub.w	%d2, %d0		| eks - from
+-	move.b	(%a0, %d0.w), %d1
+-	and.b	#24, %d1		| ATK_B | ATK_R
+-	bne.s	.mm_gc_full
+-	move.w	%d4, %d1
+-	and.w	#0x8888, %d1
+-	cmp.w	#0x8008, %d1		| MF_EP?
+-	beq.s	.mm_gc_full
+-	cmp.w	#0x0800, %d1		| MF_CASTLE_K?
+-	beq.s	.mm_gc_full
+-	cmp.w	#0x0808, %d1		| MF_CASTLE_Q?
+-	beq.s	.mm_gc_full
+-	moveq	#1, %d0
+-	movem.l	(%sp)+, %d2-%d7/%a2-%a5
++	move.w %d6,%d0
++	sub.w %d2,%d0
++	move.b (%a0,%d0.w),%d1
++	and.b #24,%d1
++	bne.s .mm_gc_full
++	move.w %d4,%d1
++	and.w #2056,%d1
++	beq.s .p10_clear1
++	move.w %d4,%d1
++	and.w #0x8888,%d1
++	cmp.w #0x8008,%d1
++	beq.s .mm_gc_full
++	cmp.w #0x0800,%d1
++	beq.s .mm_gc_full
++	cmp.w #0x0808,%d1
++	beq.s .mm_gc_full
++.p10_clear1:
++	moveq #1,%d0
++	movem.l (%sp)+,%d2-%d7/%a2-%a5
+ 	rts
+-
+ .mm_gc_full:
+ 	move.b 436(%a5),%d1
+-	bsr.w .l1_scan
+-	addq.l	#1, %d0			| 0->1, 1->2
+-	movem.l	(%sp)+, %d2-%d7/%a2-%a5
+-	rts
+-
+-.mm_ret2:
+-	moveq	#2, %d0
+-	movem.l	(%sp)+, %d2-%d7/%a2-%a5
+-	rts
+-
+-	| ---- Out-of-line capture path ----
+-.mm_cap:
+-	move.l	%d5, -(%sp)		| save moving pc
+-	move.w	%d3, %d0		| csq = to
+-	move.b	%d4, %d1
+-	and.b	#0x88, %d1
+-	cmp.b	#0x08, %d1		| MF_EP?
+-	bne.s	.mm_cap_noep
+-	tst.b	436(%a5)
+-	bne.s	.mm_ep_b
+-	sub.w	#16, %d0
+-	bra.s	.mm_ep_set
+-.mm_ep_b:
+-	add.w	#16, %d0
+-.mm_ep_set:
+-	move.b	%d0, 3(%a4)
+-.mm_cap_noep:
+-	moveq	#0, %d5
+-	move.b	(%a3, %d0.w), %d5	| cap
+-	move.b	%d5, 2(%a4)		| u->captured = cap
+-	clr.b	(%a3, %d0.w)		| sq[csq] = 0
+-	clr.b	439(%a5)		| halfmove = 0
+-
+-	move.l	450(%a5), %d1
+-	beq.s	.mm_cap_noacc
+-	move.l	%d1, %a0
+-	move.b	%d5, ACC_CAPPC_OFF(%a0)
+-	move.b	%d0, ACC_CAPSQ_OFF(%a0)
+-.mm_cap_noacc:
+-
+-	| b->mat -= MAT_SKIP_PC[cap]
+-	move.w	%d5, %d1
+-	add.w	%d1, %d1
+-	lea	MAT_SKIP_PC, %a0
+-	move.w	(%a0, %d1.w), %d1
+-	sub.w	%d1, 448(%a5)
+-
+-	| ec = PCSQ_ROW[cap] + (csq << 3)
+-	move.w	%d5, %d1
+-	add.w	%d1, %d1
+-	add.w	%d1, %d1
+-	lea	PCSQ_ROW, %a0
+-	move.l	(%a0, %d1.w), %a0
+-	move.w	%d0, %d1
+-	lsl.w	#3, %d1
+-	adda.w	%d1, %a0		| ec
+-	move.l	(%a0)+, %d1		| ec->zob
+-	eor.l	%d1, %d6
+-	move.w	(%a0), %d1
+-	eor.w	%d1, %d7
+-
+-	| Remove cap from them's piece list using a2 = b + 256 (pidx at +52)
+-	moveq	#0, %d1
+-	move.b	436(%a5), %d1
+-	eor.b	#1, %d1			| them
+-	and.w	#7, %d5			| cpt
+-	move.b	52(%a2, %d0.w), %d0	| idx = pidx[csq]
+-	move.b	%d0, 4(%a4)		| u->cap_idx = idx
+-	and.w	#0xFF, %d0
+-
+-	cmp.b	#1, %d5
+-	beq.s	.mm_cap_pawn
+-
+-	lea	PHASE_WT, %a0
+-	move.b	(%a0, %d5.w), %d5
+-	sub.b	%d5, 446(%a5)
+-	subq.b	#1, 32(%a2, %d1.w)	| --npcount[them]
+-	moveq	#0, %d5
+-	move.b	32(%a2, %d1.w), %d5	| last
+-	cmp.w	%d0, %d5
+-	beq.s	.mm_cap_done
+-	lsl.w	#4, %d1
+-	lea	0(%a2, %d1.w), %a0	| nplist[them]
+-	moveq	#0, %d1
+-	move.b	(%a0, %d5.w), %d1
+-	move.b	%d1, (%a0, %d0.w)
+-	move.b	%d0, 52(%a2, %d1.w)
+-	bra.s	.mm_cap_done
+-
+-.mm_cap_pawn:
+-#ifdef C3
+-	| a0 = capture square + 4, including the displaced EP victim.
+-	move.l	450(%a5), %d5
+-	beq.s	.Lno_cap_key
+-	move.l	%d5, %a1
+-	move.w	66(%a0), %d5
+-	eor.w	%d5, ACC_SIZE-2(%a1)
+-.Lno_cap_key:
+-#endif
+-	subq.b	#1, 50(%a2, %d1.w)	| --pwcount[them]
+-	moveq	#0, %d5
+-	move.b	50(%a2, %d1.w), %d5	| last
+-	cmp.w	%d0, %d5
+-	beq.s	.mm_cap_done
+-	lsl.w	#3, %d1
+-	lea	34(%a2, %d1.w), %a0	| pwlist[them]
+-	moveq	#0, %d1
+-	move.b	(%a0, %d5.w), %d1
+-	move.b	%d1, (%a0, %d0.w)
+-	move.b	%d0, 52(%a2, %d1.w)
+-
+-.mm_cap_done:
+-	move.l	(%sp)+, %d5
+-	bra.w	.mm_nocap
+-
+-.mm_promo:
+-#ifdef C3
+-	| a0 = origin twin + 4; promotion removes only the original pawn.
+-	move.l	450(%a5), %d0
+-	beq.s	.Lno_promo_key
+-	move.w	2(%a0), %d1
+-	move.l	%d0, %a0
+-	eor.w	%d1, ACC_SIZE-2(%a0)
+-.Lno_promo_key:
+-#endif
+-	clr.b	439(%a5)
+-	move.l	%d6, 440(%a5)		| flush hash for C make_move_promo
+-	move.w	%d7, 444(%a5)
+-	move.l	%d2, -(%sp)		| d2 is caller-saved in Retro68 C ABI!
+-	moveq	#0, %d0
+-	move.w	%d3, %d0
+-	move.l	%d0, -(%sp)
+-	moveq	#0, %d0
+-	move.w	%d2, %d0
+-	move.l	%d0, -(%sp)
+-	moveq	#0, %d0
+-	move.b	436(%a5), %d0		| us
+-	move.l	%d0, -(%sp)
+-	moveq	#0, %d0
+-	move.w	%d4, %d0
+-	move.l	%d0, -(%sp)
+-	move.l	%a4, -(%sp)
+-	move.l	%a5, -(%sp)
+-	jsr	make_move_promo
+-	lea	24(%sp), %sp
+-	move.l	(%sp)+, %d2
+-	move.l	440(%a5), %d6		| reload hash
+-	move.w	444(%a5), %d7
+-	move.b	(%a3, %d3.w), %d5	| update d5 = promoted piece (for make_move_search!)
+-	move.l	450(%a5), %d0
+-	beq.w	.mm_post_place
+-	move.l	%d0, %a0
+-	move.b	%d5, ACC_MVPR_OFF(%a0)
+-	bra.w	.mm_post_place
+-
+-.mm_castle:
+-	move.l	%d6, 440(%a5)		| flush hash for C make_move_castle
+-	move.w	%d7, 444(%a5)
+-	move.l	%d2, -(%sp)
+-	moveq	#0, %d0
+-	move.w	%d4, %d0
+-	and.w	#0x8888, %d0
+-	move.l	%d0, -(%sp)
+-	moveq	#0, %d0
+-	move.w	%d2, %d0
+-	move.l	%d0, -(%sp)
+-	moveq	#0, %d0
+-	move.b	436(%a5), %d0		| us
+-	move.l	%d0, -(%sp)
+-	move.l	%a5, -(%sp)
+-	jsr	make_move_castle
+-	lea	16(%sp), %sp
+-	move.l	(%sp)+, %d2
+-	move.l	440(%a5), %d6		| reload hash
+-	move.w	444(%a5), %d7
+-	bra.w	.mm_post_place
+-.l1_scan:
++.p10_1_l1_scan:
+ 	tst.b %d1
+-	bne.s .l1_white
++	bne.s .p10_1_l1_white
+ 	moveq #9,%d0
+ 	cmp.b 17(%a3,%d6.w),%d0
+-	beq.s .l1_pawn
++	beq.s .p10_1_l1_pawn
+ 	cmp.b 15(%a3,%d6.w),%d0
+-	beq.s .l1_pawn
++	beq.s .p10_1_l1_pawn
+ 	moveq #0,%d7
+ 	move.b 33(%a2),%d7
+ 	lea 16(%a2),%a2
+-	bra.s .l1_np
+-.l1_pawn:
+-	moveq #1,%d0
++	bra.s .p10_1_l1_np
++.p10_1_l1_pawn:
++	moveq #2,%d0
++	movem.l (%sp)+,%d2-%d7/%a2-%a5
+ 	rts
+-.l1_white:
++.p10_1_l1_white:
+ 	moveq #1,%d0
+ 	cmp.b -17(%a3,%d6.w),%d0
+-	beq.s .l1_pawn
++	beq.s .p10_1_l1_pawn
+ 	cmp.b -15(%a3,%d6.w),%d0
+-	beq.s .l1_pawn
++	beq.s .p10_1_l1_pawn
+ 	moveq #0,%d7
+ 	move.b 32(%a2),%d7
+-.l1_np:
+-	move.l %d2,%a1
++.p10_1_l1_np:
+ 	moveq #0,%d2
+ 	moveq #0,%d0
+ 	lea DELTA_ATK+128,%a0
+ 	suba.w %d6,%a0
+ 	subq.w #1,%d7
+-	bmi.s .l1_miss
+-.l1_loop:
++	bmi.s .p10_1_l1_miss
++.p10_1_l1_loop:
+ 	move.b (%a2)+,%d0
+ 	move.b (%a0,%d0.w),%d1
+-	bne.s .l1_cand
+-.l1_next:
+-	dbra %d7,.l1_loop
+-.l1_miss:
+-	move.l %a1,%d2
+-	moveq #0,%d0
++	bne.s .p10_1_l1_cand
++.p10_1_l1_next:
++	dbra %d7,.p10_1_l1_loop
++.p10_1_l1_miss:
++	moveq #1,%d0
++	movem.l (%sp)+,%d2-%d7/%a2-%a5
+ 	rts
+-.l1_cand:
++.p10_1_l1_cand:
+ 	move.b (%a3,%d0.w),%d2
+-	and.b .l1_bits(%pc,%d2.w),%d1
+-	beq.s .l1_next
++	and.b .p10_1_l1_bits(%pc,%d2.w),%d1
++	beq.s .p10_1_l1_next
+ 	and.b #0x38,%d1
+-	beq.s .l1_hit
++	beq.s .p10_1_l1_hit
+ 	move.w %d6,%d1
+ 	sub.w %d0,%d1
+ 	lea DELTA_STEP+128,%a0
+ 	move.b (%a0,%d1.w),%d1
+ 	ext.w %d1
+-.l1_ray:
++.p10_1_l1_ray:
+ 	add.w %d1,%d0
+ 	cmp.w %d6,%d0
+-	beq.s .l1_hit
++	beq.s .p10_1_l1_hit
+ 	tst.b (%a3,%d0.w)
+-	beq.s .l1_ray
++	beq.s .p10_1_l1_ray
+ 	lea DELTA_ATK+128,%a0
+ 	suba.w %d6,%a0
+-	dbra %d7,.l1_loop
+-	bra.s .l1_miss
+-.l1_hit:
+-	move.l %a1,%d2
+-	moveq #1,%d0
++	dbra %d7,.p10_1_l1_loop
++	bra.s .p10_1_l1_miss
++.p10_1_l1_hit:
++	moveq #2,%d0
++	movem.l (%sp)+,%d2-%d7/%a2-%a5
+ 	rts
+-.l1_bits:
++.p10_1_l1_bits:
+ 	.byte 0,1,4,8,16,32,64,0,0,2,4,8,16,32,64,0
++.mm_ret2:
++	moveq #2,%d0
++	movem.l (%sp)+,%d2-%d7/%a2-%a5
++	rts
++.mm_cap:
++	move.l %d5,-(%sp)
++	move.w %d3,%d0
++	move.b %d4,%d1
++	and.b #0x88,%d1
++	cmp.b #0x08,%d1
++	bne.s .mm_cap_noep
++	tst.b 436(%a5)
++	bne.s .mm_ep_b
++	sub.w #16,%d0
++	bra.s .mm_ep_set
++.mm_ep_b:
++	add.w #16,%d0
++.mm_ep_set:
++	move.b %d0,3(%a4)
++.mm_cap_noep:
++	moveq #0,%d5
++	move.b (%a3,%d0.w),%d5
++	move.b %d5,2(%a4)
++	clr.b (%a3,%d0.w)
++	clr.b 439(%a5)
++	move.l 450(%a5),%d1
++	beq.s .mm_cap_noacc
++	move.l %d1,%a0
++	move.b %d5,ACC_CAPPC_OFF(%a0)
++	move.b %d0,ACC_CAPSQ_OFF(%a0)
++.mm_cap_noacc:
++	move.w %d5,%d1
++	add.w %d1,%d1
++	lea MAT_SKIP_PC,%a0
++	move.w (%a0,%d1.w),%d1
++	sub.w %d1,448(%a5)
++	move.w %d5,%d1
++	add.w %d1,%d1
++	add.w %d1,%d1
++	lea PCSQ_ROW,%a0
++	move.l (%a0,%d1.w),%a0
++	move.w %d0,%d1
++	lsl.w #3,%d1
++	adda.w %d1,%a0
++	move.l (%a0)+,%d1
++	eor.l %d1,%d6
++	move.w (%a0),%d1
++	eor.w %d1,%d7
++	moveq #0,%d1
++	move.b 436(%a5),%d1
++	eor.b #1,%d1
++	and.w #7,%d5
++	move.b 52(%a2,%d0.w),%d0
++	move.b %d0,4(%a4)
++	and.w #0xFF,%d0
++	cmp.b #1,%d5
++	beq.s .mm_cap_pawn
++	lea PHASE_WT,%a0
++	move.b (%a0,%d5.w),%d5
++	sub.b %d5,446(%a5)
++	subq.b #1,32(%a2,%d1.w)
++	moveq #0,%d5
++	move.b 32(%a2,%d1.w),%d5
++	cmp.w %d0,%d5
++	beq.s .mm_cap_done
++	lsl.w #4,%d1
++	lea 0(%a2,%d1.w),%a0
++	moveq #0,%d1
++	move.b (%a0,%d5.w),%d1
++	move.b %d1,(%a0,%d0.w)
++	move.b %d0,52(%a2,%d1.w)
++	bra.s .mm_cap_done
++.mm_cap_pawn:
++#ifdef C3
++	move.l 450(%a5),%d5
++	beq.s .Lno_cap_key
++	move.l %d5,%a1
++	move.w 66(%a0),%d5
++	eor.w %d5,ACC_SIZE-2(%a1)
++.Lno_cap_key:
++#endif
++	subq.b #1,50(%a2,%d1.w)
++	moveq #0,%d5
++	move.b 50(%a2,%d1.w),%d5
++	cmp.w %d0,%d5
++	beq.s .mm_cap_done
++	lsl.w #3,%d1
++	lea 34(%a2,%d1.w),%a0
++	moveq #0,%d1
++	move.b (%a0,%d5.w),%d1
++	move.b %d1,(%a0,%d0.w)
++	move.b %d0,52(%a2,%d1.w)
++.mm_cap_done:
++	move.l (%sp)+,%d5
++	bra.w .mm_nocap
++.mm_promo:
++#ifdef C3
++	move.l 450(%a5),%d0
++	beq.s .Lno_promo_key
++	move.w 2(%a0),%d1
++	move.l %d0,%a0
++	eor.w %d1,ACC_SIZE-2(%a0)
++.Lno_promo_key:
++#endif
++	clr.b 439(%a5)
++	move.l %d6,440(%a5)
++	move.w %d7,444(%a5)
++	move.l %d2,-(%sp)
++	moveq #0,%d0
++	move.w %d3,%d0
++	move.l %d0,-(%sp)
++	moveq #0,%d0
++	move.w %d2,%d0
++	move.l %d0,-(%sp)
++	moveq #0,%d0
++	move.b 436(%a5),%d0
++	move.l %d0,-(%sp)
++	moveq #0,%d0
++	move.w %d4,%d0
++	move.l %d0,-(%sp)
++	move.l %a4,-(%sp)
++	move.l %a5,-(%sp)
++	jsr make_move_promo
++	lea 24(%sp),%sp
++	move.l (%sp)+,%d2
++	move.l 440(%a5),%d6
++	move.w 444(%a5),%d7
++	move.b (%a3,%d3.w),%d5
++	move.l 450(%a5),%d0
++	beq.w .mm_post_place
++	move.l %d0,%a0
++	move.b %d5,ACC_MVPR_OFF(%a0)
++	bra.w .mm_post_place
++.mm_castle:
++	move.l %d6,440(%a5)
++	move.w %d7,444(%a5)
++	move.l %d2,-(%sp)
++	moveq #0,%d0
++	move.w %d4,%d0
++	and.w #0x8888,%d0
++	move.l %d0,-(%sp)
++	moveq #0,%d0
++	move.w %d2,%d0
++	move.l %d0,-(%sp)
++	moveq #0,%d0
++	move.b 436(%a5),%d0
++	move.l %d0,-(%sp)
++	move.l %a5,-(%sp)
++	jsr make_move_castle
++	lea 16(%sp),%sp
++	move.l (%sp)+,%d2
++	move.l 440(%a5),%d6
++	move.w 444(%a5),%d7
++	bra.w .mm_post_place
+ 	.size	make_move_fast, .-make_move_fast
+ 
+ | Caller cleans up the full AB block in either case. Big endian:

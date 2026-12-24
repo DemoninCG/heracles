@@ -1,0 +1,20 @@
+{
+  "W112_s2-loop-pair-decision.json": "eea891bcb2f433c0275e1be58219bbd6defb3f7fde698fa2e46ae61de4bb9a26",
+  "W112_s2-loop-pair-panel.json": "c3adb9fc02e877ac404de7b3f3502fd3b38566025912d1e79d3a68fad3574cc8",
+  "W112_s2-loop-pair.json": "f8631ec5928c4a47182bd9799f6b769f45635dd24cc3c6d1ac9cddb8f92f7ed7",
+  "W112_s2-loop-pair.patch": "0d24a7d604c83309de29765451f8c6856487b5727a0d7eb4526b70ba221e137f",
+  "W112_s2-loop-trio-decision.json": "655398f3c7c3fb0088a4baadf660c6a6874c50cfde5be8719ceeb5cde0f03b9f",
+  "W112_s2-loop-trio-panel.json": "018d1f4d3e0c22adaa8969f92585131c76996a2d2d0c888f9359345728a9d4d6",
+  "W112_s2-loop-trio.json": "9f5596e8078d2463d689ed691906b8777ed46d766164d88d66dca6d2b503d793",
+  "W112_s2-loop-trio.patch": "eddce7e5ad773452fcf3edb3576d087de83dbda4e11eb622d15fbcdf649afcb5",
+  "W64_s2-unroll-pair-decision.json": "a63523df75c2dff404eecc4de6a4c5e60267d40f4e0dfc6601c2f2a01ddb8cd9",
+  "W64_s2-unroll-pair-panel.json": "b64486163b9fe936b82f5a253d2698c3d6589835c5963081546014a5ea462675",
+  "W64_s2-unroll-pair.json": "ca3f304d1828cd096b110d55c4cba2c9d705416fb86c01bf88ae6f9bc4482a21",
+  "W64_s2-unroll-pair.patch": "a78cfdb8c74a0148bd22ec910227524976f0e1db6b104f632693cad4c310f7dc",
+  "W64_s2-unroll-trio-decision.json": "a6ee01cf9cf4bfd4e77c661f5818e69af39683bfdc6f63baaad7665ebaac30b1",
+  "W64_s2-unroll-trio-panel.json": "4f61733ebed6fb123d292ef61dbe4720e21a41cd788b71ec0c2e531a7b72ac2c",
+  "W64_s2-unroll-trio.json": "b96558710958d98e748a4682cfad44201c04ef0a18e3c0fd49501cbf24bb4c09",
+  "W64_s2-unroll-trio.patch": "ae5c047e27a58744d4cfed131eb0dc11cb3fdfca9d31940f0badb953a8c493e6",
+  "inputs.json": "8f592780d5ba668ab0b3bed267efdacf821fec0d6f9a696448de3f86bacbbe19",
+  "selection.json": "4f2161a6953de8166053393592c2d1b5ef38c97ad490092e69b78480b30bb830"
+}

@@ -1,0 +1,2777 @@
+{
+  "alloc": {
+    "check": {
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-alloc-test",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "ee659f14a1c821ce84c7674d568ed998ff7a72a9cd7eb1628d2e71d6a4ffb834",
+        "disk": "e5ad45d48fb7e026df2350c7661d1423aed5e9e6c4c0469fa90392a532a1fbaf",
+        "free": 10752,
+        "bytes": 146201,
+        "patch": "a373963bd60bbe430a0f44cc1f788fedb97b6f2aeda02bb1e1bbabfabe26c8be",
+        "uci": "99c7aa8aa929af242329ab84b2564abc5c1873530a89e7ad345ba7fc69f7c23b"
+      },
+      "signatures": {
+        "is_square_attacked": {
+          "size": 200,
+          "refs": [
+            [
+              82,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              90,
+              "PC_ATK_BIT"
+            ],
+            [
+              150,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              176,
+              "PC_ATK_BIT"
+            ]
+          ],
+          "code": "8f82b8b5456057aa83c0bd3c99004d30b93690aedf96b32120da4a3abf5eafd2"
+        },
+        "unmake_move": {
+          "size": 442,
+          "refs": [],
+          "code": "8fe2de55024834181e236725515222fb4280f8b562cb93e2cbe73a505b1d8a02"
+        },
+        "make_move_search": {
+          "size": 8,
+          "refs": [],
+          "code": "82c99c47b257f9629fabf52c55148f2e538a4d755a126b94644bda3c94e6f68b"
+        },
+        "make_move_fast": {
+          "size": 1426,
+          "refs": [
+            [
+              190,
+              "ZOB_EP_HI"
+            ],
+            [
+              204,
+              "ZOB_EP"
+            ],
+            [
+              232,
+              "PCSQ_ROW"
+            ],
+            [
+              416,
+              "ZOB_EP_HI"
+            ],
+            [
+              430,
+              "ZOB_EP"
+            ],
+            [
+              450,
+              "CASTLE_MASK"
+            ],
+            [
+              480,
+              "ZOB_CASTLE_HI"
+            ],
+            [
+              502,
+              "ZOB_CASTLE"
+            ],
+            [
+              624,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              656,
+              "unmake_move"
+            ],
+            [
+              706,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              718,
+              "PC_ATK_BIT"
+            ],
+            [
+              736,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              912,
+              "MAT_SKIP_PC"
+            ],
+            [
+              932,
+              "PCSQ_ROW"
+            ],
+            [
+              988,
+              "PHASE_WT"
+            ],
+            [
+              1154,
+              "make_move_promo"
+            ],
+            [
+              1232,
+              "make_move_castle"
+            ],
+            [
+              1314,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1322,
+              "PC_ATK_BIT"
+            ],
+            [
+              1380,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1406,
+              "PC_ATK_BIT"
+            ]
+          ],
+          "code": "ba56a0ab7917843a5237e4215f00d21d0945a230dbde6372f5c7d7af25e7e9d8"
+        }
+      },
+      "tests": [
+        [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          2,
+          460,
+          130
+        ],
+        [
+          "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          2,
+          2188,
+          183
+        ],
+        [
+          "r2k3r/ppp1pppp/8/8/8/8/PPP1PPPP/R3K2R b - - 0 1",
+          2,
+          550,
+          134
+        ],
+        [
+          "r3k2r/1P6/8/3pP3/8/8/6p1/R2K3R w - d6 0 1",
+          2,
+          1074,
+          223
+        ],
+        [
+          "4k3/8/8/r4pPK/8/8/8/8 w - f6 0 1",
+          2,
+          86,
+          151
+        ],
+        [
+          "k7/2N5/8/5pP1/8/8/8/7K w - f6 0 1",
+          1,
+          33,
+          22
+        ],
+        [
+          "7k/8/5N2/8/8/8/8/K6R w - - 0 1",
+          1,
+          72,
+          6
+        ],
+        [
+          "4k3/8/8/8/4N3/8/8/4R2K w - - 0 1",
+          2,
+          152,
+          199
+        ],
+        [
+          "4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1",
+          2,
+          185,
+          199
+        ],
+        [
+          "8/8/8/8/8/4k3/8/4K3 w - - 0 1",
+          2,
+          31,
+          131
+        ],
+        [
+          "4k3/8/8/8/1b6/8/4r3/4K3 w - - 0 1",
+          2,
+          83,
+          199
+        ],
+        [
+          "3k4/8/8/8/8/8/1p6/R3K3 b - - 0 1",
+          2,
+          186,
+          207
+        ]
+      ],
+      "source": "ab37fd6e4210e921776f5bbdc4ef0aed6c7dc0f37be381b067ab1b434851b994"
+    },
+    "panel": {
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-alloc",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "7940e2034ea6baaaaeb4dce8b0e6db1f50938da3fec54c298e5aa2eb7aff03b3",
+        "disk": "690592fd1e1b9ea66fe8364ba765f97891a372ec61cd629f8621a9083fc063ec",
+        "free": 512,
+        "bytes": 156671,
+        "patch": "8f6f529482ce65c35cb0a23a0184cde2966e27e153652e7591ced08118612fc8",
+        "uci": "7be82ab07172e58c14294a1c664e0db773286c24c4e8fee536b20e03a7399145"
+      },
+      "inputs": {
+        "ordinary": [
+          102400,
+          "e3221eef6fa245eb9802b7485a2afed079563812883503ca50037ed51658e336"
+        ],
+        "late": [
+          102400,
+          "869e5fb196381bb3bde842f15130f30382678a9e8a32f3f1a71b30a4959488aa"
+        ],
+        "second": [
+          65536,
+          "fffe4c065f25341bcfea519170785a9867f4138048662a35c0ca0f05a0a797a8"
+        ]
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "2e2774c65f0b6a6d97425b6161ca81af2c14a8b83db8225b3f3210ad0595a271",
+          "ticks": 51512,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "e2812483083e6a0f247e53d1c91d5951a3146cbc88fc0392dea98bb3df0e9aad",
+          "ticks": 75567,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "bedd4329ce1902f4acefeb8302250500460010347c202c8a14c41f9a45b50f03",
+          "ticks": 54483,
+          "nodes": 393216
+        }
+      },
+      "host": "1395db98e7fa8673306ad02307ad72a5d71a421e34868ade524b6fcf5f9bb319",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "s3": "6a0c7d9e8fb647e82f3ac72d27248314bdc13834a645a34a9b3fab8631824afb",
+      "gcc": "14.2.1",
+      "retro68": "sha256:4209fcd19d391ea8b5323f8e74453ec4e12f8e1c1b496070e77b009c43e70096",
+      "p1": "115c56f1d961314dd5028bb62d131b70708974a8a19235a69fb4d8e87fd0c8b0",
+      "ticks": 181562
+    },
+    "saved": 2153,
+    "advances": true,
+    "seconds": {
+      "build": 42.79811955499463,
+      "diagnostic": 66.59512410103343,
+      "screen": 31.40304537100019
+    },
+    "regression": {
+      "7k/8/8/8/8/8/8/K6R w - - 0 1": 100663344,
+      "7k/8/8/8/8/8/2n5/K6R w - - 0 1": 1191182384,
+      "7k/8/8/8/8/8/n7/K6R w - - 0 1": 100663344,
+      "4r1k1/8/8/8/8/4R3/8/4K3 w - - 0 1": 117440566,
+      "7k/8/8/8/8/8/1n6/K6R w - - 0 1": 100663344,
+      "7k/8/8/8/8/8/8/K2r3R w - - 0 1": 1191182378,
+      "4k3/8/8/2n5/8/4p3/4r3/4K3 w - - 0 1": 1124073487,
+      "r3k3/8/1b6/8/3P4/8/8/6K1 b - - 0 1": 100663359,
+      "4k1n1/8/5N2/8/8/8/8/r3K3 w - - 0 1": 1191182375,
+      "4r3/8/8/8/8/8/k3R3/4K3 w - - 0 1": 50331699,
+      "2r1k3/1P6/8/8/8/8/r7/K7 w - - 0 1": 1258291233,
+      "4k3/8/8/8/3K3r/8/6n1/3r4 w - - 0 1": 1124073496
+    },
+    "abi": {
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-alloc-abi",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "0301902cd18b0ac34f6413e81cf972732815da208e71ca61175da49bc6e7d874",
+        "disk": "7f40a6fb849bfb95707182b1a430575d21b8eb7d4c178a7c7adf9cf4d3a6624b",
+        "free": 10240,
+        "bytes": 146570,
+        "patch": "edbdaa0fc30e5ac33fa1e7e1cb061ff40da6b5013783385b3a04fbc9c7c5288e",
+        "uci": "99c7aa8aa929af242329ab84b2564abc5c1873530a89e7ad345ba7fc69f7c23b"
+      },
+      "signatures": {
+        "is_square_attacked": {
+          "size": 200,
+          "refs": [
+            [
+              82,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              90,
+              "PC_ATK_BIT"
+            ],
+            [
+              150,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              176,
+              "PC_ATK_BIT"
+            ]
+          ],
+          "code": "8f82b8b5456057aa83c0bd3c99004d30b93690aedf96b32120da4a3abf5eafd2"
+        },
+        "unmake_move": {
+          "size": 442,
+          "refs": [],
+          "code": "8fe2de55024834181e236725515222fb4280f8b562cb93e2cbe73a505b1d8a02"
+        },
+        "make_move_search": {
+          "size": 8,
+          "refs": [],
+          "code": "82c99c47b257f9629fabf52c55148f2e538a4d755a126b94644bda3c94e6f68b"
+        },
+        "make_move_fast": {
+          "size": 1426,
+          "refs": [
+            [
+              190,
+              "ZOB_EP_HI"
+            ],
+            [
+              204,
+              "ZOB_EP"
+            ],
+            [
+              232,
+              "PCSQ_ROW"
+            ],
+            [
+              416,
+              "ZOB_EP_HI"
+            ],
+            [
+              430,
+              "ZOB_EP"
+            ],
+            [
+              450,
+              "CASTLE_MASK"
+            ],
+            [
+              480,
+              "ZOB_CASTLE_HI"
+            ],
+            [
+              502,
+              "ZOB_CASTLE"
+            ],
+            [
+              624,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              656,
+              "unmake_move"
+            ],
+            [
+              706,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              718,
+              "PC_ATK_BIT"
+            ],
+            [
+              736,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              912,
+              "MAT_SKIP_PC"
+            ],
+            [
+              932,
+              "PCSQ_ROW"
+            ],
+            [
+              988,
+              "PHASE_WT"
+            ],
+            [
+              1154,
+              "make_move_promo"
+            ],
+            [
+              1232,
+              "make_move_castle"
+            ],
+            [
+              1314,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1322,
+              "PC_ATK_BIT"
+            ],
+            [
+              1380,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1406,
+              "PC_ATK_BIT"
+            ]
+          ],
+          "code": "ba56a0ab7917843a5237e4215f00d21d0945a230dbde6372f5c7d7af25e7e9d8"
+        }
+      },
+      "tests": [
+        [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          2,
+          860,
+          130
+        ],
+        [
+          "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          2,
+          4232,
+          183
+        ],
+        [
+          "r2k3r/ppp1pppp/8/8/8/8/PPP1PPPP/R3K2R b - - 0 1",
+          2,
+          1034,
+          134
+        ],
+        [
+          "r3k2r/1P6/8/3pP3/8/8/6p1/R2K3R w - d6 0 1",
+          2,
+          2046,
+          223
+        ],
+        [
+          "4k3/8/8/r4pPK/8/8/8/8 w - f6 0 1",
+          2,
+          154,
+          151
+        ],
+        [
+          "k7/2N5/8/5pP1/8/8/8/7K w - f6 0 1",
+          1,
+          33,
+          22
+        ],
+        [
+          "7k/8/5N2/8/8/8/8/K6R w - - 0 1",
+          1,
+          72,
+          6
+        ],
+        [
+          "4k3/8/8/8/4N3/8/8/4R2K w - - 0 1",
+          2,
+          247,
+          199
+        ],
+        [
+          "4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1",
+          2,
+          319,
+          199
+        ],
+        [
+          "8/8/8/8/8/4k3/8/4K3 w - - 0 1",
+          2,
+          47,
+          131
+        ],
+        [
+          "4k3/8/8/8/1b6/8/4r3/4K3 w - - 0 1",
+          2,
+          151,
+          199
+        ],
+        [
+          "3k4/8/8/8/8/8/1p6/R3K3 b - - 0 1",
+          2,
+          333,
+          207
+        ]
+      ],
+      "source": "ab37fd6e4210e921776f5bbdc4ef0aed6c7dc0f37be381b067ab1b434851b994",
+      "wrapper": "891e3f9872b373e77fc83afa29f4534161511c7cfec5c569ce05194ad22e5caa",
+      "extras": {
+        "7k/8/8/8/8/8/8/K6R w - - 0 1": 100663344,
+        "7k/8/8/8/8/8/2n5/K6R w - - 0 1": 1191182384,
+        "7k/8/8/8/8/8/n7/K6R w - - 0 1": 100663344,
+        "4r1k1/8/8/8/8/4R3/8/4K3 w - - 0 1": 117440566,
+        "7k/8/8/8/8/8/1n6/K6R w - - 0 1": 100663344,
+        "7k/8/8/8/8/8/8/K2r3R w - - 0 1": 1191182378,
+        "4k3/8/8/2n5/8/4p3/4r3/4K3 w - - 0 1": 1124073487,
+        "r3k3/8/1b6/8/3P4/8/8/6K1 b - - 0 1": 100663359,
+        "4k1n1/8/5N2/8/8/8/8/r3K3 w - - 0 1": 1191182375,
+        "4r3/8/8/8/8/8/k3R3/4K3 w - - 0 1": 50331699,
+        "2r1k3/1P6/8/8/8/8/r7/K7 w - - 0 1": 1258291233,
+        "4k3/8/8/8/3K3r/8/6n1/3r4 w - - 0 1": 1124073496
+      },
+      "pairs": 10041
+    },
+    "cascade": {
+      "fen": "7k/8/5n2/8/8/8/2P5/K6R w - - 0 1",
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-alloc-cascade",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "e92f6c9a5c916106cea1e2b3f71dabd6941e9765cda8d77afd036d1c97f7a638",
+        "disk": "36f57ecbba3c41a1acf5b3b58b050dd24b8250f3e9587b5858a967c96b800775",
+        "free": 12288,
+        "bytes": 144709,
+        "patch": "6cb0a10c7b3233aa03fc0944e5523f4d5ba9a9f4f5f8c43bb57cdec55663096b",
+        "uci": "99c7aa8aa929af242329ab84b2564abc5c1873530a89e7ad345ba7fc69f7c23b"
+      },
+      "rows": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "repair": {
+    "check": {
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-repair-test",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "51f625b1f88604ced239fa1aec83cf6c267e4f1ef3ea467c0ddfe0ace5202f70",
+        "disk": "3fb9a78d260f4e0438dd3ffc04c8d242bac0779862c022e5fd3ca002d9a9113e",
+        "free": 10752,
+        "bytes": 146200,
+        "patch": "31bf8461c50c52edbdba282f3530a1673d7d3f0de51cfdad884c3b708404d1b1",
+        "uci": "99c7aa8aa929af242329ab84b2564abc5c1873530a89e7ad345ba7fc69f7c23b"
+      },
+      "signatures": {
+        "is_square_attacked": {
+          "size": 200,
+          "refs": [
+            [
+              82,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              90,
+              "PC_ATK_BIT"
+            ],
+            [
+              150,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              176,
+              "PC_ATK_BIT"
+            ]
+          ],
+          "code": "8f82b8b5456057aa83c0bd3c99004d30b93690aedf96b32120da4a3abf5eafd2"
+        },
+        "unmake_move": {
+          "size": 442,
+          "refs": [],
+          "code": "8fe2de55024834181e236725515222fb4280f8b562cb93e2cbe73a505b1d8a02"
+        },
+        "make_move_search": {
+          "size": 8,
+          "refs": [],
+          "code": "82c99c47b257f9629fabf52c55148f2e538a4d755a126b94644bda3c94e6f68b"
+        },
+        "make_move_fast": {
+          "size": 1412,
+          "refs": [
+            [
+              190,
+              "ZOB_EP_HI"
+            ],
+            [
+              204,
+              "ZOB_EP"
+            ],
+            [
+              232,
+              "PCSQ_ROW"
+            ],
+            [
+              416,
+              "ZOB_EP_HI"
+            ],
+            [
+              430,
+              "ZOB_EP"
+            ],
+            [
+              450,
+              "CASTLE_MASK"
+            ],
+            [
+              480,
+              "ZOB_CASTLE_HI"
+            ],
+            [
+              502,
+              "ZOB_CASTLE"
+            ],
+            [
+              624,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              650,
+              "unmake_move"
+            ],
+            [
+              700,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              712,
+              "PC_ATK_BIT"
+            ],
+            [
+              730,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              900,
+              "MAT_SKIP_PC"
+            ],
+            [
+              920,
+              "PCSQ_ROW"
+            ],
+            [
+              976,
+              "PHASE_WT"
+            ],
+            [
+              1142,
+              "make_move_promo"
+            ],
+            [
+              1220,
+              "make_move_castle"
+            ],
+            [
+              1304,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1354,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1378,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ]
+          ],
+          "code": "47b5ed98a4991aa77b93c3c759fee568c6049259f4d6660f4063ea59cb4d4094"
+        }
+      },
+      "tests": [
+        [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          2,
+          460,
+          130
+        ],
+        [
+          "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          2,
+          2188,
+          183
+        ],
+        [
+          "r2k3r/ppp1pppp/8/8/8/8/PPP1PPPP/R3K2R b - - 0 1",
+          2,
+          550,
+          134
+        ],
+        [
+          "r3k2r/1P6/8/3pP3/8/8/6p1/R2K3R w - d6 0 1",
+          2,
+          1074,
+          223
+        ],
+        [
+          "4k3/8/8/r4pPK/8/8/8/8 w - f6 0 1",
+          2,
+          86,
+          151
+        ],
+        [
+          "k7/2N5/8/5pP1/8/8/8/7K w - f6 0 1",
+          1,
+          33,
+          22
+        ],
+        [
+          "7k/8/5N2/8/8/8/8/K6R w - - 0 1",
+          1,
+          72,
+          6
+        ],
+        [
+          "4k3/8/8/8/4N3/8/8/4R2K w - - 0 1",
+          2,
+          152,
+          199
+        ],
+        [
+          "4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1",
+          2,
+          185,
+          199
+        ],
+        [
+          "8/8/8/8/8/4k3/8/4K3 w - - 0 1",
+          2,
+          31,
+          131
+        ],
+        [
+          "4k3/8/8/8/1b6/8/4r3/4K3 w - - 0 1",
+          2,
+          83,
+          199
+        ],
+        [
+          "3k4/8/8/8/8/8/1p6/R3K3 b - - 0 1",
+          2,
+          186,
+          207
+        ]
+      ],
+      "source": "ab37fd6e4210e921776f5bbdc4ef0aed6c7dc0f37be381b067ab1b434851b994"
+    },
+    "panel": {
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-repair",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "f4b9160fb1a54b0204550f64932e5eb9e36ef8f5d52f29360adaaba1d08b1ea1",
+        "disk": "a9ada13d9457d80eb74c20a46da0ff48d934f5fcc809114a64b6b8ddc664c2d1",
+        "free": 512,
+        "bytes": 156638,
+        "patch": "34e31ec2166e86e4653d9caaecccdf625c4334f540797d31c4630376f58fb9df",
+        "uci": "7be82ab07172e58c14294a1c664e0db773286c24c4e8fee536b20e03a7399145"
+      },
+      "inputs": {
+        "ordinary": [
+          102400,
+          "e3221eef6fa245eb9802b7485a2afed079563812883503ca50037ed51658e336"
+        ],
+        "late": [
+          102400,
+          "869e5fb196381bb3bde842f15130f30382678a9e8a32f3f1a71b30a4959488aa"
+        ],
+        "second": [
+          65536,
+          "fffe4c065f25341bcfea519170785a9867f4138048662a35c0ca0f05a0a797a8"
+        ]
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "2e2774c65f0b6a6d97425b6161ca81af2c14a8b83db8225b3f3210ad0595a271",
+          "ticks": 51284,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "e2812483083e6a0f247e53d1c91d5951a3146cbc88fc0392dea98bb3df0e9aad",
+          "ticks": 75278,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "bedd4329ce1902f4acefeb8302250500460010347c202c8a14c41f9a45b50f03",
+          "ticks": 54311,
+          "nodes": 393216
+        }
+      },
+      "host": "1395db98e7fa8673306ad02307ad72a5d71a421e34868ade524b6fcf5f9bb319",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "s3": "6a0c7d9e8fb647e82f3ac72d27248314bdc13834a645a34a9b3fab8631824afb",
+      "gcc": "14.2.1",
+      "retro68": "sha256:4209fcd19d391ea8b5323f8e74453ec4e12f8e1c1b496070e77b009c43e70096",
+      "p1": "115c56f1d961314dd5028bb62d131b70708974a8a19235a69fb4d8e87fd0c8b0",
+      "ticks": 180873
+    },
+    "saved": 2842,
+    "advances": true,
+    "seconds": {
+      "build": 70.61323439300759,
+      "diagnostic": 108.19309102097759,
+      "screen": 45.614096551027615
+    },
+    "regression": {
+      "7k/8/8/8/8/8/8/K6R w - - 0 1": 100663344,
+      "7k/8/8/8/8/8/2n5/K6R w - - 0 1": 1191182384,
+      "7k/8/8/8/8/8/n7/K6R w - - 0 1": 100663344,
+      "4r1k1/8/8/8/8/4R3/8/4K3 w - - 0 1": 117440566,
+      "7k/8/8/8/8/8/1n6/K6R w - - 0 1": 100663344,
+      "7k/8/8/8/8/8/8/K2r3R w - - 0 1": 1191182378,
+      "4k3/8/8/2n5/8/4p3/4r3/4K3 w - - 0 1": 1124073487,
+      "r3k3/8/1b6/8/3P4/8/8/6K1 b - - 0 1": 100663359,
+      "4k1n1/8/5N2/8/8/8/8/r3K3 w - - 0 1": 1191182375,
+      "4r3/8/8/8/8/8/k3R3/4K3 w - - 0 1": 50331699,
+      "2r1k3/1P6/8/8/8/8/r7/K7 w - - 0 1": 1258291233,
+      "4k3/8/8/8/3K3r/8/6n1/3r4 w - - 0 1": 1124073496
+    },
+    "abi": {
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-repair-abi",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "dc322629b81b5c0146ef40b9b54a9d6ab3cc2ac9b9e6230cd80408c7af5aca58",
+        "disk": "267b34bb06d93d82da1c25b258b05990034419c0e5fa43fe7a317197a40f6101",
+        "free": 10240,
+        "bytes": 146537,
+        "patch": "51ae6c35229bedb77b62351d649bc3638a6370afc1a27b3bae7034cdd054e756",
+        "uci": "99c7aa8aa929af242329ab84b2564abc5c1873530a89e7ad345ba7fc69f7c23b"
+      },
+      "signatures": {
+        "is_square_attacked": {
+          "size": 200,
+          "refs": [
+            [
+              82,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              90,
+              "PC_ATK_BIT"
+            ],
+            [
+              150,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              176,
+              "PC_ATK_BIT"
+            ]
+          ],
+          "code": "8f82b8b5456057aa83c0bd3c99004d30b93690aedf96b32120da4a3abf5eafd2"
+        },
+        "unmake_move": {
+          "size": 442,
+          "refs": [],
+          "code": "8fe2de55024834181e236725515222fb4280f8b562cb93e2cbe73a505b1d8a02"
+        },
+        "make_move_search": {
+          "size": 8,
+          "refs": [],
+          "code": "82c99c47b257f9629fabf52c55148f2e538a4d755a126b94644bda3c94e6f68b"
+        },
+        "make_move_fast": {
+          "size": 1412,
+          "refs": [
+            [
+              190,
+              "ZOB_EP_HI"
+            ],
+            [
+              204,
+              "ZOB_EP"
+            ],
+            [
+              232,
+              "PCSQ_ROW"
+            ],
+            [
+              416,
+              "ZOB_EP_HI"
+            ],
+            [
+              430,
+              "ZOB_EP"
+            ],
+            [
+              450,
+              "CASTLE_MASK"
+            ],
+            [
+              480,
+              "ZOB_CASTLE_HI"
+            ],
+            [
+              502,
+              "ZOB_CASTLE"
+            ],
+            [
+              624,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              650,
+              "unmake_move"
+            ],
+            [
+              700,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              712,
+              "PC_ATK_BIT"
+            ],
+            [
+              730,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              900,
+              "MAT_SKIP_PC"
+            ],
+            [
+              920,
+              "PCSQ_ROW"
+            ],
+            [
+              976,
+              "PHASE_WT"
+            ],
+            [
+              1142,
+              "make_move_promo"
+            ],
+            [
+              1220,
+              "make_move_castle"
+            ],
+            [
+              1304,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1354,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1378,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ]
+          ],
+          "code": "47b5ed98a4991aa77b93c3c759fee568c6049259f4d6660f4063ea59cb4d4094"
+        }
+      },
+      "tests": [
+        [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          2,
+          860,
+          130
+        ],
+        [
+          "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          2,
+          4232,
+          183
+        ],
+        [
+          "r2k3r/ppp1pppp/8/8/8/8/PPP1PPPP/R3K2R b - - 0 1",
+          2,
+          1034,
+          134
+        ],
+        [
+          "r3k2r/1P6/8/3pP3/8/8/6p1/R2K3R w - d6 0 1",
+          2,
+          2046,
+          223
+        ],
+        [
+          "4k3/8/8/r4pPK/8/8/8/8 w - f6 0 1",
+          2,
+          154,
+          151
+        ],
+        [
+          "k7/2N5/8/5pP1/8/8/8/7K w - f6 0 1",
+          1,
+          33,
+          22
+        ],
+        [
+          "7k/8/5N2/8/8/8/8/K6R w - - 0 1",
+          1,
+          72,
+          6
+        ],
+        [
+          "4k3/8/8/8/4N3/8/8/4R2K w - - 0 1",
+          2,
+          247,
+          199
+        ],
+        [
+          "4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1",
+          2,
+          319,
+          199
+        ],
+        [
+          "8/8/8/8/8/4k3/8/4K3 w - - 0 1",
+          2,
+          47,
+          131
+        ],
+        [
+          "4k3/8/8/8/1b6/8/4r3/4K3 w - - 0 1",
+          2,
+          151,
+          199
+        ],
+        [
+          "3k4/8/8/8/8/8/1p6/R3K3 b - - 0 1",
+          2,
+          333,
+          207
+        ]
+      ],
+      "source": "ab37fd6e4210e921776f5bbdc4ef0aed6c7dc0f37be381b067ab1b434851b994",
+      "wrapper": "891e3f9872b373e77fc83afa29f4534161511c7cfec5c569ce05194ad22e5caa",
+      "extras": {
+        "7k/8/8/8/8/8/8/K6R w - - 0 1": 100663344,
+        "7k/8/8/8/8/8/2n5/K6R w - - 0 1": 1191182384,
+        "7k/8/8/8/8/8/n7/K6R w - - 0 1": 100663344,
+        "4r1k1/8/8/8/8/4R3/8/4K3 w - - 0 1": 117440566,
+        "7k/8/8/8/8/8/1n6/K6R w - - 0 1": 100663344,
+        "7k/8/8/8/8/8/8/K2r3R w - - 0 1": 1191182378,
+        "4k3/8/8/2n5/8/4p3/4r3/4K3 w - - 0 1": 1124073487,
+        "r3k3/8/1b6/8/3P4/8/8/6K1 b - - 0 1": 100663359,
+        "4k1n1/8/5N2/8/8/8/8/r3K3 w - - 0 1": 1191182375,
+        "4r3/8/8/8/8/8/k3R3/4K3 w - - 0 1": 50331699,
+        "2r1k3/1P6/8/8/8/8/r7/K7 w - - 0 1": 1258291233,
+        "4k3/8/8/8/3K3r/8/6n1/3r4 w - - 0 1": 1124073496
+      },
+      "pairs": 10041
+    },
+    "cascade": {
+      "fen": "7k/8/5n2/8/8/8/2P5/K6R w - - 0 1",
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-repair-cascade",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "c6ec5ffdb35a5938b8aaa7688693f508b765205b03d30e2fc78fd37b43093d7c",
+        "disk": "9a6d246eb85d62589ff6008133f34508455f5d0039aeed1cd14c43490fbffe06",
+        "free": 12288,
+        "bytes": 144708,
+        "patch": "7295bc228587585dcf2ea9c591d16adfb124a7c730f8317b663ef3824d252e68",
+        "uci": "99c7aa8aa929af242329ab84b2564abc5c1873530a89e7ad345ba7fc69f7c23b"
+      },
+      "rows": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "cost": {
+      "test_seconds": 363.49732423300156,
+      "gate_seconds": 700.615137922985,
+      "disk": "a9ada13d9457d80eb74c20a46da0ff48d934f5fcc809114a64b6b8ddc664c2d1"
+    }
+  },
+  "alloc-shared": {
+    "check": {
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-alloc-shared-test",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "6bdb2c30049e110f3ffa75ddb0a83a34a75f404b04e7f3b98088642706587673",
+        "disk": "b9d0d95de2617ddaa59356f0e1ad48828922415d5f7e27f52c901a73ef68bdfc",
+        "free": 10752,
+        "bytes": 146199,
+        "patch": "3439e929f7afded0add46cc446276e1450c673028cbea7fd8900e10efa58daf3",
+        "uci": "99c7aa8aa929af242329ab84b2564abc5c1873530a89e7ad345ba7fc69f7c23b"
+      },
+      "signatures": {
+        "is_square_attacked": {
+          "size": 200,
+          "refs": [
+            [
+              82,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              90,
+              "PC_ATK_BIT"
+            ],
+            [
+              150,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              176,
+              "PC_ATK_BIT"
+            ]
+          ],
+          "code": "8f82b8b5456057aa83c0bd3c99004d30b93690aedf96b32120da4a3abf5eafd2"
+        },
+        "unmake_move": {
+          "size": 442,
+          "refs": [],
+          "code": "7106412e193edc2ce32629c4b523cdda400f92f6306206b4ec5e610d911358b5"
+        },
+        "make_move_search": {
+          "size": 8,
+          "refs": [],
+          "code": "82c99c47b257f9629fabf52c55148f2e538a4d755a126b94644bda3c94e6f68b"
+        },
+        "make_move_fast": {
+          "size": 1422,
+          "refs": [
+            [
+              190,
+              "ZOB_EP_HI"
+            ],
+            [
+              204,
+              "ZOB_EP"
+            ],
+            [
+              232,
+              "PCSQ_ROW"
+            ],
+            [
+              416,
+              "ZOB_EP_HI"
+            ],
+            [
+              430,
+              "ZOB_EP"
+            ],
+            [
+              450,
+              "CASTLE_MASK"
+            ],
+            [
+              480,
+              "ZOB_CASTLE_HI"
+            ],
+            [
+              502,
+              "ZOB_CASTLE"
+            ],
+            [
+              624,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              702,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              714,
+              "PC_ATK_BIT"
+            ],
+            [
+              732,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              908,
+              "MAT_SKIP_PC"
+            ],
+            [
+              928,
+              "PCSQ_ROW"
+            ],
+            [
+              984,
+              "PHASE_WT"
+            ],
+            [
+              1150,
+              "make_move_promo"
+            ],
+            [
+              1228,
+              "make_move_castle"
+            ],
+            [
+              1310,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1318,
+              "PC_ATK_BIT"
+            ],
+            [
+              1376,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1402,
+              "PC_ATK_BIT"
+            ]
+          ],
+          "code": "672d7aac52c705468859e765f8338d177a7493752ea52c95318abab2a2e776bd"
+        }
+      },
+      "tests": [
+        [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          2,
+          460,
+          130
+        ],
+        [
+          "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          2,
+          2188,
+          183
+        ],
+        [
+          "r2k3r/ppp1pppp/8/8/8/8/PPP1PPPP/R3K2R b - - 0 1",
+          2,
+          550,
+          134
+        ],
+        [
+          "r3k2r/1P6/8/3pP3/8/8/6p1/R2K3R w - d6 0 1",
+          2,
+          1074,
+          223
+        ],
+        [
+          "4k3/8/8/r4pPK/8/8/8/8 w - f6 0 1",
+          2,
+          86,
+          151
+        ],
+        [
+          "k7/2N5/8/5pP1/8/8/8/7K w - f6 0 1",
+          1,
+          33,
+          22
+        ],
+        [
+          "7k/8/5N2/8/8/8/8/K6R w - - 0 1",
+          1,
+          72,
+          6
+        ],
+        [
+          "4k3/8/8/8/4N3/8/8/4R2K w - - 0 1",
+          2,
+          152,
+          199
+        ],
+        [
+          "4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1",
+          2,
+          185,
+          199
+        ],
+        [
+          "8/8/8/8/8/4k3/8/4K3 w - - 0 1",
+          2,
+          31,
+          131
+        ],
+        [
+          "4k3/8/8/8/1b6/8/4r3/4K3 w - - 0 1",
+          2,
+          83,
+          199
+        ],
+        [
+          "3k4/8/8/8/8/8/1p6/R3K3 b - - 0 1",
+          2,
+          186,
+          207
+        ]
+      ],
+      "source": "ab37fd6e4210e921776f5bbdc4ef0aed6c7dc0f37be381b067ab1b434851b994"
+    },
+    "panel": {
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-alloc-shared",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "bbaa24e408900537f16d2c0a2549ce9a7cf3a48a5ed7f05cd6305c4764d6f880",
+        "disk": "724bd6f278529805a01d665a3736a6669403ae22f76305cec7f70cae4eee2708",
+        "free": 512,
+        "bytes": 156669,
+        "patch": "ef522521eb122a3f6a2638e3dee3c24df3fd15feb56f4d086d90ec9f9bb42f84",
+        "uci": "7be82ab07172e58c14294a1c664e0db773286c24c4e8fee536b20e03a7399145"
+      },
+      "inputs": {
+        "ordinary": [
+          102400,
+          "e3221eef6fa245eb9802b7485a2afed079563812883503ca50037ed51658e336"
+        ],
+        "late": [
+          102400,
+          "869e5fb196381bb3bde842f15130f30382678a9e8a32f3f1a71b30a4959488aa"
+        ],
+        "second": [
+          65536,
+          "fffe4c065f25341bcfea519170785a9867f4138048662a35c0ca0f05a0a797a8"
+        ]
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "2e2774c65f0b6a6d97425b6161ca81af2c14a8b83db8225b3f3210ad0595a271",
+          "ticks": 51382,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "e2812483083e6a0f247e53d1c91d5951a3146cbc88fc0392dea98bb3df0e9aad",
+          "ticks": 75397,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "bedd4329ce1902f4acefeb8302250500460010347c202c8a14c41f9a45b50f03",
+          "ticks": 54398,
+          "nodes": 393216
+        }
+      },
+      "host": "1395db98e7fa8673306ad02307ad72a5d71a421e34868ade524b6fcf5f9bb319",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "s3": "6a0c7d9e8fb647e82f3ac72d27248314bdc13834a645a34a9b3fab8631824afb",
+      "gcc": "14.2.1",
+      "retro68": "sha256:4209fcd19d391ea8b5323f8e74453ec4e12f8e1c1b496070e77b009c43e70096",
+      "p1": "115c56f1d961314dd5028bb62d131b70708974a8a19235a69fb4d8e87fd0c8b0",
+      "ticks": 181177
+    },
+    "saved": 2538,
+    "advances": true,
+    "seconds": {
+      "build": 52.29462444601813,
+      "diagnostic": 96.00002446299186,
+      "screen": 64.79780932801077
+    },
+    "regression": {
+      "7k/8/8/8/8/8/8/K6R w - - 0 1": 100663344,
+      "7k/8/8/8/8/8/2n5/K6R w - - 0 1": 1191182384,
+      "7k/8/8/8/8/8/n7/K6R w - - 0 1": 100663344,
+      "4r1k1/8/8/8/8/4R3/8/4K3 w - - 0 1": 117440566,
+      "7k/8/8/8/8/8/1n6/K6R w - - 0 1": 100663344,
+      "7k/8/8/8/8/8/8/K2r3R w - - 0 1": 1191182378,
+      "4k3/8/8/2n5/8/4p3/4r3/4K3 w - - 0 1": 1124073487,
+      "r3k3/8/1b6/8/3P4/8/8/6K1 b - - 0 1": 100663359,
+      "4k1n1/8/5N2/8/8/8/8/r3K3 w - - 0 1": 1191182375,
+      "4r3/8/8/8/8/8/k3R3/4K3 w - - 0 1": 50331699,
+      "2r1k3/1P6/8/8/8/8/r7/K7 w - - 0 1": 1258291233,
+      "4k3/8/8/8/3K3r/8/6n1/3r4 w - - 0 1": 1124073496
+    },
+    "abi": {
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-alloc-shared-abi",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "7e710555f402d47e8f4748984802695bf20c32a0ea462d9bf3ee2ba831454454",
+        "disk": "bf9d94b71fda4a0aa1b1dffc0b0f241224fc600b29c66516435a182b19bcd3e4",
+        "free": 10240,
+        "bytes": 146568,
+        "patch": "09a95be4282f1f6ec6b807d4446409308b757845d9a6ba4cc863b18a9ec4ce91",
+        "uci": "99c7aa8aa929af242329ab84b2564abc5c1873530a89e7ad345ba7fc69f7c23b"
+      },
+      "signatures": {
+        "is_square_attacked": {
+          "size": 200,
+          "refs": [
+            [
+              82,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              90,
+              "PC_ATK_BIT"
+            ],
+            [
+              150,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              176,
+              "PC_ATK_BIT"
+            ]
+          ],
+          "code": "8f82b8b5456057aa83c0bd3c99004d30b93690aedf96b32120da4a3abf5eafd2"
+        },
+        "unmake_move": {
+          "size": 442,
+          "refs": [],
+          "code": "7106412e193edc2ce32629c4b523cdda400f92f6306206b4ec5e610d911358b5"
+        },
+        "make_move_search": {
+          "size": 8,
+          "refs": [],
+          "code": "82c99c47b257f9629fabf52c55148f2e538a4d755a126b94644bda3c94e6f68b"
+        },
+        "make_move_fast": {
+          "size": 1422,
+          "refs": [
+            [
+              190,
+              "ZOB_EP_HI"
+            ],
+            [
+              204,
+              "ZOB_EP"
+            ],
+            [
+              232,
+              "PCSQ_ROW"
+            ],
+            [
+              416,
+              "ZOB_EP_HI"
+            ],
+            [
+              430,
+              "ZOB_EP"
+            ],
+            [
+              450,
+              "CASTLE_MASK"
+            ],
+            [
+              480,
+              "ZOB_CASTLE_HI"
+            ],
+            [
+              502,
+              "ZOB_CASTLE"
+            ],
+            [
+              624,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              702,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              714,
+              "PC_ATK_BIT"
+            ],
+            [
+              732,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              908,
+              "MAT_SKIP_PC"
+            ],
+            [
+              928,
+              "PCSQ_ROW"
+            ],
+            [
+              984,
+              "PHASE_WT"
+            ],
+            [
+              1150,
+              "make_move_promo"
+            ],
+            [
+              1228,
+              "make_move_castle"
+            ],
+            [
+              1310,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1318,
+              "PC_ATK_BIT"
+            ],
+            [
+              1376,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1402,
+              "PC_ATK_BIT"
+            ]
+          ],
+          "code": "672d7aac52c705468859e765f8338d177a7493752ea52c95318abab2a2e776bd"
+        }
+      },
+      "tests": [
+        [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          2,
+          860,
+          130
+        ],
+        [
+          "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          2,
+          4232,
+          183
+        ],
+        [
+          "r2k3r/ppp1pppp/8/8/8/8/PPP1PPPP/R3K2R b - - 0 1",
+          2,
+          1034,
+          134
+        ],
+        [
+          "r3k2r/1P6/8/3pP3/8/8/6p1/R2K3R w - d6 0 1",
+          2,
+          2046,
+          223
+        ],
+        [
+          "4k3/8/8/r4pPK/8/8/8/8 w - f6 0 1",
+          2,
+          154,
+          151
+        ],
+        [
+          "k7/2N5/8/5pP1/8/8/8/7K w - f6 0 1",
+          1,
+          33,
+          22
+        ],
+        [
+          "7k/8/5N2/8/8/8/8/K6R w - - 0 1",
+          1,
+          72,
+          6
+        ],
+        [
+          "4k3/8/8/8/4N3/8/8/4R2K w - - 0 1",
+          2,
+          247,
+          199
+        ],
+        [
+          "4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1",
+          2,
+          319,
+          199
+        ],
+        [
+          "8/8/8/8/8/4k3/8/4K3 w - - 0 1",
+          2,
+          47,
+          131
+        ],
+        [
+          "4k3/8/8/8/1b6/8/4r3/4K3 w - - 0 1",
+          2,
+          151,
+          199
+        ],
+        [
+          "3k4/8/8/8/8/8/1p6/R3K3 b - - 0 1",
+          2,
+          333,
+          207
+        ]
+      ],
+      "source": "ab37fd6e4210e921776f5bbdc4ef0aed6c7dc0f37be381b067ab1b434851b994",
+      "wrapper": "891e3f9872b373e77fc83afa29f4534161511c7cfec5c569ce05194ad22e5caa",
+      "extras": {
+        "7k/8/8/8/8/8/8/K6R w - - 0 1": 100663344,
+        "7k/8/8/8/8/8/2n5/K6R w - - 0 1": 1191182384,
+        "7k/8/8/8/8/8/n7/K6R w - - 0 1": 100663344,
+        "4r1k1/8/8/8/8/4R3/8/4K3 w - - 0 1": 117440566,
+        "7k/8/8/8/8/8/1n6/K6R w - - 0 1": 100663344,
+        "7k/8/8/8/8/8/8/K2r3R w - - 0 1": 1191182378,
+        "4k3/8/8/2n5/8/4p3/4r3/4K3 w - - 0 1": 1124073487,
+        "r3k3/8/1b6/8/3P4/8/8/6K1 b - - 0 1": 100663359,
+        "4k1n1/8/5N2/8/8/8/8/r3K3 w - - 0 1": 1191182375,
+        "4r3/8/8/8/8/8/k3R3/4K3 w - - 0 1": 50331699,
+        "2r1k3/1P6/8/8/8/8/r7/K7 w - - 0 1": 1258291233,
+        "4k3/8/8/8/3K3r/8/6n1/3r4 w - - 0 1": 1124073496
+      },
+      "pairs": 10041
+    },
+    "cascade": {
+      "fen": "7k/8/5n2/8/8/8/2P5/K6R w - - 0 1",
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-alloc-shared-cascade",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "396631ab50dfec4ecd37c2520181cbdeed4040a28c3c79edb8bb14f116390d39",
+        "disk": "4e3d13b0dcdc460ba01ace957a87f7c489629c9c985a7522cf89fe7c0346fa9e",
+        "free": 12288,
+        "bytes": 144707,
+        "patch": "d15d139a68dfca7f86c0d037d71aeb27fddc6980a2531cd760f59d5293747423",
+        "uci": "99c7aa8aa929af242329ab84b2564abc5c1873530a89e7ad345ba7fc69f7c23b"
+      },
+      "rows": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "joint-compact": {
+    "check": {
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-joint-compact-test",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "57d5f32caee0e31dcbd40637db86e7f2bf240896796b98eb30c42931f205a66f",
+        "disk": "9f1fd11ad8b41098b399715619f5f7cb04a2dfe3c58053fdf2dda64033a76609",
+        "free": 10752,
+        "bytes": 146231,
+        "patch": "3811d9db3beebd26329006a0baf00548a03207262adf14aed02633440b871d9e",
+        "uci": "99c7aa8aa929af242329ab84b2564abc5c1873530a89e7ad345ba7fc69f7c23b"
+      },
+      "signatures": {
+        "is_square_attacked": {
+          "size": 200,
+          "refs": [
+            [
+              82,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              90,
+              "PC_ATK_BIT"
+            ],
+            [
+              150,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              176,
+              "PC_ATK_BIT"
+            ]
+          ],
+          "code": "8f82b8b5456057aa83c0bd3c99004d30b93690aedf96b32120da4a3abf5eafd2"
+        },
+        "unmake_move": {
+          "size": 432,
+          "refs": [],
+          "code": "4cbe6dffb9080d5ea716af858f4db5433f9765719adab6fa4f6c0e2a3109bb26"
+        },
+        "make_move_search": {
+          "size": 8,
+          "refs": [],
+          "code": "82c99c47b257f9629fabf52c55148f2e538a4d755a126b94644bda3c94e6f68b"
+        },
+        "make_move_fast": {
+          "size": 1460,
+          "refs": [
+            [
+              190,
+              "ZOB_EP_HI"
+            ],
+            [
+              204,
+              "ZOB_EP"
+            ],
+            [
+              232,
+              "PCSQ_ROW"
+            ],
+            [
+              416,
+              "ZOB_EP_HI"
+            ],
+            [
+              430,
+              "ZOB_EP"
+            ],
+            [
+              450,
+              "CASTLE_MASK"
+            ],
+            [
+              480,
+              "ZOB_CASTLE_HI"
+            ],
+            [
+              502,
+              "ZOB_CASTLE"
+            ],
+            [
+              624,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              748,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              760,
+              "PC_ATK_BIT"
+            ],
+            [
+              778,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              948,
+              "MAT_SKIP_PC"
+            ],
+            [
+              968,
+              "PCSQ_ROW"
+            ],
+            [
+              1024,
+              "PHASE_WT"
+            ],
+            [
+              1190,
+              "make_move_promo"
+            ],
+            [
+              1268,
+              "make_move_castle"
+            ],
+            [
+              1352,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1402,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1426,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ]
+          ],
+          "code": "9c3dd07f61457b4cdac9f6f4405e456e30b28b4a9f7d1dd3f6454bfa270ccc66"
+        }
+      },
+      "tests": [
+        [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          2,
+          460,
+          130
+        ],
+        [
+          "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          2,
+          2188,
+          183
+        ],
+        [
+          "r2k3r/ppp1pppp/8/8/8/8/PPP1PPPP/R3K2R b - - 0 1",
+          2,
+          550,
+          134
+        ],
+        [
+          "r3k2r/1P6/8/3pP3/8/8/6p1/R2K3R w - d6 0 1",
+          2,
+          1074,
+          223
+        ],
+        [
+          "4k3/8/8/r4pPK/8/8/8/8 w - f6 0 1",
+          2,
+          86,
+          151
+        ],
+        [
+          "k7/2N5/8/5pP1/8/8/8/7K w - f6 0 1",
+          1,
+          33,
+          22
+        ],
+        [
+          "7k/8/5N2/8/8/8/8/K6R w - - 0 1",
+          1,
+          72,
+          6
+        ],
+        [
+          "4k3/8/8/8/4N3/8/8/4R2K w - - 0 1",
+          2,
+          152,
+          199
+        ],
+        [
+          "4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1",
+          2,
+          185,
+          199
+        ],
+        [
+          "8/8/8/8/8/4k3/8/4K3 w - - 0 1",
+          2,
+          31,
+          131
+        ],
+        [
+          "4k3/8/8/8/1b6/8/4r3/4K3 w - - 0 1",
+          2,
+          83,
+          199
+        ],
+        [
+          "3k4/8/8/8/8/8/1p6/R3K3 b - - 0 1",
+          2,
+          186,
+          207
+        ]
+      ],
+      "source": "ab37fd6e4210e921776f5bbdc4ef0aed6c7dc0f37be381b067ab1b434851b994"
+    },
+    "panel": {
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-joint-compact",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "3cc68c0b9aeb848615015f923a7ecd8b2ab0f6fc2a41d64f6ac285bde5b8487d",
+        "disk": "0147c32c70c98d8c13862f46ab9117a7e4519bfa5bf663157631d2c201522a0d",
+        "free": 0,
+        "bytes": 156701,
+        "patch": "d83b999848a0842a9feeed2666412686a0198e7d15d671d76714bb912815d637",
+        "uci": "7be82ab07172e58c14294a1c664e0db773286c24c4e8fee536b20e03a7399145"
+      },
+      "inputs": {
+        "ordinary": [
+          102400,
+          "e3221eef6fa245eb9802b7485a2afed079563812883503ca50037ed51658e336"
+        ],
+        "late": [
+          102400,
+          "869e5fb196381bb3bde842f15130f30382678a9e8a32f3f1a71b30a4959488aa"
+        ],
+        "second": [
+          65536,
+          "fffe4c065f25341bcfea519170785a9867f4138048662a35c0ca0f05a0a797a8"
+        ]
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "2e2774c65f0b6a6d97425b6161ca81af2c14a8b83db8225b3f3210ad0595a271",
+          "ticks": 50972,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "e2812483083e6a0f247e53d1c91d5951a3146cbc88fc0392dea98bb3df0e9aad",
+          "ticks": 74862,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "bedd4329ce1902f4acefeb8302250500460010347c202c8a14c41f9a45b50f03",
+          "ticks": 54076,
+          "nodes": 393216
+        }
+      },
+      "host": "1395db98e7fa8673306ad02307ad72a5d71a421e34868ade524b6fcf5f9bb319",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "s3": "6a0c7d9e8fb647e82f3ac72d27248314bdc13834a645a34a9b3fab8631824afb",
+      "gcc": "14.2.1",
+      "retro68": "sha256:4209fcd19d391ea8b5323f8e74453ec4e12f8e1c1b496070e77b009c43e70096",
+      "p1": "115c56f1d961314dd5028bb62d131b70708974a8a19235a69fb4d8e87fd0c8b0",
+      "ticks": 179910
+    },
+    "saved": 3805,
+    "advances": true,
+    "seconds": {
+      "build": 51.8961445359746,
+      "diagnostic": 78.99931043200195,
+      "screen": 52.397653185995296
+    },
+    "regression": {
+      "7k/8/8/8/8/8/8/K6R w - - 0 1": 100663344,
+      "7k/8/8/8/8/8/2n5/K6R w - - 0 1": 1191182384,
+      "7k/8/8/8/8/8/n7/K6R w - - 0 1": 100663344,
+      "4r1k1/8/8/8/8/4R3/8/4K3 w - - 0 1": 117440566,
+      "7k/8/8/8/8/8/1n6/K6R w - - 0 1": 100663344,
+      "7k/8/8/8/8/8/8/K2r3R w - - 0 1": 1191182378,
+      "4k3/8/8/2n5/8/4p3/4r3/4K3 w - - 0 1": 1124073487,
+      "r3k3/8/1b6/8/3P4/8/8/6K1 b - - 0 1": 100663359,
+      "4k1n1/8/5N2/8/8/8/8/r3K3 w - - 0 1": 1191182375,
+      "4r3/8/8/8/8/8/k3R3/4K3 w - - 0 1": 50331699,
+      "2r1k3/1P6/8/8/8/8/r7/K7 w - - 0 1": 1258291233,
+      "4k3/8/8/8/3K3r/8/6n1/3r4 w - - 0 1": 1124073496
+    },
+    "abi": {
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-joint-compact-abi",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "16063eded0a6050767813129030e2efebeceb39712ed7bb8a43eb7027cde56bd",
+        "disk": "7d8cefd2823fc4f7aacf36234725395080c9c1aff7604e4be3f6dd8719bfb627",
+        "free": 10240,
+        "bytes": 146568,
+        "patch": "d8be95e182f917140597493b49d3a84b78823522b09cdb93fbb99aa43620f6f5",
+        "uci": "99c7aa8aa929af242329ab84b2564abc5c1873530a89e7ad345ba7fc69f7c23b"
+      },
+      "signatures": {
+        "is_square_attacked": {
+          "size": 200,
+          "refs": [
+            [
+              82,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              90,
+              "PC_ATK_BIT"
+            ],
+            [
+              150,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              176,
+              "PC_ATK_BIT"
+            ]
+          ],
+          "code": "8f82b8b5456057aa83c0bd3c99004d30b93690aedf96b32120da4a3abf5eafd2"
+        },
+        "unmake_move": {
+          "size": 432,
+          "refs": [],
+          "code": "4cbe6dffb9080d5ea716af858f4db5433f9765719adab6fa4f6c0e2a3109bb26"
+        },
+        "make_move_search": {
+          "size": 8,
+          "refs": [],
+          "code": "82c99c47b257f9629fabf52c55148f2e538a4d755a126b94644bda3c94e6f68b"
+        },
+        "make_move_fast": {
+          "size": 1460,
+          "refs": [
+            [
+              190,
+              "ZOB_EP_HI"
+            ],
+            [
+              204,
+              "ZOB_EP"
+            ],
+            [
+              232,
+              "PCSQ_ROW"
+            ],
+            [
+              416,
+              "ZOB_EP_HI"
+            ],
+            [
+              430,
+              "ZOB_EP"
+            ],
+            [
+              450,
+              "CASTLE_MASK"
+            ],
+            [
+              480,
+              "ZOB_CASTLE_HI"
+            ],
+            [
+              502,
+              "ZOB_CASTLE"
+            ],
+            [
+              624,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              748,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              760,
+              "PC_ATK_BIT"
+            ],
+            [
+              778,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              948,
+              "MAT_SKIP_PC"
+            ],
+            [
+              968,
+              "PCSQ_ROW"
+            ],
+            [
+              1024,
+              "PHASE_WT"
+            ],
+            [
+              1190,
+              "make_move_promo"
+            ],
+            [
+              1268,
+              "make_move_castle"
+            ],
+            [
+              1352,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1402,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1426,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ]
+          ],
+          "code": "9c3dd07f61457b4cdac9f6f4405e456e30b28b4a9f7d1dd3f6454bfa270ccc66"
+        }
+      },
+      "tests": [
+        [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          2,
+          860,
+          130
+        ],
+        [
+          "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          2,
+          4232,
+          183
+        ],
+        [
+          "r2k3r/ppp1pppp/8/8/8/8/PPP1PPPP/R3K2R b - - 0 1",
+          2,
+          1034,
+          134
+        ],
+        [
+          "r3k2r/1P6/8/3pP3/8/8/6p1/R2K3R w - d6 0 1",
+          2,
+          2046,
+          223
+        ],
+        [
+          "4k3/8/8/r4pPK/8/8/8/8 w - f6 0 1",
+          2,
+          154,
+          151
+        ],
+        [
+          "k7/2N5/8/5pP1/8/8/8/7K w - f6 0 1",
+          1,
+          33,
+          22
+        ],
+        [
+          "7k/8/5N2/8/8/8/8/K6R w - - 0 1",
+          1,
+          72,
+          6
+        ],
+        [
+          "4k3/8/8/8/4N3/8/8/4R2K w - - 0 1",
+          2,
+          247,
+          199
+        ],
+        [
+          "4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1",
+          2,
+          319,
+          199
+        ],
+        [
+          "8/8/8/8/8/4k3/8/4K3 w - - 0 1",
+          2,
+          47,
+          131
+        ],
+        [
+          "4k3/8/8/8/1b6/8/4r3/4K3 w - - 0 1",
+          2,
+          151,
+          199
+        ],
+        [
+          "3k4/8/8/8/8/8/1p6/R3K3 b - - 0 1",
+          2,
+          333,
+          207
+        ]
+      ],
+      "source": "ab37fd6e4210e921776f5bbdc4ef0aed6c7dc0f37be381b067ab1b434851b994",
+      "wrapper": "891e3f9872b373e77fc83afa29f4534161511c7cfec5c569ce05194ad22e5caa",
+      "extras": {
+        "7k/8/8/8/8/8/8/K6R w - - 0 1": 100663344,
+        "7k/8/8/8/8/8/2n5/K6R w - - 0 1": 1191182384,
+        "7k/8/8/8/8/8/n7/K6R w - - 0 1": 100663344,
+        "4r1k1/8/8/8/8/4R3/8/4K3 w - - 0 1": 117440566,
+        "7k/8/8/8/8/8/1n6/K6R w - - 0 1": 100663344,
+        "7k/8/8/8/8/8/8/K2r3R w - - 0 1": 1191182378,
+        "4k3/8/8/2n5/8/4p3/4r3/4K3 w - - 0 1": 1124073487,
+        "r3k3/8/1b6/8/3P4/8/8/6K1 b - - 0 1": 100663359,
+        "4k1n1/8/5N2/8/8/8/8/r3K3 w - - 0 1": 1191182375,
+        "4r3/8/8/8/8/8/k3R3/4K3 w - - 0 1": 50331699,
+        "2r1k3/1P6/8/8/8/8/r7/K7 w - - 0 1": 1258291233,
+        "4k3/8/8/8/3K3r/8/6n1/3r4 w - - 0 1": 1124073496
+      },
+      "pairs": 10041
+    },
+    "cascade": {
+      "fen": "7k/8/5n2/8/8/8/2P5/K6R w - - 0 1",
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-joint-compact-cascade",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "f19cf1ae19424d6a42575abc275a1da77541b5953048b56ed68b49679ed09ab7",
+        "disk": "01507cc7957669cc654cba35c6653648c89962629bd3b880f1cc147a944bceaf",
+        "free": 12288,
+        "bytes": 144739,
+        "patch": "f74fd453980dc67353fa3e9b57f0110b79dff992053c1d667c805bc60b6b9f89",
+        "uci": "99c7aa8aa929af242329ab84b2564abc5c1873530a89e7ad345ba7fc69f7c23b"
+      },
+      "rows": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "cost": {
+      "test_seconds": 336.29308827995555,
+      "gate_seconds": 313.0984596320195,
+      "disk": "0147c32c70c98d8c13862f46ab9117a7e4519bfa5bf663157631d2c201522a0d"
+    }
+  },
+  "cold-opt": {
+    "check": {
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-cold-opt-test",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "d06f58760acfcd4f1f812de274a98130d093c3799f5af72d4d3f404221cb1461",
+        "disk": "eadbaa50be77fd991fe133dde484ef917ce01c3a730180ef5053edda531bbe85",
+        "free": 10752,
+        "bytes": 146363,
+        "patch": "7c679254998119915be0b42848abf70673dd51a80507a9b061aab6730c0aee3a",
+        "uci": "99c7aa8aa929af242329ab84b2564abc5c1873530a89e7ad345ba7fc69f7c23b"
+      },
+      "signatures": {
+        "is_square_attacked": {
+          "size": 200,
+          "refs": [
+            [
+              82,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              90,
+              "PC_ATK_BIT"
+            ],
+            [
+              150,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              176,
+              "PC_ATK_BIT"
+            ]
+          ],
+          "code": "8f82b8b5456057aa83c0bd3c99004d30b93690aedf96b32120da4a3abf5eafd2"
+        },
+        "unmake_move": {
+          "size": 442,
+          "refs": [],
+          "code": "8fe2de55024834181e236725515222fb4280f8b562cb93e2cbe73a505b1d8a02"
+        },
+        "make_move_search": {
+          "size": 8,
+          "refs": [],
+          "code": "82c99c47b257f9629fabf52c55148f2e538a4d755a126b94644bda3c94e6f68b"
+        },
+        "make_move_fast": {
+          "size": 1594,
+          "refs": [
+            [
+              190,
+              "ZOB_EP_HI"
+            ],
+            [
+              204,
+              "ZOB_EP"
+            ],
+            [
+              232,
+              "PCSQ_ROW"
+            ],
+            [
+              416,
+              "ZOB_EP_HI"
+            ],
+            [
+              430,
+              "ZOB_EP"
+            ],
+            [
+              450,
+              "CASTLE_MASK"
+            ],
+            [
+              480,
+              "ZOB_CASTLE_HI"
+            ],
+            [
+              502,
+              "ZOB_CASTLE"
+            ],
+            [
+              624,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              644,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              704,
+              "unmake_move"
+            ],
+            [
+              754,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              766,
+              "PC_ATK_BIT"
+            ],
+            [
+              784,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              954,
+              "MAT_SKIP_PC"
+            ],
+            [
+              974,
+              "PCSQ_ROW"
+            ],
+            [
+              1030,
+              "PHASE_WT"
+            ],
+            [
+              1196,
+              "make_move_promo"
+            ],
+            [
+              1274,
+              "make_move_castle"
+            ],
+            [
+              1356,
+              "DELTA_ATK",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1366,
+              "PC_ATK_BIT"
+            ],
+            [
+              1404,
+              "DELTA_STEP",
+              "R_68K_32",
+              "80"
+            ],
+            [
+              1428,
+              "PC_ATK_BIT"
+            ]
+          ],
+          "code": "761f9ce487c6e3a5e1c18a7b7d6f99e432704f549c1c2c8f9af5ab0918eb844a"
+        }
+      },
+      "tests": [
+        [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          2,
+          460,
+          130
+        ],
+        [
+          "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+          2,
+          2188,
+          183
+        ],
+        [
+          "r2k3r/ppp1pppp/8/8/8/8/PPP1PPPP/R3K2R b - - 0 1",
+          2,
+          550,
+          134
+        ],
+        [
+          "r3k2r/1P6/8/3pP3/8/8/6p1/R2K3R w - d6 0 1",
+          2,
+          1074,
+          223
+        ],
+        [
+          "4k3/8/8/r4pPK/8/8/8/8 w - f6 0 1",
+          2,
+          86,
+          151
+        ],
+        [
+          "k7/2N5/8/5pP1/8/8/8/7K w - f6 0 1",
+          1,
+          33,
+          22
+        ],
+        [
+          "7k/8/5N2/8/8/8/8/K6R w - - 0 1",
+          1,
+          72,
+          6
+        ],
+        [
+          "4k3/8/8/8/4N3/8/8/4R2K w - - 0 1",
+          2,
+          152,
+          199
+        ],
+        [
+          "4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1",
+          2,
+          185,
+          199
+        ],
+        [
+          "8/8/8/8/8/4k3/8/4K3 w - - 0 1",
+          2,
+          31,
+          131
+        ],
+        [
+          "4k3/8/8/8/1b6/8/4r3/4K3 w - - 0 1",
+          2,
+          83,
+          199
+        ],
+        [
+          "3k4/8/8/8/8/8/1p6/R3K3 b - - 0 1",
+          2,
+          186,
+          207
+        ]
+      ],
+      "source": "ab37fd6e4210e921776f5bbdc4ef0aed6c7dc0f37be381b067ab1b434851b994"
+    },
+    "panel": {
+      "build": {
+        "player": "W112_s2-loop",
+        "arm": "p1-L1-cold-opt",
+        "flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "mac_flags": [
+          "-DHERACLES_V33",
+          "-DC3=3",
+          "-DQ_MARGIN=32"
+        ],
+        "application": "a59e881d93215ccc7cd569d632977f6a0b4c503aa2156b349ce9d56696b16435",
+        "disk": "7d4d0692ab54df1d50705a6f63c210d6ffa2e9a1e8a49a41e5bca0d45bb06db6",
+        "free": 0,
+        "bytes": 156833,
+        "patch": "2c316647eb01c83255d2852e23c87ecce5dc517ec3219a6a378b6f85c1177a13",
+        "uci": "7be82ab07172e58c14294a1c664e0db773286c24c4e8fee536b20e03a7399145"
+      },
+      "inputs": {
+        "ordinary": [
+          102400,
+          "e3221eef6fa245eb9802b7485a2afed079563812883503ca50037ed51658e336"
+        ],
+        "late": [
+          102400,
+          "869e5fb196381bb3bde842f15130f30382678a9e8a32f3f1a71b30a4959488aa"
+        ],
+        "second": [
+          65536,
+          "fffe4c065f25341bcfea519170785a9867f4138048662a35c0ca0f05a0a797a8"
+        ]
+      },
+      "suites": {
+        "ordinary": {
+          "trace": "2e2774c65f0b6a6d97425b6161ca81af2c14a8b83db8225b3f3210ad0595a271",
+          "ticks": 51279,
+          "nodes": 409600
+        },
+        "late": {
+          "trace": "e2812483083e6a0f247e53d1c91d5951a3146cbc88fc0392dea98bb3df0e9aad",
+          "ticks": 75195,
+          "nodes": 614400
+        },
+        "second": {
+          "trace": "bedd4329ce1902f4acefeb8302250500460010347c202c8a14c41f9a45b50f03",
+          "ticks": 54134,
+          "nodes": 393216
+        }
+      },
+      "host": "1395db98e7fa8673306ad02307ad72a5d71a421e34868ade524b6fcf5f9bb319",
+      "maxplus": "27de9d7ea60c2cdc563c4cc5924803f7bc1302cfee590518334ce83095da23c3",
+      "rom": "dd908e2b65772a6b1f0c859c24e9a0d3dcde17b1c6a24f4abd8955846d7895e7",
+      "s3": "6a0c7d9e8fb647e82f3ac72d27248314bdc13834a645a34a9b3fab8631824afb",
+      "gcc": "14.2.1",
+      "retro68": "sha256:4209fcd19d391ea8b5323f8e74453ec4e12f8e1c1b496070e77b009c43e70096",
+      "p1": "115c56f1d961314dd5028bb62d131b70708974a8a19235a69fb4d8e87fd0c8b0",
+      "ticks": 180608
+    },
+    "saved": 3107,
+    "advances": true,
+    "seconds": {
+      "build": 32.92295471398393,
+      "diagnostic": 57.057830384990666,
+      "screen": 38.81641744001536
+    },
+    "regression": {
+      "7k/8/8/8/8/8/8/K6R w - - 0 1": 100663344,
+      "7k/8/8/8/8/8/2n5/K6R w - - 0 1": 1191182384,
+      "7k/8/8/8/8/8/n7/K6R w - - 0 1": 100663344,
+      "4r1k1/8/8/8/8/4R3/8/4K3 w - - 0 1": 117440566,
+      "7k/8/8/8/8/8/1n6/K6R w - - 0 1": 100663344,
+      "7k/8/8/8/8/8/8/K2r3R w - - 0 1": 1191182378,
+      "4k3/8/8/2n5/8/4p3/4r3/4K3 w - - 0 1": 1124073487,
+      "r3k3/8/1b6/8/3P4/8/8/6K1 b - - 0 1": 100663359,
+      "4k1n1/8/5N2/8/8/8/8/r3K3 w - - 0 1": 1191182375,
+      "4r3/8/8/8/8/8/k3R3/4K3 w - - 0 1": 50331699,
+      "2r1k3/1P6/8/8/8/8/r7/K7 w - - 0 1": 1258291233,
+      "4k3/8/8/8/3K3r/8/6n1/3r4 w - - 0 1": 1124073496
+    }
+  }
+}

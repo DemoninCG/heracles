@@ -1,0 +1,978 @@
+{
+  "sources": {
+    "heracles/engine/Makefile": "ab9e3a80a0ff23d30aeab9c8120c3afb10060e1439140160ee0bdd274f137575",
+    "heracles/engine/board.h": "b62c99bad53ddb3bab249416768f15a0383d608801e7f962568c4cc5e9613676",
+    "heracles/engine/book.c": "da2fa636c903eab79ab3cb8744823b721fdb78f6d858dacebe79e425bfe1ad20",
+    "heracles/engine/book.h": "e84c114eeb7fe79f8e7bac58791d3ef7b3138d740fb27b866028d21208cec16b",
+    "heracles/engine/book_data.h": "001aed295acaeef85061efbaca6e00a4d0563fed6697a86685e023c2bf32a980",
+    "heracles/engine/engine_unity.c": "058bc0c44a04f8e1e8dbcfa96d9a5c62e306e7878d4c6bb25839c5c4d01c6936",
+    "heracles/engine/eval.c": "c004ab226edbafe6b8de52af85a5a38cea849ea27d80d0d45359dda3a4ba4e28",
+    "heracles/engine/eval.h": "c3de91131b02370ee26af5661a144e0ab85e611fc41590b3722f0512af15943f",
+    "heracles/engine/eval_weights.h": "936805f6e3fcc27243352943d6170168bc79a452ce9c88800fa488737ade7521",
+    "heracles/engine/kpk_data.h": "a1785a2c1238401ee0e30e7900b35954a285bdf21d647dbb49023b606b0f7442",
+    "heracles/engine/movegen.c": "dbc1e683b686e6956508ef8cb4923b3da9e68ad188b06e1c6cbc7404a0e85ba0",
+    "heracles/engine/movegen.h": "2f78796ff9145154e6a5dc11aaed413d84794f8ba2eca53edc7c6d01fb73c95e",
+    "heracles/engine/nnue_config.h": "51481623680e545b935f4ca021c5e8945faa2ab97022276bacf82fa87191bb96",
+    "heracles/engine/nnue_data.h": "dfad66ca63d5aa88224ff1dc1b645621e47f9803f0c2b10b53daba72613d6234",
+    "heracles/engine/nnue_data_v33.h": "9aa03b2761cdc3086586a0ed287bbe032b92b99837495297120d3f18b9a764f0",
+    "heracles/engine/search.h": "9ae316f07c9f19e0bb883235a50726c10fbb820b9d676daf09ca6a000f6ba6f9",
+    "heracles/engine/tt.c": "6197720cbb60283480102f803c40be8fe187a95d9426b0590ed3ce5a47b1280d",
+    "heracles/engine/tt.h": "ec238255f6cac50cc206aee99f4273afeb74ece8a741f338940b0805402b1177",
+    "heracles/engine/tune_params.h": "635fc9873f5a596c587cbbe4f4e5a89c628722fb52fe65f869bc12d3307ab4c4",
+    "heracles/engine/types.h": "3c704bbe15c363f3ece074667ce0858c6277ea0a3c00b14d587642f25d784040",
+    "heracles/engine/uci.c": "f5e8ab48c9529704004b781fd015469c3e9f5e78239d6d94c427dd4a7fc6dcc3",
+    "heracles/engine/version.h": "6f0195d6250ba427a762b38eca199467b959efd18364b7f7732a6115e760bda5",
+    "heracles/engine/nnue.h": "2d89d1656961f01c7ecd51beb0c1d38f38edeb0fe33899421ed5e879b9e284b8",
+    "heracles/engine/quiet.h": "642ac6541668f0e101514afc6076f8f293532c2830c60f5c3a2aa51465bb3afe",
+    "heracles/engine/continuation.h": "f712f2c9ad95e598fe30351308be8641ad54420ecc1c42a35abd508976e9fdf6",
+    "heracles/engine/correction.h": "7a0ad3db1937887c0360472956e8fa17617a31cb8f74004ef90d04503f5101b4",
+    "heracles/engine/board.c": "40d7c4aa43c7513e1c18619608ddf689f7c72bd8360ec0df4a8058cecdffcf04",
+    "heracles/engine/nnue.c": "15cbc4b5f24a7d937fdf5dbdc568672389b48d09751fe727345834154c9fced1",
+    "heracles/engine/rice.h": "d5bfb3897cd08e609807c07689c5a4a52f41de786c9ad6420a9a5d97ad860f46",
+    "heracles/engine/search.c": "470b9cce7766e608d5666601657426860c23b99b10791196408fbe8f1a67e4aa",
+    "heracles/mac/CMakeLists.txt": "8cf5fddceb598382b6d2409d8bb2a4afbc60479ba8ffad4301beef3058da6342",
+    "heracles/mac/ab_entry.S": "95b676db2b779f283de55947a88415917d8672bb606fbd9a1b568a5e09dec7e2",
+    "heracles/mac/build_mac.sh": "09dd0901f9a87b7ae27d309d0c9c4c032674981f1c4ae5f9d1137e5882852a2c",
+    "heracles/mac/heracles.r": "001b2ae86201c70fb44ca1cde9391e762f1b2dd6529df7a451dcd26f5389d737",
+    "heracles/mac/mailbox.h": "92dc85fd63b803b2eb5658626de717f04b9ca16685505ed5836a068f88f07331",
+    "heracles/mac/main_mac.c": "60b9a34b812c4b11b6c2d66f87664b8f7296763788d2630d191f646de1e32791",
+    "heracles/mac/make_dc42.py": "cf9be041d2bdb2a6e9262f5bb363ba617d821a1d37f75933a710c9f368e8bb3f",
+    "heracles/mac/m68k_hot.S": "93dbcff7918773c1df9c8a5782442d9a64984d0d3afbac8aa44f9e2ac13fb180"
+  },
+  "hunk": "01ca820a92d3f23dcac2090aefea189e2e7a073f747a27ffd1fe7fde3f1a6f20",
+  "patch": "8f7f4f4c6c00607f702c42dec5c27f14a61571dcaab00d19a9468b6221d6a7e3",
+  "oracle": {
+    "build": {
+      "player": "W64_s2-unroll",
+      "arm": "p1-P22-payload-test",
+      "flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "mac_flags": [
+        "-DHERACLES_V33",
+        "-DC3=3",
+        "-DQ_MARGIN=32"
+      ],
+      "application": "18f37f69279b4265830fb7765c54a9f7b35074b910b1a65ab69f722a7cf8961f",
+      "disk": "3db9f1ecebe9be057651010bf4b81202f01ab1c2e56abd9acd306f8a8d040022",
+      "free": 10752,
+      "bytes": 145982,
+      "patch": "f00d0c7da3ac7a27a9f6364e34722956f4a64bcb9b71d792b06fc09983741e0d",
+      "uci": "6779cdbc982f46366c8d43a1011b74b71a9f0eb189ef731c6d338dfd36c57dc5"
+    },
+    "links": {
+      "ab": {
+        "size": 10382,
+        "code": "f4d8ab047adca34c1e98f890a02a5d54e5b24b7c20d6518c97e80468fa54675f",
+        "refs": [
+          [
+            48,
+            "pulse_phase"
+          ],
+          [
+            244,
+            ".bss",
+            "g_ctx",
+            49850
+          ],
+          [
+            296,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            310,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            320,
+            "g_tt"
+          ],
+          [
+            340,
+            "g_mask"
+          ],
+          [
+            438,
+            "eval_position"
+          ],
+          [
+            452,
+            ".bss",
+            "correction",
+            0
+          ],
+          [
+            882,
+            "SQ64_TBL"
+          ],
+          [
+            962,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            972,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            1004,
+            ".code00002",
+            "ab_entry",
+            2012
+          ],
+          [
+            1090,
+            "pulse_phase"
+          ],
+          [
+            1098,
+            ".bss",
+            "g_ctx",
+            36
+          ],
+          [
+            1104,
+            ".code00002",
+            "check_time_slow",
+            0
+          ],
+          [
+            1110,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            1614,
+            ".data",
+            "LAZY_PAD",
+            0
+          ],
+          [
+            1888,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            1898,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            1930,
+            ".code00002",
+            "ab_entry",
+            2012
+          ],
+          [
+            2032,
+            "n1_gen"
+          ],
+          [
+            2046,
+            ".code00002",
+            "ab_entry",
+            2052
+          ],
+          [
+            2212,
+            "p8_regs_see_ge"
+          ],
+          [
+            2334,
+            ".data",
+            "LMP_IMP",
+            0
+          ],
+          [
+            2352,
+            ".data",
+            "FUT_MARGIN",
+            0
+          ],
+          [
+            2598,
+            "movegen_quiet"
+          ],
+          [
+            2742,
+            ".code00002",
+            "ab_entry",
+            2748
+          ],
+          [
+            2938,
+            ".code00002",
+            "is_pseudo_legal.part.0",
+            0
+          ],
+          [
+            2956,
+            ".code00002",
+            "ab_entry",
+            2256
+          ],
+          [
+            3062,
+            ".bss",
+            "g_ctx",
+            36
+          ],
+          [
+            3070,
+            "pulse_phase"
+          ],
+          [
+            3094,
+            "p8_regs_make_move_search"
+          ],
+          [
+            3140,
+            "SQ64_TBL"
+          ],
+          [
+            3154,
+            ".bss",
+            "correction",
+            0
+          ],
+          [
+            3250,
+            ".bss",
+            "LMR_TBL",
+            0
+          ],
+          [
+            3344,
+            "SQ64_TBL"
+          ],
+          [
+            3486,
+            "via_gate"
+          ],
+          [
+            3508,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            3562,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            3614,
+            "p8_regs_unmake_move"
+          ],
+          [
+            3620,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            3670,
+            ".bss",
+            "g_ctx",
+            36
+          ],
+          [
+            3678,
+            "pulse_phase"
+          ],
+          [
+            3800,
+            "movegen_quiet"
+          ],
+          [
+            3828,
+            ".code00002",
+            "ab_entry",
+            3834
+          ],
+          [
+            4004,
+            ".code00002",
+            "is_pseudo_legal.part.0",
+            0
+          ],
+          [
+            4022,
+            ".code00002",
+            "ab_entry",
+            2020
+          ],
+          [
+            4214,
+            "__mulsi3"
+          ],
+          [
+            4264,
+            ".bss",
+            "correction",
+            0
+          ],
+          [
+            4424,
+            "imprint"
+          ],
+          [
+            4478,
+            ".code00002",
+            "ab_entry",
+            2748
+          ],
+          [
+            4498,
+            ".code00002",
+            "ab_entry",
+            2748
+          ],
+          [
+            4624,
+            ".data",
+            "LMP_IMP",
+            0
+          ],
+          [
+            4644,
+            ".data",
+            "FUT_MARGIN",
+            0
+          ],
+          [
+            4706,
+            "SQ64_TBL"
+          ],
+          [
+            4772,
+            ".data",
+            "HIST_PRUNE_LIM",
+            0
+          ],
+          [
+            4788,
+            ".data",
+            "SEE_Q_MARGIN",
+            0
+          ],
+          [
+            4800,
+            "p8_regs_see_ge"
+          ],
+          [
+            4906,
+            ".code00002",
+            "is_pseudo_legal.part.0",
+            0
+          ],
+          [
+            4924,
+            ".code00002",
+            "ab_entry",
+            4488
+          ],
+          [
+            4954,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            4964,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            4996,
+            ".code00002",
+            "ab_entry",
+            2012
+          ],
+          [
+            5084,
+            ".code00002",
+            "is_pseudo_legal.part.0",
+            0
+          ],
+          [
+            5102,
+            ".code00002",
+            "ab_entry",
+            4468
+          ],
+          [
+            5210,
+            "via_gate"
+          ],
+          [
+            5344,
+            "via_gate"
+          ],
+          [
+            5616,
+            "via_gate"
+          ],
+          [
+            5958,
+            ".bss",
+            "g_ctx",
+            16684
+          ],
+          [
+            5978,
+            ".code00002",
+            "order_quiets",
+            0
+          ],
+          [
+            6018,
+            ".code00002",
+            "ab_entry",
+            3834
+          ],
+          [
+            6114,
+            ".code00002",
+            "ab_entry",
+            3834
+          ],
+          [
+            6390,
+            ".data",
+            "SEE_C_MARGIN",
+            0
+          ],
+          [
+            6402,
+            "p8_regs_see_ge"
+          ],
+          [
+            6460,
+            "q_entry"
+          ],
+          [
+            6678,
+            "eval_position"
+          ],
+          [
+            6690,
+            ".bss",
+            "LMR_TBL",
+            0
+          ],
+          [
+            7038,
+            ".bss",
+            "g_ctx",
+            82622
+          ],
+          [
+            7048,
+            ".bss",
+            "g_ctx",
+            49854
+          ],
+          [
+            7080,
+            ".code00002",
+            "ab_entry",
+            2012
+          ],
+          [
+            7188,
+            ".data",
+            "HIST_BONUS",
+            0
+          ],
+          [
+            7204,
+            ".bss",
+            "g_ctx",
+            44
+          ],
+          [
+            7284,
+            "SQ64_TBL"
+          ],
+          [
+            7410,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            7442,
+            "SQ64_TBL"
+          ],
+          [
+            7492,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            7558,
+            ".code00002",
+            "ab_entry",
+            2748
+          ],
+          [
+            7678,
+            "movegen_quiet"
+          ],
+          [
+            7710,
+            ".code00002",
+            "ab_entry",
+            2748
+          ],
+          [
+            7750,
+            "movegen_quiet"
+          ],
+          [
+            8000,
+            "via_gate"
+          ],
+          [
+            8042,
+            "movegen_quiet"
+          ],
+          [
+            8344,
+            ".bss",
+            "g_ctx",
+            16684
+          ],
+          [
+            8364,
+            ".code00002",
+            "order_quiets",
+            0
+          ],
+          [
+            8428,
+            ".data",
+            "RFP_MARGIN",
+            0
+          ],
+          [
+            8490,
+            ".data",
+            "RAZOR_MARGIN",
+            0
+          ],
+          [
+            8536,
+            "q_entry"
+          ],
+          [
+            8546,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            8664,
+            "SQ64_TBL"
+          ],
+          [
+            8716,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            8728,
+            ".bss",
+            "g_ctx",
+            0
+          ],
+          [
+            8794,
+            ".data",
+            "HIST_BONUS",
+            0
+          ],
+          [
+            8860,
+            ".data",
+            "LMP_NOIMP",
+            0
+          ],
+          [
+            9082,
+            ".data",
+            "NMP_BASE_R",
+            0
+          ],
+          [
+            9130,
+            ".bss",
+            "correction",
+            0
+          ],
+          [
+            9210,
+            "ZOB_EP"
+          ],
+          [
+            9222,
+            "ZOB_EP_HI"
+          ],
+          [
+            9248,
+            "ZOB_SIDE"
+          ],
+          [
+            9260,
+            "ZOB_SIDE_HI"
+          ],
+          [
+            9356,
+            "via_gate"
+          ],
+          [
+            9390,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            9492,
+            ".data",
+            "LMP_NOIMP",
+            0
+          ],
+          [
+            9506,
+            ".code00002",
+            "ab_entry",
+            3834
+          ],
+          [
+            9566,
+            ".data",
+            "RFP_MARGIN",
+            0
+          ],
+          [
+            9688,
+            ".code00002",
+            "is_pseudo_legal.part.0",
+            0
+          ],
+          [
+            9752,
+            "ab_entry"
+          ],
+          [
+            9762,
+            ".bss",
+            "g_ctx",
+            40
+          ],
+          [
+            9978,
+            "imprint"
+          ],
+          [
+            10208,
+            "imprint"
+          ],
+          [
+            10366,
+            ".data",
+            "HIST_PRUNE_LIM",
+            0
+          ],
+          [
+            1698,
+            "jsr.pc",
+            "p3_again"
+          ],
+          [
+            7360,
+            "jsr.pc",
+            "learn_quiets"
+          ]
+        ]
+      },
+      "callers": {
+        "sites": [
+          {
+            "edge": "ab_entry/p8_regs_see_ge",
+            "offset": 2210,
+            "demand": 134217727
+          },
+          {
+            "edge": "ab_entry/p8_regs_make_move_search",
+            "offset": 3092,
+            "demand": 134217727
+          },
+          {
+            "edge": "ab_entry/p8_regs_unmake_move",
+            "offset": 3612,
+            "demand": 134217727
+          },
+          {
+            "edge": "ab_entry/p8_regs_see_ge",
+            "offset": 4798,
+            "demand": 134217727
+          },
+          {
+            "edge": "ab_entry/p8_regs_see_ge",
+            "offset": 6400,
+            "demand": 134217727
+          },
+          {
+            "edge": "q_entry/p8_regs_see_ge",
+            "offset": 882,
+            "demand": 134217727
+          },
+          {
+            "edge": "q_entry/p8_regs_make_move_search",
+            "offset": 906,
+            "demand": 134217727
+          },
+          {
+            "edge": "q_entry/p8_regs_unmake_move",
+            "offset": 954,
+            "demand": 134217727
+          },
+          {
+            "edge": "q_entry/p8_regs_make_move_search",
+            "offset": 1984,
+            "demand": 134217727
+          },
+          {
+            "edge": "q_entry/p8_regs_unmake_move",
+            "offset": 2034,
+            "demand": 134217727
+          },
+          {
+            "edge": "q_entry/p8_regs_see_ge",
+            "offset": 2264,
+            "demand": 134217727
+          },
+          {
+            "edge": "q_entry/p8_regs_make_move_search",
+            "offset": 2286,
+            "demand": 134217727
+          },
+          {
+            "edge": "q_entry/p8_regs_unmake_move",
+            "offset": 2336,
+            "demand": 134217727
+          },
+          {
+            "edge": "q_entry/p8_regs_see_ge",
+            "offset": 2544,
+            "demand": 134217727
+          },
+          {
+            "edge": "q_entry/p8_regs_make_move_search",
+            "offset": 2568,
+            "demand": 134217727
+          },
+          {
+            "edge": "q_entry/p8_regs_unmake_move",
+            "offset": 2632,
+            "demand": 134217720
+          },
+          {
+            "edge": "search_go/p8_regs_unmake_move",
+            "offset": 2776,
+            "demand": 7
+          }
+        ],
+        "frame": [
+          [
+            0,
+            "linkw %fp,#-488"
+          ],
+          [
+            1084,
+            "jmp %a0@"
+          ],
+          [
+            1132,
+            "unlk %fp"
+          ],
+          [
+            1204,
+            "unlk %fp"
+          ],
+          [
+            2010,
+            "jmp %a0@"
+          ],
+          [
+            2254,
+            "jmp %a0@"
+          ],
+          [
+            2806,
+            "unlk %fp"
+          ],
+          [
+            3786,
+            "jmp %a0@"
+          ],
+          [
+            3994,
+            "jmp %a0@"
+          ],
+          [
+            4046,
+            "jmp %a0@"
+          ],
+          [
+            4464,
+            "unlk %fp"
+          ],
+          [
+            5076,
+            "jmp %a0@"
+          ],
+          [
+            5296,
+            "jmp %a0@"
+          ],
+          [
+            5506,
+            "jmp %a0@"
+          ],
+          [
+            6132,
+            "jmp %a0@"
+          ],
+          [
+            6456,
+            "unlk %fp"
+          ],
+          [
+            6458,
+            "jmp f05c <q_entry>"
+          ],
+          [
+            6674,
+            "unlk %fp"
+          ],
+          [
+            6676,
+            "jmp 152f8 <eval_position>"
+          ],
+          [
+            7160,
+            "jmp %a0@"
+          ],
+          [
+            9534,
+            "jmp %a0@"
+          ],
+          [
+            10030,
+            "unlk %fp"
+          ],
+          [
+            10244,
+            "jmp %a0@"
+          ]
+        ]
+      },
+      "picks": {
+        "q_entry": [
+          {
+            "offset": 704,
+            "regs": [
+              4,
+              0,
+              1,
+              0,
+              1
+            ],
+            "code": "9044d844d0c455406b1e43e8800038197200b8595dc8fffc6c0a3829fffe220951c8fff04a81660438106016224143e97ffe33688000800031448000381132903084"
+          }
+        ],
+        "ab_entry": [
+          {
+            "offset": 2072,
+            "regs": [
+              3,
+              0,
+              1,
+              0,
+              1
+            ],
+            "code": "9043d643d0c355406b1e43e8800036197200b6595dc8fffc6c0a3629fffe220951c8fff04a81660436106016224143e97ffe33688000800031438000361132903083"
+          },
+          {
+            "offset": 3866,
+            "regs": [
+              3,
+              0,
+              1,
+              0,
+              1
+            ],
+            "code": "9043d643d0c355406b1e43e8800036197200b6595dc8fffc6c0a3629fffe220951c8fff04a81660436106016224143e97ffe33688000800031438000361132903083"
+          },
+          {
+            "offset": 5646,
+            "regs": [
+              3,
+              0,
+              1,
+              0,
+              1
+            ],
+            "code": "9043d643d0c355406b1e43e8800036197200b6595dc8fffc6c0a3629fffe220951c8fff04a81660436106016224143e97ffe33688000800031438000361132903083"
+          }
+        ]
+      },
+      "inherited": "861c10097dc51bb111895c2ec70ab23933916f506eea5cc7e691f6258d7abba2"
+    },
+    "counts": [
+      7065,
+      7065,
+      7065,
+      7065,
+      180,
+      180
+    ]
+  },
+  "build": {
+    "refused": [
+      "[ 50%] Building ASM object CMakeFiles/Heracles.dir/m68k_hot.S.obj",
+      "[ 66%] Linking C executable Heracles.code.bin",
+      "[ 66%] Built target Heracles",
+      "[ 83%] Generating heracles.r.rsrc.bin",
+      "[100%] Generating Heracles.bin, Heracles.APPL, Heracles.dsk, Heracles.ad, %Heracles.ad",
+      "[100%] Built target Heracles_APPL",
+      "Volume name is \"System 6.0.8\"",
+      "Volume was created on Fri Jan  1 00:00:00 1904",
+      "Volume was last modified on Sun Dec 20 22:39:58 2026",
+      "Volume has 158208 bytes free",
+      "hcopy: \"/work/heracles/build/Heracles.bin\": volume full (No space left on device)",
+      ""
+    ]
+  },
+  "passed": false,
+  "stop": "production"
+}
