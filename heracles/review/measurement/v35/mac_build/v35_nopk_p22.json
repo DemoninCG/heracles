@@ -1,0 +1,87 @@
+{
+  "arm": "v35_nopk_p22",
+  "memdiag": {
+    "boot_ticks": 1993,
+    "tt_bytes": 1048576,
+    "pre_init": [
+      2105064,
+      2017406
+    ],
+    "post_board": [
+      2039776,
+      2017406
+    ],
+    "post_tt": [
+      991192,
+      968822
+    ],
+    "post_edges": [
+      446816,
+      424446
+    ],
+    "accel_mask": 3,
+    "post_window_free": 443922,
+    "post_window_maxblock": 424446
+  },
+  "boot": {
+    "jit": 1873,
+    "interp": 1877
+  },
+  "interp": {
+    "suites": {
+      "special-64": {
+        "count": 17,
+        "nodes": 1086,
+        "ticks": 136,
+        "cps": 479.12,
+        "wall_s": 0.8
+      },
+      "special-1024": {
+        "count": 17,
+        "nodes": 16446,
+        "ticks": 1370,
+        "cps": 720.26,
+        "wall_s": 1.2
+      },
+      "special-16384": {
+        "count": 17,
+        "nodes": 233231,
+        "ticks": 22685,
+        "cps": 616.88,
+        "wall_s": 7.0
+      }
+    },
+    "total_nodes": 250763,
+    "total_ticks": 24191,
+    "total_cps": 621.96
+  },
+  "panel": {
+    "suites": {
+      "ordinary": {
+        "count": 4,
+        "nodes": 409600,
+        "ticks": 45030,
+        "cps": 545.77,
+        "wall_s": 1.3
+      },
+      "late": {
+        "count": 6,
+        "nodes": 614400,
+        "ticks": 64865,
+        "cps": 568.32,
+        "wall_s": 1.7
+      },
+      "second": {
+        "count": 6,
+        "nodes": 393216,
+        "ticks": 48978,
+        "cps": 481.71,
+        "wall_s": 1.6
+      }
+    },
+    "total_nodes": 1417216,
+    "total_ticks": 158873,
+    "total_cps": 535.23
+  },
+  "full": null
+}

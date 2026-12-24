@@ -1,0 +1,173 @@
+{
+  "frozen_A": {
+    "rfp_mul": 99,
+    "rfp_imp": 37,
+    "razor_base": 191,
+    "razor_mul": 125,
+    "nmp_base": 3,
+    "nmp_div": 5,
+    "fut_base": 54,
+    "fut_mul": 116,
+    "lmr_base": 190,
+    "lmr_div": 659,
+    "lmpi2": 8,
+    "lmpi3": 13,
+    "lmpn2": 4,
+    "lmpn3": 6
+  },
+  "frozen_B": {
+    "histprune_mul": 1107,
+    "seeq_mul": 36,
+    "seec_mul": 75,
+    "lazy_base": 542,
+    "q_lazy": 486,
+    "hb_mul": 20,
+    "hb_max": 1318,
+    "asp_delta": 14,
+    "q_delta": 183,
+    "corr_gain": 18,
+    "q_margin": 31
+  },
+  "results": [
+    {
+      "arm": "groupAB_vs_t12",
+      "nodes": 98304,
+      "lines": [
+        7300,
+        7556
+      ],
+      "pairs": 256,
+      "wdl": [
+        135,
+        262,
+        115
+      ],
+      "penta": [
+        11,
+        63,
+        93,
+        73,
+        16
+      ],
+      "score": 0.51953,
+      "elo": 13.58,
+      "ci95": [
+        -7.14,
+        34.39
+      ],
+      "wall_s": 433.5
+    },
+    {
+      "arm": "groupAB_vs_groupA",
+      "nodes": 98304,
+      "lines": [
+        7300,
+        7556
+      ],
+      "pairs": 256,
+      "wdl": [
+        135,
+        265,
+        112
+      ],
+      "penta": [
+        15,
+        48,
+        107,
+        71,
+        15
+      ],
+      "score": 0.52246,
+      "elo": 15.62,
+      "ci95": [
+        -4.87,
+        36.21
+      ],
+      "wall_s": 532.5
+    },
+    {
+      "arm": "groupAB_vs_groupB",
+      "nodes": 98304,
+      "lines": [
+        7300,
+        7556
+      ],
+      "pairs": 256,
+      "wdl": [
+        134,
+        253,
+        125
+      ],
+      "penta": [
+        7,
+        70,
+        96,
+        73,
+        10
+      ],
+      "score": 0.50879,
+      "elo": 6.11,
+      "ci95": [
+        -13.2,
+        25.46
+      ],
+      "wall_s": 560.0
+    },
+    {
+      "arm": "groupAB_q2raw_vs_AB",
+      "nodes": 98304,
+      "lines": [
+        7300,
+        7556
+      ],
+      "pairs": 256,
+      "wdl": [
+        109,
+        268,
+        135
+      ],
+      "penta": [
+        13,
+        80,
+        96,
+        54,
+        13
+      ],
+      "score": 0.47461,
+      "elo": -17.66,
+      "ci95": [
+        -38.2,
+        2.76
+      ],
+      "wall_s": 426.7
+    },
+    {
+      "arm": "groupAB_t16_vs_AB",
+      "nodes": 98304,
+      "lines": [
+        7300,
+        7556
+      ],
+      "pairs": 256,
+      "wdl": [
+        119,
+        272,
+        121
+      ],
+      "penta": [
+        15,
+        64,
+        100,
+        62,
+        15
+      ],
+      "score": 0.49805,
+      "elo": -1.36,
+      "ci95": [
+        -22.25,
+        19.52
+      ],
+      "wall_s": 407.3
+    }
+  ]
+}

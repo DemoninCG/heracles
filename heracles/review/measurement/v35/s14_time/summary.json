@@ -1,0 +1,74 @@
+[
+  {
+    "match": "tm_stock_vs_fixed",
+    "wdl": [
+      178,
+      273,
+      61
+    ],
+    "penta": [
+      1,
+      32,
+      95,
+      105,
+      23
+    ],
+    "elo": 80.82,
+    "ci95": [
+      62.23,
+      99.88
+    ],
+    "flags_a": 0,
+    "flags_b": 42,
+    "nodes_ratio_a_over_b": 0.9667,
+    "elapsed_s": 275.4
+  },
+  {
+    "match": "tm_tuned_vs_stock",
+    "wdl": [
+      96,
+      312,
+      104
+    ],
+    "penta": [
+      5,
+      62,
+      130,
+      54,
+      5
+    ],
+    "elo": -5.43,
+    "ci95": [
+      -22.06,
+      11.17
+    ],
+    "flags_a": 0,
+    "flags_b": 0,
+    "nodes_ratio_a_over_b": 0.9612,
+    "elapsed_s": 285.2
+  },
+  {
+    "match": "tm_rand_ctrl_vs_stock",
+    "wdl": [
+      64,
+      292,
+      156
+    ],
+    "penta": [
+      18,
+      88,
+      122,
+      24,
+      4
+    ],
+    "elo": -63.12,
+    "ci95": [
+      -81.05,
+      -45.5
+    ],
+    "flags_a": 0,
+    "flags_b": 0,
+    "nodes_ratio_a_over_b": 1.0249,
+    "elapsed_s": 292.1
+  }
+]

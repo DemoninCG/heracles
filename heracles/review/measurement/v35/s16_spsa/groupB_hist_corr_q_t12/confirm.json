@@ -1,0 +1,38 @@
+{
+  "group": "groupB_hist_corr_q_t12",
+  "frozen": {
+    "histprune_mul": 1107,
+    "seeq_mul": 36,
+    "seec_mul": 75,
+    "lazy_base": 542,
+    "q_lazy": 486,
+    "hb_mul": 20,
+    "hb_max": 1318,
+    "asp_delta": 14,
+    "q_delta": 183,
+    "corr_gain": 18,
+    "q_margin": 31
+  },
+  "confirm_lines": [
+    7000,
+    7256
+  ],
+  "wdl": [
+    137,
+    267,
+    108
+  ],
+  "penta": [
+    8,
+    52,
+    115,
+    65,
+    16
+  ],
+  "score": 0.52832,
+  "elo": 19.7,
+  "ci95": [
+    0.42,
+    39.1
+  ]
+}

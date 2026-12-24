@@ -1,0 +1,26 @@
+Heracles 3.5 Trainer: arch=0 H=112 K=1(mode=0,rf=0) L2=4(bkt=1,skip=1) PK=(64,8) epochs=78 batch=16384 lr=0.0040 seed=2
+  Loaded /home/corban/heracles_review_work/qq/base_E.epd: +1403357 -> 1403357 total
+  Loaded /home/corban/heracles_review_work/qq/targeted_E.epd: +695620 -> 2098977 total
+  Loaded /home/corban/heracles_review_work/qq/main_E.epd: +3471992 -> 5570969 total
+  Loaded /home/corban/heracles-tune-data/sf/big_avg_part00.epd: +5003577 -> 10574546 total
+Split: train=10045818, val=528728
+Epoch  1/78 | lr=0.00400 | train=0.006441 | val=0.005166 | 7.1s
+Epoch  5/78 | lr=0.00397 | train=0.004371 | val=0.004410 | 33.6s
+Epoch 10/78 | lr=0.00387 | train=0.004174 | val=0.004244 | 64.2s
+Epoch 15/78 | lr=0.00370 | train=0.004104 | val=0.004187 | 93.5s
+Epoch 20/78 | lr=0.00346 | train=0.004057 | val=0.004139 | 121.3s
+Epoch 25/78 | lr=0.00316 | train=0.004017 | val=0.004115 | 149.1s
+Epoch 30/78 | lr=0.00282 | train=0.003980 | val=0.004098 | 176.7s
+Epoch 35/78 | lr=0.00245 | train=0.003945 | val=0.004064 | 204.7s
+Epoch 40/78 | lr=0.00206 | train=0.003907 | val=0.004030 | 232.3s
+Epoch 45/78 | lr=0.00168 | train=0.003871 | val=0.004007 | 260.4s
+Epoch 50/78 | lr=0.00131 | train=0.003835 | val=0.003971 | 289.0s
+Epoch 55/78 | lr=0.00098 | train=0.003803 | val=0.003950 | 317.9s
+Epoch 60/78 | lr=0.00069 | train=0.003774 | val=0.003933 | 347.1s
+Epoch 65/78 | lr=0.00046 | train=0.003750 | val=0.003917 | 377.1s
+Epoch 70/78 | lr=0.00030 | train=0.003733 | val=0.003909 | 407.0s
+Epoch 75/78 | lr=0.00021 | train=0.003723 | val=0.003905 | 436.8s
+Epoch 78/78 | lr=0.00020 | train=0.003720 | val=0.003903 | 454.6s
+
+=== FINAL Float val MSE: 0.003903 (locked 3.4 H112 ref = 0.003443-0.003470) ===
+Saved v35 model to /home/corban/heracles/heracles/build/v35/s18_scale/h112_big10_s2.tmp.v35

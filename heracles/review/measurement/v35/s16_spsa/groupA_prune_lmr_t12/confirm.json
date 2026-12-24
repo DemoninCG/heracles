@@ -1,0 +1,41 @@
+{
+  "group": "groupA_prune_lmr_t12",
+  "frozen": {
+    "rfp_mul": 99,
+    "rfp_imp": 37,
+    "razor_base": 191,
+    "razor_mul": 125,
+    "nmp_base": 3,
+    "nmp_div": 5,
+    "fut_base": 54,
+    "fut_mul": 116,
+    "lmr_base": 190,
+    "lmr_div": 659,
+    "lmpi2": 8,
+    "lmpi3": 13,
+    "lmpn2": 4,
+    "lmpn3": 6
+  },
+  "confirm_lines": [
+    7000,
+    7256
+  ],
+  "wdl": [
+    126,
+    292,
+    94
+  ],
+  "penta": [
+    10,
+    41,
+    120,
+    77,
+    8
+  ],
+  "score": 0.53125,
+  "elo": 21.74,
+  "ci95": [
+    3.58,
+    40.03
+  ]
+}

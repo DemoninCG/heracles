@@ -1,0 +1,114 @@
+{
+  "arm": "v35_nopk",
+  "memdiag": {
+    "boot_ticks": 2231,
+    "tt_bytes": 1048576,
+    "pre_init": [
+      2105810,
+      2017390
+    ],
+    "post_board": [
+      2040522,
+      2017390
+    ],
+    "post_tt": [
+      991938,
+      968806
+    ],
+    "post_edges": [
+      447562,
+      424430
+    ],
+    "accel_mask": 3,
+    "post_window_free": 444668,
+    "post_window_maxblock": 424430
+  },
+  "boot": {
+    "jit": 2112,
+    "interp": 2117
+  },
+  "interp": {
+    "suites": {
+      "special-64": {
+        "count": 17,
+        "nodes": 1086,
+        "ticks": 138,
+        "cps": 472.17,
+        "wall_s": 0.9
+      },
+      "special-1024": {
+        "count": 17,
+        "nodes": 16446,
+        "ticks": 1371,
+        "cps": 719.74,
+        "wall_s": 1.2
+      },
+      "special-16384": {
+        "count": 17,
+        "nodes": 233231,
+        "ticks": 22742,
+        "cps": 615.33,
+        "wall_s": 6.7
+      }
+    },
+    "total_nodes": 250763,
+    "total_ticks": 24251,
+    "total_cps": 620.42
+  },
+  "panel": {
+    "suites": {
+      "ordinary": {
+        "count": 4,
+        "nodes": 409600,
+        "ticks": 45162,
+        "cps": 544.17,
+        "wall_s": 1.2
+      },
+      "late": {
+        "count": 6,
+        "nodes": 614400,
+        "ticks": 65069,
+        "cps": 566.54,
+        "wall_s": 1.5
+      },
+      "second": {
+        "count": 6,
+        "nodes": 393216,
+        "ticks": 49110,
+        "cps": 480.41,
+        "wall_s": 1.4
+      }
+    },
+    "total_nodes": 1417216,
+    "total_ticks": 159341,
+    "total_cps": 533.65
+  },
+  "full": {
+    "suites": {
+      "ordinary": {
+        "count": 56,
+        "nodes": 5734400,
+        "ticks": 738673,
+        "cps": 465.79,
+        "wall_s": 13.2
+      },
+      "late": {
+        "count": 96,
+        "nodes": 8558850,
+        "ticks": 944125,
+        "cps": 543.92,
+        "wall_s": 15.6
+      },
+      "second": {
+        "count": 96,
+        "nodes": 6162260,
+        "ticks": 795420,
+        "cps": 464.83,
+        "wall_s": 17.0
+      }
+    },
+    "total_nodes": 20455510,
+    "total_ticks": 2478218,
+    "total_cps": 495.25
+  }
+}

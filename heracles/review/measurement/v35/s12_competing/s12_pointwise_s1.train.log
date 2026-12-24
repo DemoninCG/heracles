@@ -1,0 +1,7 @@
+§12 Trainer: H=112 mode=0 pair_w=1.00 ppb=512 tr_pairs=16286 ch_pairs=1035 seed=1
+Epoch  1/40 | val=0.004744 | check_gap_mse=0.012874 | sibling_ord=65.14% | 16.8s
+Epoch 10/40 | val=0.004059 | check_gap_mse=0.013869 | sibling_ord=63.38% | 150.0s
+Epoch 20/40 | val=0.003888 | check_gap_mse=0.014295 | sibling_ord=63.28% | 291.8s
+Epoch 30/40 | val=0.003755 | check_gap_mse=0.014210 | sibling_ord=64.26% | 437.1s
+Epoch 40/40 | val=0.003708 | check_gap_mse=0.014264 | sibling_ord=63.77% | 587.3s
+Saved HV35 model to /home/corban/heracles/heracles/build/v35/s12_competing/s12_pointwise_s1.tmp.v35

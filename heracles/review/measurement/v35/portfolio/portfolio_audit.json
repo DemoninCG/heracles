@@ -1,0 +1,99 @@
+{
+  "elapsed_s": 15.3,
+  "games": 24,
+  "eval_cache": {
+    "64 KiB (16K)": {
+      "hit_pct": 17.594,
+      "miss_pct": 82.406
+    },
+    "128 KiB (32K)": {
+      "hit_pct": 20.717,
+      "miss_pct": 79.283
+    },
+    "256 KiB (64K stock)": {
+      "hit_pct": 23.891,
+      "miss_pct": 76.109
+    },
+    "512 KiB (128K)": {
+      "hit_pct": 26.97,
+      "miss_pct": 73.03
+    },
+    "1024 KiB (256K)": {
+      "hit_pct": 29.357,
+      "miss_pct": 70.643
+    }
+  },
+  "pk_cache": {
+    "4K (16 KiB)": {
+      "miss_all_pct": 24.31,
+      "miss_main_pct": 20.047,
+      "miss_q_pct": 28.918,
+      "eff_of_total_evals_pct": 18.502
+    },
+    "8K (32 KiB)": {
+      "miss_all_pct": 21.285,
+      "miss_main_pct": 17.183,
+      "miss_q_pct": 25.719,
+      "eff_of_total_evals_pct": 16.2
+    },
+    "16K (64 KiB)": {
+      "miss_all_pct": 18.552,
+      "miss_main_pct": 14.601,
+      "miss_q_pct": 22.823,
+      "eff_of_total_evals_pct": 14.12
+    },
+    "32K (128 KiB)": {
+      "miss_all_pct": 16.369,
+      "miss_main_pct": 12.537,
+      "miss_q_pct": 20.513,
+      "eff_of_total_evals_pct": 12.459
+    },
+    "64K (256 KiB)": {
+      "miss_all_pct": 14.799,
+      "miss_main_pct": 11.061,
+      "miss_q_pct": 18.84,
+      "eff_of_total_evals_pct": 11.263
+    },
+    "16K_phase_indep": {
+      "miss_all_pct": 14.314
+    }
+  },
+  "d28_partial_bank": {
+    "distinct_nonzero_unordered_pairs": 3786,
+    "full_ram_kib_for_all_seen": 828.2,
+    "quiet_view_steps": 89465398,
+    "cap_view_steps": 53473921,
+    "castle_view_steps": 213919,
+    "refresh_views": 696438,
+    "coverage_by_ram": {
+      "64 KiB (292 vecs)": 47.11,
+      "128 KiB (585 vecs)": 64.53,
+      "192 KiB (877 vecs)": 74.8,
+      "256 KiB (1170 vecs)": 81.7,
+      "384 KiB (1755 vecs)": 90.41,
+      "512 KiB (2340 vecs)": 95.57,
+      "640 KiB (2925 vecs)": 98.55,
+      "768 KiB (3510 vecs)": 99.88,
+      "896 KiB (4096 vecs)": 100.0,
+      "1024 KiB (4681 vecs)": 100.0,
+      "1536 KiB (7021 vecs)": 100.0,
+      "2048 KiB (9362 vecs)": 100.0
+    }
+  },
+  "q_vs_main_nnue": {
+    "total_eval_calls": 84655330,
+    "q_share_of_eval_calls_pct": 39.96,
+    "total_nnue_runs_post_ec": 64430019,
+    "q_share_of_nnue_runs_pct": 48.05,
+    "main_share_of_nnue_runs_pct": 51.95
+  },
+  "corr_s23b_rmse_cp": {
+    "n_main_nodes_d2plus": 2364556,
+    "raw_no_corr": 91.252,
+    "stock_16K_pawn_16K_cont": 86.307,
+    "big_32K_pawn_32K_cont": 86.153,
+    "s23b_16K_pk_16K_cont": 86.223,
+    "s23b_32K_pk_16K_cont": 86.213,
+    "stock_16K_plus_kingpair_4K": 88.589
+  }
+}

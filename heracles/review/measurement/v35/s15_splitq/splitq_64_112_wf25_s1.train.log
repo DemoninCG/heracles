@@ -1,0 +1,11 @@
+§15 Split-Q Trainer: H_fast=64 H_tot=112 w_fast=0.25 epochs=40 seed=1 (train=19694929 val=1036576)
+Epoch  1/40 | lr=0.00400 | val_full=0.004361 | val_fast=0.004739 | 16.6s
+Epoch  5/40 | lr=0.00390 | val_full=0.003896 | val_fast=0.004309 | 75.2s
+Epoch 10/40 | lr=0.00352 | val_full=0.003804 | val_fast=0.004234 | 145.9s
+Epoch 15/40 | lr=0.00291 | val_full=0.003730 | val_fast=0.004160 | 215.7s
+Epoch 20/40 | lr=0.00218 | val_full=0.003680 | val_fast=0.004120 | 286.1s
+Epoch 25/40 | lr=0.00143 | val_full=0.003619 | val_fast=0.004066 | 357.4s
+Epoch 30/40 | lr=0.00078 | val_full=0.003574 | val_fast=0.004029 | 429.8s
+Epoch 35/40 | lr=0.00035 | val_full=0.003543 | val_fast=0.004000 | 502.5s
+Epoch 40/40 | lr=0.00020 | val_full=0.003532 | val_fast=0.003989 | 575.5s
+Saved splitq model to /home/corban/heracles/heracles/build/v35/s15_splitq/splitq_64_112_wf25_s1.tmp.sq

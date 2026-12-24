@@ -1,0 +1,16 @@
+{
+  "rfp_mul": 99,
+  "rfp_imp": 37,
+  "razor_base": 191,
+  "razor_mul": 125,
+  "nmp_base": 3,
+  "nmp_div": 5,
+  "fut_base": 54,
+  "fut_mul": 116,
+  "lmr_base": 190,
+  "lmr_div": 659,
+  "lmpi2": 8,
+  "lmpi3": 13,
+  "lmpn2": 4,
+  "lmpn3": 6
+}

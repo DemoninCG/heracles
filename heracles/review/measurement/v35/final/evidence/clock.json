@@ -1,0 +1,66 @@
+{
+  "pairs": 1200,
+  "penta": [
+    16,
+    73,
+    310,
+    439,
+    362
+  ],
+  "score": 0.7204,
+  "elo": 164.4,
+  "ci95": [
+    153.0,
+    176.2
+  ],
+  "ends": {
+    "CHECKMATE": 1580,
+    "FIFTY_MOVES": 104,
+    "THREEFOLD_REPETITION": 609,
+    "INSUFFICIENT_MATERIAL": 96,
+    "STALEMATE": 6,
+    "CAP": 5
+  },
+  "mean_plies": 139.1,
+  "node_ratio_a_over_b": 0.895,
+  "wdl": [
+    1319,
+    820,
+    261
+  ],
+  "white_wdl": [
+    716,
+    379,
+    105
+  ],
+  "black_wdl": [
+    603,
+    441,
+    156
+  ],
+  "ledger": "0754c66e8e6123bb8ec4296356e0a96a9276876eed8acd2a7f5be4a29fd1d9dc",
+  "pins": "834a6a23afcb0589986e1f45e51340c0759f3f4d89c6594f119ce19c8dda47a2",
+  "audit": [
+    {
+      "turns": 167113,
+      "nodes": 15568880614,
+      "depth": 2034873,
+      "ticks": 1832240512,
+      "debit": 1832415692,
+      "hard": 19270,
+      "forced": 992,
+      "refills": 3462
+    },
+    {
+      "turns": 166607,
+      "nodes": 17387268957,
+      "depth": 2335455,
+      "ticks": 1848381858,
+      "debit": 1848563062,
+      "hard": 19663,
+      "forced": 3339,
+      "refills": 3455
+    }
+  ],
+  "passed": true
+}
