@@ -1,0 +1,81 @@
+# Heracles versus Carlini on the Pentium Pro: a comparison through SSDF opponents
+
+## Is there a common machine-strength reference independent of Carlini's rating?
+
+### Takeaway
+
+**Yes for a proxy, no for the exact port.** Marco Meloni tested node-limited **Stockfish 13** against Fruit 2.2.1 at an estimated equivalent of its SSDF clock, then extended the test by self-play. At Carlini's illustrative 180-second budget, the two published curves give roughly **+500 (classical evaluation) and +675 (NNUE enabled) relative to Fruit**. They are useful benchmarks, with no evidence that they bound `sftour`. [Experiment](https://www.melonimarco.it/en/2021/03/08/stockfish-and-lc0-test-at-different-number-of-nodes/) · [Original graph](https://www.melonimarco.it/mm/wp-content/uploads/2021/03/stockfishnodes.png) · [Carlini's screen](https://nicholas.carlini.com/writing/2026/chess/ppro-screen.png)
+
+### Cited Findings
+
+- **Same historical list.** The [31 Dec 2023 SSDF long list](https://ssdf.bosjo.net/long.txt) used in [platforms.md:11–15](platforms.md#L11-L15) has **Fruit 2.2.1 Athlon 1.2 GHz, 2830 ±18, 1,465 games**, rank 132. The real machine was a single-processor Thunderbird, 32-bit OS, 256 MB, five-piece tablebases. SSDF played 40/2 then 20/hour. Its 13 Stockfish rows cover versions 3–16, on Q6600 2.4 GHz or Ryzen 1800X 3.6 GHz; SF13 on Ryzen scored **3569 +35/−32, 480 games**. No SF17 or low-speed Stockfish row. [Hardware](https://ssdf.bosjo.net/hardware.htm) · [Rules](https://ssdf.bosjo.net/list.htm) · [Local rows 5–76](../../../chessmaster/research/sources/the-king-dekoning-tasc/ssdf_long.txt#L5-L76) · [Fruit row 135](../../../chessmaster/research/sources/the-king-dekoning-tasc/ssdf_long.txt#L135) · [Fruit opponent scores 1380–89](../../../chessmaster/research/sources/the-king-dekoning-tasc/ssdf_long.txt#L1380-L1389)
+- **What was played.** Meloni fixed Fruit at 2830, estimated his single thread was about six times faster than the Athlon, gave Fruit **40 moves/19 minutes**, and varied SF13's nodes/move. When Fruit was too mismatched, he linked SF13 settings against one another. CuteChess, Ordo, `TopGM_6move.epd`, over 110,000 games overall, mostly below 500k nodes. The article supplies no per-pair scores, exact CPU or Fruit benchmark to verify the clock. SF13 with NNUE enabled still sometimes used classical evaluation. [Author's methods and comments](https://www.melonimarco.it/en/2021/03/08/stockfish-and-lc0-test-at-different-number-of-nodes/) · [SF13 evaluator:1049–77](https://github.com/official-stockfish/Stockfish/blob/sf_13/src/evaluate.cpp#L1049-L1077)
+- **Budget.** Carlini's `sftour` screen shows 62,397 nodes in 3.002 s, **20,785/s** in a single Sicilian Dragon position. Nominal 180 s/move is the equal-own-time comparison without pondering; his classical calculation credits opponent time. His port replaces the big net, shrinks and retrains the replacement, retunes search and restores correction history. [Screen](https://nicholas.carlini.com/writing/2026/chess/ppro-screen.png) · [Article, footnote a and HTML lines 983–1027](https://nicholas.carlini.com/writing/2026/algorithmic-improvements-chess.html#footnote1) · [Local clock](../../heracles/review/measurement/v35/speed/final33/plan.md#L5-L7)
+
+### Inferences
+
+I digitized Meloni's [1757 × 1096 graph](https://www.melonimarco.it/mm/wp-content/uploads/2021/03/stockfishnodes.png). Origin upper left, `x ≈ 114.2 + 174.35 log10(nodes)`, `rating ≈ 4000 − (y−25.5)×500/115.86`. For 20k, 50k, 100k, 200k, 500k, 1M, 4M, 16M nodes, blue SF13 marker centers have `y ≈ 325,267,234,203,177,163.5,139.5,126`; gray classical `382,324,284.5,260,228,213,180,155`. Interpolate **linearly in log nodes** between markers. One pixel ≈4.3 points. Rounded values below are readings of the Fruit-anchored experiment, **not SSDF entries**. [Budget source](https://nicholas.carlini.com/writing/2026/chess/ppro-screen.png)
+
+| Own seconds/move | Nodes if sustained | SF13 classical | SF13 NNUE enabled |
+|---:|---:|---:|---:|
+| 1 | 20,785 | 2470 | 2720 |
+| 10 | 207,850 | 2995 | 3240 |
+| 30 | 623,550 | 3145 | 3365 |
+| 180 | 3,741,300 | 3325 | 3505 |
+
+- Halving or doubling the assumed sustained speed at 180 s gives **3255–3380 classical, 3450–3535 NNUE**. Even the high-budget curve is a chain: e.g. its 256M NNUE marker reads ~3615, already ~46 above SSDF's actual Ryzen SF13 row. The clocks, search settings and opposition differ; matching one anchor does not guarantee the same spread. [Graph](https://www.melonimarco.it/mm/wp-content/uploads/2021/03/stockfishnodes.png) · [SSDF SF13 opponents](../../../chessmaster/research/sources/the-king-dekoning-tasc/ssdf_long.txt#L477-L481)
+
+### Gaps
+
+- No direct `sftour` result against Fruit, a specified stock engine at known nodes, or Heracles was located. Carlini's +78 =17 −5 against modern-hardware Crafty implies +323 score Elo, but lacks the match clock and a matched Crafty 11.13 SSDF row. His unspecified CCRL opponent settings do not close that gap. [Match and calibration](https://nicholas.carlini.com/writing/2026/algorithmic-improvements-chess.html#:~:text=wins%2078) · [Details checked previously](carlini.md#L50-L60)
+
+## How large a gap would Heracles have to close?
+
+### Takeaway
+
+**There is no empirical reason here to expect a large Heracles win.** Even giving Heracles the full benefit of its projected self-play gains, it comes out about **level with SF13 classical** and **170 points below SF13 with NNUE** under a one-for-one comparison of machine score differences. The decisive unknown is the actual playing cost of Carlini's modifications at the same search budget. [Heracles results](../../heracles/review/measurement/method/v33/README.md#L128-L151) · [Latest match](../../heracles/review/measurement/v35/speed/final33/plan.md#L11-L20) · [SF13 graph](https://www.melonimarco.it/mm/wp-content/uploads/2021/03/stockfishnodes.png)
+
+### Cited Findings
+
+- Heracles 3.3's three most frequent opponents can be priced **directly in the same SSDF snapshot**, bypassing human priors. Scores include adjudications. Last column is my calculation `S + 400 log10(points/(games−points))`. [Scored records:96–113](../../heracles/match/rr_runs_v33/fit_with_adjudication.json#L96-L113) · [Stop handling:114–125](../../heracles/review/measurement/method/v33/README.md#L114-L125) · [Matched SSDF rows:316–330](../../../chessmaster/research/sources/the-king-dekoning-tasc/ssdf_long.txt#L316-L330) · [Score transform:126–141](../../heracles/review/measurement/method/v33/rt_match.py#L126-L141)
+
+| Opponent | SSDF `S` (games) | Heracles points | Implied 3.3 performance |
+|---|---:|---:|---:|
+| Montreux 14 MHz | 2102 +26/−25 (829) | 132/159 | 2378 |
+| Portorose 68030/36 | 2145 +43/−38 (407) | 89.5/109 | 2410 |
+| RISC 2500 14 MHz | 2097 ±19 (1,276) | 35/43 | 2353 |
+
+- The present candidate's documented **interim** gain over 3.3 was **+332.6 [313.9,352.8]** score Elo, 681 opening pairs. The earlier factorial measured local slopes **196.3 and 141.1** self-play Elo/doubling. I use the existing declining-return model, with **160×** effective speed (110–220× sensitivity) including native optimization, and no separate unmeasured improvement for retuning. [Interim](../../heracles/review/measurement/v35/speed/final33/plan.md#L20) · [Factorial](../../heracles/review/measurement/method/F1/F1-ladder.json#L141-L154) · [Model derivation and tuning](heracles.md#L61-L78) · [Speed](hardware.md#L50-L55)
+
+### Inferences
+
+1. **Fit the overlap in machine units.** Solve `Σ games_i / (1 + 10^(b(S_i−R)/400)) = 256.5` over the 311 games above. At `b=1` (one local score Elo per SSDF point) this gives **R = 2386.3**, or **−443.7 vs Fruit**. Including all 12 mapped opponents gives 2390.9 (304.5/361). This is a hypothetical performance rating, holding list values fixed and ignoring color. [All scores](../../heracles/match/rr_runs_v33/fit_with_adjudication.json#L47-L119) · [SSDF mapping, fourth numeric column](../../../chessmaster/eval/scripts/anchor_rr_chess/ssdf_mapping.py#L18-L34)
+2. **Carry only raw increments.** With `M = 160 × seconds/180`, use `G = 128.76(1−0.8801^log₂(M))/(−ln 0.8801)` in self-play Elo. At 180 s, `G ≈ 612` (584–635 for 110–220×). Thus `H = R + (332.6 + G)/b`. At `b=1`, **H ≈ 3331, or +501 vs Fruit**; speed sensitivity **3303–3354**. At 30 s, `G≈458`, **H≈3177**. This favorable scenario carries repeated self-play gains in full into cross-engine play; **3331 is neither a human rating nor measured SSDF strength**. [Derivation](heracles.md#L61-L77) · [Measured match delta](../../heracles/review/measurement/v35/speed/final33/plan.md#L20)
+3. **Check the unit assumption using actual vintage scores.** For the 15 matched machines, select games where both participants are in [the mapping](../../../chessmaster/eval/scripts/anchor_rr_chess/ssdf_mapping.py#L18-L34) using the [result/stop rules](../../../chessmaster/eval/scripts/anchor_rr_chess/fit_ratings.py#L49-L87). Fit `p_white = 1/(1+10^(-(a+b(S_white−S_black))/400))`, draws ½, solving `Σ(y−p) = Σ(S_white−S_black)(y−p) = 0`. My read-only fit: **189 games** (183 played, 6 adjudicated), **b=1.304, a=−4.4**. Played only 1.313; omit Montreux 1.186; keep only both `S≥1834` 1.771 (80 games). Only two opening IDs (165 at 0, 24 at 36). Using `b=1.304` throughout the Heracles calculation gives **R=2324, H=3048** at 180 s. This is a sensitivity check on the Heracles side; the old pool cannot establish the transfer for modern self-play or the Ordo ladder. [Records](../../../chessmaster/eval/runs/anchor_rr_chess/games/) · [Example opening field](../../../chessmaster/eval/runs/anchor_rr_chess/games/alm32-W_amsterd-B__o000.json#L1-L11) · [Adjudications](../../../chessmaster/eval/runs/anchor_rr_chess/adjudication/adjudications/)
+4. **Alternative hardware check.** Keep the full +333 candidate gain but substitute the matched REBEL 8 benchmark's `41.9 log₂(160) ≈ 307` SSDF hardware points for +612. This yields **3026**. This single historical slope need not describe Heracles; it illustrates the risk of carrying every point of self-play gain into a list. Do not add both hardware estimates. [REBEL calculation](hardware.md#L97-L100)
+
+**Break-even, 180 s.** Define `D = 3503 − C`, where `C` is the unknown performance of Carlini's modified engine in the **Fruit-linked** comparison and 3503 is the interpolated SF13 NNUE reference. Allowing for all changes including search, `D` may have either sign. At `b=1`, `H−C ≈ D−172`. Thus Heracles needs Carlini's port to lag that reference by **~170 points to tie, ~270 for a 100-point lead**. Equivalently, for the tie the 3.74M-node port would have to play like stock SF13 NNUE at **~442k nodes/move**; for a 100-point Heracles lead, **~197k**, by inverting the same curve. Against the classical proxy the corresponding gap is only **+5** for Heracles. At `b=1.304` the NNUE deficits required are **~455/~555**. A 100-point lead here is in the hypothetical machine comparison; even the score-logistic interpretation (64% in a direct match) requires another assumption. [Curve](https://www.melonimarco.it/mm/wp-content/uploads/2021/03/stockfishnodes.png) · [Score convention](../../heracles/review/measurement/method/v33/rt_match.py#L126-L141)
+
+### Gaps
+
+- The local **κ=2.37** is a stretch in a prior-anchored win/draw/loss model. The project's **0.82** is a regression of fitted historical ratings on SSDF ratings. Neither is the score slope `b` above. The separate ~2850–2950 project projection should stay separate. No head-to-head prediction, confidence bound, or even sign is established; the illustrative `D` also absorbs clock, opening and cross-list errors. [Model](../../../chessmaster/eval/scripts/anchor_rr_chess/fit_ratings.py#L7-L18) · [κ fit](../../../chessmaster/eval/runs/anchor_rr_chess/fit_27nov_human_b/ratings.md#L1-L4) · [List regression](../../../chessmaster/docs/SSDF_to_Anchor_Scale_13Dec2026.md#L7-L27)
+
+## Do direct SF17 or local tests identify the missing penalty?
+
+### Takeaway
+
+The available short-budget tests show that evaluator and training choices can matter by hundreds of points. They do not measure Carlini's network. [SF17 test](https://www.melonimarco.it/en/2025/11/15/the-evolution-of-stockfish-quantitative-and-qualitative-analysis-at-fixed-nodes/) · [Carlini's changes](https://nicholas.carlini.com/writing/2026/algorithmic-improvements-chess.html#:~:text=Fine-tune%20the%20NNUE%20on-policy)
+
+### Cited Findings
+
+- Meloni's November 2025 **20k nodes/move** test lists SF17 **3322 ±7 (17,507 games)**, SF17.1 **3330 ±7 (17,508)**, SF13 **2950 ±6 (17,510)**. He linked SF17.1 to his timed list. Relative to contemporary **Rebel 6 UCI 2450 ±16 (4,634)**, SF17 is +872. Matching that to **Rebel 6 P90 2310 +31/−29 (540)** gives **3182** for *full* SF17 at roughly one screenshot-second, assuming identical Rebel strength and point spread. His timed list used a modern CPU scaled to emulate P90 work. Neither the clocks nor executable are identical. [Fixed-node rows 3–24](https://www.melonimarco.it/mm/wp-content/uploads/2025/11/Stockfish20knodes.txt) · [Methods](https://www.melonimarco.it/en/2025/11/15/the-evolution-of-stockfish-quantitative-and-qualitative-analysis-at-fixed-nodes/) · [Contemporaneous list, line 136](https://www.melonimarco.it/mm/wp-content/uploads/2025/11/ratinglist23-11-2025.txt) · [SSDF row 270](../../../chessmaster/research/sources/the-king-dekoning-tasc/ssdf_long.txt#L270)
+- **Check on that translation:** the same shift gives **2810 for SF13 at 20k**, about **100 above** the Fruit-linked 2708. The 2025 +372 SF17 vs SF13 gap at 20k cannot be carried to millions of nodes. E.g. Meloni's [2022 article](https://www.melonimarco.it/2022/06/12/stockfish-15-e-lc0-test-al-variare-del-numero-dei-nodi/) and [graph](https://www.melonimarco.it/mm/wp-content/uploads/2022/06/ratings2022.png) show the SF15–13 gap shrinking from ~250 at 20k to ~100 near 4M (blue/orange separation 42 pixels at 20k, 19 at 2M, 15 at 5M; 83.4 pixels/500 points). His [December 2026 list](https://www.melonimarco.it/en/2026/12/21/chess-rating-list-anchored-on-rebel-6-uci-pentium-90/) lowered Rebel's anchor by 100. Mixing years would introduce an artificial shift.
+- **A misleading ablation:** Stockfish's initial dual-net work reported **−318.1 ±2.1 at 25k** for an L1-128 trained exclusively on materially imbalanced positions against another **same-width** net trained on standard data. Stock SF17 selects the small net on imbalance and sometimes re-evaluates with the large one. Carlini retrained his evaluator. The −318 cannot be used as his deduction. [Original experiment](https://github.com/official-stockfish/Stockfish/pull/4915) · [SF17 code:48–75](https://github.com/official-stockfish/Stockfish/blob/sf_17/src/evaluate.cpp#L48-L75) · [Port](https://nicholas.carlini.com/writing/2026/algorithmic-improvements-chess.html#:~:text=Add%20correction%20history)
+
+### Inferences
+
+- The practical missing datum is `sftour`'s score against SF13 NNUE at **~440k** fixed nodes, with the port at **180 seconds**, or an equivalent opponent near that strength. Fifty percent would match the favorable Heracles scenario under the stated assumptions. A direct paired native-build match would avoid the entire chain. [Budget and curve](https://www.melonimarco.it/mm/wp-content/uploads/2021/03/stockfishnodes.png) · [Paired design](../../heracles/review/measurement/v35/speed/final33/plan.md#L5-L7)
+
+### Gaps
+
+- I found no completed common-opponent ladder in either workspace. `chessmaster` proposed one; its **50k** `simpleEval` match uses a material-only Stockfish branch against Lichess-pinned Maia/dala. `sf_capped.py` controls **Super Forte A**. Heracles' SF19 **100k** test judged positions and failed its own prediction test; SF19 depth 20 adjudicated stops. None supplies a playing result against a specified modern Stockfish at a transferable budget. [Proposal:34–37](../../../chessmaster/docs/Anchor_Pool_Proposal.md#L34-L37) · [simpleEval:5](../../../chessmaster/eval/engines/simpleEval/REPORT.md#L5) · [Super Forte:1–8](../../../chessmaster/eval/scripts/sf_capped.py#L1-L8) · [P1:197–232](../../heracles/review/measurement/method/README.md#L197-L232) · [Adjudication:114–121](../../heracles/review/measurement/method/v33/README.md#L114-L121)
