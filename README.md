@@ -1,5 +1,9 @@
 # Heracles — Grandmaster-Strength 68K-NNUE Chess Engine for the Macintosh Plus
 
+<p align="center">
+  <img src="docs/heracles-3.6-screenshot.png" alt="Heracles 3.6 running on a Macintosh Plus (512×342 1-bit monochrome)" width="512" height="342" />
+</p>
+
 **Heracles** is a two-part project whose goal is to build the strongest possible chess engine that runs natively on a **1986/1987 Apple Macintosh Plus** (7.8336 MHz Motorola MC68000, 4 MB RAM, 512×342 1-bit display, booting from a single 800 KB floppy disk):
 
 * **Part 1 — Max Plus:** A custom high-speed headless Macintosh Plus emulator (`src/`, `third_party/`) reaching **~3,084× real time** on one core (**~16,692×** across 6 cores) to power automated 68000 testing and thousands of tournament games.

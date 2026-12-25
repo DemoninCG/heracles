@@ -3,6 +3,7 @@ maxplus
 *.o
 *.pbm
 *.png
+!docs/heracles-3.6-screenshot.png
 __pycache__/
 *.pyc
 heracles/build/
