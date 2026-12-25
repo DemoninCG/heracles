@@ -50,6 +50,7 @@ resource 'MENU' (130) {
         "Move Now", noIcon, "M", noMark, plain;
         "Flip Board", noIcon, "F", noMark, plain;
         "Cycle Book Mode", noIcon, "B", noMark, plain;
+        "Ponder", noIcon, "P", noMark, plain;
         "-", noIcon, noKey, noMark, plain;
         "1 sec / move", noIcon, "1", noMark, plain;
         "3 sec / move", noIcon, "2", check, plain;

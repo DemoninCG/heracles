@@ -6,17 +6,17 @@
     "-DC3=3",
     "-DQ_MARGIN=31"
   ],
-  "application": "7e134b865fac060a8ba91b4451522afa62ff3dcab612a426b217648fcc5f53df",
-  "free_hfs_bytes": 8704,
-  "context_offset": 261108,
+  "application": "1a7778260ebd8369336ad08250112133389139de117ea68b39749b030415e719",
+  "free_hfs_bytes": 5120,
+  "context_offset": 261916,
   "main_nodes": 20497788,
-  "main_ticks": 1381606,
+  "main_ticks": 1381605,
   "counts_per_s": 890.17,
   "sha256": {
-    "Heracles-3.6-source.tar.gz": "e277b0d96367f9345b209c17f3ddfb527896791cdbceb32dc2edd293af2f7621",
-    "Heracles-3.6.dc42": "76e93ef3cc911344ce509489050a52ac56a7b8c70dcdf6c49b82fb3988f1e3d9",
-    "Heracles-3.6.dsk": "b1e7c8a3c72662fcf39983ded838181c63c0359eca00c749242b11ec6fdce5a5",
-    "Heracles-3.6.elf": "9002a62803d434163401427d7e4534f010e65641e66ad4c8b9d8c0689bbc7344",
+    "Heracles-3.6-source.tar.gz": "51470d556c3c95d3a170508ac9ddac55ddcc1564d5c0f8be207a9eab422a4739",
+    "Heracles-3.6.dc42": "bb43dd19f144d856f2724e20bf4d5e5c6fd3749ccc53fa87e96aed6518761f62",
+    "Heracles-3.6.dsk": "b208830d1d96b250f25ea300e328823f073bd063a53b3f5be760f4f97d8c88c8",
+    "Heracles-3.6.elf": "02766602ed72173aab1b65895afbead15769e066c22b7e1777246c3b7794d4d6",
     "probe": "6576775adcc944f4797a5be2759fc8b1448a459ccf5680f95dbe4515fea7b450",
     "uci": "b787661b1c7021355b3dc07b950622f9cf2e1d4fdfd6b5bb11ac3454ed350a89"
   }
