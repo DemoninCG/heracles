@@ -1,5 +1,7 @@
 # Future Ideas — Untested & Promising Leads
 
+**Project status · 2026-12-25 · COMPLETE (Heracles 3.6 locked).** [Heracles 3.6](../heracles/releases/README.md) is the final release: **87.04% (+330.9 [+316.5, +346.2] self-play Elo)** vs released 3.3 in [2,400 cyclic 40/2 games](../heracles/review/measurement/v35/speed/final33/plan.md) (**~2,597 FIDE-equivalent**) at **890.17 68000 counts/s** (+78.2% over 3.5). The entries below are preserved as the project's historical idea tracker.
+
 This is the central project-wide tracker for **untested, speculative, or partially-tested
 ideas** for Heracles (the 68K chess engine) and Max Plus (the Macintosh Plus emulator).
 It is intentionally separate from `docs/FUTURE_EXPERIMENTS.md` (which tracks concrete Max Plus

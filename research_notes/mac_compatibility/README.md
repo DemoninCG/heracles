@@ -1,5 +1,7 @@
 # Heracles 3.6 candidate on the Macintosh Plus and II · 24 December 2026
 
+*Note (2026-12-25 cleanup): `heracles/build/fast35/final33/mac.dsk` was removed after the engine was locked in as [`heracles/releases/3.6/Heracles-3.6.dsk`](../../heracles/releases/3.6/Heracles-3.6.dsk) (identical engine except for the version byte `3.5` → `3.6`).*
+
 **The 800 KiB floppy boots straight into a playable game on both emulated Macs.** Use a 4 MiB Plus or a 4 or 8 MiB Macintosh II with the revision B ROM. These are the configurations verified here. No physical Mac was tested.
 
 I used private copies of `heracles/build/fast35/final33/mac.dsk` as the only disk, with the System 6.0.8 installation already on it. The [candidate manifest](../../heracles/review/measurement/v35/speed/final33/evidence/engine.json) identifies `swift` commit `749effc`, still labelled **3.5** on screen. The source disk matched SHA-256 `0bf57f762717dcb8451fafc274a191b717cd438db3703b2909a3a60b083bbb5b` before and after the tests.

@@ -1,12 +1,39 @@
-# Heracles — Part 1: Max Plus (High-Speed Headless Macintosh Plus Emulator)
+# Heracles — Grandmaster-Strength 68K-NNUE Chess Engine for the Macintosh Plus
 
-## Overview
+**Heracles** is a two-part project whose goal is to build the strongest possible chess engine that runs natively on a **1986/1987 Apple Macintosh Plus** (7.8336 MHz Motorola MC68000, 4 MB RAM, 512×342 1-bit display, booting from a single 800 KB floppy disk):
 
-**Heracles** is a two-part project. **Part 1** (**Max Plus**) has a single objective:
+* **Part 1 — Max Plus:** A custom high-speed headless Macintosh Plus emulator (`src/`, `third_party/`) reaching **~3,084× real time** on one core (**~16,692×** across 6 cores) to power automated 68000 testing and thousands of tournament games.
+* **Part 2 — Heracles (`heracles/`):** A from-scratch C + hand-written MC68000 assembly neural-network (**68K-NNUE**) chess engine built with Retro68.
+
+## Final Result — Heracles 3.6
+
+The final release, **[Heracles 3.6](heracles/releases/README.md)**, scores **87.04% (+330.9 [+316.5, +346.2] self-play Elo)** over the externally rated **Heracles 3.3 (2,457 FIDE)** across **2,400 cyclic 40/2 games** on the emulated Macintosh Plus ([match record](heracles/review/measurement/v35/speed/final33/plan.md)) — an estimated **~2,597 FIDE-equivalent** (`2,457 + 330.9 / 2.37`) at **890.17 68000 counts/s**, fitting on a self-booting 800 KB System 6.0.8 floppy with **5,120 bytes** free.
+
+| Release | Key Milestone | Strength (FIDE-equivalent, 40/2) |
+|---|---|---|
+| Chessmaster 2000 (1986) | Contemporary Mac Plus L6 reference | `1784 FIDE` |
+| Heracles 1.0 → 2.0 | Hand-crafted eval + 68000 asm search/movegen | `2165 → 2294 FIDE` |
+| Heracles 3.0 → 3.2 | `(768→48)×2` 68K-NNUE, `NE_PAIR_Q128` LUT, 68000 search speedups | `2334 → 2402 / 2356 FIDE` |
+| Heracles 3.3 | K90T8 readout + ALPHARED1; 361-game MAME anchor gauntlet | **`2457 FIDE`** (95% CI `2432–2490`) |
+| Heracles 3.4 | `(768→112)×2` wide H112 NNUE, CORR/CONTH/SE (+94.8 vs 3.3) | `~2497 FIDE` |
+| Heracles 3.5 | Tempo bias, SPSA retune, 1 MiB TT + 512 KiB EC + D37-R4 bank, DEFLATE loader (+164.4 vs 3.3) | `~2526 FIDE` |
+| **Heracles 3.6 (final)** | Full 68000 asm search core (`core68k.S`), `x1` H112 net, tuned relaxed search (**890.17 counts/s**, +330.9 vs 3.3) | **`~2597 FIDE`** |
+
+* **Ready-to-boot disk images & source archives:** [`heracles/releases/`](heracles/releases/README.md) (`Heracles-3.6.dsk`, `Heracles-3.6.dc42`, `Heracles-3.6-source.tar.gz`, Linux `uci`)
+* **Engine details, Mac Plus transfer & build instructions:** [`heracles/README.md`](heracles/README.md)
+* **Macintosh Plus & Macintosh II emulator verification:** [`research_notes/mac_compatibility/README.md`](research_notes/mac_compatibility/README.md)
+
+---
+
+## Part 1: Max Plus (High-Speed Headless Macintosh Plus Emulator)
+
+### Overview
+
+**Max Plus** has a single objective:
 
 > Build **Max Plus**, the **fastest possible accurate headless emulator for the Macintosh Plus (4 MB RAM)** on x86-64 Linux, designed to power automated Mac Plus software workflows in Part 2 (**Heracles**).
 
-## Chosen Approach
+### Chosen Approach
 
 **Custom thin headless wrapper around an x86-64 JIT 68000 core** (with a selectable exact 68000 interpreter for verification and fallback).
 
@@ -63,11 +90,26 @@ python3 tests/check_cm2000_accuracy.py --extra "fast:--fast"
 - `--clock-scale <F>`: Scale effective CPU cycles/tick (e.g. `0.95` to match MAME `macplus` video-DMA contention).
 - `--fast`: Preset enabling `--relax-slice --no-align-check --fast-smc --idle-skip --hle`.
 
-## Documentation Index
+## Documentation & Reports Index
 
-* [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Hardware model, CPU/JIT design, event scheduler, and headless control interface.
-* [`docs/PERFORMANCE_AND_ACCURACY.md`](docs/PERFORMANCE_AND_ACCURACY.md) — Ultimate goal derivation, Tier 1 (exact) vs. Tier 2 (relaxed/calibrated) accuracy modes, and verification gates.
-* [`docs/ROADMAP.md`](docs/ROADMAP.md) — Phased implementation plan from bootable exact oracle to peak JIT performance.
+### Engine & Releases
+* [`heracles/README.md`](heracles/README.md) — Heracles 3.6 architecture, strength progression, real Mac Plus transfer, and build/test commands.
+* [`heracles/releases/README.md`](heracles/releases/README.md) — Released disk images (1.0–3.6), source archives, checksums, and build provenance.
+* [`research_notes/mac_compatibility/README.md`](research_notes/mac_compatibility/README.md) — Boot, mouse play, and engine checks on MAME and Mini vMac (Macintosh Plus & II).
+
+### Research Reports
+* [`reports/Heracles final architecture push.md`](reports/Heracles%20final%20architecture%20push.md) — Architecture evaluation and headroom study.
+* [`reports/Heracles architecture trials.md`](reports/Heracles%20architecture%20trials.md) — Controlled architecture trial results.
+* [`reports/Superoptimizing Heracles for tournament play.md`](reports/Superoptimizing%20Heracles%20for%20tournament%20play.md) — Coupled superoptimization agenda.
+* [`reports/Superoptimization after Heracles 3.5.md`](reports/Superoptimization%20after%20Heracles%203.5.md) — Where superoptimization still helps after 3.5.
+* [`reports/Heracles on the Pentium Pro.md`](reports/Heracles%20on%20the%20Pentium%20Pro.md) — Scaling estimate for Heracles 3.6 on a Pentium Pro.
+* [`reports/Carlini against humans in 1996.md`](reports/Carlini%20against%20humans%20in%201996.md) — Historical rating-scale comparison.
+
+### Max Plus & Project Records
+* [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Max Plus hardware model, CPU/JIT design, event scheduler, and headless control interface.
+* [`docs/PERFORMANCE_AND_ACCURACY.md`](docs/PERFORMANCE_AND_ACCURACY.md) — Max Plus ultimate goal derivation, Tier 1 (exact) vs. Tier 2 (relaxed/calibrated) accuracy modes, and verification gates.
+* [`docs/ROADMAP.md`](docs/ROADMAP.md) — Phased Max Plus implementation plan from bootable exact oracle to peak JIT performance.
 * [`docs/FUTURE_EXPERIMENTS.md`](docs/FUTURE_EXPERIMENTS.md) — Ideas for potential future Max Plus performance and architecture experiments.
-* [`docs/FUTURE_IDEAS.md`](docs/FUTURE_IDEAS.md) — Tracker for promising project-wide ideas.
+* [`docs/FUTURE_IDEAS.md`](docs/FUTURE_IDEAS.md) — Historical tracker of project-wide ideas (closed at Heracles 3.6).
 * [`docs/TRIED_IDEAS.md`](docs/TRIED_IDEAS.md) — Experiment record for Heracles and Max Plus, including failures and inconclusive results.
+* [`docs/ARCHIVED_BRANCHES.md`](docs/ARCHIVED_BRANCHES.md) — Summary of findings from the archived research branches (`approx/v3.2`, `method/m1`, `review/search-ideas`).
