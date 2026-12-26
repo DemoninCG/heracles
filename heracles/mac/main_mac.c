@@ -459,19 +459,9 @@ static void draw_panel(void)
     TextFont(systemFont);
     TextSize(12);
     draw_cstr(PANEL_X, y, "HERACLES " HERACLES_VERSION);
-    y += 18;
 
     TextFont(4); /* Monaco */
     TextSize(9);
-
-    p = append_str(buf, "TT:");
-    p = append_uint(p, tt_size_bytes() / 1024u);
-    p = append_str(p, "K Bk:");
-    p = append_uint(p, book_entry_count());
-    p = append_str(p, "(");
-    p = append_str(p, bms);
-    append_str(p, ")");
-    draw_cstr(PANEL_X, y, buf);
 
     draw_cstr(PANEL_X, STATUS_Y, g_status_str);
     y = STATUS_Y + 20;

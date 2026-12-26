@@ -12,7 +12,7 @@
 
 ## Heracles 3.6, locked in on 2026-12-25
 
-890.17 counts/s on the emulated Mac Plus, +78.2% over 3.5. The engine is the one that played the match against 3.3 except for the version digit (`589158e`), verified across 299 searches on both emulator cores, 2,000 held-out and 9,673 stress searches, every evaluation-cache write in 2,299 searches, four kinds of memory failure, move generation, boot, memory and disk space. The Mac UI was subsequently polished with native 1:1 `28×28` Staunton pieces, crisp `7×9` coordinates, and optional pondering (off by default and disabled in mailbox evaluations), leaving `heracles/engine/` and the 68000 assembly cores untouched and re-verified on all 299 suite searches (1,381,605 main ticks, 890.17 counts/s, 5,120 bytes free on the 800K floppy). Checksums are in `3.6/engine.json`.
+890.17 counts/s on the emulated Mac Plus, +78.2% over 3.5. The engine is the one that played the match against 3.3 except for the version digit (`589158e`), verified across 299 searches on both emulator cores, 2,000 held-out and 9,673 stress searches, every evaluation-cache write in 2,299 searches, four kinds of memory failure, move generation, boot, memory and disk space. The Mac UI was subsequently polished with native 1:1 `28×28` Staunton pieces, crisp `7×9` coordinates, and optional pondering (off by default and disabled in mailbox evaluations), leaving `heracles/engine/` and the 68000 assembly cores untouched and re-verified on all 299 suite searches (1,381,606 main ticks, 890.17 counts/s, 5,120 bytes free on the 800K floppy). Checksums are in `3.6/engine.json`.
 
 Build from this repository (the Mac disk needs Podman with the Retro68 image and a System 6 800K disk image):
 

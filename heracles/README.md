@@ -31,7 +31,7 @@ All ratings sit on the same calibrated dedicated-chess-computer FIDE scale (`kap
 - **Final 40/2 Match vs Heracles 3.3 (`2,400` games, `1,200` color-reversed pairs, book OFF, Max Plus `--clock-scale 0.95`):** `+1836 =506 -58` (**87.04%**, **+330.9 [+316.5, +346.2]** self-play Elo; White 88.3%, Black 85.8%; 0 illegal moves, 0 flags; all 312,394 moves replayed bit-for-bit in host C; live speed **901.6** vs 559.2 counts/s).
 - **2,597 FIDE-equivalent estimate:** `2,457 + 330.9 / 2.37 = 2,597` (match-only 95% interval `2,590–2,603`; excludes 3.3's anchor uncertainty `2,432–2,490` and scale factor `kappa = 2.37` uncertainty).
 - **Correctness & Hardware Gates (all repeated and passed after final version bump `589158e`):**
-  - **299** suite searches exact on both Max Plus cores (`890.17` counts/s; `1,381,605` main ticks for `20,497,788` counts; verified again after the Mac UI/ponder polish).
+  - **299** suite searches exact on both Max Plus cores (`890.17` counts/s; `1,381,606` main ticks for `20,497,788` counts; verified again after the Mac UI/ponder polish).
   - **2,000** held-out searches + **9,673** targeted stress searches exact against host C (`probe`).
   - Every evaluation-cache write across **2,299** searches (`23,670,376` transfers) matched host C bit-for-bit.
   - **4** forced memory-allocation failure modes, **11/11** host perfts (`16,675,186` nodes), **3/3** 68000 perfts on both cores, boot (`~1,151` ticks), RAM headroom (`183.5 KB` free after window open), and floppy space (**5,120 bytes** free) all passed.
@@ -70,7 +70,7 @@ Heracles 3.3's **2,457 FIDE** anchor rating (`361` games: `300` completed + `61`
 ## Transferring to Your Real 1987 Mac Plus (via Mac LC III)
 
 Released artifacts in [`heracles/releases/3.6/`](releases/3.6/):
-- **`Heracles-3.6.dc42`** (819,284 bytes) — **Self-booting 800 KB minimal System 6.0.8 + Heracles 3.6** in Apple Disk Copy 4.2 format (recommended for writing on the LC III; data checksum `0xBEFE26A2`, **5,120 bytes** free on HFS volume)
+- **`Heracles-3.6.dc42`** (819,284 bytes) — **Self-booting 800 KB minimal System 6.0.8 + Heracles 3.6** in Apple Disk Copy 4.2 format (recommended for writing on the LC III; data checksum `0xF8E2C6F9`, **5,120 bytes** free on HFS volume)
 - **`Heracles-3.6.dsk`** (819,200 bytes) — Raw 800 KB HFS image with the same contents
 - **`Heracles-3.6-source.tar.gz`** — Standalone `engine/` and `mac/` source snapshot
 - **`uci`** / **`probe`** — Linux x86-64 UCI engine and bit-exact replay oracle
@@ -80,7 +80,7 @@ Released artifacts in [`heracles/releases/3.6/`](releases/3.6/):
 2. Insert the 1.44 MB floppy into the **Mac LC III** (with PC Exchange / Apple File Exchange) and copy `Heracles-3.6.dc42` to the LC III's hard drive.
 3. Launch **Disk Copy 4.2** on the LC III, select **Load Image File...** -> `Heracles-3.6.dc42`, then click **Make a Copy** and insert your blank **800 KB DD floppy**.
 4. Eject and insert the 800 KB floppy into your **4 MB Macintosh Plus** and power on:
-   - System 6.0.8 boots automatically and auto-launches **Heracles 3.6** (`TT:1024K Bk:5100(Best)`).
+   - System 6.0.8 boots automatically and auto-launches **Heracles 3.6**.
    - Click pieces to move, click **Move Now** (`Cmd-M`) to have Heracles play immediately, click **Book** (`Cmd-B`) to cycle Book Mode (`Best` / `Var` / `Off`), click **Ponder** (`Cmd-P`) to toggle thinking on your turn (off by default), click **Time +/-** (or use the `Engine` menu) to choose `1/3/5/15/30 sec/mv`, `Game / 15 min`, or `40 / 2 hr (Tourn.)`, press **`Cmd-.`** to interrupt a search, or **`Cmd-Q`** to quit cleanly back to Finder.
 
 ---
