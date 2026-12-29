@@ -1,0 +1,170 @@
+year,event,program,hardware,opponent,opp_rating,opp_rating_type,n,points,clock,ssdf_row,ssdf_rating,speed_ratio,confidence,source
+1991,AEGON,MChess,486/25 (CCR 1991a),"Van der Vliet,Fredrik",2330,FIDE,1,0,40/2h,MChess 1.1-1.71 486/33 MHz,2100,0.76,med,csvn.nl Aegon 1991
+1991,AEGON,MChess,486/25 (CCR 1991a),"Van der Berg,Ad",2230,FIDE,1,1,40/2h,MChess 1.1-1.71 486/33 MHz,2100,0.76,med,csvn.nl Aegon 1991
+1991,AEGON,MChess,486/25 (CCR 1991a),"Piket,Jeroen",2550,FIDE,1,0,40/2h,MChess 1.1-1.71 486/33 MHz,2100,0.76,med,csvn.nl Aegon 1991
+1991,AEGON,MChess,486/25 (CCR 1991a),"Jongsma,Alexander",2295,FIDE,1,1,40/2h,MChess 1.1-1.71 486/33 MHz,2100,0.76,med,csvn.nl Aegon 1991
+1991,AEGON,MChess,486/25 (CCR 1991a),"Christiansen,Larry Mark",2590,FIDE,1,1,40/2h,MChess 1.1-1.71 486/33 MHz,2100,0.76,med,csvn.nl Aegon 1991
+1991,AEGON,Mephisto 60 MHz,"Lyon 68030 at 60 MHz, 'perhaps with some improvements' (CCR 1991a)","Piket,Jeroen",2550,FIDE,1,0,40/2h,Mephisto Lyon 68030 36 MHz,2156,1.67,med,csvn.nl Aegon 1991
+1991,AEGON,Mephisto 60 MHz,"Lyon 68030 at 60 MHz, 'perhaps with some improvements' (CCR 1991a)","Cifuentes Parada,Roberto",2510,FIDE,1,1,40/2h,Mephisto Lyon 68030 36 MHz,2156,1.67,med,csvn.nl Aegon 1991
+1991,AEGON,Mephisto 60 MHz,"Lyon 68030 at 60 MHz, 'perhaps with some improvements' (CCR 1991a)","Sosonko,Gennadi",2520,FIDE,1,1,40/2h,Mephisto Lyon 68030 36 MHz,2156,1.67,med,csvn.nl Aegon 1991
+1991,AEGON,Mephisto 60 MHz,"Lyon 68030 at 60 MHz, 'perhaps with some improvements' (CCR 1991a)","Christiansen,Larry Mark",2590,FIDE,1,0.5,40/2h,Mephisto Lyon 68030 36 MHz,2156,1.67,med,csvn.nl Aegon 1991
+1991,AEGON,Mephisto 60 MHz,"Lyon 68030 at 60 MHz, 'perhaps with some improvements' (CCR 1991a)","Van der Wiel,John TH",2530,FIDE,1,0,40/2h,Mephisto Lyon 68030 36 MHz,2156,1.67,med,csvn.nl Aegon 1991
+1991,AEGON,Mephisto Lyon,SS_35,"Cifuentes Parada,Roberto",2510,FIDE,1,0,40/2h,Mephisto Lyon 68020 12 MHz,2055,1,med,csvn.nl Aegon 1991
+1991,AEGON,Mephisto Lyon,SS_35,"Sosonko,Gennadi",2520,FIDE,1,0,40/2h,Mephisto Lyon 68020 12 MHz,2055,1,med,csvn.nl Aegon 1991
+1991,AEGON,Mephisto Lyon,SS_35,"Van der Berg,Ad",2230,FIDE,1,0,40/2h,Mephisto Lyon 68020 12 MHz,2055,1,med,csvn.nl Aegon 1991
+1991,AEGON,Mephisto Lyon,SS_35,"Van der Vliet,Fredrik",2330,FIDE,1,1,40/2h,Mephisto Lyon 68020 12 MHz,2055,1,med,csvn.nl Aegon 1991
+1991,AEGON,Novag Super Exp. B,label,"Wind,Michiel A",2315,FIDE,1,0,40/2h,Novag Super Expert B 6502 6 MHz sel 4,1828,1,med,csvn.nl Aegon 1991
+1991,AEGON,Novag Super Exp. B,label,"Cifuentes Parada,Roberto",2510,FIDE,1,0,40/2h,Novag Super Expert B 6502 6 MHz sel 4,1828,1,med,csvn.nl Aegon 1991
+1991,AEGON,Mephisto 68030,'Lyon?' 68030 (CCR 1991a),"Cifuentes Parada,Roberto",2510,FIDE,1,0,40/2h,Mephisto Lyon 68030 36 MHz,2156,1,low,csvn.nl Aegon 1991
+1991,AEGON,Mephisto 68030,'Lyon?' 68030 (CCR 1991a),"Van der Vliet,Fredrik",2330,FIDE,1,0.5,40/2h,Mephisto Lyon 68030 36 MHz,2156,1,low,csvn.nl Aegon 1991
+1991,AEGON,Mephisto 68030,'Lyon?' 68030 (CCR 1991a),"Bronstein,David I",2460,FIDE,1,1,40/2h,Mephisto Lyon 68030 36 MHz,2156,1,low,csvn.nl Aegon 1991
+1991,AEGON,Mephisto 68030,'Lyon?' 68030 (CCR 1991a),"Van der Wiel,John TH",2530,FIDE,1,0,40/2h,Mephisto Lyon 68030 36 MHz,2156,1,low,csvn.nl Aegon 1991
+1991,AEGON,Mephisto 68030,'Lyon?' 68030 (CCR 1991a),"Wind,Michiel A",2315,FIDE,1,0,40/2h,Mephisto Lyon 68030 36 MHz,2156,1,low,csvn.nl Aegon 1991
+1991,AEGON,Fidelity Avant G9,Elite 9 (CCR 1991a),"Sosonko,Gennadi",2520,FIDE,1,0.5,40/2h,Fidelity Elite Version 9 68030 32 MHz,2027,1,med,csvn.nl Aegon 1991
+1991,AEGON,Fidelity Avant G9,Elite 9 (CCR 1991a),"Van der Berg,Ad",2230,FIDE,1,0,40/2h,Fidelity Elite Version 9 68030 32 MHz,2027,1,med,csvn.nl Aegon 1991
+1991,AEGON,Fidelity Avant G9,Elite 9 (CCR 1991a),"Jongsma,Alexander",2295,FIDE,1,0,40/2h,Fidelity Elite Version 9 68030 32 MHz,2027,1,med,csvn.nl Aegon 1991
+1991,AEGON,Novag Super Exp. C,label,"Krabbe,Tim",2290,FIDE,1,0,40/2h,Novag Super Expert C 6502 6 MHz Sel 5,1868,1,med,csvn.nl Aegon 1991
+1992,AEGON,Mephisto 68030,"'VANCOUVER 68030/60, commercial x 1.7' (SS_41 p.6)","Perez Garcia,Hebert",2245,FIDE,1,1,40/2h,Mephisto Vancouver 68030 36 MHz,2133,1.67,high,csvn.nl Aegon 1992
+1992,AEGON,Mephisto 68030,"'VANCOUVER 68030/60, commercial x 1.7' (SS_41 p.6)","Cifuentes Parada,Roberto",2540,FIDE,1,1,40/2h,Mephisto Vancouver 68030 36 MHz,2133,1.67,high,csvn.nl Aegon 1992
+1992,AEGON,Mephisto 68030,"'VANCOUVER 68030/60, commercial x 1.7' (SS_41 p.6)","Vaganian,Rafael",2590,FIDE,1,0.5,40/2h,Mephisto Vancouver 68030 36 MHz,2133,1.67,high,csvn.nl Aegon 1992
+1992,AEGON,Mephisto 68030,"'VANCOUVER 68030/60, commercial x 1.7' (SS_41 p.6)","Bronstein,David I",2465,FIDE,1,0,40/2h,Mephisto Vancouver 68030 36 MHz,2133,1.67,high,csvn.nl Aegon 1992
+1992,AEGON,Gideon WK,'GIDEON/32' (SS_41 p.6),"Cifuentes Parada,Roberto",2540,FIDE,1,0,40/2h,ChessMachine Gideon 3.1 ARM2 32 MHz,2213,1,med,csvn.nl Aegon 1992
+1992,AEGON,Gideon WK,'GIDEON/32' (SS_41 p.6),"Wind,Michiel A",2315,FIDE,1,1,40/2h,ChessMachine Gideon 3.1 ARM2 32 MHz,2213,1,med,csvn.nl Aegon 1992
+1992,AEGON,Gideon WK,'GIDEON/32' (SS_41 p.6),"Bronstein,David I",2465,FIDE,1,0,40/2h,ChessMachine Gideon 3.1 ARM2 32 MHz,2213,1,med,csvn.nl Aegon 1992
+1992,AEGON,Gideon WK,'GIDEON/32' (SS_41 p.6),"Jongsma,Alexander",2295,FIDE,1,1,40/2h,ChessMachine Gideon 3.1 ARM2 32 MHz,2213,1,med,csvn.nl Aegon 1992
+1992,AEGON,Gideon WK,'GIDEON/32' (SS_41 p.6),"Piket,Jeroen",2615,FIDE,1,0,40/2h,ChessMachine Gideon 3.1 ARM2 32 MHz,2213,1,med,csvn.nl Aegon 1992
+1992,AEGON,The King,'KING/32' (SS_41 p.6),"Piket,Jeroen",2615,FIDE,1,0,40/2h,ChessMachine The King 2 ARM 30-32 MHz,2200,1,med,csvn.nl Aegon 1992
+1992,AEGON,The King,'KING/32' (SS_41 p.6),"Van der Giessen,Ada Leona",2045,FIDE,1,1,40/2h,ChessMachine The King 2 ARM 30-32 MHz,2200,1,med,csvn.nl Aegon 1992
+1992,AEGON,The King,'KING/32' (SS_41 p.6),"Nunn,John DM",2615,FIDE,1,0,40/2h,ChessMachine The King 2 ARM 30-32 MHz,2200,1,med,csvn.nl Aegon 1992
+1992,AEGON,The King,'KING/32' (SS_41 p.6),"Van der Berg,Ad",2230,FIDE,1,1,40/2h,ChessMachine The King 2 ARM 30-32 MHz,2200,1,med,csvn.nl Aegon 1992
+1992,AEGON,Mephisto Berlin,SS_41 p.6,"Krabbe,Tim",2290,FIDE,1,1,40/2h,Mephisto Berlin 68000 12 MHz,2020,1,high,csvn.nl Aegon 1992
+1992,AEGON,Mephisto Berlin,SS_41 p.6,"Bronstein,David I",2465,FIDE,1,0,40/2h,Mephisto Berlin 68000 12 MHz,2020,1,high,csvn.nl Aegon 1992
+1992,AEGON,Mephisto Berlin,SS_41 p.6,"Piket,Jeroen",2615,FIDE,1,0,40/2h,Mephisto Berlin 68000 12 MHz,2020,1,high,csvn.nl Aegon 1992
+1992,AEGON,Mephisto Berlin,SS_41 p.6,"Van der Giessen,Ada Leona",2045,FIDE,1,1,40/2h,Mephisto Berlin 68000 12 MHz,2020,1,high,csvn.nl Aegon 1992
+1992,AEGON,Mephisto Vancouver,SS_41 p.6,"Piket,Jeroen",2615,FIDE,1,0,40/2h,Mephisto Vancouver 68020 12 MHz,2066,1,high,csvn.nl Aegon 1992
+1992,AEGON,Mephisto Vancouver,SS_41 p.6,"Nunn,John DM",2615,FIDE,1,0.5,40/2h,Mephisto Vancouver 68020 12 MHz,2066,1,high,csvn.nl Aegon 1992
+1992,AEGON,Mephisto Vancouver,SS_41 p.6,"Cifuentes Parada,Roberto",2540,FIDE,1,0,40/2h,Mephisto Vancouver 68020 12 MHz,2066,1,high,csvn.nl Aegon 1992
+1992,AEGON,MChess 1.71X,"486, clock not given (SS_41 p.6)","Vaganian,Rafael",2590,FIDE,1,0,40/2h,MChess 1.1-1.71 486/33 MHz,2100,1.2,low,csvn.nl Aegon 1992
+1992,AEGON,MChess 1.71X,"486, clock not given (SS_41 p.6)","Ligterink,Gert",2430,FIDE,1,0,40/2h,MChess 1.1-1.71 486/33 MHz,2100,1.2,low,csvn.nl Aegon 1992
+1992,AEGON,MChess v32,"486, clock not given (SS_41 p.6)","Jongsma,Alexander",2295,FIDE,1,0.5,40/2h,MChess 1.1-1.71 486/33 MHz,2100,1.2,low,csvn.nl Aegon 1992
+1992,AEGON,MChess v32,"486, clock not given (SS_41 p.6)","Nunn,John DM",2615,FIDE,1,0,40/2h,MChess 1.1-1.71 486/33 MHz,2100,1.2,low,csvn.nl Aegon 1992
+1992,AEGON,MChess v32,"486, clock not given (SS_41 p.6)","Wind,Michiel A",2315,FIDE,1,0,40/2h,MChess 1.1-1.71 486/33 MHz,2100,1.2,low,csvn.nl Aegon 1992
+1992,AEGON,Mephisto Risc,SS_41 p.6,"Ligterink,Gert",2430,FIDE,1,0.5,40/2h,Mephisto RISC 1 MB ARM2 14 MHz,2108,1,high,csvn.nl Aegon 1992
+1992,AEGON,Mephisto Risc,SS_41 p.6,"Cifuentes Parada,Roberto",2540,FIDE,1,0,40/2h,Mephisto RISC 1 MB ARM2 14 MHz,2108,1,high,csvn.nl Aegon 1992
+1992,AEGON,Mephisto Risc,SS_41 p.6,"Van der Berg,Ad",2230,FIDE,1,0,40/2h,Mephisto RISC 1 MB ARM2 14 MHz,2108,1,high,csvn.nl Aegon 1992
+1992,AEGON,Mephisto Risc,SS_41 p.6,"Wind,Michiel A",2315,FIDE,1,0,40/2h,Mephisto RISC 1 MB ARM2 14 MHz,2108,1,high,csvn.nl Aegon 1992
+1992,AEGON,Mephisto Risc,SS_41 p.6,"Krabbe,Tim",2290,FIDE,1,1,40/2h,Mephisto RISC 1 MB ARM2 14 MHz,2108,1,high,csvn.nl Aegon 1992
+1992,AEGON,Novag Diablo,SS_41 p.6,"Wind,Michiel A",2315,FIDE,1,0,40/2h,Novag Diablo 68000 16 MHz,1911,1,high,csvn.nl Aegon 1992
+1992,AEGON,Novag Diablo,SS_41 p.6,"Van der Giessen,Ada Leona",2045,FIDE,1,0,40/2h,Novag Diablo 68000 16 MHz,1911,1,high,csvn.nl Aegon 1992
+1993,AEGON,The King II,"'KING2 AEGON/30', an event version","Krabbe,Tim",2290,FIDE,1,1,40/2h,ChessMachine The King 2 ARM 30-32 MHz,2200,1,low,csvn.nl Aegon 1993
+1993,AEGON,The King II,"'KING2 AEGON/30', an event version","Harmsen,Jessica",2170,FIDE,1,1,40/2h,ChessMachine The King 2 ARM 30-32 MHz,2200,1,low,csvn.nl Aegon 1993
+1993,AEGON,The King II,"'KING2 AEGON/30', an event version","Grooten,Herman",2410,FIDE,1,1,40/2h,ChessMachine The King 2 ARM 30-32 MHz,2200,1,low,csvn.nl Aegon 1993
+1993,AEGON,The King II,"'KING2 AEGON/30', an event version","Bronstein,David I",2405,FIDE,1,0.5,40/2h,ChessMachine The King 2 ARM 30-32 MHz,2200,1,low,csvn.nl Aegon 1993
+1993,AEGON,The King II,"'KING2 AEGON/30', an event version","Nunn,John DM",2580,FIDE,1,0.5,40/2h,ChessMachine The King 2 ARM 30-32 MHz,2200,1,low,csvn.nl Aegon 1993
+1993,AEGON,Saitek Sparc,commercial clock assumed,"Bronstein,David I",2405,FIDE,1,0,40/2h,Kasparov SPARC 20 MHz,2130,1,med,csvn.nl Aegon 1993
+1993,AEGON,Saitek Sparc,commercial clock assumed,"Ioseliani,Nana",2460,FIDE,1,1,40/2h,Kasparov SPARC 20 MHz,2130,1,med,csvn.nl Aegon 1993
+1993,AEGON,Mephisto Risc,SS_47 p.17,"Jongsma,Alexander",2295,FIDE,1,1,40/2h,Mephisto RISC 1 MB ARM2 14 MHz,2108,1,high,csvn.nl Aegon 1993
+1993,AEGON,Mephisto Risc,SS_47 p.17,"Van Voorthuijsen,PW.",2290,FIDE,1,0.5,40/2h,Mephisto RISC 1 MB ARM2 14 MHz,2108,1,high,csvn.nl Aegon 1993
+1993,AEGON,Mephisto Risc,SS_47 p.17,"Van den Berg,Ad",2230,FIDE,1,0.5,40/2h,Mephisto RISC 1 MB ARM2 14 MHz,2108,1,high,csvn.nl Aegon 1993
+1993,AEGON,MChess,'M Chess PRO 486-PC'; version and clock inferred,"Hort,Vlastimil",2545,FIDE,1,0,40/2h,MChess Pro 3.12 486/50-66 MHz,2170,1,low,csvn.nl Aegon 1993
+1993,AEGON,Fritz,"486, clock not given","Steijn,Klaas",2225,FIDE,1,0.5,40/2h,Fritz 2 486/33 MHz,2035,1.75,low,csvn.nl Aegon 1993
+1993,AEGON,Fritz,"486, clock not given","Wind,Michiel A",2345,FIDE,1,0.5,40/2h,Fritz 2 486/33 MHz,2035,1.75,low,csvn.nl Aegon 1993
+1993,AEGON,Fritz,"486, clock not given","Van Voorthuijsen,PW.",2290,FIDE,1,1,40/2h,Fritz 2 486/33 MHz,2035,1.75,low,csvn.nl Aegon 1993
+1993,AEGON,Mephisto 68030,'VANCOUVER 030/60' (SS_47 p.17),"Van Voorthuijsen,PW.",2290,FIDE,1,1,40/2h,Mephisto Vancouver 68030 36 MHz,2133,1.67,high,csvn.nl Aegon 1993
+1993,AEGON,Mephisto 68030,'VANCOUVER 030/60' (SS_47 p.17),"Nunn,John DM",2580,FIDE,1,0,40/2h,Mephisto Vancouver 68030 36 MHz,2133,1.67,high,csvn.nl Aegon 1993
+1993,AEGON,Mephisto 68030,'VANCOUVER 030/60' (SS_47 p.17),"Perez Garcia,Hebert",2255,FIDE,1,1,40/2h,Mephisto Vancouver 68030 36 MHz,2133,1.67,high,csvn.nl Aegon 1993
+1993,AEGON,Mephisto 68030,'VANCOUVER 030/60' (SS_47 p.17),"Hort,Vlastimil",2545,FIDE,1,0,40/2h,Mephisto Vancouver 68030 36 MHz,2133,1.67,high,csvn.nl Aegon 1993
+1993,AEGON,Mephisto 68030,'VANCOUVER 030/60' (SS_47 p.17),"Harmsen,Jessica",2170,FIDE,1,1,40/2h,Mephisto Vancouver 68030 36 MHz,2133,1.67,high,csvn.nl Aegon 1993
+1993,AEGON,Saitek Brute Force,SS_47 p.17,"Perez Garcia,Hebert",2255,FIDE,1,1,40/2h,Saitek Kasparov Brute Force H8 10 MHz,1923,1,high,csvn.nl Aegon 1993
+1993,AEGON,Saitek Brute Force,SS_47 p.17,"Grooten,Herman",2410,FIDE,1,0,40/2h,Saitek Kasparov Brute Force H8 10 MHz,1923,1,high,csvn.nl Aegon 1993
+1993,AEGON,Saitek Risc,SS_47 p.17,"Cifuentes Parada,Roberto",2485,FIDE,1,1,40/2h,Saitek RISC 2500 128 KB ARM2 14 MHz,2097,1,high,csvn.nl Aegon 1993
+1993,AEGON,Saitek Risc,SS_47 p.17,"Ligterink,Gert",2435,FIDE,1,0,40/2h,Saitek RISC 2500 128 KB ARM2 14 MHz,2097,1,high,csvn.nl Aegon 1993
+1993,AEGON,Saitek Risc,SS_47 p.17,"Van der Wijk,Wim",2210,FIDE,1,1,40/2h,Saitek RISC 2500 128 KB ARM2 14 MHz,2097,1,high,csvn.nl Aegon 1993
+1993,AEGON,Saitek Risc,SS_47 p.17,"Jongsma,Alexander",2295,FIDE,1,0,40/2h,Saitek RISC 2500 128 KB ARM2 14 MHz,2097,1,high,csvn.nl Aegon 1993
+1993,AEGON,Saitek Risc,SS_47 p.17,"Harmsen,Jessica",2170,FIDE,1,1,40/2h,Saitek RISC 2500 128 KB ARM2 14 MHz,2097,1,high,csvn.nl Aegon 1993
+1993,AEGON,Tasc R30,1993 version; row is v2.5,"Nunn,John DM",2580,FIDE,1,0,40/2h,TASC R30 v. 2.5 ARM6 30 MHz,2277,1,low,csvn.nl Aegon 1993
+1993,AEGON,Tasc R30,1993 version; row is v2.5,"Van Voorthuijsen,PW.",2290,FIDE,1,0.5,40/2h,TASC R30 v. 2.5 ARM6 30 MHz,2277,1,low,csvn.nl Aegon 1993
+1993,AEGON,Tasc R30,1993 version; row is v2.5,"Van der Wijk,Wim",2210,FIDE,1,1,40/2h,TASC R30 v. 2.5 ARM6 30 MHz,2277,1,low,csvn.nl Aegon 1993
+1993,AEGON,Tasc R30,1993 version; row is v2.5,"Cifuentes Parada,Roberto",2485,FIDE,1,0,40/2h,TASC R30 v. 2.5 ARM6 30 MHz,2277,1,low,csvn.nl Aegon 1993
+1993,AEGON,Tasc R30,1993 version; row is v2.5,"Perez Garcia,Hebert",2255,FIDE,1,0,40/2h,TASC R30 v. 2.5 ARM6 30 MHz,2277,1,low,csvn.nl Aegon 1993
+1994,AEGON,Gideon 2.0,'upgrade of Gideon Pro'; Pentium presumed,Ad van der Berg,2230,FIDE,1,1,40/2h,Mephisto Gideon Pro 486/50-66 MHz,2176,1.7,low,csvn.nl Aegon 1994
+1994,AEGON,Gideon 2.0,'upgrade of Gideon Pro'; Pentium presumed,"Christiansen,L",2560,FIDE,1,0,40/2h,Mephisto Gideon Pro 486/50-66 MHz,2176,1.7,low,csvn.nl Aegon 1994
+1994,AEGON,Gideon 2.0,'upgrade of Gideon Pro'; Pentium presumed,Heleen de Greef,2175,FIDE,1,1,40/2h,Mephisto Gideon Pro 486/50-66 MHz,2176,1.7,low,csvn.nl Aegon 1994
+1994,AEGON,Gideon 2.0,'upgrade of Gideon Pro'; Pentium presumed,Joop Piket,2245,FIDE,1,0.5,40/2h,Mephisto Gideon Pro 486/50-66 MHz,2176,1.7,low,csvn.nl Aegon 1994
+1994,AEGON,Gideon 2.0,'upgrade of Gideon Pro'; Pentium presumed,Voorthuijsen PW van,2290,FIDE,1,1,40/2h,Mephisto Gideon Pro 486/50-66 MHz,2176,1.7,low,csvn.nl Aegon 1994
+1994,AEGON,Tasc R30,row is v2.5,Klaas Steyn,2225,FIDE,1,1,40/2h,TASC R30 v. 2.5 ARM6 30 MHz,2277,1,low,csvn.nl Aegon 1994
+1994,AEGON,Tasc R30,row is v2.5,"Nunn,J",2605,FIDE,1,0,40/2h,TASC R30 v. 2.5 ARM6 30 MHz,2277,1,low,csvn.nl Aegon 1994
+1994,AEGON,Tasc R30,row is v2.5,"Cifuentes,R",2500,FIDE,1,1,40/2h,TASC R30 v. 2.5 ARM6 30 MHz,2277,1,low,csvn.nl Aegon 1994
+1994,AEGON,Tasc R30,row is v2.5,Wim van der Wijk,2210,FIDE,1,1,40/2h,TASC R30 v. 2.5 ARM6 30 MHz,2277,1,low,csvn.nl Aegon 1994
+1994,AEGON,Tasc R30,row is v2.5,"Bronstein,D",2400,FIDE,1,1,40/2h,TASC R30 v. 2.5 ARM6 30 MHz,2277,1,low,csvn.nl Aegon 1994
+1994,AEGON,Fritz 2,Pentium presumed (CCR 1994_01),Ad van der Berg,2230,FIDE,1,1,40/2h,Fritz 2 486/33 MHz,2035,3,low,csvn.nl Aegon 1994
+1994,AEGON,Fritz 2,Pentium presumed (CCR 1994_01),Klaas Steyn,2225,FIDE,1,0.5,40/2h,Fritz 2 486/33 MHz,2035,3,low,csvn.nl Aegon 1994
+1994,AEGON,Fritz 2,Pentium presumed (CCR 1994_01),Joop Piket,2245,FIDE,1,0,40/2h,Fritz 2 486/33 MHz,2035,3,low,csvn.nl Aegon 1994
+1994,AEGON,Fritz 2,Pentium presumed (CCR 1994_01),Herman Grooten,2355,FIDE,1,1,40/2h,Fritz 2 486/33 MHz,2035,3,low,csvn.nl Aegon 1994
+1994,AEGON,Fritz 2,Pentium presumed (CCR 1994_01),"Hort,V",2535,FIDE,1,0.5,40/2h,Fritz 2 486/33 MHz,2035,3,low,csvn.nl Aegon 1994
+1994,AEGON,Mephisto Genius,CCR 1994_01,Dick van Geet,2320,FIDE,1,1,40/2h,Mephisto Genius 68030 33 MHz,2199,1,med,csvn.nl Aegon 1994
+1994,AEGON,Mephisto Genius,CCR 1994_01,Jessica Harmsen,2170,FIDE,1,1,40/2h,Mephisto Genius 68030 33 MHz,2199,1,med,csvn.nl Aegon 1994
+1994,AEGON,Mephisto Genius,CCR 1994_01,"Ligterink,G",2430,FIDE,1,0,40/2h,Mephisto Genius 68030 33 MHz,2199,1,med,csvn.nl Aegon 1994
+1994,AEGON,Mephisto Genius,CCR 1994_01,Lex Jongsma,2290,FIDE,1,1,40/2h,Mephisto Genius 68030 33 MHz,2199,1,med,csvn.nl Aegon 1994
+1994,AEGON,Mephisto Genius,CCR 1994_01,"Vaganian,R",2625,FIDE,1,0,40/2h,Mephisto Genius 68030 33 MHz,2199,1,med,csvn.nl Aegon 1994
+1994,AEGON,M-Chess Pro,version and Pentium presumed,"Christiansen,L",2560,FIDE,1,0,40/2h,MChess Pro 3.5 486/50-66 MHz,2173,1.7,low,csvn.nl Aegon 1994
+1994,AEGON,M-Chess Pro,version and Pentium presumed,"Hort,V",2535,FIDE,1,0,40/2h,MChess Pro 3.5 486/50-66 MHz,2173,1.7,low,csvn.nl Aegon 1994
+1994,AEGON,M-Chess Pro,version and Pentium presumed,"Bronstein,D",2400,FIDE,1,0,40/2h,MChess Pro 3.5 486/50-66 MHz,2173,1.7,low,csvn.nl Aegon 1994
+1994,AEGON,M-Chess Pro,version and Pentium presumed,Sylvia de Vries,2160,FIDE,1,1,40/2h,MChess Pro 3.5 486/50-66 MHz,2173,1.7,low,csvn.nl Aegon 1994
+1994,AEGON,Saitek Brute Force,CCR 1994_01,"Bronstein,D",2400,FIDE,1,0,40/2h,Saitek Kasparov Brute Force H8 10 MHz,1923,1,med,csvn.nl Aegon 1994
+1994,AEGON,Saitek Brute Force,CCR 1994_01,"Hort,V",2535,FIDE,1,0,40/2h,Saitek Kasparov Brute Force H8 10 MHz,1923,1,med,csvn.nl Aegon 1994
+1994,AEGON,Saitek Risc 2500,CCR 1994_01,Heleen de Greef,2175,FIDE,1,0,40/2h,Saitek RISC 2500 128 KB ARM2 14 MHz,2097,1,med,csvn.nl Aegon 1994
+1994,AEGON,Saitek Risc 2500,CCR 1994_01,"Nunn,J",2605,FIDE,1,0,40/2h,Saitek RISC 2500 128 KB ARM2 14 MHz,2097,1,med,csvn.nl Aegon 1994
+1994,AEGON,Saitek Risc 2500,CCR 1994_01,Hebert Perez Garcia,2220,FIDE,1,0,40/2h,Saitek RISC 2500 128 KB ARM2 14 MHz,2097,1,med,csvn.nl Aegon 1994
+1994,AEGON,Saitek Risc 2500,CCR 1994_01,Lex Jongsma,2290,FIDE,1,0,40/2h,Saitek RISC 2500 128 KB ARM2 14 MHz,2097,1,med,csvn.nl Aegon 1994
+1995,AEGON,HIARCS,SS_58 names the version; Pentium 90 assumed,"Harmsen, Jessica",2170,FIDE,1,1,90 min + 15 s/move,Hiarcs 3 Pentium 90 MHz,2277,1,med,csvn.nl Aegon 1995
+1995,AEGON,HIARCS,SS_58 names the version; Pentium 90 assumed,"Van Den Berg, A M J",2230,FIDE,1,1,90 min + 15 s/move,Hiarcs 3 Pentium 90 MHz,2277,1,med,csvn.nl Aegon 1995
+1995,AEGON,HIARCS,SS_58 names the version; Pentium 90 assumed,"Seirawan, Yasser",2600,FIDE,1,1,90 min + 15 s/move,Hiarcs 3 Pentium 90 MHz,2277,1,med,csvn.nl Aegon 1995
+1995,AEGON,HIARCS,SS_58 names the version; Pentium 90 assumed,"De Greef, Heleen",2165,FIDE,1,1,90 min + 15 s/move,Hiarcs 3 Pentium 90 MHz,2277,1,med,csvn.nl Aegon 1995
+1995,AEGON,HIARCS,SS_58 names the version; Pentium 90 assumed,"Van Der Wiel, John T H",2570,FIDE,1,0,90 min + 15 s/move,Hiarcs 3 Pentium 90 MHz,2277,1,med,csvn.nl Aegon 1995
+1995,AEGON,M-Chess Pro,SS_58 names the version; Pentium 90 assumed,"Bierenbroodspot, Paul",2300,FIDE,1,1,90 min + 15 s/move,MChess Pro 4 Pentium 90 MHz,2259,1,med,csvn.nl Aegon 1995
+1995,AEGON,M-Chess Pro,SS_58 names the version; Pentium 90 assumed,"Christiansen, Larry M",2570,FIDE,1,1,90 min + 15 s/move,MChess Pro 4 Pentium 90 MHz,2259,1,med,csvn.nl Aegon 1995
+1995,AEGON,M-Chess Pro,SS_58 names the version; Pentium 90 assumed,"Cifuentes, Parada Roberto",2535,FIDE,1,1,90 min + 15 s/move,MChess Pro 4 Pentium 90 MHz,2259,1,med,csvn.nl Aegon 1995
+1995,AEGON,M-Chess Pro,SS_58 names the version; Pentium 90 assumed,"Ligterink, Gert",2440,FIDE,1,0,90 min + 15 s/move,MChess Pro 4 Pentium 90 MHz,2259,1,med,csvn.nl Aegon 1995
+1995,AEGON,M-Chess Pro,SS_58 names the version; Pentium 90 assumed,"Polgar, Zsuzsa",2545,FIDE,1,1,90 min + 15 s/move,MChess Pro 4 Pentium 90 MHz,2259,1,med,csvn.nl Aegon 1995
+1995,AEGON,W-Chess,SS_58 names the version; Pentium 90 assumed,"Bierenbroodspot, Paul",2300,FIDE,1,0.5,90 min + 15 s/move,WChess 1.06 Pentium 90 MHz,2238,1,low,csvn.nl Aegon 1995
+1995,AEGON,W-Chess,SS_58 names the version; Pentium 90 assumed,"Van Der Giessen, Ada Leona",2045,FIDE,1,1,90 min + 15 s/move,WChess 1.06 Pentium 90 MHz,2238,1,low,csvn.nl Aegon 1995
+1995,AEGON,W-Chess,SS_58 names the version; Pentium 90 assumed,"Jongsma, Lex",2290,FIDE,1,1,90 min + 15 s/move,WChess 1.06 Pentium 90 MHz,2238,1,low,csvn.nl Aegon 1995
+1995,AEGON,W-Chess,SS_58 names the version; Pentium 90 assumed,"Cifuentes, Parada Roberto",2535,FIDE,1,0.5,90 min + 15 s/move,WChess 1.06 Pentium 90 MHz,2238,1,low,csvn.nl Aegon 1995
+1995,AEGON,W-Chess,SS_58 names the version; Pentium 90 assumed,"Van Der Wijk, Wim",2210,FIDE,1,1,90 min + 15 s/move,WChess 1.06 Pentium 90 MHz,2238,1,low,csvn.nl Aegon 1995
+1995,AEGON,Fritz 3,SS_58 names the version; Pentium 90 assumed,"Grooten, Herman",2355,FIDE,1,0,90 min + 15 s/move,Fritz 3 Pentium 90 MHz,2248,1,med,csvn.nl Aegon 1995
+1995,AEGON,Fritz 3,SS_58 names the version; Pentium 90 assumed,"Boersma, Paulus A",2355,FIDE,1,1,90 min + 15 s/move,Fritz 3 Pentium 90 MHz,2248,1,med,csvn.nl Aegon 1995
+1995,AEGON,Fritz 3,SS_58 names the version; Pentium 90 assumed,"Van Der Wal, J",2270,FIDE,1,1,90 min + 15 s/move,Fritz 3 Pentium 90 MHz,2248,1,med,csvn.nl Aegon 1995
+1995,AEGON,Fritz 3,SS_58 names the version; Pentium 90 assumed,"Cifuentes, Parada Roberto",2535,FIDE,1,0,90 min + 15 s/move,Fritz 3 Pentium 90 MHz,2248,1,med,csvn.nl Aegon 1995
+1995,AEGON,Rebel,SS_58 names the version; Pentium 90 assumed,"Grooten, Herman",2355,FIDE,1,1,90 min + 15 s/move,Rebel 6 Pentium 90 MHz,2310,1,med,csvn.nl Aegon 1995
+1995,AEGON,Rebel,SS_58 names the version; Pentium 90 assumed,"Polgar, Sofia",2500,FIDE,1,0.5,90 min + 15 s/move,Rebel 6 Pentium 90 MHz,2310,1,med,csvn.nl Aegon 1995
+1995,AEGON,Rebel,SS_58 names the version; Pentium 90 assumed,"Van Voorthuijsen, P W",2300,FIDE,1,1,90 min + 15 s/move,Rebel 6 Pentium 90 MHz,2310,1,med,csvn.nl Aegon 1995
+1995,AEGON,Rebel,SS_58 names the version; Pentium 90 assumed,"Seirawan, Yasser",2600,FIDE,1,0,90 min + 15 s/move,Rebel 6 Pentium 90 MHz,2310,1,med,csvn.nl Aegon 1995
+1995,AEGON,Mephisto Genius 68030,SS_58,"Grooten, Herman",2355,FIDE,1,0.5,90 min + 15 s/move,Mephisto Genius 68030 33 MHz,2199,1,high,csvn.nl Aegon 1995
+1995,AEGON,Mephisto Genius 68030,SS_58,"Polgar, Zsuzsa",2545,FIDE,1,1,90 min + 15 s/move,Mephisto Genius 68030 33 MHz,2199,1,high,csvn.nl Aegon 1995
+1995,AEGON,Mephisto Genius 68030,SS_58,"Van Voorthuijsen, P W",2300,FIDE,1,1,90 min + 15 s/move,Mephisto Genius 68030 33 MHz,2199,1,high,csvn.nl Aegon 1995
+1995,AEGON,Mephisto Genius 68030,SS_58,"Seirawan, Yasser",2600,FIDE,1,0,90 min + 15 s/move,Mephisto Genius 68030 33 MHz,2199,1,high,csvn.nl Aegon 1995
+1995,AEGON,Mephisto Genius 68030,SS_58,"Polgar, Sofia",2500,FIDE,1,0,90 min + 15 s/move,Mephisto Genius 68030 33 MHz,2199,1,high,csvn.nl Aegon 1995
+1995,AEGON,Mephisto Montreux,SS_58,"Boersma, Paulus A",2355,FIDE,1,0.5,90 min + 15 s/move,Mephisto Montreux 512 KB ARM6 14 MHz,2102,1,high,csvn.nl Aegon 1995
+1995,AEGON,Mephisto Montreux,SS_58,"Ligterink, Gert",2440,FIDE,1,1,90 min + 15 s/move,Mephisto Montreux 512 KB ARM6 14 MHz,2102,1,high,csvn.nl Aegon 1995
+1995,AEGON,Mephisto Montreux,SS_58,"De Greef, Heleen",2165,FIDE,1,0,90 min + 15 s/move,Mephisto Montreux 512 KB ARM6 14 MHz,2102,1,high,csvn.nl Aegon 1995
+1995,AEGON,Mephisto Montreux,SS_58,"Jongsma, Lex",2290,FIDE,1,0,90 min + 15 s/move,Mephisto Montreux 512 KB ARM6 14 MHz,2102,1,high,csvn.nl Aegon 1995
+1995,AEGON,Mephisto Montreux,SS_58,"Benschop, Anne Marie",2210,FIDE,1,1,90 min + 15 s/move,Mephisto Montreux 512 KB ARM6 14 MHz,2102,1,high,csvn.nl Aegon 1995
+1995,AEGON,Tasc R30,"SS_58, 'R30 1995'","Ree, Hans",2435,FIDE,1,0.5,90 min + 15 s/move,TASC R30 v. 2.5 ARM6 30 MHz,2277,1,high,csvn.nl Aegon 1995
+1995,AEGON,Tasc R30,"SS_58, 'R30 1995'","Harmsen, Jessica",2170,FIDE,1,1,90 min + 15 s/move,TASC R30 v. 2.5 ARM6 30 MHz,2277,1,high,csvn.nl Aegon 1995
+1995,AEGON,Tasc R30,"SS_58, 'R30 1995'","Nunn, John D M",2630,FIDE,1,0,90 min + 15 s/move,TASC R30 v. 2.5 ARM6 30 MHz,2277,1,high,csvn.nl Aegon 1995
+1995,AEGON,Mephisto Berlin 68020,vanson1995.pdf,"Cifuentes, Parada Roberto",2535,FIDE,1,0,90 min + 15 s/move,Mephisto Berlin Pro 68020 24 MHz,2130,1,high,csvn.nl Aegon 1995
+1995,AEGON,Mephisto Berlin 68020,vanson1995.pdf,"Polgar, Zsuzsa",2545,FIDE,1,0,90 min + 15 s/move,Mephisto Berlin Pro 68020 24 MHz,2130,1,high,csvn.nl Aegon 1995
+1995,AEGON,Mephisto Berlin 68020,vanson1995.pdf,"Boersma, Paulus A",2355,FIDE,1,0,90 min + 15 s/move,Mephisto Berlin Pro 68020 24 MHz,2130,1,high,csvn.nl Aegon 1995
+1995,AEGON,Saitek Brute Force,SS_58,"Boersma, Paulus A",2355,FIDE,1,0.5,90 min + 15 s/move,Saitek Kasparov Brute Force H8 10 MHz,1923,1,high,csvn.nl Aegon 1995
+1995,AEGON,Saitek Brute Force,SS_58,"Bronstein, David I",2435,FIDE,1,0,90 min + 15 s/move,Saitek Kasparov Brute Force H8 10 MHz,1923,1,high,csvn.nl Aegon 1995
+1995,AEGON,Novag Sapphire,SS_58,"Jongsma, Lex",2290,FIDE,1,0,90 min + 15 s/move,Novag Sapphire H8/325 10 MHz,1996,1,high,csvn.nl Aegon 1995
+1995,AEGON,Novag Sapphire,SS_58,"Boersma, Paulus A",2355,FIDE,1,0.5,90 min + 15 s/move,Novag Sapphire H8/325 10 MHz,1996,1,high,csvn.nl Aegon 1995
+1995,AEGON,Novag Sapphire,SS_58,"Van Der Wijk, Wim",2210,FIDE,1,0,90 min + 15 s/move,Novag Sapphire H8/325 10 MHz,1996,1,high,csvn.nl Aegon 1995
+1995,AEGON,Novag Sapphire,SS_58,"Hartoch, Robert G",2355,FIDE,1,0.5,90 min + 15 s/move,Novag Sapphire H8/325 10 MHz,1996,1,high,csvn.nl Aegon 1995
+1995,AEGON,Saitek President,same program as GK-2100,"Van Voorthuijsen, P W",2300,FIDE,1,0,90 min + 15 s/move,Kasparov President/GK-2100 H8 10 MHz,1886,1,med,csvn.nl Aegon 1995
+1995,AEGON,Saitek President,same program as GK-2100,"Benschop, Anne Marie",2210,FIDE,1,0,90 min + 15 s/move,Kasparov President/GK-2100 H8 10 MHz,1886,1,med,csvn.nl Aegon 1995
+1995,AEGON,Saitek President,same program as GK-2100,"Krabbe, Tim",2290,FIDE,1,0,90 min + 15 s/move,Kasparov President/GK-2100 H8 10 MHz,1886,1,med,csvn.nl Aegon 1995
+1995,AEGON,Saitek GK 2100,label,"Seirawan, Yasser",2600,FIDE,1,0,90 min + 15 s/move,Kasparov President/GK-2100 H8 10 MHz,1886,1,high,csvn.nl Aegon 1995
+1995,AEGON,Saitek GK 2100,label,"Jongsma, Lex",2290,FIDE,1,0,90 min + 15 s/move,Kasparov President/GK-2100 H8 10 MHz,1886,1,high,csvn.nl Aegon 1995
+1995,AEGON,Saitek GK 2100,label,"Donaldson, John W",2420,FIDE,1,0,90 min + 15 s/move,Kasparov President/GK-2100 H8 10 MHz,1886,1,high,csvn.nl Aegon 1995

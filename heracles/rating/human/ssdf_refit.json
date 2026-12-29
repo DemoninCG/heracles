@@ -1,0 +1,2642 @@
+{
+"Lc0 0.29.0 Cuda-808544 3060Ti": {
+"published": 3586,
+"refit": 3739.7,
+"se": 15.0,
+"games": 600
+},
+"Stockfish 16 x64 1800X 3.6 GHz": {
+"published": 3582,
+"refit": 3730.7,
+"se": 25.2,
+"games": 200
+},
+"Stockfish 15 x64 1800X 3.6 GHz": {
+"published": 3573,
+"refit": 3728.3,
+"se": 18.8,
+"games": 400
+},
+"Dragon Komodo 3 x64 1800X 3.6 GHz": {
+"published": 3569,
+"refit": 3724.5,
+"se": 18.2,
+"games": 400
+},
+"Lc0 0.28.2 Cuda-611213 3060Ti": {
+"published": 3569,
+"refit": 3726.0,
+"se": 13.5,
+"games": 780
+},
+"Lc0 0.26.3 Cuda(67362) 3060Ti": {
+"published": 3569,
+"refit": 3728.2,
+"se": 14.7,
+"games": 680
+},
+"Stockfish 13 x64 1800X 3.6 GHz": {
+"published": 3569,
+"refit": 3732.3,
+"se": 18.0,
+"games": 480
+},
+"Dragon Komodo 3.3 x64 1800X 3.6 GHz": {
+"published": 3568,
+"refit": 3718.0,
+"se": 23.4,
+"games": 248
+},
+"Dragon Komodo 2.51 x64 1800X 3.6 GHz": {
+"published": 3562,
+"refit": 3717.7,
+"se": 19.7,
+"games": 360
+},
+"Stockfish 14 x64 1800X 3.6 GHz": {
+"published": 3556,
+"refit": 3711.8,
+"se": 18.8,
+"games": 400
+},
+"Rebel 16.2 x64 1800X 3.6 GHz": {
+"published": 3547,
+"refit": 3694.9,
+"se": 19.7,
+"games": 320
+},
+"Stockfish 12 NNUE x64 1800X 3.6 GHz": {
+"published": 3547,
+"refit": 3705.9,
+"se": 13.1,
+"games": 768
+},
+"Dragon by Komodo x64 1800X 3.6 GHz": {
+"published": 3536,
+"refit": 3695.9,
+"se": 17.5,
+"games": 460
+},
+"Stockfish 11 x64 1800X 3.6 GHz": {
+"published": 3529,
+"refit": 3688.0,
+"se": 18.5,
+"games": 450
+},
+"Arasan 23.4 x64 1800X 3.6 GHz": {
+"published": 3523,
+"refit": 3664.7,
+"se": 22.7,
+"games": 240
+},
+"Dragon Komodo 3.1 MCTS 1800X 3.6 GHz": {
+"published": 3514,
+"refit": 3665.1,
+"se": 16.0,
+"games": 520
+},
+"Stockfish 10 x64 1800X 3.6 GHz": {
+"published": 3502,
+"refit": 3665.2,
+"se": 12.7,
+"games": 920
+},
+"Booot 7.1 x64 1800X 3.6 GHz": {
+"published": 3484,
+"refit": 3627.7,
+"se": 25.2,
+"games": 200
+},
+"Dragon Komodo 2 MCTS x64 1800X 3.6 GHz": {
+"published": 3484,
+"refit": 3632.8,
+"se": 21.7,
+"games": 280
+},
+"Booot 7 x64 1800X 3.6 GHz": {
+"published": 3475,
+"refit": 3626.9,
+"se": 21.1,
+"games": 300
+},
+"Stockfish 9 x64 1800X 3.6 GHz": {
+"published": 3465,
+"refit": 3630.9,
+"se": 12.8,
+"games": 962
+},
+"Komodo 13.1 x64 1800X 3.6 GHz": {
+"published": 3457,
+"refit": 3616.0,
+"se": 15.2,
+"games": 600
+},
+"Komodo 14 x64 1800X 3.6 GHz": {
+"published": 3455,
+"refit": 3608.9,
+"se": 16.2,
+"games": 520
+},
+"Arasan 23.01 x64 1800X 3.6 GHz": {
+"published": 3449,
+"refit": 3596.9,
+"se": 18.1,
+"games": 420
+},
+"Komodo 13.02 x64 1800X 3.6 GHz": {
+"published": 3447,
+"refit": 3605.8,
+"se": 15.6,
+"games": 600
+},
+"Arasan 23.4 x64 Q6600 2.4 GHz": {
+"published": 3444,
+"refit": 3578.9,
+"se": 19.2,
+"games": 400
+},
+"Wasp 6.5 x64 1800X 3.6 GHz": {
+"published": 3442,
+"refit": 3585.0,
+"se": 16.5,
+"games": 480
+},
+"Komodo 12.3 x64 1800X 3.6 GHz": {
+"published": 3439,
+"refit": 3599.2,
+"se": 14.0,
+"games": 760
+},
+"Pedone 3.1 x64 1800X 3.6 GHz": {
+"published": 3430,
+"refit": 3577.3,
+"se": 20.5,
+"games": 320
+},
+"Stockfish 9 x64 Q6600 2.4 GHz": {
+"published": 3428,
+"refit": 3583.9,
+"se": 16.5,
+"games": 480
+},
+"Booot 6.5 x64 1800X 3.6 GHz": {
+"published": 3424,
+"refit": 3566.1,
+"se": 18.4,
+"games": 400
+},
+"Stockfish 8 x64 1800X 3.6 GHz": {
+"published": 3415,
+"refit": 3577.9,
+"se": 10.6,
+"games": 1520
+},
+"Komodo 12.3 x64 Q6600 2.4 GHz": {
+"published": 3413,
+"refit": 3564.7,
+"se": 17.0,
+"games": 480
+},
+"Komodo 13.2.5 MCTS x64 1800X 3.6 GHz": {
+"published": 3399,
+"refit": 3547.2,
+"se": 26.9,
+"games": 200
+},
+"Stockfish 8 x64 Q6600 2.4 GHz": {
+"published": 3398,
+"refit": 3568.3,
+"se": 16.3,
+"games": 600
+},
+"Dragon Komodo MCTS x64 1800X 3.6 GHz": {
+"published": 3396,
+"refit": 3539.8,
+"se": 20.7,
+"games": 320
+},
+"Komodo 13.02 MCTS x64 1800X 3.6 GHz": {
+"published": 3384,
+"refit": 3539.9,
+"se": 16.5,
+"games": 520
+},
+"Wasp 5.5 x64 1800X 3.6 GHz": {
+"published": 3383,
+"refit": 3515.2,
+"se": 20.1,
+"games": 360
+},
+"Pedone 3 x64 1800X 3.6 GHz": {
+"published": 3383,
+"refit": 3525.4,
+"se": 19.6,
+"games": 360
+},
+"Komodo 11.01 x64 1800X 3.6 GHz": {
+"published": 3381,
+"refit": 3536.4,
+"se": 10.0,
+"games": 1634
+},
+"Wasp 5 x64 1800X 3.6 GHz": {
+"published": 3376,
+"refit": 3519.7,
+"se": 20.9,
+"games": 320
+},
+"Arasan 22.3 x64 1800X 3.6 GHz": {
+"published": 3359,
+"refit": 3501.0,
+"se": 21.1,
+"games": 320
+},
+"Booot 6.4 x64 1800X 3.6 GHz": {
+"published": 3358,
+"refit": 3503.6,
+"se": 19.5,
+"games": 360
+},
+"Marvin 6.0.0 x64 1800X 3.6 GHz": {
+"published": 3357,
+"refit": 3498.7,
+"se": 18.7,
+"games": 420
+},
+"Pedone 3.1 x64 Q6600 2.4 GHZ": {
+"published": 3356,
+"refit": 3484.1,
+"se": 19.8,
+"games": 340
+},
+"Booot 6.5 x64 Q6600 2.4 GHz": {
+"published": 3353,
+"refit": 3478.8,
+"se": 21.8,
+"games": 280
+},
+"Deep Shredder 13 x64 1800X 3.6 GHz": {
+"published": 3346,
+"refit": 3489.8,
+"se": 12.9,
+"games": 920
+},
+"Chiron 5.01 x64 1800X 3.6 GHz": {
+"published": 3345,
+"refit": 3482.4,
+"se": 17.5,
+"games": 480
+},
+"Booot 6.3.1 x64 1800X 3.6 GHz": {
+"published": 3343,
+"refit": 3488.6,
+"se": 10.1,
+"games": 1380
+},
+"Komodo 9.1 x64 Q6600 2.4 GHz": {
+"published": 3331,
+"refit": 3481.4,
+"se": 11.1,
+"games": 1475
+},
+"Komodo 11.01 x64 Q6600 2.4 GHz": {
+"published": 3325,
+"refit": 3481.4,
+"se": 15.3,
+"games": 642
+},
+"Marvin 5.2.0 x64 1800X 3.6 GHz": {
+"published": 3323,
+"refit": 3457.0,
+"se": 20.5,
+"games": 360
+},
+"Marvin 5.1.0 x64 1800X 3.6 GHz": {
+"published": 3318,
+"refit": 3455.1,
+"se": 23.2,
+"games": 280
+},
+"Stockfish 6 x64 Q6600 2.4 GHz": {
+"published": 3318,
+"refit": 3456.6,
+"se": 11.6,
+"games": 1256
+},
+"Chiron 5.01 x64 Q6600 2.4 GHz": {
+"published": 3315,
+"refit": 3441.9,
+"se": 18.6,
+"games": 400
+},
+"Pedone 3 x64 Q6600 2.4 GHz": {
+"published": 3314,
+"refit": 3442.0,
+"se": 22.4,
+"games": 280
+},
+"Wasp 4.5 x64 1800X 3.6 GHz": {
+"published": 3304,
+"refit": 3439.4,
+"se": 23.4,
+"games": 280
+},
+"Deep Shredder 13 x64 Q6600 2.4 GHz": {
+"published": 3300,
+"refit": 3430.4,
+"se": 11.3,
+"games": 1144
+},
+"Booot 6.3.1 x64 Q6600 2.4 GHz": {
+"published": 3281,
+"refit": 3427.1,
+"se": 18.2,
+"games": 520
+},
+"Vajolet2 2.8 x64 1800X 3.6 GHz": {
+"published": 3278,
+"refit": 3414.1,
+"se": 14.9,
+"games": 690
+},
+"Pedone 2.1 x64 1800X 3.6 GHz": {
+"published": 3277,
+"refit": 3405.3,
+"se": 21.3,
+"games": 360
+},
+"Arasan 21.2 x64 1800X 3.6 GHz": {
+"published": 3274,
+"refit": 3406.7,
+"se": 14.0,
+"games": 800
+},
+"Komodo 7 x64 Q6600 2.4 GHz": {
+"published": 3262,
+"refit": 3404.6,
+"se": 13.3,
+"games": 974
+},
+"Vajolet2 2.8 x64 Q6600 2.4 GHz": {
+"published": 3254,
+"refit": 3370.7,
+"se": 19.9,
+"games": 400
+},
+"Wasp 4 x64 1800X 3.6 GHz": {
+"published": 3243,
+"refit": 3376.1,
+"se": 22.9,
+"games": 280
+},
+"Komodo 5.1 x64 Q6600 2.4 GHz": {
+"published": 3240,
+"refit": 3358.3,
+"se": 12.2,
+"games": 1038
+},
+"Arasan 21.2 x64 Q6600 2.4 GHz": {
+"published": 3237,
+"refit": 3350.6,
+"se": 19.0,
+"games": 420
+},
+"Pedone 2.1 x64 Q6600 2.4 GHz": {
+"published": 3218,
+"refit": 3329.7,
+"se": 24.6,
+"games": 240
+},
+"Marvin 5.1.0 x64 Q6600 2.4 GHz": {
+"published": 3210,
+"refit": 3325.8,
+"se": 23.4,
+"games": 260
+},
+"Deep Hiarcs 14 1800X 3.6 GHz": {
+"published": 3205,
+"refit": 3329.7,
+"se": 13.0,
+"games": 880
+},
+"Wasp 3.5 x64 1800X 3.6 GHz": {
+"published": 3205,
+"refit": 3330.8,
+"se": 16.4,
+"games": 600
+},
+"Wasp 3 x64 1800X 3.6 GHz": {
+"published": 3198,
+"refit": 3316.8,
+"se": 13.6,
+"games": 842
+},
+"Stockfish 3 x64 Q6600 2.4 GHz": {
+"published": 3196,
+"refit": 3318.8,
+"se": 10.5,
+"games": 1460
+},
+"Wasp 4 x64 Q6600 2.4 GHz": {
+"published": 3195,
+"refit": 3301.5,
+"se": 18.6,
+"games": 380
+},
+"Deep Rybka 4 x64 Q6600 2.4 GHz": {
+"published": 3194,
+"refit": 3311.2,
+"se": 10.1,
+"games": 1568
+},
+"Deep Rybka 3 x64 Q6600 2.4 GHz": {
+"published": 3188,
+"refit": 3293.7,
+"se": 11.2,
+"games": 1451
+},
+"Deep Hiarcs 14 Q6600 2.4 GHz": {
+"published": 3181,
+"refit": 3298.5,
+"se": 10.1,
+"games": 1510
+},
+"Revelation 2 A.E. Komodo 12.1 A7 1 GHz": {
+"published": 3176,
+"refit": 3273.4,
+"se": 38.2,
+"games": 100
+},
+"Chiron 3.01 x64 Q6600 2.4 GHz": {
+"published": 3173,
+"refit": 3284.9,
+"se": 13.4,
+"games": 816
+},
+"Wasp 3.5 x64 Q6600 2.4 GHz": {
+"published": 3158,
+"refit": 3261.8,
+"se": 19.6,
+"games": 360
+},
+"Wasp 2.01 x64 1800X 3.6 GHz": {
+"published": 3144,
+"refit": 3255.5,
+"se": 12.4,
+"games": 1046
+},
+"Naum 4.2 x64 Q6600 2.4 GHz": {
+"published": 3143,
+"refit": 3245.3,
+"se": 11.3,
+"games": 1123
+},
+"Deep Junior Yokohama x64 Q6600 2.4 GHz": {
+"published": 3119,
+"refit": 3219.1,
+"se": 13.0,
+"games": 1010
+},
+"Naum 4 x64 Q6600 2.4 GHz": {
+"published": 3117,
+"refit": 3215.2,
+"se": 10.7,
+"games": 1436
+},
+"Deep Junior 13.3 x64 Q6600 2.4 GHz": {
+"published": 3111,
+"refit": 3209.6,
+"se": 10.6,
+"games": 1290
+},
+"Spike 1.4 Q6600 2.4 GHz": {
+"published": 3101,
+"refit": 3193.1,
+"se": 8.6,
+"games": 2111
+},
+"Deep Shredder 12 x64 Q6600 2.4 GHz": {
+"published": 3101,
+"refit": 3194.6,
+"se": 10.1,
+"games": 1467
+},
+"Hiarcs 13.1 Q6600 2.4 GHz": {
+"published": 3096,
+"refit": 3190.4,
+"se": 12.8,
+"games": 868
+},
+"Hiarcs 14 Athlon 1.2 GHz": {
+"published": 3095,
+"refit": 3194.4,
+"se": 18.1,
+"games": 560
+},
+"Deep Fritz 13 Q6600 2.4 GHz": {
+"published": 3093,
+"refit": 3193.8,
+"se": 13.3,
+"games": 826
+},
+"Deep Hiarcs 13.2 Q6600 2.4 GHz": {
+"published": 3093,
+"refit": 3193.6,
+"se": 13.1,
+"games": 912
+},
+"Deep Fritz 12 Q6600 2.4 GHz": {
+"published": 3085,
+"refit": 3179.5,
+"se": 10.5,
+"games": 1280
+},
+"The Baron 3.45 x64 1800X 3.6 GHz": {
+"published": 3081,
+"refit": 3198.4,
+"se": 33.2,
+"games": 160
+},
+"The Baron 3.43 x64 1800X 3.6 GHz": {
+"published": 3076,
+"refit": 3171.5,
+"se": 17.0,
+"games": 680
+},
+"Deep Junior 12 x64 Q6600 2.4 GHz": {
+"published": 3069,
+"refit": 3162.9,
+"se": 11.1,
+"games": 1298
+},
+"Deep Rybka 3 Athlon 1.2 GHz": {
+"published": 3068,
+"refit": 3143.5,
+"se": 19.0,
+"games": 372
+},
+"Zappa Mexico II x64 Q6600 2.4 GHz": {
+"published": 3059,
+"refit": 3138.5,
+"se": 11.4,
+"games": 1146
+},
+"Deep Fritz 11 Q6600 2.4 GHz": {
+"published": 3055,
+"refit": 3136.3,
+"se": 9.8,
+"games": 1584
+},
+"Wasp 2.01 x64 Q6600 2.4 GHz": {
+"published": 3055,
+"refit": 3171.8,
+"se": 22.1,
+"games": 404
+},
+"The Baron 3.45 x64 Q6600 2.4 GHz": {
+"published": 3053,
+"refit": 3145.7,
+"se": 19.9,
+"games": 360
+},
+"Naum 3.1 x64 Q6600 2.4 GHz": {
+"published": 3047,
+"refit": 3121.1,
+"se": 12.0,
+"games": 1122
+},
+"The Baron 3.43 x64 Q6600 2.4 GHz": {
+"published": 3018,
+"refit": 3077.5,
+"se": 18.9,
+"games": 460
+},
+"Crafty 25 x64 Q6600 2.4 GHz": {
+"published": 3018,
+"refit": 3098.6,
+"se": 13.1,
+"games": 904
+},
+"Deep Hiarcs 12 Q6600 2.4 GHz": {
+"published": 3014,
+"refit": 3088.8,
+"se": 9.9,
+"games": 1507
+},
+"Deep Shredder 11 x64 Q6600 2.4 GHz": {
+"published": 3013,
+"refit": 3084.4,
+"se": 11.1,
+"games": 1208
+},
+"Arasan 17.2 x64 Q6600 2.4 GHz": {
+"published": 2995,
+"refit": 3074.3,
+"se": 14.1,
+"games": 686
+},
+"Glaurung 2.2 x64 Q6600 2.4 GHz": {
+"published": 2995,
+"refit": 3057.4,
+"se": 11.0,
+"games": 1265
+},
+"Naum 4 Athlon 1.2 GHz": {
+"published": 2990,
+"refit": 3044.9,
+"se": 14.4,
+"games": 776
+},
+"Fritz 13 Athlon 1.2 GHz": {
+"published": 2988,
+"refit": 3049.4,
+"se": 23.8,
+"games": 280
+},
+"Hiarcs 11.2 Q6600 2.4 GHz": {
+"published": 2986,
+"refit": 3057.5,
+"se": 11.1,
+"games": 1125
+},
+"Shredder 12 Athlon 1.2 GHz": {
+"published": 2979,
+"refit": 3032.6,
+"se": 14.4,
+"games": 840
+},
+"Arasan 16 x64 Q6600 2.4 GHz": {
+"published": 2972,
+"refit": 3045.0,
+"se": 13.8,
+"games": 866
+},
+"Deep Junior 10.1 Q6600 2.4 GHz": {
+"published": 2966,
+"refit": 3032.3,
+"se": 12.5,
+"games": 886
+},
+"Wasp 2.01 Athlon 1.2 GHz": {
+"published": 2956,
+"refit": 3017.9,
+"se": 17.6,
+"games": 480
+},
+"Fritz 12 Athlon 1.2 GHz": {
+"published": 2949,
+"refit": 2996.7,
+"se": 13.5,
+"games": 820
+},
+"Revelation 2 Hiarcs 14.1 PXA320 800 MHz": {
+"published": 2924,
+"refit": 2982.0,
+"se": 24.4,
+"games": 228
+},
+"Rybka 2.3.1 Athlon 1.2 GHz": {
+"published": 2920,
+"refit": 2967.1,
+"se": 11.6,
+"games": 1182
+},
+"Fritz 11 Athlon 1.2 GHz": {
+"published": 2909,
+"refit": 2963.1,
+"se": 13.5,
+"games": 853
+},
+"Rybka 1.2 Athlon 1.2 GHz": {
+"published": 2907,
+"refit": 2949.6,
+"se": 13.0,
+"games": 933
+},
+"Jonny 4 Q6600 2.4 GHz": {
+"published": 2898,
+"refit": 2966.2,
+"se": 14.8,
+"games": 740
+},
+"Deep Fritz 8 Q6600 2.4 GHz": {
+"published": 2896,
+"refit": 2951.7,
+"se": 11.9,
+"games": 1069
+},
+"Deep Shredder 11 Athlon 1.2 GHz": {
+"published": 2895,
+"refit": 2944.5,
+"se": 15.8,
+"games": 574
+},
+"Shredder 8 Q6600 2.4 GHz": {
+"published": 2886,
+"refit": 2941.8,
+"se": 12.7,
+"games": 968
+},
+"Hiarcs 11.1 Athlon 1.2 GHz": {
+"published": 2874,
+"refit": 2913.6,
+"se": 12.1,
+"games": 1077
+},
+"Junior 10.1 Athlon 1.2 GHz": {
+"published": 2865,
+"refit": 2908.0,
+"se": 10.5,
+"games": 1633
+},
+"Deep Junior 8 Q6600 2.4 GHz": {
+"published": 2857,
+"refit": 2906.1,
+"se": 12.5,
+"games": 1052
+},
+"Chessmaster King 3.5 x64 Q6600 2.4 GHz": {
+"published": 2855,
+"refit": 2918.0,
+"se": 12.7,
+"games": 972
+},
+"Fritz 10 Athlon 1.2 GHz": {
+"published": 2845,
+"refit": 2896.7,
+"se": 19.6,
+"games": 458
+},
+"Junior 10 Athlon 1.2 GHz": {
+"published": 2841,
+"refit": 2874.6,
+"se": 12.1,
+"games": 1082
+},
+"Hiarcs 10 HyperModern Athlon 1.2 GHz": {
+"published": 2834,
+"refit": 2867.8,
+"se": 10.6,
+"games": 1416
+},
+"Zap!Chess Zanzibar Athlon 1.2 GHz": {
+"published": 2833,
+"refit": 2874.9,
+"se": 10.7,
+"games": 1340
+},
+"Fruit 2.2.1 Athlon 1.2 GHz": {
+"published": 2830,
+"refit": 2859.9,
+"se": 9.9,
+"games": 1465
+},
+"Pro Deo 2.1 YAT Athlon 1.2 GHz": {
+"published": 2825,
+"refit": 2845.6,
+"se": 16.9,
+"games": 480
+},
+"Shredder 10 UCI Athlon 1.2 GHz": {
+"published": 2825,
+"refit": 2869.9,
+"se": 11.2,
+"games": 1246
+},
+"Spike 1.2 Athlon 1.2 GHz": {
+"published": 2818,
+"refit": 2846.8,
+"se": 12.6,
+"games": 932
+},
+"Fritz 9 Athlon 1.2 GHz": {
+"published": 2814,
+"refit": 2847.5,
+"se": 9.8,
+"games": 1787
+},
+"Shredder 9 UCI Athlon 1.2 GHz": {
+"published": 2812,
+"refit": 2840.2,
+"se": 10.8,
+"games": 1280
+},
+"Chess Tiger 2007 Athlon 1.2 GHz": {
+"published": 2802,
+"refit": 2811.5,
+"se": 12.1,
+"games": 1325
+},
+"Shredder 8 CB Athlon 1.2 GHz": {
+"published": 2800,
+"refit": 2821.1,
+"se": 11.5,
+"games": 1245
+},
+"Shredder 7.04 UCI Athlon 1.2 GHz": {
+"published": 2796,
+"refit": 2816.8,
+"se": 10.8,
+"games": 1269
+},
+"Pro Deo 2 Athlon 1.2 GHz": {
+"published": 2793,
+"refit": 2818.7,
+"se": 16.2,
+"games": 520
+},
+"P.Fritz 4 Naum 4.2 Ipaq 214 624 MHz": {
+"published": 2785,
+"refit": 2819.5,
+"se": 25.9,
+"games": 210
+},
+"Junior 9 Athlon 1.2 GHz": {
+"published": 2783,
+"refit": 2804.7,
+"se": 12.9,
+"games": 868
+},
+"Deep Fritz 8 Athlon 1.2 GHz": {
+"published": 2781,
+"refit": 2798.0,
+"se": 11.9,
+"games": 1144
+},
+"Rybka 1 Beta K6-2 450 MHz": {
+"published": 2774,
+"refit": 2808.7,
+"se": 33.6,
+"games": 115
+},
+"Revelation Hiarcs 13.3 PXA255 500 MHz": {
+"published": 2772,
+"refit": 2803.8,
+"se": 29.1,
+"games": 177
+},
+"Junior 8 Athlon 1.2 GHz": {
+"published": 2769,
+"refit": 2777.0,
+"se": 12.1,
+"games": 1065
+},
+"Shredder 7 Athlon 1.2 GHz": {
+"published": 2766,
+"refit": 2776.0,
+"se": 13.4,
+"games": 841
+},
+"Pro Deo 1.82 Athlon 1.2 GHz": {
+"published": 2764,
+"refit": 2771.5,
+"se": 16.2,
+"games": 546
+},
+"Deep Fritz 7 Athlon 1.2 GHz": {
+"published": 2764,
+"refit": 2776.1,
+"se": 12.3,
+"games": 938
+},
+"Pro Deo 1.86 Athlon 1.2 GHz": {
+"published": 2762,
+"refit": 2768.4,
+"se": 16.1,
+"games": 600
+},
+"Spike 1.1 Athlon 1.2 GHz": {
+"published": 2762,
+"refit": 2786.2,
+"se": 16.3,
+"games": 537
+},
+"Deep Junior 8 Athlon 1.2 GHz": {
+"published": 2755,
+"refit": 2771.3,
+"se": 14.2,
+"games": 687
+},
+"Fritz 8 Athlon 1.2 GHz": {
+"published": 2754,
+"refit": 2768.0,
+"se": 10.1,
+"games": 1413
+},
+"P.Fritz 4 Hiarcs 13 PXA310 624 MHz": {
+"published": 2754,
+"refit": 2783.1,
+"se": 28.6,
+"games": 180
+},
+"Zap!Chess Athlon 1.2 GHz": {
+"published": 2740,
+"refit": 2750.0,
+"se": 14.4,
+"games": 702
+},
+"Fritz 7 Athlon 1.2 GHz": {
+"published": 2739,
+"refit": 2748.3,
+"se": 14.2,
+"games": 674
+},
+"Hiarcs 9 Athlon 1.2 GHz": {
+"published": 2737,
+"refit": 2738.9,
+"se": 10.1,
+"games": 1562
+},
+"Gandalf 6 Athlon 1.2 GHz": {
+"published": 2733,
+"refit": 2749.0,
+"se": 11.9,
+"games": 975
+},
+"Chess Tiger 2004 Athlon 1.2 GHz": {
+"published": 2725,
+"refit": 2740.9,
+"se": 11.3,
+"games": 1088
+},
+"Gambit Tiger 2 Athlon 1.2 GHz": {
+"published": 2725,
+"refit": 2734.9,
+"se": 12.8,
+"games": 843
+},
+"Shredder 6 Paderborn UCI Athlon 1.2 GHz": {
+"published": 2721,
+"refit": 2728.2,
+"se": 11.2,
+"games": 1073
+},
+"Chess Tiger 15 Athlon 1.2 GHz": {
+"published": 2720,
+"refit": 2730.3,
+"se": 10.2,
+"games": 1299
+},
+"Chess Tiger 14 CB Athlon 1.2 GHz": {
+"published": 2716,
+"refit": 2727.9,
+"se": 13.3,
+"games": 757
+},
+"Shredder 6 Athlon 1.2 GHz": {
+"published": 2714,
+"refit": 2721.4,
+"se": 15.2,
+"games": 587
+},
+"Deep Fritz Athlon 1.2 GHz": {
+"published": 2713,
+"refit": 2718.2,
+"se": 12.7,
+"games": 879
+},
+"Pro Deo 1.1 Athlon 1.2 GHz": {
+"published": 2709,
+"refit": 2723.4,
+"se": 12.2,
+"games": 956
+},
+"Chessmaster 9000 Athlon 1.2 GHz": {
+"published": 2707,
+"refit": 2713.3,
+"se": 18.1,
+"games": 396
+},
+"P.Fritz 3 Hiarcs 12 PXA310 624 MHz": {
+"published": 2706,
+"refit": 2735.8,
+"se": 24.1,
+"games": 280
+},
+"Revelation Shredder 12 PXA255 500 MHz": {
+"published": 2706,
+"refit": 2727.3,
+"se": 30.1,
+"games": 140
+},
+"Junior 7 Athlon 1.2 GHz": {
+"published": 2698,
+"refit": 2706.9,
+"se": 10.8,
+"games": 1128
+},
+"Shredder 7 UCI K6-2 450 MHz": {
+"published": 2691,
+"refit": 2704.9,
+"se": 12.8,
+"games": 834
+},
+"Pocket Shredder PXA310 624 MHz": {
+"published": 2689,
+"refit": 2714.6,
+"se": 23.5,
+"games": 260
+},
+"Rebel 12 Athlon 1.2 GHz": {
+"published": 2685,
+"refit": 2684.1,
+"se": 16.0,
+"games": 566
+},
+"Hiarcs 8 Athlon 1.2 GHz": {
+"published": 2681,
+"refit": 2687.0,
+"se": 10.7,
+"games": 1116
+},
+"Ruffian 1.0.1 Athlon 1.2 GHz": {
+"published": 2677,
+"refit": 2685.2,
+"se": 12.3,
+"games": 896
+},
+"Rebel Century 4 Athlon 1.2 GHz": {
+"published": 2675,
+"refit": 2675.1,
+"se": 15.0,
+"games": 590
+},
+"Deep Sjeng 1.5a Athlon 1.2 GHz": {
+"published": 2673,
+"refit": 2676.1,
+"se": 16.5,
+"games": 493
+},
+"Chess Tiger 15 K6-2 450 MHz": {
+"published": 2670,
+"refit": 2680.8,
+"se": 13.2,
+"games": 834
+},
+"Shredder 5.32 Athlon 1.2 GHz": {
+"published": 2663,
+"refit": 2668.7,
+"se": 11.8,
+"games": 942
+},
+"Deep Fritz 7 K6-2 450 MHz": {
+"published": 2663,
+"refit": 2673.9,
+"se": 11.3,
+"games": 1072
+},
+"Gandalf 4.32h Athlon 1.2 GHz": {
+"published": 2662,
+"refit": 2666.9,
+"se": 14.5,
+"games": 604
+},
+"Gandalf 5 Athlon 1.2 GHz": {
+"published": 2654,
+"refit": 2659.8,
+"se": 18.9,
+"games": 364
+},
+"CEBoard Fruit 2.3.1 PXA255 400 MHz": {
+"published": 2654,
+"refit": 2679.3,
+"se": 26.9,
+"games": 200
+},
+"Palm Hiarcs 13.1 Tungsten T5 416 MHz": {
+"published": 2652,
+"refit": 2672.1,
+"se": 30.7,
+"games": 143
+},
+"Deep Fritz K6-2 450 MHz": {
+"published": 2647,
+"refit": 2646.0,
+"se": 10.8,
+"games": 1151
+},
+"Palm Hiarcs 12.1 Tungsten T5 416 MHz": {
+"published": 2645,
+"refit": 2665.3,
+"se": 30.7,
+"games": 140
+},
+"Gambit Tiger 2 K6-2 450 MHz": {
+"published": 2645,
+"refit": 2647.6,
+"se": 13.1,
+"games": 835
+},
+"Chess Tiger 14 CB K6-2 450 MHz": {
+"published": 2640,
+"refit": 2642.1,
+"se": 12.1,
+"games": 973
+},
+"Gandalf 5.1 Athlon 1.2 GHz": {
+"published": 2638,
+"refit": 2636.5,
+"se": 13.0,
+"games": 758
+},
+"Fritz 7 K6-2 450 MHz": {
+"published": 2635,
+"refit": 2634.8,
+"se": 18.7,
+"games": 368
+},
+"Revelation Rybka 2.2 PXA255 500 MHz": {
+"published": 2635,
+"refit": 2648.8,
+"se": 23.6,
+"games": 260
+},
+"Ruffian 2.0.0 Athlon 1.2 GHz": {
+"published": 2632,
+"refit": 2640.0,
+"se": 25.3,
+"games": 205
+},
+"Junior 7 K6-2 450 MHz": {
+"published": 2632,
+"refit": 2633.5,
+"se": 10.9,
+"games": 1200
+},
+"Shredder 6 UCI K6-2 450 MHz": {
+"published": 2619,
+"refit": 2618.3,
+"se": 21.7,
+"games": 264
+},
+"Crafty 18.12 CB Athlon 1.2 GHz": {
+"published": 2615,
+"refit": 2615.7,
+"se": 11.2,
+"games": 1141
+},
+"Fritz 6 K6-2 450 MHz": {
+"published": 2614,
+"refit": 2610.3,
+"se": 8.9,
+"games": 1751
+},
+"Gromit 3.11.9 Athlon 1.2 GHz": {
+"published": 2611,
+"refit": 2616.3,
+"se": 22.5,
+"games": 246
+},
+"Shredder 5.32 K6-2 450 MHz": {
+"published": 2609,
+"refit": 2603.4,
+"se": 11.1,
+"games": 1242
+},
+"Yace Paderborn Athlon 1.2 GHz": {
+"published": 2608,
+"refit": 2607.2,
+"se": 18.0,
+"games": 389
+},
+"Chess Tiger 12 DOS K6-2 450 MHz": {
+"published": 2601,
+"refit": 2599.9,
+"se": 9.9,
+"games": 1448
+},
+"Revelation Deep Sjeng 3 PXA255 500 MHz": {
+"published": 2600,
+"refit": 2617.7,
+"se": 33.9,
+"games": 120
+},
+"Junior 6 K6-2 450 MHz": {
+"published": 2597,
+"refit": 2590.3,
+"se": 7.5,
+"games": 2677
+},
+"Hiarcs 8 K6-2 450 MHz": {
+"published": 2583,
+"refit": 2581.7,
+"se": 16.9,
+"games": 480
+},
+"Shredder 5 K6-2 450 MHz": {
+"published": 2583,
+"refit": 2576.4,
+"se": 8.9,
+"games": 1818
+},
+"Shredder 4 K6-2 450 MHz": {
+"published": 2572,
+"refit": 2562.8,
+"se": 11.5,
+"games": 986
+},
+"Rebel Century 4 K6-2 450 MHz": {
+"published": 2570,
+"refit": 2564.8,
+"se": 26.4,
+"games": 178
+},
+"Nimzo 7.32 K6-2 450 MHz": {
+"published": 2560,
+"refit": 2549.8,
+"se": 9.7,
+"games": 1542
+},
+"Fritz 5.32 K6-2 450 MHz": {
+"published": 2558,
+"refit": 2550.8,
+"se": 10.9,
+"games": 1194
+},
+"Nimzo 8 K6-2 450 MHz": {
+"published": 2555,
+"refit": 2545.7,
+"se": 10.4,
+"games": 1362
+},
+"Junior 5 K6-2 450 MHz": {
+"published": 2543,
+"refit": 2536.2,
+"se": 11.0,
+"games": 1128
+},
+"Gandalf 5 K6-2 450 MHz": {
+"published": 2539,
+"refit": 2523.2,
+"se": 32.1,
+"games": 122
+},
+"Hiarcs 7.32 K6-2 450 MHz": {
+"published": 2538,
+"refit": 2525.5,
+"se": 9.4,
+"games": 1756
+},
+"Gandalf 4.32f K6-2 450 MHz": {
+"published": 2537,
+"refit": 2524.8,
+"se": 14.1,
+"games": 627
+},
+"Millennium The King Exclusive 300 MHz": {
+"published": 2534,
+"refit": 2544.9,
+"se": 26.8,
+"games": 200
+},
+"P.Fritz 3 Glaurung 2.1 PXA270 520 MHz": {
+"published": 2533,
+"refit": 2546.8,
+"se": 27.3,
+"games": 200
+},
+"Crafty 19.17 Athlon 1.2 GHz": {
+"published": 2532,
+"refit": 2532.3,
+"se": 22.3,
+"games": 304
+},
+"Gandalf 4.32h K6-2 450 MHz": {
+"published": 2528,
+"refit": 2515.4,
+"se": 17.3,
+"games": 418
+},
+"Hiarcs 7.01 K6-2 450 MHz": {
+"published": 2525,
+"refit": 2514.4,
+"se": 15.8,
+"games": 525
+},
+"SOS K6-2 450 MHz": {
+"published": 2523,
+"refit": 2507.4,
+"se": 7.8,
+"games": 2556
+},
+"Rebel Century 3 K6-2 450 MHz": {
+"published": 2522,
+"refit": 2510.0,
+"se": 15.2,
+"games": 546
+},
+"Chessmaster 8000 K6-2 450 MHz": {
+"published": 2522,
+"refit": 2511.3,
+"se": 22.5,
+"games": 251
+},
+"Pocket Fritz 4 Crafty 23 PXA310 624 MHz": {
+"published": 2519,
+"refit": 2525.6,
+"se": 28.5,
+"games": 180
+},
+"Pocket Fritz 2 Shredder PXA255 400 MHz": {
+"published": 2517,
+"refit": 2517.1,
+"se": 21.4,
+"games": 333
+},
+"Goliath Light K6-2 450 MHz": {
+"published": 2507,
+"refit": 2491.9,
+"se": 9.3,
+"games": 1961
+},
+"Fritz 5.32 64MB P200 MHz MMX": {
+"published": 2501,
+"refit": 2480.8,
+"se": 7.3,
+"games": 3023
+},
+"Crafty 17.07 CB K6-2 450 MHz": {
+"published": 2500,
+"refit": 2473.9,
+"se": 10.5,
+"games": 1459
+},
+"Crafty 18.12 CB K6-2 450 MHz": {
+"published": 2492,
+"refit": 2472.5,
+"se": 14.1,
+"games": 929
+},
+"Nimzo 99 K6-2 450 MHz": {
+"published": 2488,
+"refit": 2472.2,
+"se": 11.5,
+"games": 1016
+},
+"Resurrection Rybka 2.2 ARM 203 MHz": {
+"published": 2486,
+"refit": 2480.1,
+"se": 24.1,
+"games": 260
+},
+"MChess Pro 8 K6-2 450 MHz": {
+"published": 2483,
+"refit": 2470.6,
+"se": 13.3,
+"games": 753
+},
+"Genius 6.5 K6-2 450 MHz": {
+"published": 2481,
+"refit": 2466.1,
+"se": 14.5,
+"games": 605
+},
+"Chessmaster 6000 64MB P200 MHz MMX": {
+"published": 2481,
+"refit": 2470.1,
+"se": 30.8,
+"games": 184
+},
+"Hiarcs 7.32 64MB P200 MHz MMX": {
+"published": 2475,
+"refit": 2462.4,
+"se": 10.9,
+"games": 1134
+},
+"Hiarcs 7 64MB P200 MHz MMX": {
+"published": 2465,
+"refit": 2451.1,
+"se": 10.9,
+"games": 1112
+},
+"Fritz 5 PB29% 67MB P200 MHz MMX": {
+"published": 2465,
+"refit": 2451.6,
+"se": 11.9,
+"games": 1005
+},
+"Nimzo 99 64MB P200 MHz MMX": {
+"published": 2454,
+"refit": 2439.0,
+"se": 12.3,
+"games": 885
+},
+"ChessGenius 3 ZTE Apex3 ARM A53 1.3 GHz": {
+"published": 2444,
+"refit": 2427.6,
+"se": 33.6,
+"games": 120
+},
+"Junior 5 64MB P200 MHz MMX": {
+"published": 2439,
+"refit": 2423.6,
+"se": 9.7,
+"games": 1458
+},
+"Nimzo 98 58MB P200 MHz MMX": {
+"published": 2436,
+"refit": 2419.4,
+"se": 10.2,
+"games": 1352
+},
+"Rebel 9 47MB P200 MHz MMX": {
+"published": 2425,
+"refit": 2411.9,
+"se": 12.2,
+"games": 920
+},
+"Hiarcs 6 49MB P200 MHz MMX": {
+"published": 2424,
+"refit": 2407.7,
+"se": 12.4,
+"games": 829
+},
+"Shredder 3 64MB P200 MHz MMX": {
+"published": 2423,
+"refit": 2407.0,
+"se": 10.5,
+"games": 1262
+},
+"Rebel 8 51MB P200 MHz MMX": {
+"published": 2414,
+"refit": 2397.7,
+"se": 11.7,
+"games": 1011
+},
+"Zarkov 5 64MB P200 MHz MMX": {
+"published": 2414,
+"refit": 2395.3,
+"se": 13.1,
+"games": 789
+},
+"MChess Pro 6 41MB P200 MHz MMX": {
+"published": 2412,
+"refit": 2396.2,
+"se": 12.7,
+"games": 831
+},
+"Shredder 2 58MB P200 MHz MMX": {
+"published": 2408,
+"refit": 2389.4,
+"se": 10.3,
+"games": 1314
+},
+"MChess Pro 7.1 46MB P200 MHz MMX": {
+"published": 2400,
+"refit": 2384.2,
+"se": 11.1,
+"games": 1042
+},
+"MChess Pro 8 64MB P200 MHz MMX": {
+"published": 2400,
+"refit": 2381.4,
+"se": 13.6,
+"games": 718
+},
+"Resurrection Fruit 05 ARM 203 MHz": {
+"published": 2398,
+"refit": 2400.8,
+"se": 38.8,
+"games": 120
+},
+"Genius 5 DOS 46MB P200 MHz MMX": {
+"published": 2397,
+"refit": 2379.7,
+"se": 10.7,
+"games": 1197
+},
+"Palm Hiarcs 9.5a/9.6 TungstenE 126 MHz": {
+"published": 2393,
+"refit": 2373.9,
+"se": 19.7,
+"games": 400
+},
+"Chess Tiger 11.8 Pentium 90 MHz": {
+"published": 2389,
+"refit": 2367.4,
+"se": 22.2,
+"games": 261
+},
+"Gandalf 3 64MB P200 MHz MMX": {
+"published": 2370,
+"refit": 2349.2,
+"se": 20.7,
+"games": 307
+},
+"CEBoard Crafty 2004 HP RX4240 400 MHz": {
+"published": 2365,
+"refit": 2332.7,
+"se": 26.0,
+"games": 240
+},
+"WChess2000 64MB P200 MHz MMX": {
+"published": 2365,
+"refit": 2342.6,
+"se": 16.2,
+"games": 542
+},
+"Kallisto II 64MB P200 MHz MMX": {
+"published": 2349,
+"refit": 2328.6,
+"se": 17.9,
+"games": 403
+},
+"Revelation Ruffian 2.1 PXA255 500 MHz": {
+"published": 2347,
+"refit": 2296.6,
+"se": 39.8,
+"games": 100
+},
+"Rebel 9 Pentium 90 MHz": {
+"published": 2343,
+"refit": 2323.7,
+"se": 11.6,
+"games": 970
+},
+"Rebel 8 Pentium 90 MHz": {
+"published": 2342,
+"refit": 2321.3,
+"se": 9.6,
+"games": 1435
+},
+"Hiarcs 6 Pentium 90 MHz": {
+"published": 2339,
+"refit": 2318.6,
+"se": 9.7,
+"games": 1437
+},
+"Genius 5 DOS Pentium 90 MHz": {
+"published": 2336,
+"refit": 2312.9,
+"se": 9.3,
+"games": 1558
+},
+"Hiarcs 5 Pentium 90 MHz": {
+"published": 2331,
+"refit": 2308.2,
+"se": 19.4,
+"games": 363
+},
+"MChess Pro 6 Pentium 90 MHz": {
+"published": 2317,
+"refit": 2292.6,
+"se": 8.8,
+"games": 1726
+},
+"Genius 3 Pentium 90 MHz": {
+"published": 2315,
+"refit": 2289.0,
+"se": 12.8,
+"games": 845
+},
+"MChess Pro 5 Pentium 90 MHz": {
+"published": 2310,
+"refit": 2282.5,
+"se": 13.3,
+"games": 769
+},
+"Rebel 6 Pentium 90 MHz": {
+"published": 2310,
+"refit": 2281.7,
+"se": 15.5,
+"games": 540
+},
+"Genius 4 DOS Pentium 90 MHz": {
+"published": 2307,
+"refit": 2283.8,
+"se": 12.2,
+"games": 944
+},
+"Rebel 7 Pentium 90 MHz": {
+"published": 2302,
+"refit": 2275.3,
+"se": 12.8,
+"games": 819
+},
+"Nimzo 3.5 Pentium 90 MHz": {
+"published": 2301,
+"refit": 2275.0,
+"se": 11.5,
+"games": 998
+},
+"Junior 4 Pentium 90 MHz": {
+"published": 2295,
+"refit": 2270.5,
+"se": 11.4,
+"games": 1035
+},
+"Hiarcs 4 Pentium 90 MHz": {
+"published": 2294,
+"refit": 2266.7,
+"se": 12.5,
+"games": 806
+},
+"Shredder 1 Pentium 90 MHz": {
+"published": 2294,
+"refit": 2269.7,
+"se": 28.5,
+"games": 165
+},
+"Chessmaster 5000 Pentium 90 MHz": {
+"published": 2291,
+"refit": 2259.2,
+"se": 24.8,
+"games": 240
+},
+"Nimzo 3 Pentium 90 MHz": {
+"published": 2287,
+"refit": 2260.7,
+"se": 12.8,
+"games": 807
+},
+"Hiarcs 3 Pentium 90 MHz": {
+"published": 2277,
+"refit": 2248.7,
+"se": 15.3,
+"games": 545
+},
+"TASC R30 v. 2.5 ARM6 30 MHz": {
+"published": 2277,
+"refit": 2257.2,
+"se": 21.9,
+"games": 343
+},
+"Genius 4 DOS 486/50-66 MHz": {
+"published": 2271,
+"refit": 2244.8,
+"se": 12.2,
+"games": 900
+},
+"ChessGenius 3 Iphone 4 ARM A8 800MHz": {
+"published": 2266,
+"refit": 2242.1,
+"se": 41.4,
+"games": 100
+},
+"CometA90 64MB P200 MHz MMX": {
+"published": 2264,
+"refit": 2233.6,
+"se": 19.5,
+"games": 378
+},
+"Junior 3.3-3.5 Pentium 90 MHz": {
+"published": 2263,
+"refit": 2236.7,
+"se": 15.8,
+"games": 516
+},
+"Genius 3 486/50-66 MHz": {
+"published": 2259,
+"refit": 2232.8,
+"se": 12.6,
+"games": 910
+},
+"MChess Pro 4 Pentium 90 MHz": {
+"published": 2259,
+"refit": 2228.8,
+"se": 14.7,
+"games": 578
+},
+"Chess System Tal 64MB P200 MMX": {
+"published": 2258,
+"refit": 2229.8,
+"se": 22.5,
+"games": 268
+},
+"Millennium ChessGenius Excl. M7 300 MHz": {
+"published": 2249,
+"refit": 2217.0,
+"se": 28.0,
+"games": 204
+},
+"Fritz 3 Pentium 90 MHz": {
+"published": 2248,
+"refit": 2214.7,
+"se": 9.8,
+"games": 1478
+},
+"Palm Tiger 2009 Tungsten C 400 MHz": {
+"published": 2247,
+"refit": 2203.3,
+"se": 24.2,
+"games": 260
+},
+"Mephisto Genius 2 486/50-66 MHz": {
+"published": 2240,
+"refit": 2207.7,
+"se": 12.1,
+"games": 917
+},
+"WChess 1.06 Pentium 90 MHz": {
+"published": 2238,
+"refit": 2207.3,
+"se": 10.7,
+"games": 1222
+},
+"Fritz 4 Pentium 90 MHz": {
+"published": 2238,
+"refit": 2203.8,
+"se": 21.0,
+"games": 324
+},
+"Kallisto 1.98 Pentium 90 MHz": {
+"published": 2233,
+"refit": 2202.7,
+"se": 11.3,
+"games": 1049
+},
+"MChess Pro 5 486/50-66 MHz": {
+"published": 2233,
+"refit": 2204.5,
+"se": 14.0,
+"games": 691
+},
+"Rebel 7 486/50-66 MHz": {
+"published": 2231,
+"refit": 2202.1,
+"se": 13.2,
+"games": 777
+},
+"MChess Pro 4 486/50-66 MHz": {
+"published": 2214,
+"refit": 2181.2,
+"se": 12.6,
+"games": 846
+},
+"ChessMachine Gideon 3.1 ARM2 32 MHz": {
+"published": 2213,
+"refit": 2177.4,
+"se": 15.8,
+"games": 646
+},
+"WChess 1.03 486/50-66 MHz": {
+"published": 2203,
+"refit": 2169.0,
+"se": 13.7,
+"games": 677
+},
+"Hiarcs 3 486/50-66 MHz": {
+"published": 2201,
+"refit": 2167.6,
+"se": 12.4,
+"games": 865
+},
+"Rebel 6 486/50-66 MHz": {
+"published": 2201,
+"refit": 2167.7,
+"se": 12.5,
+"games": 887
+},
+"ChessMachine The King 2 ARM 30-32 MHz": {
+"published": 2200,
+"refit": 2165.3,
+"se": 11.2,
+"games": 1239
+},
+"Mephisto Genius 68030 33 MHz": {
+"published": 2199,
+"refit": 2168.3,
+"se": 22.3,
+"games": 287
+},
+"Chessmaster 4000 486/50-66 MHz": {
+"published": 2196,
+"refit": 2157.8,
+"se": 18.3,
+"games": 462
+},
+"Mephisto London 68030 33 MHz": {
+"published": 2195,
+"refit": 2148.3,
+"se": 18.1,
+"games": 482
+},
+"Chess Genius 1 486/50-66 MHz": {
+"published": 2188,
+"refit": 2157.3,
+"se": 12.2,
+"games": 971
+},
+"Rebel Decade Pentium 90 MHz": {
+"published": 2180,
+"refit": 2146.5,
+"se": 15.3,
+"games": 563
+},
+"ChessMachine Gideon 3 ARM2 30 MHz": {
+"published": 2180,
+"refit": 2126.9,
+"se": 31.6,
+"games": 168
+},
+"Mephisto Gideon Pro 486/50-66 MHz": {
+"published": 2176,
+"refit": 2134.2,
+"se": 18.4,
+"games": 421
+},
+"MChess Pro 3.5 486/50-66 MHz": {
+"published": 2173,
+"refit": 2135.0,
+"se": 12.2,
+"games": 958
+},
+"MChess Pro 3.12 486/50-66 MHz": {
+"published": 2170,
+"refit": 2133.1,
+"se": 19.4,
+"games": 438
+},
+"Fritz 3 486/50-66 MHz": {
+"published": 2164,
+"refit": 2122.0,
+"se": 11.0,
+"games": 1246
+},
+"Millennium ChessGenius Pro M4 120 MHz": {
+"published": 2163,
+"refit": 2104.0,
+"se": 31.5,
+"games": 160
+},
+"Mephisto Lyon 68030 36 MHz": {
+"published": 2156,
+"refit": 2129.5,
+"se": 16.5,
+"games": 716
+},
+"ChessGenius 1.4 SX1 OMAP310 120 MHz": {
+"published": 2154,
+"refit": 2105.2,
+"se": 26.3,
+"games": 210
+},
+"Mephisto Portorose 68030 36 MHz": {
+"published": 2145,
+"refit": 2082.0,
+"se": 22.1,
+"games": 407
+},
+"Chess Genius 1 486/33 MHz": {
+"published": 2144,
+"refit": 2105.2,
+"se": 16.6,
+"games": 483
+},
+"Mephisto Vancouver 68030 36 MHz": {
+"published": 2133,
+"refit": 2090.0,
+"se": 19.6,
+"games": 471
+},
+"Mephisto RISC2 1 MB ARM2 14 MHz": {
+"published": 2132,
+"refit": 2088.8,
+"se": 34.9,
+"games": 125
+},
+"MChess Pro 3.12 486/33 MHz": {
+"published": 2130,
+"refit": 2080.0,
+"se": 26.1,
+"games": 208
+},
+"Mephisto Berlin Pro 68020 24 MHz": {
+"published": 2130,
+"refit": 2095.7,
+"se": 13.7,
+"games": 850
+},
+"Kasparov SPARC 20 MHz": {
+"published": 2130,
+"refit": 2076.7,
+"se": 13.4,
+"games": 912
+},
+"Kallisto 1.82-1.83 486/50-66 MHz": {
+"published": 2114,
+"refit": 2066.3,
+"se": 11.5,
+"games": 1117
+},
+"Hiarcs Master 2 486/33 MHz": {
+"published": 2109,
+"refit": 2064.3,
+"se": 23.9,
+"games": 249
+},
+"Palm Chess Tiger 14.9 m515 16MB 42MHz": {
+"published": 2108,
+"refit": 2068.3,
+"se": 36.4,
+"games": 100
+},
+"Mephisto RISC 1 MB ARM2 14 MHz": {
+"published": 2108,
+"refit": 2060.9,
+"se": 10.6,
+"games": 1356
+},
+"Comet32 Pentium 90 MHz": {
+"published": 2104,
+"refit": 2063.1,
+"se": 13.4,
+"games": 1011
+},
+"Mephisto Montreux 512 KB ARM6 14 MHz": {
+"published": 2102,
+"refit": 2050.0,
+"se": 14.3,
+"games": 829
+},
+"MChess 1.1-1.71 486/33 MHz": {
+"published": 2100,
+"refit": 2039.7,
+"se": 23.8,
+"games": 326
+},
+"Saitek RISC 2500 128 KB ARM2 14 MHz": {
+"published": 2097,
+"refit": 2044.1,
+"se": 11.0,
+"games": 1276
+},
+"Chess Machine Gideon 512K ARM2 16MHz": {
+"published": 2097,
+"refit": 2046.2,
+"se": 15.0,
+"games": 703
+},
+"Mephisto Atlanta SH7034 20 MHz": {
+"published": 2089,
+"refit": 2027.5,
+"se": 14.2,
+"games": 751
+},
+"Mephisto London 68020 12 MHz": {
+"published": 2089,
+"refit": 2027.0,
+"se": 31.6,
+"games": 171
+},
+"ChessMachine The King 512KB ARM2 16MHz": {
+"published": 2079,
+"refit": 2031.0,
+"se": 18.2,
+"games": 473
+},
+"Millennium ChessGenius ARM M4 48 MHz": {
+"published": 2070,
+"refit": 2003.8,
+"se": 23.9,
+"games": 251
+},
+"Mephisto Vancouver 68020 12 MHz": {
+"published": 2066,
+"refit": 2011.3,
+"se": 13.0,
+"games": 1041
+},
+"Mephisto Lyon 68020 12 MHz": {
+"published": 2055,
+"refit": 1997.8,
+"se": 10.8,
+"games": 1442
+},
+"Socrates 3 486/33 MHz": {
+"published": 2046,
+"refit": 1984.3,
+"se": 26.7,
+"games": 203
+},
+"Mephisto Portorose 68020 12 MHz": {
+"published": 2035,
+"refit": 1948.5,
+"se": 13.8,
+"games": 896
+},
+"Fritz 2 486/33 MHz": {
+"published": 2035,
+"refit": 1974.1,
+"se": 17.0,
+"games": 547
+},
+"Novag Star Sapphire H8S/2312 25 MHz": {
+"published": 2032,
+"refit": 1960.2,
+"se": 17.4,
+"games": 489
+},
+"MChess 1.1-1.71 386/25-33 MHz": {
+"published": 2031,
+"refit": 1966.4,
+"se": 19.7,
+"games": 408
+},
+"Fidelity Elite Version 9 68030 32 MHz": {
+"published": 2027,
+"refit": 1952.3,
+"se": 19.1,
+"games": 521
+},
+"Mephisto Berlin 68000 12 MHz": {
+"published": 2020,
+"refit": 1953.7,
+"se": 12.7,
+"games": 986
+},
+"Novag Sapphire II H8/325 32 MHz": {
+"published": 2013,
+"refit": 1935.8,
+"se": 16.3,
+"games": 544
+},
+"Mephisto Vancouver 68000 12 MHz": {
+"published": 2009,
+"refit": 1940.8,
+"se": 12.0,
+"games": 1159
+},
+"Mephisto Lyon 68000 12 MHz": {
+"published": 2008,
+"refit": 1938.7,
+"se": 11.6,
+"games": 1190
+},
+"Mephisto London 68000 12 MHz": {
+"published": 2005,
+"refit": 1925.2,
+"se": 31.2,
+"games": 140
+},
+"Mephisto MM 4 Turbo Kit 6502 16 MHz": {
+"published": 2001,
+"refit": 1905.1,
+"se": 24.0,
+"games": 292
+},
+"Novag Sapphire H8/325 10 MHz": {
+"published": 1996,
+"refit": 1911.0,
+"se": 12.7,
+"games": 1074
+},
+"Mephisto Atlanta Brute F. SH7034 20 MHz": {
+"published": 1987,
+"refit": 1914.4,
+"se": 27.9,
+"games": 185
+},
+"Fidelity Mach IV 68020 20 MHz": {
+"published": 1981,
+"refit": 1900.8,
+"se": 10.5,
+"games": 1512
+},
+"Hiarcs Master 1 486/33 MHz": {
+"published": 1977,
+"refit": 1894.9,
+"se": 26.6,
+"games": 214
+},
+"Mephisto Milano Pro SH7034 20 MHz": {
+"published": 1977,
+"refit": 1898.5,
+"se": 16.1,
+"games": 569
+},
+"Mephisto Almeria 68020 12 MHz": {
+"published": 1977,
+"refit": 1899.8,
+"se": 22.4,
+"games": 325
+},
+"Mephisto Portorose 68000 12 MHz": {
+"published": 1952,
+"refit": 1863.0,
+"se": 13.2,
+"games": 867
+},
+"Mephisto Nigel Short 6502 5 MHz": {
+"published": 1950,
+"refit": 1862.3,
+"se": 27.1,
+"games": 197
+},
+"Mephisto Polgar 6502 10 MHz": {
+"published": 1949,
+"refit": 1850.1,
+"se": 21.9,
+"games": 283
+},
+"Fritz 1 486/33 MHz": {
+"published": 1948,
+"refit": 1854.4,
+"se": 26.3,
+"games": 215
+},
+"Gandalf 2.1 Pentium 90 MHz": {
+"published": 1944,
+"refit": 1876.2,
+"se": 26.5,
+"games": 242
+},
+"Fidelity Elite Version 5 2x68000 16 MHz": {
+"published": 1943,
+"refit": 1842.8,
+"se": 25.6,
+"games": 209
+},
+"Nimzo 2.2.1 486/33 MHz": {
+"published": 1942,
+"refit": 1846.6,
+"se": 25.8,
+"games": 229
+},
+"Zarkov 3 486/25-33 MHz": {
+"published": 1937,
+"refit": 1850.5,
+"se": 25.6,
+"games": 232
+},
+"Mephisto Roma 68020 14 MHz": {
+"published": 1936,
+"refit": 1837.4,
+"se": 14.7,
+"games": 712
+},
+"Rex Chess 2.3 386/25-33 MHz": {
+"published": 1936,
+"refit": 1851.5,
+"se": 34.3,
+"games": 126
+},
+"Mephisto Dallas 68020 12 MHz": {
+"published": 1931,
+"refit": 1817.3,
+"se": 17.9,
+"games": 492
+},
+"Mephisto Almeria 68000 12 MHz": {
+"published": 1926,
+"refit": 1836.0,
+"se": 15.1,
+"games": 694
+},
+"Zarkov 2.5 386/25-33 MHz": {
+"published": 1926,
+"refit": 1830.3,
+"se": 29.4,
+"games": 168
+},
+"Saitek Kasparov Brute Force H8 10 MHz": {
+"published": 1923,
+"refit": 1820.7,
+"se": 13.5,
+"games": 966
+},
+"Fritz 1 386/25-33 MHz": {
+"published": 1914,
+"refit": 1826.5,
+"se": 34.7,
+"games": 113
+},
+"Novag Diablo 68000 16 MHz": {
+"published": 1911,
+"refit": 1809.8,
+"se": 12.3,
+"games": 1194
+},
+"Fidelity Mach III 68000 16 MHz": {
+"published": 1900,
+"refit": 1801.1,
+"se": 7.9,
+"games": 2410
+},
+"Mephisto Roma II 68000 10 MHz": {
+"published": 1898,
+"refit": 1801.9,
+"se": 34.5,
+"games": 132
+},
+"Complete Chess System 486/33 MHz": {
+"published": 1892,
+"refit": 1783.2,
+"se": 25.7,
+"games": 221
+},
+"Kasparov President/GK-2100 H8 10 MHz": {
+"published": 1886,
+"refit": 1779.1,
+"se": 16.4,
+"games": 581
+},
+"Mephisto MM 5 6502 5 MHz": {
+"published": 1883,
+"refit": 1779.6,
+"se": 10.6,
+"games": 1416
+},
+"Mephisto Dallas 68000 12 MHz": {
+"published": 1878,
+"refit": 1770.3,
+"se": 11.4,
+"games": 1177
+},
+"Palm Chess Genius 1.5 m515 16MB 42MHz": {
+"published": 1878,
+"refit": 1771.6,
+"se": 42.6,
+"games": 100
+},
+"Mephisto Polgar 6502 5 MHz": {
+"published": 1877,
+"refit": 1773.0,
+"se": 9.4,
+"games": 1858
+},
+"Mephisto Roma 68000 12 MHz": {
+"published": 1877,
+"refit": 1771.9,
+"se": 9.8,
+"games": 1519
+},
+"Mephisto Milano 6502 5 MHz": {
+"published": 1873,
+"refit": 1768.8,
+"se": 12.5,
+"games": 1010
+},
+"Novag Super Expert C 6502 6 MHz Sel 5": {
+"published": 1868,
+"refit": 1762.4,
+"se": 10.1,
+"games": 1555
+},
+"Zarkov 2.6 386/25-33 MHz": {
+"published": 1867,
+"refit": 1755.8,
+"se": 33.6,
+"games": 125
+},
+"Mephisto Academy 6502 5 MHz": {
+"published": 1848,
+"refit": 1740.7,
+"se": 9.7,
+"games": 1615
+},
+"Chessmaster 3000 386/25-33 MHz": {
+"published": 1841,
+"refit": 1734.0,
+"se": 41.2,
+"games": 103
+},
+"Rex Chess 2.3 386/16-20 MHz": {
+"published": 1838,
+"refit": 1727.9,
+"se": 27.3,
+"games": 174
+},
+"Saitek Leonardo Maestro B 6502 18 MHz": {
+"published": 1836,
+"refit": 1711.5,
+"se": 35.2,
+"games": 105
+},
+"Mephisto Amsterdam 68000 12 MHz": {
+"published": 1834,
+"refit": 1714.8,
+"se": 11.7,
+"games": 1016
+},
+"Novag Super Expert B 6502 6 MHz sel 4": {
+"published": 1828,
+"refit": 1709.9,
+"se": 16.4,
+"games": 564
+},
+"Saitek Maestro D 6502 10 MHz": {
+"published": 1824,
+"refit": 1707.8,
+"se": 13.7,
+"games": 736
+},
+"Fidelity Excel Mach IIc 68000 12 MHz": {
+"published": 1824,
+"refit": 1709.8,
+"se": 11.9,
+"games": 975
+},
+"Mephisto Mega IV 6502 4.9 MHz": {
+"published": 1822,
+"refit": 1705.1,
+"se": 9.7,
+"games": 1635
+},
+"Novag Expert Turbo Kit 6502 16 MHz": {
+"published": 1818,
+"refit": 1692.1,
+"se": 32.9,
+"games": 120
+},
+"Mephisto MM 4 6502 5 MHz": {
+"published": 1814,
+"refit": 1700.5,
+"se": 10.3,
+"games": 1334
+},
+"Kasparov GK-2000 H8 10 MHz": {
+"published": 1807,
+"refit": 1690.5,
+"se": 15.2,
+"games": 633
+},
+"Mephisto Modena 6502 4 MHz": {
+"published": 1805,
+"refit": 1687.8,
+"se": 15.2,
+"games": 655
+},
+"Fidelity Travel Master H8/330 10 MHz": {
+"published": 1802,
+"refit": 1716.9,
+"se": 38.8,
+"games": 123
+},
+"Psion Atari 68000 8 MHz": {
+"published": 1791,
+"refit": 1668.4,
+"se": 10.1,
+"games": 1483
+},
+"CXG Sphinx Galaxy 6502 4 MHz": {
+"published": 1789,
+"refit": 1668.8,
+"se": 9.6,
+"games": 1733
+},
+"Novag Ruby H8 10 MHz": {
+"published": 1788,
+"refit": 1668.4,
+"se": 16.6,
+"games": 545
+},
+"Fidelity Excel Mach IIa 68000 12 MHz": {
+"published": 1787,
+"refit": 1665.5,
+"se": 24.2,
+"games": 226
+},
+"Saitek Turboking II 6502 5 MHz": {
+"published": 1777,
+"refit": 1648.6,
+"se": 13.2,
+"games": 963
+},
+"Conchess Plymate Victoria 6502 5.5 MHz": {
+"published": 1776,
+"refit": 1651.7,
+"se": 14.8,
+"games": 701
+},
+"Fidelity Excel Club 68000 12 MHz": {
+"published": 1766,
+"refit": 1644.1,
+"se": 11.9,
+"games": 931
+},
+"Mephisto Mega IV Brute F. 6502 4.9 MHz": {
+"published": 1758,
+"refit": 1627.9,
+"se": 19.2,
+"games": 422
+},
+"Novag Super Expert/Forte A 6502 5 MHz": {
+"published": 1749,
+"refit": 1621.4,
+"se": 10.4,
+"games": 1425
+},
+"Fidelity Par Excellence 6502 5 MHz": {
+"published": 1745,
+"refit": 1616.2,
+"se": 11.6,
+"games": 1014
+},
+"Fidelity Avant Garde 6502 5 MHz": {
+"published": 1744,
+"refit": 1618.9,
+"se": 10.7,
+"games": 1196
+},
+"Mephisto Rebell 6502 5 MHz": {
+"published": 1734,
+"refit": 1605.5,
+"se": 10.2,
+"games": 1431
+},
+"Mephisto Super Mondial 6502 4 MHz": {
+"published": 1730,
+"refit": 1598.7,
+"se": 10.3,
+"games": 1475
+},
+"Saitek Stratos/Analys B 6502 6 MHz": {
+"published": 1729,
+"refit": 1602.4,
+"se": 11.1,
+"games": 1213
+},
+"Novag Forte B 6502 5 MHz": {
+"published": 1726,
+"refit": 1598.9,
+"se": 12.8,
+"games": 837
+},
+"Saitek Leonardo Maestro A 6502 6 MHz": {
+"published": 1721,
+"refit": 1592.6,
+"se": 15.6,
+"games": 547
+},
+"Novag Forte A 6502 5 MHz": {
+"published": 1718,
+"refit": 1591.4,
+"se": 11.7,
+"games": 964
+},
+"Conchess Plymate 6502 5.5 MHz": {
+"published": 1718,
+"refit": 1587.4,
+"se": 8.4,
+"games": 2040
+},
+"Saitek Simultano/Corona C 6502 5 MHz": {
+"published": 1715,
+"refit": 1586.8,
+"se": 12.8,
+"games": 969
+},
+"Fidelity Excellence 6502 4 MHz": {
+"published": 1711,
+"refit": 1578.5,
+"se": 9.5,
+"games": 1562
+},
+"Novag Expert 6502 4 MHz": {
+"published": 1698,
+"refit": 1566.2,
+"se": 12.8,
+"games": 841
+},
+"Fidelity Elegance 6502 3.6 MHz": {
+"published": 1688,
+"refit": 1548.9,
+"se": 21.1,
+"games": 303
+},
+"Conchess Plymate 6502 4 MHz": {
+"published": 1688,
+"refit": 1553.1,
+"se": 19.4,
+"games": 333
+},
+"Mephisto MM 2 6502 3.7 MHz": {
+"published": 1682,
+"refit": 1548.5,
+"se": 24.7,
+"games": 208
+},
+"Saitek Turbostar 432 6502 4 MHz": {
+"published": 1674,
+"refit": 1541.4,
+"se": 11.7,
+"games": 975
+},
+"Fidelity Excellence 6502 3 MHz": {
+"published": 1668,
+"refit": 1533.6,
+"se": 12.1,
+"games": 963
+},
+"Saitek Kasparov Blitz H8 10 MHz": {
+"published": 1646,
+"refit": 1512.2,
+"se": 24.1,
+"games": 259
+},
+"Novag Super Nova 6301Y 4 MHz": {
+"published": 1644,
+"refit": 1507.8,
+"se": 20.2,
+"games": 350
+},
+"Novag Super Constellation 6502 4 MHz": {
+"published": 1640,
+"refit": 1501.9,
+"se": 9.7,
+"games": 1595
+},
+"Conchess Glasgow 6502 4 MHz": {
+"published": 1628,
+"refit": 1490.3,
+"se": 19.5,
+"games": 327
+},
+"Chessplayer 2150 Atari/Amiga 7-8 MHz": {
+"published": 1625,
+"refit": 1494.3,
+"se": 31.5,
+"games": 146
+},
+"The Final Chesscard 6502 5 MHz": {
+"published": 1609,
+"refit": 1474.4,
+"se": 32.7,
+"games": 156
+},
+"Novag Super VIP 6301Y 2 MHz": {
+"published": 1599,
+"refit": 1454.8,
+"se": 29.4,
+"games": 174
+},
+"Chessmaster 2100 Amiga 68000 7.1 MHz": {
+"published": 1596,
+"refit": 1468.1,
+"se": 36.8,
+"games": 120
+},
+"Mephisto Europa 6301Y 2 MHz": {
+"published": 1593,
+"refit": 1449.4,
+"se": 27.1,
+"games": 190
+},
+"Saitek Superstar 36K 6502 2 MHz": {
+"published": 1589,
+"refit": 1445.7,
+"se": 13.3,
+"games": 914
+},
+"Fidelity Elite A/S 6502 3.2 MHz": {
+"published": 1587,
+"refit": 1444.1,
+"se": 12.8,
+"games": 1023
+},
+"Chess Champion 2175 Atari/Amiga 7-8 MHz": {
+"published": 1583,
+"refit": 1445.9,
+"se": 31.3,
+"games": 157
+},
+"Conchess Glasgow 6502 2 MHz": {
+"published": 1579,
+"refit": 1435.3,
+"se": 13.5,
+"games": 829
+},
+"Novag Quattro 6502 4 MHz": {
+"published": 1573,
+"refit": 1432.4,
+"se": 16.4,
+"games": 560
+},
+"Fidelity Prestige 6502 4 MHz": {
+"published": 1568,
+"refit": 1427.5,
+"se": 32.9,
+"games": 118
+},
+"Chessmaster 2000 Atari 68000 8 MHz": {
+"published": 1563,
+"refit": 1422.7,
+"se": 23.6,
+"games": 312
+},
+"Novag Constellation 6502 3.6 MHz": {
+"published": 1555,
+"refit": 1414.9,
+"se": 17.4,
+"games": 448
+},
+"Novag Constellation Primo 6301Y 2 MHz": {
+"published": 1548,
+"refit": 1405.8,
+"se": 29.3,
+"games": 149
+},
+"Novag Constellation 6502 2 MHz": {
+"published": 1497,
+"refit": 1349.3,
+"se": 18.5,
+"games": 439
+},
+"CXG Super Enterprise 6301Y 2 MHz": {
+"published": 1474,
+"refit": 1324.7,
+"se": 20.7,
+"games": 376
+}
+}

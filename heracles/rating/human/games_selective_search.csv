@@ -1,0 +1,5 @@
+year,event,program,hardware,opponent,opp_rating,opp_rating_type,n,points,clock,ssdf_row,ssdf_rating,speed_ratio,confidence,source
+1999,Israeli Olympic Team,Junior 5,Pentium III 450 (SS_82 p.3; the SS_83 p.8 header says P2/450),"Alterman, B",2616,FIDE,1,0.5,G/60,Junior 5 K6-2 450 MHz,2543,1.25,med,Selective Search 83 p.9
+1999,Israeli Olympic Team,Junior 5,Pentium III 450 (SS_82 p.3; the SS_83 p.8 header says P2/450),"Psakhis, L",2564,FIDE,1,0.5,G/60,Junior 5 K6-2 450 MHz,2543,1.25,med,Selective Search 83 p.9
+1999,Israeli Olympic Team,Junior 5,Pentium III 450 (SS_82 p.3; the SS_83 p.8 header says P2/450),"Kosashvili, Y",2565,FIDE,1,0,G/60,Junior 5 K6-2 450 MHz,2543,1.25,med,Selective Search 83 p.8
+1999,Israeli Olympic Team,Junior 5,Pentium III 450 (SS_82 p.3; the SS_83 p.8 header says P2/450),"Avrukh, B",2609,FIDE,1,1,G/60,Junior 5 K6-2 450 MHz,2543,1.25,med,Selective Search 83 p.9

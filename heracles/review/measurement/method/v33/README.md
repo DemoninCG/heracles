@@ -1,5 +1,7 @@
 # Heracles 3.3
 
+> **FIDE figures here are on the scale used until 30 December 2026.** Current ones: 3.3 is about 2363 today and 2493 on the 1990s scale, 3.6 about 2630 and 2707. See [`rating/README.md`](../../../../rating/README.md).
+
 Plan, decisions and amendments: [plan.md](plan.md).
 
 ## What 3.3 is

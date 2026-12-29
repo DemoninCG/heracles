@@ -1,0 +1,973 @@
+year,comp_rank,program,comp_color,points,opp_rank,opponent
+1991,8,Comp MChess,w,1,32,"Voortmeijer,Ed"
+1991,8,Comp MChess,b,0,19,"Van der Vliet,Fredrik"
+1991,8,Comp MChess,w,1,7,"Van der Berg,Ad"
+1991,8,Comp MChess,b,0,2,"Piket,Jeroen"
+1991,8,Comp MChess,b,1,21,"Jongsma,Alexander"
+1991,8,Comp MChess,w,1,6,"Christiansen,Larry Mark"
+1991,12,Comp Mephisto 60 MHz,w,1,15,Wagenaar/Hoving
+1991,12,Comp Mephisto 60 MHz,b,0,2,"Piket,Jeroen"
+1991,12,Comp Mephisto 60 MHz,w,1,3,"Cifuentes Parada,Roberto"
+1991,12,Comp Mephisto 60 MHz,b,1,9,"Sosonko,Gennadi"
+1991,12,Comp Mephisto 60 MHz,w,0.5,6,"Christiansen,Larry Mark"
+1991,12,Comp Mephisto 60 MHz,w,0,1,"Van der Wiel,John TH"
+1991,13,Comp Rexchess,b,0,10,"Bronstein,David I"
+1991,13,Comp Rexchess,w,1,38,"Kieboom,Bert"
+1991,13,Comp Rexchess,b,0,14,"Blokhuis,Jeroen"
+1991,13,Comp Rexchess,w,1,22,"Krabbe,Tim"
+1991,13,Comp Rexchess,w,1,19,"Van der Vliet,Fredrik"
+1991,13,Comp Rexchess,b,0.5,2,"Piket,Jeroen"
+1991,16,Comp Mephisto Lyon,w,0,3,"Cifuentes Parada,Roberto"
+1991,16,Comp Mephisto Lyon,b,0,9,"Sosonko,Gennadi"
+1991,16,Comp Mephisto Lyon,w,1,15,Wagenaar/Hoving
+1991,16,Comp Mephisto Lyon,b,0,7,"Van der Berg,Ad"
+1991,16,Comp Mephisto Lyon,w,1,20,"Pam,Max"
+1991,16,Comp Mephisto Lyon,b,1,19,"Van der Vliet,Fredrik"
+1991,17,Comp Novag Super Exp. B,w,0,20,"Pam,Max"
+1991,17,Comp Novag Super Exp. B,b,1,32,"Voortmeijer,Ed"
+1991,17,Comp Novag Super Exp. B,w,1,28,Bakker/Wolthuis
+1991,17,Comp Novag Super Exp. B,w,0,4,"Wind,Michiel A"
+1991,17,Comp Novag Super Exp. B,b,1,11,"Loewenthal,Gunther"
+1991,17,Comp Novag Super Exp. B,b,0,3,"Cifuentes Parada,Roberto"
+1991,18,Comp Fidelity Avant G7,w,0,19,"Van der Vliet,Fredrik"
+1991,18,Comp Fidelity Avant G7,b,0,11,"Loewenthal,Gunther"
+1991,18,Comp Fidelity Avant G7,w,1,32,"Voortmeijer,Ed"
+1991,18,Comp Fidelity Avant G7,b,1,20,"Pam,Max"
+1991,18,Comp Fidelity Avant G7,b,0,5,"Tudjman,V."
+1991,18,Comp Fidelity Avant G7,w,1,22,"Krabbe,Tim"
+1991,23,Comp Mephisto 68030,w,1,11,"Loewenthal,Gunther"
+1991,23,Comp Mephisto 68030,b,0,3,"Cifuentes Parada,Roberto"
+1991,23,Comp Mephisto 68030,w,0.5,19,"Van der Vliet,Fredrik"
+1991,23,Comp Mephisto 68030,w,1,10,"Bronstein,David I"
+1991,23,Comp Mephisto 68030,b,0,1,"Van der Wiel,John TH"
+1991,23,Comp Mephisto 68030,w,0,4,"Wind,Michiel A"
+1991,24,Comp Hitech,b,0.5,21,"Jongsma,Alexander"
+1991,24,Comp Hitech,w,1,14,"Blokhuis,Jeroen"
+1991,24,Comp Hitech,w,0.5,2,"Piket,Jeroen"
+1991,24,Comp Hitech,b,0,6,"Christiansen,Larry Mark"
+1991,24,Comp Hitech,b,0.5,4,"Wind,Michiel A"
+1991,24,Comp Hitech,w,0,5,"Tudjman,V."
+1991,25,Comp Quest,b,0,6,"Christiansen,Larry Mark"
+1991,25,Comp Quest,w,0,4,"Wind,Michiel A"
+1991,25,Comp Quest,b,0,5,"Tudjman,V."
+1991,25,Comp Quest,w,1,38,"Kieboom,Bert"
+1991,25,Comp Quest,b,0.5,14,"Blokhuis,Jeroen"
+1991,25,Comp Quest,w,1,21,"Jongsma,Alexander"
+1991,26,Comp The King,b,1,38,"Kieboom,Bert"
+1991,26,Comp The King,w,0,1,"Van der Wiel,John TH"
+1991,26,Comp The King,w,0.5,20,"Pam,Max"
+1991,26,Comp The King,b,0.5,19,"Van der Vliet,Fredrik"
+1991,26,Comp The King,w,0.5,7,"Van der Berg,Ad"
+1991,26,Comp The King,b,0,9,"Sosonko,Gennadi"
+1991,27,Comp Mephisto Polgar,w,0.5,28,Bakker/Wolthuis
+1991,27,Comp Mephisto Polgar,b,0.5,20,"Pam,Max"
+1991,27,Comp Mephisto Polgar,w,0,9,"Sosonko,Gennadi"
+1991,27,Comp Mephisto Polgar,w,0,5,"Tudjman,V."
+1991,27,Comp Mephisto Polgar,b,0.5,15,Wagenaar/Hoving
+1991,27,Comp Mephisto Polgar,w,1,33,"Munninghoff,Alexander"
+1991,29,Comp Gideon,b,1,5,"Tudjman,V."
+1991,29,Comp Gideon,w,1,10,"Bronstein,David I"
+1991,29,Comp Gideon,b,0,6,"Christiansen,Larry Mark"
+1991,29,Comp Gideon,w,0,1,"Van der Wiel,John TH"
+1991,29,Comp Gideon,w,0,2,"Piket,Jeroen"
+1991,29,Comp Gideon,b,0,7,"Van der Berg,Ad"
+1991,30,Comp Fidelity Avant G10,b,1,33,"Munninghoff,Alexander"
+1991,30,Comp Fidelity Avant G10,w,0,6,"Christiansen,Larry Mark"
+1991,30,Comp Fidelity Avant G10,b,0,4,"Wind,Michiel A"
+1991,30,Comp Fidelity Avant G10,w,1,14,"Blokhuis,Jeroen"
+1991,30,Comp Fidelity Avant G10,w,0,3,"Cifuentes Parada,Roberto"
+1991,30,Comp Fidelity Avant G10,b,0,10,"Bronstein,David I"
+1991,31,Comp Zarkov,b,0,1,"Van der Wiel,John TH"
+1991,31,Comp Zarkov,w,0.5,21,"Jongsma,Alexander"
+1991,31,Comp Zarkov,b,0,22,"Krabbe,Tim"
+1991,31,Comp Zarkov,b,1,28,Bakker/Wolthuis
+1991,31,Comp Zarkov,w,0.5,9,"Sosonko,Gennadi"
+1991,31,Comp Zarkov,w,0,11,"Loewenthal,Gunther"
+1991,34,Comp Chess Player X,b,0.5,4,"Wind,Michiel A"
+1991,34,Comp Chess Player X,w,1,22,"Krabbe,Tim"
+1991,34,Comp Chess Player X,b,0,1,"Van der Wiel,John TH"
+1991,34,Comp Chess Player X,b,0,3,"Cifuentes Parada,Roberto"
+1991,34,Comp Chess Player X,w,0,10,"Bronstein,David I"
+1991,34,Comp Chess Player X,b,0,15,Wagenaar/Hoving
+1991,35,Comp Fidelity Avant G9,w,0.5,9,"Sosonko,Gennadi"
+1991,35,Comp Fidelity Avant G9,b,0,7,"Van der Berg,Ad"
+1991,35,Comp Fidelity Avant G9,b,0,21,"Jongsma,Alexander"
+1991,35,Comp Fidelity Avant G9,w,0,15,Wagenaar/Hoving
+1991,35,Comp Fidelity Avant G9,b,1,38,"Kieboom,Bert"
+1991,35,Comp Fidelity Avant G9,w,0,14,"Blokhuis,Jeroen"
+1991,36,Comp Novag Super Exp. C,b,0,22,"Krabbe,Tim"
+1991,36,Comp Novag Super Exp. C,w,0,5,"Tudjman,V."
+1991,36,Comp Novag Super Exp. C,b,1,33,"Munninghoff,Alexander"
+1991,36,Comp Novag Super Exp. C,b,0,11,"Loewenthal,Gunther"
+1991,36,Comp Novag Super Exp. C,w,0.5,28,Bakker/Wolthuis
+1991,36,Comp Novag Super Exp. C,b,0,20,"Pam,Max"
+1991,37,Comp Fritz,b,0,14,"Blokhuis,Jeroen"
+1991,37,Comp Fritz,w,1,33,"Munninghoff,Alexander"
+1991,37,Comp Fritz,b,0,10,"Bronstein,David I"
+1991,37,Comp Fritz,w,0,21,"Jongsma,Alexander"
+1991,37,Comp Fritz,b,0,22,"Krabbe,Tim"
+1991,37,Comp Fritz,w,0.5,32,"Voortmeijer,Ed"
+1991,39,Comp Novag Super Forte,w,0,7,"Van der Berg,Ad"
+1991,39,Comp Novag Super Forte,b,0,15,Wagenaar/Hoving
+1991,39,Comp Novag Super Forte,b,0.5,38,"Kieboom,Bert"
+1991,39,Comp Novag Super Forte,w,0,33,"Munninghoff,Alexander"
+1991,39,Comp Novag Super Forte,b,0,32,"Voortmeijer,Ed"
+1991,39,Comp Novag Super Forte,b,0.5,28,Bakker/Wolthuis
+1991,40,Comp Echec,w,0,2,"Piket,Jeroen"
+1991,40,Comp Echec,b,0,28,Bakker/Wolthuis
+1991,40,Comp Echec,w,0,11,"Loewenthal,Gunther"
+1991,40,Comp Echec,b,0.5,32,"Voortmeijer,Ed"
+1991,40,Comp Echec,b,0,33,"Munninghoff,Alexander"
+1991,40,Comp Echec,w,0,38,"Kieboom,Bert"
+1992,8,Comp Mephisto 68030,w,1,11,"Perez Garcia,Hebert"
+1992,8,Comp Mephisto 68030,b,1,32,"Van den Berg, Jeroen"
+1992,8,Comp Mephisto 68030,w,0.5,6,"Bakker,Piet"
+1992,8,Comp Mephisto 68030,b,1,9,"Cifuentes Parada,Roberto"
+1992,8,Comp Mephisto 68030,w,0.5,3,"Vaganian,Rafael"
+1992,8,Comp Mephisto 68030,w,0,1,"Bronstein,David I"
+1992,13,Comp Zugzwang,b,0.5,12,"Wind,Michiel A"
+1992,13,Comp Zugzwang,w,0.5,2,"Piket,Jeroen"
+1992,13,Comp Zugzwang,b,0,15,"Jongsma,Alexander"
+1992,13,Comp Zugzwang,w,0.5,32,"Van den Berg, Jeroen"
+1992,13,Comp Zugzwang,b,1,40,"Krabbe,Tim"
+1992,13,Comp Zugzwang,w,1,24,"Maliangkay,Henny"
+1992,16,Comp Hitech,w,0.5,4,"Kuijf,Nico"
+1992,16,Comp Hitech,w,0,3,"Vaganian,Rafael"
+1992,16,Comp Hitech,w,0.5,34,"Pam,Max"
+1992,16,Comp Hitech,b,1,14,Muenninghoff/Van der Laan
+1992,16,Comp Hitech,w,1,11,"Perez Garcia,Hebert"
+1992,16,Comp Hitech,b,0,5,"Nunn,John DM"
+1992,17,Comp Gideon WK,w,0,9,"Cifuentes Parada,Roberto"
+1992,17,Comp Gideon WK,b,1,45,"Parson,H."
+1992,17,Comp Gideon WK,b,1,12,"Wind,Michiel A"
+1992,17,Comp Gideon WK,w,0,1,"Bronstein,David I"
+1992,17,Comp Gideon WK,b,1,15,"Jongsma,Alexander"
+1992,17,Comp Gideon WK,w,0,2,"Piket,Jeroen"
+1992,18,Comp The King,b,0,2,"Piket,Jeroen"
+1992,18,Comp The King,w,1,41,"Van der Giessen,Ada Leona"
+1992,18,Comp The King,w,0,5,"Nunn,John DM"
+1992,18,Comp The King,b,1,34,"Pam,Max"
+1992,18,Comp The King,w,1,10,"Van der Berg,Ad"
+1992,18,Comp The King,b,0,4,"Kuijf,Nico"
+1992,19,Comp Zarkov,w,1,45,"Parson,H."
+1992,19,Comp Zarkov,b,0.5,10,"Van der Berg,Ad"
+1992,19,Comp Zarkov,b,0,9,"Cifuentes Parada,Roberto"
+1992,19,Comp Zarkov,w,1,15,"Jongsma,Alexander"
+1992,19,Comp Zarkov,b,0,1,"Bronstein,David I"
+1992,19,Comp Zarkov,w,0.5,14,Muenninghoff/Van der Laan
+1992,20,Comp Quest,w,1,48,"Van Wermeskerken,Peter"
+1992,20,Comp Quest,b,0.5,14,Muenninghoff/Van der Laan
+1992,20,Comp Quest,w,0.5,10,"Van der Berg,Ad"
+1992,20,Comp Quest,b,0,5,"Nunn,John DM"
+1992,20,Comp Quest,w,1,9,"Cifuentes Parada,Roberto"
+1992,20,Comp Quest,b,0,3,"Vaganian,Rafael"
+1992,21,Comp Check Check,w,1,43,Loewenthal/Legemaat
+1992,21,Comp Check Check,b,0.5,25,"Voorn,Martin"
+1992,21,Comp Check Check,w,0.5,14,Muenninghoff/Van der Laan
+1992,21,Comp Check Check,b,0,6,"Bakker,Piet"
+1992,21,Comp Check Check,b,0,4,"Kuijf,Nico"
+1992,21,Comp Check Check,w,1,32,"Van den Berg, Jeroen"
+1992,22,Comp Mephisto Berlin,w,1,33,"Van der Wal,Jannes"
+1992,22,Comp Mephisto Berlin,w,1,40,"Krabbe,Tim"
+1992,22,Comp Mephisto Berlin,b,0,1,"Bronstein,David I"
+1992,22,Comp Mephisto Berlin,w,0,2,"Piket,Jeroen"
+1992,22,Comp Mephisto Berlin,b,0,24,"Maliangkay,Henny"
+1992,22,Comp Mephisto Berlin,b,1,41,"Van der Giessen,Ada Leona"
+1992,23,Comp Heuristic Alpha,b,0,1,"Bronstein,David I"
+1992,23,Comp Heuristic Alpha,w,0.5,35,"Kieboom,Bert"
+1992,23,Comp Heuristic Alpha,w,0,11,"Perez Garcia,Hebert"
+1992,23,Comp Heuristic Alpha,b,1,41,"Van der Giessen,Ada Leona"
+1992,23,Comp Heuristic Alpha,b,0.5,32,"Van den Berg, Jeroen"
+1992,23,Comp Heuristic Alpha,w,1,33,"Van der Wal,Jannes"
+1992,26,Comp Mephisto Vancouver,b,0,14,Muenninghoff/Van der Laan
+1992,26,Comp Mephisto Vancouver,w,1,43,Loewenthal/Legemaat
+1992,26,Comp Mephisto Vancouver,b,0,2,"Piket,Jeroen"
+1992,26,Comp Mephisto Vancouver,w,1,25,"Voorn,Martin"
+1992,26,Comp Mephisto Vancouver,w,0.5,5,"Nunn,John DM"
+1992,26,Comp Mephisto Vancouver,b,0,9,"Cifuentes Parada,Roberto"
+1992,27,Comp MChess 1.71X,w,1,35,"Kieboom,Bert"
+1992,27,Comp MChess 1.71X,b,1,24,"Maliangkay,Henny"
+1992,27,Comp MChess 1.71X,w,0,3,"Vaganian,Rafael"
+1992,27,Comp MChess 1.71X,b,0,7,"Ligterink,Gert"
+1992,27,Comp MChess 1.71X,b,0,14,Muenninghoff/Van der Laan
+1992,27,Comp MChess 1.71X,w,0.5,25,"Voorn,Martin"
+1992,28,Comp MChess v32,b,0.5,15,"Jongsma,Alexander"
+1992,28,Comp MChess v32,b,0,5,"Nunn,John DM"
+1992,28,Comp MChess v32,w,1,24,"Maliangkay,Henny"
+1992,28,Comp MChess v32,w,0,4,"Kuijf,Nico"
+1992,28,Comp MChess v32,b,1,45,"Parson,H."
+1992,28,Comp MChess v32,b,0,12,"Wind,Michiel A"
+1992,29,Comp Socrates,w,0,10,"Van der Berg,Ad"
+1992,29,Comp Socrates,b,1,48,"Van Wermeskerken,Peter"
+1992,29,Comp Socrates,w,1,25,"Voorn,Martin"
+1992,29,Comp Socrates,b,0,3,"Vaganian,Rafael"
+1992,29,Comp Socrates,w,0.5,7,"Ligterink,Gert"
+1992,29,Comp Socrates,b,0,6,"Bakker,Piet"
+1992,30,Comp Mephisto Risc,w,0.5,7,"Ligterink,Gert"
+1992,30,Comp Mephisto Risc,w,0,9,"Cifuentes Parada,Roberto"
+1992,30,Comp Mephisto Risc,b,1,33,"Van der Wal,Jannes"
+1992,30,Comp Mephisto Risc,b,0,10,"Van der Berg,Ad"
+1992,30,Comp Mephisto Risc,w,0,12,"Wind,Michiel A"
+1992,30,Comp Mephisto Risc,w,1,40,"Krabbe,Tim"
+1992,31,Comp Fidelity Prestige,w,0,24,"Maliangkay,Henny"
+1992,31,Comp Fidelity Prestige,b,0,11,"Perez Garcia,Hebert"
+1992,31,Comp Fidelity Prestige,b,1,35,"Kieboom,Bert"
+1992,31,Comp Fidelity Prestige,w,1,40,"Krabbe,Tim"
+1992,31,Comp Fidelity Prestige,w,0.5,6,"Bakker,Piet"
+1992,31,Comp Fidelity Prestige,b,0,7,"Ligterink,Gert"
+1992,36,Comp Fidelity Elite,w,0.5,5,"Nunn,John DM"
+1992,36,Comp Fidelity Elite,b,0,7,"Ligterink,Gert"
+1992,36,Comp Fidelity Elite,w,0.5,32,"Van den Berg, Jeroen"
+1992,36,Comp Fidelity Elite,w,0.5,12,"Wind,Michiel A"
+1992,36,Comp Fidelity Elite,b,0,25,"Voorn,Martin"
+1992,36,Comp Fidelity Elite,b,0.5,35,"Kieboom,Bert"
+1992,37,Comp Novag Scorpio,w,1,34,"Pam,Max"
+1992,37,Comp Novag Scorpio,w,0,1,"Bronstein,David I"
+1992,37,Comp Novag Scorpio,b,0,4,"Kuijf,Nico"
+1992,37,Comp Novag Scorpio,b,0,24,"Maliangkay,Henny"
+1992,37,Comp Novag Scorpio,w,1,48,"Van Wermeskerken,Peter"
+1992,37,Comp Novag Scorpio,b,0,11,"Perez Garcia,Hebert"
+1992,38,Comp L-Chess,b,0,25,"Voorn,Martin"
+1992,38,Comp L-Chess,b,0,4,"Kuijf,Nico"
+1992,38,Comp L-Chess,b,1,48,"Van Wermeskerken,Peter"
+1992,38,Comp L-Chess,w,1,43,Loewenthal/Legemaat
+1992,38,Comp L-Chess,b,0,2,"Piket,Jeroen"
+1992,38,Comp L-Chess,w,0,15,"Jongsma,Alexander"
+1992,39,Comp Rexchess,b,0,3,"Vaganian,Rafael"
+1992,39,Comp Rexchess,w,0.5,33,"Van der Wal,Jannes"
+1992,39,Comp Rexchess,b,0,40,"Krabbe,Tim"
+1992,39,Comp Rexchess,w,0.5,45,"Parson,H."
+1992,39,Comp Rexchess,w,1,34,"Pam,Max"
+1992,39,Comp Rexchess,b,0,10,"Van der Berg,Ad"
+1992,42,Comp Kallisto,b,0,32,"Van den Berg, Jeroen"
+1992,42,Comp Kallisto,b,0,34,"Pam,Max"
+1992,42,Comp Kallisto,w,0,41,"Van der Giessen,Ada Leona"
+1992,42,Comp Kallisto,b,0,33,"Van der Wal,Jannes"
+1992,42,Comp Kallisto,w,1,43,Loewenthal/Legemaat
+1992,42,Comp Kallisto,w,1,45,"Parson,H."
+1992,44,Comp Novag Diablo,b,0,6,"Bakker,Piet"
+1992,44,Comp Novag Diablo,w,0,12,"Wind,Michiel A"
+1992,44,Comp Novag Diablo,b,0,45,"Parson,H."
+1992,44,Comp Novag Diablo,w,0.5,35,"Kieboom,Bert"
+1992,44,Comp Novag Diablo,w,0,41,"Van der Giessen,Ada Leona"
+1992,44,Comp Novag Diablo,b,1,48,"Van Wermeskerken,Peter"
+1992,46,Comp Nimzo,b,1,41,"Van der Giessen,Ada Leona"
+1992,46,Comp Nimzo,w,0,6,"Bakker,Piet"
+1992,46,Comp Nimzo,w,0,7,"Ligterink,Gert"
+1992,46,Comp Nimzo,b,0,11,"Perez Garcia,Hebert"
+1992,46,Comp Nimzo,b,0,35,"Kieboom,Bert"
+1992,46,Comp Nimzo,w,0,43,Loewenthal/Legemaat
+1992,47,Comp Dappet,b,0,40,"Krabbe,Tim"
+1992,47,Comp Dappet,w,0,15,"Jongsma,Alexander"
+1992,47,Comp Dappet,b,0,43,Loewenthal/Legemaat
+1992,47,Comp Dappet,w,1,48,"Van Wermeskerken,Peter"
+1992,47,Comp Dappet,w,0,33,"Van der Wal,Jannes"
+1992,47,Comp Dappet,b,0,34,"Pam,Max"
+1993,3,Comp The King II,w,1,38,"Krabbe,Tim"
+1993,3,Comp The King II,b,1,26,Loewenthal/Legemaat
+1993,3,Comp The King II,w,1,50,"Harmsen,Jessica"
+1993,3,Comp The King II,w,1,4,"Grooten,Herman"
+1993,3,Comp The King II,b,0.5,1,"Bronstein,David I"
+1993,3,Comp The King II,w,0.5,2,"Nunn,John DM"
+1993,7,Comp Saitek Sparc,b,1,64,"Voorn,Martin"
+1993,7,Comp Saitek Sparc,w,1,63,"Timmer,Jos"
+1993,7,Comp Saitek Sparc,b,0.5,27,"De Waard,Jos"
+1993,7,Comp Saitek Sparc,w,0,1,"Bronstein,David I"
+1993,7,Comp Saitek Sparc,b,1,28,"Wolthuis,Wim"
+1993,7,Comp Saitek Sparc,w,1,19,"Ioseliani,Nana"
+1993,8,Comp The King I,b,1,19,"Ioseliani,Nana"
+1993,8,Comp The King I,w,0,4,"Grooten,Herman"
+1993,8,Comp The King I,b,1,34,"De Greef,Heleen"
+1993,8,Comp The King I,w,1,27,"De Waard,Jos"
+1993,8,Comp The King I,b,0,2,"Nunn,John DM"
+1993,8,Comp The King I,w,1,30,"Wind,Michiel A"
+1993,9,Comp Drei Hirn,w,1,21,"Kuijf,Nico"
+1993,9,Comp Drei Hirn,b,0.5,5,"Hort,Vlastimil"
+1993,9,Comp Drei Hirn,w,0.5,41,"Munninghoff,Alexander"
+1993,9,Comp Drei Hirn,b,1,50,"Harmsen,Jessica"
+1993,9,Comp Drei Hirn,w,1,30,"Wind,Michiel A"
+1993,9,Comp Drei Hirn,w,0,1,"Bronstein,David I"
+1993,10,Comp Mephisto Risc,w,0,26,Loewenthal/Legemaat
+1993,10,Comp Mephisto Risc,w,1,15,"Jongsma,Alexander"
+1993,10,Comp Mephisto Risc,b,0.5,33,"Van Voorthuijsen,PW."
+1993,10,Comp Mephisto Risc,b,1,31,"Van der Wal,Jannes"
+1993,10,Comp Mephisto Risc,w,1,32,"Arnoldus,Henk"
+1993,10,Comp Mephisto Risc,b,0.5,6,"Van den Berg,Ad"
+1993,12,Comp MChess,b,0.5,28,"Wolthuis,Wim"
+1993,12,Comp MChess,w,1,31,"Van der Wal,Jannes"
+1993,12,Comp MChess,w,0.5,32,"Arnoldus,Henk"
+1993,12,Comp MChess,b,1,41,"Munninghoff,Alexander"
+1993,12,Comp MChess,w,0,5,"Hort,Vlastimil"
+1993,12,Comp MChess,b,1,26,Loewenthal/Legemaat
+1993,13,Comp Socrates,b,0,1,"Bronstein,David I"
+1993,13,Comp Socrates,w,0,19,"Ioseliani,Nana"
+1993,13,Comp Socrates,w,1,38,"Krabbe,Tim"
+1993,13,Comp Socrates,b,1,63,"Timmer,Jos"
+1993,13,Comp Socrates,b,1,34,"De Greef,Heleen"
+1993,13,Comp Socrates,w,1,35,"Pam,Max"
+1993,14,Comp Fritz,w,0.5,42,"Steijn,Klaas"
+1993,14,Comp Fritz,b,0.5,30,"Wind,Michiel A"
+1993,14,Comp Fritz,w,0.5,21,"Kuijf,Nico"
+1993,14,Comp Fritz,b,0.5,26,Loewenthal/Legemaat
+1993,14,Comp Fritz,w,1,33,"Van Voorthuijsen,PW."
+1993,14,Comp Fritz,b,1,32,"Arnoldus,Henk"
+1993,16,Comp Genius,b,0,4,"Grooten,Herman"
+1993,16,Comp Genius,w,1,62,Parson/Rebattu
+1993,16,Comp Genius,b,1,64,"Voorn,Martin"
+1993,16,Comp Genius,w,0.5,42,"Steijn,Klaas"
+1993,16,Comp Genius,w,1,24,"Cifuentes Parada,Roberto"
+1993,16,Comp Genius,b,0.5,11,"Ligterink,Gert"
+1993,17,Comp Zugzwang,w,0.5,6,"Van den Berg,Ad"
+1993,17,Comp Zugzwang,b,1,42,"Steijn,Klaas"
+1993,17,Comp Zugzwang,w,1,28,"Wolthuis,Wim"
+1993,17,Comp Zugzwang,w,0,2,"Nunn,John DM"
+1993,17,Comp Zugzwang,b,0,4,"Grooten,Herman"
+1993,17,Comp Zugzwang,w,1,41,"Munninghoff,Alexander"
+1993,18,Comp Rebel,b,1,35,"Pam,Max"
+1993,18,Comp Rebel,w,1,51,"Perez Garcia,Hebert"
+1993,18,Comp Rebel,b,0,4,"Grooten,Herman"
+1993,18,Comp Rebel,w,0.5,11,"Ligterink,Gert"
+1993,18,Comp Rebel,w,1,41,"Munninghoff,Alexander"
+1993,18,Comp Rebel,b,0,5,"Hort,Vlastimil"
+1993,20,Comp Mephisto 68030,b,1,33,"Van Voorthuijsen,PW."
+1993,20,Comp Mephisto 68030,w,0,2,"Nunn,John DM"
+1993,20,Comp Mephisto 68030,b,1,51,"Perez Garcia,Hebert"
+1993,20,Comp Mephisto 68030,b,0,5,"Hort,Vlastimil"
+1993,20,Comp Mephisto 68030,w,1,50,"Harmsen,Jessica"
+1993,20,Comp Mephisto 68030,w,0.5,21,"Kuijf,Nico"
+1993,22,Comp Saitek Brute Force,b,0,31,"Van der Wal,Jannes"
+1993,22,Comp Saitek Brute Force,w,1,35,"Pam,Max"
+1993,22,Comp Saitek Brute Force,b,0.5,46,Voortmeijer/Slingerland
+1993,22,Comp Saitek Brute Force,w,1,51,"Perez Garcia,Hebert"
+1993,22,Comp Saitek Brute Force,b,1,27,"De Waard,Jos"
+1993,22,Comp Saitek Brute Force,w,0,4,"Grooten,Herman"
+1993,23,Comp Quest,w,0.5,61,"Van der Wijk,Wim"
+1993,23,Comp Quest,b,0.5,11,"Ligterink,Gert"
+1993,23,Comp Quest,w,0.5,24,"Cifuentes Parada,Roberto"
+1993,23,Comp Quest,b,1,59,"De Kleijnen,Henk"
+1993,23,Comp Quest,w,0,6,"Van den Berg,Ad"
+1993,23,Comp Quest,b,1,42,"Steijn,Klaas"
+1993,25,Comp Hitech,b,1,15,"Jongsma,Alexander"
+1993,25,Comp Hitech,w,0,1,"Bronstein,David I"
+1993,25,Comp Hitech,b,1,31,"Van der Wal,Jannes"
+1993,25,Comp Hitech,w,0.5,19,"Ioseliani,Nana"
+1993,25,Comp Hitech,b,0,11,"Ligterink,Gert"
+1993,25,Comp Hitech,w,0.5,27,"De Waard,Jos"
+1993,29,Comp Gideon 3,w,0.5,11,"Ligterink,Gert"
+1993,29,Comp Gideon 3,b,1,61,"Van der Wijk,Wim"
+1993,29,Comp Gideon 3,w,0.5,5,"Hort,Vlastimil"
+1993,29,Comp Gideon 3,b,0,6,"Van den Berg,Ad"
+1993,29,Comp Gideon 3,b,0.5,42,"Steijn,Klaas"
+1993,29,Comp Gideon 3,w,0.5,28,"Wolthuis,Wim"
+1993,36,Comp Saitek Risc,w,1,24,"Cifuentes Parada,Roberto"
+1993,36,Comp Saitek Risc,b,0,41,"Munninghoff,Alexander"
+1993,36,Comp Saitek Risc,w,0,11,"Ligterink,Gert"
+1993,36,Comp Saitek Risc,b,1,61,"Van der Wijk,Wim"
+1993,36,Comp Saitek Risc,w,0,15,"Jongsma,Alexander"
+1993,36,Comp Saitek Risc,b,1,50,"Harmsen,Jessica"
+1993,37,Comp Dappet,b,1,46,Voortmeijer/Slingerland
+1993,37,Comp Dappet,w,0,27,"De Waard,Jos"
+1993,37,Comp Dappet,b,0,19,"Ioseliani,Nana"
+1993,37,Comp Dappet,w,0,34,"De Greef,Heleen"
+1993,37,Comp Dappet,b,1,51,"Perez Garcia,Hebert"
+1993,37,Comp Dappet,w,1,54,De Vries/Slingerland
+1993,39,Comp Now,b,0,27,"De Waard,Jos"
+1993,39,Comp Now,w,1,54,De Vries/Slingerland
+1993,39,Comp Now,b,1,63,"Timmer,Jos"
+1993,39,Comp Now,b,0,32,"Arnoldus,Henk"
+1993,39,Comp Now,w,1,46,Voortmeijer/Slingerland
+1993,39,Comp Now,b,0,15,"Jongsma,Alexander"
+1993,40,Comp Check Check,b,0,51,"Perez Garcia,Hebert"
+1993,40,Comp Check Check,w,0.5,46,Voortmeijer/Slingerland
+1993,40,Comp Check Check,b,0.5,54,De Vries/Slingerland
+1993,40,Comp Check Check,w,1,64,"Voorn,Martin"
+1993,40,Comp Check Check,b,0,21,"Kuijf,Nico"
+1993,40,Comp Check Check,w,1,59,"De Kleijnen,Henk"
+1993,43,Comp Gideon WK,w,0.5,30,"Wind,Michiel A"
+1993,43,Comp Gideon WK,b,0.5,6,"Van den Berg,Ad"
+1993,43,Comp Gideon WK,w,0.5,26,Loewenthal/Legemaat
+1993,43,Comp Gideon WK,b,0,28,"Wolthuis,Wim"
+1993,43,Comp Gideon WK,w,1,59,"De Kleijnen,Henk"
+1993,43,Comp Gideon WK,b,0,24,"Cifuentes Parada,Roberto"
+1993,44,Comp Nimzo,b,1,62,Parson/Rebattu
+1993,44,Comp Nimzo,w,1,34,"De Greef,Heleen"
+1993,44,Comp Nimzo,b,0,2,"Nunn,John DM"
+1993,44,Comp Nimzo,b,0,30,"Wind,Michiel A"
+1993,44,Comp Nimzo,w,0,26,Loewenthal/Legemaat
+1993,44,Comp Nimzo,b,0.5,46,Voortmeijer/Slingerland
+1993,45,Comp Kallisto,b,1,54,De Vries/Slingerland
+1993,45,Comp Kallisto,w,1,64,"Voorn,Martin"
+1993,45,Comp Kallisto,b,0,1,"Bronstein,David I"
+1993,45,Comp Kallisto,w,0.5,21,"Kuijf,Nico"
+1993,45,Comp Kallisto,b,0,19,"Ioseliani,Nana"
+1993,45,Comp Kallisto,w,0,31,"Van der Wal,Jannes"
+1993,47,Comp Ananse,w,0,41,"Munninghoff,Alexander"
+1993,47,Comp Ananse,b,0,24,"Cifuentes Parada,Roberto"
+1993,47,Comp Ananse,b,1,62,Parson/Rebattu
+1993,47,Comp Ananse,w,0,15,"Jongsma,Alexander"
+1993,47,Comp Ananse,b,0.5,61,"Van der Wijk,Wim"
+1993,47,Comp Ananse,w,1,63,"Timmer,Jos"
+1993,48,Comp Cumulus,w,1,56,"Maliangkay,Henny"
+1993,48,Comp Cumulus,b,0,50,"Harmsen,Jessica"
+1993,48,Comp Cumulus,w,0.5,59,"De Kleijnen,Henk"
+1993,48,Comp Cumulus,b,0,33,"Van Voorthuijsen,PW."
+1993,48,Comp Cumulus,w,0,54,De Vries/Slingerland
+1993,48,Comp Cumulus,b,1,62,Parson/Rebattu
+1993,49,Comp Schach,b,0.5,63,"Timmer,Jos"
+1993,49,Comp Schach,w,0,28,"Wolthuis,Wim"
+1993,49,Comp Schach,b,0,35,"Pam,Max"
+1993,49,Comp Schach,w,0,62,Parson/Rebattu
+1993,49,Comp Schach,b,1,64,"Voorn,Martin"
+1993,49,Comp Schach,w,1,61,"Van der Wijk,Wim"
+1993,52,Comp Zarkov 2,w,0,5,"Hort,Vlastimil"
+1993,52,Comp Zarkov 2,b,0,21,"Kuijf,Nico"
+1993,52,Comp Zarkov 2,b,1,56,"Maliangkay,Henny"
+1993,52,Comp Zarkov 2,w,0,35,"Pam,Max"
+1993,52,Comp Zarkov 2,b,1,62,Parson/Rebattu
+1993,52,Comp Zarkov 2,w,0,33,"Van Voorthuijsen,PW."
+1993,53,Comp Zarkov 3,w,0,50,"Harmsen,Jessica"
+1993,53,Comp Zarkov 3,b,1,38,"Krabbe,Tim"
+1993,53,Comp Zarkov 3,w,0,30,"Wind,Michiel A"
+1993,53,Comp Zarkov 3,b,1,56,"Maliangkay,Henny"
+1993,53,Comp Zarkov 3,b,0,35,"Pam,Max"
+1993,53,Comp Zarkov 3,w,0,34,"De Greef,Heleen"
+1993,55,Comp Hiarcs,b,0,34,"De Greef,Heleen"
+1993,55,Comp Hiarcs,w,1,56,"Maliangkay,Henny"
+1993,55,Comp Hiarcs,b,0,15,"Jongsma,Alexander"
+1993,55,Comp Hiarcs,w,0,46,Voortmeijer/Slingerland
+1993,55,Comp Hiarcs,w,1,63,"Timmer,Jos"
+1993,55,Comp Hiarcs,b,0,38,"Krabbe,Tim"
+1993,57,Comp Tasc R30,b,0,2,"Nunn,John DM"
+1993,57,Comp Tasc R30,w,0.5,33,"Van Voorthuijsen,PW."
+1993,57,Comp Tasc R30,w,1,61,"Van der Wijk,Wim"
+1993,57,Comp Tasc R30,b,0,24,"Cifuentes Parada,Roberto"
+1993,57,Comp Tasc R30,w,0,31,"Van der Wal,Jannes"
+1993,57,Comp Tasc R30,b,0,51,"Perez Garcia,Hebert"
+1993,58,Comp L-Chess,w,0.5,32,"Arnoldus,Henk"
+1993,58,Comp L-Chess,b,0.5,59,"De Kleijnen,Henk"
+1993,58,Comp L-Chess,w,0,6,"Van den Berg,Ad"
+1993,58,Comp L-Chess,b,0.5,54,De Vries/Slingerland
+1993,58,Comp L-Chess,w,0,38,"Krabbe,Tim"
+1993,58,Comp L-Chess,b,0,56,"Maliangkay,Henny"
+1993,60,Comp Goldbar,w,0.5,59,"De Kleijnen,Henk"
+1993,60,Comp Goldbar,b,0,32,"Arnoldus,Henk"
+1993,60,Comp Goldbar,w,0,42,"Steijn,Klaas"
+1993,60,Comp Goldbar,b,0,38,"Krabbe,Tim"
+1993,60,Comp Goldbar,w,0,56,"Maliangkay,Henny"
+1993,60,Comp Goldbar,w,1,64,"Voorn,Martin"
+1994,5,Gideon 2.0,w,1,34,Ad van der Berg
+1994,5,Gideon 2.0,w,0,1,"Christiansen,L"
+1994,5,Gideon 2.0,w,1,57,Heleen de Greef
+1994,5,Gideon 2.0,b,0.5,18,Joop Piket
+1994,5,Gideon 2.0,b,1,7,Nico Kuijf
+1994,5,Gideon 2.0,b,1,3,Voorthuijsen PW van
+1994,10,Tasc R30,b,0,17,Dieter Steinwender
+1994,10,Tasc R30,b,1,13,Klaas Steyn
+1994,10,Tasc R30,b,0,2,"Nunn,J"
+1994,10,Tasc R30,w,1,16,"Cifuentes,R"
+1994,10,Tasc R30,w,1,33,Wim van der Wijk
+1994,10,Tasc R30,w,1,4,"Bronstein,D"
+1994,11,Quest,b,1,37,Jessica Harmsen
+1994,11,Quest,b,0.5,7,Nico Kuijf
+1994,11,Quest,b,0,2,"Nunn,J"
+1994,11,Quest,w,1,17,Dieter Steinwender
+1994,11,Quest,w,0.5,16,"Cifuentes,R"
+1994,11,Quest,w,1,48,Hebert Perez Garcia
+1994,12,Zarkov 3.0,b,1,21,Herman Grooten
+1994,12,Zarkov 3.0,b,1,33,Wim van der Wijk
+1994,12,Zarkov 3.0,b,1,38,Wim Wolthuis
+1994,12,Zarkov 3.0,w,0.5,2,"Nunn,J"
+1994,12,Zarkov 3.0,w,0,13,Klaas Steyn
+1994,12,Zarkov 3.0,w,0.5,62,Henk de Kleijnen
+1994,14,Hiarcs,w,0,3,Voorthuijsen PW van
+1994,14,Hiarcs,w,0.5,9,"Hort,V"
+1994,14,Hiarcs,w,0.5,25,"Pam/Wind,Max"
+1994,14,Hiarcs,b,1,18,Joop Piket
+1994,14,Hiarcs,b,1,70,Jos de Waard
+1994,14,Hiarcs,b,1,38,Wim Wolthuis
+1994,15,Fritz 2,b,1,34,Ad van der Berg
+1994,15,Fritz 2,b,1,69,Bert Kieboom
+1994,15,Fritz 2,w,0.5,13,Klaas Steyn
+1994,15,Fritz 2,w,0,18,Joop Piket
+1994,15,Fritz 2,w,1,21,Herman Grooten
+1994,15,Fritz 2,b,0.5,9,"Hort,V"
+1994,19,Hitech,b,1,73,Ed Voortmeijer
+1994,19,Hitech,w,0.5,6,"Vaganian,R"
+1994,19,Hitech,w,0.5,39,Tim Krabbe
+1994,19,Hitech,w,1,42,Wim van der Pol
+1994,19,Hitech,w,1,25,"Pam/Wind,Max"
+1994,19,Hitech,b,0,3,Voorthuijsen PW van
+1994,20,The King Aegon,b,0.5,8,"Ligterink,G"
+1994,20,The King Aegon,b,1,59,Piet Bakker
+1994,20,The King Aegon,w,1,49,"Voorn/Oranje,Martin"
+1994,20,The King Aegon,w,1,48,Hebert Perez Garcia
+1994,20,The King Aegon,w,0.5,13,Klaas Steyn
+1994,20,The King Aegon,b,0,6,"Vaganian,R"
+1994,22,Mephisto Genius,b,1,58,Dick van Geet
+1994,22,Mephisto Genius,b,1,37,Jessica Harmsen
+1994,22,Mephisto Genius,w,1,52,Henk Arnoldus
+1994,22,Mephisto Genius,w,0,8,"Ligterink,G"
+1994,22,Mephisto Genius,w,1,61,Lex Jongsma
+1994,22,Mephisto Genius,b,0,6,"Vaganian,R"
+1994,23,Joker,b,0.5,69,Bert Kieboom
+1994,23,Joker,w,0,1,"Christiansen,L"
+1994,23,Joker,w,1,70,Jos de Waard
+1994,23,Joker,w,0.5,33,Wim van der Wijk
+1994,23,Joker,b,1,39,Tim Krabbe
+1994,23,Joker,b,1,75,Tom Furstenberg
+1994,24,Mephisto Berlin,b,0,1,"Christiansen,L"
+1994,24,Mephisto Berlin,b,1,17,Dieter Steinwender
+1994,24,Mephisto Berlin,w,0,2,"Nunn,J"
+1994,24,Mephisto Berlin,w,1,8,"Ligterink,G"
+1994,24,Mephisto Berlin,b,1,64,Nico Vromans
+1994,24,Mephisto Berlin,b,0.5,6,"Vaganian,R"
+1994,26,Chess Genius 2,w,1,57,Heleen de Greef
+1994,26,Chess Genius 2,w,1,58,Dick van Geet
+1994,26,Chess Genius 2,w,1,34,Ad van der Berg
+1994,26,Chess Genius 2,b,0,16,"Cifuentes,R"
+1994,26,Chess Genius 2,b,0.5,39,Tim Krabbe
+1994,26,Chess Genius 2,b,0,3,Voorthuijsen PW van
+1994,27,Tasc R40,b,0,4,"Bronstein,D"
+1994,27,Tasc R40,b,0,8,"Ligterink,G"
+1994,27,Tasc R40,b,1,59,Piet Bakker
+1994,27,Tasc R40,w,0.5,18,Joop Piket
+1994,27,Tasc R40,w,1,57,Heleen de Greef
+1994,27,Tasc R40,w,1,76,Henny Maliangkay
+1994,28,Nightmare,b,1,48,Hebert Perez Garcia
+1994,28,Nightmare,b,1,76,Henny Maliangkay
+1994,28,Nightmare,w,1,58,Dick van Geet
+1994,28,Nightmare,w,0,17,Dieter Steinwender
+1994,28,Nightmare,w,0,16,"Cifuentes,R"
+1994,28,Nightmare,b,0.5,49,"Voorn/Oranje,Martin"
+1994,29,Check Check,b,0.5,38,Wim Wolthuis
+1994,29,Check Check,w,1,61,Lex Jongsma
+1994,29,Check Check,w,1,59,Piet Bakker
+1994,29,Check Check,w,0,37,Jessica Harmsen
+1994,29,Check Check,b,0,17,Dieter Steinwender
+1994,29,Check Check,b,1,76,Henny Maliangkay
+1994,30,M-Chess Pro,b,0,1,"Christiansen,L"
+1994,30,M-Chess Pro,b,0,9,"Hort,V"
+1994,30,M-Chess Pro,b,1,43,Jeroen van der Berg
+1994,30,M-Chess Pro,w,1,69,Bert Kieboom
+1994,30,M-Chess Pro,w,0,4,"Bronstein,D"
+1994,30,M-Chess Pro,w,1,65,Sylvia de Vries
+1994,31,Ecume,b,0,16,"Cifuentes,R"
+1994,31,Ecume,w,0,7,Nico Kuijf
+1994,31,Ecume,w,0.5,38,Wim Wolthuis
+1994,31,Ecume,w,0.5,6,"Vaganian,R"
+1994,31,Ecume,b,1,57,Heleen de Greef
+1994,31,Ecume,b,1,52,Henk Arnoldus
+1994,32,C.C.System X,w,0,8,"Ligterink,G"
+1994,32,C.C.System X,w,0,6,"Vaganian,R"
+1994,32,C.C.System X,w,1,44,Gunther Loewenthal
+1994,32,C.C.System X,b,0.5,58,Dick van Geet
+1994,32,C.C.System X,b,1,37,Jessica Harmsen
+1994,32,C.C.System X,b,0.5,33,Wim van der Wijk
+1994,35,Mephisto Risc WK,b,0,4,"Bronstein,D"
+1994,35,Mephisto Risc WK,w,0,25,"Pam/Wind,Max"
+1994,35,Mephisto Risc WK,w,1,62,Henk de Kleijnen
+1994,35,Mephisto Risc WK,w,0.5,9,"Hort,V"
+1994,35,Mephisto Risc WK,b,1,65,Sylvia de Vries
+1994,35,Mephisto Risc WK,b,0.5,39,Tim Krabbe
+1994,36,Kallisto,b,0,21,Herman Grooten
+1994,36,Kallisto,w,0,4,"Bronstein,D"
+1994,36,Kallisto,w,1,65,Sylvia de Vries
+1994,36,Kallisto,w,1,72,Ada van der Giessen
+1994,36,Kallisto,b,0,25,"Pam/Wind,Max"
+1994,36,Kallisto,b,1,42,Wim van der Pol
+1994,40,L-Chess,b,0,34,Ad van der Berg
+1994,40,L-Chess,b,1,72,Ada van der Giessen
+1994,40,L-Chess,b,0,13,Klaas Steyn
+1994,40,L-Chess,w,1,70,Jos de Waard
+1994,40,L-Chess,w,1,43,Jeroen van der Berg
+1994,40,L-Chess,w,0,3,Voorthuijsen PW van
+1994,41,Chessmaster 4000,w,0,37,Jessica Harmsen
+1994,41,Chessmaster 4000,w,0,7,Nico Kuijf
+1994,41,Chessmaster 4000,w,1,49,"Voorn/Oranje,Martin"
+1994,41,Chessmaster 4000,b,0,57,Heleen de Greef
+1994,41,Chessmaster 4000,b,1,61,Lex Jongsma
+1994,41,Chessmaster 4000,b,1,64,Nico Vromans
+1994,45,Greif,b,0.5,1,"Christiansen,L"
+1994,45,Greif,w,0,9,"Hort,V"
+1994,45,Greif,w,0,3,Voorthuijsen PW van
+1994,45,Greif,w,1,42,Wim van der Pol
+1994,45,Greif,b,1,62,Henk de Kleijnen
+1994,45,Greif,b,0,25,"Pam/Wind,Max"
+1994,46,Saitek Sparc,b,0.5,16,"Cifuentes,R"
+1994,46,Saitek Sparc,b,1,25,"Pam/Wind,Max"
+1994,46,Saitek Sparc,w,0,39,Tim Krabbe
+1994,46,Saitek Sparc,w,1,44,Gunther Loewenthal
+1994,46,Saitek Sparc,w,0,7,Nico Kuijf
+1994,46,Saitek Sparc,b,0,33,Wim van der Wijk
+1994,47,Saitek Brute Force,b,0,4,"Bronstein,D"
+1994,47,Saitek Brute Force,b,0,9,"Hort,V"
+1994,47,Saitek Brute Force,w,0.5,44,Gunther Loewenthal
+1994,47,Saitek Brute Force,w,1,69,Bert Kieboom
+1994,47,Saitek Brute Force,w,1,43,Jeroen van der Berg
+1994,47,Saitek Brute Force,b,0,42,Wim van der Pol
+1994,50,Gandalf,w,0,38,Wim Wolthuis
+1994,50,Gandalf,w,1,64,Nico Vromans
+1994,50,Gandalf,w,0,58,Dick van Geet
+1994,50,Gandalf,b,0.5,52,Henk Arnoldus
+1994,50,Gandalf,b,1,49,"Voorn/Oranje,Martin"
+1994,50,Gandalf,b,0,7,Nico Kuijf
+1994,51,Socrates exp.,b,0,34,Ad van der Berg
+1994,51,Socrates exp.,b,0,21,Herman Grooten
+1994,51,Socrates exp.,w,1,69,Bert Kieboom
+1994,51,Socrates exp.,w,0.5,62,Henk de Kleijnen
+1994,51,Socrates exp.,w,1,75,Tom Furstenberg
+1994,51,Socrates exp.,w,0,1,"Christiansen,L"
+1994,53,Schach 3.0,b,0,48,Hebert Perez Garcia
+1994,53,Schach 3.0,b,0,43,Jeroen van der Berg
+1994,53,Schach 3.0,w,0,21,Herman Grooten
+1994,53,Schach 3.0,w,1,73,Ed Voortmeijer
+1994,53,Schach 3.0,w,0.5,64,Nico Vromans
+1994,53,Schach 3.0,b,1,65,Sylvia de Vries
+1994,54,Pandix,b,0.5,62,Henk de Kleijnen
+1994,54,Pandix,b,0,18,Joop Piket
+1994,54,Pandix,b,1,70,Jos de Waard
+1994,54,Pandix,w,0,33,Wim van der Wijk
+1994,54,Pandix,w,0,34,Ad van der Berg
+1994,54,Pandix,w,1,75,Tom Furstenberg
+1994,55,Goldbar,w,1,75,Tom Furstenberg
+1994,55,Goldbar,w,0.5,73,Ed Voortmeijer
+1994,55,Goldbar,w,0,21,Herman Grooten
+1994,55,Goldbar,b,1,76,Henny Maliangkay
+1994,55,Goldbar,b,0,43,Jeroen van der Berg
+1994,55,Goldbar,b,0,13,Klaas Steyn
+1994,56,Now,b,0.5,73,Ed Voortmeijer
+1994,56,Now,b,0.5,48,Hebert Perez Garcia
+1994,56,Now,b,0,49,"Voorn/Oranje,Martin"
+1994,56,Now,w,0.5,64,Nico Vromans
+1994,56,Now,w,1,76,Henny Maliangkay
+1994,56,Now,w,0,59,Piet Bakker
+1994,60,Saitek Risc 2500,b,0,57,Heleen de Greef
+1994,60,Saitek Risc 2500,b,0,2,"Nunn,J"
+1994,60,Saitek Risc 2500,b,1,59,Piet Bakker
+1994,60,Saitek Risc 2500,w,0,48,Hebert Perez Garcia
+1994,60,Saitek Risc 2500,w,0,61,Lex Jongsma
+1994,60,Saitek Risc 2500,w,1,52,Henk Arnoldus
+1994,63,Isichess,b,1,73,Ed Voortmeijer
+1994,63,Isichess,w,0,59,Piet Bakker
+1994,63,Isichess,w,0,52,Henk Arnoldus
+1994,63,Isichess,w,0,2,"Nunn,J"
+1994,63,Isichess,b,1,61,Lex Jongsma
+1994,63,Isichess,b,0,42,Wim van der Pol
+1994,66,Mirage,b,0,44,Gunther Loewenthal
+1994,66,Mirage,w,0,43,Jeroen van der Berg
+1994,66,Mirage,w,1,72,Ada van der Giessen
+1994,66,Mirage,w,0,17,Dieter Steinwender
+1994,66,Mirage,b,0,65,Sylvia de Vries
+1994,66,Mirage,b,1,76,Henny Maliangkay
+1994,67,Ananse,w,1,72,Ada van der Giessen
+1994,67,Ananse,w,0,42,Wim van der Pol
+1994,67,Ananse,w,0,69,Bert Kieboom
+1994,67,Ananse,b,0,44,Gunther Loewenthal
+1994,67,Ananse,b,0,61,Lex Jongsma
+1994,67,Ananse,b,1,75,Tom Furstenberg
+1994,68,Nimzo-Guernica,b,0.5,58,Dick van Geet
+1994,68,Nimzo-Guernica,b,0,52,Henk Arnoldus
+1994,68,Nimzo-Guernica,w,1,73,Ed Voortmeijer
+1994,68,Nimzo-Guernica,w,0,49,"Voorn/Oranje,Martin"
+1994,68,Nimzo-Guernica,w,0,70,Jos de Waard
+1994,68,Nimzo-Guernica,b,0.5,75,Tom Furstenberg
+1994,71,Milobarus,b,0.5,72,Ada van der Giessen
+1994,71,Milobarus,b,0.5,44,Gunther Loewenthal
+1994,71,Milobarus,b,0.5,62,Henk de Kleijnen
+1994,71,Milobarus,w,0,65,Sylvia de Vries
+1994,71,Milobarus,w,0,38,Wim Wolthuis
+1994,71,Milobarus,w,0,18,Joop Piket
+1994,74,Dappet,b,0,72,Ada van der Giessen
+1994,74,Dappet,w,0,37,Jessica Harmsen
+1994,74,Dappet,w,0.5,39,Tim Krabbe
+1994,74,Dappet,b,0.5,70,Jos de Waard
+1994,74,Dappet,b,0,8,"Ligterink,G"
+1994,74,Dappet,b,0,64,Nico Vromans
+1995,2,Comp: HIARCS,b,1,43,"Harmsen, Jessica"
+1995,2,Comp: HIARCS,w,1,59,"Van Den Berg, A M J"
+1995,2,Comp: HIARCS,b,1,29,"Hoeksema, Erik"
+1995,2,Comp: HIARCS,w,1,5,"Seirawan, Yasser"
+1995,2,Comp: HIARCS,b,1,33,"De Greef, Heleen"
+1995,2,Comp: HIARCS,w,0,1,"Van Der Wiel, John T H"
+1995,4,Comp: Chess Genius X,w,1,55,"Hoving/Oranje, Michael"
+1995,4,Comp: Chess Genius X,b,1,67,"Benschop, Anne Marie"
+1995,4,Comp: Chess Genius X,w,1,13,"Kuijf, Nico"
+1995,4,Comp: Chess Genius X,b,0.5,1,"Van Der Wiel, John T H"
+1995,4,Comp: Chess Genius X,w,1,15,"Nunn, John D M"
+1995,4,Comp: Chess Genius X,b,0.5,12,"Ree, Hans"
+1995,6,Comp: M-Chess Pro,w,1,66,"Van Der Pol, Wim"
+1995,6,Comp: M-Chess Pro,b,1,85,"Bierenbroodspot, Paul"
+1995,6,Comp: M-Chess Pro,b,1,30,"Christiansen, Larry M"
+1995,6,Comp: M-Chess Pro,w,1,11,"Cifuentes, Parada Roberto"
+1995,6,Comp: M-Chess Pro,b,0,3,"Ligterink, Gert"
+1995,6,Comp: M-Chess Pro,w,1,31,"Polgar, Zsuzsa"
+1995,7,Comp: Hitech,b,1,74,"De Kleuver/Kok, Esther"
+1995,7,Comp: Hitech,w,0,13,"Kuijf, Nico"
+1995,7,Comp: Hitech,b,1,58,"Karstan, Erich"
+1995,7,Comp: Hitech,w,1,29,"Hoeksema, Erik"
+1995,7,Comp: Hitech,b,1,28,"Grooten, Herman"
+1995,7,Comp: Hitech,w,1,30,"Christiansen, Larry M"
+1995,8,Comp: Mephisto Pc-Bord A,b,1,86,"Loewenthal, Gunther"
+1995,8,Comp: Mephisto Pc-Bord A,w,1,84,"De Waard, Jos"
+1995,8,Comp: Mephisto Pc-Bord A,w,0,5,"Seirawan, Yasser"
+1995,8,Comp: Mephisto Pc-Bord A,b,1,66,"Van Der Pol, Wim"
+1995,8,Comp: Mephisto Pc-Bord A,w,1,71,"Van Geet, Dirk Daniel"
+1995,8,Comp: Mephisto Pc-Bord A,b,1,13,"Kuijf, Nico"
+1995,9,Comp: W-Chess,w,0.5,85,"Bierenbroodspot, Paul"
+1995,9,Comp: W-Chess,b,1,68,"Legemaat, Gert"
+1995,9,Comp: W-Chess,w,1,72,"Van Der Giessen, Ada Leona"
+1995,9,Comp: W-Chess,b,1,46,"Jongsma, Lex"
+1995,9,Comp: W-Chess,b,0.5,11,"Cifuentes, Parada Roberto"
+1995,9,Comp: W-Chess,w,1,48,"Van Der Wijk, Wim"
+1995,10,Comp: Socrates,b,1,72,"Van Der Giessen, Ada Leona"
+1995,10,Comp: Socrates,w,0,29,"Hoeksema, Erik"
+1995,10,Comp: Socrates,b,1,60,"Krabbe, Tim"
+1995,10,Comp: Socrates,w,1,69,"Wolthuis, Wim"
+1995,10,Comp: Socrates,b,1,44,"Donaldson, John W"
+1995,10,Comp: Socrates,w,1,56,"Van Der Wal, J"
+1995,14,Comp: Quest,b,1,48,"Van Der Wijk, Wim"
+1995,14,Comp: Quest,w,1,32,"Voorn, Martin"
+1995,14,Comp: Quest,b,1,56,"Van Der Wal, J"
+1995,14,Comp: Quest,w,1,15,"Nunn, John D M"
+1995,14,Comp: Quest,b,0,1,"Van Der Wiel, John T H"
+1995,14,Comp: Quest,w,0,3,"Ligterink, Gert"
+1995,17,Comp: Fritz 3,b,0,28,"Grooten, Herman"
+1995,17,Comp: Fritz 3,w,1,78,"Muenninghoff, Alexander"
+1995,17,Comp: Fritz 3,b,1,32,"Voorn, Martin"
+1995,17,Comp: Fritz 3,w,1,36,"Boersma, Paulus A"
+1995,17,Comp: Fritz 3,b,1,56,"Van Der Wal, J"
+1995,17,Comp: Fritz 3,w,0,11,"Cifuentes, Parada Roberto"
+1995,19,Comp: Rebel,b,0.5,68,"Legemaat, Gert"
+1995,19,Comp: Rebel,w,1,76,"De Kleijnen, Henk"
+1995,19,Comp: Rebel,w,1,28,"Grooten, Herman"
+1995,19,Comp: Rebel,b,0.5,18,"Polgar, Sofia"
+1995,19,Comp: Rebel,w,1,57,"Van Voorthuijsen, P W"
+1995,19,Comp: Rebel,b,0,5,"Seirawan, Yasser"
+1995,20,Comp: Zarkov,w,1,62,"Voortmeijer/Varsveld, Ed"
+1995,20,Comp: Zarkov,w,1,16,"Bronstein, David I"
+1995,20,Comp: Zarkov,b,0,15,"Nunn, John D M"
+1995,20,Comp: Zarkov,b,0.5,71,"Van Geet, Dirk Daniel"
+1995,20,Comp: Zarkov,w,0.5,43,"Harmsen, Jessica"
+1995,20,Comp: Zarkov,b,1,46,"Jongsma, Lex"
+1995,21,Comp: Virtua Chess,w,1,76,"De Kleijnen, Henk"
+1995,21,Comp: Virtua Chess,w,0,3,"Ligterink, Gert"
+1995,21,Comp: Virtua Chess,b,1,94,"Timmer, Jos"
+1995,21,Comp: Virtua Chess,b,1,16,"Bronstein, David I"
+1995,21,Comp: Virtua Chess,w,0,31,"Polgar, Zsuzsa"
+1995,21,Comp: Virtua Chess,b,1,57,"Van Voorthuijsen, P W"
+1995,22,Comp: Chessica,w,1,58,"Karstan, Erich"
+1995,22,Comp: Chessica,b,0,56,"Van Der Wal, J"
+1995,22,Comp: Chessica,w,1,48,"Van Der Wijk, Wim"
+1995,22,Comp: Chessica,b,1,68,"Legemaat, Gert"
+1995,22,Comp: Chessica,w,0.5,18,"Polgar, Sofia"
+1995,22,Comp: Chessica,w,0.5,33,"De Greef, Heleen"
+1995,23,Comp: Zugzwang,b,0.5,69,"Wolthuis, Wim"
+1995,23,Comp: Zugzwang,w,1,62,"Voortmeijer/Varsveld, Ed"
+1995,23,Comp: Zugzwang,w,0,1,"Van Der Wiel, John T H"
+1995,23,Comp: Zugzwang,b,1,76,"De Kleijnen, Henk"
+1995,23,Comp: Zugzwang,b,0.5,29,"Hoeksema, Erik"
+1995,23,Comp: Zugzwang,w,1,74,"De Kleuver/Kok, Esther"
+1995,24,Comp: Kallisto,b,0,16,"Bronstein, David I"
+1995,24,Comp: Kallisto,w,1,89,"Geertsema, Piet"
+1995,24,Comp: Kallisto,w,1,73,"Vromans, Nico"
+1995,24,Comp: Kallisto,b,0,13,"Kuijf, Nico"
+1995,24,Comp: Kallisto,w,1,61,"Perez Garcia, Herbert"
+1995,24,Comp: Kallisto,b,1,71,"Van Geet, Dirk Daniel"
+1995,25,Comp: Nightmare N,w,0.5,12,"Ree, Hans"
+1995,25,Comp: Nightmare N,b,0,66,"Van Der Pol, Wim"
+1995,25,Comp: Nightmare N,w,1,70,"Hoogendoorn, Fre"
+1995,25,Comp: Nightmare N,b,1,92,"Hartoch, Robert G"
+1995,25,Comp: Nightmare N,w,0.5,32,"Voorn, Martin"
+1995,25,Comp: Nightmare N,b,1,55,"Hoving/Oranje, Michael"
+1995,26,Comp: Arthur,b,1,92,"Hartoch, Robert G"
+1995,26,Comp: Arthur,b,0,1,"Van Der Wiel, John T H"
+1995,26,Comp: Arthur,w,0,55,"Hoving/Oranje, Michael"
+1995,26,Comp: Arthur,w,1,60,"Krabbe, Tim"
+1995,26,Comp: Arthur,b,1,75,"Kieboom, Bert"
+1995,26,Comp: Arthur,b,1,70,"Hoogendoorn, Fre"
+1995,27,Comp: Junior,w,0,67,"Benschop, Anne Marie"
+1995,27,Comp: Junior,b,0,44,"Donaldson, John W"
+1995,27,Comp: Junior,b,1,62,"Voortmeijer/Varsveld, Ed"
+1995,27,Comp: Junior,w,1,73,"Vromans, Nico"
+1995,27,Comp: Junior,w,1,68,"Legemaat, Gert"
+1995,27,Comp: Junior,b,1,66,"Van Der Pol, Wim"
+1995,34,Comp: Mephisto Genius 68030,w,1,75,"Kieboom, Bert"
+1995,34,Comp: Mephisto Genius 68030,b,0.5,28,"Grooten, Herman"
+1995,34,Comp: Mephisto Genius 68030,w,1,31,"Polgar, Zsuzsa"
+1995,34,Comp: Mephisto Genius 68030,w,1,57,"Van Voorthuijsen, P W"
+1995,34,Comp: Mephisto Genius 68030,b,0,5,"Seirawan, Yasser"
+1995,34,Comp: Mephisto Genius 68030,b,0,18,"Polgar, Sofia"
+1995,35,Comp: Mephisto Montreux,w,1,78,"Muenninghoff, Alexander"
+1995,35,Comp: Mephisto Montreux,b,0.5,36,"Boersma, Paulus A"
+1995,35,Comp: Mephisto Montreux,b,1,3,"Ligterink, Gert"
+1995,35,Comp: Mephisto Montreux,w,0,33,"De Greef, Heleen"
+1995,35,Comp: Mephisto Montreux,w,0,46,"Jongsma, Lex"
+1995,35,Comp: Mephisto Montreux,b,1,67,"Benschop, Anne Marie"
+1995,37,Comp: Tasc R30,b,1,90,"Maliangkay, Henny"
+1995,37,Comp: Tasc R30,w,1,94,"Timmer, Jos"
+1995,37,Comp: Tasc R30,w,0.5,12,"Ree, Hans"
+1995,37,Comp: Tasc R30,b,1,43,"Harmsen, Jessica"
+1995,37,Comp: Tasc R30,w,0,13,"Kuijf, Nico"
+1995,37,Comp: Tasc R30,b,0,15,"Nunn, John D M"
+1995,38,Comp: The King,w,1,33,"De Greef, Heleen"
+1995,38,Comp: The King,b,0.5,57,"Van Voorthuijsen, P W"
+1995,38,Comp: The King,w,0.5,18,"Polgar, Sofia"
+1995,38,Comp: The King,w,0.5,56,"Van Der Wal, J"
+1995,38,Comp: The King,b,0,48,"Van Der Wijk, Wim"
+1995,38,Comp: The King,b,1,73,"Vromans, Nico"
+1995,39,Comp: Hector 2,w,1,44,"Donaldson, John W"
+1995,39,Comp: Hector 2,w,0.5,31,"Polgar, Zsuzsa"
+1995,39,Comp: Hector 2,b,0,57,"Van Voorthuijsen, P W"
+1995,39,Comp: Hector 2,b,1,74,"De Kleuver/Kok, Esther"
+1995,39,Comp: Hector 2,w,1,67,"Benschop, Anne Marie"
+1995,39,Comp: Hector 2,w,0,16,"Bronstein, David I"
+1995,40,Comp: SCHACH 3.0,w,1,93,"Arnoldus, Henk"
+1995,40,Comp: SCHACH 3.0,b,0.5,73,"Vromans, Nico"
+1995,40,Comp: SCHACH 3.0,w,1,61,"Perez Garcia, Herbert"
+1995,40,Comp: SCHACH 3.0,b,1,55,"Hoving/Oranje, Michael"
+1995,40,Comp: SCHACH 3.0,w,0,12,"Ree, Hans"
+1995,40,Comp: SCHACH 3.0,b,0,36,"Boersma, Paulus A"
+1995,41,Comp: Gandalf,w,0,11,"Cifuentes, Parada Roberto"
+1995,41,Comp: Gandalf,b,0.5,58,"Karstan, Erich"
+1995,41,Comp: Gandalf,w,1,93,"Arnoldus, Henk"
+1995,41,Comp: Gandalf,b,1,78,"Muenninghoff, Alexander"
+1995,41,Comp: Gandalf,w,1,66,"Van Der Pol, Wim"
+1995,41,Comp: Gandalf,b,0,32,"Voorn, Martin"
+1995,42,Comp: Schaakmeester 2.0,b,0,15,"Nunn, John D M"
+1995,42,Comp: Schaakmeester 2.0,w,1,86,"Loewenthal, Gunther"
+1995,42,Comp: Schaakmeester 2.0,b,1,92,"Hartoch, Robert G"
+1995,42,Comp: Schaakmeester 2.0,b,0,12,"Ree, Hans"
+1995,42,Comp: Schaakmeester 2.0,w,0.5,70,"Hoogendoorn, Fre"
+1995,42,Comp: Schaakmeester 2.0,w,1,69,"Wolthuis, Wim"
+1995,45,Comp: Chessmaster 4000,w,1,70,"Hoogendoorn, Fre"
+1995,45,Comp: Chessmaster 4000,b,0,12,"Ree, Hans"
+1995,45,Comp: Chessmaster 4000,w,1,67,"Benschop, Anne Marie"
+1995,45,Comp: Chessmaster 4000,w,0.5,30,"Christiansen, Larry M"
+1995,45,Comp: Chessmaster 4000,b,0,16,"Bronstein, David I"
+1995,45,Comp: Chessmaster 4000,b,0.5,43,"Harmsen, Jessica"
+1995,47,Comp: Isichess,b,1,61,"Perez Garcia, Herbert"
+1995,47,Comp: Isichess,w,0,15,"Nunn, John D M"
+1995,47,Comp: Isichess,b,1,44,"Donaldson, John W"
+1995,47,Comp: Isichess,w,1,75,"Kieboom, Bert"
+1995,47,Comp: Isichess,b,0,30,"Christiansen, Larry M"
+1995,47,Comp: Isichess,w,0,28,"Grooten, Herman"
+1995,49,Comp: Nightmare D,w,0.5,73,"Vromans, Nico"
+1995,49,Comp: Nightmare D,b,0.5,70,"Hoogendoorn, Fre"
+1995,49,Comp: Nightmare D,b,1,59,"Van Den Berg, A M J"
+1995,49,Comp: Nightmare D,w,0,3,"Ligterink, Gert"
+1995,49,Comp: Nightmare D,b,1,72,"Van Der Giessen, Ada Leona"
+1995,49,Comp: Nightmare D,w,0,29,"Hoeksema, Erik"
+1995,50,Comp: Now,b,1,46,"Jongsma, Lex"
+1995,50,Comp: Now,b,0,11,"Cifuentes, Parada Roberto"
+1995,50,Comp: Now,w,0.5,71,"Van Geet, Dirk Daniel"
+1995,50,Comp: Now,w,0,28,"Grooten, Herman"
+1995,50,Comp: Now,b,0.5,60,"Krabbe, Tim"
+1995,50,Comp: Now,w,1,92,"Hartoch, Robert G"
+1995,51,Comp: Capture,w,1,60,"Krabbe, Tim"
+1995,51,Comp: Capture,b,0,5,"Seirawan, Yasser"
+1995,51,Comp: Capture,w,0,43,"Harmsen, Jessica"
+1995,51,Comp: Capture,b,0,32,"Voorn, Martin"
+1995,51,Comp: Capture,w,1,93,"Arnoldus, Henk"
+1995,51,Comp: Capture,b,1,85,"Bierenbroodspot, Paul"
+1995,52,Comp: Mephisto Berlin 68020,b,1,89,"Geertsema, Piet"
+1995,52,Comp: Mephisto Berlin 68020,w,1,69,"Wolthuis, Wim"
+1995,52,Comp: Mephisto Berlin 68020,w,0,11,"Cifuentes, Parada Roberto"
+1995,52,Comp: Mephisto Berlin 68020,b,0,31,"Polgar, Zsuzsa"
+1995,52,Comp: Mephisto Berlin 68020,b,0,36,"Boersma, Paulus A"
+1995,52,Comp: Mephisto Berlin 68020,w,1,90,"Maliangkay, Henny"
+1995,53,Comp: Pandix,b,0,3,"Ligterink, Gert"
+1995,53,Comp: Pandix,b,0,55,"Hoving/Oranje, Michael"
+1995,53,Comp: Pandix,w,1,89,"Geertsema, Piet"
+1995,53,Comp: Pandix,w,1,59,"Van Den Berg, A M J"
+1995,53,Comp: Pandix,b,0.5,69,"Wolthuis, Wim"
+1995,53,Comp: Pandix,w,0.5,58,"Karstan, Erich"
+1995,54,Comp: Camel,w,1,71,"Van Geet, Dirk Daniel"
+1995,54,Comp: Camel,w,0,30,"Christiansen, Larry M"
+1995,54,Comp: Camel,b,0,33,"De Greef, Heleen"
+1995,54,Comp: Camel,b,0.5,61,"Perez Garcia, Herbert"
+1995,54,Comp: Camel,w,1,86,"Loewenthal, Gunther"
+1995,54,Comp: Camel,w,0.5,59,"Van Den Berg, A M J"
+1995,63,Comp: Saitek Brute Force,w,0.5,36,"Boersma, Paulus A"
+1995,63,Comp: Saitek Brute Force,b,0.5,93,"Arnoldus, Henk"
+1995,63,Comp: Saitek Brute Force,w,0,16,"Bronstein, David I"
+1995,63,Comp: Saitek Brute Force,b,0,70,"Hoogendoorn, Fre"
+1995,63,Comp: Saitek Brute Force,w,1,76,"De Kleijnen, Henk"
+1995,63,Comp: Saitek Brute Force,w,0.5,75,"Kieboom, Bert"
+1995,64,Comp: L-Chess,b,0,30,"Christiansen, Larry M"
+1995,64,Comp: L-Chess,w,1,74,"De Kleuver/Kok, Esther"
+1995,64,Comp: L-Chess,w,0,66,"Van Der Pol, Wim"
+1995,64,Comp: L-Chess,b,0.5,93,"Arnoldus, Henk"
+1995,64,Comp: L-Chess,w,1,89,"Geertsema, Piet"
+1995,64,Comp: L-Chess,b,0,44,"Donaldson, John W"
+1995,65,Comp: Diogenes,b,0,59,"Van Den Berg, A M J"
+1995,65,Comp: Diogenes,w,0.5,92,"Hartoch, Robert G"
+1995,65,Comp: Diogenes,w,1,85,"Bierenbroodspot, Paul"
+1995,65,Comp: Diogenes,b,0.5,72,"Van Der Giessen, Ada Leona"
+1995,65,Comp: Diogenes,w,0.5,55,"Hoving/Oranje, Michael"
+1995,65,Comp: Diogenes,b,0,62,"Voortmeijer/Varsveld, Ed"
+1995,77,Comp: Novag Sapphire,b,1,84,"De Waard, Jos"
+1995,77,Comp: Novag Sapphire,w,0,46,"Jongsma, Lex"
+1995,77,Comp: Novag Sapphire,w,0.5,36,"Boersma, Paulus A"
+1995,77,Comp: Novag Sapphire,b,0,48,"Van Der Wijk, Wim"
+1995,77,Comp: Novag Sapphire,w,0.5,92,"Hartoch, Robert G"
+1995,77,Comp: Novag Sapphire,b,0,61,"Perez Garcia, Herbert"
+1995,79,Comp: Saitek President,w,0,57,"Van Voorthuijsen, P W"
+1995,79,Comp: Saitek President,w,0,61,"Perez Garcia, Herbert"
+1995,79,Comp: Saitek President,b,1,84,"De Waard, Jos"
+1995,79,Comp: Saitek President,b,0,67,"Benschop, Anne Marie"
+1995,79,Comp: Saitek President,w,1,78,"Muenninghoff, Alexander"
+1995,79,Comp: Saitek President,w,0,60,"Krabbe, Tim"
+1995,80,Comp: Dappet,b,0,31,"Polgar, Zsuzsa"
+1995,80,Comp: Dappet,w,0,43,"Harmsen, Jessica"
+1995,80,Comp: Dappet,b,0.5,86,"Loewenthal, Gunther"
+1995,80,Comp: Dappet,w,1,94,"Timmer, Jos"
+1995,80,Comp: Dappet,b,0,58,"Karstan, Erich"
+1995,80,Comp: Dappet,w,0.5,72,"Van Der Giessen, Ada Leona"
+1995,81,Comp: Chess System Tal,b,0.5,94,"Timmer, Jos"
+1995,81,Comp: Chess System Tal,w,0,18,"Polgar, Sofia"
+1995,81,Comp: Chess System Tal,b,0,69,"Wolthuis, Wim"
+1995,81,Comp: Chess System Tal,w,1,90,"Maliangkay, Henny"
+1995,81,Comp: Chess System Tal,b,0,59,"Van Den Berg, A M J"
+1995,81,Comp: Chess System Tal,w,0.5,68,"Legemaat, Gert"
+1995,82,Comp: Frenchess,w,0,32,"Voorn, Martin"
+1995,82,Comp: Frenchess,b,0.5,75,"Kieboom, Bert"
+1995,82,Comp: Frenchess,w,0,68,"Legemaat, Gert"
+1995,82,Comp: Frenchess,b,1,85,"Bierenbroodspot, Paul"
+1995,82,Comp: Frenchess,w,0,74,"De Kleuver/Kok, Esther"
+1995,82,Comp: Frenchess,b,0.5,89,"Geertsema, Piet"
+1995,83,Comp: Centaur,b,0.5,18,"Polgar, Sofia"
+1995,83,Comp: Centaur,w,0,72,"Van Der Giessen, Ada Leona"
+1995,83,Comp: Centaur,b,0,75,"Kieboom, Bert"
+1995,83,Comp: Centaur,w,0.5,86,"Loewenthal, Gunther"
+1995,83,Comp: Centaur,b,0,90,"Maliangkay, Henny"
+1995,83,Comp: Centaur,w,1,94,"Timmer, Jos"
+1995,87,Comp: Saitek GK 2100,w,0,5,"Seirawan, Yasser"
+1995,87,Comp: Saitek GK 2100,b,1,90,"Maliangkay, Henny"
+1995,87,Comp: Saitek GK 2100,b,0,46,"Jongsma, Lex"
+1995,87,Comp: Saitek GK 2100,w,0,44,"Donaldson, John W"
+1995,87,Comp: Saitek GK 2100,w,0,62,"Voortmeijer/Varsveld, Ed"
+1995,87,Comp: Saitek GK 2100,b,0.5,86,"Loewenthal, Gunther"
+1995,88,Comp: Check Check,w,0,1,"Van Der Wiel, John T H"
+1995,88,Comp: Check Check,b,0,33,"De Greef, Heleen"
+1995,88,Comp: Check Check,w,0,74,"De Kleuver/Kok, Esther"
+1995,88,Comp: Check Check,b,0.5,62,"Voortmeijer/Varsveld, Ed"
+1995,88,Comp: Check Check,w,0,85,"Bierenbroodspot, Paul"
+1995,88,Comp: Check Check,b,1,93,"Arnoldus, Henk"
+1995,91,Comp: Mirage,b,0,13,"Kuijf, Nico"
+1995,91,Comp: Mirage,b,0,60,"Krabbe, Tim"
+1995,91,Comp: Mirage,w,0.5,90,"Maliangkay, Henny"
+1995,91,Comp: Mirage,w,0.5,58,"Karstan, Erich"
+1995,91,Comp: Mirage,b,0.5,94,"Timmer, Jos"
+1995,91,Comp: Mirage,b,0,84,"De Waard, Jos"
+1995,95,Comp: Bionic,w,0,56,"Van Der Wal, J"
+1995,95,Comp: Bionic,b,0,71,"Van Geet, Dirk Daniel"
+1995,95,Comp: Bionic,b,0,78,"Muenninghoff, Alexander"
+1995,95,Comp: Bionic,w,1,84,"De Waard, Jos"
+1995,95,Comp: Bionic,b,0,73,"Vromans, Nico"
+1995,95,Comp: Bionic,w,0,76,"De Kleijnen, Henk"
+1995,96,Comp: Ananse,b,0,29,"Hoeksema, Erik"
+1995,96,Comp: Ananse,w,0,48,"Van Der Wijk, Wim"
+1995,96,Comp: Ananse,b,0,76,"De Kleijnen, Henk"
+1995,96,Comp: Ananse,b,0,89,"Geertsema, Piet"
+1995,96,Comp: Ananse,w,0,84,"De Waard, Jos"
+1995,96,Comp: Ananse,b,0,78,"Muenninghoff, Alexander"

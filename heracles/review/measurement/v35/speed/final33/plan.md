@@ -1,5 +1,7 @@
 # Final match: the 3.6 candidate directly against released 3.3. Plan, written before its first game (2026-12-24)
 
+> **FIDE figures here are on the scale used until 30 December 2026.** Current ones: 3.3 is about 2363 today and 2493 on the 1990s scale, 3.6 about 2630 and 2707. See [`rating/README.md`](../../../../../rating/README.md).
+
 **Why 3.3.** The owner's decision of 2026-12-24: measure against the version with the external rating (2,457) directly, so that errors of a chain of matches do not add up. It replaces the match against the exact line (`relaxed/plan-final.md`, stopped after 580 games, never scored) and the planned release match against 3.5 (`../../../v36/plan.md`).
 
 **Player (changed 2026-12-24 14:31, before the first counted game).** Branch `swift`, commit `749effc`, disk `0bf57f76`, **890.17 counts/s**: another agent's six exact speed commits on top of `0c4b040`, adopted at the owner's request. Same moves, scores, depths and counts, 1.48% faster; all technical checks repeated and passed (`../README.md`). A first start at 13:09 with `0c4b040` (disk `61a6872b`) was stopped after about 90 seconds at the owner's request, before any pair had finished. The version string still says 3.5; the owner has not locked in 3.6. Changing the string later must leave all 2,299 test searches identical, then this result carries over.

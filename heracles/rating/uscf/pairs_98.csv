@@ -1,0 +1,1012 @@
+year,name,title,fide,uscf,n_read,readings,state,provisional,uscf_name,status
+1998,"Kamsky, Gata",g,2720,,0,,,0,,none
+1998,"Seirawan, Yasser",g,2643,2707,1,2707@81WA,WA,0,"SEIRAWAN,YASSER",ok
+1998,"Shabalov, Alexander",g,2620,2710,1,2710@111PA,PA,0,"SHABALOV,ALEXANDE",ok
+1998,"Gulko, Boris F.",g,2620,,0,,,0,,none
+1998,"De Firmian, Nick E.",g,2610,2688,1,2688@89FR,FR,0,"DEFIRMIAN,NICK E",ok
+1998,"Kaidanov, Gregory S.",g,2606,2696,1,2696@81KY,KY,0,"KAIDANOV,GREGORY",ok
+1998,"Yermolinsky, Alex",g,2597,2692,1,2692@81OH,OH,0,"YERMOTINSKY,ALEX",ok
+1998,"Benjamin, Joel",g,2593,2660,1,2660@84NY,NY,0,"BENJAMIN,JOEL",ok
+1998,"Christiansen, Larry M.",g,2581,2657,2,2657@81MA 2657@87MA,MA,0,"CHRISTIANSEN,LARR",ok
+1998,"Gurevich, Ilya",g,2580,,0,,,0,,none
+1998,"Fedorowicz, John P.",g,2574,2641,2,2641@81NY 2641@91NY,NY,0,"FEDOROWICZ,JOHN P",ok
+1998,"Wolff, Patrick G.",g,2570,,0,,,0,,none
+1998,"Dzindzichashvili, Roman",g,2553,,0,,,0,,none
+1998,"Alburt, Lev O.",g,2550,,0,,,0,,none
+1998,"Gurevich, Dmitry",g,2545,2620,1,2620@94IL,IL,0,"GUREVICH,DMITRY",ok
+1998,"Kudrin, Sergey",g,2543,2631,1,2631@81MA,MA,0,"KUDRIN,SERGEY",ok
+1998,"Serper, Grigory",g,2541,2608,2,2608@81OH 2608@111OH,OH,0,"SERPER,GREGORY",ok
+1998,"Rohde, Michael A.",g,2537,2579,2,2579@81NY 2579@109NY,NY,0,"ROHDE,MICHAEL A",ok
+1998,"Sagalchik, Gennadij",g,2535,,0,,,0,,none
+1998,"Dlugy, Maxim",g,2531,,0,,,0,,none
+1998,"Schwartzman, Gabriel",g,2529,2629,2,2629@81FL 2629@111FL,FL,0,"SCHWARTZMAN,GABRI",ok
+1998,"Kavalek, Lubomir",g,2520,,0,,,0,,none
+1998,"Browne, Walter S.",g,2516,2586,1,2586@81CA,CA,0,"BROWNE,WALTER S",ok
+1998,"Sokolin, Leonid M.",m,2515,2582,2,2582@81NY 2582@112NY,NY,0,"SOKOLIN,LEONID M",ok
+1998,"Brooks, Michael A.",m,2515,2442,2,2442@81MO 2442@85MO,MO,0,"BROOKS,MICHAEL A",ok
+1998,"Ziatdinov, Raset",m,2511,,0,,,0,,none
+1998,"Ivanov, Igor V.",m,2507,2391,1,2391@81AZ,AZ,0,"IVANOV,IGOR",ok
+1998,"Ivanov, Alexander",g,2505,,3,2596@81MA 2340@81FR 2596@97MA,FR/MA,0,"IVANOV,ALEXANDER",conflict
+1998,"Fishbein, Alexander",g,2501,2589,2,2589@81NJ 2589@91NJ,NJ,0,"FISHBEIN,ALEXANDE",ok
+1998,"Guerrero, Gilbert",,2500,,0,,,0,,none
+1998,"Orlov, Georgi",m,2495,2577,2,2577@81WA 2577@106WA,WA,0,"ORLOV,GEORGI",ok
+1998,"Palatnik, Semon",g,2490,2546,1,2546@106TN,TN,0,"PALATNIK,SEMION",ok
+1998,"Kreiman, Boris",m,2485,2559,1,2559@81NY,NY,0,"KREIMAN,BORIS",ok
+1998,"Khmelnitsky, Igor N.",m,2485,,0,,,0,,none
+1998,"Sherzer, Alex",g,2481,2568,1,2568@111FR,FR,0,"SHERZER,ALEX I",ok
+1998,"Stripunsky, Alexander",g,2478,,0,,,0,,none
+1998,"Peters, John A.",m,2478,,0,,,0,,none
+1998,"Shaked, Tal",g,2477,2556,1,2556@111AZ,AZ,0,"SHAKED,TAL",ok
+1998,"Ashley, Maurice",m,2473,2523,1,2523@81NY,NY,0,"ASHLEY,MAURICE A",ok
+1998,"Bass, Leonid",m,2470,,0,,,0,,none
+1998,"Root, Douglas",m,2470,2585,1,2585@81™,™,0,"ROOT,DOUGIAS D",ok
+1998,"Waitzkin, Joshua",m,2467,2544,1,2544@115NY,NY,0,"WAITZKIN,JOSHUA",ok
+1998,"Lapshun, Yury",f,2466,,0,,,0,,none
+1998,"Gufeld, Eduard",g,2463,2560,1,2560@94CA,CA,0,"GUFELD,EDUARD",ok
+1998,"Meyer, Eugene B.",m,2460,2520,1,2520@103VA,VA,0,"MEYER,EUGENE B",ok
+1998,"Bradford, Joseph M.",f,2450,,0,,,0,,none
+1998,"Mc Cambridge, Vincent",m,2450,,0,,,0,,none
+1998,"Shliperman, Igor",m,2442,2544,1,2544@112NY,NY,0,"SHLIPERMAN,IGOR",ok
+1998,"Taylor, Timothy",m,2440,,2,2169@114CA 2470@114TIN,CA/TIN,0,"TAYLOR,TIMOTHY F",conflict
+1998,"Mikhailuk, Slava",,2439,2441,1,2441@103WA,WA,0,"MIKHAILUK,SLAVA",ok
+1998,"Byrne, Robert E.",g,2439,2504,1,2504@86NY,NY,0,"BYRNE,ROBERT E",ok
+1998,"Henley, Ron W.",g,2435,2517,2,2517@81NY 2517@95NY,NY,0,"HENLEY,RONALD W",ok
+1998,"Altounian, Levon",f,2432,2535,1,2535@82CA,CA,0,"ALTOUNAN,LEVON",ok
+1998,"Lakdawala, Cyrus",f,2431,2566,2,2566@81CA 2566@100CA,CA,0,"LAKDAWALA,CYRUS F",ok
+1998,"Lein, Anatoly",g,2428,2489,1,2489@100OH,OH,0,"LEIN,ANATOLY Y",ok
+1998,"Deng, Kong Liang",m,2425,2513,1,2513@89HI,HI,0,"DENG,KONG LIANG",ok
+1998,"Foygel, Igor",f,2422,2459,2,2459@81MA 2459@92MA,MA,0,"FOYGEL,IGOR",ok
+1998,"Burnett, Ronald",m,2420,2451,2,2451]@81NY 2451@86NY,NY,0,"BURNETT,RONALD WA",ok
+1998,"London, Dimitri",m,2420,,0,,,0,,none
+1998,"Odendahl, Steven M.",m,2420,,0,,,0,,none
+1998,"Bonin, Jay R.",m,2419,2493,1,2493@85NY,NY,0,"BONIN,JAY R",ok
+1998,"Perelshteyn, Eugene",f,2416,2496,1,2496@81MD,MD,0,"PERELSHTEYN,EUGEN",ok
+1998,"Tegshsuren, Enkhb",,2415,2500,1,2500@81UT,UT,0,"TEGSHSUREN,ENKHBS",ok
+1998,"Donaldson, John W.",m,2415,,0,,,0,,none
+1998,"Lugo, Blas",m,2415,2495,2,2495@81FI 2495@101FL,FI/FL,0,"LUGO,BLAS",ok
+1998,"Ritter, Mark",f,2415,2433,2,2433@81NY 2433@109NY,NY,0,"RITTER,MARK",ok
+1998,"Grefe, John A.",m,2414,2490,1,2490@81CA,CA,0,"GREFE,JOHN A",ok
+1998,"Kaliksteyn, Alexander",,2413,,2,24273@81NY 2473@98NY,NY,0,"KALIKSHTEYN,ALEXA",conflict
+1998,"Mulyar, Michael A.",f,2412,2497,1,2497@104CO,CO,0,"MULYAR,MICHAEL A",ok
+1998,"Kaufman, Larry C.",m,2410,2434,2,2434@81MD 2434@98MD,MD,0,"KAUFMAN,LAWRENCE",ok
+1998,"Zamora, Jorge",,2410,,0,,,0,,none
+1998,"Remlinger, Larry",m,2410,,0,,,0,,none
+1998,"Mar, Craig",f,2408,2455,2,2455@81CA 2455@102CA,CA,0,"MAR,CRAIG H",ok
+1998,"Whitehead, Jay E.",m,2407,2473,1,2473@81CA,CA,0,"WHITEHEAD,JAY E",ok
+1998,"Soltis, Andrew E.",g,2406,2457,1,2457@81NY,NY,0,"SOLTIS,ANDREW",ok
+1998,"Benko, Pal C.",g,2405,2525,1,2525@84NJ,NJ,0,"BENKO,PAL C",ok
+1998,"Levitina, Irina S.",wg,2405,,0,,,0,,none
+1998,"Men, Boris",f,2405,2497,2,2497@81OH 2497@103OH,OH,0,"MEN,BORIS",ok
+1998,"Shirazi, Kamran",m,2403,,0,,,0,,none
+1998,"Delaune, Richard K.",m,2401,2468,2,2468@81MD 2468@89MD,MD,0,"DELAUNE,RICHARD K",ok
+1998,"Manion, Josh",m,2400,2469,2,2469@81MA 2469@102MA,MA,0,"MANION,JOSH",ok
+1998,"Yedidia, Jonathan",m,2399,2477,1,2477@81MA,MA,0,"YEDIDIA,JONATHAN",ok
+1998,"Krush, Irina",,2395,2399,1,2399@99NY,NY,0,"KRUSH,IRINA",ok
+1998,"Hertan, Charles E.",f,2395,2460,2,2460@81MA 2460@96MA,MA,0,"HERTAN,CHARLES E",ok
+1998,"Mednis, Edmar J.",g,2395,2474,2,2474@81NY 2474@103NY,NY,0,"MEDNIS,EDMAR JOHN",ok
+1998,"Vucic, Mladen",m,2394,,0,,,0,,none
+1998,"Nagle, Sean",,2393,,2,2303@81MN 7303@105MN,MN,0,"NAGLE,SEAN",conflict
+1998,"Donaldson-Akhmilovskaya, Elena",wg,2393,,0,,,0,,none
+1998,"Kopec, Danny",m,2392,2428,2,2428@81FR 2428@99FR,FR,0,"KOPEC,DANNY",ok
+1998,"Blocker, Calvin",m,2390,2539,1,2539@84OH,OH,0,"BLOCKER,CALVIN",ok
+1998,"Saidy, Anthony F.",m,2389,2453,1,2453@110CA,CA,0,"SAIDY,ANTHONY F",ok
+1998,"Kelleher, William",f,2387,2400,2,2400@81MA 2400@98MA,MA,0,"KELLEHER,WILLIAM",ok
+1998,"Shahade, Gregory",f,2386,2430,2,2430@81PA 2430@111PA,PA,0,"SHAHADE,GREGORY",ok
+1998,"Kraai, Jesse",f,2386,2420,1,2420@81NM,NM,0,"KRAAI,JESSE",ok
+1998,"Felecan, Florin",f,2386,2580,1,2580@91IL,IL,0,"FELECAN,FLORIN",ok
+1998,"Figler, Ilye",,2384,2312,1,2312@91NY,NY,0,"FIGLER,ILYE",ok
+1998,"Torman, Eric",,2383,2485,1,2485@81MI,MI,0,"TORMAN,ERIC",ok
+1998,"Ginsburg, Mark",m,2380,2496,1,2496@93ND,ND,0,"GINSBURG,MARK",ok
+1998,"Moe, Win",,2379,2326,2,2326@81IN 2326@104IN,IN,0,"MOE,WIN",ok
+1998,"Blokhin, Andrei",,2377,,0,,,0,,none
+1998,"Goldberg, Mitchell",f,2375,2240,2,2240@81NY 2240@93NY,NY,0,"GOLDBERG,MITCHELL",ok
+1998,"Minev, Nikolay N.",m,2375,,0,,,0,,none
+1998,"Silman, Jeremy D.",m,2375,2448,1,2448@112CA,CA,0,"SILMAN,JEREMY B",ok
+1998,"Valvo, Michael J.",m,2375,2441,2,2441@81CO 2441@115CO,CO,0,"VALVO,MICHAEL J",ok
+1998,"Morrison, William",f,2367,2364,2,2364@81MD 2364@104MD,MD,0,"MORRISON,WILLIAM",ok
+1998,"Fang, Joseph",f,2366,2359,2,2359@81NH 2359@91NH,NH,0,"FANG,JOSEPH H",ok
+1998,"Edelman, Daniel",m,2366,2449,2,2449@81NY 2449@90NY,NY,0,"EDELMAN,DANNY",ok
+1998,"Izumikawa, Burt",f,2366,,0,,,0,,none
+1998,"Bisguier, Arthur B.",g,2365,2735,1,27350@84NY,NY,0,"BISGUIER,ARTHUR B",ok
+1998,"Castaneda, Nelson",f,2365,2367,1,2367@87CT,CT,0,"CASTANEDA,NELSON",ok
+1998,"Kagan, Frederick",,2362,2318,1,2318@81MD,MD,0,"KAGAN,FREDERICK",ok
+1998,"Zlotnikov, Mikhail",m,2361,,0,,,0,,none
+1998,"Saulespurens, Valdis",f,2360,,0,,,0,,none
+1998,"Shamkovich, Leonid",g,2359,2370,1,2370@81NY,NY,0,"SHAMKOVICH,LEONID",ok
+1998,"Watson, John L.",m,2357,,0,,,0,,none
+1998,"Bragg, David R.",,2356,2223,2,2223@81WA 22233@85WA,WA,0,"BRAGG,DAVID R",ok
+1998,"Sherwin, James T.",m,2355,,0,,,0,,none
+1998,"Balandin, Alex",f,2355,,0,,,0,,none
+1998,"Roper, David C.",,2354,2336,1,2336@109WA,WA,0,"ROPER,DAVID C",ok
+1998,"Chudnovsky, Jacob",f,2352,,2,2603@81MA 2403@87MA,MA,0,"CHUDNOVSKY,JACOB",conflict
+1998,"Duckworth, William Mark",f,2352,7244,1,72448@90CA,CA,0,"OUCKWORTH,WILIAM",ok
+1998,"Ardaman, Miles",f,2351,,0,,,0,,none
+1998,"Mac Intyre, Paul",f,2351,2282,2,2282@81MA 2282@101MA,MA,0,"MACINTYRE,PAUL",ok
+1998,"Schroer, Jonathan",m,2350,2432,2,2432@81NC 2432@1110,0/NC,0,"SCHROER,JONATHAN",ok
+1998,"Ariel, Donny",,2349,2405,1,2405@81NY,NY,0,"ARIEL,DONNY",ok
+1998,"Rey, Guillermo",m,2346,2417,2,2417@81CA 2417@109CA,CA,0,"REY,GUILLERMO",ok
+1998,"Tate, Emory",f,2345,2412,1,2412@81IN,IN,0,"TATE,EMORY A",ok
+1998,"Kumana, Jekeswaran",,2345,2376,1,2376/09@99VT,VT,1,"KUMANA,JEKESWARAN",ok
+1998,"Graham, Nathaniel",f,2345,2323,1,2323@94MN,MN,0,"GRAHAM,NATHANIEL",ok
+1998,"Rowley, Robert",f,2343,2323,1,2323@81AZ,AZ,0,"ROWLEY,ROBERTJAM",ok
+1998,"Nikolayev, Igor",,2342,2320,2,2320@81NY 2320@105NY,NY,0,"NIKOLAYEV,IGOR",ok
+1998,"Pangan, Camilo C.",,2342,2214,2,2214@81IL 2214@106IK,IK/IL,0,"PANGAN,CAMILO C",ok
+1998,"Ippolito, Dean",f,2341,2457,2,2457@81NJ 2457@97NJ,NJ,0,"IPPOLITO,DEAN",ok
+1998,"Shipman, Walter",m,2341,2406,2,2406@81CA 2406@111CA,CA,0,"SHIPMAN,WALTER J",ok
+1998,"Meyer, John C.",f,2341,2335,2,2335@81VA 2335@103VA,VA,0,"MEYER,JOHN C",ok
+1998,"Klein, Erez",f,2340,2391,1,2391@81NY,NY,0,"KLEIN,EREZ N",ok
+1998,"Simpson, Ronald",f,2338,2393,2,2393@81NY 2393@112NY,NY,0,"SIMPSON,RONALD",ok
+1998,"Multhopp, Hans",,2336,7302,1,7302@104OH,OH,0,"MULTHOPP,HANS",ok
+1998,"Dean, Jim H.",f,2334,,0,,,0,,none
+1998,"Casella, Michael",f,2333,2320,2,2320@81CT 2320@87CT,CT,0,"CASELLA,MICHAEL",ok
+1998,"Delgado, Victor",,2330,2135,1,2135@89FL,FL,0,"DELGADO,VICTOR",ok
+1998,"Kalme, Charles I.",,2330,,0,,,0,,none
+1998,"Larsen, Kenneth",f,2330,2397,1,2397@100AZ,AZ,0,"LARSEN,KENNETH C",ok
+1998,"Porter, Ryan W.",,2330,2300,1,2300@107MA,MA,0,"PORTER,RYAN W",ok
+1998,"Stoyko, Stephen E.",f,2329,2364,1,2364@81HJ,HJ,0,"STOYKO,STEPHEN E",ok
+1998,"Whitehead, Jay",,2329,2473,1,2473@81CA,CA,0,"WHITEHEAD,JAY E",ok
+1998,"Klein, Michael Martin",,2325,2273,2,2273@81NC 2273@99NC,NC,0,"KLEIN,MIKE M",ok
+1998,"Winslow, Elliott C.",m,2325,,0,,,0,,none
+1998,"Paschall, William M.",f,2321,2394,2,2394@81MA 2394@106MA,MA,0,"PASCHAL,WILLIAM",ok
+1998,"Karklins, Andrew",f,2321,,0,,,0,,none
+1998,"Stein, Alex",f,2321,,0,,,0,,none
+1998,"Bennett, Allan",f,2320,2378,2,2378@81MA 2378@84MA,MA,0,"BENNETT,ALLAN D",ok
+1998,"Costigan, Richard",m,2320,2324,2,2324@81NJ 2324@88NJ,NJ,0,"COSTIGAN,RICHARD",ok
+1998,"Eade, Jim",f,2320,2306,1,2306@90CA,CA,0,"EADE,JAMES V",ok
+1998,"Koploy, Paul",f,2320,,0,,,0,,none
+1998,"Miletic, Jovan",f,2320,2290,2,2290@81NY 2290@103NY,NY,0,"MILETIC,JOVAN",ok
+1998,"Schuyler, James",,2320,,0,,,0,,none
+1998,"Sharief, Nasser S.",,2320,,0,,,0,,none
+1998,"Arnett, David A.",f,2319,2344,1,2344@81NY,NY,0,"ARNETT,DAVID A",ok
+1998,"Bartron, Paul",,2318,2154,1,2154@83WA,WA,0,"BARTRON,PAUL R",ok
+1998,"Yates-Doerr, Riley",,2318,,0,,,0,,none
+1998,"Chase, Christopher",f,2317,2377,1,2377@81MA,MA,0,"CHASE,CHVISTOPHER",ok
+1998,"Viloria, John",,2315,2349,1,2349@81NY,NY,0,"VILORIA,JOHN",ok
+1998,"Evans, Larry D.",m,2315,,0,,,0,,none
+1998,"Gliksman, David N.",,2315,2432,2,2432@81CA 2432@93CA,CA,0,"GLIKSMAN,DAVID N",ok
+1998,"Torres, Javier",f,2315,,0,,,0,,none
+1998,"Longren, William B.",f,2313,,0,,,0,,none
+1998,"Bhat, Vinay S.",,2312,2380,2,2380@81CA 2380@84CA,CA,0,"BHAT,VINAY S",ok
+1998,"Vigorito, David",f,2311,2385,1,2385@81NV,NV,0,"VIGORITO,DAVID E",ok
+1998,"Bauer, Richard N.",,2311,,2,82305@81CT 2305@84CT,CT,0,"BAUER,RICHARD N",conflict
+1998,"Markzon, Gregory",f,2311,2307,1,2307@81NJ,NJ,0,"MARKZON,GREGORY",ok
+1998,"Akhsharumova, Anna M.",wg,2310,,0,,,0,,none
+1998,"Orman, Modest",,2310,,0,,,0,,none
+1998,"Say, Frank J.",,2310,,0,,,0,,none
+1998,"Filatov, Leonid",f,2308,2281,1,2281@81NC,NC,0,"FILATOV,LEONID",ok
+1998,"Tabakovic, Muhamed",,2307,2285,1,2285@114MN,MN,0,"TABAKOVIC,MUHAMED",ok
+1998,"Schneider, Dmitry",,2306,2397,1,2397@81NY,NY,0,"SCHNEIDER,DMITRY",ok
+1998,"Dorobanov, Svetos",f,2305,,0,,,0,,none
+1998,"Jacobi, Steve",f,2305,,0,,,0,,none
+1998,"Kelson, Richard",f,2305,,0,,,0,,none
+1998,"Martinez, Marcel",,2304,2401,1,2401@102FL,FL,0,"MARTINEZ,MARCEL",ok
+1998,"Zilberstein, Dmitry",,2303,,0,,,0,,none
+1998,"Winer, Steven",,2303,,0,,,0,,none
+1998,"Rubenchik, Rodion",,2302,2362,1,2362@110PA,PA,0,"RUBENCHIK,RODION",ok
+1998,"Zelkind, Eduard",f,2302,,0,,,0,,none
+1998,"Kriventsov, Stanislav G.",f,2302,2248,1,2248@99PA,PA,0,"KRIVENTSOV,STANIS",ok
+1998,"Goregliad, Sergei",f,2300,,0,,,0,,none
+1998,"Jacobs, John N.",f,2300,,0,,,0,,none
+1998,"Russell, Richard",,2300,,0,,,0,,none
+1998,"Prosviriakov, Vladimir",f,2299,,0,,,0,,none
+1998,"Young, Ronald",f,2299,,0,,,0,,none
+1998,"Cunningham, Robin",f,2297,,2,2292@8180 2272@89NC,80/NC,0,"CUNNINGHAM,ROBIN      NC",conflict
+1998,"Anderson, Renard",f,2295,2288,1,2288@81CO,CO,0,"ANDERSON,RENARD WW",ok
+1998,"Denker, Arnold S.",g,2295,2272,2,2272@81FL 2272@89FU,FL/FU,0,"DENKER,ARNOLD SHE",ok
+1998,"Keatinge-Clay, Adrian",,2295,2257,2,2257@81CA 2257@98CA,CA,0,"KEATINGECLAY,ADR",ok
+1998,"Lindsay, Fred",f,2295,,0,,,0,,none
+1998,"Rodriguez, Roberto",,2295,,0,,,0,,none
+1998,"Roth, Philipp",,2295,,0,,,0,,none
+1998,"Savage, Allan G.",f,2295,2209,2,2209@81MD 2209@110MD,MD,0,"SAVAGE,ALLAN G",ok
+1998,"Unger, Thomas",,2295,,0,,,0,,none
+1998,"Khan, Anna",wm,2293,2323,1,2323@81NJ,NJ,0,"KHAN,ANNA",ok
+1998,"Miloslavsky, Vladimir",,2293,,0,,,0,,none
+1998,"Bryan, Jarod J.",,2291,2283,2,2283@81ME 2283@86ME,ME,0,"BRYAN,JAROD J",ok
+1998,"Formanek, Edward W.",m,2291,2397,1,2397@81PA,PA,0,"FORMANEK,EDWARD W",ok
+1998,"Chow, Albert",f,2290,2275,1,2275@87I,I,0,"CHOW,ALBERT C",ok
+1998,"Bouzoukis, Charles",,2289,2298,1,2298@85DE,DE,0,"BOUROUKIS,CHARLES",ok
+1998,Akopyan Harutyun,f,2288,,0,,,0,,none
+1998,"Yee, Karl Y.",f,2288,,0,,,0,,none
+1998,"Belakovskaia, Anjelina",wg,2286,2407,2,2407@81NY 2407@84NY,NY,0,"BELAKOVSKAYA,ANJE",ok
+1998,"Adamson, Robby",f,2286,2387,1,2387@81AZ,AZ,0,"ADAMSON,ROBBY",ok
+1998,"Curdo, John",f,2285,2376,2,2376@81MA 2376@89MA,MA,0,"CURDO,JOHN A",ok
+1998,"Golyak, Isay G.",f,2285,2249,1,2249@81NY,NY,0,"GOLYAK,ISAY",ok
+1998,"Kamberi, Sonny",,2285,,0,,,0,,none
+1998,"Martinovsky, Eugene",f,2284,,0,,,0,,none
+1998,"Shibut, Macon",,2284,2321,1,2321@111VA,VA,0,"SHIBUT,MACON A",ok
+1998,"Adelman, Charles D.",f,2284,,0,,,0,,none
+1998,"Bengtson, Matthew",,2283,2319,2,2319@81PA 2319@84PA,PA,0,"BENGTSON,MATTHEW",ok
+1998,"Appleberry, Martin",,2282,,0,,,0,,none
+1998,"Dunne, Alex",f,2282,2299,2,2299@81PA 2299@90PA,PA,0,"DUNNE,ALEX",ok
+1998,"Ward, Tom",,2282,2202,1,2202@81MI,MI,0,"WARD,THOMAS M",ok
+1998,"Storch, Lawrence A.",,2281,2225,2,2225@81FL 2225@113FL,FL,0,"STORCH,LAWRENCE A",ok
+1998,"Villegas-Rodriguez, Luis",,2281,,0,,,0,,none
+1998,"Schwartz, Ylan",,2281,,0,,,0,,none
+1998,"Levin, David",f,2281,2348,1,2348@100NJ,NJ,0,"LEVIN,DAVID H",ok
+1998,"Treger, Effim",,2280,,0,,,0,,none
+1998,"Johnson, Leonard J.",f,2280,2429,2,2429@81MN 2429@97MN,MN,0,"JOHNSON,LEONARD J",ok
+1998,"Bick, John D.",f,2280,,0,,,0,,none
+1998,"Graves, John D.",,2280,,0,,,0,,none
+1998,"Mui, Eric",,2280,,0,,,0,,none
+1998,"Russell, Corey",,2280,,0,,,0,,none
+1998,"Baczynskyj, Boris",f,2279,2257,2,2257@81PA 2257@83PA,PA,0,"BACZYNSKYJ,BORIS",ok
+1998,"Maldonado, Oscar",,2279,2365,2,2365@81CA 2365@102CA,CA,0,"MALDONADO,OSCAR L",ok
+1998,"Martirosov, Vadim",,2279,2223,2,2223@81MA 2223@102MA,MA,0,"MARTIROSOV,VADIM",ok
+1998,"Sferra, Bob",,2279,2212,1,2212@111CA,CA,0,"SFERRA,ROBERT D",ok
+1998,"Shahade, Jennifer",,2278,2304,1,2304@81NY,NY,0,"SHAHADE,JENNIFER",ok
+1998,"Shapiro, Daniel E.",f,2278,2337,1,2337@111NY,NY,0,"SHAPIRO,DANSEL E",ok
+1998,"Gelman, Charles L.",,2278,2296,1,2296@93CA,CA,0,"GELMAN,CHARLES L",ok
+1998,"Base, Alfredo B.",,2278,,0,,,0,,none
+1998,"Monokroussos, Dennis",,2276,2409,1,2409@104NY,NY,0,"MONOKROUSSES,DENN",ok
+1998,"Muhammad, Stephen A.",f,2276,2363,2,2363@81GA 2363@104GA,GA,0,"MUHAMMAD,STEPHEN",ok
+1998,"Krasnov, Andrew",,2276,2387,1,2387@99CA,CA,0,"KRASNOV,ANDREW",ok
+1998,"Koepcke, Richard",,2275,2297,1,2297@81CA,CA,0,"KOEPCKE,RICHARD W",ok
+1998,"Baginskaite, Camilla",wm,2275,,0,,,0,,none
+1998,"Dubisch, Ralph",f,2275,,0,,,0,,none
+1998,"Frenklakh, Valery",f,2275,2256,1,2256@81MA,MA,0,"FRENKLAKH,VALERY",ok
+1998,"Leverett, Bruce W.",,2275,2274,2,2274@81PA 2274@100PA,PA,0,"LEVERETT,BRUCE W",ok
+1998,"Levit, Roman",,2275,,0,,,0,,none
+1998,"Metrick, Andrew",,2275,,0,,,0,,none
+1998,"Eidemiller, Mark",,2273,,0,,,0,,none
+1998,"Kerman, David J.",,2273,2208,2,2208@81CA 2208@98CA,CA,0,"KERMAN,DAVID J",ok
+1998,"Zaderman, Yuri",,2272,,0,,,0,,none
+1998,"Braylovsky, Gregory",,2271,2374,1,2374@81MJ,MJ,0,"BRAYLOVSKY,GREGOR",ok
+1998,"Hummel, Patrick",,2270,2314,2,2314@81NV 2314@97NV,NV,0,"HUMMEL,PATRICK A",ok
+1998,"Rajlich, Vasik G.",,2270,2293,1,2293@81MI,MI,0,"RAJLICH,VASIK G",ok
+1998,"Betaneli, Aleksandr",,2270,2263,1,2263@84WI,WI,0,"BETANELI,ALEXANDE",ok
+1998,"Eisen, Lewis",,2270,2249,1,2249@81NJ,NJ,0,"EISEN,LEWIS",ok
+1998,"Cherniack, Alex",,2270,2285,1,2285@81MA,MA,0,"CHERNIACK,ALEXAND",ok
+1998,"Arne, Mike",,2270,2225,1,2225@81CA,CA,0,"ARNE,MIKE",ok
+1998,"Del Pilar, Reynaldo",,2270,,0,,,0,,none
+1998,"Josenhans, Daniel",f,2270,2286,1,2286@98NY,NY,0,"JOSENHANS,DANIEL",ok
+1998,"Margulis, Isaak",,2270,2287,2,2287@81CA 2287@102CA,CA,0,"MARGULIS,ISAAK",ok
+1998,"Marin, Ignacio",,2270,,0,,,0,,none
+1998,"Radomskyj, Peter",,2270,2200,1,2200@108NJ,NJ,0,"RADOMSKYJ,PETER",ok
+1998,"Van Buskirk, Charles",f,2269,,0,,,0,,none
+1998,"Heurung, David",,2269,2304,2,2304@81MN 2304@96MN,MN,0,"HEURUNG,DAVID D",ok
+1998,"Mc Carthy, Brian",,2269,,0,,,0,,none
+1998,"Pruner, Earl W.",,2268,2295,2,2295@81NV 2295@108NV,NV,0,"PRUNER,EARL W",ok
+1998,"Popovych, Orest",f,2267,2360,2,2360@81NJ 2360@107NJ,NJ,0,"POPOVYCH,OREST",ok
+1998,"Takata, Reynolds",,2267,2249,2,2249@81HI 2249@114HI,HI,0,"TAKATA,REYNOLDS K",ok
+1998,"Zaremba, Andrie",,2266,,0,,,0,,none
+1998,"Eckert, Doug D.",f,2265,2272,2,2272@81™ 2272@90™,™,0,"ECKERT,DOUG D",ok
+1998,"Benjamin, Richard",,2265,2220,2,2220@81GA 2220@84GA,GA,0,"BENJAMIN,RICHARD",ok
+1998,"Ishkhamov, Tigran",,2265,2305,1,2305@97CA,CA,0,"ISHKHANOV,TIGRAN",ok
+1998,"Lower, Spencer",,2265,2216,2,2216@81AZ 2216@101AZ,AZ,0,"LOWER,SPENCER R",ok
+1998,"Mc Clain, Dylan",,2265,2320,1,2320@102NY,NY,0,"MCCLAIN,DYLAN",ok
+1998,"Ramirez, Hermogen",,2265,2140,1,2140@108CA,CA,0,"RAMIREZ,HERMOGENE",ok
+1998,"Umezinwa, George",,2265,2257,2,2257@81OH 2257@115OH,OH,0,"UMEZINWA,GEORGEO",ok
+1998,"Ruiz, Mauricio",,2264,2247,2,2247@81RI 2247@110RI,RI,0,"RUIZ,MAURICIO",ok
+1998,"Sulman, Robert M.",f,2263,,0,,,0,,none
+1998,"Lunna, Todd W.",,2263,2261,1,2261@810,0,0,"LUNNA,TODD W            NJ",ok
+1998,"Jones, Stephen L.",f,2262,,0,,,0,,none
+1998,"Salman, Joel",f,2262,2268,2,2268@81NY 2268@110NY,NY,0,"SALMAN,JOEL",ok
+1998,"Dolgitser, Konstantin",f,2262,2332,1,2332@90NY,NY,0,"DOLGITSER,KONSTAN",ok
+1998,"Blankenau, Mike P.",,2261,2335,1,2335@84NE,NE,0,"BLANKENGU,MIKE P",ok
+1998,"Shtern, Igor",f,2261,,0,,,0,,none
+1998,"Maki, James",f,2260,2393,1,2393@102CA,CA,0,"MAKI,JAMES J",ok
+1998,"Au, Leslie",,2260,,0,,,0,,none
+1998,"Brownscombe, Tom",f,2260,2208,2,2208@81MD 2208@86MD,MD,0,"BROWNSCOMBE,TOM",ok
+1998,"Kwartler, Lonnie",,2260,2200,2,2200@81NY 2200@99NY,NY,0,"KWARTLER,LONNIE S",ok
+1998,"Morris, Matthew",f,2260,2232,2,2232@81NY 2232@104NY,NY,0,"MORRIS,MATTHEW",ok
+1998,"Riddel, John F.",,2260,2212,1,2212@81NY,NY,0,"RIDDELL,JOHN F",ok
+1998,"Veach, Joseph",f,2260,,0,,,0,,none
+1998,"Feldman, Steven",f,2258,,0,,,0,,none
+1998,"Rogers, Norman",,2258,,0,,,0,,none
+1998,"Mirabile, Tim",,2255,,0,,,0,,none
+1998,"Ritvin, Stanislav",,2255,2280,1,2280@109PA,PA,0,"RITVIN,STANISLAV",ok
+1998,"Gudino, Robert S.",,2255,2219,2,2219@81CA 2219@94CA,CA,0,"GUDINO,ROBERT S",ok
+1998,"Kaner, Richard",,2255,2260,1,2260@98CA,CA,0,"KANER,RICHARD B",ok
+1998,"Stearns, Aaron",,2255,,0,,,0,,none
+1998,"Wallach, Kenneth",,2255,2269,1,2269@81IL,IL,0,"WALLACH,KENNETH T",ok
+1998,"Wilson, Bertrand",,2254,,0,,,0,,none
+1998,"Yakobashvili, Rola",,2254,,0,,,0,,none
+1998,"Pupols, Viktors",,2254,2269,2,2269@81WA 2269@108WA,WA,0,"PUPOLS,VIKTORS",ok
+1998,"Sharafuddin, Khalle",,2253,,2,2249@81IAS 2269@111IA,IA/IAS,0,"SHARAFUDDIN,KHALE",conflict
+1998,"Reichstein, Boris",f,2253,2293,2,2293@81MD 2293@108MD,MD,0,"REICHSTEIN,BORIS",ok
+1998,"Ramos, Steve L.",,2251,2306,1,2306@108CA,CA,0,"RAMOS,STEVE L",ok
+1998,"Allen, David J. C.",,2250,1919,1,1919@82OH,OH,0,"ALLEN,DAVID J C",ok
+1998,"Rabinovich, Arkady",f,2250,2200,1,2200@81NY,NY,0,"RABINOVICH,ARKADY",ok
+1998,"Gogel, Dennis",,2250,,0,,,0,,none
+1998,"Kangleon, Jesus T.",,2250,2153,1,2153@98CA,CA,0,"KANGLEON,JESUS T",ok
+1998,"Rodriguez, Emilio",,2250,2270,1,2270@81PA,PA,0,"RODRIQUEZ,EMILIO",ok
+1998,"Seltzer, Robert",,2250,2261,2,2261@81MA 2261@111MA,MA,0,"SELTZER,ROBERT R",ok
+1998,"Styler, Michael",,2250,,0,,,0,,none
+1998,"Zimmer, Ralph",,2250,,0,,,0,,none
+1998,"Szpisjak, Steven",,2249,2268,1,2268@114IL,IL,0,"SZPISJAK,STEVEN J",ok
+1998,"Andrews, Todd D.",,2247,2286,1,2286@81™,™,0,"ANDREWS,TODD D",ok
+1998,"Small, Greg",,2247,2357,1,2357@81CA,CA,0,"SMALL,GREGG H",ok
+1998,"Siegel, Noah J.",,2247,2224,1,2224@112NY,NY,0,"SIEGEL,NOAH J",ok
+1998,"Hove, James B.",,2246,,0,,,0,,none
+1998,"Basescu, Neil",,2245,2267,2,2267@81NY 2267@83NY,NY,0,"BASESCU,NEIL",ok
+1998,"Braun, Leslie",,2245,2233,1,2233@85NY,NY,0,"BRAUN,LESLIE",ok
+1998,"Gelman, Geoffrey",,2245,2373,2,2373@81MA 2373@93MA,MA,0,"GELMAN,GEOFFREY",ok
+1998,"Haessler, Carl",,2245,2319,1,2319@81OR,OR,0,"HAESSLER,CARL A",ok
+1998,"Hulse, Brian",,2245,2221,1,2221@96NY,NY,0,"HULSE,BRIAN",ok
+1998,"Mason, Bill",,2245,2256,2,2256@81VA 2256@102VA,VA,0,"MASON,BILL R",ok
+1998,"Trujillo, Omar",,2245,,0,,,0,,none
+1998,"Xanthos, Constantin",,2245,,0,,,0,,none
+1998,"Harari, Zaki",,2243,2322,1,2322@81FR,FR,0,"HARARI,ZAKI",ok
+1998,"Cunningham, Walter",,2242,2288,1,2288@81FL,FL,0,"CUNNINGHAM,WALTER",ok
+1998,"Colure, Thomas Sean",,2240,2202,1,2202@88NJ,NJ,0,"COLURE,THOMAS SEA",ok
+1998,"Frankle, Jon",,2240,,0,,,0,,none
+1998,"Jones, Craig",,2240,2266,2,2266@81AZ 2266@97AL,AL/AZ,0,"JONES,CRAIG W",ok
+1998,"Meeres, Mark",,2240,,2,72230@81NY 22730@103NY,NY,0,"MEERES,MARK",conflict
+1998,"Ortega, Anthony",,2240,2255,1,2255@81NY,NY,0,"ORTEGA,ANTHONY",ok
+1998,"Salgado, Robert R.",f,2240,,0,,,0,,none
+1998,"Mont-Reynaud, Jordy",,2239,,0,,,0,,none
+1998,"Hermansen, Ron",,2239,,0,,,0,,none
+1998,"Doref, Stephen",,2239,,0,,,0,,none
+1998,"Kramer, George Mo",,2238,2282,2,2282@81NJ 2282@99NJ,NJ,0,"KRAMER,GEORGE MOR",ok
+1998,"Calton, Bill J.",,2235,2237,2,2237@81MI 2237@86MI,MI,0,"CALTON,BILL J",ok
+1998,"Fayvinov, Zakhar",,2235,2282,2,2282@81PA 2282@91PA,PA,0,"FAYVINOY,ZAKHAR",ok
+1998,"Luberti, W.",,2235,2320,1,2320/11@101FR,FR,1,"LUBERTI,W",ok
+1998,"Mayer, Steven F.",,2235,2200,1,2200@81VA,VA,0,"MAYER,STEVEN F",ok
+1998,"Puckett, Matthew",,2235,,0,,,0,,none
+1998,"Tyehimba, Bem",,2235,2289,1,2289@115NY,NY,0,"TYEHIMBA,BEM",ok
+1998,"Epstein, Esther",wm,2234,2305,2,2305@81MA 2305@91MA,MA,0,"EPSTEIN,ESTHER",ok
+1998,"De Fotis, Gary",,2234,2205,1,2205@81VA,VA,0,"DEFOTIS,GARY C",ok
+1998,"Passov, Alexander",,2233,2154,1,2154@106VA,VA,0,"PASSOV,ALEXANDER",ok
+1998,"Beelby, Matthew A.",f,2232,,0,,,0,,none
+1998,"Schutt, Raymond W.",,2231,,0,,,0,,none
+1998,"Durham, Dan",f,2230,,0,,,0,,none
+1998,"Hurdle, Robert",,2230,2300,2,2300@81CA 2300@97CA,CA,0,"HURDLE,ROBERT",ok
+1998,"Johnson, Joel F.",,2230,2200,2,2200@81MA 2200@97MA,MA,0,"JOHNSON,JOEL F",ok
+1998,"Marinello, Beatriz M.",wm,2230,,0,,,0,,none
+1998,"Peters, David L.",,2230,2227,2,2227@81VA 2227@107VA,VA,0,"PETERS,DAVID L",ok
+1998,"Rueda, Libardo",,2230,,0,,,0,,none
+1998,"Salomon, Miguel",f,2230,,0,,,0,,none
+1998,"Shakhnazarov, Oleg",,2230,,2,2212@81CA 7212@111CA,CA,0,"SHAKHNAZAROV,OLEG",conflict
+1998,"Sterin, Ilya",,2230,,0,,,0,,none
+1998,"Vihon, Howard",,2230,2213,1,22133@81CA,CA,0,"VIHON,HOWARD",ok
+1998,"Wheeler, Jerry",,2230,,0,,,0,,none
+1998,"Zisman, Boris",f,2230,,0,,,0,,none
+1998,"Chernin, Oliver",,2229,2243,2,2243@81CT 2243@87CT,CT,0,"CHERNIN,OFIVER",ok
+1998,"Rubinchik, Vadim",,2228,2160,1,2160@110MN,MN,0,"RUBINCHIK,VADIM",ok
+1998,"Crispin, Thomas A.",,2226,2235,2,2235@81OR 2235@88OR,OR,0,"CRISPIN,THOMAS A",ok
+1998,"Hart, Clifford",,2226,,0,,,0,,none
+1998,"Steigman, A. J.",,2225,2200,2,2200@81FL 2200@113FL,FL,0,"STEIGMAN,A J",ok
+1998,"Alhava, Antero",,2225,2156,1,2156@82NY,NY,0,"ALHAVA,ANTERO",ok
+1998,"Gratz, Glen",,2225,,0,,,0,,none
+1998,"Von Krogh, Christopher",,2225,,0,,,0,,none
+1998,"Wang, Philip Xiao",,2225,,0,,,0,,none
+1998,"Yee, Patrick",,2225,,0,,,0,,none
+1998,"Orton, William R.",,2224,2219,2,2219@81CA 2219@106CA,CA,0,"ORTON,WILLIAM R",ok
+1998,"Dandridge, Marvin",,2223,,0,,,0,,none
+1998,"Schiller, Eric",,2222,2278,1,2278@110CA,CA,0,"SCHILLER,ERIC",ok
+1998,"Chavira, Wilmer",,2221,,2,2237@81FL 272337@87FL,FL,0,"CHAVIRA,WILMER",conflict
+1998,"Gross, Ronald Joseph",,2221,2241,1,2241@94NV,NV,0,"GROSS,RONALD JOSE",ok
+1998,"Diamond, Jim A.",,2220,2214,1,2214@89CA,CA,0,"DIAMOND,JIM A",ok
+1998,"Brasket, Curt J.",f,2220,2219,1,2219@85MN,MN,0,"BRASKET,CURT JUST",ok
+1998,"Levitan, Yuliya",wm,2220,,0,,,0,,none
+1998,"Linn, Peter",,2220,,0,,,0,,none
+1998,"West, James R.",,2220,,0,,,0,,none
+1998,"Ashton, Jeff",,2216,,0,,,0,,none
+1998,"Greanias, Steve",,2216,2280,1,2280@94VA,VA,0,"GREANIAS,STEVEN D",ok
+1998,"Arganian, David",,2215,,0,,,0,,none
+1998,"Bozic, Stevica",,2215,2204,1,2204@85NY,NY,0,"BOZIC,STEVICA",ok
+1998,"Cohen, Jason B.",,2215,,0,,,0,,none
+1998,"Cooper, Thomas L.",,2215,2219,2,2219@81AR 2219@88AR,AR,0,"COOPER,THOMAS",ok
+1998,"Lee, Dan",,2215,2356,1,2356@100CA,CA,0,"LEE,DANIEL S",ok
+1998,"Leykekhman, Dmitr",,2215,,0,,,0,,none
+1998,"Manning, John",,2215,2159,1,2159@102NY,NY,0,"MANNING,JOHN",ok
+1998,"Murthy, Pappu LN",,2215,2211,2,2211@81OH 2211@105OH,OH,0,"MURTHY,PAPPU LN",ok
+1998,"Sarkar, Justin",,2213,2353,2,2353@81NY 2353@110NY,NY,0,"SARKAR,JUSTIN",ok
+1998,"Feldman, Boris",,2213,2284,1,2284@91NY,NY,0,"FELDMAN,BORIS",ok
+1998,"Zerm, Alfred",,2212,,0,,,0,,none
+1998,"Karen, Brian",,2211,2087,1,2087@98NY,NY,0,"KAREN,BRIAN",ok
+1998,"Carlin, Alfred Blake",,2210,2228,1,2228@81LA,LA,0,"CARLIN,ALFRED BLA",ok
+1998,"Berg, George P.",,2210,2055,1,2055@84NY,NY,0,"BERG,GEORGE P",ok
+1998,"Colding, Ernest",,2210,2254,2,2254@81NY 2254@88NY,NY,0,"COLDING,ERNEST PA",ok
+1998,"Encarnacion, Erne",,2210,,0,,,0,,none
+1998,"Hare, Douglas S.",,2210,2186,1,2186@95MN,MN,0,"HARE,DOUGLAS S",ok
+1998,"Prothero, Jerry",,2210,,0,,,0,,none
+1998,"Wheat, James Franklin",,2210,,0,,,0,,none
+1998,"Koval, David W.",,2209,2266,1,2266@81NJ,NJ,0,"KOVAL,DAVID W",ok
+1998,"Haessel, Dale R.",,2208,2190,1,2190@94CN,CN,0,"HAESSEL,DALE R",ok
+1998,"Johnson, Ben",,2208,2247,2,2247@81PA 2247@97PA,PA,0,"JOHNSON,BEN C",ok
+1998,"Privman, Boris",,2207,2307,1,2307@81NY,NY,0,"PRIVMAN,BORIS",ok
+1998,"Feshir, Medhat",,2207,2161,1,2161@91MN,MN,0,"FESHIR,MEDHAT",ok
+1998,"Shutzman, Joseph",,2206,,0,,,0,,none
+1998,"Santana, Joan",,2205,,0,,,0,,none
+1998,"Ferrera, Benjamin",,2205,,0,,,0,,none
+1998,"Krips, Gennadiy",,2205,2200,1,2200@99NY,NY,0,"KRIPS,GENNADIY",ok
+1998,"Weeks, Mark",,2205,,0,,,0,,none
+1998,"Akopian, Artak",,2203,2327,1,2327@82CA,CA,0,"AKOPIAN,ARTAK",ok
+1998,"Kantor, Alan",,2203,2033,1,2033@98NY,NY,0,"KANTOR,ALAN",ok
+1998,"Grechikhin, Vladimir",,2202,,0,,,0,,none
+1998,"Harmon, Clark",,2200,2200,2,2200@81OR 2200@95OR,OR,0,"HARMON,CLARK R",ok
+1998,"Davin, Patrick",,2200,,0,,,0,,none
+1998,"Henry, Ronald",,2200,2206,1,2206@95MD,MD,0,"HENRY,RONALD L",ok
+1998,"Langreck, John",,2200,2238,2,2238@81OH 2238@100OH,OH,0,"LANGRECK,JOHN",ok
+1998,"Martinak, Tom M.",,2200,,2,2230@81PA 27230@102PA,PA,0,"MARTINAK,TOM M",conflict
+1998,"Moskow, Eric",,2200,2230,1,2230@81CT,CT,0,"MOSKOW,ERIC D",ok
+1998,"Blohm, David",,2198,,0,,,0,,none
+1998,"Pruess, David",,2197,2219,2,2219@81CA 2219@108CA,CA,0,"PRUESS,DAVID",ok
+1998,"Sailer, Mike",,2196,2226,2,2226@81ND 2226@110NO,ND/NO,0,"SAILER,MIKE",ok
+1998,"Davis, Tony",,2195,2209,2,2209@81CA 2209@89CA,CA,0,"DAVIS,TONY W",ok
+1998,"Mc Guire, Robert",,2195,2241,2,2241@81CA 2241@103CA,CA,0,"MCGUIRE,ROBERT F",ok
+1998,"Quezada, Juan",,2195,2322,1,2322/13@108AZ,AZ,1,"QUEZADA,JUANGOME",ok
+1998,"Adams, Nick A.",,2195,2274,2,2274@81IN 2274@82IN,IN,0,"ADAMS,NICK A",ok
+1998,"Khatena, Moshe",,2195,,0,,,0,,none
+1998,"Quirke, Jeffrey",,2195,2164,1,2164@108PA,PA,0,"QUIRKE,JEFFREY L",ok
+1998,"Schleinkofer, Karl",,2195,,0,,,0,,none
+1998,"Tverskaya, Julia",wm,2195,,0,,,0,,none
+1998,"Verdu, Miguel J.",,2195,,0,,,0,,none
+1998,"Wagman, Stuart",f,2193,2262,2,2262@81FR 2262@115FR,FR,0,"WAGMAN,STUART E",ok
+1998,"Ciaffone, Robert",,2192,2200,1,2200@81MI,MI,0,"CIAFFONE,ROBERT",ok
+1998,"Levin, Eugene",,2190,2249,2,2249@81CA 2249@100CA,CA,0,"LEVIN,EUGENE",ok
+1998,"Rea, Andrew",,2190,,0,,,0,,none
+1998,"Reverby, Miro",,2190,,0,,,0,,none
+1998,"Subramanian, S.",,2190,,0,,,0,,none
+1998,"Tsodikova, Natalia",,2190,,0,,,0,,none
+1998,"Weideman, Thomas",,2190,,0,,,0,,none
+1998,"Mc Clelland, Shearwood",,2189,,0,,,0,,none
+1998,"Turmo, Stephen",,2187,2143,1,2143@115MN,MN,0,"TURMO,STEPHEN J",ok
+1998,"Fink, Stanley",,2185,2200,2,2200@81MD 2200@91MD,MD,0,"FINK,STANLEY WILL",ok
+1998,"Andrews, Steven",,2185,2220,1,2220@82FL,FL,0,"ANDREWS,STEVEN",ok
+1998,"Haines, Robert",,2185,2156,1,2156@94CA,CA,0,"HAINES,ROBERT W",ok
+1998,"Mac Farland, James",,2185,,0,,,0,,none
+1998,"Orizondo, Hugo",,2185,2179,1,2179@106FL,FL,0,"ORIZONDO,HUGO",ok
+1998,"Wayman, Tom",,2185,,0,,,0,,none
+1998,"Salomon, Eugene J.",,2184,,0,,,0,,none
+1998,"Nakamura, Hikaru",,2182,2237,2,2237@81NY 2237@105NY,NY,0,"NAKAMURA,HIKARU",ok
+1998,"Fitzko, Mitchell",,2182,2051,1,2051@91NY,NY,0,"FITZKO,MITCHELL",ok
+1998,"Song, Paul",,2180,,0,,,0,,none
+1998,"Ishee, Mark",,2180,2149,1,2149@97TH,TH,0,"ISHEE,MARK",ok
+1998,"Koren, Inna",wm,2180,,0,,,0,,none
+1998,"Weinberger, Tibor",f,2179,,0,,,0,,none
+1998,"Knecht, Mark E.",,2177,2145,1,2145@99FL,FL,0,"KNECHT,MARK E",ok
+1998,"Friedman, Josef",f,2176,2200,1,2200@81NJ,NJ,0,"FRIEDMAN,JOSEF I",ok
+1998,"Strenzwilk, Denis",,2175,2233,1,2233@113MD,MD,0,"STRENZWILK,DENIS",ok
+1998,"French, George",,2175,,0,,,0,,none
+1998,"Stubenrauch, Stev",,2175,2208,2,2208@81AZ 2208@113AZ,AZ,0,"STUBENRAUCH,STEVE",ok
+1998,"Rehle, Thomas",,2174,,0,,,0,,none
+1998,"Heinola, Kari P.",,2172,2201,2,2201@81CA 2201@95CA,CA,0,"HEINOLA,KARI P",ok
+1998,"Ellis, James S.",,2172,,0,,,0,,none
+1998,"Pozarek, Steven J.",,2172,2214,1,2214@81NJ,NJ,0,"POZAREK,STEPHEN J",ok
+1998,"Hoekstra, Matthew",,2171,,2,2228@81NC 2223@96NC,NC,0,"HOEKSTRA,MATTHEW",conflict
+1998,"Rubin, Sidney J.",,2171,2200,1,2200@81CA,CA,0,"RUBIN,SIDNEY J",ok
+1998,"Sherman, David",,2170,2254,2,2254@81MD 2254@111MD,MD,0,"SHERMAN,DAVID",ok
+1998,"Kurtzman, Mark",,2170,2201,2,2201@81NY 2201@99NY,NY,0,"KURTZMAN,MARK",ok
+1998,"Rozic, Isaac",,2170,,0,,,0,,none
+1998,"Sacks, Andrew",,2170,2275,2,2275@81CA 2275@110CA,CA,0,"SACKS,ANDREW",ok
+1998,"Sandager, Stephen",,2170,2249,1,2249@81NM,NM,0,"SANDAGER,STEPHEN",ok
+1998,"Tarasova, Oksana",,2170,,0,,,0,,none
+1998,"Teasley, Dolly O.",wm,2170,,0,,,0,,none
+1998,"Cooke, Eric",,2169,2245,1,2245@88NY,NY,0,"COOKE,ERIC N",ok
+1998,"Norman, Roger",,2167,2235,1,2235@81CA,CA,0,"NORMAN,ROGER",ok
+1998,"Stevens, Lawrence",,2166,2102,1,2102@113CA,CA,0,"STEVENS,LAWRENCE",ok
+1998,"Levine, David M.",,2166,2261,2,2261@81WA 2261@100WA,WA,0,"LEVINE,DAVID M",ok
+1998,"Mengarini, Ariel",,2165,,0,,,0,,none
+1998,"Pinto, Mark",,2165,2226,2,2226@81CA 2226@107CA,CA,0,"PINTO,MARK A",ok
+1998,"Samimi, Sohrab",,2165,2204,1,2204@110PA,PA,0,"SAMII,SOHRAB",ok
+1998,"Schneider, Chad A.",,2165,,0,,,0,,none
+1998,"Riddell, Joshua S.",,2162,,0,,,0,,none
+1998,"Ziane, Noureddine",,2162,,0,,,0,,none
+1998,"Mc Cormick, James",,2161,2182,1,2182@102WA,WA,0,"MCCORMICK,JAMES",ok
+1998,"Ross, Phillip E.",,2161,2206,2,2206@81NY 2206@109NY,NY,0,"ROSS,PHILIP E",ok
+1998,"Christensen, Wayne",,2160,,0,,,0,,none
+1998,"Lane, Paul D.",,2160,2178,1,2178@100AZ,AZ,0,"LANE,PAUL D",ok
+1998,"Pilnick, Carl",,2160,,0,,,0,,none
+1998,"Renk, Robert M.",,2160,2185,1,2185@108PA,PA,0,"RENK,ROBERT M",ok
+1998,"Velasquez, John",,2160,,0,,,0,,none
+1998,"Vest, David M.",,2160,2232,2,2232@81CA 2232@115CA,CA,0,"VEST,DAVID M",ok
+1998,"Plesset, Kiven",,2158,2116,1,2116@107WA,WA,0,"PLESSET,KIVEN",ok
+1998,"Hoover, Nathan",,2155,2207,1,2207@96MN,MN,0,"HOOVER,NATHAN E",ok
+1998,"Felber, Joseph J.",,2155,2109,1,2109@91NY,NY,0,"FELBER,JOSEPH J",ok
+1998,"Inocencio, Edgarlino S.",,2155,,0,,,0,,none
+1998,"Fenster, David",,2155,2203,1,2203@91NY,NY,0,"FENSTER,DAVID",ok
+1998,"Hechtlinger, John",,2155,,0,,,0,,none
+1998,"Spiegel, Michael",,2155,,0,,,0,,none
+1998,"Wigglesworth, Ahmad",,2155,,0,,,0,,none
+1998,"Kharroubi, Clifton",,2154,2129,1,2129@98NY,NY,0,"KHARROUBI,CLIFTON",ok
+1998,"Terrie, Henry L.",,2154,2270,2,2270@81NH 2270@114NH,NH,0,"TERRIE,HENRY",ok
+1998,"Fischer, Robert",,2153,2155,1,2155@91VA,VA,0,"FISCHER,ROBERT J",ok
+1998,"Kurosaki, Takashi",,2153,2120,1,2120@99CA,CA,0,"KUROSAKI,TAKASHI",ok
+1998,"Stenzel, Harold",,2153,2027,1,2027@113NY,NY,0,"STENZEL,HAROLD G",ok
+1998,"Kaufman, Raymond",,2152,2159,1,2159@98MD,MD,0,"KAUFMAN,RAYMONDS",ok
+1998,"Weber, Joseph V.",,2151,,0,,,0,,none
+1998,"Blalock, Rex",,2150,,0,,,0,,none
+1998,"Shmulevich, Mark",,2150,2170,1,2170@112MA,MA,0,"SHMULEWICH,MARK",ok
+1998,"Carswell, Herb",,2150,,0,,,0,,none
+1998,"Mac Arthur, John",,2150,2064,1,2064@101NY,NY,0,"MACARTHUR,JOHN",ok
+1998,"Kaugars, Agnis",,2147,,0,,,0,,none
+1998,"Todd, James",,2146,2238,1,2238@81AZ,AZ,0,"TODD,JAMES",ok
+1998,"Nakamura, Asuka",,2146,,0,,,0,,none
+1998,"Beckman, Thomas J.",,2145,2078,1,2078@84DC,DC,0,"BECKMAN,THOMAS J",ok
+1998,"Gross, Daniel",,2145,2235,2,2235@81NY 2235@94NY,NY,0,"GROSS,DAN",ok
+1998,"Kleszewski, Nick",,2145,,0,,,0,,none
+1998,"Nagaran, Michael",,2145,,0,,,0,,none
+1998,"Pashanov, Stanisl",,2145,,0,,,0,,none
+1998,"Roods, Scott A.",,2144,2104,1,2104@109HI,HI,0,"ROODS,SCOTT A",ok
+1998,"Peters, Thomas A.",,2144,2151,1,2151@107MD,MD,0,"PETERS,THOMAS A",ok
+1998,"Mackenzie, Dana N.",,2142,,0,,,0,,none
+1998,"Chipkin, Leonard",,2140,,0,,,0,,none
+1998,"Franett, Michael",,2140,,0,,,0,,none
+1998,"Wieck, Ronald",,2140,,0,,,0,,none
+1998,"Miller, Mark S.",,2138,,0,,,0,,none
+1998,"Rubsamen, Cornelius",,2138,2231,1,2231@81HI,HI,0,"RUBSAMEN,CORNEL",ok
+1998,"Frenklakh, Jennie",,2137,,0,,,0,,none
+1998,"Polyakin, Vladimir",,2136,,0,,,0,,none
+1998,"Valdez, Antonio",,2136,,0,,,0,,none
+1998,"Baker, Jonathan",,2135,2229,2,2229@81CA 2229@83CA,CA,0,"BAKER,JONATHAN N",ok
+1998,"Hough, Randall D.",,2135,2000,1,2000@96CA,CA,0,"HOUGH,RANDALL D",ok
+1998,"Olson, David L.",,2135,,0,,,0,,none
+1998,"Oshiro, Michael",,2135,,0,,,0,,none
+1998,"Resika, Nathan A.",,2134,2263,2,2263@81NY 2263@108NY,NY,0,"RESIKA,NATHAN A",ok
+1998,"Sharp, Dale Eugene",,2134,2200,2,2200@81ME 2200@111ME,ME,0,"SHARP,DALE EUGENE",ok
+1998,"Magar, Thomas P.",,2133,2207,2,2207@81PA 2207@101PA,PA,0,"MAGAR,THOMAS P",ok
+1998,"Pohl, Ira",,2132,2111,1,2111@107CA,CA,0,"POHL,IRA",ok
+1998,"Edwards, Matthew",,2132,,0,,,0,,none
+1998,"Collier, Philip M.",,2131,2200,2,2200@81VA 2200@88VA,VA,0,"COLLIER,PHILIP M",ok
+1998,"Burden, James",,2130,2187,1,2187@86CA,CA,0,"BURDEN,JAMES L",ok
+1998,"Kotlyar, Stanislav",,2130,,0,,,0,,none
+1998,"Mills, James A.",,2130,2239,2,2239@81IN 2239@104IN,IN,0,"MILLS,JAMES A",ok
+1998,"Nur, Nawrose Farh",f,2130,2235,2,2235@81NY 2235@105NY,NY,0,"NUR,NAWROSE FARHA",ok
+1998,"Sagalchik, Olga",,2129,2202,1,2202@110NY,NY,0,"SAGALCHIK,OLGA",ok
+1998,"Cimafranca, Edgar",,2125,1971,1,1971@87NY,NY,0,"GIMAFRANCA,EDGAR",ok
+1998,"Cripe, Paul G.",,2125,2229,1,2229@88CA,CA,0,"CRIPE,PAUL G",ok
+1998,"Longo, Derrick",,2125,2039,1,2039@101MD,MD,0,"LONGO,DERRICK",ok
+1998,"Panken, Richard",,2125,2012,1,2012@106NY,NY,0,"PANKEN,RICHARD",ok
+1998,"Shipman, Lewis A.",,2125,2059,1,2059@111HI,HI,0,"SHIPMAN,LEWIS A",ok
+1998,"Walker, Leigh",,2125,,0,,,0,,none
+1998,"Burtman, Sharon",wm,2123,,0,,,0,,none
+1998,"Dorsch, Thomas",,2122,,0,,,0,,none
+1998,"Rothman, Isidore",,2122,,0,,,0,,none
+1998,"Benen, Samson",,2121,2183,1,2183@84NY,NY,0,"BENEN,SAMSON",ok
+1998,"Luchan, Jason",,2120,2057,1,2057@101NY,NY,0,"LUCHAN,JASON G",ok
+1998,"Sanchez, Gina",,2120,,0,,,0,,none
+1998,"Sinn, M. Robert",,2120,,0,,,0,,none
+1998,"Traldi, Matthew",,2118,2249,1,2249@81PA,PA,0,"TRALDI,MATTHEW",ok
+1998,"Smith, Paul V.",,2117,2051,1,2051@112HI,HI,0,"SMITH,PAUL V",ok
+1998,"Ascolese, Paul",,2115,,0,,,0,,none
+1998,"Nazarian, Arpiar",,2115,7271,1,727144@105CA,CA,0,"NAZARIAN,ARPIAR",ok
+1998,"Hanley, Joe",,2114,2180,1,2180@95CA,CA,0,"HANLEY,JOE",ok
+1998,"Hanken, Jerome B.",,2112,2200,2,2200@81CA 2200@95CA,CA,0,"HANKEN,JEROME B",ok
+1998,"Frumkin, Edward",,2112,2035,1,2035@92NY,NY,0,"FRUMKIN,EDWARD A",ok
+1998,"Fairgrieve, Ross",,2110,,0,,,0,,none
+1998,"Johnson, Robert K.",,2108,2178,1,2178@97MN,MN,0,"JOHNSON,ROBERT K",ok
+1998,"Lange, Bryan A.",,2105,2114,1,2114@100MN,MN,0,"LANGE,BRYAN A",ok
+1998,"Patterson, Tony M.",,2105,,0,,,0,,none
+1998,"Sangiamo, Jerry",,2105,,0,,,0,,none
+1998,"Villar, Jose A.",,2105,,0,,,0,,none
+1998,"Shapiro, Michael",,2104,2200,2,2200@81NJ 2200@111NJ,NJ,0,"SHAPIRO,MICHAEL",ok
+1998,"Groberman, Elina",,2103,2095,1,2095@94NY,NY,0,"GROBERMAN,ELINA",ok
+1998,"Muff, Michael T.",,2101,1915,1,1915@104MN,MN,0,"MUFF,MICHAEL T",ok
+1998,"Le Doux, Jeffrey",,2100,,0,,,0,,none
+1998,"Pena, David Micha",,2100,,0,,,0,,none
+1998,"Vialet, Theodore",,2100,2084,1,2084@115NY,NY,0,"VIALET,THEODORE",ok
+1998,"Johnson, Eric C.",,2098,,0,,,0,,none
+1998,"Rupel, David G.",,2097,2102,1,2102@110WA,WA,0,"RUPEL,DAVID G",ok
+1998,"Bugbee, Brian",,2097,,0,,,0,,none
+1998,"Kreitner, Ilan",,2096,2200,1,2200@81NY,NY,0,"KREITNER,ILAN",ok
+1998,"Martins, Eduardo",,2095,,0,,,0,,none
+1998,"Targonski, Stanley",,2095,,0,,,0,,none
+1998,"Dorsey, Philip A.",,2092,2148,1,2148@90NY,NY,0,"DORSEY,PHILIP A",ok
+1998,"Mayers, Dan E.",,2091,2073,1,2073@102FR,FR,0,"MAYERS,DAN E",ok
+1998,"Babaniotis, Evangelos",,2091,,0,,,0,,none
+1998,"Wang, Arthur D.",,2090,,0,,,0,,none
+1998,"Wisbauer, Robert K.",,2090,,0,,,0,,none
+1998,"Nakamura, Clyde J.",,2089,,0,,,0,,none
+1998,"Cimafranca, Edgar Ian",,2085,1971,1,1971@87NY,NY,0,"GIMAFRANCA,EDGAR",ok
+1998,"Grubisic, Djura",,2085,,0,,,0,,none
+1998,"Reyes, Edgardo",,2085,2201,2,2201@81WA 2201@109WA,WA,0,"REYES,EDGARDO M",ok
+1998,"Hauser, Dan",,2082,1950,1,1950@95DE,DE,0,"HAUSER,DAN",ok
+1998,"Pugh, Larry",,2082,2072,1,2072@108PA,PA,0,"PUGH,LAWRENCE B",ok
+1998,"Abdul, Herman",,2080,,0,,,0,,none
+1998,"Cadoriga, Edwin",,2080,1985,1,1985@86NY,NY,0,"CADORNIGA,EDWIN",ok
+1998,"Kador, Julius",,2080,2005,1,2005@98NY,NY,0,"KADOR,JULIUS",ok
+1998,"Samsa, Greg",,2080,2219,2,2219@81NC 2219@110NC,NC,0,"SAMSA,GREG",ok
+1998,"Slack, David R.",,2080,2135,1,2135@112OC,OC,0,"SLACK,DAVID R",ok
+1998,"Wallace, Charles",,2080,,0,,,0,,none
+1998,"Kahane, Gabe",,2079,2142,1,2142@98CA,CA,0,"KAHANE,GABE",ok
+1998,"Golder, Louis",,2079,,0,,,0,,none
+1998,"Lawson, Brian",,2077,2094,1,2094@100NY,NY,0,"LAWSON,BRIAN",ok
+1998,"Storbakken, Allen",,2075,2000,1,2000@113MN,MN,0,"STORBAKKEN,ALLEN",ok
+1998,"Arluck, William S.",,2075,,0,,,0,,none
+1998,"Waxman, Marian",,2075,,0,,,0,,none
+1998,"Mays, Shelly",,2075,2004,1,2004@102PA,PA,0,"MAYS,SHELLY",ok
+1998,"Trammell, George",,2071,,0,,,0,,none
+1998,"Ambrad, Antonio",,2071,2051,1,2051@82PA,PA,0,"AMBRAD,ANTONIO J",ok
+1998,"Acosta, Mariano (2)",,2070,2200,2,2200@81IK 2200@82IL,IK/IL,0,"ACOSTA,MARIANO A",ok
+1998,"Ash, Robert",,2070,,0,,,0,,none
+1998,"Niculescu, Silvio",,2070,,0,,,0,,none
+1998,"Jezierska, Ivona",wf,2065,,0,,,0,,none
+1998,"Wetzel, Robert H.",,2065,,0,,,0,,none
+1998,"Woods, Dana",,2062,,0,,,0,,none
+1998,"Bauer, Andrew",,2060,,0,,,0,,none
+1998,"Danlag, Donald M.",,2060,,0,,,0,,none
+1998,"Gray, Richard",,2060,,0,,,0,,none
+1998,"Szalvay, Laszlo",,2060,,0,,,0,,none
+1998,"Febres, York S.",,2059,2023,1,2023@91MN,MN,0,"FEBRES,YORK S",ok
+1998,"Cantwell, Richard",,2055,,0,,,0,,none
+1998,"Fleury, Matthew",,2055,2144,1,2144@92WA,WA,0,"FLEURY,MATTHEW J",ok
+1998,"Grubea, John",,2055,1940,1,1940@94NY,NY,0,"GRUBEA,JOHN M",ok
+1998,"Moore, Johnson S.",,2055,2031,1,2031@104PA,PA,0,"MOORE,JOHNSON S",ok
+1998,"Baez, Herminio",,2052,1965,1,1965@83NY,NY,0,"BAEZ,HERMINIO",ok
+1998,"Nakamoto, Dexter",,2051,,0,,,0,,none
+1998,"Duley, Michael",,2050,,0,,,0,,none
+1998,"Flores, Efren Rodney",,2050,2141,1,2141@92VA,VA,0,"FLORES,EFREN RODN",ok
+1998,"Pappaceno, Michael",,2050,1947,1,1947@106NY,NY,0,"PAPPACENO,MICHAEL",ok
+1998,"Ratliff, David J.",,2046,,0,,,0,,none
+1998,"Root, Alexey",wm,2045,2077,1,2077@109™,™,0,"ROOT,ALEXEY W",ok
+1998,"Chappell, Jim",,2044,1988,1,1988@87MN,MN,0,"CHAPPELL,JIM",ok
+1998,"Davidov, Mark",,2040,,0,,,0,,none
+1998,"Chapin, Chip E.",,2038,,0,,,0,,none
+1998,"Traldi, Arthur",,2038,,0,,,0,,none
+1998,"Lesser, Noah",,2035,,0,,,0,,none
+1998,"Lu, Yu Zhong",,2033,2114,1,2114@101MD,MD,0,"LU,YU ZHONG",ok
+1998,"Gavora, Les",,2030,,0,,,0,,none
+1998,"Gustafson, Dale L.",,2030,1924,1,1924@94MN,MN,0,"GUSTAFSON,DALE L",ok
+1998,"Yasutake, Paul",,2030,,0,,,0,,none
+1998,"Aldrich, Don",,2025,2034,1,2034@82MN,MN,0,"ALDRICH,DON",ok
+1998,"Chaudhuri, Jon",,2025,,0,,,0,,none
+1998,"Heyer, Jon Paul",,2024,2014,1,2014@96MN,MN,0,"HEYER,JON",ok
+1998,"Zardus, David L.",,2020,,0,,,0,,none
+1998,"Hathaway, John",,2015,2062,1,2062@95PA,PA,0,"HATHAWAY,JOHN F",ok
+1998,"Babcock, Thomas C.",,2011,2068,1,2068@83MN,MN,0,"BABCOCK,THOMAS C",ok
+1998,"Zurybida, Paul",,2010,,0,,,0,,none
+1998,"Sotiriou, Sotos P.",,2010,,0,,,0,,none
+1998,"Wigglesworth, David",,2010,,0,,,0,,none
+1998,"Lenhert, Steve",,2008,1969,1,1969@100PA,PA,0,"LENHERT,STEVEN J",ok
+1998,"Flygare, Brian",,2005,,0,,,0,,none
+1998,"Fischer, Robert James",g,2780,2155,1,2155@91VA,VA,0,"FISCHER,ROBERT J",ok
+1998,"Wilder, Michael",g,2540,,0,,,0,,none
+1998,"Tarjan, James E.",g,2525,,0,,,0,,none
+1998,"Rogoff, Kenneth S.",g,2505,,0,,,0,,none
+1998,"Finegold, Benjamin",m,2500,2602,1,2602@81MI,MI,0,"FINEGOLD,BENJAMIN",ok
+1998,"Dozorets, Anatoly",f,2495,,0,,,0,,none
+1998,"Addison, Wiliam G.",m,2490,,0,,,0,,none
+1998,"Rachels, Stuart",m,2485,,0,,,0,,none
+1998,"Braude, Mikhail",f,2480,,0,,,0,,none
+1998,"Kaplan, Julio P.",m,2480,,0,,,0,,none
+1998,"Evans, Larry M.",g,2470,,0,,,0,,none
+1998,"Lombardy, William J.",g,2455,,0,,,0,,none
+1998,"Tangborn, Eric",m,2455,2464,1,2464@114WA,WA,0,"TANGBORN,ERIC K",ok
+1998,"Zuckerman, Bernard",m,2455,,0,,,0,,none
+1998,"Biyiasas, Peter",g,2450,,0,,,0,,none
+1998,"Weinstein, Norman",m,2450,,0,,,0,,none
+1998,"Commons, Kim S.",m,2445,,0,,,0,,none
+1998,"Kogan, Boris M.",m,2445,,0,,,0,,none
+1998,"Vukcevich, Milan R.",f,2445,,0,,,0,,none
+1998,"Zaltsman, Vitaly F.",m,2445,,0,,,0,,none
+1998,"Rao, Vivek",m,2435,,0,,,0,,none
+1998,"Matera, Salvatore J.",m,2425,,0,,,0,,none
+1998,"Strauss, David J.",m,2425,,0,,,0,,none
+1998,"Ghizdavu, Dumitru",m,2415,,0,,,0,,none
+1998,"Strugatsky, Vladimir",f,2415,,0,,,0,,none
+1998,"Diesen, Mark C.",m,2410,,0,,,0,,none
+1998,"Cleghorn, Peter",,2405,,0,,,0,,none
+1998,"Joshi, Sandeep",f,2405,,0,,,0,,none
+1998,"Regan, Kenneth",m,2405,,0,,,0,,none
+1998,"Zilber, Israel",,2400,,0,,,0,,none
+1998,"Ervin, Roy C.",f,2395,,0,,,0,,none
+1998,"Flatley, Michael",,2395,,0,,,0,,none
+1998,"Rizzitano, James",m,2395,,0,,,0,,none
+1998,"De Fotis, Gregory",f,2390,,0,,,0,,none
+1998,"Kent, Jeffrey A.",f,2390,,0,,,0,,none
+1998,"La Flair, Roger",f,2390,,0,,,0,,none
+1998,"Pavlovich, Alexsander B.",,2390,,0,,,0,,none
+1998,"Volovich, Anatoly A.",f,2390,,0,,,0,,none
+1998,"Jones, Curt",,2380,,0,,,0,,none
+1998,"Renna, Tony",f,2380,,0,,,0,,none
+1998,"Chellstorp, Craig V.",,2375,,0,,,0,,none
+1998,"Garber, Stanislav",f,2375,,0,,,0,,none
+1998,"Morris, Walter D.",m,2375,,0,,,0,,none
+1998,"Youngworth, Perry",f,2375,,0,,,0,,none
+1998,"Mc Clintock, Doug",f,2370,,0,,,0,,none
+1998,"Smith, Kenneth R.",,2370,,0,,,0,,none
+1998,"Blumenfeld, Rudy",f,2365,,0,,,0,,none
+1998,"Giles, Morris",f,2360,,0,,,0,,none
+1998,"Hoggatt, John C.",f,2360,,0,,,0,,none
+1998,"Strayer, Geofrey",,2360,,0,,,0,,none
+1998,"Griego, David W.",f,2355,,0,,,0,,none
+1998,"Tsemekhman, Vadim",,2355,,0,,,0,,none
+1998,"Thinnsen, James A.",f,2350,2443,1,2443@81CA,CA,0,"THINNSEN,JAMES A",ok
+1998,"Whitehead, Paul A.",f,2350,,0,,,0,,none
+1998,"Hall, Earl C.",f,2345,,0,,,0,,none
+1998,"Loftsson, Julius H.",f,2345,,0,,,0,,none
+1998,"Tomkins, Ken",f,2345,,0,,,0,,none
+1998,"Chubook, Kasrou",f,2340,,0,,,0,,none
+1998,"Kaminsky, Oleg M.",f,2340,,0,,,0,,none
+1998,"Chow, Richard",f,2335,,0,,,0,,none
+1998,"Dubeck, Leroy",,2335,2300,1,2300@81NJ,NJ,0,"DUBECK,LEROY WIL",ok
+1998,"Fernandez, Bernardo",,2335,,0,,,0,,none
+1998,"Gruchacz, Robert",m,2335,,0,,,0,,none
+1998,"Rind, Bruce",m,2335,,0,,,0,,none
+1998,"Trosclair, Wayne",f,2335,,0,,,0,,none
+1998,"Truong, Hoainhan",f,2335,,0,,,0,,none
+1998,"Betza, Ralph",f,2330,,0,,,0,,none
+1998,"Dake, Arthur William",g,2330,,0,,,0,,none
+1998,"Getz, Shelby D.",f,2330,,0,,,0,,none
+1998,"Goichberg, William",f,2330,,0,,,0,,none
+1998,"Gorman, Dov",f,2330,,0,,,0,,none
+1998,"Kastner, Jeffrey",f,2330,,0,,,0,,none
+1998,"Kotlyar, Gregory",,2330,,0,,,0,,none
+1998,"Miller, Robert",,2330,,0,,,0,,none
+1998,"Schulien, Charles",f,2330,2412,1,2412@81OR,OR,0,"SCHULIEN,CHARLES",ok
+1998,"Thornalli, Frank",f,2330,,0,,,0,,none
+1998,"Allen, Brian L.",f,2325,,0,,,0,,none
+1998,"Boskovic, Milorad",f,2325,,0,,,0,,none
+1998,"Pelts, Peter",f,2325,,0,,,0,,none
+1998,"Serrano, Waldo",,2325,,0,,,0,,none
+1998,"Glueck, David",f,2320,,0,,,0,,none
+1998,"Sprenkle, David",f,2320,2323,1,2323@81™,™,0,"SPRENKLE,DAVID C",ok
+1998,"Thornally, Frank",f,2320,,0,,,0,,none
+1998,"Walterstein, Kurt",,2320,,0,,,0,,none
+1998,"Breider, Jon P.",,2315,,0,,,0,,none
+1998,"Gottesman, Jerome",f,2315,,0,,,0,,none
+1998,"Malpert, Rodney",,2315,,0,,,0,,none
+1998,"Serotta, Anthony",,2315,,0,,,0,,none
+1998,"Tamargo, Joseph S.",,2315,,0,,,0,,none
+1998,"Acholonu, Gregory",,2310,,0,,,0,,none
+1998,"Burger, Karl",m,2310,2233,1,2233@86GA,GA,0,"BURGER,KARL",ok
+1998,"Dahlberg, Ivars A.",f,2310,,0,,,0,,none
+1998,"Floreen, David",,2310,,0,,,0,,none
+1998,"Kaushansky, Leonid",f,2310,,0,,,0,,none
+1998,"Mc Carthy, John",f,2310,,3,2256@81NJ 2256@102NJ 5015D0@102FL,FL/NJ,0,"MCCARTHY,JOHN J",conflict
+1998,"Parsons, David",f,2310,,0,,,0,,none
+1998,"Yoffie, Marc",f,2310,,0,,,0,,none
+1998,"Abbasi, Nasser M.",f,2305,,0,,,0,,none
+1998,"Chachere, Lawrence",f,2305,,0,,,0,,none
+1998,"Conover, Wayne",f,2305,,0,,,0,,none
+1998,"Kavnatsky, Valentin",f,2305,,0,,,0,,none
+1998,"Ortiz, Miguel",,2305,,0,,,0,,none
+1998,"Readey, John",,2305,,0,,,0,,none
+1998,"Wharton, William",f,2305,,0,,,0,,none
+1998,"Conner, Troy B.",,2300,2355,2,2355@81VA 2355@88VA,VA,0,"CONNER,TROY B",ok
+1998,"Erskine, James",,2300,2159,1,2159@91MD,MD,0,"ERSKINE,JAMES E",ok
+1998,"Gilden, Lawrence C.",f,2300,,0,,,0,,none
+1998,"Kane, George Francis",f,2300,,0,,,0,,none
+1998,"Litvinchuk, John",f,2300,,0,,,0,,none
+1998,"Wygle, Steve",,2300,,0,,,0,,none
+1998,"Barth, Jeremy",,2295,,0,,,0,,none
+1998,"Eberlein, Robert B.",,2295,,0,,,0,,none
+1998,"Friedel, Tom",,2295,,0,,,0,,none
+1998,"Middleton, Ervin R.",f,2295,,0,,,0,,none
+1998,"Rubenchik, Vladimir",,2295,,0,,,0,,none
+1998,"Vitko, Greg",,2295,,0,,,0,,none
+1998,"Chubinsky, Peter",,2290,2189,1,2189@87MA,MA,0,"CHUBINSKY,PETER M",ok
+1998,"Frenkel, Oleg",,2290,,0,,,0,,none
+1998,"Hayward, Keith",f,2290,,2,2285@81™ 2265@95™,™,0,"HAYWARD,KEITH R",conflict
+1998,"Hoffmann, Asa",f,2290,2435,1,2435@96NY,NY,0,"HOFFMANN,ASA",ok
+1998,"Phelps, L. J.",,2290,,0,,,0,,none
+1998,"Pollard, Alan",f,2290,,0,,,0,,none
+1998,"Reynolds, Robert",f,2290,2009,1,2009@109IA,IA,0,"REYNOLDS,ROBERT",ok
+1998,"Stefurak, David Leo",,2290,,0,,,0,,none
+1998,"Waterman, Deniss L.",,2290,,0,,,0,,none
+1998,"Zelkind, Mike",,2290,,0,,,0,,none
+1998,"Berry, David A.",,2285,,0,,,0,,none
+1998,"Dehmelt, Karl",f,2285,,0,,,0,,none
+1998,"Grant, Steven",,2285,,0,,,0,,none
+1998,"Heisman, Dan",,2285,,0,,,0,,none
+1998,"Mc Donnell, Gerard",,2285,2171,1,2171@103NJ,NJ,0,"MCDONNELL,GERARD",ok
+1998,"Michaelides, Evan",,2285,,0,,,0,,none
+1998,"Peterson, William",,2285,,2,2306@81PA 7306@107PA,PA,0,"PETERSON,WILLIAM",conflict
+1998,"Van Meter, Lester",f,2285,2220,2,2220@81IN 2220@115IN,IN,0,"VANMETER,LESTER",ok
+1998,"Alberston, Bruce",,2280,,0,,,0,,none
+1998,"Barnes, Craig N.",,2280,,0,,,0,,none
+1998,"Benjamin, Dan",,2280,2278,2,2278@81MA 2278@84MA,MA,0,"BENJAMIN,DANIEL",ok
+1998,"Cline, John",,2280,2336,1,2336@81NM,NM,0,"CLINE,JOHN D",ok
+1998,"Momic, Milan",,2280,,0,,,0,,none
+1998,"Potts, Kenneth",,2280,,0,,,0,,none
+1998,"Shahade, Michael",f,2280,2257,2,2257@81PA 2257@111PA,PA,0,"SHAHADE,MICHAEL",ok
+1998,"Stopa, Johan Russell",,2280,2304,1,2304@113OK,OK,0,"STOPA,JOHN R",ok
+1998,"Wada, D. Russell",,2280,,0,,,0,,none
+1998,"Weinstock, David",,2280,,0,,,0,,none
+1998,"Weissbein, Thomas",,2280,,0,,,0,,none
+1998,"Friedman, Edward",,2275,,0,,,0,,none
+1998,"Kearns, Jerry",,2275,2343,2,2343@81CO 2343@98CO,CO,0,"KEARNS,JERRY",ok
+1998,"Levy, Louis",f,2275,7200,1,7200@100CA,CA,0,"LEVY,LOUIS",ok
+1998,"Moore, Bobby G. jr",,2275,,0,,,0,,none
+1998,"Morgan, Matthew",,2275,2380,2,2380@81VA 2380@104VA,VA,0,"MORGAN,MATTHEW T",ok
+1998,"Timm, John C.",,2275,,0,,,0,,none
+1998,"Belopolsky, Boris",f,2270,,0,,,0,,none
+1998,"Del Faro, Christian",,2270,,0,,,0,,none
+1998,"Powell, Paul",,2270,,0,,,0,,none
+1998,"Rubin, David",,2270,,0,,,0,,none
+1998,"Salman, Nachum",f,2270,,0,,,0,,none
+1998,"Schea, Revi",,2270,,0,,,0,,none
+1998,"Stoutenborough, Ross",,2270,,0,,,0,,none
+1998,"Yu, Peter",f,2270,,0,,,0,,none
+1998,"Anderson, Alan J.",,2265,,0,,,0,,none
+1998,"Joynt, Robert J.",,2265,,0,,,0,,none
+1998,"Klein, Lawrence",f,2265,,0,,,0,,none
+1998,"Madsen, Craig",,2265,,0,,,0,,none
+1998,"Pellant, Timothy",,2265,,0,,,0,,none
+1998,"Hillery, John",,2263,2293,2,2293@81CA 2293@96CA,CA,0,"HILLERY,JOHN K",ok
+1998,"Baja, Victor",,2260,,0,,,0,,none
+1998,"Burnett, Kevin",,2260,2283,2,2283@81LA 2283@86IA,IA/LA,0,"BURNETT,KEVIN R",ok
+1998,"Carlson, Curtis",,2260,,0,,,0,,none
+1998,"Forman, Gary R.",,2260,,0,,,0,,none
+1998,"Kitces, Edward N.",,2260,,0,,,0,,none
+1998,"Lonoff, Marc",f,2260,,0,,,0,,none
+1998,"Lyman, Shelby",,2260,,0,,,0,,none
+1998,"Poschel, Paul",,2260,2244,1,2244@81MI,MI,0,"POSCHEL,PAU HENR",ok
+1998,"Sertic, Darko",,2260,,0,,,0,,none
+1998,"Shocron, Ruben",,2260,2313,1,2313@81PA,PA,0,"SHOCRON,RUBEN M",ok
+1998,"Blackstone, John",,2257,2204,2,2204@81NV 2204@84NV,NV,0,"BLACKSTONE,JOHN A",ok
+1998,"Andrews, Randal",,2255,,0,,,0,,none
+1998,"Busquets, Luis",f,2255,,0,,,0,,none
+1998,"Fields, Paul H.",,2255,,0,,,0,,none
+1998,"Gatlin, Michael J.",,2255,,0,,,0,,none
+1998,"Hancu, Andrei",,2255,,0,,,0,,none
+1998,"Jellison, David",,2255,,0,,,0,,none
+1998,"Lahoz, Jose A.",,2255,,0,,,0,,none
+1998,"Miller, Todd Q.",,2255,,0,,,0,,none
+1998,"Montgomery, Parker",,2255,,0,,,0,,none
+1998,"Pope, John",,2255,,0,,,0,,none
+1998,"Sidelnikov, Alexander",,2255,,0,,,0,,none
+1998,"Tall, Eric",,2255,,0,,,0,,none
+1998,"Thibault, James",,2255,,0,,,0,,none
+1998,"Tierney, Michael",,2255,,0,,,0,,none
+1998,"Webb, Roger (2)",,2255,,0,,,0,,none
+1998,"Younglove, Dennis",,2255,,0,,,0,,none
+1998,"Ayyar, Rajan",,2250,2278,2,2278@81CA 2278@83CA,CA,0,"AYYAR,RAJAN R",ok
+1998,"Gibbons, Bart F.",,2250,,0,,,0,,none
+1998,"Lief, Adam",,2250,,0,,,0,,none
+1998,"Savereide, Diane",wm,2250,,0,,,0,,none
+1998,"Tapper, Larry",,2250,2319,2,2319@81NC 2319@114NC,NC,0,"TAPPER,LARRY M",ok
+1998,"Truelson, Nels W.",,2250,,0,,,0,,none
+1998,"Weiss, Mitchel",,2250,,0,,,0,,none
+1998,"Chapa, Eric",,2247,2265,1,2265@87CA,CA,0,"CHAPA,ERIC F",ok
+1998,"Chabris, Christopher",,2245,2254,2,2254@81MA 2254@87MA,MA,0,"CHABRIS,CHRISTOPH",ok
+1998,"Cornelison, Paul",,2245,,0,,,0,,none
+1998,"Greenberg, Roy",,2245,2200,2,2200@81NJ 2200@94NJ,NJ,0,"GREENBERG,ROY",ok
+1998,"Langjahr, Eric",,2245,,0,,,0,,none
+1998,"Mc Donald, Scott",,2245,,0,,,0,,none
+1998,"Reyes, Romuel",,2245,,0,,,0,,none
+1998,"Siroker, Joseph",,2245,,0,,,0,,none
+1998,"Street, Frank",,2245,,0,,,0,,none
+1998,"Batchelder, Wiliam",,2240,,0,,,0,,none
+1998,"Braley, John",,2240,,0,,,0,,none
+1998,"Brown, Doug",,2240,,0,,,0,,none
+1998,"Clayton, Kenneth R.",,2240,,0,,,0,,none
+1998,"Conejo, Enrique",,2240,,0,,,0,,none
+1998,"Costigan, Thomas, J.",,2240,2342,1,2342@81NY,NY,0,"COSTIGAN,THOMAS J",ok
+1998,"Kanamori, Aki",,2240,,0,,,0,,none
+1998,"Liebowitz, Errol",,2240,,0,,,0,,none
+1998,"Roll, Craig",,2240,,0,,,0,,none
+1998,"Schain, Randolph",,2240,,0,,,0,,none
+1998,"Weinstock, Solomon",,2240,,0,,,0,,none
+1998,"Barlay, Imre",,2235,,0,,,0,,none
+1998,"Barouty, Daniel",,2235,,0,,,0,,none
+1998,"Bogner, Harold",,2235,,0,,,0,,none
+1998,"Ferguson, Bobby",,2235,,0,,,0,,none
+1998,"Florezabihi, Ali",,2235,,0,,,0,,none
+1998,"Harris, David",,2235,,0,,,0,,none
+1998,"Sanchez, Gabriel",,2235,2266,2,2266@81CA 2266@110CA,CA,0,"SANCHEZ,GABRIEL",ok
+1998,"Schirber, Leo",,2235,,0,,,0,,none
+1998,"Schuster, Darrin",,2235,,0,,,0,,none
+1998,"Sharma, Arun",,2235,2234,2,2234@81MO 2234@111MO,MO,0,"SHARMA,ARUN",ok
+1998,"Waxman, Joseph L.",,2235,,0,,,0,,none
+1998,"Whitehouse, David",,2235,,0,,,0,,none
+1998,"Bradlow, Harvey B.",,2231,2201,1,2201@85NV,NV,0,"BRADLOW,HARVEY B",ok
+1998,"Calogridis, Michael",,2230,2200,1,2200@86™,™,0,"CALOGRIDIS,MICHAE",ok
+1998,"Cowen, Tyler",,2230,,0,,,0,,none
+1998,"Genfan, Vadim",,2230,,0,,,0,,none
+1998,"Kaplan, Lael",,2230,,0,,,0,,none
+1998,"Lawton, David",,2230,,0,,,0,,none
+1998,"Martin, Raymond",,2230,,0,,,0,,none
+1998,"Pahl, Roger",,2230,,0,,,0,,none
+1998,"Shure, Gary",,2230,2202,1,2202@81CT,CT,0,"SHURE,GARY M",ok
+1998,"Taylor, Steven",,2230,2173,1,2173@114NY,NY,0,"TAYLOR,STEVEN A",ok
+1998,"Williams, Alan P.",,2230,,0,,,0,,none
+1998,"Zilberberg, Alik",,2229,,0,,,0,,none
+1998,"Federl, Alan R.",,2225,,0,,,0,,none
+1998,"Fielding, Paul",,2225,2225,1,2225@91PA,PA,0,"FIELDING,PAUL T",ok
+1998,"Fuchs, Bruce",,2225,,0,,,0,,none
+1998,"Goetze, Jon",,2225,,0,,,0,,none
+1998,"Gonzalez, Juan",,2225,,0,,,0,,none
+1998,"Isaacs, Robert",,2225,2107,1,2107@97NJ,NJ,0,"ISAACS,ROBERT P",ok
+1998,"Jones, Charles B.",,2225,2290,2,2290@81WA 2290@97WA,WA,0,"JONES,CHARLES J",ok
+1998,"Klugman, Reuben",,2225,,0,,,0,,none
+1998,"Marcal, Pedro",,2225,,0,,,0,,none
+1998,"Paige, Wilbert",,2225,,0,,,0,,none
+1998,"Raterman, Leo",,2225,,0,,,0,,none
+1998,"Rohwer, Paul",,2225,,0,,,0,,none
+1998,"Smith, Arthur L.",,2225,,0,,,0,,none
+1998,"Tennant, Steven",,2225,2296,2,2296@81IL 2296@114IL,IL,0,"TENNANT,STEVEN",ok
+1998,"Zachowski, Robert",,2225,,0,,,0,,none
+1998,"Bochnon, Alan",,2220,,0,,,0,,none
+1998,"Fang, Christopher",,2220,,0,,,0,,none
+1998,"Gamble, Jeff",,2220,,0,,,0,,none
+1998,"Lee, Harlan",,2220,,0,,,0,,none
+1998,"Marcal, Jose M.",,2220,,0,,,0,,none
+1998,"Nute, Gary A.",,2220,2209,1,2209@105NH,NH,0,"NUTE,GARY A",ok
+1998,"Pundy, Joseph",,2220,,0,,,0,,none
+1998,"Richards, Bill",,2220,,0,,,0,,none
+1998,"Spiro, Barry",,2220,,0,,,0,,none
+1998,"Szendroi, Robert J.",,2220,,0,,,0,,none
+1998,"Tasev, Miroslav",,2220,,0,,,0,,none
+1998,"Waters, Gary",,2220,,0,,,0,,none
+1998,"Winston, Peter J.",,2220,,0,,,0,,none
+1998,"Gilruth, Peter",,2218,2282,2,2282@81NY 2282@93NY,NY,0,"GILRUTH,PETER",ok
+1998,"Fink, Andrew C.",,2215,,0,,,0,,none
+1998,"Fritzinger, Dennis",,2215,,0,,,0,,none
+1998,"Ghica, Renato",,2215,,0,,,0,,none
+1998,"Goodman, Jess",,2215,,0,,,0,,none
+1998,"Jones, Kenneth E.",,2215,,0,,,0,,none
+1998,"Krant, Roman",,2215,,0,,,0,,none
+1998,"Larouche, Daniel",,2215,,0,,,0,,none
+1998,"Matzner, Stephen",,2215,,0,,,0,,none
+1998,"Orfalea, Mark A.",,2215,,0,,,0,,none
+1998,"Saltzberg, Mitchell",,2215,,0,,,0,,none
+1998,"Sickles, Douglas N.",,2215,,0,,,0,,none
+1998,"Bates, Lee",,2210,,0,,,0,,none
+1998,"Elmquist, Ronald D.",,2210,,0,,,0,,none
+1998,"Feldman, Alexander",,2210,,0,,,0,,none
+1998,"Hart, Michael",,2210,,0,,,0,,none
+1998,"Olte, George",,2210,,0,,,0,,none
+1998,"Petranovich, James",,2210,,0,,,0,,none
+1998,"Quigley, Lawrence",,2210,,0,,,0,,none
+1998,"Ward, Wesley",,2210,2215,1,2215@81PA,PA,0,"WARD,WESLEY E",ok
+1998,"Atlas, Robert",,2205,,0,,,0,,none
+1998,"Becker, Allen J.",,2205,,0,,,0,,none
+1998,"Daud, Haryanto",,2205,2127,1,2127@89CA,CA,0,"DAUD,HARYANTO",ok
+1998,"Kerkay, Eugene",,2205,2191,1,2191@98MN,MN,0,"KERKAY,EUGENE",ok
+1998,"Mann, Richard",,2205,,0,,,0,,none
+1998,"Klopfenstein, Glenn",,2201,7211,1,72114@99PA,PA,0,"KLOPFENSTEIM,GLEN",ok
+1998,"Allen, Edward J.",,2200,,0,,,0,,none
+1998,"Boctor, Wageeh",,2200,,0,,,0,,none
+1998,"Hobart, Steve",,2200,2117,1,2117@96™,™,0,"HOBART,STEVE",ok
+1998,"Post, Evan",,2200,2159,1,2159@107PA,PA,0,"POST,EVAN A",ok
+1998,"Richard, Robert",,2197,,0,,,0,,none
+1998,"Brown, Timothy G.",,2195,,0,,,0,,none
+1998,"Al-Awadhi, Khalid",,2190,,0,,,0,,none
+1998,"Gibert, Ricardo",,2190,,0,,,0,,none
+1998,"Feuerstein, Arthur",,2187,2200,1,2200@91NJ,NJ,0,"FEUERSTEIN,ARTHUR",ok
+1998,"Fong, Juan M.",,2185,,0,,,0,,none
+1998,"Reichman, Andre",,2180,,0,,,0,,none
+1998,"Weinstein, Boaz",,2175,,0,,,0,,none
+1998,"Chressanthis, Frank",,2170,,0,,,0,,none
+1998,"Herstein, Ruth",,2170,,0,,,0,,none
+1998,"Temkin, Matvey",,2170,,0,,,0,,none
+1998,"Aronoff, Irene",wf,2165,,0,,,0,,none
+1998,"Carrasco, Paul",,2155,,0,,,0,,none
+1998,"Cranston, G. Timothy",,2155,,0,,,0,,none
+1998,"Tamarkin, Larry S.",,2150,2049,1,2049@114WA,WA,0,"TAMARKIN,LARRY S",ok
+1998,"Cheiner, Oleg",,2145,2264,2,2264@81PA 2264@87PA,PA,0,"CHEINER,OLEG",ok
+1998,"Pelech, Leslie",wf,2145,,0,,,0,,none
+1998,"Kearns, Thomas J.",,2140,,0,,,0,,none
+1998,"Keck, David",,2140,,0,,,0,,none
+1998,"Crotto, Rachel",wm,2135,,0,,,0,,none
+1998,"Karff, Mona May",wm,2135,,0,,,0,,none
+1998,"Kibrik, Tatyana",,2130,,0,,,0,,none
+1998,"Storey, Carl",,2125,,0,,,0,,none
+1998,"Haring, Ruth I.",wm,2120,,0,,,0,,none
+1998,"Splane, Mike",,2120,,0,,,0,,none
+1998,"Maddex, Bill",,2115,,0,,,0,,none
+1998,"Salmon, Neil V.",,2105,2215,1,2215@81WA,WA,0,"SALMON,NEIL V",ok
+1998,"De Varo, Jed L.",,2100,,0,,,0,,none
+1998,"Kuhner, Mary",,2100,,0,,,0,,none
+1998,"Gallegos, Paul",,2092,,0,,,0,,none
+1998,"Ambats, Jessica",,2090,1984,1,1984@82NY,NY,0,"AMBATS,JESSICA",ok
+1998,"Gresser, Gisela Kahn",wm,2090,,0,,,0,,none
+1998,"Neely, Elizabeth",wm,2090,,0,,,0,,none
+1998,"Finegold, Gina L.",wm,2085,,0,,,0,,none
+1998,"Knase, Rod",,2085,2142,1,2142@99MN,MN,0,"KNASE,ROD",ok
+1998,"Simmons, Marulin",wm,2085,,0,,,0,,none
+1998,"La Marca, Edward N.",,2080,,0,,,0,,none
+1998,"Frenkel, Vera",wf,2070,,0,,,0,,none
+1998,"Barnes, Geoff",,2065,,0,,,0,,none
+1998,"Street, Karen M.",,2065,,0,,,0,,none
+1998,"Dodson, Catherine S.",,2065,,0,,,0,,none
+1998,"Dimitrijevic, Vesna",wm,2060,2013,1,2013@90MA,MA,0,"DIMVTRIJEVIC,VESN",ok
+1998,"Gasser, Katherine",,2060,,0,,,0,,none
+1998,"Gaffney, Matt",,2055,,0,,,0,,none
+1998,"Airapetian, S. H.",,2050,,0,,,0,,none
+1998,"Aronson, Eva",wm,2050,,0,,,0,,none
+1998,"Baker, Bruce",,2050,,0,,,0,,none
+1998,"Ruggiero, Pamela",,2047,2041,1,2041@110CA,CA,0,"RUGGIERO,PAMELA F",ok
+1998,"Olsson, Greta",,2045,,0,,,0,,none
+1998,"Lanni, Diana",,2040,,0,,,0,,none
+1998,"Donnelly, Ruth A.",,2030,2029,1,2029@90VA,VA,0,"DONNELLY,RUTH A",ok
+1998,"Kennedy, Shernaz",wm,2030,1975,1,1975@98NY,NY,0,"KENNEDY,SHERNAZ",ok
+1998,"Durham, Diana G.",,2020,,0,,,0,,none
+1998,"Wieckiewicz, Krystina",,2015,,0,,,0,,none
+1998,"Mahan, Linda",,2010,,0,,,0,,none
+1998,"Bert, Alison",,2005,,0,,,0,,none
+1998,"Mathys, David A.",,2005,2128,1,2128@102CA,CA,0,"MATHYS,DAVID A",ok
+1998,"Sterngold, Susan",,2005,,0,,,0,,none

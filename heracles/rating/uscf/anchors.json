@@ -1,0 +1,67 @@
+{
+ "supercon": {
+  "fide_era": 1985,
+  "se": 46,
+  "prior": 1840
+ },
+ "fexcelp": {
+  "fide_era": 2020,
+  "se": 53,
+  "prior": 1900
+ },
+ "cforteb": {
+  "fide_era": 2053,
+  "se": 51,
+  "prior": 1940
+ },
+ "cexpert": {
+  "fide_era": 2093,
+  "se": 60,
+  "prior": 1990
+ },
+ "sfortea": {
+  "fide_era": 2093,
+  "se": 40,
+  "prior": 2005
+ },
+ "amsterd": {
+  "fide_era": 2126,
+  "se": 50,
+  "prior": 2050
+ },
+ "dallas32": {
+  "fide_era": 2137,
+  "se": 49,
+  "prior": 2055
+ },
+ "diablo68": {
+  "fide_era": 2189,
+  "se": 39,
+  "prior": 2095
+ },
+ "fdes2265": {
+  "fide_era": 2189,
+  "se": 38,
+  "prior": 2125
+ },
+ "alm32": {
+  "fide_era": 2205,
+  "se": 47,
+  "prior": 2135
+ },
+ "risc2500": {
+  "fide_era": 2280,
+  "se": 42,
+  "prior": 2240
+ },
+ "montreux": {
+  "fide_era": 2325,
+  "se": 43,
+  "prior": 2280
+ },
+ "port32t": {
+  "fide_era": 2335,
+  "se": 41,
+  "prior": 2300
+ }
+}
