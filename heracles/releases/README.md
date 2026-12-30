@@ -1,11 +1,11 @@
 # Heracles releases
 
-| Version | Disk image | FIDE estimate at 40/2: today (1990s) | Record |
+| Version | Disk image | FIDE estimate at 40/2: today (1986) | Record |
 |---|---|---|---|
-| **3.6** (final) | `3.6/Heracles-3.6.dsk` | 2630 ± 60 (2707 ± 43); CCRL 2697 ± 20; +330.9 self-play Elo over 3.3 | [`final33/plan.md`](../review/measurement/v35/speed/final33/plan.md) |
-| 3.5 | `3.5/Heracles-3.5.dsk` | about 2495 (2600), from +164.4 over 3.3 | [`v35/final`](../review/measurement/v35/final/README.md) |
-| 3.4 | `3.4/Heracles-3.4.dsk` | about 2440 (2555), from +94.8 over 3.3 | [`v34/final`](../review/measurement/v34/final/README.md) |
-| 3.3 | `3.3/Heracles-3.3.dsk` | 2363 ± 57 (2493 ± 39); CCRL 2312 ± 22 | [`method/v33`](../review/measurement/method/v33/README.md) |
+| **3.6** (final) | `3.6/Heracles-3.6.dsk` | 2626 ± 60 (2681 ± 48); CCRL 2697 ± 20; +330.9 self-play Elo over 3.3 | [`final33/plan.md`](../review/measurement/v35/speed/final33/plan.md) |
+| 3.5 | `3.5/Heracles-3.5.dsk` | about 2495 (2590), from +164.4 over 3.3 | [`v35/final`](../review/measurement/v35/final/README.md) |
+| 3.4 | `3.4/Heracles-3.4.dsk` | about 2440 (2550), from +94.8 over 3.3 | [`v34/final`](../review/measurement/v34/final/README.md) |
+| 3.3 | `3.3/Heracles-3.3.dsk` | 2366 ± 57 (2499 ± 43); CCRL 2312 ± 22 | [`method/v33`](../review/measurement/method/v33/README.md) |
 | 1.0 to 3.2 | `older/` | see the [engine README](../README.md) | |
 
 How these are estimated: [`rating/README.md`](../rating/README.md).

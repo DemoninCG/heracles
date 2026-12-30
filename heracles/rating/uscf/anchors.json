@@ -1,66 +1,92 @@
 {
  "supercon": {
   "fide_era": 1985,
+  "fide_1986": 1985,
+  "year": 1986.1,
   "se": 46,
   "prior": 1840
  },
  "fexcelp": {
   "fide_era": 2020,
+  "fide_1986": 2028,
+  "year": 1988.0,
   "se": 53,
   "prior": 1900
  },
  "cforteb": {
   "fide_era": 2053,
+  "fide_1986": 2065,
+  "year": 1989.0,
   "se": 51,
   "prior": 1940
  },
  "cexpert": {
   "fide_era": 2093,
+  "fide_1986": 2106,
+  "year": 1989.0,
   "se": 60,
   "prior": 1990
  },
  "sfortea": {
   "fide_era": 2093,
+  "fide_1986": 2107,
+  "year": 1989.3,
   "se": 40,
   "prior": 2005
  },
  "amsterd": {
   "fide_era": 2126,
+  "fide_1986": 2134,
+  "year": 1988.0,
   "se": 50,
   "prior": 2050
  },
  "dallas32": {
   "fide_era": 2137,
+  "fide_1986": 2150,
+  "year": 1989.0,
   "se": 49,
   "prior": 2055
  },
  "diablo68": {
   "fide_era": 2189,
+  "fide_1986": 2216,
+  "year": 1992.2,
   "se": 39,
   "prior": 2095
  },
  "fdes2265": {
   "fide_era": 2189,
+  "fide_1986": 2203,
+  "year": 1989.3,
   "se": 38,
   "prior": 2125
  },
  "alm32": {
   "fide_era": 2205,
+  "fide_1986": 2226,
+  "year": 1991.0,
   "se": 47,
   "prior": 2135
  },
  "risc2500": {
   "fide_era": 2280,
+  "fide_1986": 2306,
+  "year": 1994.1,
   "se": 42,
   "prior": 2240
  },
  "montreux": {
   "fide_era": 2325,
+  "fide_1986": 2349,
+  "year": 1995.5,
   "se": 43,
   "prior": 2280
  },
  "port32t": {
   "fide_era": 2335,
+  "fide_1986": 2347,
+  "year": 1991.1,
   "se": 41,
   "prior": 2300
  }

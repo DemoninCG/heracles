@@ -1,6 +1,6 @@
 # Heracles 3.6 — 68K-NNUE Chess Engine for the 1987 Macintosh Plus
 
-**Heracles 3.6 (final version):** The [released disk and source](releases/README.md) scored **87.04% (+330.9 [+316.5, +346.2] self-play Elo)** in [2,400 games at cyclic 40/2](review/measurement/v35/speed/final33/plan.md) against [released 3.3](review/measurement/method/v33/README.md), and **2697 ± 20** on the CCRL 40/15 list in 200 timed games against its engines. That is about **2630 ± 60 on today's FIDE scale** ([how](rating/README.md)). It runs at **890.17 68000 counts/s** (+78.2% over 3.5) with **5,120 bytes free** on the self-booting 800 KB System 6.0.8 floppy.
+**Heracles 3.6 (final version):** The [released disk and source](releases/README.md) scored **87.04% (+330.9 [+316.5, +346.2] self-play Elo)** in [2,400 games at cyclic 40/2](review/measurement/v35/speed/final33/plan.md) against [released 3.3](review/measurement/method/v33/README.md), and **2697 ± 20** on the CCRL 40/15 list in 200 timed games against its engines. That is about **2626 ± 60 on today's FIDE scale** ([how](rating/README.md)). It runs at **890.17 68000 counts/s** (+78.2% over 3.5) with **5,120 bytes free** on the self-booting 800 KB System 6.0.8 floppy.
 
 **Heracles** is a from-scratch C + MC68000 assembly neural-network chess engine built with [Retro68](https://github.com/autc04/Retro68) for the **1986/1987 Macintosh Plus** (7.8336 MHz Motorola MC68000, no CPU cache, no barrel shifter, 70-cycle `MULS`, 4 MB flat RAM, 512×342 1-bit monochrome display, booting from a single 800 KB floppy disk). It also boots and runs on an emulated 4–8 MiB Macintosh II (rev B ROM); see [mac_compatibility](../research_notes/mac_compatibility/README.md).
 
@@ -12,25 +12,25 @@
 
 ### 1. Release Progression (1987 Macintosh Plus, 40 Moves / 2 Hours)
 
-**FIDE estimates** are given on today's scale and on the 1990s scale, for play with pondering. Only 3.6 can ponder (off by default); without it, take off about 35 to 45 points. ± is one standard deviation. Ratings have drifted since the 1990s, so the same strength has a lower number today. 3.3 and 3.6 combine up to three independent routes; 3.4 and 3.5 are placed between them by their matches; 1.0 to 3.2 rest on 24 to 48 games against vintage machines (about ±50 on the 1990s scale). No version has played FIDE-rated people. Method, checks and limits: [`rating/README.md`](rating/README.md). It replaces the `kappa = 2.37` scale used until 30 December 2026.
+**FIDE estimates** are given on today's scale and on that of 1986, for play with pondering. Only 3.6 can ponder (off by default); without it, take off about 35 to 45 points. ± is one standard deviation. Ratings have drifted since 1986, so the same strength has a lower number today. 3.3 and 3.6 combine up to three independent routes; 3.4 and 3.5 are placed between them by their matches; 1.0 to 3.2 rest on 24 to 48 games against vintage machines (about ±50 on the 1986 scale). No version has played FIDE-rated people. Method, checks and limits: [`rating/README.md`](rating/README.md). It replaces the `kappa = 2.37` scale used until 30 December 2026.
 
-| Release | Key Milestones | FIDE today | FIDE 1990s | Measured |
+| Release | Key Milestones | FIDE today | FIDE 1986 | Measured |
 |---|---|---:|---:|---|
-| **Chessmaster 2000** (1986) | Contemporary Mac Plus L6 reference | not estimated | 1930 | 150 games against vintage machines (Chessmaster project refit) |
-| **Heracles 1.0** | Initial C + 68000 search & hand-crafted eval (24 anchor games) | ~2035 | ~2230 | 24 anchor games |
-| **Heracles 2.0** | Retuned HCE + 68000 asm search/movegen (`478 NPS`, 36 anchor games) | ~2160 | ~2330 | 36 anchor games |
-| **Heracles 3.0** | **68K-NNUE `(768→48)×2→8→1`**: SWAR-32 accumulators, multiply-free RAM-LUT SCReLU, 256 KB Eval Cache, boot compression (`602 NPS`, 48 anchor games) | ~2195 | ~2360 | 48 anchor games (`+225.0 ± 81.3` Elo vs 2.0 @ 1800+30s) |
-| **Heracles 3.1** | `FE` Stockfish 19 + Patricia 5.1 multi-teacher net, `QA=128` `NE_PAIR_Q128` RAM-LUT, NMP threat-escape + 7th-rank exemption, score-trend TM (48 anchor games) | ~2265 | ~2415 | 48 anchor games (`15.0/19` vs Montreux; `+52.5 ± 38.6` vs 3.0 @ 1800+30s) |
-| **Heracles 3.2** | Bit-exact 68000 search efficiency: 20-byte `Undo`, register-cached Zobrist, fused `make_move_search` (`598 NPS`, 48 anchor games) | ~2220 | ~2375 | 48 anchor games (`+16.0 ± 16.9` vs 3.1 @ 60+1s) |
-| **Heracles 3.3** | X01 exact 68000 ports + `K90T8` readout head + `ALPHARED1`; **361-game MAME anchor gauntlet** (300 played + 61 adjudicated; `83.0%` vs Montreux, `82.1%` vs Portorose) | **2363 ± 57** | 2493 ± 39 | **2312 ± 22 CCRL** in 160 games (`+48 =44 -68`); 361 anchor games |
-| **Heracles 3.4** | Wide **`H112` `(768→112)×2`** NNUE (`BIG20`), lane rematching, CORR/CONTH/SE, Q2 shortcut ([record](review/measurement/v34/final/README.md)) | ~2440 | ~2555 | `63.31%`, `+94.8 [+84.1, +105.7]` vs 3.3 in 2,400 games |
-| **Heracles 3.5** | Separate tempo bias, SPSA search retune, 1 MiB TT + 512 KiB EC + 751 KiB D37-R4 bank, DEFLATE `CODE 2` loader, Astra P20–P22 (`509.8` live counts/s; [record](review/measurement/v35/final/README.md)) | ~2495 | ~2600 | `72.04%`, `+164.4 [+153.0, +176.2]` vs 3.3 in 2,400 games |
-| **Heracles 3.6 (final)** | Full MC68000 asm search core (`core68k.S`), sparse lane readout & cached capture/edge accelerators, `x1` Stockfish-weighted H112 net, tuned relaxed search (**890.17** suite / **901.6** live counts/s; [record](review/measurement/v35/speed/final33/plan.md)) | **2630 ± 60** | **2707 ± 43** | **2697 ± 20 CCRL** in 200 games (`+74 =72 -54`); `87.04%`, `+330.9 [+316.5, +346.2]` vs 3.3 in 2,400 games |
+| **Chessmaster 2000** (1986) | Contemporary Mac Plus L6 reference | not estimated | 1934 | 150 games against vintage machines (Chessmaster project refit) |
+| **Heracles 1.0** | Initial C + 68000 search & hand-crafted eval (24 anchor games) | ~2005 | ~2250 | 24 anchor games |
+| **Heracles 2.0** | Retuned HCE + 68000 asm search/movegen (`478 NPS`, 36 anchor games) | ~2155 | ~2350 | 36 anchor games |
+| **Heracles 3.0** | **68K-NNUE `(768→48)×2→8→1`**: SWAR-32 accumulators, multiply-free RAM-LUT SCReLU, 256 KB Eval Cache, boot compression (`602 NPS`, 48 anchor games) | ~2200 | ~2385 | 48 anchor games (`+225.0 ± 81.3` Elo vs 2.0 @ 1800+30s) |
+| **Heracles 3.1** | `FE` Stockfish 19 + Patricia 5.1 multi-teacher net, `QA=128` `NE_PAIR_Q128` RAM-LUT, NMP threat-escape + 7th-rank exemption, score-trend TM (48 anchor games) | ~2280 | ~2440 | 48 anchor games (`15.0/19` vs Montreux; `+52.5 ± 38.6` vs 3.0 @ 1800+30s) |
+| **Heracles 3.2** | Bit-exact 68000 search efficiency: 20-byte `Undo`, register-cached Zobrist, fused `make_move_search` (`598 NPS`, 48 anchor games) | ~2225 | ~2400 | 48 anchor games (`+16.0 ± 16.9` vs 3.1 @ 60+1s) |
+| **Heracles 3.3** | X01 exact 68000 ports + `K90T8` readout head + `ALPHARED1`; **361-game MAME anchor gauntlet** (300 played + 61 adjudicated; `83.0%` vs Montreux, `82.1%` vs Portorose) | **2366 ± 57** | 2499 ± 43 | **2312 ± 22 CCRL** in 160 games (`+48 =44 -68`); 361 anchor games |
+| **Heracles 3.4** | Wide **`H112` `(768→112)×2`** NNUE (`BIG20`), lane rematching, CORR/CONTH/SE, Q2 shortcut ([record](review/measurement/v34/final/README.md)) | ~2440 | ~2550 | `63.31%`, `+94.8 [+84.1, +105.7]` vs 3.3 in 2,400 games |
+| **Heracles 3.5** | Separate tempo bias, SPSA search retune, 1 MiB TT + 512 KiB EC + 751 KiB D37-R4 bank, DEFLATE `CODE 2` loader, Astra P20–P22 (`509.8` live counts/s; [record](review/measurement/v35/final/README.md)) | ~2495 | ~2590 | `72.04%`, `+164.4 [+153.0, +176.2]` vs 3.3 in 2,400 games |
+| **Heracles 3.6 (final)** | Full MC68000 asm search core (`core68k.S`), sparse lane readout & cached capture/edge accelerators, `x1` Stockfish-weighted H112 net, tuned relaxed search (**890.17** suite / **901.6** live counts/s; [record](review/measurement/v35/speed/final33/plan.md)) | **2626 ± 60** | **2681 ± 48** | **2697 ± 20 CCRL** in 200 games (`+74 =72 -54`); `87.04%`, `+330.9 [+316.5, +346.2]` vs 3.3 in 2,400 games |
 
 ### 2. Heracles 3.6 Final Match & Verification Summary
 - **Final 40/2 Match vs Heracles 3.3 (`2,400` games, `1,200` color-reversed pairs, book OFF, Max Plus `--clock-scale 0.95`):** `+1836 =506 -58` (**87.04%**, **+330.9 [+316.5, +346.2]** self-play Elo; White 88.3%, Black 85.8%; 0 illegal moves, 0 flags; all 312,394 moves replayed bit-for-bit in host C; live speed **901.6** vs 559.2 counts/s).
 - **CCRL gauntlet (30 December 2026):** 3.6 scored `+74 =72 -54` (**55.0%**) against ten engines averaging 2659 on the CCRL 40/15 list: **2697 ± 20**. 3.3 scored `+48 =44 -68` against seven averaging 2358: **2312 ± 22**. The gap of 385 ± 30 confirms the self-play gain against unrelated opponents ([`rating/gauntlet`](rating/gauntlet/)).
-- **FIDE estimate:** about 2707 ± 43 on the 1990s scale and **2630 ± 60 today** ([method](rating/README.md)).
+- **FIDE estimate:** about 2681 ± 48 on the 1986 scale and **2626 ± 60 today** ([method](rating/README.md)).
 - **Correctness & Hardware Gates (all repeated and passed after final version bump `589158e`):**
   - **299** suite searches exact on both Max Plus cores (`890.17` counts/s; `1,381,606` main ticks for `20,497,788` counts; verified again after the Mac UI/ponder polish).
   - **2,000** held-out searches + **9,673** targeted stress searches exact against host C (`probe`).
@@ -40,7 +40,7 @@
 
 ### 3. Historical Anchor Gauntlet Details (Heracles 3.3, 3.2, 3.1)
 
-*This section and the tables under Historical Records use the older anchor scale (3.3 at 2,457). The results stand; the FIDE figures are superseded. On the corrected anchors, 3.3's 361 games give 2468 ± 52 on the 1990s scale.*
+*This section and the tables under Historical Records use the older anchor scale (3.3 at 2,457). The results stand; the FIDE figures are superseded. On the corrected anchors, 3.3's 361 games give 2495 ± 49 on the 1986 scale.*
 
 Heracles 3.3's anchor games (`361`: `300` completed + `61` adjudicated stops; [full report](review/measurement/method/v33/README.md)):
 - **Mephisto Montreux (2350 FIDE, 14 MHz ARM2):** `132.0 / 159` (**83.0%**)

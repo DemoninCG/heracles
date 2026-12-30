@@ -1,6 +1,6 @@
 # Final match: the 3.6 candidate directly against released 3.3. Plan, written before its first game (2026-12-24)
 
-> **FIDE figures here are on the scale used until 30 December 2026.** Current ones: 3.3 is about 2363 today and 2493 on the 1990s scale, 3.6 about 2630 and 2707. See [`rating/README.md`](../../../../../rating/README.md).
+> **FIDE figures here are on the scale used until 30 December 2026.** Current ones: 3.3 is about 2366 today and 2499 on the 1986 scale, 3.6 about 2626 and 2681. See [`rating/README.md`](../../../../../rating/README.md).
 
 **Why 3.3.** The owner's decision of 2026-12-24: measure against the version with the external rating (2,457) directly, so that errors of a chain of matches do not add up. It replaces the match against the exact line (`relaxed/plan-final.md`, stopped after 580 games, never scored) and the planned release match against 3.5 (`../../../v36/plan.md`).
 

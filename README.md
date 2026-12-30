@@ -9,19 +9,19 @@
 * **Part 1: Max Plus:** A custom high-speed headless Macintosh Plus emulator (`src/`, `third_party/`) reaching **~3,084× real time** on one core (**~16,692×** across 6 cores) to power automated 68000 testing and thousands of tournament games.
 * **Part 2: Heracles (`heracles/`):** A from-scratch C + hand-written MC68000 assembly neural-network (**68K-NNUE**) chess engine built with Retro68.
 
-The latest release, **[Heracles 3.6](heracles/releases/README.md)**, scores **87.04% (+330.9 [+316.5, +346.2] self-play Elo)** over **Heracles 3.3** across **2,400 cyclic 40/2 games** on the emulated Macintosh Plus ([match record](heracles/review/measurement/v35/speed/final33/plan.md)). In 200 timed games against engines from the CCRL 40/15 list it rates **2697 ± 20 CCRL**, which corresponds to about **2630 ± 60 on today's FIDE scale** ([method and evidence](heracles/rating/README.md)). It runs at **890.17 68000 counts/s**, fitting on a self-booting 800 KB System 6.0.8 floppy with 5,120 bytes free.
+The latest release, **[Heracles 3.6](heracles/releases/README.md)**, scores **87.04% (+330.9 [+316.5, +346.2] self-play Elo)** over **Heracles 3.3** across **2,400 cyclic 40/2 games** on the emulated Macintosh Plus ([match record](heracles/review/measurement/v35/speed/final33/plan.md)). In 200 timed games against engines from the CCRL 40/15 list it rates **2697 ± 20 CCRL**, which corresponds to about **2626 ± 60 on today's FIDE scale** ([method and evidence](heracles/rating/README.md)). It runs at **890.17 68000 counts/s**, fitting on a self-booting 800 KB System 6.0.8 floppy with 5,120 bytes free.
 
-| Release | Key Milestone | FIDE today (est.) | FIDE 1990s (est.) |
+| Release | Key Milestone | FIDE today (est.) | FIDE 1986 (est.) |
 |---|---|---:|---:|
-| Chessmaster 2000 (1986) | Contemporary Mac Plus L6 reference | not estimated | 1930 |
-| Heracles 1.0 → 2.0 | Hand-crafted eval + 68000 asm search/movegen | ~2035 → 2160 | ~2230 → 2330 |
-| Heracles 3.0 → 3.2 | `(768→48)×2` 68K-NNUE, `NE_PAIR_Q128` LUT, 68000 search speedups | ~2195 → 2265 / 2220 | ~2360 → 2415 / 2375 |
-| Heracles 3.3 | K90T8 readout + ALPHARED1; 361 games against vintage machines, 160 against CCRL engines (2312 ± 22) | **2363 ± 57** | 2493 ± 39 |
-| Heracles 3.4 | `(768→112)×2` wide H112 NNUE, CORR/CONTH/SE (+94.8 vs 3.3) | ~2440 | ~2555 |
-| Heracles 3.5 | Tempo bias, SPSA retune, 1 MiB TT + 512 KiB EC + D37-R4 bank, DEFLATE loader (+164.4 vs 3.3) | ~2495 | ~2600 |
-| **Heracles 3.6 (final)** | Full 68000 asm search core (`core68k.S`), `x1` H112 net, tuned relaxed search (**890.17 counts/s**, +330.9 vs 3.3) | **2630 ± 60** | **2707 ± 43** |
+| Chessmaster 2000 (1986) | Contemporary Mac Plus L6 reference | not estimated | 1934 |
+| Heracles 1.0 → 2.0 | Hand-crafted eval + 68000 asm search/movegen | ~2005 → 2155 | ~2250 → 2350 |
+| Heracles 3.0 → 3.2 | `(768→48)×2` 68K-NNUE, `NE_PAIR_Q128` LUT, 68000 search speedups | ~2200 → 2280 / 2225 | ~2385 → 2440 / 2400 |
+| Heracles 3.3 | K90T8 readout + ALPHARED1; 361 games against vintage machines, 160 against CCRL engines (2312 ± 22) | **2366 ± 57** | 2499 ± 43 |
+| Heracles 3.4 | `(768→112)×2` wide H112 NNUE, CORR/CONTH/SE (+94.8 vs 3.3) | ~2440 | ~2550 |
+| Heracles 3.5 | Tempo bias, SPSA retune, 1 MiB TT + 512 KiB EC + D37-R4 bank, DEFLATE loader (+164.4 vs 3.3) | ~2495 | ~2590 |
+| **Heracles 3.6 (final)** | Full 68000 asm search core (`core68k.S`), `x1` H112 net, tuned relaxed search (**890.17 counts/s**, +330.9 vs 3.3) | **2626 ± 60** | **2681 ± 48** |
 
-Mac Plus, 40 moves in 2 hours, for play with pondering; only 3.6 can ponder (off by default), and without it the figures are about 35 to 45 points lower. ± is one standard deviation. FIDE ratings have drifted since the 1990s, so the same strength has a lower number today. No version has played FIDE-rated people; the figures are converted from games against machines and from move quality. Until 30 December 2026 this table used an older scale (3.3 at 2,457, 3.6 at 2,597); [why it changed](heracles/rating/README.md#why-the-old-method-was-replaced).
+Mac Plus, 40 moves in 2 hours, for play with pondering; only 3.6 can ponder (off by default), and without it the figures are about 35 to 45 points lower. ± is one standard deviation. FIDE ratings have drifted since 1986, the year of the Mac Plus and Chessmaster 2000, so the same strength has a lower number today. No version has played FIDE-rated people; the figures are converted from games against machines and from move quality. Until 30 December 2026 this table used an older scale (3.3 at 2,457, 3.6 at 2,597); [why it changed](heracles/rating/README.md#why-the-old-method-was-replaced).
 
 * **Ready-to-boot disk images & source archives:** [`heracles/releases/`](heracles/releases/README.md) (`Heracles-3.6.dsk`, `Heracles-3.6.dc42`, `Heracles-3.6-source.tar.gz`, Linux `uci`)
 * **Engine details, Mac Plus transfer & build instructions:** [`heracles/README.md`](heracles/README.md)

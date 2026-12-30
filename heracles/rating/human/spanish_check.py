@@ -13,6 +13,6 @@ G = [("Magellan", 2089, 2149, 1), ("Vancouver 020", 2066, 2117, 1), ("Elite V9",
      ("Tasc R30", 2277, 2514, 0), ("SPARC", 2130, 2387, 0), ("Lyon 020", 2055, 2370, .5), ("Montreux", 2102, 2364, 0), ("Sapphire II", 2013, 2250, .5),
      ("Mach IV", 1981, 2176, .5), ("Rebell", 1734, 1850, 1), ("Super VIP", 1599, 1800, .5)]
 M = np.array([a + b * g[1] for g in G]); R = np.array([g[2] for g in G]); y = np.array([g[3] for g in G]); p = lambda d: 1 / (1 + 10 ** ((R - M - d) / 400))
-print(f"anchors: 1990s FIDE = {a + b * 2000:.0f} + {b:.2f} (SSDF - 2000), {len(k)} machines")
+print(f"anchors: FIDE in the machines' own years = {a + b * 2000:.0f} + {b:.2f} (SSDF - 2000), {len(k)} machines")
 d = brentq(lambda d: p(d).sum() - y.sum(), -600, 600); s = 400 / np.log(10) / (p(d) * (1 - p(d))).sum() ** .5
 print(f"{len(G)} games: scored {y.sum()}, expected {p(0).sum():.1f}; machines {d:+.0f} +- {s:.0f} against the anchors")

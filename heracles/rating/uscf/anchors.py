@@ -18,7 +18,17 @@ RAW = dict(supercon=((2018, 48), (1784, 60), 1840), fexcelp=(None, (1916, 220), 
            sfortea=((2139, 48), (1975, 200), 2005), amsterd=(None, (2054, 182), 2050), dallas32=(None, (2069, 197), 2055), diablo68=((2229, 48), (2122, 138), 2095),
            fdes2265=((2265, 48), (2105, 230), 2125), alm32=(None, (2156, 241), 2135), risc2500=((2307, 48), (2270, 67), 2240), montreux=((2415, 48), (2288, 54), 2280),
            port32t=((2376, 48), (2340, 82), 2300))
+# When the human results were earned: CRA test or release (human/year_effect.py); British results came in over the years after it, taken as two years later, 1996 at most (J).
+YEAR = dict(supercon=1985, fexcelp=1986, cforteb=1987, cexpert=1987, sfortea=1988, amsterd=1986, dallas32=1987, fdes2265=1988, alm32=1989, diablo68=1991, risc2500=1993, montreux=1995, port32t=1990)
 rng = np.random.default_rng(3); n = 4000
+
+
+def to_1986(name, era):
+    """Undo the drift of the FIDE scale between a machine's own years and 1986. Drift 1986 to 1998: combine.py; nobody was listed below 2200 in 1986, so its value at 2200 is kept below that.
+    anchors.json holds a first pass; a second one, with the drift that results from it, moves no machine by more than 2."""
+    d = json.load(open("../combine.json"))["drift_1986_98"]; us, uk, _ = RAW[name]; t = [(YEAR[name], 1 / (330 ** 2 / us[1] + 45 ** 2))] if us else []
+    t.append((min(YEAR[name] + 2, 1996), 1 / (330 ** 2 / uk[1] + 45 ** 2))); t = sum(a * w for a, w in t) / sum(w for _, w in t)
+    return era - (d["d0"] + d["d1"] * (max(era, 2200) - d["centre"]) / 100) * (t - 1986) / 12, t
 
 
 def us_offset(f, z):
@@ -54,4 +64,5 @@ if __name__ == "__main__":
     c, p, s = (np.array([r[k] for r in rows]) for k in (1, 3, 4)); print("mean change from the prior %+.0f; spread of the 13: %.0f, prior %.0f" % ((c - p).mean(), c.std(), p.std()))
     k = np.polyfit(s - 1900, c, 1); print("anchors on SSDF refit: %.0f at 1900, slope %.2f; the line from FIDE-rated games gives %.0f, slope 0.55" % (k[1], k[0], 2536 - .55 * 600))
     print("line minus anchors: mean %+.0f, for the five strongest %+.0f" % (np.mean(2536 + .55 * (s - 2500) - c), np.mean((2536 + .55 * (s - 2500) - c)[np.argsort(s)[-5:]])))
-    json.dump({r[0]: dict(fide_era=round(r[1]), se=round(r[2]), prior=r[3]) for r in rows}, open("anchors.json", "w"), indent=1)
+    out = {r[0]: dict(fide_era=round(r[1]), fide_1986=round(to_1986(r[0], r[1])[0]), year=round(to_1986(r[0], r[1])[1], 1), se=round(r[2]), prior=r[3]) for r in rows}
+    print("on the 1986 scale: " + ", ".join(f"{k} {v['fide_1986']} ({v['fide_1986'] - v['fide_era']:+d}, {v['year']})" for k, v in out.items())); json.dump(out, open("anchors.json", "w"), indent=1)

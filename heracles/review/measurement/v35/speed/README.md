@@ -1,6 +1,6 @@
 # Making Heracles 3.5 faster: status on 2026-12-24
 
-> **FIDE figures here are on the scale used until 30 December 2026.** Current ones: 3.3 is about 2363 today and 2493 on the 1990s scale, 3.6 about 2630 and 2707. See [`rating/README.md`](../../../../rating/README.md).
+> **FIDE figures here are on the scale used until 30 December 2026.** Current ones: 3.3 is about 2366 today and 2499 on the 1986 scale, 3.6 about 2626 and 2681. See [`rating/README.md`](../../../../rating/README.md).
 
 **Locked in as Heracles 3.6 on 2026-12-25:** `749effc` plus the version string (`589158e`). Release files, build instructions and checksums: [`heracles/releases/`](../../../../releases/README.md). `build/fast35/` was deleted that day; all branches named below are in `patches/work_history.bundle`, which replaces the earlier bundles and patches. Match records under `relaxed/` are now compressed.
 
