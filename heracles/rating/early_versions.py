@@ -7,7 +7,7 @@ import joint_check as J, rr_run
 M = Path(__file__).resolve().parents[1] / "match"; ME = "heracles-mac-40in2"
 T = dict(montreux=(10, 0, 10), port32t=(4, 0, 2), risc2500=(6, 2, 1), diablo68=(4, 0, 1), fdes2265=(5, 0, 0), dallas32=(1, 0, 0), amsterd=(1, 0, 0), sfortea=(1, 0, 0))
 c = json.load(open(Path(__file__).resolve().parent / "combine.json"))["drift_1986_98"]; to98 = lambda x: x + c["d0"] + c["d1"] * (x - c["centre"]) / 100
-drift = lambda x: ((131 - .3035 * (x - 2438)) + (143 - .1898 * (x - 2510))) / 2
+drift = lambda x: 131 - .3035 * (x - 2438)              # Stockfish 19, as in combine.py
 with tempfile.TemporaryDirectory() as t:
     (Path(t) / "games").mkdir(); n = 0
     for a, (w, d, l) in T.items():

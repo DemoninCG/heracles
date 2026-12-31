@@ -25,7 +25,7 @@ rng = np.random.default_rng(3); n = 4000
 
 def to_1986(name, era):
     """Undo the drift of the FIDE scale between a machine's own years and 1986. Drift 1986 to 1998: combine.py; nobody was listed below 2200 in 1986, so its value at 2200 is kept below that.
-    anchors.json holds a first pass; a second one, with the drift that results from it, moves no machine by more than 2."""
+    anchors.json holds a first pass; a second one, with the drift that results from it, moves no machine by more than 3, so the stored file, which Chessmaster was fitted on, is kept: do not commit a rewrite of it alone."""
     d = json.load(open("../combine.json"))["drift_1986_98"]; us, uk, _ = RAW[name]; t = [(YEAR[name], 1 / (330 ** 2 / us[1] + 45 ** 2))] if us else []
     t.append((min(YEAR[name] + 2, 1996), 1 / (330 ** 2 / uk[1] + 45 ** 2))); t = sum(a * w for a, w in t) / sum(w for _, w in t)
     return era - (d["d0"] + d["d1"] * (max(era, 2200) - d["centre"]) / 100) * (t - 1986) / 12, t

@@ -17,7 +17,8 @@
   "zevra-2.1.2": {"ccrl": [2363, 16, 963], "hash": 256},
   "topple-0.1.1": {"ccrl": [2323, 17, 928], "hash": 256},
   "sungorus-1.4": {"ccrl": [2269, 13, 1583], "hash": 256},
-  "ceechess-1.3.2": {"ccrl": [2227, 16, 1022], "hash": 256}
+  "ceechess-1.3.2": {"ccrl": [2227, 16, 1022], "hash": 256},
+  "crafty-25.2": {"ccrl": [2951, 9, 2822], "hash": 256, "xboard": true}
  },
  "pools": {
   "strong": [
