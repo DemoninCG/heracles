@@ -1,0 +1,11 @@
+# Transfer of the attack calculation to longer searches
+
+08:11 UTC · 27 December 2026. These games are development checks on the original screen. Q-write Guard and all-writes Risk are distinct hypotheses about whether the main search needs a coherent second judgment. Changing their role or strength again before checking the budget effect could obscure either one.
+
+Use the first 128 of the existing 256 `screen` openings with colors reversed at **98,304** H counts. First, unpriced, give each model the same counts. Compare the score to its own previously observed 16,384 comparison on exactly the same starts via opening-paired, clustered differences. Include the other 128 starts if warranted only as a *separate* result. This is an exposed population; the contrasts concern transfer of the opportunity.
+
+Separately give each model counts in proportion to the measured rate on the 248 ordinary, late and second-turn suite cases (rounded to nearest multiple of 64). Compare against H at 98,304 on the same 128 starts. The reference is the released disk at 890.17. The Q-write Guard disk (`b7d53c7e…`) measured 749.527 on that subset, so receives 82,752. Fix the Risk allowance using the same rule after its dedicated port has passed. Preserve the fixed work stops and audit of [the original study](../live/match-plan.md). A suite-rate ratio does not implement a clock or isolate effects on the mix of game positions. An actual strength comparison will still need the target clock and fresh starts. Do not use `second` or `confirm` here.
+
+08:15 UTC · All-writes Risk (`69e0dbd9…`) passed both emulator cores and 299 searches. On the prescribed 248 cases it used 1,759,201 ticks for 20,500,498 counts, 699.198 counts/s, hence **77,184**. The selected 128 starts form 98 clusters.
+
+08:50 UTC · Add **Band48Guard** (`4b8ab7f6…`) for the same two comparisons. This was selected after seeing 55.86% in the short screen, fewer purchases and a completed hardware test. The 248 searches used 20,497,835 counts in 1,469,555 ticks, 836.900 counts/s. The adjusted allowance is **92,416**. Compare this with first-Q Guard at the same 98,304 and at their respective prices. Both intervals and selection optimism matter. Use the frozen `where` host, `0fd521d8e70862aed4928cdc4d63993099e874a7929e032d1894c799322fb680`.

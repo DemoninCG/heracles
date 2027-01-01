@@ -1,0 +1,20 @@
+feat=0 head=1 H=112 in_dim=768 (w0=86.0K) train=314741 val=11552 threads=2 qat_l1=1 qat_w0=0 prep=0.1s
+Warm-started from research\envelope\models\x1_check.envnet (copied 768/768 L0 rows)
+ep  1 lr 0.00079 tr 0.007284 val 0.006829 (H112 0.007615, gap +10.3%) cp_rmse 470.7 act  33.7 1.4s
+ep  5 lr 0.00061 tr 0.005836 val 0.006953 (H112 0.007615, gap  +8.7%) cp_rmse 469.9 act  33.4 7.3s
+ep 10 lr 0.00022 tr 0.005182 val 0.007156 (H112 0.007615, gap  +6.0%) cp_rmse 469.4 act  33.6 14.2s
+ep 15 lr 0.00002 tr 0.004980 val 0.007177 (H112 0.007615, gap  +5.7%) cp_rmse 469.3 act  33.6 21.5s | avg 0.007162 (gap  +5.9%)
+FINAL val_mse=0.007162 h112_mse=0.007615 gap_closed=+5.94% cp_rmse=469.29 active_l1=33.58/224
+Saved research\envelope\models\W3_H112_L2.envnet
+
+Val boards: 138895  mean active L1: 37.73 / 224 (83.2% sparse)
+bkt      n  std(M) std(H) std(SF)  t(M)   t(H)   r(M,SF) r(M,H)  cal_g   cal_t
+  0    216   147.6  128.9   140.4  +19.5  -15.2   0.8053  0.9567  0.873  -32.17
+  1   1889   137.1  112.1   140.3  +17.8  +19.6   0.7939  0.9186  0.818   +5.01
+  2   8437   115.5   96.4   137.2  +20.7  +11.1   0.7518  0.8990  0.835   -6.19
+  3   6959   133.9  105.9   161.0  +33.5   +5.2   0.7004  0.9097  0.791  -21.35
+  4  14247   131.7  114.4   159.3  +35.1  +10.6   0.7281  0.9292  0.869  -19.90
+  5   8988   181.6  162.4   240.1  +48.0  +13.4   0.7828  0.9446  0.894  -29.50
+  6  20168   180.7  168.0   238.6  +45.9  +14.6   0.7995  0.9510  0.930  -28.07
+  7  77991   112.9  102.2   107.9  +39.6   +8.9   0.7633  0.9264  0.905  -26.93
+Saved H3.6-calibrated model -> research\envelope\models\W3_H112_L2.envnet

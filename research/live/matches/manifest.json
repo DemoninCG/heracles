@@ -1,0 +1,35 @@
+{
+  "sources": {
+    "twic1578g.zip": "3815917ee8da1436927caeb312d21b987eaf9995c04911ef4533eaff356d6c54",
+    "twic1579g.zip": "51a045e3579002a794a327d2213e2848e7c85f50364ba5df924d216119af930f",
+    "twic1580g.zip": "35914ef8c71da9206040744a68d4e7a0fa4e03c5703a96b02929d2d20595b9bf",
+    "twic1581g.zip": "c082e432188898607ce3bc4b3432c281e4f9c1e2283ed32779fcd56136ade320",
+    "twic1582g.zip": "4a96547cdc3fc0829986c629b9afca7b9f26b17f6dd0f1c7d556bc9738fe8384",
+    "twic1583g.zip": "9f3dd1624c3b4e55f02b4ff390df4c47e97e0d069cf2f17c1e4fdd43f7669b30",
+    "twic1584g.zip": "5d8d68351dbd502ea64808a72e196f08f0ec7cd4aff7c345db842cd089d8b850",
+    "twic1585g.zip": "06182bc477d3dba9585071b3b841296cfdd6bb9713d9c783c8a307d8e8134205"
+  },
+  "eligible": 5653,
+  "sets": {
+    "smoke": {
+      "count": 12,
+      "clusters": 6,
+      "sha256": "1bc3a28977344d360984548fb56d01b70001eade7348f80a4b65871dde483db1"
+    },
+    "screen": {
+      "count": 256,
+      "clusters": 168,
+      "sha256": "27e9e922ade1452b093103a6a92d56e6b0cfb020fab6512be689bd606a4201c3"
+    },
+    "second": {
+      "count": 512,
+      "clusters": 312,
+      "sha256": "c9fffd9c25010548814ac0728cb637206a214688b9a571a91418ddfd6d464027"
+    },
+    "confirm": {
+      "count": 1024,
+      "clusters": 613,
+      "sha256": "c72ab5cbf9ffdac8f686900db523020b5b96f721195f964591c108feda929fcc"
+    }
+  }
+}

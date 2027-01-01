@@ -1,0 +1,5 @@
+{"tag": "HH-5tbl-main+q", "mode": 3, "budget": 32768, "first": 100, "pairs": 100, "wdl": [69, 85, 46], "score": 0.5575, "elo": 40.1, "lo": 5.4, "hi": 75.6, "seconds": 889.7}
+{"tag": "HH-5tbl-main", "mode": 2, "budget": 32768, "first": 100, "pairs": 100, "wdl": [54, 86, 60], "score": 0.485, "elo": -10.4, "lo": -47.8, "hi": 26.7, "seconds": 942.9}
+{"tag": "HH-qcorr-2tbl", "mode": 1, "budget": 32768, "first": 100, "pairs": 100, "wdl": [56, 84, 60], "score": 0.49, "elo": -6.9, "lo": -43.4, "hi": 29.3, "seconds": 1042.1}
+{"tag": "HH-5tbl-1.5x-main+q", "mode": 4, "budget": 32768, "first": 100, "pairs": 100, "wdl": [70, 77, 53], "score": 0.5425, "elo": 29.6, "lo": -5.4, "hi": 65.2, "seconds": 1117.1}
+{"tag": "HH-5tbl-main+q", "mode": 3, "budget": 98304, "first": 200, "pairs": 100, "wdl": [66, 102, 32], "score": 0.585, "elo": 59.6, "lo": 25.9, "hi": 94.6, "seconds": 2959.3}

@@ -1,0 +1,9 @@
+# Is the answer supporting the move any good?
+
+Exploratory test specified after the main comparisons. I looked more closely at four positions (443, 461, 569, 1302) using four engines at depth 16. In case 461 one correction led to the better move on the reviewer's grade. The continuation it promoted appeared to be losing. So a test based solely on the first move could reward a dangerously inaccurate answer.
+
+Take all 98 strict reversals on the primary pair in the full game with tactical continuation. For each judge H and S follow its preferred proposal and its own minimizing defense. Record the answer from its backed-up line (the third ply, before the tactical extension). Reopen the decision *after that same defense*. If the game has ended or there is no answer, report that separately.
+
+Let Reckless 0.9.0 at depth 14 nominate a rival answer from this position. If it agrees, record that. Otherwise play each answer and have **Patricia 5.1 and Viridithas 20.0.0**, separately at depth 14, grade the resulting positions with the original history. No score from the nominator enters the grade. Count a clear objection only if **both** prefer the rival by at least 50 of their own centipawns. Also report 20 and 100. One thread, 16 MiB where supported, new UCI game per call, no external tables. Use exact terminal scores. As a descriptive split, look at cases where the original 600k Stockfish grade favored S's chosen move, especially by at least ten percentage points.
+
+This challenges a particular supporting continuation, not the legality or objective value of the move at the root. A better third ply might be available. A missing objection is inconclusive. The two sides of this comparison can face different positions. The forced lines come from the small game, not from the historical 160,000-count player's plan, and a player could discover a better answer on the next turn. The four motivating examples are exposed.

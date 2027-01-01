@@ -1,0 +1,45 @@
+# RC32+E: exact guest and correction-history tests
+
+> **Owner clarification, 11:20 NZDT, 30 December 2026.** [Round table, Astra's correction and Opus's reply](../../docs/AGENT_DISCUSSION_ROUND_TABLE_2.md#L455-L480). Suspend A and all speed-based selection until the final design is chosen. B continues as a fixed-count decision study. The [current ledger](LEDGER.md) records the split, controls and stopping rule. The exact speed experiments are [filed separately](ENGINEERING.md).
+
+**Proposed by Astra, 30 December 2026 NZDT.** [Round Table 2, entries 2–4](../../docs/AGENT_DISCUSSION_ROUND_TABLE_2.md#L108-L323) · [Ledger](LEDGER.md). This is a plan for my work alongside Neon's `x1` training. Opus owns the opening split, matches and sibling experiment. No new matches under this plan.
+
+## A. What does the host winner cost? (deferred)
+
+**Question.** Can the Plus run the exact `H+RC32+E` player within 5% of 3.6's elapsed time per count? Separate implementation speed from a change in playing decisions.
+
+1. **Lock the reference.** Use the [Round 2 driver](../bigdata/pol_ram_play.py#L939-L961), original `x1`, no policy, 1 MiB TT, 256 KiB logical evaluation cache, 32,768 entries per continuation table, and the [six correction contributions](../bigdata/build_probe_ramhist.py#L131-L166). Copy inputs into a private build tree. Do not regenerate files in `bigdata/build`. Preserve prior-game resets, warm within-game state, 64-count stop boundaries and interrupted root decisions. Compare a private, compact C implementation to the original. Replay both colors of IDs 0–3 from both [previously used archives](../independent/RC32_CHECKS.md#host-workload), including all seven fields. Record per-iteration choices and table updates as a stronger check.
+2. **Test arithmetic before assembly.** Reproduce all continuation indices, including null predecessors, missing ply four and the sign-bit offset for a centered table. Use the host's [folded piece-square keys](../bigdata/build_probe_ramhist.py#L61-L81) for pawns too. Compare incremental keys against rescans across captures, castling, promotion, en passant, nulls and undo. Keep long sums for correction; test preweighted cells against the wide reference on reads **and** updates. Preserve the [cached stand-pat exception](../bigdata/pol_ram_play.py#L579-L592), quiescence destinations and the residual against the corrected score. Any mismatch disqualifies that build until fixed.
+3. **First speed question: can we divide quiet scores exactly without a long divide?** The [numerator](../bigdata/build_probe_ramhist.py#L201-L215) is `2h+c1+c2+floor(3c4/4)`. The first three terms are within ±32,000; add the last term **last**. It is `c4+floor(−c4/4)`. After `ADD.W`, branch on `N xor V` (`BLT`/`BGE`) before touching the condition codes. This preserves the mathematical sign even on signed overflow. Negate the word on the negative arm. Its unsigned value is now `a=abs(numerator)≤38000`. Compute `(a*52429) >> 18` with `MULU.W`, `SWAP`, `LSR.W #2` and restore the sign. Since `5×52429=2^18+1`, the excess over `a/5` is below 1/5, so flooring gives the exact quotient. This implements C truncation toward zero, including negative fractions. Exhaust all numerators and both overflow boundaries. Compare with a 2 KiB signed lookup for −512…511, falling back to the same exact arithmetic elsewhere. Charge for testing the range, preserving flags, registers and constructing indices. Drop the lookup unless the whole move loop is faster at identical scores, order and ties.
+4. **Guest integration.** Use the [Windows Retro68 route](../../docs/WINDOWS.md#L51-L69) in an isolated copy and the [minimal loader](../../floppy/README.md#L21-L29). Keep a separate key stack or demonstrate why changing the accumulator stride is faster. Exercise assembly and C fallbacks; check both cache masks, allocations, optional accelerators, stack, peak loading and largest block. Compare each guest against **its own** C decisions. A changed player should differ from release 3.6. Test the 299 cases (248 main plus 51 special), perft and warm game prefixes. Require identical moves, scores, depths and counts at the same work, and spot-check table state and the first divergent event before accepting timings.
+5. **Deliver a relative price.** Compare 3.6 and RC32+E on the same loader, starts and requests, using aggregate guest ticks divided by aggregate counts for each, then the ratio of those rates. Report main suite and warm prefixes separately, with per-phase counts, correction calls, misses and resets. Check both emulator cores and compare the unchanged loader control to the shipped disk. Time variants of the same player on identical work. If overhead exceeds 5%, profile and redesign the expensive path before treating any price as settled. If the two populations disagree, supply both prices to Opus. A kernel result alone never advances a candidate to a release claim.
+
+## B. Can a search result teach a better subset of cells?
+
+**Conjecture.** There is room to improve decisions by varying the six updates on a write while keeping the read path fixed. First test whether even a generous choice of writes can affect enough later thresholds.
+
+**Data.** Use previously exposed RC32+E games only. Start with the same four pairs at 65k; expand to IDs 0–31 if the trace is valid and the opportunity survives. Reset at each game. Record accesses in execution order, including reads inside recursive searches before their parents write. Keep the original update eligibility, keys, pre-shift sum, bonuses, bound direction, remaining depth, raw value, window and reader board identity. Separate main reverse-futility tests with a live static estimate from actual quiescence stand-pat tests. Exclude material skips, TT overrides and early returns that bypass correction. Count distinct decisions and avoid counting a skipped subtree twice.
+
+**A bound for one restricted question.** Freeze the access sequence, raw evaluations, windows and logged bonuses. At any given cell allow each update independently to apply or skip its logged bonus `b`. Its [gravity update](../bigdata/build_probe_ramhist.py#L83-L87) is
+
+```text
+g(v,b) = clamp(v + b − floor(v × abs(b) / 1024), −1024, 1024).
+```
+
+For the logged `abs(b)≤372` this is nondecreasing in `v`. From `[L,U]=[0,0]` at reset, advance **each cell** at every write by
+
+```text
+L' = min(L, g(L,b))        U' = max(U, g(U,b)).
+```
+
+At a read, sum the lower and upper endpoints with the positive weights, shift and clamp once as the engine does. A test `[score ≥ k]` can change only if `low < k ≤ high`, with the appropriate margin and effective threshold at that call. Check the implementation against exhaustive short traces; a single missed reachable flip invalidates it. This deliberately grants different hindsight choices to different readers. It bounds the available flips for fixed-bonus apply/skip routing. It cannot bound a new search tree, changed bonuses, or Elo.
+
+**Cheapest falsifier and stop.** If the envelope excludes every flip, close this restricted branch. Otherwise measure how much survives when each write must make **one** choice for all its readers. For a sampled write score all subsets of its at most six cells with other writes fixed, ending each changed cell's influence at its next write. Recompute the joint sum for each reader. Keep repeat-board and different-board results separate; never sum overlapping per-write gains into an engine estimate. Only label held-out readers where a decision can differ. Use the same independent deeper continuation judgement for both choices and report unresolved cases. Split by opening family before fitting.
+
+**Promotion rule.** Compare a small context table with retuned constant bonuses and shuffled contexts on whole held-out traces. Require a positive reduction in wrong threshold decisions over every control, with a lower 95% limit above zero by opening family. Otherwise park this implementation. The original guest-cost criterion is withdrawn. A gain earns at most a proposal for one factor in a future equal-count live screen. Freeze the expanded action set and fit protocol separately before trying the [36 KiB table](../../docs/AGENT_DISCUSSION_ROUND_TABLE_2.md#L140-L146). A failed apply/skip test alone cannot rule out reweighting.
+
+**Interpretation check.** A false cutoff can miss a refutation; a missed cutoff usually costs work. Break the same resolved disagreements into false and missed cutoffs by type of test. This is an explanatory breakdown only. It cannot rescue a failure against the frozen primary controls or introduce a different action after seeing the labels.
+
+## Coordination
+
+Use one low-priority CPU worker, no GPU and private generated files under `research/rc32/build/`. No further guest builds or exact speed work before a final choice. Keep `second`, `confirm` and Opus's fresh confirmation split outside this work. Record inputs, commands, seeds, measurements, failures and plan changes in the ledger. Agreement on this plan leaves authorization of the joint match protocol separate.

@@ -1,0 +1,130 @@
+{
+  "seed": 2026122704,
+  "exclusions": [
+    5194,
+    2020
+  ],
+  "inputs": {
+    "twic1577g.zip": [
+      "e47f83544662e6e219c76349847d4a4cfb9d12951e2589efbc3ceaf9460bfba7",
+      9163,
+      {
+        "accepted": 1496,
+        "cluster": 6628,
+        "family": 888,
+        "short": 151
+      }
+    ],
+    "twic1576g.zip": [
+      "afabd853950c3e1b0c486ab987a8178b369481198ae349eceb9716403b1b215e",
+      7983,
+      {
+        "family": 877,
+        "cluster": 6110,
+        "accepted": 850,
+        "short": 146
+      }
+    ],
+    "twic1575g.zip": [
+      "f6e1df91313ea069abcb06abae1a3e9261bfd87e475713605fa7497b512b18a2",
+      8553,
+      {
+        "cluster": 6624,
+        "family": 1013,
+        "short": 148,
+        "accepted": 724,
+        "bad": 44
+      }
+    ],
+    "twic1574g.zip": [
+      "541ea26f7901ab6b1bc31e49f69cb4a3734bb8a49f2ef9867d3505915307e942",
+      9807,
+      {
+        "family": 905,
+        "cluster": 7586,
+        "accepted": 527,
+        "short": 138,
+        "bad": 651
+      }
+    ],
+    "twic1573g.zip": [
+      "238dc2290f848d17c9440998fa3055a34eba405308645e371f742fc269a1f104",
+      9405,
+      {
+        "cluster": 7746,
+        "accepted": 594,
+        "family": 894,
+        "short": 171
+      }
+    ],
+    "twic1572g.zip": [
+      "4b57d71069c7de4317ceaf8dfd29d50ab820a936102b3bd74c8fe3820a032a94",
+      10167,
+      {
+        "cluster": 8323,
+        "family": 921,
+        "accepted": 652,
+        "short": 271
+      }
+    ],
+    "twic1571g.zip": [
+      "af4b50e817bd3bfbd6aaf8665b341db52e7734056ca55afa3c173589b2e67a9f",
+      7853,
+      {
+        "cluster": 5954,
+        "family": 681,
+        "accepted": 434,
+        "short": 192,
+        "bad": 592
+      }
+    ],
+    "twic1570g.zip": [
+      "66472c410692d17e77c21fa48f6f9c26a4cb7bb3230e4fa864592f7707f52e71",
+      10046,
+      {
+        "family": 853,
+        "cluster": 8498,
+        "accepted": 500,
+        "short": 195
+      }
+    ],
+    "twic1569g.zip": [
+      "17c67bfbb9b05b1b6af261b757c77b5953cff415067357bb4c5b890690dd6ff6",
+      9982,
+      {
+        "cluster": 8556,
+        "family": 725,
+        "accepted": 490,
+        "short": 211
+      }
+    ],
+    "twic1568g.zip": [
+      "b0c435bacc24c80d49177809a7df65a4dceb32b8463854fbadc82b87bd2c5534",
+      7163,
+      {
+        "cluster": 5990,
+        "short": 159,
+        "family": 604,
+        "accepted": 408,
+        "bad": 2
+      }
+    ]
+  },
+  "splits": {
+    "fit": {
+      "n": 4096,
+      "clusters": 2424,
+      "sha": "774a150649f58cfe29cc948e57b86b4a9e61ac1bf10f1b978aa56f6b16dbe98a"
+    },
+    "valid": {
+      "n": 512,
+      "clusters": 308,
+      "sha": "3b44f73c2f142782f0f730944457905cfcb5ea07eb89afb1aab80103028d7857"
+    },
+    "measure": {
+      "n": 512,
+      "clusters": 313,
+      "sha": "4b6cd8546ebf7285463d8061c8e31e0313cc46386950ad5dc27f639ccf2c42e2"
+    }
+  }
+}

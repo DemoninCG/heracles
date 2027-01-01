@@ -1,0 +1,11 @@
+*.binpack
+*.bin
+*.pt
+*.envnet
+*.npy
+*.jsonl.gz
+.venv/
+data/
+build/
+models/
+__pycache__/

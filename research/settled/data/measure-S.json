@@ -1,0 +1,14 @@
+{
+  "engine": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+  "design": "6a6fb11be8b3cfd4fa347ff04c75d04e547c565ebc0fd73469849de238ebf7b4",
+  "pairs": "6eee5dacfc87ec4f38b1591c1f3b8f7a68b5f4d588c650c79da6a47685e8390e",
+  "source": "931083458cb8a6411b2cea9b29789465686aed22e40b953c32effe67fe263f63",
+  "depth": 8,
+  "block": 256,
+  "questions": 45014,
+  "sha": "b68b94ef8ee926564838a379914b2eeaafd42a14656657bcb00ed59f53c12242",
+  "positions": 45014,
+  "short4": 0,
+  "short8": 0,
+  "work": 110733190
+}

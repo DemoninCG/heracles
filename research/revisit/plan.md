@@ -1,0 +1,17 @@
+# A second judgment on a cache hit
+
+04:59 UTC, 27 December 2026. The [Q → M treatment](../live/README.md) used about 502 upgrades per turn in games and scored 60.55% at 16k against 3.6. It used a board snapshot per entry and the Stockfish network. Screen B tests removing the snapshots and separating calibration from additional knowledge. Here is a different way to identify the moment of use **without recording the writer**.
+
+## A clue from the existing assembly
+
+Consider a position with a H score in the raw evaluation cache, but **no entry at all** in the transposition table (TT). Why would a player have assessed the position yet have nothing to say about its best move? Among other reasons, the quiescence search can cut off on the stand pat itself or finish without a capture worth recording. A main search can also cut without storing, an old entry can be evicted, and the TT can contain a capture even though the earlier evaluation came from quiescence. Measure how informative this event actually is.
+
+In [the 68000 code](../../heracles/mac/core68k.S) `.Lnm_cached` is reached after a TT miss, an evaluation hit and several other checks: main narrow window, no check, ordinary search (including below null moves but excluding a singular-exclusion search at the current node); no material-only shortcut, and either phase over six or at least two pawns of one color. This is a distinct branch target. It has an eight-byte body. A 68000 `JMP` to an additional routine fits there. No flags, stores or tests are needed on the other paths. Keep the ordinary score in the raw cache for all its existing uses. Recompute the additional judgment at each such encounter and count **every** call.
+
+## Tests
+
+1. Reassemble the 29,852-byte original core, resolve against the live linker map and require byte identity before using any label. Inject just this branch, appending the new routine in the program image. Check identity with a visit counter and exercise a nontrivial `+32` change. Match a host observer on all pilot choices, scores, depths, counts and visits, then the larger suite. Compare guest time and memory. In a separate pass remove the counter to price the dispatch.
+2. On the ordinary H trajectory measure the earlier writer roles and the fraction of Q → M transitions hit, including repeats. Test current S on this branch for all 512 development histories and the full 256-pair `screen` set at 16,384 as before. Include `+32` by itself on this branch and H. Compare the paired difference from r4 on the common starts. The direct route, called `miss` below, uses no teacher cache on the target. Count each request even if an observer can reuse a teacher output for speed.
+3. Collect actual requesting boards on the training families from the [readout investigation](../readout/data-plan.md). Record H, current S, and counterfactual scores with the active side reversed where appropriate. Preserve ordinary search choices and counts. Hold the entire `test`, `second` and `confirm` sets out. Before fitting, specify student comparisons and controls. Use measurement, games and *actual* emulated timing to decide whether additional chess knowledge on this branch is worth pursuing.
+
+This test also establishes a way to add a more general computation to the original machine without rebuilding the Macintosh Toolbox, changing memory allocations, or assuming that the same rule helps everywhere.

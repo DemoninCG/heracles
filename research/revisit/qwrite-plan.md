@@ -1,0 +1,5 @@
+# Port the contact judgment at the point of first use
+
+07:10 UTC · the fixed-work result was 57.03% with Guard on new Q scores, compared with 51.17% at TT miss plus evaluation hit. The former uses about 2.7 times as many additional calculations. Establish its price before spending the new opening sets.
+
+Install the same signed Guard output inside the released Mac search. Charge every neural evaluation-cache miss first written by a genuine stand-pat request. Both the arrival and later readers get the changed value. No board or flag sidecar. Leave main writes, emergency evaluations, material shortcuts, cached hits and exact endings alone. Cover all entry paths, including the C fallback. Verify the itinerary of calls against the host. At the standard suite and pilot measure both the changed player and a version doing the extra work while returning H. Include Scale to separate the cost and behavior of an affine transformation. If the hardware price erases most of the estimated gain, consider extracting fewer relations, asking on fewer requests, or spending more arithmetic only on rare patterns.

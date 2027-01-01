@@ -1,0 +1,24 @@
+{
+  "final": {
+    "starts": 2048,
+    "families": 1229,
+    "sha256": "12f9011e3a4d3842e0ef0d99518491ad18baeeda3be943a5041cb2dd07f518a3"
+  },
+  "dev": {
+    "starts": 12547,
+    "families": 7362,
+    "sha256": "8d3fb16cec5dd6eb10118782f8d2b7d0378f96d2acd1572db76f196210c752d8"
+  },
+  "dev2": {
+    "starts": 10546,
+    "families": 6633,
+    "unplayed_families": 4033,
+    "sha256": "94653dc04cc8d333e148c52f33edf2837998c42dfe01dae1ca0384c672cac7f1"
+  },
+  "dev3": {
+    "starts": 7245,
+    "families": 5058,
+    "unplayed_families": 2231,
+    "sha256": "7ddc8e32a726d1ccbf7edeceb3a4d44e88bb33a095c2698acba6f394ec6ed9c4"
+  }
+}

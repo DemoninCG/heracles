@@ -1,0 +1,332 @@
+{
+  "seed": 2026122708,
+  "exclusions": [
+    10314,
+    5065
+  ],
+  "sources": {
+    "twic1567g.zip": {
+      "sha256": "f370618147ef799f37a26df9b12d9e6a3264fe00e8b36a2daf2ae8dd6c6474a6",
+      "games": 8172,
+      "counts": {
+        "cluster": 7489,
+        "accepted": 474,
+        "family": 133,
+        "short": 76
+      }
+    },
+    "twic1566g.zip": {
+      "sha256": "7c32c4615f1ff712ebddbb3513b1f4b2a068f1861fe04e808636c49f828ac1fc",
+      "games": 8185,
+      "counts": {
+        "cluster": 7546,
+        "accepted": 393,
+        "family": 179,
+        "short": 67
+      }
+    },
+    "twic1565g.zip": {
+      "sha256": "140e4df2b51cec333568f93552c2b256b5b8a1b0823eed607816cd4ceb471dae",
+      "games": 8439,
+      "counts": {
+        "bad": 30,
+        "cluster": 7881,
+        "accepted": 311,
+        "short": 86,
+        "family": 131
+      }
+    },
+    "twic1564g.zip": {
+      "sha256": "5758a64a21b1f245af31b6d16056e5d75a59d915f99fcc62321e42bcf765a800",
+      "games": 8487,
+      "counts": {
+        "cluster": 7908,
+        "accepted": 335,
+        "family": 155,
+        "short": 74,
+        "bad": 15
+      }
+    },
+    "twic1563g.zip": {
+      "sha256": "b34d07b6c74b572b769bb6c572b1cb706df6ae6d6269dcfb05fbde5133e4158e",
+      "games": 9397,
+      "counts": {
+        "cluster": 8781,
+        "short": 89,
+        "family": 151,
+        "accepted": 376
+      }
+    },
+    "twic1562g.zip": {
+      "sha256": "f6d66cb0b239a0de5b8cc731af7bd71f98eb10a426dfa8ef47a3db427a435ebd",
+      "games": 9044,
+      "counts": {
+        "cluster": 8512,
+        "family": 145,
+        "short": 107,
+        "accepted": 280
+      }
+    },
+    "twic1561g.zip": {
+      "sha256": "3957c3b9a7804147705e0d8c5746cd15c0250ac2c97103d41f07fe9f017be6ef",
+      "games": 7957,
+      "counts": {
+        "cluster": 7464,
+        "accepted": 275,
+        "short": 86,
+        "family": 132
+      }
+    },
+    "twic1560g.zip": {
+      "sha256": "220e249890bae1957b6a495bf0b52c9d0d049273d9c33607fcdb07787471b4ce",
+      "games": 7772,
+      "counts": {
+        "cluster": 7337,
+        "accepted": 233,
+        "family": 110,
+        "short": 92
+      }
+    },
+    "twic1559g.zip": {
+      "sha256": "480852feed528a67f8ee4ea16c05abcf123473668687c80d0bbc8edd41468d74",
+      "games": 10157,
+      "counts": {
+        "cluster": 9547,
+        "family": 137,
+        "accepted": 359,
+        "short": 114
+      }
+    },
+    "twic1558g.zip": {
+      "sha256": "481968263a28a6d0aaaa657c89be03dce0f9712089cdc0523ec95b0bf812293b",
+      "games": 10135,
+      "counts": {
+        "cluster": 9549,
+        "accepted": 348,
+        "short": 93,
+        "family": 145
+      }
+    },
+    "twic1557g.zip": {
+      "sha256": "a3127211986aa579fd1d4897debc631ef2aae10edf3a95f5a7d855cbd1517639",
+      "games": 8563,
+      "counts": {
+        "cluster": 8068,
+        "family": 133,
+        "accepted": 236,
+        "short": 126
+      }
+    },
+    "twic1556g.zip": {
+      "sha256": "ca5dd4c41fc0149d1f1b2c8f843cac3e0c10c646bd08c65c5a126e2f871a993a",
+      "games": 10170,
+      "counts": {
+        "cluster": 9719,
+        "family": 128,
+        "accepted": 250,
+        "short": 73
+      }
+    },
+    "twic1555g.zip": {
+      "sha256": "da5a728ad7bd553b7494ced31d3c3daa74b91f82754a9bb9838546bfbbe3e4c8",
+      "games": 11423,
+      "counts": {
+        "cluster": 10804,
+        "accepted": 316,
+        "family": 166,
+        "short": 137
+      }
+    },
+    "twic1554g.zip": {
+      "sha256": "a97effb9ba5d1647a9f6cbd8cde28da581b8d87f3ccd14389c6c775e9a5d4072",
+      "games": 12425,
+      "counts": {
+        "cluster": 11763,
+        "family": 181,
+        "accepted": 374,
+        "short": 107
+      }
+    },
+    "twic1553g.zip": {
+      "sha256": "6a29c97ada3d6ad5b80c3e9dbd8298aeb79848133c26551c8f573cb76fb85c6f",
+      "games": 10991,
+      "counts": {
+        "cluster": 10474,
+        "family": 148,
+        "accepted": 271,
+        "short": 98
+      }
+    },
+    "twic1552g.zip": {
+      "sha256": "89b275f906c050e6ce246186b404e1196b5995dc99b570f69397b2fd204fa621",
+      "games": 10582,
+      "counts": {
+        "cluster": 10083,
+        "family": 153,
+        "accepted": 263,
+        "short": 83
+      }
+    },
+    "twic1551g.zip": {
+      "sha256": "6246027d720698a3aa2b8056dd2a48f122859e816a8f1baac02f68704f683c1f",
+      "games": 10595,
+      "counts": {
+        "cluster": 10091,
+        "short": 103,
+        "family": 160,
+        "accepted": 241
+      }
+    },
+    "twic1550g.zip": {
+      "sha256": "e8c826057e9ee2cdfd5a8e9a43506677e9bb16e32374eca6f77b91b4e46c5cf9",
+      "games": 12486,
+      "counts": {
+        "cluster": 11956,
+        "family": 154,
+        "accepted": 260,
+        "short": 116
+      }
+    },
+    "twic1549g.zip": {
+      "sha256": "601325fb7a82bda29b0dd436885dfa4e0de4416ca26de4bddfaa3c88fb0e66f5",
+      "games": 11277,
+      "counts": {
+        "cluster": 10720,
+        "family": 153,
+        "bad": 42,
+        "accepted": 261,
+        "short": 101
+      }
+    },
+    "twic1548g.zip": {
+      "sha256": "e7da4aa766f582ae5cfab3102a4ace3ac01f3501e1b6f17cdeb0e444bb9dc919",
+      "games": 8849,
+      "counts": {
+        "cluster": 8392,
+        "accepted": 219,
+        "family": 138,
+        "short": 100
+      }
+    },
+    "twic1547g.zip": {
+      "sha256": "7acf2cb5edf51a97e986d36d467228bea5640d0b3fa52091b3c19d1d8333f69d",
+      "games": 9039,
+      "counts": {
+        "cluster": 8536,
+        "short": 100,
+        "family": 133,
+        "accepted": 270
+      }
+    },
+    "twic1546g.zip": {
+      "sha256": "9e16beac4e1be5864f9dce3644340206f31543df5aef9415970d8c4e00aae124",
+      "games": 9700,
+      "counts": {
+        "cluster": 9205,
+        "short": 96,
+        "family": 127,
+        "accepted": 272
+      }
+    },
+    "twic1545g.zip": {
+      "sha256": "5f4c00fa0c280d1a9efdf29704945f1c1dba26abd22a1db1d995c66d66c5888e",
+      "games": 9236,
+      "counts": {
+        "cluster": 8754,
+        "family": 139,
+        "accepted": 270,
+        "short": 73
+      }
+    },
+    "twic1544g.zip": {
+      "sha256": "95a06647f129dff319ecc2f31acbb120e894655661d7fc38e35d88fa692a667f",
+      "games": 7407,
+      "counts": {
+        "cluster": 6992,
+        "accepted": 218,
+        "short": 99,
+        "family": 98
+      }
+    },
+    "twic1543g.zip": {
+      "sha256": "2811225ee3049e757e4474e831c2a7ac99f9bdc149720634333daf73fd4ac616",
+      "games": 12685,
+      "counts": {
+        "cluster": 12102,
+        "family": 199,
+        "short": 85,
+        "accepted": 299
+      }
+    },
+    "twic1542g.zip": {
+      "sha256": "d15a139c51954d2efb5afc43d0d2b19c10e25795cc7ce1a1567b78af9e23edcc",
+      "games": 7493,
+      "counts": {
+        "cluster": 7077,
+        "accepted": 213,
+        "family": 128,
+        "short": 75
+      }
+    },
+    "twic1541g.zip": {
+      "sha256": "821d2d3c1c01dd7f3bcb650e279a7f5054dc0dfcf9ce8da4c1c6226cde78534a",
+      "games": 8033,
+      "counts": {
+        "cluster": 7605,
+        "short": 76,
+        "accepted": 217,
+        "family": 135
+      }
+    },
+    "twic1540g.zip": {
+      "sha256": "2a67482998a150640f924a885d3b6c4f3c63b1ac04468f23ed24804c47509068",
+      "games": 8334,
+      "counts": {
+        "cluster": 7923,
+        "accepted": 208,
+        "family": 134,
+        "short": 69
+      }
+    },
+    "twic1539g.zip": {
+      "sha256": "5c14095e94b95ca98d3364b6bab63069c41b3dc2316a1112fd6bb30068347fc8",
+      "games": 7731,
+      "counts": {
+        "cluster": 7416,
+        "family": 104,
+        "accepted": 155,
+        "short": 56
+      }
+    },
+    "twic1538g.zip": {
+      "sha256": "ad43ea8b41044c4d1cefb70566c9a807441dd26104c81a52f4cef1b1dfbd9336",
+      "games": 8055,
+      "counts": {
+        "cluster": 7616,
+        "accepted": 232,
+        "family": 136,
+        "short": 71
+      }
+    }
+  },
+  "splits": {
+    "fit": {
+      "games": 7168,
+      "turns": 21348,
+      "clusters": 5019,
+      "sha256": "c988d5bf5d79be753b445f9a320b12135d9d1023c55e774c0176ae52c557e1b5"
+    },
+    "valid": {
+      "games": 512,
+      "turns": 1517,
+      "clusters": 357,
+      "sha256": "0f73e8385183469c9a850d8b609572ba265c03d0a181a91bfd36482510fcff2f"
+    },
+    "measure": {
+      "games": 512,
+      "turns": 1524,
+      "clusters": 363,
+      "sha256": "c00a0c76be10340d387961aa7398b6022260295c28753e3d8f554124d275e5f9"
+    }
+  }
+}
