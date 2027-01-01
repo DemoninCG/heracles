@@ -7,12 +7,15 @@ import os
 import struct
 import subprocess
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(__file__))
 from mac_driver import HeraclesMacWorker, MB_CMD_SEARCH, MB_ST_READY
 
 DISK = os.path.abspath(os.path.join(os.path.dirname(__file__), "../build/heracles_boot_800k.dsk"))
 ELF  = os.path.abspath(os.path.join(os.path.dirname(__file__), "../build/cmake/Heracles.code.bin.gdb"))
+RUNTIME = os.environ.get("CONTAINER_ENGINE") or ("docker" if os.name == "nt" else "podman")
+MOUNT = f"{os.path.dirname(ELF)}:/b:ro" + ("" if os.name == "nt" else ",Z")
 
 FENS = [
     "r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P4/2PBPN2/PP1N1PPP/R1BQ1RK1 w - - 0 8",
@@ -23,7 +26,7 @@ FENS = [
 
 def load_symbols():
     out = subprocess.check_output(
-        ["podman", "run", "--rm", "-v", f"{os.path.dirname(ELF)}:/b:ro,Z",
+        [RUNTIME, "run", "--rm", "-v", MOUNT,
          "ghcr.io/autc04/retro68", "m68k-apple-macos-nm", "-n", "/b/Heracles.code.bin.gdb"],
         text=True,
     )
@@ -38,7 +41,7 @@ def load_symbols():
 
 def get_func_bytes(func_name):
     out = subprocess.check_output(
-        ["podman", "run", "--rm", "-v", f"{os.path.dirname(ELF)}:/b:ro,Z",
+        [RUNTIME, "run", "--rm", "-v", MOUNT,
          "ghcr.io/autc04/retro68", "bash", "-c",
          f"m68k-apple-macos-objdump -d /b/Heracles.code.bin.gdb | awk '/<{func_name}>:/,/^$/' | head -n 6"],
         text=True,
@@ -77,11 +80,13 @@ def main():
         w._poke_bytes(w.mb_addr + 0x14, args)
         w._poke_bytes(w.mb_addr + 0x10, struct.pack(">I", MB_ST_READY))
         w._poke_bytes(w.mb_addr + 0x0C, struct.pack(">I", MB_CMD_SEARCH))
-        pf = f"/tmp/heracles_prof_{idx}.txt"
-        resp = w._cmd(f"PROFWAIT {w.mb_addr + 0x0C:X} 00000000 1200 {pf}")
-        assert resp.startswith("@@ OK"), resp
-        with open(pf) as f:
-            for ln in f:
+        with tempfile.TemporaryDirectory() as tmp:
+            pf = os.path.join(tmp, f"heracles_prof_{idx}.txt")
+            resp = w._cmd(f"PROFWAIT {w.mb_addr + 0x0C:X} 00000000 1200 {pf}")
+            assert resp.startswith("@@ OK"), resp
+            with open(pf) as f:
+                lines = f.readlines()
+            for ln in lines:
                 pc = int(ln.strip(), 16)
                 rel = pc - base
                 if 0 <= rel < 0x30000:

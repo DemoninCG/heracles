@@ -1,4 +1,4 @@
-#!/home/corban/chessmaster/.venv/bin/python3
+#!/usr/bin/env python3
 """Dedicated Chess Computer Anchor Harness for Heracles 1.0 (Macintosh Plus, 68000).
 
 Reuses the exact `chessmaster/eval/scripts/anchor_rr_chess` tournament framework
@@ -32,7 +32,7 @@ import chess
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CM_ROOT = "/home/corban/chessmaster"
+CM_ROOT = os.environ.get("CHESSMASTER_ROOT", "/home/corban/chessmaster")
 CM_RR_SCRIPTS = os.path.join(CM_ROOT, "eval", "scripts", "anchor_rr_chess")
 CM_POOL_ROOT = os.path.join(CM_ROOT, "eval", "runs", "anchor_rr_chess")
 DEFAULT_OUT = os.path.join(HERE, "rr_runs")

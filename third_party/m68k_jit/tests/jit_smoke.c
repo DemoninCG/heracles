@@ -1,5 +1,4 @@
-/* jit_smoke.c: hand-assembled programs through the real code generator: a quick check that translation, chaining and the exits work at all.
- * Build: make -C tools/m68k_jit/tests build/jit_smoke (it links m68k_emit_real.c while that file is the work in progress). */
+/* Hand-assembled programs through the real code generator. Run with make check. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -17,7 +16,8 @@ static void wr_cb(uint32_t a, uint32_t v, int sz) { for (int i = 0; i < sz; i++)
 static void wr8(void *c, uint32_t a, uint32_t v) { (void)c; wr_cb(a, v, 1); }
 static void wr16(void *c, uint32_t a, uint32_t v) { (void)c; wr_cb(a, v, 2); }
 static void wr32(void *c, uint32_t a, uint32_t v) { (void)c; wr_cb(a, v, 4); }
-static int fb(void *c, m68k_jit_state_t *st) { (void)c; fprintf(stderr, "fallback at pc=%08x\n", st->pc); return 1; }
+static uint32_t fallback_pc;
+static int fb(void *c, m68k_jit_state_t *st) { if (c == ram) fallback_pc = st->pc; return 1; }
 
 static int fails;
 #define CHECK(cond, ...) do { if (!(cond)) { fails++; printf("FAIL line %d: ", __LINE__); printf(__VA_ARGS__); printf("\n"); } } while (0)
@@ -56,6 +56,24 @@ int main(void)
     CHECK((st.d[2] & 0xffff) == 0xffff, "d2=%08x", st.d[2]);
     CHECK(ram[0x2003] == 12 && ram[0x2000] == 0, "mem %02x%02x%02x%02x", ram[0x2000], ram[0x2001], ram[0x2002], ram[0x2003]);
     CHECK(st.icount <= 0 || r == M68K_JIT_TAIL, "icount=%d", st.icount);
+
+    /* Cross each host ABI boundary: cold memory outside the direct window,
+     * register-count shift helper, store to a code page and fallback to C. */
+    m68k_jit_flush(j, &st);
+    st.host_ctx = ram;
+    st.win[0].size = 0x2000;
+    st.pc = 0x1100; st.icount = 5000;
+    st.a[0] = 0x3000; st.a[1] = 0x1200;
+    st.d[0] = 0x12345678; st.d[2] = 3;
+    put16(0x1100, 0x2080);                        /* move.l d0,(a0) */
+    put16(0x1102, 0x2210);                        /* move.l (a0),d1 */
+    put16(0x1104, 0xe5a9);                        /* lsl.l d2,d1 */
+    put16(0x1106, 0x2281);                        /* move.l d1,(a1) */
+    put16(0x1108, 0x4afc);                        /* illegal -> fallback */
+    r = m68k_jit_run(j, &st);
+    CHECK(r == M68K_JIT_STOP && fallback_pc == 0x1108, "fallback %d at %08x", r, fallback_pc);
+    CHECK(rd32(NULL, 0x3000) == 0x12345678, "cold write %08x", rd32(NULL, 0x3000));
+    CHECK(rd32(NULL, 0x1200) == 0x91a2b3c0, "shift/store %08x", rd32(NULL, 0x1200));
     m68k_jit_print_stats(j, &st, stdout);
     m68k_jit_destroy(j);
     printf("jit_smoke: %s\n", fails ? "FAIL" : "PASS");

@@ -2,13 +2,26 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#else
 #include <time.h>
+#endif
 
 static double wall_now(void)
 {
+#ifdef _WIN32
+    static LARGE_INTEGER freq;
+    LARGE_INTEGER now;
+    if (!freq.QuadPart) QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&now);
+    return (double)now.QuadPart / freq.QuadPart;
+#else
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
     return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9;
+#endif
 }
 
 static uint32_t fb_crc32(const uint8_t *p, size_t n)
@@ -159,9 +172,10 @@ static void run_ctl(macplus_t *m)
             fflush(stdout);
         } else if (strcmp(cmd, "PROFWAIT") == 0) {
             unsigned addr = 0, target = 0, max_t = 0;
-            char outp[384];
-            if (sscanf(line, "%*s %x %x %u %383s", &addr, &target, &max_t, outp) == 4) {
+            char outp[sizeof line];
+            if (sscanf(line, "%*s %x %x %u %[^\r\n]", &addr, &target, &max_t, outp) == 4) {
                 FILE *pf = fopen(outp, "w");
+                if (!pf) { printf("@@ ERR\n"); fflush(stdout); continue; }
                 unsigned ran = 0;
                 uint32_t cur = 0;
                 for (;;) {
@@ -173,11 +187,11 @@ static void run_ctl(macplus_t *m)
                     /* Sample 8 times per tick (~16k cycles apart) */
                     for (int s = 0; s < 8; s++) {
                         macplus_run_cycles(m, 16320);
-                        if (pf) fprintf(pf, "%08X\n", macplus_pc(m));
+                        fprintf(pf, "%08X\n", macplus_pc(m));
                     }
                     ran++;
                 }
-                if (pf) fclose(pf);
+                fclose(pf);
                 if (cur == target) printf("@@ OK %u %08X\n", ran, cur);
                 else printf("@@ TIMEOUT %u %08X\n", ran, cur);
             } else {
@@ -185,8 +199,8 @@ static void run_ctl(macplus_t *m)
             }
             fflush(stdout);
         } else if (strcmp(cmd, "SNAP") == 0) {
-            char path[384];
-            if (sscanf(line, "%*s %383s", path) == 1 && macplus_save_pbm(m, path) == 0) {
+            char path[sizeof line];
+            if (sscanf(line, "%*s %[^\r\n]", path) == 1 && macplus_save_pbm(m, path) == 0) {
                 printf("@@ OK %08X\n", fb_crc32(macplus_framebuffer(m), MACPLUS_SCREEN_BYTES));
             } else {
                 printf("@@ ERR\n");

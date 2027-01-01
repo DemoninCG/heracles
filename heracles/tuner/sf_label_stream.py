@@ -1,7 +1,9 @@
 """Streaming Stockfish labeller: cat|FEN4 lines -> 'FEN4 | white_cp | -1' + sidecar 'cat white_cp w d l' (WDL per mille, White POV).
 Usage: sf_label_stream.py <in> <out.epd> <out.side> <depth|nN> <workers> [append]"""
-import sys, subprocess, threading, queue, time
-SF = "/home/corban/heracles_review_work/stockfish_dl/stockfish/stockfish-linux-x86-64-universal"
+import os, sys, subprocess, threading, queue, time, shutil
+SF = os.environ.get("STOCKFISH", "/home/corban/heracles_review_work/stockfish_dl/stockfish/stockfish-linux-x86-64-universal")
+if not shutil.which(SF):
+    raise SystemExit("Set STOCKFISH to the Stockfish executable.")
 inp, out_epd, out_side, LIM, NW = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5])
 GO = f"go nodes {LIM[1:]}" if LIM.startswith("n") else f"go depth {LIM}"
 MODE = "a" if (len(sys.argv) > 6 and sys.argv[6] == "append") else "w"

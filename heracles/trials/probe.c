@@ -50,7 +50,11 @@ int main(int argc, char **argv)
     char line[4096], move[8];
     if (argc < 2) return 2;
     board_init_tables();
+#ifdef PROBE_1MB
+    if (!tt_init(1048576)) return 2;
+#else
     if (!tt_init(2097152)) return 2;
+#endif
     lim.info_fn = info;
     while (fgets(line, sizeof line, stdin)) {
         if (line[0] == '+') {

@@ -1,4 +1,4 @@
-#!/home/corban/chessmaster/.venv/bin/python3
+#!/usr/bin/env python3
 """Collect <=5-man endgame positions from Heracles host self-play, labelled by Syzygy WDL.
 
 Usage:
@@ -15,9 +15,11 @@ import time
 import chess
 import chess.syzygy
 
-TB_PATH = "/home/corban/syzygy/3-4-5-wdl"
+TB_PATH = os.environ.get("SYZYGY_PATH", "/home/corban/syzygy/3-4-5-wdl")
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENGINE = os.path.abspath(os.path.join(HERE, "../../engine/heracles_uci"))
+if os.name == "nt":
+    ENGINE += ".exe"
 OPENINGS = os.path.abspath(os.path.join(HERE, "../../match/openings_6ply.fen"))
 
 

@@ -1,4 +1,4 @@
-#!/home/corban/chessmaster/.venv/bin/python3
+#!/usr/bin/env python3
 """Build a balanced 6-ply opening book (FENs) for SPRT self-play."""
 
 import csv
@@ -8,7 +8,7 @@ import random
 import chess
 import chess.pgn
 
-TSV_PATH = "/home/corban/chessmaster/eval/data/lichess_openings.tsv"
+TSV_PATH = os.environ.get("LICHESS_OPENINGS", "/home/corban/chessmaster/eval/data/lichess_openings.tsv")
 OUT_PATH = os.path.join(os.path.dirname(__file__), "openings_6ply.fen")
 
 def main():

@@ -8,7 +8,7 @@ import subprocess
 import sys
 import time
 
-PATRICIA = "/home/corban/chessmaster/eval/engines/patricia/patricia"
+PATRICIA = os.environ.get("PATRICIA", "/home/corban/chessmaster/eval/engines/patricia/patricia")
 IN_EPD   = "heracles/tuner/data/quiet-labeled.v7.epd"
 OUT_EPD  = "heracles/tuner/data/patricia_500k.epd"
 N_POS    = int(sys.argv[1]) if len(sys.argv) > 1 else 500000

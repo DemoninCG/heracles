@@ -1,4 +1,4 @@
-#!/home/corban/chessmaster/.venv/bin/python3
+#!/usr/bin/env python3
 """Build a deep, connected 96 KB (~12,000-entry) Patricia-5.1-verified GM Opening Book for Heracles 2.0.
 
 Strategy:
@@ -27,9 +27,11 @@ import time
 import chess
 import chess.pgn
 
-TSV_PATH   = "/home/corban/chessmaster/eval/data/lichess_openings.tsv"
-PATRICIA   = "/home/corban/chessmaster/eval/engines/patricia/patricia"
+TSV_PATH   = os.environ.get("LICHESS_OPENINGS", "/home/corban/chessmaster/eval/data/lichess_openings.tsv")
+PATRICIA   = os.environ.get("PATRICIA", "/home/corban/chessmaster/eval/engines/patricia/patricia")
 UCI_BIN    = os.path.abspath(os.path.join(os.path.dirname(__file__), "../engine/heracles_uci"))
+if os.name == "nt":
+    UCI_BIN += ".exe"
 OUT_H      = os.path.abspath(os.path.join(os.path.dirname(__file__), "../engine/book_data.h"))
 CACHE_JSON = os.path.abspath(os.path.join(os.path.dirname(__file__), "data/book_verified_d13.json"))
 

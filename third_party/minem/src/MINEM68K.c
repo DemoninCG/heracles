@@ -924,7 +924,8 @@ LOCALFUNC long CM_div_model(ui5r dividend, ui5r divisor, int is_signed)
 	int i, nsub = 0, sub_msb = 0, sub_nomsb = 0, nosub_nomsb = 0;
 	double c;
 	if (is_signed) {
-		long sd = (long)(si5r)dividend, sv = (long)(si5r)(ui5r_FromSWord(divisor));
+		/* On Win64 long is 32 bits. Widen before negating INT32_MIN. */
+		long long sd = (si5r)dividend, sv = (si5r)(ui5r_FromSWord(divisor));
 		dividend = (ui5r)(sd < 0 ? -sd : sd);
 		divisor = (ui5r)(sv < 0 ? -sv : sv);
 	}

@@ -24,6 +24,8 @@ The latest release, **[Heracles 3.6](heracles/releases/README.md)**, scores **87
 Mac Plus, 40 moves in 2 hours, for play with pondering; only 3.6 can ponder (off by default), and without it the figures are about 35 to 45 points lower. ± is one standard deviation. FIDE ratings have drifted since 1986, the year of the Mac Plus and Chessmaster 2000, so the same strength has a lower number today. No version has played FIDE-rated people; the figures are converted from games against machines and from move quality. Until 30 December 2026 this table used an older scale (3.3 at 2,457, 3.6 at 2,597); [why it changed](heracles/rating/README.md#why-the-old-method-was-replaced).
 
 * **Ready-to-boot disk images & source archives:** [`heracles/releases/`](heracles/releases/README.md) (`Heracles-3.6.dsk`, `Heracles-3.6.dc42`, `Heracles-3.6-source.tar.gz`, Linux `uci`)
+* **New architecture research:** [Chess from first principles on the Macintosh Plus](research/README.md) · [Play against Heracles 3.6 Simple](research/simple/README.md)
+* **Windows builds and experiments:** [PowerShell setup, tests, self-play and Retro68](docs/WINDOWS.md)
 * **Engine details, Mac Plus transfer & build instructions:** [`heracles/README.md`](heracles/README.md)
 * **Macintosh Plus & Macintosh II emulator verification:** [`research_notes/mac_compatibility/README.md`](research_notes/mac_compatibility/README.md)
 
@@ -64,6 +66,10 @@ Rather than optimizing an existing GUI/interpreter emulator like Mini vMac (whic
 *(With `--fast --clock-scale 0.95`, Max Plus calibrates within **1.4%** of real-hardware MAME `macplus` think times (`0.986×` ratio) and achieves **18/20 (90%)** full-line Chessmaster 2000 move agreement vs MAME: higher than Mini vMac's 13/20: while running ~450× faster than MAME.)*
 
 ## Quick Start
+
+From the repository root, `make -j4 host` builds Max Plus, the Heracles 3.6 UCI engine and the 1 MiB replay probe. `make -j4 check` also runs the host tests with Python 3, including the interpreter/JIT comparison on a synthetic ROM and all 11,972 recorded C searches. These checks work on x86-64 Linux and [native Windows with MinGW-w64](docs/WINDOWS.md).
+
+The optional Chessmaster benchmarks below require a 128 KiB Macintosh Plus ROM (`MAXPLUS_ROM`) and a Chessmaster 2000 System 6 disk (`CM2000_DISK`). You can also put the files in the repository root as `vMac.ROM` and `game.dc42`.
 
 ```bash
 make -j4

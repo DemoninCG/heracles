@@ -1,4 +1,4 @@
-#!/home/corban/chessmaster/.venv/bin/python3
+#!/usr/bin/env python3
 """Measure REAL 68000 Heracles 1.0 (on Max Plus) against calibrated Lichess Rapid anchors."""
 
 import argparse
@@ -15,7 +15,7 @@ import chess
 sys.path.insert(0, os.path.dirname(__file__))
 from mac_driver import HeraclesMacWorker
 
-EVAL_ROOT = "/home/corban/chessmaster/eval"
+EVAL_ROOT = os.path.join(os.environ.get("CHESSMASTER_ROOT", "/home/corban/chessmaster"), "eval")
 LC0_DIR = f"{EVAL_ROOT}/engines/lc0"
 OPENINGS_CM = f"{EVAL_ROOT}/openings.json"
 OPENINGS_6PLY = os.path.join(os.path.dirname(__file__), "openings_6ply.fen")

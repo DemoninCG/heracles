@@ -1,4 +1,4 @@
-#!/home/corban/chessmaster/.venv/bin/python3
+#!/usr/bin/env python3
 """Measure Heracles's move quality against Stockfish (and optionally Patricia)
 as an oracle, conditioned on position type.
 
@@ -46,9 +46,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_EPD = "/home/corban/heracles_review_work/dataset/heracles_targeted_d6.epd"
 DEFAULT_CAT = "/home/corban/heracles_review_work/dataset/heracles_targeted_d6.cat"
 DEFAULT_OPENINGS = os.path.join(HERE, "openings_6ply.fen")
-DEFAULT_SF = "/home/corban/engines/stockfish/stockfish/stockfish-linux-x86-64-universal"
-DEFAULT_PAT = "/home/corban/chessmaster/eval/engines/patricia/patricia"
-DEFAULT_ENGINE = "/tmp/opencode/heracles-v32/heracles/engine/heracles_uci"
+DEFAULT_SF = os.environ.get("STOCKFISH", "/home/corban/engines/stockfish/stockfish/stockfish-linux-x86-64-universal")
+DEFAULT_PAT = os.environ.get("PATRICIA", "/home/corban/chessmaster/eval/engines/patricia/patricia")
+DEFAULT_ENGINE = os.path.join(HERE, "../engine/heracles_uci.exe" if os.name == "nt" else "../engine/heracles_uci")
 
 CATEGORIES = [
     "mg_normal", "king_center", "opp_castle", "imbalance", "adv_passer",
@@ -746,11 +746,10 @@ def fmt1(x):
 def make_markdown(metadata, overall, category_rows, tag_rows, move_style,
                   oracle_agreement):
     L = []
-    L.append("# Heracles 3.2 — Oracle Move-Loss Analysis")
+    L.append(f"# {metadata['engine_name']} — Oracle Move-Loss Analysis")
     L.append("")
     L.append(f"- Engine: **{metadata.get('engine_name', 'unknown')}** (`{metadata['engine']}`)")
-    L.append(f"- Heracles budget: **{metadata['nodes']:,} nodes/move** "
-             f"(≈ 40/2 Mac Plus average: ~580 NPS × ~173 s/move ≈ 100k nodes)")
+    L.append(f"- Heracles budget: **{metadata['nodes']:,} nodes/move**")
     L.append(f"- Oracles: **{metadata.get('sf_name', 'Stockfish')}** "
              f"(depth {metadata['depth']}, MultiPV=2 root + WDL), "
              f"**{metadata.get('pat_name', 'Patricia')}** (depth {metadata['depth']})")
@@ -820,6 +819,8 @@ def make_markdown(metadata, overall, category_rows, tag_rows, move_style,
 
 
 def main():
+    if os.name == "nt":
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--engine", default=DEFAULT_ENGINE)
     ap.add_argument("--sf", default=DEFAULT_SF)
@@ -834,7 +835,7 @@ def main():
     ap.add_argument("--depth", type=int, default=16)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--seed", type=int, default=20261216)
-    ap.add_argument("--out-dir", default=os.path.join(HERE, "style_v32_analysis"))
+    ap.add_argument("--out-dir", default=os.path.join(HERE, "../build/style_analysis"))
     ap.add_argument("--chunk", type=int, default=20)
     args = ap.parse_args()
 
@@ -884,7 +885,7 @@ def main():
     results = []
     partial_path = os.path.join(args.out_dir, "results.jsonl")
     partial_f = open(partial_path, "w")
-    ctx = mp.get_context("fork")
+    ctx = mp.get_context("spawn" if os.name == "nt" else "fork")
     with ctx.Pool(processes=args.workers, initializer=_init_worker,
                   initargs=(args.engine, args.sf, args.patricia, args.depth,
                             args.nodes, not args.no_patricia)) as pool:
@@ -908,6 +909,9 @@ def main():
         json.dump(results, f, indent=1)
 
     valid = [r for r in results if "sf" in r]
+    if not valid:
+        detail = next((r["error"] for r in results if "error" in r), "no positions sampled")
+        raise SystemExit(f"No valid oracle results: {detail}")
     overall = summarize_group(valid)
 
     category_rows = []
@@ -970,7 +974,7 @@ def main():
 
     md = make_markdown(metadata, overall, category_rows, tag_rows,
                        move_style, oracle_agreement)
-    with open(os.path.join(args.out_dir, "report.md"), "w") as f:
+    with open(os.path.join(args.out_dir, "report.md"), "w", encoding="utf-8") as f:
         f.write(md)
     print("\n" + md)
     print(f"Done in {time.time()-t0:.1f}s; wrote {args.out_dir}", flush=True)

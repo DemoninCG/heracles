@@ -1,4 +1,4 @@
-#!/home/corban/chessmaster/.venv/bin/python3
+#!/usr/bin/env python3
 """Supplementary forcing/tactical position evaluation for Heracles 3.2.
 
 The main `style_oracle.py` sample comes from the targeted quiet-position
@@ -105,12 +105,12 @@ def main():
     ap.add_argument("--depth", type=int, default=16)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--seed", type=int, default=20261216)
-    ap.add_argument("--out-dir", default=os.path.join(HERE, "style_v32_supplement"))
+    ap.add_argument("--out-dir", default=os.path.join(HERE, "../build/style_supplement"))
     ap.add_argument("--game-glob", action="append", default=None)
     args = ap.parse_args()
     globs = args.game_glob or [
         os.path.join(HERE, "rr_runs_v31/games/*.json"),
-        "/tmp/opencode/heracles-v32/heracles/match/rr_runs_v32/games/*.json",
+        os.path.join(HERE, "rr_runs_v32/games/*.json"),
     ]
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -146,7 +146,7 @@ def main():
     }
     chunks = [positions[i:i + 15] for i in range(0, len(positions), 15)]
     results = []
-    ctx = mp.get_context("fork")
+    ctx = mp.get_context("spawn" if os.name == "nt" else "fork")
     with ctx.Pool(processes=args.workers, initializer=SO._init_worker,
                   initargs=(args.engine, args.sf, args.patricia, args.depth,
                             args.nodes, not args.no_patricia)) as pool:

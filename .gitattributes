@@ -1,0 +1,6 @@
+*.sh text eol=lf
+*.dsk binary
+*.dc42 binary
+*.elf binary
+*.gz binary
+*.bundle binary

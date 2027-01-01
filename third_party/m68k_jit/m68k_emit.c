@@ -1,6 +1,6 @@
 /* m68k_emit.c: the x86-64 code generator, code cache, block dispatch and run loop of the shared 68k JIT (see m68k_jit.h and README.md).
  *
- * Host register map inside translated code (SysV; the enter stub saves rbx rbp r12-r15):
+ * Host register map inside translated code (enter saves rbx rbp r12-r15, plus rsi rdi on Win64):
  *   rbx  m68k_jit_state_t *st            r15d  icount (cycles left; the TRUE icount at any point is r15d - E.pend, E.pend a translation-time constant)
  *   r14  win[0].ptr   r13  win[1].ptr    r12   page table of block entries (jtab)
  *   rax  value / read result   rcx rdx  probe temps and call arguments   rsi  EA address 1   rdi  EA address 2
@@ -14,12 +14,26 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#else
 #include <sys/mman.h>
 #include <signal.h>
 #include <sys/time.h>
 #include <ucontext.h>
+#endif
 #include "m68k_jit.h"
 #include "x64_emit.h"
+
+/* C boundaries only. Internal block and cold routine conventions are shared.
+ * At entry and in nested cold routines align RSP to 16 before C calls,
+ * reserving Win64's four home slots even when passing fewer arguments. */
+#ifdef _WIN32
+enum { ARG1 = RCX, ARG2 = RDX, ARG3 = R8, CALL_FRAME = 8 + 32 };
+#else
+enum { ARG1 = RDI, ARG2 = RSI, ARG3 = RDX, CALL_FRAME = 8 };
+#endif
 
 /* ---- state offsets ---- */
 #define OFF_REG(i)   ((int32_t)(4 * (i)))
@@ -94,6 +108,7 @@ static int jit_smc_overlap(const m68k_jit_t *j, uint32_t addr, uint32_t sz)
 
 /* ---- JIT_PROF=1: a SIGPROF sampler over the host rip: where does the time go (translated blocks / cold code / stubs / the host) ---- */
 static m68k_jit_t *g_prof_j;
+#ifndef _WIN32
 static uintptr_t *g_prof_rip; static volatile unsigned g_prof_n;
 #define PROF_MAX (1u << 21)
 static void prof_handler(int sig, siginfo_t *si, void *uc_)
@@ -160,6 +175,7 @@ static void prof_start(m68k_jit_t *j)
     setitimer(ITIMER_PROF, &it, NULL);
     atexit(prof_dump);
 }
+#endif
 
 enum { ST_BLOCKS, ST_INSNS, ST_FALLBACKS, ST_FLUSHES, ST_TAILS, ST_ENTRIES, ST_STOPS, ST_PATCHES, ST_SMC, ST_ODD };
 static const char *const stat_names[] = { "blocks", "insns_translated", "fallback_insns_translated", "flushes", "tail_exits", "c_entries", "stops", "patches", "smc_flushes", "odd_pc" };
@@ -1496,9 +1512,13 @@ static void emit_shift(E_t *E, const m68k_ir_insn_t *in, uint32_t *extra_cyc)
             x_alu_rr(a, X_SUB, 4, R15, R9);
         }
     } else x_mov_ri(a, 4, RCX, (uint32_t)in->src.disp);
-    x_mov_rr(a, 8, RDI, RBX);
-    x_mov_ri(a, 4, RSI, desc);
+#ifdef _WIN32
+    x_mov_rr(a, 4, R9, RCX);       /* value already in R8; move count before replacing RCX */
+#else
     x_mov_rr(a, 4, RDX, R8);
+#endif
+    x_mov_rr(a, 8, ARG1, RBX);
+    x_mov_ri(a, 4, ARG2, desc);
     x_mov_ri(a, 8, RAX, (uint64_t)(uintptr_t)jit_shift_helper);
     x_call_r(a, RAX);
     if (d.kind == OP_MEM || d.kind == OP_FAST_RAM) x_mov_rm(a, 8, RDI, XM(RBX, OFF_SCR(8)));
@@ -2135,8 +2155,8 @@ static void emit_fallback(E_t *E, const m68k_ir_insn_t *in)
     }
     x_mov_mr(a, 4, XM(RBX, OFF_ICOUNT), RAX);
     x_mov_mr(a, 4, AREG(7), RBP);
-    x_mov_rm(a, 8, RDI, XM(RBX, OFF_CTX));
-    x_mov_rr(a, 8, RSI, RBX);
+    x_mov_rm(a, 8, ARG1, XM(RBX, OFF_CTX));
+    x_mov_rr(a, 8, ARG2, RBX);
     x_call_m(a, XM(RBX, OFF_FALLBACK));
     x_mov_rm(a, 4, RBP, AREG(7));
     x_mov_rm(a, 4, R15, XM(RBX, OFF_ICOUNT));
@@ -3479,19 +3499,25 @@ static void emit_stubs(m68k_jit_t *j, m68k_jit_state_t *unused)
     /* enter(st, target): save, load the pinned registers, jump */
     j->enter = a->p;
     x_push_r(a, RBX); x_push_r(a, RBP); x_push_r(a, R12); x_push_r(a, R13); x_push_r(a, R14); x_push_r(a, R15);
-    x_alu_ri(a, X_SUB, 8, RSP, 8);
-    x_mov_rr(a, 8, RBX, RDI);
+#ifdef _WIN32
+    x_push_r(a, RSI); x_push_r(a, RDI);
+#endif
+    x_alu_ri(a, X_SUB, 8, RSP, CALL_FRAME);
+    x_mov_rr(a, 8, RBX, ARG1);
     x_mov_rm(a, 4, RBP, AREG(7));
     x_mov_rm(a, 4, R15, XM(RBX, OFF_ICOUNT));
     x_mov_rm(a, 8, R14, XM(RBX, OFF_WINPTR(0)));
     x_mov_ri(a, 8, R12, (uint64_t)(uintptr_t)j->buf);
-    x_jmp_r(a, RSI);
+    x_jmp_r(a, ARG2);
     /* exit_common: eax = reason */
     j->exit_common = a->p;
     x_label_bind(a, &Lexit_c);
     x_mov_mr(a, 4, AREG(7), RBP);
     x_mov_mr(a, 4, XM(RBX, OFF_ICOUNT), R15);
-    x_alu_ri(a, X_ADD, 8, RSP, 8);
+    x_alu_ri(a, X_ADD, 8, RSP, CALL_FRAME);
+#ifdef _WIN32
+    x_pop_r(a, RDI); x_pop_r(a, RSI);
+#endif
     x_pop_r(a, R15); x_pop_r(a, R14); x_pop_r(a, R13); x_pop_r(a, R12); x_pop_r(a, RBP); x_pop_r(a, RBX);
     x_ret(a);
     /* dispatch: eax = guest pc (masked); jump to its block or leave for C (used by fallback & 32-bit mode) */
@@ -3531,15 +3557,19 @@ static void emit_stubs(m68k_jit_t *j, m68k_jit_state_t *unused)
                 x_label_bind(a, &Lq);
             }
             x_mov_mr(a, 4, XM(RBX, OFF_ICOUNT), RAX);
-            x_alu_ri(a, X_SUB, 8, RSP, 8);
-            x_mov_rm(a, 8, RDI, XM(RBX, OFF_CTX));
-            x_mov_rr(a, 4, RSI, RCX);
+            x_alu_ri(a, X_SUB, 8, RSP, CALL_FRAME);
+            /* Win64: consume EDX (value) before ECX (address) before loading ctx. */
             if (wr) {
                 if (smc) x_mov_mr(a, 8, XM(RBX, OFF_SCR(7)), RCX);
-                if (k == 0) x_movzx_rr(a, 4, 1, RDX, RDX); else if (k == 1) x_movzx_rr(a, 4, 2, RDX, RDX);
-                x_call_m(a, XM(RBX, OFF_WR(k)));
-            } else x_call_m(a, XM(RBX, OFF_RD(k)));
-            x_alu_ri(a, X_ADD, 8, RSP, 8);
+                if (k < 2) x_movzx_rr(a, 4, 1 << k, ARG3, RDX);
+#ifdef _WIN32
+                else x_mov_rr(a, 4, ARG3, RDX);
+#endif
+            }
+            x_mov_rr(a, 4, ARG2, RCX);
+            x_mov_rm(a, 8, ARG1, XM(RBX, OFF_CTX));
+            x_call_m(a, XM(RBX, wr ? OFF_WR(k) : OFF_RD(k)));
+            x_alu_ri(a, X_ADD, 8, RSP, CALL_FRAME);
             if (!wr) { if (k == 0) x_movzx_rr(a, 4, 1, RAX, RAX); else if (k == 1) x_movzx_rr(a, 4, 2, RAX, RAX); }
             x_mov_rm(a, 8, R11, XM(RBX, OFF_SCR(5)));
             x_mov_rm(a, 4, RCX, XM(RBX, OFF_ICOUNT));          /* the callback may have changed it (a device write aborting the slice sets 0) */
@@ -3554,13 +3584,13 @@ static void emit_stubs(m68k_jit_t *j, m68k_jit_state_t *unused)
             x_mov_rr(a, 4, R15, RCX);
             if (smc) {                                          /* exact 2-byte word SMC check */
                 x64_label Lp; x_label_init(&Lp);
-                x_alu_ri(a, X_SUB, 8, RSP, 8);
-                x_mov_ri(a, 8, RDI, (uint64_t)(uintptr_t)j);
-                x_mov_rm(a, 4, RSI, XM(RBX, OFF_SCR(7)));
-                x_mov_ri(a, 4, RDX, (uint32_t)(1u << k));
+                x_alu_ri(a, X_SUB, 8, RSP, CALL_FRAME);
+                x_mov_ri(a, 8, ARG1, (uint64_t)(uintptr_t)j);
+                x_mov_rm(a, 4, ARG2, XM(RBX, OFF_SCR(7)));
+                x_mov_ri(a, 4, ARG3, (uint32_t)(1u << k));
                 x_mov_ri(a, 8, RAX, (uint64_t)(uintptr_t)jit_smc_overlap);
                 x_call_r(a, RAX);
-                x_alu_ri(a, X_ADD, 8, RSP, 8);
+                x_alu_ri(a, X_ADD, 8, RSP, CALL_FRAME);
                 x_test_rr(a, 4, RAX, RAX);
                 x_jcc_l(a, CC_E, &Lp, 0);
                 x_mov_mi(a, 4, XM(RBX, OFF_FLUSHREQ), 1);
@@ -3583,6 +3613,38 @@ static void emit_stubs(m68k_jit_t *j, m68k_jit_state_t *unused)
     j->hot_start = a->p;
 }
 
+/* Keep the flat jump table contiguous with, but never executable like, the code cache. */
+static void *map_cache(size_t size, size_t code_size)
+{
+#ifdef _WIN32
+    DWORD old;
+    void *p = VirtualAlloc(NULL, size, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
+    if (p && code_size && !VirtualProtect(p, code_size, PAGE_EXECUTE_READWRITE, &old)) {
+        VirtualFree(p, 0, MEM_RELEASE);
+        return NULL;
+    }
+#else
+    void *p = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
+    if (p == MAP_FAILED) return NULL;
+    if (code_size && mprotect(p, code_size, PROT_READ | PROT_WRITE | PROT_EXEC) != 0) {
+        munmap(p, size);
+        return NULL;
+    }
+#endif
+    return p;
+}
+
+static void unmap_cache(void *p, size_t size)
+{
+    if (!p) return;
+#ifdef _WIN32
+    (void)size;
+    VirtualFree(p, 0, MEM_RELEASE);
+#else
+    munmap(p, size);
+#endif
+}
+
 m68k_jit_t *m68k_jit_create(void)
 {
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
@@ -3591,14 +3653,11 @@ m68k_jit_t *m68k_jit_create(void)
 #endif
     m68k_jit_t *j = calloc(1, sizeof *j);
     if (!j) return NULL;
-    j->buf = mmap(NULL, BUF_BYTES + FLAT_JT_BYTES, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
-    if (j->buf == MAP_FAILED) { free(j); return NULL; }
-    if (mprotect(j->buf, BUF_BYTES, PROT_READ | PROT_WRITE | PROT_EXEC) != 0) { munmap(j->buf, BUF_BYTES + FLAT_JT_BYTES); free(j); return NULL; }
-    j->flat_jt = (uint32_t *)(void *)(j->buf + BUF_BYTES);
-    j->jtab = mmap(NULL, (size_t)JT_PAGES * sizeof(uint64_t *), PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
-    if (j->jtab == MAP_FAILED) { munmap(j->buf, BUF_BYTES + FLAT_JT_BYTES); free(j); return NULL; }
+    j->buf = map_cache(BUF_BYTES + FLAT_JT_BYTES, BUF_BYTES);
+    j->jtab = map_cache((size_t)JT_PAGES * sizeof *j->jtab, 0);
     j->code_bmp = calloc((1u << 20) + 4, 1);
-    if (!j->code_bmp) { munmap(j->jtab, (size_t)JT_PAGES * sizeof(uint64_t *)); munmap(j->buf, BUF_BYTES + FLAT_JT_BYTES); free(j); return NULL; }
+    if (!j->buf || !j->jtab || !j->code_bmp) { m68k_jit_destroy(j); return NULL; }
+    j->flat_jt = (uint32_t *)(void *)(j->buf + BUF_BYTES);
     j->hot.p = j->buf; j->hot.end = j->buf + BUF_BYTES - COLD_BYTES - SLOW_BYTES;
     j->cold.p = j->hot.end; j->cold.end = j->cold.p + COLD_BYTES;
     j->slow.p = j->cold.end; j->slow.end = j->buf + BUF_BYTES;
@@ -3612,18 +3671,24 @@ m68k_jit_t *m68k_jit_create(void)
     }
     memset(j->phash, 0xff, sizeof j->phash);
     emit_stubs(j, NULL);
+#ifdef _WIN32
+    if (getenv("JIT_PROF")) fprintf(stderr, "JIT_PROF requires Linux SIGPROF; use JIT_STATS on Windows\n");
+#else
     if (getenv("JIT_PROF")) prof_start(j);
+#endif
     return j;
 }
 
 void m68k_jit_destroy(m68k_jit_t *j)
 {
     if (!j) return;
+#ifndef _WIN32
     if (g_prof_j == j) prof_dump();
+#endif
     for (int i = 0; i < j->npt; i++) free(j->pt_list[i]);
     free(j->pt_list); free(j->pt_page); free(j->ppool); free(j->code_bmp);
-    munmap(j->jtab, (size_t)JT_PAGES * sizeof(uint64_t *));
-    munmap(j->buf, BUF_BYTES + FLAT_JT_BYTES);
+    unmap_cache(j->jtab, (size_t)JT_PAGES * sizeof *j->jtab);
+    unmap_cache(j->buf, BUF_BYTES + FLAT_JT_BYTES);
     free(j);
 }
 
@@ -3705,6 +3770,10 @@ int m68k_jit_run(m68k_jit_t *j, m68k_jit_state_t *st)
                 entry = compile_block(j, st, pc);
             }
             publish(j, pc, entry);
+#ifdef _WIN32
+            /* Includes the stubs on first use and any rel32 patches to older blocks. */
+            FlushInstructionCache(GetCurrentProcess(), j->buf, BUF_BYTES);
+#endif
         }
         j->stat[ST_ENTRIES]++;
         int reason = ((enter_fn)(void *)j->enter)(st, entry);

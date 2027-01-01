@@ -1,7 +1,8 @@
-#!/home/corban/chessmaster/.venv/bin/python3
+#!/usr/bin/env python3
 """6-core parallel Max Plus SPRT self-play harness for Heracles 68000 builds."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import math
 import os
 import queue
@@ -11,7 +12,7 @@ import time
 import chess
 
 sys.path.insert(0, os.path.dirname(__file__))
-from mac_driver import HeraclesMacWorker
+from mac_driver import HeraclesMacWorker, ROM_DEFAULT, check_inputs
 
 OPENINGS_DEFAULT = os.path.join(os.path.dirname(__file__), "openings_6ply.fen")
 
@@ -169,6 +170,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True, help="Baseline 800KB floppy .dsk")
     ap.add_argument("--test", required=True, help="Candidate 800KB floppy .dsk")
+    ap.add_argument("--rom", default=ROM_DEFAULT)
     ap.add_argument("--openings", default=OPENINGS_DEFAULT)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--max-games", type=int, default=200)
@@ -182,6 +184,8 @@ def main():
     ap.add_argument("--no-adjudication", action="store_true",
                     help="Play out endgames without evaluation-based decisions (400-ply cap)")
     args = ap.parse_args()
+    for disk in (args.base, args.test):
+        check_inputs(args.rom, disk)
 
     with open(args.openings) as f:
         openings = [line.strip() for line in f if line.strip()]
@@ -216,9 +220,10 @@ def main():
 
     def worker_fn(wid):
         nonlocal verdict
-        wb = HeraclesMacWorker(args.base, clock_scale=args.clock_scale)
-        wt = HeraclesMacWorker(args.test, clock_scale=args.clock_scale)
+        wb = wt = None
         try:
+            wb = HeraclesMacWorker(args.base, rom_path=args.rom, clock_scale=args.clock_scale)
+            wt = HeraclesMacWorker(args.test, rom_path=args.rom, clock_scale=args.clock_scale)
             while not stop_evt.is_set():
                 try:
                     gid, fen, test_is_white = tasks.get_nowait()
@@ -273,18 +278,21 @@ def main():
                         elif llr <= bound_lo:
                             verdict = "H0 REJECTED (FAIL)"
                             stop_evt.set()
+        except Exception:
+            stop_evt.set()
+            raise
         finally:
-            wb.close()
-            wt.close()
+            if wb: wb.close()
+            if wt: wt.close()
 
     tc_lbl = f"d={args.depth}" if args.depth else (f"{args.movetime}s/mv" if args.movetime > 0 else f"TC {args.tc}s 68k")
     print(f"Starting SPRT [{args.elo0:+.0f}, {args.elo1:+.0f}] | workers={args.workers} | "
           f"{tc_lbl} | max_games={args.max_games}",
           flush=True)
 
-    threads = [threading.Thread(target=worker_fn, args=(i,)) for i in range(args.workers)]
-    for t in threads: t.start()
-    for t in threads: t.join()
+    # Propagate boot/worker failures instead of reporting a partial match as successful.
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        list(pool.map(worker_fn, range(args.workers)))
 
     n = agg["w"] + agg["d"] + agg["l"]
     dt = time.monotonic() - t_start

@@ -3,11 +3,10 @@
 import argparse
 import os
 import subprocess
-import sys
+import tempfile
 import time
 
-ROM = "/home/corban/minivmac-work/bin/vMac.ROM"
-DISK = "/home/corban/chessmaster/eval/runs/anchor_rr_chess/cm2000macii_gate_01dec/sys6/game.dc42"
+from cm2000 import command
 TICK_HZ = 60.14742
 
 
@@ -16,7 +15,7 @@ class Session:
         env = os.environ.copy()
         if env_extra:
             env.update(env_extra)
-        cmd = ["./maxplus", "--rom", ROM, "--disk", DISK, "--core", core, "--ctl"]
+        cmd = command(core)
         if extra_args:
             cmd += list(extra_args)
         self.p = subprocess.Popen(
@@ -28,7 +27,14 @@ class Session:
     def cmd(self, s):
         self.p.stdin.write(s + "\n")
         self.p.stdin.flush()
-        return self.p.stdout.readline().strip()
+        response = self.p.stdout.readline().strip()
+        if not response or response.startswith("@@ ERR"):
+            raise RuntimeError(f"Max Plus failed for {s!r}: {response or self.p.stderr.read()}")
+        return response
+
+    def snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            return self.cmd("SNAP " + os.path.join(tmp, "screen.pbm"))
 
     def run(self, ticks):
         return self.cmd(f"RUN {ticks}")
@@ -74,10 +80,10 @@ def run_suite(core, compute_ticks=3600, idle_ticks=3600, jit_stats=None, extra_a
     # 2. Save-state determinism test
     r_save = s.cmd("SAVE 0")
     s.run(300)
-    c1 = s.cmd("SNAP /tmp/opencode/h_snap1.pbm")
+    c1 = s.snapshot()
     r_load = s.cmd("LOAD 0")
     s.run(300)
-    c2 = s.cmd("SNAP /tmp/opencode/h_snap2.pbm")
+    c2 = s.snapshot()
     assert c1 == c2, f"[{core}] Save-state mismatch: {c1} != {c2}"
 
     # 3. Idle / Toolbox-heavy benchmark (from clean post-boot snapshot)
@@ -85,7 +91,7 @@ def run_suite(core, compute_ticks=3600, idle_ticks=3600, jit_stats=None, extra_a
     t0 = time.monotonic()
     s.run(idle_ticks)
     dt_idle = time.monotonic() - t0
-    idle_crc = s.cmd(f"SNAP /tmp/opencode/h_idle_{core}.pbm")
+    idle_crc = s.snapshot()
     idle_x = (idle_ticks / TICK_HZ) / dt_idle
 
     # 4. Compute-bound benchmark: Cmd+L -> Level 12 (1 move in 6000 min), play 1. h2h4 (book) + 2. a2a4 (out of book!)
@@ -102,7 +108,7 @@ def run_suite(core, compute_ticks=3600, idle_ticks=3600, jit_stats=None, extra_a
     t0 = time.monotonic()
     s.run(compute_ticks)
     dt_comp = time.monotonic() - t0
-    comp_crc = s.cmd(f"SNAP /tmp/opencode/h_comp_{core}.pbm")
+    comp_crc = s.snapshot()
     comp_x = (compute_ticks / TICK_HZ) / dt_comp
 
     stderr = s.close()

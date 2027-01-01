@@ -1,5 +1,10 @@
 build/
 maxplus
+/maxplus.exe
+/macplus.zip
+/vMac.ROM
+/sys6_800k.img
+/game.dc42
 *.o
 *.pbm
 *.png
@@ -8,6 +13,9 @@ __pycache__/
 *.pyc
 heracles/build/
 heracles/engine/heracles_uci
+heracles/engine/heracles_uci.exe
+/heracles/engine/probe
+/heracles/engine/probe.exe
 heracles/tuner/data/
 heracles/tuner/gen_kpk
 heracles/tuner/texel_tune

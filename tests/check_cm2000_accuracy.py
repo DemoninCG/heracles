@@ -15,8 +15,7 @@ import subprocess
 import sys
 import time
 
-ROM = "/home/corban/minivmac-work/bin/vMac.ROM"
-DISK = "/home/corban/chessmaster/eval/runs/anchor_rr_chess/cm2000macii_gate_01dec/sys6/game.dc42"
+from cm2000 import CM_ROOT, DISK, command
 TICK_HZ = 60.14742
 BOARD_ADDR = 0x3F34E1
 
@@ -64,7 +63,7 @@ def board_to_move(b_before, b_after):
 
 class MaxPlusRunner:
     def __init__(self, extra_args=None, core="jit"):
-        cmd = ["./maxplus", "--rom", ROM, "--disk", DISK, "--core", core, "--ctl"]
+        cmd = command(core)
         if extra_args:
             cmd += list(extra_args)
         self.p = subprocess.Popen(
@@ -231,7 +230,7 @@ def compare(ref, cand):
 
 def run_external_ref(label, mame_bin=None, boot_frames=1800, level_idx=0):
     import types
-    sys.path.insert(0, "/home/corban/chessmaster/eval/scripts")
+    sys.path.insert(0, str(CM_ROOT / "eval/scripts"))
     if "chess" not in sys.modules:
         ch = types.ModuleType("chess")
         ch.KING, ch.QUEEN, ch.ROOK, ch.BISHOP, ch.KNIGHT, ch.PAWN = 6, 5, 4, 3, 2, 1
@@ -335,7 +334,7 @@ def main():
         with open(args.load_ref) as f:
             ref = json.load(f)
     elif args.ref_minivmac:
-        ref = run_external_ref("minivmac", mame_bin="/home/corban/minivmac-work/bin/mame-minivmac", level_idx=args.level)
+        ref = run_external_ref("minivmac", mame_bin=os.environ.get("MINIVMAC_BIN", "/home/corban/minivmac-work/bin/mame-minivmac"), level_idx=args.level)
         if args.save_ref:
             with open(args.save_ref, "w") as f:
                 json.dump(ref, f, indent=2)

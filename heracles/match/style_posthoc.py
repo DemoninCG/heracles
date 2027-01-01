@@ -1,4 +1,4 @@
-#!/home/corban/chessmaster/.venv/bin/python3
+#!/usr/bin/env python3
 """Post-hoc deeper cuts on style_oracle results: eval calibration, move-class
 error rates, oracle agreement by category, and illustrative blunder examples."""
 
@@ -25,6 +25,8 @@ def med(xs):
 
 
 def main():
+    if os.name == "nt":
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default=os.path.join(HERE, "style_v32_analysis/results.json"))
     ap.add_argument("--supp-results", default=os.path.join(HERE, "style_v32_supplement/results.json"))
@@ -155,7 +157,7 @@ def main():
     out = "\n".join(L) + "\n"
     print(out)
     if args.out:
-        with open(args.out, "w") as f:
+        with open(args.out, "w", encoding="utf-8") as f:
             f.write(out)
 
 

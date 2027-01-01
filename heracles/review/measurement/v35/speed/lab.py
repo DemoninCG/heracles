@@ -1,8 +1,8 @@
 """Exact-speed lab for Heracles 3.5/3.6: suites, parallel guest runs and builds.
 
-Every suite group starts from a fresh machine snapshot and a new game, so groups
-are independent and may run on separate Max Plus processes. Emulated cycles are
-deterministic: splitting the suite changes wall time, never ticks.
+Each group restores the boot snapshot and starts a new game. Compare moves,
+scores, depths and node counts exactly. Guest timing can vary by one tick on
+repeated runs (observed for 3.6 second/29 on both Linux and Windows).
 
   lab.py bench DISK [--suite main|panel|special|all] [--core jit|interp] [-j N]
 """
@@ -30,7 +30,10 @@ CYCLES_PER_TICK = 123728        # 130,240 x clock scale 0.95
 
 def suites():
     # $SUITES: results of another reference player (relaxed experiments)
-    return json.loads(Path(os.environ.get("SUITES", OUT / "suites.json")).read_text())
+    default = OUT / "suites.json"
+    if not default.exists():
+        default = HERE / "results/suites-x1.json"
+    return json.loads(Path(os.environ.get("SUITES", default)).read_text(encoding="utf-8"))
 
 
 def groups(keys):

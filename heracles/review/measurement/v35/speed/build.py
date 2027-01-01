@@ -2,7 +2,7 @@
 
   build.py NAME [--host] [--mem] [--flags "-DX ..."] [--bench main|special|all]
 
-The tree is build/fast35/work (private git history), or $FAST_TREE. Outputs go to build/fast35/out/NAME.
+Uses $FAST_TREE, build/fast35/work if present, or this checkout. Outputs go to build/fast35/out/NAME.
 """
 import argparse
 import hashlib
@@ -17,16 +17,20 @@ import time
 HERE = Path(__file__).resolve().parent
 LAB = HERE.parents[3]
 OUT = LAB / "build/fast35"
-TREE = Path(os.environ.get("FAST_TREE", OUT / "work")).resolve()
+TREE = Path(os.environ.get("FAST_TREE", OUT / "work" if (OUT / "work").is_dir() else LAB.parent)).resolve()
 FLAGS = ["-DHERACLES_V33", "-DC3=3", "-DQ_MARGIN=31"]
-SYS6 = Path("/home/corban/chessmaster/eval/runs/anchor_rr_chess/cm2000macii_gate_01dec/sys6/sys6_800k.img")
+SYS6 = Path(os.environ.get("SYS6_BASE", "/home/corban/chessmaster/eval/runs/anchor_rr_chess/cm2000macii_gate_01dec/sys6/sys6_800k.img"))
+if "SYS6_BASE" not in os.environ and not SYS6.is_file():
+    SYS6 = LAB / "releases/3.6/Heracles-3.6.dsk"
 
 
 def mac(src, dest, extra):
     env = dict(os.environ, HERACLES_CFLAGS=" ".join(FLAGS + extra), SYS6_BASE=str(SYS6), AUTOLAUNCH="1")
     log = dest / "mac.log"
     with log.open("w") as f:
-        r = sp.run(["bash", str(src / "mac/build_mac.sh")], env=env, stdout=f, stderr=sp.STDOUT)
+        driver = src / "mac/build_mac.py"
+        cmd = [sys.executable, str(driver)] if driver.is_file() else ["bash", str(src / "mac/build_mac.sh")]
+        r = sp.run(cmd, env=env, stdout=f, stderr=sp.STDOUT)
     if r.returncode:
         text = log.read_text(errors="replace").splitlines()
         bad = [x for x in text if "rror" in x or "undefined" in x]
@@ -47,8 +51,9 @@ def host(src, dest, extra):
     eng = src / "engine"
     sp.run(["gcc", "-O3", "-Wall", "-Wextra", "-std=c99", *flags, "engine_unity.c", "uci.c", "-o", str(dest / "uci")],
            cwd=eng, check=True)
+    # Keep a standalone copy for the tracing tools that instrument it later.
     probe = dest / "probe_1mb.c"
-    probe.write_text((LAB / "trials/probe.c").read_text().replace("tt_init(2097152)", "tt_init(1048576)", 1))
+    probe.write_text("#define PROBE_1MB\n" + (LAB / "trials/probe.c").read_text())
     sp.run(["gcc", "-O3", "-std=c99", "-DRELEASE_PROBE", *flags, "-I", str(eng), str(probe), "-o", str(dest / "probe")],
            check=True)
     assert "11/11 passed" in sp.check_output([str(dest / "uci"), "perft"], text=True, stderr=sp.STDOUT)
@@ -75,7 +80,8 @@ if __name__ == "__main__":
         mem = dest / "mem"
         shutil.rmtree(mem, ignore_errors=True)
         mem.mkdir()
-        shutil.copytree(TREE / "heracles", mem / "heracles", ignore=shutil.ignore_patterns("build"))
+        for folder in ("engine", "mac"):
+            shutil.copytree(TREE / "heracles" / folder, mem / "heracles" / folder)
         man["mem"] = mac(mem / "heracles", mem, extra + ["-DMEMDIAG"])
     (dest / "manifest.json").write_text(json.dumps(man, indent=2) + "\n")
     print(a.name, "free", man["mac"]["free"], man["mac"]["application"][:12], f"{time.time() - t:.0f}s", flush=True)

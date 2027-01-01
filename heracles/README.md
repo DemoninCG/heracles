@@ -90,19 +90,21 @@ Released artifacts in [`heracles/releases/3.6/`](releases/3.6/):
 
 ## Building & Testing
 
-```bash
-# 1. Host x86-64 UCI build + 11-position Perft suite (flags for 3.6 are set in Makefile)
-make -C heracles/engine clean all perft
+[Windows / PowerShell instructions](../docs/WINDOWS.md). On either platform, `make -j4 check` from the repository root checks the host engine, replay probe and Max Plus without a Macintosh ROM. For the Linux guest tests below, set `MAXPLUS_ROM` to your 128 KiB Macintosh Plus ROM or place `vMac.ROM` in the repository root.
 
-# 2. Cross-compile 68000 Mac Plus binary & self-booting 800 KB floppy (via Retro68 podman)
-SYS6_BASE=/path/to/sys6_800k.img ./heracles/mac/build_mac.sh
-python3 heracles/mac/make_dc42.py heracles/build/heracles_boot_800k.dsk heracles/build/heracles_boot_800k.dc42
+```bash
+# 1. Host x86-64 UCI build, probe and Max Plus
+make -j4 host
+make -C heracles/engine perft
+
+# 2. Retro68 via Podman; optionally supply SYS6_BASE=/path/to/sys6_800k.img
+make mac
 
 # 3. 68000 benchmark & Perft on Max Plus
 python3 heracles/match/bench_68k.py heracles/releases/3.6/Heracles-3.6.dsk
 
 # 4. Real-68000 head-to-head match (comparing two 800 KB floppy builds)
-/home/corban/chessmaster/.venv/bin/python3 heracles/match/sprt.py \
+python3 heracles/match/sprt.py \
     --base heracles/releases/3.5/Heracles-3.5.dsk --test heracles/releases/3.6/Heracles-3.6.dsk \
     --tc 60+1 --max-games 400 --workers 3 --no-sprt
 ```

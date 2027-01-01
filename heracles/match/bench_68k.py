@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Verify 68000 Perft correctness and measure real Mac Plus search NPS."""
 
+import argparse
+from contextlib import closing
 import sys
 import os
 sys.path.insert(0, os.path.dirname(__file__))
-from mac_driver import HeraclesMacWorker
+from mac_driver import HeraclesMacWorker, ROM_DEFAULT
 
 DISK = os.path.abspath(os.path.join(os.path.dirname(__file__), "../build/heracles_boot_800k.dsk"))
 
@@ -18,8 +20,16 @@ BENCH_FENS = [
 ]
 
 def main():
-    disk = sys.argv[1] if len(sys.argv) > 1 else DISK
-    w = HeraclesMacWorker(disk)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("disk", nargs="?", default=DISK)
+    parser.add_argument("--rom", default=ROM_DEFAULT)
+    parser.add_argument("--core", choices=("interp", "jit"), default="jit")
+    args = parser.parse_args()
+    with closing(HeraclesMacWorker(args.disk, rom_path=args.rom, core=args.core)) as worker:
+        bench(worker)
+
+
+def bench(w):
     print(f"Connected to Heracles on Mac Plus (mailbox=0x{w.mb_addr:06X}, TT={w.tt_bytes//1024} KB)")
 
     # 1. Verify 68000 Perft
@@ -62,8 +72,6 @@ def main():
     avg_spd = (tot_ticks / 60.15) / tot_wall if tot_wall else 0
     print(f"\nTOTAL: {tot_nodes} nodes in {tot_ticks/60.15:.2f}s 68k ({tot_wall*1000:.1f}ms wall, {avg_spd:.0f}x real-time)")
     print(f"REAL 68000 AVERAGE NPS: {avg_nps:,.0f} NPS | AVG DEPTH @ 3s: {tot_depth/len(BENCH_FENS):.2f}")
-
-    w.close()
 
 if __name__ == "__main__":
     main()

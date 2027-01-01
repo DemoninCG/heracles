@@ -1,4 +1,4 @@
-#!/home/corban/chessmaster/.venv/bin/python3
+#!/usr/bin/env python3
 """Quick audit of Heracles host eval/search against exact Syzygy WDL tables.
 
 This is a host-side diagnostic only: it does not touch the Mac Plus binary.
@@ -26,8 +26,10 @@ from collections import defaultdict
 import chess
 import chess.syzygy
 
-TB_PATH = "/home/corban/syzygy/3-4-5-wdl"
+TB_PATH = os.environ.get("SYZYGY_PATH", "/home/corban/syzygy/3-4-5-wdl")
 ENGINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../engine/heracles_uci"))
+if os.name == "nt":
+    ENGINE += ".exe"
 FILES = ["P", "N", "B", "R", "Q", "K"]
 PIECE_TYPES = {
     "P": chess.PAWN, "N": chess.KNIGHT, "B": chess.BISHOP,

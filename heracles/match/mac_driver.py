@@ -2,12 +2,25 @@
 """High-speed Max Plus mailbox driver for Heracles 68000 builds."""
 
 import os
+from pathlib import Path
 import struct
 import subprocess
 import time
 
-ROM_DEFAULT = "/home/corban/minivmac-work/bin/vMac.ROM"
-MAXPLUS_DEFAULT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../maxplus"))
+ROOT = Path(__file__).resolve().parents[2]
+_rom = ROOT / "vMac.ROM"
+_legacy_rom = Path("/home/corban/minivmac-work/bin/vMac.ROM")
+if not _rom.exists() and _legacy_rom.is_file():
+    _rom = _legacy_rom
+ROM_DEFAULT = os.environ.get("MAXPLUS_ROM", str(_rom))
+MAXPLUS_DEFAULT = os.environ.get("MAXPLUS_EXE", str(ROOT / ("maxplus.exe" if os.name == "nt" else "maxplus")))
+
+
+def check_inputs(rom, disk):
+    if not Path(rom).is_file() or Path(rom).stat().st_size != 128 * 1024:
+        raise ValueError(f"Expected a 128 KiB Mac Plus ROM at {rom}. Set MAXPLUS_ROM or place vMac.ROM in {ROOT}.")
+    if not Path(disk).is_file():
+        raise FileNotFoundError(f"Missing Mac disk image: {disk}")
 
 MAILBOX_MAGIC_HEX = b"HRC1MAIL".hex().upper()
 
@@ -28,6 +41,7 @@ MB_ST_ERR   = 3
 class HeraclesMacWorker:
     def __init__(self, disk_path, rom_path=ROM_DEFAULT, maxplus_path=MAXPLUS_DEFAULT,
                  clock_scale=0.95, core="jit"):
+        check_inputs(rom_path, disk_path)
         self.disk_path = disk_path
         cmd = [
             maxplus_path,
@@ -50,7 +64,11 @@ class HeraclesMacWorker:
         )
         self.mb_addr = None
         self.tt_bytes = 0
-        self._boot_and_find()
+        try:
+            self._boot_and_find()
+        except BaseException:
+            self.close()
+            raise
 
     def _cmd(self, line):
         self.proc.stdin.write(line + "\n")
@@ -167,9 +185,11 @@ class HeraclesMacWorker:
         return struct.unpack(">i", self._peek_bytes(self.mb_addr + 0x28, 4))[0]
 
     def close(self):
-        if self.proc and self.proc.poll() is None:
+        if self.proc.poll() is None:
             try:
-                self._cmd("QUIT")
-            except Exception:
-                pass
-            self.proc.wait(timeout=3)
+                self.proc.communicate("QUIT\n", timeout=3)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+                self.proc.communicate()
+        for pipe in (self.proc.stdin, self.proc.stdout, self.proc.stderr):
+            pipe.close()

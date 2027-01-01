@@ -16,12 +16,12 @@ How these are estimated: [`rating/README.md`](../rating/README.md).
 
 890.17 counts/s on the emulated Mac Plus, +78.2% over 3.5. The engine is the one that played the match against 3.3 except for the version digit (`589158e`), verified across 299 searches on both emulator cores, 2,000 held-out and 9,673 stress searches, every evaluation-cache write in 2,299 searches, four kinds of memory failure, move generation, boot, memory and disk space. The Mac UI was subsequently polished with native 1:1 `28×28` Staunton pieces, crisp `7×9` coordinates, and optional pondering (off by default and disabled in mailbox evaluations), leaving `heracles/engine/` and the 68000 assembly cores untouched and re-verified on all 299 suite searches (1,381,606 main ticks, 890.17 counts/s, 5,120 bytes free on the 800K floppy). Checksums are in `3.6/engine.json`.
 
-Build from this repository (the Mac disk needs Podman with the Retro68 image and a System 6 800K disk image):
+Build from this repository with GCC and GNU Make. The Mac disk build runs Retro68 via Podman on Linux or Docker Desktop on [Windows](../../docs/WINDOWS.md).
 
-    make -C heracles/engine
-    SYS6_BASE=/path/to/sys6_800k.img bash heracles/mac/build_mac.sh
+    make host
+    make mac
 
-This gives the released `uci`, and `heracles/build/heracles_boot_800k.dsk`, which differs from the released disk only in file dates. `heracles/engine/` and `heracles/mac/` are the released source except for `Makefile` and `build_mac.sh`, which now set the three compiler flags of 3.6 themselves. To build from the source archive, set them by hand:
+The host engine is `heracles/engine/heracles_uci` (`.exe` on Windows). The disk build uses a copy of the release floppy unless you set `SYS6_BASE` to another raw bootable 800 KiB System 6 image. It writes `heracles/build/heracles_boot_800k.dsk` and `.dc42`. The current build scripts set the three 3.6 compiler flags automatically. To build from the historical source archive on Linux, set them by hand:
 
     HERACLES_CFLAGS="-DHERACLES_V33 -DC3=3 -DQ_MARGIN=31" SYS6_BASE=/path/to/sys6_800k.img bash mac/build_mac.sh
     cd engine && gcc -O3 -std=c99 -DHERACLES_V33 -DC3=3 -DQ_MARGIN=31 engine_unity.c uci.c -o uci
