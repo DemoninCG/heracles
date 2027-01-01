@@ -1,0 +1,4 @@
+build/
+# They contain the letters of Apple's Monaco 9. Rebuild them with build.py.
+*.dsk
+*.dc42

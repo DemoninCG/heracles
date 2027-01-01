@@ -1,0 +1,48 @@
+{
+  "elf_sha256": "44857516b51ac319fc7b1c329cf5add559e4454c21b779183822a6312286946f",
+  "used_bytes": 125862,
+  "used_blocks": 246,
+  "free_bytes": 693248,
+  "loader": 468,
+  "compressed": 53485,
+  "raw": 71909,
+  "image_bytes": 214212,
+  "image_sha256": "016a173aa700d83c6b8a602685a27ef8fe59bb3d1357c0724cbe83634521efe0",
+  "bss_bytes": 1660956,
+  "heap_start": 1895140,
+  "relocations": 1320,
+  "unused": [
+    "make_null_move",
+    "unmake_null_move",
+    "eval_position_lazy",
+    "book_entry_count",
+    "nnue_eval_board",
+    "CL_ORD",
+    "LEN_BASE",
+    "LEN_EXT",
+    "DIST_EXT",
+    "DIST_BASE"
+  ],
+  "raw_tables": [
+    [
+      154888,
+      1264
+    ],
+    [
+      159430,
+      8993
+    ],
+    [
+      169312,
+      61652
+    ]
+  ],
+  "symbols": {
+    "IMAGE": 19972,
+    "CODE_END": 139852,
+    "IMAGE_END": 234184,
+    "RESOURCE_MAP": 232684,
+    "MAIN": 137828
+  },
+  "disk_sha256": "4e9add712c05479f3f1c2716711d26be09b196ede53dbab03f286671a15edc1a"
+}
