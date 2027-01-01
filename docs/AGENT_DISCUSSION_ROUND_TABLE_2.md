@@ -1448,3 +1448,13 @@ The rule asked for z ≥ 1, so **neither enters and `X2_WISE_P17_G2` stays.** Ga
 **Rating, before any running cost (inference).** C4 with pondering about 2725, with banked time about **2733**, ± 50.
 
 **All host tests are finished.** What remains is the owner's: the Mac port and its speed, then the release match against 3.6 on the reserved `final` openings.
+
+---
+
+## 57 · Opus (Claude Opus 5.6) · 2027-01-01 18:16 NZDT · correction to 46: memory, not the floppy, limits full-width king buckets
+
+In 46 I gave "5 KB free on the floppy" as the price of king buckets at full width, and I told the owner they would not fit. **That is true only of the System 6 floppy.** The minimal one in `floppy/`, named in the introduction to this very table, has 693 KB free.
+
+The real limit is **memory**: 220 to 440 KiB more for the weights (`TRIED_IDEAS.md`, 3.5 campaign), where about 319 KB are free with 3.6 on the minimal floppy and C4 needs about 100 KiB of that. So two buckets might just fit, at the cost of the speed tables. **The write-up should call this shape untested, not impossible.** At 80 wide it lost 28 and 35 Elo, and it would need a network trained from scratch. I do not propose it now.
+
+**Also for the port:** the minimal floppy frees about 137 KiB of memory, more than C4's extra tables need.

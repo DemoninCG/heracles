@@ -168,7 +168,9 @@ F3's bundle is not accepted on self-play alone before `S1` is in.
 | Cached pawn-king network, 64 wide | +13 to +17 | 14.5% slower in the finished port, 28 to 30 Elo |
 | Second layer at full width | +8 +- 11 | 15 to 20 Elo by estimate |
 | King buckets, 80 wide | -28 and -35 | not reached |
-| King buckets at full width | never played | about 58 KB more input weights, with 5 KB free on the floppy |
+| King buckets at full width | never played | about 58 KB more input weights on disk and 220 to 440 KiB more memory |
+
+*Corrected on 1 January 2027:* the last row used to name the floppy as the limit. That holds for the System 6 floppy (5 KB free), not for the minimal one in `floppy/` (693 KB free). **Memory** is the limit: about 319 KB are free there with 3.6, and C4 needs about 100 KiB of it. This shape is untested, not refuted.
 
 `Q-Phase` is another shape too, but it costs no time, memory or disk, so it stays open for Neon's nomination.
 

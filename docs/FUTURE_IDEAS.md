@@ -1488,7 +1488,37 @@ combining them **degraded** AUC to 0.6203 (negative lift on every target:
 
 ---
 
-## 25. New idea template
+## 25. Compile the network into 68000 code at startup
+
+**Status:** [IDEA] · 2026-12-29 · Lead for the version after 3.6. Do this in the dedicated optimization run, after the new architecture has been judged at equal counts.
+
+**Hypothesis.** The 68000 has no instruction cache, so a program can write code into RAM at startup and run it at no penalty. Fixed weights could become straight-line instructions: no loop, no weight fetch, and nothing at all for a zero weight. Only the weights and a small generator would sit on the floppy.
+
+**Prior record.** Proposed twice, and I found no test: [3.6 ideas mix §5.3](3_6_IDEAS_MIX.md) (guess: +2% to +6% speed) and [Round Table §20.4](AGENT_DISCUSSION_ROUND_TABLE.md), whose first step, a count of the clocks it could remove, was apparently never run. Two relatives did ship: 3.5 onward unpacks its compressed `CODE 2` into RAM at boot and runs it, and the network's lookup tables are expanded at boot.
+
+**Estimate (textbook timings, nothing measured).** Heracles' packed tables are strong competition:
+
+| One weight added to a running sum | Clocks |
+|---|---:|
+| Packed table, four 8-bit lanes per long: `ADD.L (An)+,Dn` | 3.5 |
+| Packed table, two 16-bit lanes per long (3.6's accumulator) | 7 |
+| Generated code, weight 1 to 8: `ADDQ.W #k,Dn` | 4 |
+| Generated code, whole packed long: `ADDI.L #imm,Dn` | 16 per long, against 14 from a table |
+| Generated code, zero weight | 0 |
+
+- Dense packed rows get **slower** as code. The gain has to come from zeros.
+- Jumping to a routine for each active input costs roughly 20 clocks. With 16 outputs and 75% zeros, that cancels the gain over a four-lane table.
+- It should suit work that is always executed in the same order and has many zeros: a small judge's hidden layers, or lanes of 3.6's readout whose weights are zero in a given phase bucket.
+
+**Constraints.** Generated code competes with the transposition table, the evaluation cache and the move-edge bank for RAM. The minimal disk has 318,978 heap bytes free, of which about 188,000 are safe to use ([boot study](../research/boot/README.md)). Verify under `--core interp` or the default JIT, never `--fast-smc`, which assumes code does not change.
+
+**Next smallest experiment.** No code generation yet. Take the final network of the new architecture and count, per evaluation, the clocks that disappear if every zero weight, constant base address and loop branch is removed, less the added jumps and register reloads. Compare it with the best packed-table kernel for the same weights. If the network is still being trained, repeat with an L1 penalty priced in 68000 clocks and see how much accuracy each saved clock costs.
+
+**Decision.** Drop it if the optimistic ceiling is under 2% of total time. At 65,536 counts, 1% of speed is worth about 3 to 4 self-play Elo ([referee study](../research/referee/)); expect less at tournament length.
+
+---
+
+## 26. New idea template
 
 ```markdown
 ## N. Title

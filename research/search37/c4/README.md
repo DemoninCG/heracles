@@ -61,7 +61,7 @@ Outside engines count, not self-play. **C4 is about +80 over 3.6 there.** Its st
 | Evaluation cache | 512 KiB | 256 KiB |
 | **Together** | **736 KiB** | **836 KiB** |
 
-The host has always played C4 with the 256 KiB cache and the 1 MiB transposition table. The extra 100 KiB has to come from the speed tables that fill the rest of the heap.
+The host has always played C4 with the 256 KiB cache and the 1 MiB transposition table. The extra 100 KiB has to come from the speed tables that fill the rest of the heap, or from the [minimal floppy](../../../floppy/README.md), which leaves about 137 KiB more memory free than the System 6 one.
 
 ## Before changing anything for speed
 
